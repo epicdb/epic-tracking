@@ -3,7 +3,7 @@ const __vite__mapDeps = (
   m = __vite__mapDeps,
   d = m.f ||
     (m.f = [
-      "assets/dist-js-Bi_dVJDy.js",
+      "assets/dist-js-BLD1JNE6.js",
       "assets/rolldown-runtime.js",
       "assets/global.js",
       "assets/global.css",
@@ -14,16 +14,16 @@ const __vite__mapDeps = (
     ]),
 ) => i.map((i) => d[i]);
 import { r as e } from "./rolldown-runtime.js";
-import { $n as t, Cr as n, Pn as r } from "./main.js";
+import { In as t, Tr as n, tr as r } from "./main.js";
 import { S as i, a, c as o, x as s } from "./global.js";
 import { n as c } from "./authApi.js";
 import { N as l, Nt as u, Pt as d } from "./notificationStore.js";
 import { o as f } from "./useLibrary.js";
-import { Dt as p, Ot as m, Zt as h, ln as g, tn as _ } from "./useOpenInstallLocation.js";
+import { Dt as p, Et as m, Xt as h, cn as g, en as _ } from "./useOpenInstallLocation.js";
 import { x as v } from "./downloadStore.js";
 import { n as y } from "./useBridge.js";
 import { X as b } from "./useLaunchArgsPreview.js";
-import { I as x } from "./EdsViewModeSelect.js";
+import { B as x } from "./EdsViewModeSelect.js";
 import { DownloadsPage as S } from "./DownloadsPage.js";
 var C = e(i(), 1),
   w = {
@@ -41,7 +41,7 @@ function E({ onClose: e, children: t }) {
       return (
         a(
           () =>
-            import(`./dist-js-Bi_dVJDy.js`)
+            import(`./dist-js-BLD1JNE6.js`)
               .then((e) => e.t)
               .then((t) => {
                 e || i(t.platform() === `windows`);
@@ -121,13 +121,13 @@ function D() {
         }
       );
     }, []),
-    m(),
     p(),
-    r(),
+    m(),
+    t(),
     f();
 }
 function O() {
-  y(), t(), D(), b();
+  y(), r(), D(), b();
   let { t: e } = x(`downloads`);
   return (
     (0, C.useEffect)(() => {

@@ -8,14 +8,14 @@ const __vite__mapDeps = (
       "assets/global.js",
       "assets/global.css",
       "assets/image.js",
-      "assets/dist-js-Bi_dVJDy.js",
+      "assets/dist-js-BLD1JNE6.js",
     ]),
 ) => i.map((i) => d[i]);
 import { r as e } from "./rolldown-runtime.js";
 import { t } from "./useEnginePlugins.js";
 import { dt as n, ht as r, w as i } from "./useLaunchArgsPreview.js";
-import { An as a, Oi as o, Un as s, cr as c } from "./main.js";
-import { A as l, I as u, N as d, T as f } from "./EdsViewModeSelect.js";
+import { Gn as a, Mn as o, ji as s, ur as c } from "./main.js";
+import { B as l, L as u, P as d, k as f } from "./EdsViewModeSelect.js";
 import { S as p, a as m, c as h, o as g, x as _ } from "./global.js";
 import { A as v, Pt as y, T as b, d as x } from "./notificationStore.js";
 import { o as S } from "./productStateStore.js";
@@ -106,7 +106,7 @@ function I() {
             e(`${P} (${t + 1} of ${M})`, `info`, 0, {
               gameName: `${N} (${t + 1})`,
               titleLayout: `above`,
-              avatar: { layout: `single`, discs: [{ gradient: a[t % a.length] }] },
+              avatar: { layout: `single`, discs: [{ gradient: o[t % o.length] }] },
               actionLabel: g.t(`social:gameInvites.accept`),
               actionHandler: () => {},
               secondaryActionLabel: g.t(`social:gameInvites.decline`),
@@ -275,12 +275,12 @@ function H() {
   });
 }
 function U() {
-  let { i18n: e } = u(),
+  let { i18n: e } = l(),
     t = e.language,
     n = (0, T.useCallback)(
       async (e) => {
         let n = e[(e.indexOf(t) + 1) % e.length] ?? `en`;
-        await d(n);
+        await u(n);
       },
       [t],
     ),
@@ -290,7 +290,7 @@ function U() {
       try {
         let { locale: e } = await m(
           async () => {
-            let { locale: e } = await import(`./dist-js-Bi_dVJDy.js`).then((e) => e.t);
+            let { locale: e } = await import(`./dist-js-BLD1JNE6.js`).then((e) => e.t);
             return { locale: e };
           },
           __vite__mapDeps([5, 1, 2, 3]),
@@ -299,9 +299,9 @@ function U() {
       } catch {
         n = navigator.language ?? null;
       }
-      let r = n ? l(n) : null;
+      let r = n ? d(n) : null;
       r
-        ? await d(r)
+        ? await u(r)
         : e(`System locale ${n ?? `unknown`} isn't supported; staying on ${t}`, `info`, 6e3);
     }, [t]);
   return (0, D.jsxs)(`div`, {
@@ -385,10 +385,10 @@ function K() {
   });
 }
 function q() {
-  let e = s((e) => e.placeholderContent),
-    t = s((e) => e.setPlaceholderContent),
-    n = s((e) => e.forceEula),
-    r = s((e) => e.setForceEula);
+  let e = a((e) => e.placeholderContent),
+    t = a((e) => e.setPlaceholderContent),
+    n = a((e) => e.forceEula),
+    r = a((e) => e.setForceEula);
   return (0, D.jsxs)(`div`, {
     className: E.section,
     children: [
@@ -465,8 +465,8 @@ function q() {
   });
 }
 function J() {
-  let e = o((e) => e.socialPanelOpen),
-    t = o((e) => e.toggleSocialPanel);
+  let e = s((e) => e.socialPanelOpen),
+    t = s((e) => e.toggleSocialPanel);
   return (0, D.jsxs)(`div`, {
     className: E.section,
     children: [

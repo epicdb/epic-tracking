@@ -1,10 +1,10 @@
 import { r as e } from "./rolldown-runtime.js";
-import { Q as t, Zr as n, or as r, sr as i } from "./main.js";
+import { Q as t, cr as n, ei as r, lr as i } from "./main.js";
 import { D as a, L as o, N as s, b as c, c as l, j as u, k as d } from "./eds.js";
 import { Et as f, I as p, Rt as m } from "./icons.js";
 import { n as h } from "./SettingsModal.js";
 import { S as g, n as _, x as v } from "./global.js";
-import { I as y } from "./EdsViewModeSelect.js";
+import { B as y } from "./EdsViewModeSelect.js";
 import { Z as b, lt as x } from "./notificationStore.js";
 import { n as S } from "./bindings.js";
 import { n as C } from "./unwrapResult.js";
@@ -134,13 +134,13 @@ function P(e, n) {
   return t(e, n) ?? e;
 }
 function F({ onClose: e, embedded: t = !1 }) {
-  let r = n(),
-    i = (0, E.useRef)(r);
+  let n = r(),
+    i = (0, E.useRef)(n);
   return (
     (0, E.useEffect)(() => {
-      i.current && !r && e(), (i.current = r);
-    }, [r, e]),
-    r ? (0, O.jsx)(I, { onClose: e, embedded: t }) : null
+      i.current && !n && e(), (i.current = n);
+    }, [n, e]),
+    n ? (0, O.jsx)(I, { onClose: e, embedded: t }) : null
   );
 }
 function I({ onClose: e, embedded: t = !1 }) {
@@ -244,7 +244,7 @@ function I({ onClose: e, embedded: t = !1 }) {
     ],
   });
 }
-function L({ entry: e, copied: t, onCopy: n }) {
+function L({ entry: e, copied: t, onCopy: r }) {
   let { t: s, i18n: c } = y(`feedback`),
     u = (0, E.useId)(),
     d = s(t ? `success.copied` : `success.copy`);
@@ -264,7 +264,7 @@ function L({ entry: e, copied: t, onCopy: n }) {
                 color: `primary`,
                 id: u,
                 className: A.code,
-                children: (0, O.jsx)(i, { dir: `ltr`, children: r(e.code) }),
+                children: (0, O.jsx)(i, { dir: `ltr`, children: n(e.code) }),
               }),
               (0, O.jsx)(l, {
                 content: d,
@@ -274,7 +274,7 @@ function L({ entry: e, copied: t, onCopy: n }) {
                   icon: t
                     ? (0, O.jsx)(m, { width: 14, height: 14 })
                     : (0, O.jsx)(f, { width: 14, height: 14 }),
-                  onClick: () => n(e.code),
+                  onClick: () => r(e.code),
                   "aria-label": d,
                   "aria-describedby": u,
                   "data-testid": _.feedbackHistory.copy,

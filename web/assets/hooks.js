@@ -1,13 +1,25 @@
 import { r as e } from "./rolldown-runtime.js";
 import { S as t } from "./global.js";
-import { c as n, d as r, f as i, h as a, l as o, m as s, p as c } from "./EdsViewModeSelect.js";
-var l = /^(?:[a-z][a-z0-9+.-]*:|[\\/]{2})/i,
-  u = /^[\\/]{2}/;
-function d(e, t) {
+import {
+  _ as n,
+  c as r,
+  d as i,
+  g as a,
+  h as o,
+  l as s,
+  m as c,
+  p as l,
+  u,
+  v as d,
+  y as f,
+} from "./EdsViewModeSelect.js";
+var p = /^(?:[a-z][a-z0-9+.-]*:|[\\/]{2})/i,
+  m = /^[\\/]{2}/;
+function h(e, t) {
   return t + e.replace(/\\/g, `/`);
 }
-var f = `popstate`;
-function p(e) {
+var g = `popstate`;
+function _(e) {
   return (
     typeof e == `object` &&
     !!e &&
@@ -18,11 +30,11 @@ function p(e) {
     `key` in e
   );
 }
-function m(e = {}) {
+function v(e = {}) {
   function t(e, t) {
     let n = t.state?.masked,
       { pathname: r, search: i, hash: a } = n || e.location;
-    return y(
+    return C(
       ``,
       { pathname: r, search: i, hash: a },
       (t.state && t.state.usr) || null,
@@ -33,14 +45,14 @@ function m(e = {}) {
     );
   }
   function n(e, t) {
-    return typeof t == `string` ? t : b(t);
+    return typeof t == `string` ? t : w(t);
   }
-  return S(t, n, null, e);
+  return E(t, n, null, e);
 }
-function h(e, t) {
+function y(e, t) {
   if (e === !1 || e == null) throw Error(t);
 }
-function g(e, t) {
+function b(e, t) {
   if (!e) {
     typeof console < `u` && console.warn(t);
     try {
@@ -48,10 +60,10 @@ function g(e, t) {
     } catch {}
   }
 }
-function _() {
+function x() {
   return Math.random().toString(36).substring(2, 10);
 }
-function v(e, t) {
+function S(e, t) {
   return {
     usr: e.state,
     key: e.key,
@@ -59,25 +71,25 @@ function v(e, t) {
     masked: e.mask ? { pathname: e.pathname, search: e.search, hash: e.hash } : void 0,
   };
 }
-function y(e, t, n = null, r, i) {
+function C(e, t, n = null, r, i) {
   return {
     pathname: typeof e == `string` ? e : e.pathname,
     search: ``,
     hash: ``,
-    ...(typeof t == `string` ? x(t) : t),
+    ...(typeof t == `string` ? T(t) : t),
     state: n,
-    key: (t && t.key) || r || _(),
+    key: (t && t.key) || r || x(),
     mask: i,
   };
 }
-function b({ pathname: e = `/`, search: t = ``, hash: n = `` }) {
+function w({ pathname: e = `/`, search: t = ``, hash: n = `` }) {
   return (
     t && t !== `?` && (e += t.charAt(0) === `?` ? t : `?` + t),
     n && n !== `#` && (e += n.charAt(0) === `#` ? n : `#` + n),
     e
   );
 }
-function x(e) {
+function T(e) {
   let t = {};
   if (e) {
     let n = e.indexOf(`#`);
@@ -87,7 +99,7 @@ function x(e) {
   }
   return t;
 }
-function S(e, t, n, r = {}) {
+function E(e, t, n, r = {}) {
   let { window: i = document.defaultView, v5Compat: a = !1 } = r,
     o = i.history,
     s = `POP`,
@@ -101,34 +113,34 @@ function S(e, t, n, r = {}) {
     s = `POP`;
     let e = u(),
       t = e == null ? null : e - l;
-    (l = e), c && c({ action: s, location: _.location, delta: t });
+    (l = e), c && c({ action: s, location: h.location, delta: t });
   }
-  function m(e, t) {
+  function f(e, t) {
     s = `PUSH`;
-    let r = p(e) ? e : y(_.location, e, t);
+    let r = _(e) ? e : C(h.location, e, t);
     n && n(r, e), (l = u() + 1);
-    let d = v(r, l),
-      f = _.createHref(r.mask || r);
+    let d = S(r, l),
+      f = h.createHref(r.mask || r);
     try {
       o.pushState(d, ``, f);
     } catch (e) {
       if (e instanceof DOMException && e.name === `DataCloneError`) throw e;
       i.location.assign(f);
     }
-    a && c && c({ action: s, location: _.location, delta: 1 });
+    a && c && c({ action: s, location: h.location, delta: 1 });
   }
-  function h(e, t) {
+  function p(e, t) {
     s = `REPLACE`;
-    let r = p(e) ? e : y(_.location, e, t);
+    let r = _(e) ? e : C(h.location, e, t);
     n && n(r, e), (l = u());
-    let i = v(r, l),
-      d = _.createHref(r.mask || r);
-    o.replaceState(i, ``, d), a && c && c({ action: s, location: _.location, delta: 0 });
+    let i = S(r, l),
+      d = h.createHref(r.mask || r);
+    o.replaceState(i, ``, d), a && c && c({ action: s, location: h.location, delta: 0 });
   }
-  function g(e) {
-    return C(i, e);
+  function m(e) {
+    return ee(i, e);
   }
-  let _ = {
+  let h = {
     get action() {
       return s;
     },
@@ -138,38 +150,38 @@ function S(e, t, n, r = {}) {
     listen(e) {
       if (c) throw Error(`A history only accepts one active listener`);
       return (
-        i.addEventListener(f, d),
+        i.addEventListener(g, d),
         (c = e),
         () => {
-          i.removeEventListener(f, d), (c = null);
+          i.removeEventListener(g, d), (c = null);
         }
       );
     },
     createHref(e) {
       return t(i, e);
     },
-    createURL: g,
+    createURL: m,
     encodeLocation(e) {
-      let t = g(e);
+      let t = m(e);
       return { pathname: t.pathname, search: t.search, hash: t.hash };
     },
-    push: m,
-    replace: h,
+    push: f,
+    replace: p,
     go(e) {
       return o.go(e);
     },
   };
-  return _;
+  return h;
 }
-function C(e, t, n = !1) {
+function ee(e, t, n = !1) {
   let r = `http://localhost`;
   e && (r = e.location.origin === `null` ? e.location.href : e.location.origin),
-    h(r, `No window.location.(origin|href) available to create URL`);
-  let i = typeof t == `string` ? t : b(t);
-  return (i = i.replace(/ $/, `%20`)), !n && u.test(i) && (i = r + i), new URL(i, r);
+    y(r, `No window.location.(origin|href) available to create URL`);
+  let i = typeof t == `string` ? t : w(t);
+  return (i = i.replace(/ $/, `%20`)), !n && m.test(i) && (i = r + i), new URL(i, r);
 }
-var w = e(t(), 1),
-  T = class {
+var D = e(t(), 1),
+  te = class {
     #e = new Map();
     constructor(e) {
       if (e) for (let [t, n] of e) this.set(t, n);
@@ -183,79 +195,97 @@ var w = e(t(), 1),
       this.#e.set(e, t);
     }
   },
-  E = new Set([`lazy`, `caseSensitive`, `path`, `id`, `index`, `children`]);
-function D(e) {
-  return E.has(e);
-}
-var O = new Set([`lazy`, `caseSensitive`, `path`, `id`, `index`, `middleware`, `children`]);
-function k(e) {
-  return O.has(e);
-}
+  O = class extends Error {},
+  k = new Set([
+    `lazy`,
+    `caseSensitive`,
+    `path`,
+    `id`,
+    `index`,
+    `children`,
+    `unstable_validateParams`,
+  ]);
 function A(e) {
+  return k.has(e);
+}
+var j = new Set([
+  `lazy`,
+  `caseSensitive`,
+  `path`,
+  `id`,
+  `index`,
+  `middleware`,
+  `children`,
+  `unstable_validateParams`,
+]);
+function M(e) {
+  return j.has(e);
+}
+function ne(e) {
   return e.index === !0;
 }
-function j(e) {
+function N(e) {
   let t = {};
   return (
-    e.Component && Object.assign(t, { element: w.createElement(e.Component), Component: void 0 }),
+    e.Component && Object.assign(t, { element: D.createElement(e.Component), Component: void 0 }),
     e.HydrateFallback &&
       Object.assign(t, {
-        hydrateFallbackElement: w.createElement(e.HydrateFallback),
+        hydrateFallbackElement: D.createElement(e.HydrateFallback),
         HydrateFallback: void 0,
       }),
     e.ErrorBoundary &&
-      Object.assign(t, { errorElement: w.createElement(e.ErrorBoundary), ErrorBoundary: void 0 }),
+      Object.assign(t, { errorElement: D.createElement(e.ErrorBoundary), ErrorBoundary: void 0 }),
     t
   );
 }
-function M(e, t = j, n = [], r = {}, i = !1) {
+function re(e, t = N, n = [], r = {}, i = !1) {
   return e.map((e, a) => {
     let o = [...n, String(a)],
       s = typeof e.id == `string` ? e.id : o.join(`-`);
     if (
-      (h(e.index !== !0 || !e.children, `Cannot specify children on an index route`),
-      h(
+      (y(e.index !== !0 || !e.children, `Cannot specify children on an index route`),
+      y(
         i || !r[s],
         `Found a route id collision on id "${s}".  Route id's must be globally unique within Data Router usages`,
       ),
-      A(e))
+      ne(e))
     ) {
       let n = { ...e, id: s };
-      return (r[s] = N(n, t(n))), n;
+      return (r[s] = P(n, t(n))), n;
     }
     {
       let n = { ...e, id: s, children: void 0 };
-      return (r[s] = N(n, t(n))), e.children && (n.children = M(e.children, t, o, r, i)), n;
+      return (r[s] = P(n, t(n))), e.children && (n.children = re(e.children, t, o, r, i)), n;
     }
   });
 }
-function N(e, t) {
+function P(e, t) {
   return Object.assign(e, {
     ...t,
     ...(typeof t.lazy == `object` && t.lazy != null ? { lazy: { ...e.lazy, ...t.lazy } } : {}),
   });
 }
-function P(e, t, n = `/`) {
+function ie(e, t, n = `/`) {
   return F(e, t, n, !1);
 }
 function F(e, t, n, r, i) {
-  let a = he((typeof t == `string` ? x(t) : t).pathname || `/`, n);
+  let a = Se((typeof t == `string` ? T(t) : t).pathname || `/`, n);
   if (a == null) return null;
   let o = i ?? I(e),
     s = null,
-    c = me(a);
-  for (let e = 0; s == null && e < o.length; ++e) s = V(o[e], c, r);
+    c = xe(a);
+  for (let e = 0; s == null && e < o.length; ++e) s = _e(o[e], c, r);
   return s;
 }
-function ee(e, t) {
+function ae(e, t) {
   let { route: n, pathname: r, params: i } = e;
   return { id: n.id, pathname: r, params: i, loaderData: t[n.id], handle: n.handle };
 }
 function I(e) {
-  let t = L(e);
-  return ne(t), t;
+  let t = oe(e);
+  return ce(t), t;
 }
-function L(e, t = [], n = [], r = ``, i = !1) {
+function oe(e, t = [], n = [], r = ``, i = !1) {
   let a = (e, a, o = i, s) => {
     let c = {
       relativePath: s === void 0 ? e.path || `` : s,
@@ -265,27 +295,27 @@ function L(e, t = [], n = [], r = ``, i = !1) {
     };
     if (c.relativePath.startsWith(`/`)) {
       if (!c.relativePath.startsWith(r) && o) return;
-      h(
+      y(
         c.relativePath.startsWith(r),
         `Absolute route path "${c.relativePath}" nested under path "${r}" is not valid. An absolute child route path must start with the combined path of all its parent routes.`,
       ),
         (c.relativePath = c.relativePath.slice(r.length));
     }
-    let l = W([r, c.relativePath]),
+    let l = H([r, c.relativePath]),
       u = n.concat(c);
     e.children &&
       e.children.length > 0 &&
-      (h(
+      (y(
         e.index !== !0,
         `Index routes must not have child routes. Please remove all child routes from route path "${l}".`,
       ),
-      L(e.children, t, u, l, o)),
+      oe(e.children, t, u, l, o)),
       (e.path != null || e.index) &&
         t.push({
           path: l,
           score: z(l, e.index),
           routesMeta: u.map((e, t) => {
-            let [n, r] = pe(e.relativePath, e.caseSensitive, t === u.length - 1);
+            let [n, r] = be(e.relativePath, e.caseSensitive, t === u.length - 1);
             return { ...e, matcher: n, compiledParams: r };
           }),
         });
@@ -293,19 +323,19 @@ function L(e, t = [], n = [], r = ``, i = !1) {
   return (
     e.forEach((e, t) => {
       if (e.path === `` || !e.path?.includes(`?`)) a(e, t);
-      else for (let n of te(e.path)) a(e, t, !0, n);
+      else for (let n of se(e.path)) a(e, t, !0, n);
     }),
     t
   );
 }
-function te(e) {
+function se(e) {
   let t = e.split(`/`);
   if (t.length === 0) return [];
   let [n, ...r] = t,
     i = n.endsWith(`?`),
     a = n.replace(/\?$/, ``);
   if (r.length === 0) return i ? [a, ``] : [a];
-  let o = te(r.join(`/`)),
+  let o = se(r.join(`/`)),
     s = [];
   return (
     s.push(...o.map((e) => (e === `` ? a : [a, e].join(`/`)))),
@@ -313,42 +343,42 @@ function te(e) {
     s.map((t) => (e.startsWith(`/`) && t === `` ? `/` : t))
   );
 }
-function ne(e) {
+function ce(e) {
   e.sort((e, t) =>
     e.score === t.score
-      ? B(
+      ? ge(
           e.routesMeta.map((e) => e.childrenIndex),
           t.routesMeta.map((e) => e.childrenIndex),
         )
       : t.score - e.score,
   );
 }
-var re = /^:[\w-]+$/,
-  ie = /^:[\w-]+/,
-  ae = 3.5,
-  R = 3,
-  oe = 2,
-  se = 1,
-  ce = 10,
-  le = -2,
-  ue = (e) => e === `*`;
+var le = /^:[\w-]+$/,
+  ue = /^:[\w-]+/,
+  L = 3.5,
+  de = 3,
+  fe = 2,
+  R = 1,
+  pe = 10,
+  me = -2,
+  he = (e) => e === `*`;
 function z(e, t) {
   let n = e.split(`/`),
     r = n.length;
   return (
-    n.some(ue) && (r += le),
-    t && (r += oe),
+    n.some(he) && (r += me),
+    t && (r += fe),
     n
-      .filter((e) => !ue(e))
-      .reduce((e, t) => e + (re.test(t) ? R : ie.test(t) ? ae : t === `` ? se : ce), r)
+      .filter((e) => !he(e))
+      .reduce((e, t) => e + (le.test(t) ? de : ue.test(t) ? L : t === `` ? R : pe), r)
   );
 }
-function B(e, t) {
+function ge(e, t) {
   return e.length === t.length && e.slice(0, -1).every((e, n) => e === t[n])
     ? e[e.length - 1] - t[t.length - 1]
     : 0;
 }
-function V(e, t, n = !1) {
+function _e(e, t, n = !1) {
   let { routesMeta: r } = e,
     i = {},
     a = `/`,
@@ -358,44 +388,44 @@ function V(e, t, n = !1) {
       c = e === r.length - 1,
       l = a === `/` ? t : t.slice(a.length) || `/`,
       u = { path: s.relativePath, caseSensitive: s.caseSensitive, end: c },
-      d = s.matcher && s.compiledParams ? fe(u, l, s.matcher, s.compiledParams) : de(u, l),
+      d = s.matcher && s.compiledParams ? ye(u, l, s.matcher, s.compiledParams) : ve(u, l),
       f = s.route;
     if (
       (!d &&
         c &&
         n &&
         !r[r.length - 1].route.index &&
-        (d = de({ path: s.relativePath, caseSensitive: s.caseSensitive, end: !1 }, l)),
+        (d = ve({ path: s.relativePath, caseSensitive: s.caseSensitive, end: !1 }, l)),
       !d)
     )
       return null;
     Object.assign(i, d.params),
       o.push({
         params: i,
-        pathname: W([a, d.pathname]),
-        pathnameBase: we(W([a, d.pathnameBase])),
+        pathname: H([a, d.pathname]),
+        pathnameBase: je(H([a, d.pathnameBase])),
         route: f,
       }),
-      d.pathnameBase !== `/` && (a = W([a, d.pathnameBase]));
+      d.pathnameBase !== `/` && (a = H([a, d.pathnameBase]));
   }
   return o;
 }
-function de(e, t) {
+function ve(e, t) {
   typeof e == `string` && (e = { path: e, caseSensitive: !1, end: !0 });
-  let [n, r] = pe(e.path, e.caseSensitive, e.end);
-  return fe(e, t, n, r);
+  let [n, r] = be(e.path, e.caseSensitive, e.end);
+  return ye(e, t, n, r);
 }
-function fe(e, t, n, r) {
+function ye(e, t, n, r) {
   let i = t.match(n);
   if (!i) return null;
   let a = i[0],
-    o = a.replace(/(.)\/+$/, `$1`),
+    o = Ae(a, 1),
     s = i.slice(1);
   return {
     params: r.reduce((e, { paramName: t, isOptional: n }, r) => {
       if (t === `*`) {
         let e = s[r] || ``;
-        o = a.slice(0, a.length - e.length).replace(/(.)\/+$/, `$1`);
+        o = Ae(a.slice(0, a.length - e.length), 1);
       }
       let i = s[r];
       return (e[t] = n && !i ? void 0 : (i || ``).replace(/%2F/g, `/`)), e;
@@ -405,8 +435,8 @@ function fe(e, t, n, r) {
     pattern: e,
   };
 }
-function pe(e, t = !1, n = !0) {
-  g(
+function be(e, t = !1, n = !0) {
+  b(
     e === `*` || !e.endsWith(`*`) || e.endsWith(`/*`),
     `Route path "${e}" will be treated as if it were "${e.replace(/\*$/, `/*`)}" because the \`*\` character must always follow a \`/\` in the pattern. To get rid of this warning, please change the route path to "${e.replace(/\*$/, `/*`)}".`,
   );
@@ -424,7 +454,7 @@ function pe(e, t = !1, n = !0) {
           }
           return `/([^\\/]+)`;
         })
-        .replace(/\/([\w-]+)\?(?=\/|$|\()/g, `(?:/$1)?`);
+        .replace(/\/((?:[^/?()[\]*^\\]|\\.)+)\?(?=\/|$|\()/g, `(?:/$1)?`);
   return (
     e.endsWith(`*`)
       ? (r.push({ paramName: `*` }), (i += e === `*` || e === `/*` ? `(.*)$` : `(?:\\/(.+)|\\/*)$`))
@@ -434,7 +464,7 @@ function pe(e, t = !1, n = !0) {
     [new RegExp(i, t ? void 0 : `i`), r]
   );
 }
-function me(e) {
+function xe(e) {
   try {
     return e
       .split(`/`)
@@ -442,7 +472,7 @@ function me(e) {
       .join(`/`);
   } catch (t) {
     return (
-      g(
+      b(
         !1,
         `The URL path "${e}" could not be decoded because it is a malformed URL segment. This is probably due to a bad percent encoding (${t}).`,
       ),
@@ -450,27 +480,30 @@ function me(e) {
     );
   }
 }
-function he(e, t) {
+function Se(e, t) {
   if (t === `/`) return e;
   if (!e.toLowerCase().startsWith(t.toLowerCase())) return null;
   let n = t.endsWith(`/`) ? t.length - 1 : t.length,
     r = e.charAt(n);
   return r && r !== `/` ? null : e.slice(n) || `/`;
 }
-function ge({ basename: e, pathname: t }) {
-  return t === `/` ? e : W([e, t]);
+function B({ basename: e, pathname: t }) {
+  return t === `/` ? e : H([e, t]);
 }
-var _e = (e) => l.test(e);
-function H(e, t = `/`) {
-  let { pathname: n, search: r = ``, hash: i = `` } = typeof e == `string` ? x(e) : e,
+var Ce = (e) => p.test(e);
+function we(e, t = `/`) {
+  let { pathname: n, search: r = ``, hash: i = `` } = typeof e == `string` ? T(e) : e,
     a;
   return (
-    n ? ((n = Se(n)), (a = n.startsWith(`/`) ? ve(n.substring(1), `/`) : ve(n, t))) : (a = t),
-    { pathname: a, search: Te(r), hash: Ee(i) }
+    n
+      ? ((n = ke(n)),
+        (a = n.startsWith(`/`) || n.startsWith(`\\`) ? Te(n.substring(1), `/`) : Te(n, t)))
+      : (a = t),
+    { pathname: a, search: Me(r), hash: Ne(i) }
   );
 }
-function ve(e, t) {
-  let n = Ce(t).split(`/`);
+function Te(e, t) {
+  let n = Ae(t).split(`/`);
   return (
     e.split(`/`).forEach((e) => {
       e === `..` ? n.length > 1 && n.pop() : e !== `.` && n.push(e);
@@ -478,24 +511,24 @@ function ve(e, t) {
     n.length > 1 ? n.join(`/`) : `/`
   );
 }
-function ye(e, t, n, r) {
+function Ee(e, t, n, r) {
   return `Cannot include a '${e}' character in a manually specified \`to.${t}\` field [${JSON.stringify(r)}].  Please separate it out to the \`to.${n}\` field. Alternatively you may provide the full path as a string in <Link to="..."> and the router will parse it for you.`;
 }
-function be(e) {
+function De(e) {
   return e.filter((e, t) => t === 0 || (e.route.path && e.route.path.length > 0));
 }
-function U(e) {
-  let t = be(e);
+function V(e) {
+  let t = De(e);
   return t.map((e, n) => (n === t.length - 1 ? e.pathname : e.pathnameBase));
 }
-function xe(e, t, n, r = !1) {
+function Oe(e, t, n, r = !1) {
   let i;
   typeof e == `string`
-    ? (i = x(e))
+    ? (i = T(e))
     : ((i = { ...e }),
-      h(!i.pathname || !i.pathname.includes(`?`), ye(`?`, `pathname`, `search`, i)),
-      h(!i.pathname || !i.pathname.includes(`#`), ye(`#`, `pathname`, `hash`, i)),
-      h(!i.search || !i.search.includes(`#`), ye(`#`, `search`, `hash`, i)));
+      y(!i.pathname || !i.pathname.includes(`?`), Ee(`?`, `pathname`, `search`, i)),
+      y(!i.pathname || !i.pathname.includes(`#`), Ee(`#`, `pathname`, `hash`, i)),
+      y(!i.search || !i.search.includes(`#`), Ee(`#`, `search`, `hash`, i)));
   let a = e === `` || i.pathname === ``,
     o = a ? `/` : i.pathname,
     s;
@@ -509,19 +542,23 @@ function xe(e, t, n, r = !1) {
     }
     s = e >= 0 ? t[e] : `/`;
   }
-  let c = H(i, s),
+  let c = we(i, s),
     l = o && o !== `/` && o.endsWith(`/`),
     u = (a || o === `.`) && n.endsWith(`/`);
   return !c.pathname.endsWith(`/`) && (l || u) && (c.pathname += `/`), c;
 }
-var Se = (e) => e.replace(/[\\/]{2,}/g, `/`),
-  W = (e) => Se(e.join(`/`)),
-  Ce = (e) => e.replace(/\/+$/, ``),
-  we = (e) => Ce(e).replace(/^\/*/, `/`),
-  Te = (e) => (!e || e === `?` ? `` : e.startsWith(`?`) ? e : `?` + e),
-  Ee = (e) => (!e || e === `#` ? `` : e.startsWith(`#`) ? e : `#` + e),
-  De = [`EvalError`, `RangeError`, `ReferenceError`, `SyntaxError`, `TypeError`, `URIError`],
-  Oe = class {
+var ke = (e) => e.replace(/[\\/]{2,}/g, `/`),
+  H = (e) => ke(e.join(`/`));
+function Ae(e, t = 0) {
+  let n = e.length;
+  for (; n > t && e.charCodeAt(n - 1) === 47; ) n--;
+  return n === e.length ? e : e.slice(0, n);
+}
+var je = (e) => Ae(e).replace(/^\/*/, `/`),
+  Me = (e) => (!e || e === `?` ? `` : e.startsWith(`?`) ? e : `?` + e),
+  Ne = (e) => (!e || e === `#` ? `` : e.startsWith(`#`) ? e : `#` + e),
+  Pe = [`EvalError`, `RangeError`, `ReferenceError`, `SyntaxError`, `TypeError`, `URIError`],
+  U = class {
     status;
     statusText;
     data;
@@ -534,7 +571,7 @@ var Se = (e) => e.replace(/[\\/]{2,}/g, `/`),
         n instanceof Error ? ((this.data = n.toString()), (this.error = n)) : (this.data = n);
     }
   };
-function ke(e) {
+function Fe(e) {
   return (
     e != null &&
     typeof e.status == `number` &&
@@ -543,12 +580,12 @@ function ke(e) {
     `data` in e
   );
 }
-function Ae(e) {
-  return W(e.map((e) => e.route.path).filter(Boolean)) || `/`;
+function W(e) {
+  return H(e.map((e) => e.route.path).filter(Boolean)) || `/`;
 }
-function je(e, t) {
+function Ie(e, t) {
   let n = new URL(typeof e == `string` || e instanceof URL ? e : e.url),
-    r = typeof t == `string` ? x(t) : t;
+    r = typeof t == `string` ? T(t) : t;
   if (((n.pathname = r.pathname || `/`), r.search)) {
     let e = new URLSearchParams(r.search),
       t = e.getAll(`index`);
@@ -559,30 +596,30 @@ function je(e, t) {
   } else n.search = ``;
   return (n.hash = r.hash || ``), n;
 }
-var G =
+var Le =
   typeof window < `u` && window.document !== void 0 && window.document.createElement !== void 0;
-function K(e, t) {
+function G(e, t) {
   let n = e;
-  if (typeof n != `string` || !l.test(n)) return { absoluteURL: void 0, isExternal: !1, to: n };
+  if (typeof n != `string` || !p.test(n)) return { absoluteURL: void 0, isExternal: !1, to: n };
   let r = n,
     i = !1;
-  if (G)
+  if (Le)
     try {
       let e = new URL(window.location.href),
-        r = u.test(n) ? new URL(d(n, e.protocol)) : new URL(n),
-        a = he(r.pathname, t);
+        r = m.test(n) ? new URL(h(n, e.protocol)) : new URL(n),
+        a = Se(r.pathname, t);
       r.origin === e.origin && a != null ? (n = a + r.search + r.hash) : (i = !0);
     } catch {
-      g(
+      b(
         !1,
         `<Link to="${n}"> contains an invalid URL which will probably break when clicked - please update to a valid URL path.`,
       );
     }
   return { absoluteURL: r, isExternal: i, to: n };
 }
-var Me = Symbol(`Uninstrumented`),
-  Ne = new WeakMap();
-function Pe(e, t) {
+var K = Symbol(`Uninstrumented`),
+  Re = new WeakMap();
+function ze(e, t) {
   let n = {
     lazy: [],
     "lazy.loader": [],
@@ -611,52 +648,52 @@ function Pe(e, t) {
   let r = {};
   if (typeof t.lazy == `function` && n.lazy.length > 0) {
     let e = t.lazy;
-    r.lazy = async (...t) => J(await Y(n.lazy, void 0, () => e(...t), X));
+    r.lazy = async (...t) => q(await J(n.lazy, void 0, () => e(...t), Y));
   }
   if (typeof t.lazy == `object`) {
     let e = t.lazy;
     if (typeof e.middleware == `function` && n[`lazy.middleware`].length > 0) {
       let t = e.middleware;
       r.lazy = Object.assign(r.lazy || {}, {
-        middleware: async (...e) => J(await Y(n[`lazy.middleware`], void 0, () => t(...e), X)),
+        middleware: async (...e) => q(await J(n[`lazy.middleware`], void 0, () => t(...e), Y)),
       });
     }
     if (typeof e.loader == `function` && n[`lazy.loader`].length > 0) {
       let t = e.loader;
       r.lazy = Object.assign(r.lazy || {}, {
-        loader: async (...e) => J(await Y(n[`lazy.loader`], void 0, () => t(...e), X)),
+        loader: async (...e) => q(await J(n[`lazy.loader`], void 0, () => t(...e), Y)),
       });
     }
     if (typeof e.action == `function` && n[`lazy.action`].length > 0) {
       let t = e.action;
       r.lazy = Object.assign(r.lazy || {}, {
-        action: async (...e) => J(await Y(n[`lazy.action`], void 0, () => t(...e), X)),
+        action: async (...e) => q(await J(n[`lazy.action`], void 0, () => t(...e), Y)),
       });
     }
   }
   if (typeof t.loader == `function` && n.loader.length > 0) {
-    let e = Ie(t.loader),
-      i = async (...t) => J(await Y(n.loader, ze(t[0]), () => e(...t), X));
-    e.hydrate === !0 && (i.hydrate = !0), Le(i, e), (r.loader = i);
+    let e = Ve(t.loader),
+      i = async (...t) => q(await J(n.loader, Ge(t[0]), () => e(...t), Y));
+    e.hydrate === !0 && (i.hydrate = !0), He(i, e), (r.loader = i);
   }
   if (typeof t.action == `function` && n.action.length > 0) {
-    let e = Ie(t.action),
-      i = async (...t) => J(await Y(n.action, ze(t[0]), () => e(...t), X));
-    Le(i, e), (r.action = i);
+    let e = Ve(t.action),
+      i = async (...t) => q(await J(n.action, Ge(t[0]), () => e(...t), Y));
+    He(i, e), (r.action = i);
   }
   return (
     t.middleware &&
       t.middleware.length > 0 &&
       n.middleware.length > 0 &&
       (r.middleware = t.middleware.map((e) => {
-        let t = Ie(e),
-          r = async (...e) => J(await Y(n.middleware, ze(e[0]), () => t(...e), X));
-        return Le(r, t), r;
+        let t = Ve(e),
+          r = async (...e) => q(await J(n.middleware, Ge(e[0]), () => t(...e), Y));
+        return He(r, t), r;
       })),
     r
   );
 }
-function Fe(e, t) {
+function Be(e, t) {
   let n = { navigate: [], fetch: [] };
   if (
     (t.forEach((e) =>
@@ -669,21 +706,21 @@ function Fe(e, t) {
     ),
     n.navigate.length > 0)
   ) {
-    let t = Ie(e.navigate),
+    let t = Ve(e.navigate),
       r = async (...r) => {
         let [i, a] = r,
           o,
           s = {
-            to: typeof i == `number` || typeof i == `string` ? i : i ? b(i) : `.`,
-            ...Be(e, a ?? {}),
+            to: typeof i == `number` || typeof i == `string` ? i : i ? w(i) : `.`,
+            ...Ke(e, a ?? {}),
           };
-        return J(
-          await Y(
+        return q(
+          await J(
             n.navigate,
             s,
             async () => {
               if (typeof i == `number`) return await t(...r);
-              let n = q(e, (e) => {
+              let n = Ue(e, (e) => {
                 o = e;
               });
               try {
@@ -692,23 +729,23 @@ function Fe(e, t) {
                 n();
               }
             },
-            (e) => ({ ...X(e), meta: o }),
+            (e) => ({ ...Y(e), meta: o }),
           ),
         );
       };
-    Le(r, t), (e.navigate = r);
+    He(r, t), (e.navigate = r);
   }
   if (n.fetch.length > 0) {
-    let t = Ie(e.fetch),
+    let t = Ve(e.fetch),
       r = async (...r) => {
         let [i, a, o, s] = r,
           c;
-        return J(
-          await Y(
+        return q(
+          await J(
             n.fetch,
-            { href: o ?? `.`, fetcherKey: i, ...Be(e, s ?? {}) },
+            { href: o ?? `.`, fetcherKey: i, ...Ke(e, s ?? {}) },
             async () => {
-              let n = q(e, (e) => {
+              let n = Ue(e, (e) => {
                 c = e;
               });
               try {
@@ -717,46 +754,46 @@ function Fe(e, t) {
                 n();
               }
             },
-            (e) => ({ ...X(e), meta: c }),
+            (e) => ({ ...Y(e), meta: c }),
           ),
         );
       };
-    Le(r, t), (e.fetch = r);
+    He(r, t), (e.fetch = r);
   }
   return e;
 }
-function Ie(e) {
-  return e[Me] ?? e;
+function Ve(e) {
+  return e[K] ?? e;
 }
-function Le(e, t) {
-  e[Me] = t;
+function He(e, t) {
+  e[K] = t;
 }
-function q(e, t) {
+function Ue(e, t) {
   return (
-    Ne.set(e, t),
+    Re.set(e, t),
     () => {
-      Ne.get(e) === t && Ne.delete(e);
+      Re.get(e) === t && Re.delete(e);
     }
   );
 }
-function Re(e) {
-  let t = Ne.get(e);
-  return Ne.delete(e), t;
+function We(e) {
+  let t = Re.get(e);
+  return Re.delete(e), t;
 }
-function J(e) {
+function q(e) {
   if (e.type === `error`) throw e.value;
   return e.value;
 }
-async function Y(e, t, n, r, i = { result: null, innerResult: null }, a = e.length - 1) {
+async function J(e, t, n, r, i = { result: null, innerResult: null }, a = e.length - 1) {
   let o = e[a];
   if (o) {
     let s,
       c = async () => (
         s
           ? console.error(`You cannot call instrumented handlers more than once`)
-          : (s = Y(e, t, n, r, i, a - 1)),
+          : (s = J(e, t, n, r, i, a - 1)),
         await s,
-        h(i.innerResult, `Expected an inner result`),
+        y(i.innerResult, `Expected an inner result`),
         i.innerResult
       );
     try {
@@ -780,37 +817,90 @@ async function Y(e, t, n, r, i = { result: null, innerResult: null }, a = e.leng
     i.result
   );
 }
-function X(e) {
+function Y(e) {
   return e.type === `error` && e.value instanceof Error
     ? { status: `error`, error: e.value }
     : { status: `success`, error: void 0 };
 }
-function ze(e) {
+function Ge(e) {
   let { request: t, context: n, params: r } = e;
-  return { ...e, request: Ve(t), params: { ...r }, context: He(n) };
+  return { ...e, request: qe(t), params: { ...r }, context: Je(n) };
 }
-function Be(e, t) {
+function Ke(e, t) {
   return {
-    currentUrl: b(e.state.location),
+    currentUrl: w(e.state.location),
     ...(`formMethod` in t ? { formMethod: t.formMethod } : {}),
     ...(`formEncType` in t ? { formEncType: t.formEncType } : {}),
     ...(`formData` in t ? { formData: t.formData } : {}),
     ...(`body` in t ? { body: t.body } : {}),
   };
 }
-function Ve(e) {
+function qe(e) {
   return { method: e.method, url: e.url, headers: { get: (...t) => e.headers.get(...t) } };
 }
-function He(e) {
+function Je(e) {
   return { get: (t) => e.get(t) };
 }
-var Ue = [`POST`, `PUT`, `PATCH`, `DELETE`],
-  We = new Set(Ue),
-  Ge = [`GET`, ...Ue],
-  Ke = new Set(Ge),
-  qe = new Set([301, 302, 303, 307, 308]),
-  Je = new Set([307, 308]),
-  Ye = {
+var Ye = class {
+    #e = [];
+    #t = [];
+    #n;
+    #r = 0;
+    constructor(e) {
+      this.#n = e;
+    }
+    update(e) {
+      (this.#e = e),
+        (this.#t = I(e)),
+        (this.#r = this.#t.reduce((e, t) => e + t.routesMeta.length, 0));
+    }
+    get matchCost() {
+      return this.#r;
+    }
+    match(e, t = !1) {
+      return F(this.#e, e, this.#n, t, this.#t);
+    }
+  },
+  Xe = new URL(`http://localhost`);
+function Ze(e) {
+  if (e.createURL) return e.createURL(`/`);
+  try {
+    return new URL(e.createHref(`/`), Xe);
+  } catch {
+    return Xe;
+  }
+}
+function Qe(e, t) {
+  return (
+    e.origin === t.origin &&
+    (e.origin !== `null` || (e.protocol === t.protocol && e.host === t.host))
+  );
+}
+function $e(e, t) {
+  if (e.startsWith(`//`)) return !0;
+  let n = t.protocol.toLowerCase();
+  return e.toLowerCase().startsWith(n) ? t.host === `` || e.slice(n.length).startsWith(`//`) : !1;
+}
+function et(e, t, n, r) {
+  let i = null;
+  try {
+    i = e == null ? null : new URL(e, n);
+  } catch {}
+  let a = new URL(t, n),
+    o = i != null && !Qe(i, n),
+    s = !Qe(a, n);
+  if (r === `reject`) {
+    if (o || s) throw Error(`External navigation is not allowed`);
+  } else if (s && (i == null || !$e(e, i) || !Qe(i, a)))
+    throw Error(`External navigation is not allowed`);
+}
+var tt = [`POST`, `PUT`, `PATCH`, `DELETE`],
+  nt = new Set(tt),
+  rt = [`GET`, ...tt],
+  it = new Set(rt),
+  at = new Set([301, 302, 303, 307, 308]),
+  ot = new Set([307, 308]),
+  st = {
     state: `idle`,
     location: void 0,
     matches: void 0,
@@ -822,7 +912,7 @@ var Ue = [`POST`, `PUT`, `PATCH`, `DELETE`],
     json: void 0,
     text: void 0,
   },
-  Xe = {
+  ct = {
     state: `idle`,
     data: void 0,
     formMethod: void 0,
@@ -832,107 +922,109 @@ var Ue = [`POST`, `PUT`, `PATCH`, `DELETE`],
     json: void 0,
     text: void 0,
   },
-  Ze = { state: `unblocked`, proceed: void 0, reset: void 0, location: void 0 },
-  Qe = `remix-router-transitions`,
-  $e = Symbol(`ResetLoaderData`),
-  et = class {
+  lt = { state: `unblocked`, proceed: void 0, reset: void 0, location: void 0 },
+  ut = `remix-router-transitions`,
+  dt = Symbol(`ResetLoaderData`);
+function ft(e, t) {
+  return e.unstable_routePatternMatching
+    ? (y(
+        void 0,
+        `You must call unstable_preloadRoutePattern() from "react-router/route-pattern" before enabling future.unstable_routePatternMatching.`,
+      ),
+      new (void 0)(t))
+    : new Ye(t);
+}
+var pt = class {
     #e;
     #t;
     #n;
-    #r;
-    constructor(e) {
-      (this.#e = e), (this.#t = I(e));
+    constructor(e, t) {
+      (this.#e = e), (this.#n = t), this.#n.update(e);
     }
     get stableRoutes() {
       return this.#e;
     }
     get activeRoutes() {
-      return this.#n ?? this.#e;
-    }
-    get branches() {
-      return this.#r ?? this.#t;
+      return this.#t ?? this.#e;
     }
     get hasHMRRoutes() {
-      return this.#n != null;
+      return this.#t != null;
     }
     setRoutes(e) {
-      (this.#e = e), (this.#t = I(e));
+      (this.#e = e), this.#t || this.#n.update(e);
     }
     setHmrRoutes(e) {
-      (this.#n = e), (this.#r = I(e));
+      (this.#t = e), this.#n.update(e);
     }
     commitHmrRoutes() {
-      this.#n && ((this.#e = this.#n), (this.#t = this.#r), (this.#n = void 0), (this.#r = void 0));
+      this.#t && ((this.#e = this.#t), (this.#t = void 0), this.#n.update(this.#e));
     }
-  };
-function tt(e) {
+  },
+  mt = new WeakMap();
+function ht(e) {
   let t = e.window ? e.window : typeof window < `u` ? window : void 0,
     n = t !== void 0 && t.document !== void 0 && t.document.createElement !== void 0;
-  h(e.routes.length > 0, `You must provide a non-empty routes array to createRouter`);
+  y(e.routes.length > 0, `You must provide a non-empty routes array to createRouter`);
   let r = e.hydrationRouteProperties || [],
     i = e.mapRouteProperties,
     a = i || (() => ({}));
   if (e.instrumentations) {
     let t = e.instrumentations;
-    a = (e) => ({ ...i?.(e), ...Pe(t.map((e) => e.route).filter(Boolean), e) });
+    a = (e) => ({ ...i?.(e), ...ze(t.map((e) => e.route).filter(Boolean), e) });
   }
-  let o = {},
-    s = new et(M(e.routes, a, void 0, o)),
-    c = e.basename || `/`;
-  c.startsWith(`/`) || (c = `/${c}`);
-  let l = e.dataStrategy || vt,
-    u = { ...e.future },
-    d = null,
-    f = new Set(),
-    p = null,
-    m = null,
+  let o = { ...e.future },
+    s = e.basename || `/`;
+  s.startsWith(`/`) || (s = `/${s}`);
+  let c = ft(o, s),
+    l = {},
+    u = new pt(re(e.routes, a, void 0, l), c),
+    d = e.dataStrategy || Mt,
+    f = null,
+    p = new Set(),
+    h = null,
+    g = null,
     _ = null,
-    v = null,
-    b = e.hydrationData != null,
-    S = F(s.activeRoutes, e.history.location, c, !1, s.branches),
-    w = !1,
+    v = e.hydrationData != null,
+    x = c.match(e.history.location),
+    S = !1,
     E = null,
     D,
-    O;
-  if (S == null && !e.patchRoutesOnNavigation) {
-    let t = Z(404, { pathname: e.history.location.pathname }),
-      { matches: n, route: r } = Vt(s.activeRoutes);
-    (D = !0), (O = !D), (S = n), (E = { [r.id]: t });
+    k;
+  if (x == null && !e.patchRoutesOnNavigation) {
+    let t = X(404, { pathname: e.history.location.pathname }),
+      { matches: n, route: r } = tn(u.activeRoutes);
+    (D = !0), (k = !D), (x = n), (E = { [r.id]: t });
   } else if (
-    (S &&
-      !e.hydrationData &&
-      Qe(S, s.activeRoutes, e.history.location.pathname).active &&
-      (S = null),
-    !S)
+    (x && !e.hydrationData && nt(x, e.history.location.pathname).active && (x = null), !x)
   ) {
-    (D = !1), (O = !D), (S = []);
-    let t = Qe(null, s.activeRoutes, e.history.location.pathname);
-    t.active && t.matches && ((w = !0), (S = t.matches));
-  } else if (S.some((e) => e.route.lazy)) (D = !1), (O = !D);
-  else if (!S.some((e) => ot(e.route))) (D = !0), (O = !D);
+    (D = !1), (k = !D), (x = []);
+    let t = nt(null, e.history.location.pathname);
+    t.active && t.matches && ((S = !0), (x = t.matches));
+  } else if (x.some((e) => e.route.lazy)) (D = !1), (k = !D);
+  else if (!x.some((e) => bt(e.route))) (D = !0), (k = !D);
   else {
     let t = e.hydrationData ? e.hydrationData.loaderData : null,
       n = e.hydrationData ? e.hydrationData.errors : null,
-      r = S;
+      r = x;
     if (n) {
-      let e = S.findIndex((e) => n[e.route.id] !== void 0);
+      let e = x.findIndex((e) => n[e.route.id] !== void 0);
       r = r.slice(0, e + 1);
     }
-    (O = !1),
+    (k = !1),
       (D = !0),
       r.forEach((e) => {
-        let r = st(e.route, t, n);
-        (O ||= r.renderFallback), (D &&= !r.shouldLoad);
+        let r = xt(e.route, t, n);
+        (k ||= r.renderFallback), (D &&= !r.shouldLoad);
       });
   }
-  let k,
-    A = {
+  let A,
+    j = {
       historyAction: e.history.action,
       location: e.history.location,
-      matches: S,
+      matches: x,
       initialized: D,
-      renderFallback: O,
-      navigation: Ye,
+      renderFallback: k,
+      navigation: st,
       restoreScrollPosition: e.hydrationData == null && null,
       preventScrollReset: !1,
       revalidation: `idle`,
@@ -942,121 +1034,122 @@ function tt(e) {
       fetchers: new Map(),
       blockers: new Map(),
     },
-    j = `POP`,
-    N = null,
-    P = !1,
-    I,
-    L = !1,
-    te = new Map(),
-    ne = null,
-    re = !1,
+    M = `POP`,
+    ne = 0,
+    N,
+    P = null,
     ie = !1,
-    ae = new Set(),
+    F,
+    I = !1,
+    oe = new Map(),
+    se = null,
+    ce = !1,
+    le = !1,
+    ue = new Set(),
+    L = new Map(),
+    de = 0,
+    fe = -1,
     R = new Map(),
-    oe = 0,
-    se = -1,
-    ce = new Map(),
-    le = new Set(),
-    ue = new Map(),
-    z = new Map(),
-    B = new Set(),
-    V = new Map(),
-    de,
-    fe = null;
-  function pe() {
+    pe = new Set(),
+    me = new Map(),
+    he = new Map(),
+    z = new Set(),
+    ge = new Map(),
+    _e,
+    ve = null;
+  function ye() {
     if (
-      ((d = e.history.listen(({ action: t, location: n, delta: r }) => {
-        if (de) {
-          de(), (de = void 0);
+      ((f = e.history.listen(({ action: t, location: n, delta: r }) => {
+        if (_e) {
+          _e(), (_e = void 0);
           return;
         }
-        g(
-          V.size === 0 || r != null,
+        b(
+          ge.size === 0 || r != null,
           "You are trying to use a blocker on a POP navigation to a location that was not created by @remix-run/router. This will fail silently in production. This can happen if you are navigating outside the router via `window.history.pushState`/`window.location.hash` instead of using router navigation APIs.  This can also happen if you are using createHashRouter and the user manually changes the URL.",
         );
-        let i = He({ currentLocation: A.location, nextLocation: n, historyAction: t });
+        let i = Ye({ currentLocation: j.location, nextLocation: n, historyAction: t });
         if (i && r != null) {
           let t = new Promise((e) => {
-            de = e;
+            _e = e;
           });
           e.history.go(r * -1),
-            Ve(i, {
+            Je(i, {
               state: `blocked`,
               location: n,
               proceed() {
-                Ve(i, { state: `proceeding`, proceed: void 0, reset: void 0, location: n }),
+                Je(i, { state: `proceeding`, proceed: void 0, reset: void 0, location: n }),
                   t.then(() => e.history.go(r));
               },
               reset() {
-                let e = new Map(A.blockers);
-                e.set(i, Ze), H({ blockers: e });
+                let e = new Map(j.blockers);
+                e.set(i, lt), B({ blockers: e });
               },
             }),
-            N?.resolve(),
-            (N = null);
-        } else return U(t, n);
+            P?.resolve(),
+            (P = null);
+        } else return o.unstable_customRouteDiscovery && (ne += r || 0), V(t, n);
       })),
       n)
     ) {
-      dn(t, te);
-      let e = () => fn(t, te);
-      t.addEventListener(`pagehide`, e), (ne = () => t.removeEventListener(`pagehide`, e));
+      wn(t, oe);
+      let e = () => Tn(t, oe);
+      t.addEventListener(`pagehide`, e), (se = () => t.removeEventListener(`pagehide`, e));
     }
-    return A.initialized || U(`POP`, A.location, { initialHydration: !0 }), k;
+    return j.initialized || V(`POP`, j.location, { initialHydration: !0 }), A;
   }
-  function me() {
-    d && d(),
-      ne && ne(),
-      f.clear(),
-      I && I.abort(),
-      A.fetchers.forEach((e, t) => Ie(A.fetchers, t)),
-      A.blockers.forEach((e, t) => Be(t));
+  function be() {
+    f && f(),
+      se && se(),
+      p.clear(),
+      F && F.abort(),
+      j.fetchers.forEach((e, t) => He(j.fetchers, t)),
+      j.blockers.forEach((e, t) => qe(t));
   }
-  function ge(e) {
-    if ((f.add(e), p)) {
-      let { newErrors: t } = p;
-      (p = null),
-        e(A, { deletedFetchers: [], newErrors: t, viewTransitionOpts: void 0, flushSync: !1 });
-    }
-    return () => f.delete(e);
+  function xe(e) {
+    return p.add(e), () => p.delete(e);
   }
-  function H(e, t = {}) {
-    (e.matches &&= e.matches.map((e) => {
-      let t = o[e.route.id],
-        n = e.route;
-      return n.element !== t.element ||
-        n.errorElement !== t.errorElement ||
-        n.hydrateFallbackElement !== t.hydrateFallbackElement
-        ? { ...e, route: t }
-        : e;
-    })),
-      (A = { ...A, ...e });
-    let n = [],
-      r = [];
-    A.fetchers.forEach((e, t) => {
-      e.state === `idle` && (B.has(t) ? n.push(t) : r.push(t));
+  function B(e, t = {}) {
+    let n = e.errors ?? null,
+      r = n ? mt.get(n) : void 0;
+    r !== void 0 && (n = r),
+      (e.errors !== void 0 || e.initialized) &&
+        (j.errors && mt.delete(j.errors), e.errors && mt.set(e.errors, n)),
+      (e.matches &&= e.matches.map((e) => {
+        let t = l[e.route.id],
+          n = e.route;
+        return n.element !== t.element ||
+          n.errorElement !== t.errorElement ||
+          n.hydrateFallbackElement !== t.hydrateFallbackElement
+          ? { ...e, route: t }
+          : e;
+      })),
+      (j = { ...j, ...e });
+    let i = [],
+      a = [];
+    j.fetchers.forEach((e, t) => {
+      e.state === `idle` && (z.has(t) ? i.push(t) : a.push(t));
     }),
-      B.forEach((e) => {
-        !A.fetchers.has(e) && !R.has(e) && n.push(e);
+      z.forEach((e) => {
+        !j.fetchers.has(e) && !L.has(e) && i.push(e);
       }),
-      f.size === 0 && (p = { newErrors: e.errors ?? null }),
-      [...f].forEach((r) =>
-        r(A, {
-          deletedFetchers: n,
-          newErrors: e.errors ?? null,
+      [...p].forEach((e) =>
+        e(j, {
+          deletedFetchers: i,
+          newErrors: n,
           viewTransitionOpts: t.viewTransitionOpts,
           flushSync: t.flushSync === !0,
         }),
       ),
-      n.forEach((e) => Ie(A.fetchers, e)),
-      r.forEach((e) => A.fetchers.delete(e));
+      i.forEach((e) => He(j.fetchers, e)),
+      a.forEach((e) => j.fetchers.delete(e));
   }
-  function ve(t, n, { flushSync: r } = {}) {
+  function we(t, n, { flushSync: r } = {}) {
     let i =
-        A.actionData != null &&
-        A.navigation.formMethod != null &&
-        $(A.navigation.formMethod) &&
-        A.navigation.state === `loading` &&
+        j.actionData != null &&
+        j.navigation.formMethod != null &&
+        Q(j.navigation.formMethod) &&
+        j.navigation.state === `loading` &&
         t.state?._isRedirect !== !0,
       a;
     a = n.actionData
@@ -1064,771 +1157,854 @@ function tt(e) {
         ? n.actionData
         : null
       : i
-        ? A.actionData
+        ? j.actionData
         : null;
-    let o = n.loaderData ? Rt(A.loaderData, n.loaderData, n.matches || [], n.errors) : A.loaderData,
-      c = A.blockers;
-    c.size > 0 && !re && ((c = new Map(c)), c.forEach((e, t) => c.set(t, Ze)));
-    let l = !re && qe(t, n.matches || A.matches),
-      u =
-        P === !0 ||
-        (A.navigation.formMethod != null &&
-          $(A.navigation.formMethod) &&
+    let o = n.loaderData ? Qt(j.loaderData, n.loaderData, n.matches || [], n.errors) : j.loaderData,
+      s = j.blockers;
+    s.size > 0 && !ce && ((s = new Map(s)), s.forEach((e, t) => s.set(t, lt)));
+    let c = !ce && tt(t, n.matches || j.matches),
+      l =
+        ie === !0 ||
+        (j.navigation.formMethod != null &&
+          Q(j.navigation.formMethod) &&
           t.state?._isRedirect !== !0);
-    s.commitHmrRoutes(),
-      re ||
-        j === `POP` ||
-        (j === `PUSH`
+    u.commitHmrRoutes(),
+      ce ||
+        M === `POP` ||
+        (M === `PUSH`
           ? e.history.push(t, t.state)
-          : j === `REPLACE` && e.history.replace(t, t.state));
+          : M === `REPLACE` && e.history.replace(t, t.state));
     let d;
-    if (j === `POP`) {
-      let e = te.get(A.location.pathname);
+    if (M === `POP` && !ce && t !== j.location) {
+      let e = oe.get(j.location.pathname);
       e && e.has(t.pathname)
-        ? (d = { currentLocation: A.location, nextLocation: t })
-        : te.has(t.pathname) && (d = { currentLocation: t, nextLocation: A.location });
-    } else if (L) {
-      let e = te.get(A.location.pathname);
-      e ? e.add(t.pathname) : ((e = new Set([t.pathname])), te.set(A.location.pathname, e)),
-        (d = { currentLocation: A.location, nextLocation: t });
+        ? (d = { currentLocation: j.location, nextLocation: t })
+        : oe.has(t.pathname) && (d = { currentLocation: t, nextLocation: j.location });
+    } else if (I) {
+      let e = oe.get(j.location.pathname);
+      e ? e.add(t.pathname) : ((e = new Set([t.pathname])), oe.set(j.location.pathname, e)),
+        (d = { currentLocation: j.location, nextLocation: t });
     }
-    H(
+    B(
       {
         ...n,
         actionData: a,
         loaderData: o,
-        historyAction: j,
+        historyAction: M,
         location: t,
         initialized: !0,
         renderFallback: !1,
-        navigation: Ye,
+        navigation: st,
         revalidation: `idle`,
-        restoreScrollPosition: l,
-        preventScrollReset: u,
-        blockers: c,
+        restoreScrollPosition: c,
+        preventScrollReset: l,
+        blockers: s,
       },
       { viewTransitionOpts: d, flushSync: r === !0 },
     ),
-      (j = `POP`),
-      (P = !1),
-      (L = !1),
-      (re = !1),
-      (ie = !1),
-      N?.resolve(),
-      (N = null),
-      fe?.resolve(),
-      (fe = null);
+      Te(),
+      P?.resolve(),
+      (P = null),
+      ve?.resolve(),
+      (ve = null);
   }
-  async function ye(t, n) {
-    if ((N?.resolve(), (N = null), typeof t == `number`)) {
-      N ||= pn();
-      let n = N.promise;
+  function Te() {
+    (ne = 0), (M = `POP`), (ie = !1), (I = !1), (ce = !1), (le = R.size > 0);
+  }
+  async function Ee(t, n) {
+    if ((N && (await N), P?.resolve(), (P = null), typeof t == `number`)) {
+      P ||= En();
+      let n = P.promise;
       return e.history.go(t), n;
     }
-    let r = Re(k),
+    let r = We(A),
       {
         path: i,
         submission: a,
         error: o,
-      } = it(!1, rt(A.location, A.matches, c, t, n?.fromRouteId, n?.relative), n),
-      s;
-    n?.mask &&
-      (s = {
-        pathname: ``,
-        search: ``,
-        hash: ``,
-        ...(typeof n.mask == `string` ? x(n.mask) : { ...A.location.mask, ...n.mask }),
-      });
-    let l = A.location,
-      u = y(l, i, n && n.state, void 0, s);
-    u = { ...u, ...e.history.encodeLocation(u) };
+      } = vt(!1, _t(j.location, j.matches, s, t, n?.fromRouteId, n?.relative), n),
+      c;
+    if (n?.mask) {
+      let t = typeof n.mask == `string` ? T(n.mask) : { ...j.location.mask, ...n.mask };
+      if (
+        ((c = { pathname: t.pathname ?? ``, search: t.search ?? ``, hash: t.hash ?? `` }),
+        m.test(c.pathname))
+      )
+        throw Error(`External navigation is not allowed`);
+      c.pathname.startsWith(`\\`) && (c.pathname = c.pathname.replace(/^\\+/, `/`)),
+        et(
+          typeof n.mask == `string` ? n.mask : w(n.mask),
+          w(c),
+          e.history.createURL(`/`),
+          `reject`,
+        );
+    }
+    let l = j.location,
+      u = C(l, i, n && n.state, void 0, c);
+    (u = { ...u, ...e.history.encodeLocation(u) }),
+      et(
+        t == null ? e.history.createHref(j.location) : typeof t == `string` ? t : w(t),
+        e.history.createHref(u.mask || u),
+        e.history.createURL(`/`),
+        `reject`,
+      );
     let d = n && n.replace != null ? n.replace : void 0,
-      f = `PUSH`;
+      f = `PUSH`,
+      p = j.location.pathname + j.location.search;
     d === !0
       ? (f = `REPLACE`)
       : d === !1 ||
         (a != null &&
-          $(a.formMethod) &&
-          a.formAction === A.location.pathname + A.location.search &&
+          Q(a.formMethod) &&
+          (a.formAction === p || u.pathname + u.search === p) &&
           (f = `REPLACE`));
-    let p = n && `preventScrollReset` in n ? n.preventScrollReset === !0 : void 0,
-      m = (n && n.flushSync) === !0,
-      h = He({ currentLocation: l, nextLocation: u, historyAction: f });
-    h
-      ? Ve(h, {
+    let h = n && `preventScrollReset` in n ? n.preventScrollReset === !0 : void 0,
+      g = (n && n.flushSync) === !0,
+      _ = Ye({ currentLocation: l, nextLocation: u, historyAction: f });
+    _
+      ? Je(_, {
           state: `blocked`,
           location: u,
           proceed() {
-            Ve(h, { state: `proceeding`, proceed: void 0, reset: void 0, location: u }), ye(t, n);
+            Je(_, { state: `proceeding`, proceed: void 0, reset: void 0, location: u }), Ee(t, n);
           },
           reset() {
-            let e = new Map(A.blockers);
-            e.set(h, Ze), H({ blockers: e });
+            let e = new Map(j.blockers);
+            e.set(_, lt), B({ blockers: e });
           },
         })
-      : await U(f, u, {
+      : await V(f, u, {
           submission: a,
           pendingError: o,
-          preventScrollReset: p,
+          preventScrollReset: h,
           replace: n && n.replace,
           enableViewTransition: n && n.viewTransition,
-          flushSync: m,
+          flushSync: g,
           callSiteDefaultShouldRevalidate: n && n.defaultShouldRevalidate,
           instrumentationNavigateMetaReceiver: r,
         });
   }
-  function be() {
-    (fe ||= pn()), je(), H({ revalidation: `loading` });
-    let e = fe.promise;
-    return A.navigation.state === `submitting`
+  function De() {
+    if (N) return N.then(De);
+    (ve ||= En()), Le(), B({ revalidation: `loading` });
+    let e = ve.promise;
+    return j.navigation.state === `submitting`
       ? e
-      : A.navigation.state === `idle`
-        ? (U(A.historyAction, A.location, { startUninterruptedRevalidation: !0 }), e)
-        : (U(j || A.historyAction, A.navigation.location, {
-            overrideNavigation: A.navigation,
-            enableViewTransition: L === !0,
+      : j.navigation.state === `idle`
+        ? (V(j.historyAction, j.location, {
+            startUninterruptedRevalidation: !0,
+            dataStrategyInitiator: `revalidation`,
+          }),
+          e)
+        : (V(M || j.historyAction, j.navigation.location, {
+            overrideNavigation: j.navigation,
+            dataStrategyInitiator: `revalidation`,
+            enableViewTransition: I === !0,
           }),
           e);
   }
-  async function U(t, n, r) {
-    I && I.abort(),
-      (I = null),
-      (j = t),
-      (re = (r && r.startUninterruptedRevalidation) === !0),
-      Ke(A.location, A.matches),
-      (P = (r && r.preventScrollReset) === !0),
-      (L = (r && r.enableViewTransition) === !0);
-    let i = s.activeRoutes,
-      a =
-        r?.initialHydration && A.matches && A.matches.length > 0 && !w
-          ? A.matches
-          : F(i, n, c, !1, s.branches),
-      o = (r && r.flushSync) === !0;
+  async function V(t, n, r) {
+    N && (await N),
+      F && F.abort(),
+      (F = null),
+      (M = t),
+      (ce = (r && r.startUninterruptedRevalidation) === !0),
+      $e(j.location, j.matches),
+      (ie = (r && r.preventScrollReset) === !0),
+      (I = (r && r.enableViewTransition) === !0);
+    let i = r?.initialHydration && j.matches && j.matches.length > 0 && !S ? j.matches : c.match(n),
+      a = (r && r.flushSync) === !0;
     if (
-      a &&
-      A.initialized &&
-      !ie &&
-      Wt(A.location, n) &&
-      !(r && r.submission && $(r.submission.formMethod))
+      i &&
+      j.initialized &&
+      !le &&
+      an(j.location, n) &&
+      !(r && r.submission && Q(r.submission.formMethod))
     ) {
-      ve(n, { matches: a }, { flushSync: o });
+      we(n, { matches: i }, { flushSync: a });
       return;
     }
-    let l = Qe(a, i, n.pathname);
-    if ((l.active && l.matches && (a = l.matches), r?.instrumentationNavigateMetaReceiver)) {
-      let t = rn(e.history, n, a);
+    let o = nt(i, n.pathname);
+    if ((o.active && o.matches && (i = o.matches), r?.instrumentationNavigateMetaReceiver)) {
+      let t = vn(e.history, n, i);
       r.instrumentationNavigateMetaReceiver(t);
     }
-    if (!a) {
-      let { error: e, notFoundMatches: t, route: r } = Ue(n.pathname);
-      ve(n, { matches: t, loaderData: {}, errors: { [r.id]: e } }, { flushSync: o });
+    if (!i) {
+      let { error: e, notFoundMatches: t, route: r } = Xe(n.pathname);
+      we(n, { matches: t, loaderData: {}, errors: { [r.id]: e } }, { flushSync: a });
       return;
     }
-    let u =
+    let s =
       r && r.overrideNavigation
-        ? { ...r.overrideNavigation, matches: a, historyAction: t }
+        ? { ...r.overrideNavigation, matches: i, historyAction: t }
         : void 0;
-    I = new AbortController();
-    let d = Nt(e.history, n, I.signal, r && r.submission),
-      f = e.getContext ? await e.getContext() : new T(),
-      p;
-    if (r && r.pendingError) p = [Bt(a).route.id, { type: `error`, error: r.pendingError }];
-    else if (r && r.submission && $(r.submission.formMethod)) {
-      let i = await xe(d, n, r.submission, a, t, f, l.active, r && r.initialHydration === !0, {
+    F = new AbortController();
+    let l = qt(e.history, n, F.signal, r && r.submission),
+      u = r?.initialHydration ? `initialization` : (r?.dataStrategyInitiator ?? `navigation`),
+      d = e.getContext ? await e.getContext() : new te(),
+      f;
+    if (r && r.pendingError) f = [en(i).route.id, { type: `error`, error: r.pendingError }];
+    else if (r && r.submission && Q(r.submission.formMethod)) {
+      let c = await ke(l, u, n, r.submission, i, t, d, o.active, r && r.initialHydration === !0, {
         replace: r.replace,
-        flushSync: o,
+        flushSync: a,
       });
-      if (i.shortCircuited) return;
-      if (i.pendingActionResult) {
-        let [e, t] = i.pendingActionResult;
-        if (Q(t) && ke(t.error) && t.error.status === 404) {
-          (I = null), ve(n, { matches: i.matches, loaderData: {}, errors: { [e]: t.error } });
+      if (c.shortCircuited) return;
+      if (c.pendingActionResult) {
+        let [e, t] = c.pendingActionResult;
+        if (Z(t) && Fe(t.error) && t.error.status === 404) {
+          (F = null), we(n, { matches: c.matches, loaderData: {}, errors: { [e]: t.error } });
           return;
         }
       }
-      (a = i.matches || a),
-        (p = i.pendingActionResult),
-        (u = on(n, a, t, r.submission)),
-        (o = !1),
-        (l.active = !1),
-        (d = Nt(e.history, d.url, d.signal));
+      (i = c.matches || i),
+        (f = c.pendingActionResult),
+        (s = bn(n, i, t, r.submission)),
+        (a = !1),
+        (o.active = !1),
+        (l = qt(e.history, l.url, l.signal));
     }
     let {
-      shortCircuited: m,
-      matches: h,
-      loaderData: g,
-      errors: _,
-      workingFetchers: v,
-    } = await Se(
-      d,
-      n,
-      a,
-      t,
-      f,
-      l.active,
+      shortCircuited: p,
+      matches: m,
+      loaderData: h,
+      errors: g,
+      workingFetchers: _,
+    } = await H(
+      l,
       u,
+      n,
+      i,
+      t,
+      d,
+      o.active,
+      s,
       r && r.submission,
       r && r.fetcherSubmission,
       r && r.replace,
       r && r.initialHydration === !0,
-      o,
-      p,
+      a,
+      f,
       r && r.callSiteDefaultShouldRevalidate,
     );
-    m ||
-      ((I = null),
-      ve(n, {
-        matches: h || a,
-        ...zt(p),
-        loaderData: g,
-        errors: _,
-        ...(v ? { fetchers: v } : {}),
+    p ||
+      ((F = null),
+      we(n, {
+        matches: m || i,
+        ...$t(f),
+        loaderData: h,
+        errors: g,
+        ...(_ ? { fetchers: _ } : {}),
       }));
   }
-  async function xe(t, n, i, l, u, d, f, p, m = {}) {
-    if ((je(), H({ navigation: sn(n, l, u, i) }, { flushSync: m.flushSync === !0 }), f)) {
-      let e = await $e(l, n.pathname, t.signal);
-      if (e.type === `aborted`) return { shortCircuited: !0 };
+  function Oe() {
+    let t = En();
+    N = t.promise;
+    let n = ne,
+      r = P;
+    (P = null), F?.abort(), (F = null), Te(), ve?.resolve(), (ve = null);
+    let i = new Map(j.blockers);
+    i.forEach((e, t) => {
+      e.state === `proceeding` && i.set(t, lt);
+    });
+    let a = new Map(j.fetchers),
+      o = Y(a);
+    a.forEach((e, t) => {
+      e.state === `loading` && !L.has(t) && (a.set(t, $(e.data)), (o = !0));
+    }),
+      ue.clear(),
+      B({ navigation: st, revalidation: `idle`, blockers: i, ...(o ? { fetchers: a } : {}) });
+    function s() {
+      (N = void 0), r?.resolve(), t.resolve();
+    }
+    return n ? ((_e = s), e.history.go(-n)) : s(), t.promise;
+  }
+  async function ke(t, n, i, c, d, f, p, m, h, g = {}) {
+    if (
+      (o.unstable_customRouteDiscovery || Le(),
+      B({ navigation: xn(i, d, f, c) }, { flushSync: g.flushSync === !0 }),
+      m)
+    ) {
+      let e = await rt(d, i.pathname, t.signal);
+      if ((o.unstable_customRouteDiscovery && t.signal.aborted) || e.type === `aborted`)
+        return { shortCircuited: !0 };
+      if (e.type === `cancelled`) return await Oe(), { shortCircuited: !0 };
       if (e.type === `error`) {
         if (e.partialMatches.length === 0) {
-          let { matches: t, route: n } = Vt(s.activeRoutes);
+          let { matches: t, route: n } = tn(u.activeRoutes);
           return { matches: t, pendingActionResult: [n.id, { type: `error`, error: e.error }] };
         }
-        let t = Bt(e.partialMatches).route.id;
+        let t = en(e.partialMatches).route.id;
         return {
           matches: e.partialMatches,
           pendingActionResult: [t, { type: `error`, error: e.error }],
         };
       }
-      if (e.matches) l = e.matches;
+      if (e.matches) d = e.matches;
       else {
-        let { notFoundMatches: e, error: t, route: r } = Ue(n.pathname);
-        return { matches: e, pendingActionResult: [r.id, { type: `error`, error: t }] };
+        let { notFoundMatches: e, error: t, route: n } = Xe(i.pathname);
+        return { matches: e, pendingActionResult: [n.id, { type: `error`, error: t }] };
       }
     }
-    let h,
-      g = nn(l, n);
-    if (!g.route.action && !g.route.lazy)
-      h = {
+    o.unstable_customRouteDiscovery && Le();
+    let _,
+      v = _n(d, i);
+    if (!v.route.action && !v.route.lazy)
+      _ = {
         type: `error`,
-        error: Z(405, { method: t.method, pathname: n.pathname, routeId: g.route.id }),
+        error: X(405, { method: t.method, pathname: i.pathname, routeId: v.route.id }),
       };
     else {
-      let e = await Oe(t, n, wt(a, o, t, n, l, g, p ? [] : r, d), d, null);
-      if (((h = e[g.route.id]), !h)) {
-        for (let t of l)
+      let e = await W(t, i, Rt(a, l, t, i, d, v, h ? [] : r, p), p, null, n, f);
+      if (((_ = e[v.route.id]), !_)) {
+        for (let t of d)
           if (e[t.route.id]) {
-            h = e[t.route.id];
+            _ = e[t.route.id];
             break;
           }
       }
       if (t.signal.aborted) return { shortCircuited: !0 };
     }
-    if (Yt(h)) {
-      let n;
+    if (un(_)) {
+      let r;
       return (
-        (n =
-          m && m.replace != null
-            ? m.replace
-            : Mt(h.response.headers.get(`Location`), new URL(t.url), c, e.history) ===
-              A.location.pathname + A.location.search),
-        await De(t, h, !0, { submission: i, replace: n }),
+        (r =
+          g && g.replace != null
+            ? g.replace
+            : Kt(_.response.headers.get(`Location`), new URL(t.url), s, e.history) ===
+              j.location.pathname + j.location.search),
+        await U(t, _, !0, n, { submission: c, replace: r }),
         { shortCircuited: !0 }
       );
     }
-    if (Q(h)) {
-      let e = Bt(l, g.route.id);
+    if (Z(_)) {
+      let e = en(d, v.route.id);
       return (
-        (m && m.replace) !== !0 && (j = `PUSH`),
-        { matches: l, pendingActionResult: [e.route.id, h, g.route.id] }
+        (g && g.replace) !== !0 && (M = `PUSH`),
+        { matches: d, pendingActionResult: [e.route.id, _, v.route.id] }
       );
     }
-    return { matches: l, pendingActionResult: [g.route.id, h] };
+    return { matches: d, pendingActionResult: [v.route.id, _] };
   }
-  async function Se(t, n, i, l, u, d, f, p, m, h, g, _, v, y) {
-    let b = f || on(n, i, l, p),
-      x = p || m || an(b),
-      S = !re && !g;
-    if (d) {
-      if (S) {
-        let e = W(v);
-        H({ navigation: b, ...(e === void 0 ? {} : { actionData: e }) }, { flushSync: _ });
+  async function H(t, n, i, s, d, f, p, m, h, g, _, v, y, b, x) {
+    let S = m || bn(i, s, d, h),
+      C = h || g || yn(S),
+      w = !ce && !v;
+    if (p) {
+      if (w) {
+        let e = Ae(b);
+        B({ navigation: S, ...(e === void 0 ? {} : { actionData: e }) }, { flushSync: y });
       }
-      let e = await $e(i, n.pathname, t.signal);
-      if (e.type === `aborted`) return { shortCircuited: !0 };
+      let e = await rt(s, i.pathname, t.signal);
+      if ((o.unstable_customRouteDiscovery && t.signal.aborted) || e.type === `aborted`)
+        return { shortCircuited: !0 };
+      if (e.type === `cancelled`) return await Oe(), { shortCircuited: !0 };
       if (e.type === `error`) {
         if (e.partialMatches.length === 0) {
-          let { matches: t, route: n } = Vt(s.activeRoutes);
+          let { matches: t, route: n } = tn(u.activeRoutes);
           return { matches: t, loaderData: {}, errors: { [n.id]: e.error } };
         }
-        let t = Bt(e.partialMatches).route.id;
+        let t = en(e.partialMatches).route.id;
         return { matches: e.partialMatches, loaderData: {}, errors: { [t]: e.error } };
       }
-      if (e.matches) i = e.matches;
+      if (e.matches) (s = e.matches), v && !t.signal.aborted && B({ matches: s });
       else {
-        let { error: e, notFoundMatches: t, route: r } = Ue(n.pathname);
-        return { matches: t, loaderData: {}, errors: { [r.id]: e } };
+        let { error: e, notFoundMatches: t, route: n } = Xe(i.pathname);
+        return { matches: t, loaderData: {}, errors: { [n.id]: e } };
       }
     }
-    let C = s.activeRoutes,
-      { dsMatches: w, revalidatingFetchers: T } = at(
-        t,
-        u,
-        a,
-        o,
-        e.history,
-        A,
-        i,
-        x,
-        n,
-        g ? [] : r,
-        g === !0,
-        ie,
-        ae,
-        B,
-        ue,
-        le,
-        C,
-        c,
-        e.patchRoutesOnNavigation != null,
-        s.branches,
-        v,
-        y,
-      );
+    let { dsMatches: T, revalidatingFetchers: E } = yt(
+      t,
+      f,
+      a,
+      l,
+      e.history,
+      j,
+      s,
+      C,
+      i,
+      v ? [] : r,
+      v === !0,
+      le,
+      ue,
+      z,
+      me,
+      pe,
+      c,
+      b,
+      x,
+    );
     if (
-      ((se = ++oe),
+      ((fe = ++de),
       !e.dataStrategy &&
-        !w.some((e) => e.shouldLoad) &&
-        !w.some((e) => e.route.middleware && e.route.middleware.length > 0) &&
-        T.length === 0)
+        !T.some((e) => e.shouldLoad) &&
+        !T.some((e) => e.route.middleware && e.route.middleware.length > 0) &&
+        E.length === 0)
     ) {
-      let e = new Map(A.fetchers),
+      let e = new Map(j.fetchers),
         t = Y(e);
       return (
-        ve(
-          n,
+        we(
+          i,
           {
-            matches: i,
+            matches: s,
             loaderData: {},
-            errors: v && Q(v[1]) ? { [v[0]]: v[1].error } : null,
-            ...zt(v),
+            errors: b && Z(b[1]) ? { [b[0]]: b[1].error } : null,
+            ...$t(b),
             ...(t ? { fetchers: e } : {}),
           },
-          { flushSync: _ },
+          { flushSync: y },
         ),
         { shortCircuited: !0 }
       );
     }
-    if (S) {
+    if (w) {
       let e = {};
-      if (!d) {
-        e.navigation = b;
-        let t = W(v);
+      if (!p) {
+        e.navigation = S;
+        let t = Ae(b);
         t !== void 0 && (e.actionData = t);
       }
-      T.length > 0 && (e.fetchers = Ce(T)), H(e, { flushSync: _ });
+      E.length > 0 && (e.fetchers = je(E)), B(e, { flushSync: y });
     }
-    T.forEach((e) => {
-      q(e.key), e.controller && R.set(e.key, e.controller);
+    E.forEach((e) => {
+      q(e.key), e.controller && L.set(e.key, e.controller);
     });
-    let E = () => T.forEach((e) => q(e.key));
-    I && I.signal.addEventListener(`abort`, E);
-    let { loaderResults: D, fetcherResults: O } = await Ae(w, T, t, n, u);
+    let ee = () =>
+      E.forEach((e) => {
+        L.get(e.key) === e.controller && q(e.key);
+      });
+    F && F.signal.addEventListener(`abort`, ee);
+    let { loaderResults: D, fetcherResults: te } = await Ie(T, E, t, i, f, n, d);
     if (t.signal.aborted) return { shortCircuited: !0 };
-    I && I.signal.removeEventListener(`abort`, E), T.forEach((e) => R.delete(e.key));
-    let k = Ht(D);
-    if (k) return await De(t, k.result, !0, { replace: h }), { shortCircuited: !0 };
-    if (((k = Ht(O)), k))
-      return le.add(k.key), await De(t, k.result, !0, { replace: h }), { shortCircuited: !0 };
-    let j = new Map(A.fetchers),
-      { loaderData: M, errors: N } = Lt(A, i, D, v, T, O, j);
-    g && A.errors && (N = { ...A.errors, ...N });
-    let P = Y(j),
-      F = X(se, j),
-      ee = P || F || T.length > 0;
-    return { matches: i, loaderData: M, errors: N, ...(ee ? { workingFetchers: j } : {}) };
+    F && F.signal.removeEventListener(`abort`, ee),
+      E.forEach((e) => {
+        L.get(e.key) === e.controller && L.delete(e.key);
+      });
+    let O = nn(D);
+    if (O) return await U(t, O.result, !0, n, { replace: _ }), { shortCircuited: !0 };
+    if (((O = nn(te)), O))
+      return pe.add(O.key), await U(t, O.result, !0, n, { replace: _ }), { shortCircuited: !0 };
+    let k = new Map(j.fetchers),
+      { loaderData: A, errors: M } = Zt(j, s, D, b, E, te, k);
+    if (v && j.errors) {
+      let e = M ?? null;
+      (M = { ...j.errors, ...M }), mt.set(M, e);
+    }
+    let ne = Y(k),
+      N = Ge(fe, k),
+      re = ne || N || E.length > 0;
+    return { matches: s, loaderData: A, errors: M, ...(re ? { workingFetchers: k } : {}) };
   }
-  function W(e) {
-    if (e && !Q(e[1])) return { [e[0]]: e[1].data };
-    if (A.actionData) return Object.keys(A.actionData).length === 0 ? null : A.actionData;
+  function Ae(e) {
+    if (e && !Z(e[1])) return { [e[0]]: e[1].data };
+    if (j.actionData) return Object.keys(j.actionData).length === 0 ? null : j.actionData;
   }
-  function Ce(e) {
-    let t = new Map(A.fetchers);
+  function je(e) {
+    let t = new Map(j.fetchers);
     return (
       e.forEach((e) => {
         let n = t.get(e.key),
-          r = cn(void 0, n ? n.data : void 0);
+          r = Sn(void 0, n ? n.data : void 0);
         t.set(e.key, r);
       }),
       t
     );
   }
-  async function we(t, n, r, i) {
-    q(t);
+  async function Me(t, n, r, i) {
+    N && (await N), q(t);
     let a = (i && i.flushSync) === !0,
-      o = Re(k),
-      l = s.activeRoutes,
-      u = rt(A.location, A.matches, c, r, n, i?.relative),
-      d = F(l, u, c, !1, s.branches),
-      f = Qe(d, l, u);
-    if ((f.active && f.matches && (d = f.matches), o && o(rn(e.history, u, d)), !d)) {
-      K(t, n, Z(404, { pathname: u }), { flushSync: a });
+      o = We(A),
+      l = _t(j.location, j.matches, s, r, n, i?.relative),
+      u = c.match(l),
+      d = nt(u, l);
+    if ((d.active && d.matches && (u = d.matches), o && o(vn(e.history, l, u)), !u)) {
+      K(t, n, X(404, { pathname: l }), { flushSync: a });
       return;
     }
-    let { path: p, submission: m, error: h } = it(!0, u, i);
-    if (h) {
-      K(t, n, h, { flushSync: a });
+    let { path: f, submission: p, error: m } = vt(!0, l, i);
+    if (m) {
+      K(t, n, m, { flushSync: a });
       return;
     }
-    let g = e.getContext ? await e.getContext() : new T(),
-      _ = (i && i.preventScrollReset) === !0;
-    m && $(m.formMethod)
-      ? await Te(t, n, p, d, g, f.active, a, _, m, i && i.defaultShouldRevalidate)
-      : (ue.set(t, { routeId: n, path: p }), await Ee(t, n, p, d, g, f.active, a, _, m));
+    let h = e.getContext ? await e.getContext() : new te(),
+      g = (i && i.preventScrollReset) === !0;
+    if (p && Q(p.formMethod)) {
+      await Ne(t, n, f, u, h, d.active, a, g, p, i && i.defaultShouldRevalidate);
+      return;
+    }
+    let _ = { routeId: n, path: f, isDiscovering: d.active };
+    me.set(t, _), await Pe(t, _, u, h, a, g, p);
   }
-  async function Te(t, n, i, l, u, d, f, p, m, g) {
-    je(), ue.delete(t), G(t, ln(m, A.fetchers.get(t)), { flushSync: f });
-    let _ = new AbortController(),
-      v = Nt(e.history, i, _.signal, m);
+  async function Ne(t, n, i, s, u, d, f, p, m, h) {
+    o.unstable_customRouteDiscovery || Le(), me.delete(t);
+    let g = j.fetchers.get(t);
+    G(t, Cn(m, g), { flushSync: f });
+    let _ = new AbortController();
+    o.unstable_customRouteDiscovery && L.set(t, _);
+    let v = qt(e.history, i, _.signal, m);
     if (d) {
-      let e = await $e(l, new URL(v.url).pathname, v.signal, t);
-      if (e.type === `aborted`) return;
+      let e = await rt(s, new URL(v.url).pathname, v.signal, t);
+      if ((o.unstable_customRouteDiscovery && v.signal.aborted) || e.type === `aborted`) return;
+      if (e.type === `cancelled`) {
+        L.delete(t), me.delete(t), G(t, $(g?.data), { flushSync: f });
+        return;
+      }
       if (e.type === `error`) {
         K(t, n, e.error, { flushSync: f });
         return;
       }
-      if (e.matches) l = e.matches;
+      if (e.matches) s = e.matches;
       else {
-        K(t, n, Z(404, { pathname: i }), { flushSync: f });
+        K(t, n, X(404, { pathname: i }), { flushSync: f });
         return;
       }
     }
-    let y = nn(l, i);
-    if (!y.route.action && !y.route.lazy) {
-      K(t, n, Z(405, { method: m.formMethod, pathname: i, routeId: n }), { flushSync: f });
+    let b = _n(s, i);
+    if (!b.route.action && !b.route.lazy) {
+      K(t, n, X(405, { method: m.formMethod, pathname: i, routeId: n }), { flushSync: f });
       return;
     }
-    R.set(t, _);
-    let b = oe,
-      x = wt(a, o, v, i, l, y, r, u),
-      S = await Oe(v, i, x, u, t),
-      C = S[y.route.id];
-    if (!C) {
-      for (let e of x)
-        if (S[e.route.id]) {
-          C = S[e.route.id];
+    o.unstable_customRouteDiscovery && Le(), L.set(t, _);
+    let x = de,
+      S = Rt(a, l, v, i, s, b, r, u),
+      C = await W(v, i, S, u, t, `fetcher`),
+      w = C[b.route.id];
+    if (!w) {
+      for (let e of S)
+        if (C[e.route.id]) {
+          w = C[e.route.id];
           break;
         }
     }
     if (v.signal.aborted) {
-      R.get(t) === _ && R.delete(t);
+      L.get(t) === _ && L.delete(t);
       return;
     }
-    if (B.has(t)) {
-      if (Yt(C) || Q(C)) {
-        G(t, un(void 0));
+    if (z.has(t)) {
+      if (Z(w)) {
+        G(t, $(void 0));
         return;
       }
+      un(w) && ((le = !0), (w = { type: `data`, data: void 0 }));
     } else {
-      if (Yt(C)) {
-        if ((R.delete(t), se > b)) {
-          G(t, un(void 0));
-          return;
-        }
-        return (
-          le.add(t), G(t, cn(m)), De(v, C, !1, { fetcherSubmission: m, preventScrollReset: p })
-        );
+      if (un(w)) {
+        if (fe > x) (le = !0), (w = { type: `data`, data: void 0 });
+        else
+          return (
+            L.delete(t),
+            pe.add(t),
+            G(t, Sn(m)),
+            U(v, w, !1, `fetcher`, { fetcherSubmission: m, preventScrollReset: p })
+          );
       }
-      if (Q(C)) {
-        K(t, n, C.error);
+      if (Z(w)) {
+        K(t, n, w.error);
         return;
       }
     }
-    let w = A.navigation.location || A.location,
-      T = Nt(e.history, w, _.signal),
-      E = s.activeRoutes,
-      D =
-        A.navigation.state === `idle` ? A.matches : F(E, A.navigation.location, c, !1, s.branches);
-    h(D, `Didn't find any matches after fetcher action`);
-    let O = ++oe;
-    ce.set(t, O);
-    let { dsMatches: k, revalidatingFetchers: M } = at(
-        T,
+    le = !0;
+    let T = j.navigation.location || j.location,
+      E = qt(e.history, T, _.signal),
+      ee = j.navigation.state === `idle` ? j.matches : c.match(j.navigation.location);
+    y(ee, `Didn't find any matches after fetcher action`);
+    let D = ++de;
+    R.set(t, D);
+    let { dsMatches: te, revalidatingFetchers: O } = yt(
+        E,
         u,
         a,
-        o,
+        l,
         e.history,
-        A,
-        D,
+        j,
+        ee,
         m,
-        w,
+        T,
         r,
         !1,
-        ie,
-        ae,
-        B,
-        ue,
         le,
-        E,
+        ue,
+        z,
+        me,
+        pe,
         c,
-        e.patchRoutesOnNavigation != null,
-        s.branches,
-        [y.route.id, C],
-        g,
+        [b.route.id, w],
+        h,
       ),
-      N = cn(m, C.data),
-      P = new Map(A.fetchers);
-    P.set(t, N),
-      M.filter((e) => e.key !== t).forEach((e) => {
+      k = Sn(m, w.data),
+      A = new Map(j.fetchers);
+    A.set(t, k),
+      O.filter((e) => e.key !== t).forEach((e) => {
         let t = e.key,
-          n = P.get(t),
-          r = cn(void 0, n ? n.data : void 0);
-        P.set(t, r), q(t), e.controller && R.set(t, e.controller);
+          n = A.get(t),
+          r = Sn(void 0, n ? n.data : void 0);
+        A.set(t, r), q(t), e.controller && L.set(t, e.controller);
       }),
-      H({ fetchers: P });
-    let ee = () => M.forEach((e) => q(e.key));
-    _.signal.addEventListener(`abort`, ee);
-    let { loaderResults: L, fetcherResults: te } = await Ae(k, M, T, w, u);
-    if (_.signal.aborted) return;
-    _.signal.removeEventListener(`abort`, ee),
-      ce.delete(t),
+      B({ fetchers: A });
+    let ne = () =>
+      O.forEach((e) => {
+        L.get(e.key) === e.controller && q(e.key);
+      });
+    _.signal.addEventListener(`abort`, ne);
+    let { loaderResults: N, fetcherResults: re } = await Ie(te, O, E, T, u, `fetcher`);
+    if (_.signal.aborted) {
+      R.get(t) === D && R.delete(t);
+      return;
+    }
+    _.signal.removeEventListener(`abort`, ne),
       R.delete(t),
-      M.forEach((e) => R.delete(e.key));
-    let ne = A.fetchers.has(t),
-      re = (e) => {
-        if (!ne) return e;
+      L.delete(t),
+      O.forEach((e) => {
+        L.get(e.key) === e.controller && L.delete(e.key);
+      });
+    let P = j.fetchers.has(t),
+      ie = (e) => {
+        if (!P) return e;
         let n = new Map(e.fetchers);
-        return n.set(t, un(C.data)), { ...e, fetchers: n };
+        return n.set(t, $(w.data)), { ...e, fetchers: n };
       },
-      z = Ht(L);
-    if (z) return (A = re(A)), De(T, z.result, !1, { preventScrollReset: p });
-    if (((z = Ht(te)), z))
-      return le.add(z.key), (A = re(A)), De(T, z.result, !1, { preventScrollReset: p });
-    let V = new Map(A.fetchers);
-    ne && V.set(t, un(C.data));
-    let { loaderData: de, errors: fe } = Lt(A, D, L, void 0, M, te, V);
-    X(O, V),
-      A.navigation.state === `loading` && O > se
-        ? (h(j, `Expected pending action`),
-          I && I.abort(),
-          ve(A.navigation.location, { matches: D, loaderData: de, errors: fe, fetchers: V }))
-        : (H({ errors: fe, loaderData: Rt(A.loaderData, de, D, fe), fetchers: V }), (ie = !1));
+      ae = nn(N);
+    if (ae) return (j = ie(j)), U(E, ae.result, !1, `fetcher`, { preventScrollReset: p });
+    if (((ae = nn(re)), ae))
+      return pe.add(ae.key), (j = ie(j)), U(E, ae.result, !1, `fetcher`, { preventScrollReset: p });
+    let I = new Map(j.fetchers);
+    P && I.set(t, $(w.data));
+    let { loaderData: oe, errors: se } = Zt(j, ee, N, void 0, O, re, I);
+    Ge(D, I),
+      j.navigation.state === `loading` && D > fe
+        ? (y(M, `Expected pending action`),
+          F && F.abort(),
+          Y(I),
+          we(j.navigation.location, { matches: ee, loaderData: oe, errors: se, fetchers: I }))
+        : (B({ errors: se, loaderData: Qt(j.loaderData, oe, ee, se), fetchers: I }),
+          (le = R.size > 0));
   }
-  async function Ee(t, n, i, s, c, l, u, d, f) {
-    let p = A.fetchers.get(t);
-    G(t, cn(f, p ? p.data : void 0), { flushSync: u });
-    let m = new AbortController(),
-      h = Nt(e.history, i, m.signal);
-    if (l) {
-      let e = await $e(s, new URL(h.url).pathname, h.signal, t);
-      if (e.type === `aborted`) return;
-      if (e.type === `error`) {
-        K(t, n, e.error, { flushSync: u });
+  async function Pe(t, n, i, s, c, u, d) {
+    let { routeId: f, path: p } = n,
+      m = j.fetchers.get(t);
+    G(t, Sn(d, m ? m.data : void 0), { flushSync: c });
+    let h = new AbortController();
+    o.unstable_customRouteDiscovery && L.set(t, h);
+    let g = qt(e.history, p, h.signal);
+    if (n.isDiscovering) {
+      let e = await rt(i, new URL(g.url).pathname, g.signal, t);
+      if ((o.unstable_customRouteDiscovery && g.signal.aborted) || e.type === `aborted`) return;
+      if (e.type === `cancelled`) {
+        L.delete(t), me.delete(t), G(t, $(m?.data), { flushSync: c });
         return;
       }
-      if (e.matches) s = e.matches;
+      if (e.type === `error`) {
+        K(t, f, e.error, { flushSync: c });
+        return;
+      }
+      if (e.matches) (i = e.matches), (n.isDiscovering = !1);
       else {
-        K(t, n, Z(404, { pathname: i }), { flushSync: u });
+        K(t, f, X(404, { pathname: p }), { flushSync: c });
         return;
       }
     }
-    let g = nn(s, i);
-    R.set(t, m);
-    let _ = oe,
-      v = await Oe(h, i, wt(a, o, h, i, s, g, r, c), c, t),
-      y = v[g.route.id];
-    if (!y) {
-      for (let e of s)
-        if (v[e.route.id]) {
-          y = v[e.route.id];
+    let _ = _n(i, p);
+    L.set(t, h);
+    let v = de,
+      y = await W(g, p, Rt(a, l, g, p, i, _, r, s), s, t, `fetcher`),
+      b = y[_.route.id];
+    if (!b) {
+      for (let e of i)
+        if (y[e.route.id]) {
+          b = y[e.route.id];
           break;
         }
     }
-    if ((R.get(t) === m && R.delete(t), !h.signal.aborted)) {
-      if (B.has(t)) G(t, un(void 0));
+    if ((L.get(t) === h && L.delete(t), !g.signal.aborted)) {
+      if (z.has(t)) G(t, $(void 0));
       else {
-        if (Yt(y)) {
-          if (se > _) {
-            G(t, un(void 0));
+        if (un(b)) {
+          if (fe > v) {
+            G(t, $(void 0));
             return;
           }
-          le.add(t), await De(h, y, !1, { preventScrollReset: d });
+          pe.add(t), await U(g, b, !1, `fetcher`, { preventScrollReset: u });
           return;
         }
-        Q(y) ? K(t, n, y.error) : G(t, un(y.data));
+        Z(b) ? K(t, f, b.error) : G(t, $(b.data));
       }
     }
   }
-  async function De(
+  async function U(
     r,
     i,
     a,
-    { submission: o, fetcherSubmission: s, preventScrollReset: l, replace: u } = {},
+    o,
+    { submission: c, fetcherSubmission: l, preventScrollReset: u, replace: d } = {},
   ) {
-    a || (N?.resolve(), (N = null)), i.response.headers.has(`X-Remix-Revalidate`) && (ie = !0);
-    let d = i.response.headers.get(`Location`);
-    h(d, `Expected a Location header on the redirect Response`),
-      (d = Mt(d, new URL(r.url), c, e.history));
-    let f = y(A.location, d, { _isRedirect: !0 });
+    a || (P?.resolve(), (P = null)), i.response.headers.has(`X-Remix-Revalidate`) && (le = !0);
+    let f = i.response.headers.get(`Location`);
+    y(f, `Expected a Location header on the redirect Response`);
+    let p = f,
+      m = new URL(r.url);
+    (f = Kt(f, m, s, e.history)), et(p, f, m, `allow-explicit`);
+    let h = C(j.location, f, { _isRedirect: !0 });
     if (n) {
       let e = !1;
       if (i.response.headers.has(`X-Remix-Reload-Document`)) e = !0;
-      else if (_e(d)) {
-        let n = C(t, d, !0);
-        e = n.origin !== t.location.origin || he(n.pathname, c) == null;
+      else if (Ce(f)) {
+        let n = ee(t, f, !0);
+        e = n.origin !== t.location.origin || Se(n.pathname, s) == null;
       }
       if (e) {
-        u ? t.location.replace(d) : t.location.assign(d);
+        d ? t.location.replace(f) : t.location.assign(f);
         return;
       }
     }
-    I = null;
-    let p = u === !0 || i.response.headers.has(`X-Remix-Replace`) ? `REPLACE` : `PUSH`,
-      { formMethod: m, formAction: g, formEncType: _ } = A.navigation;
-    !o && !s && m && g && _ && (o = an(A.navigation));
-    let v = o || s;
-    Je.has(i.response.status) && v && $(v.formMethod)
-      ? await U(p, f, {
-          submission: { ...v, formAction: d },
-          preventScrollReset: l || P,
-          enableViewTransition: a ? L : void 0,
+    F = null;
+    let g = d === !0 || i.response.headers.has(`X-Remix-Replace`) ? `REPLACE` : `PUSH`,
+      { formMethod: _, formAction: v, formEncType: b } = j.navigation;
+    !c && !l && _ && v && b && (c = yn(j.navigation));
+    let x = c || l;
+    ot.has(i.response.status) && x && Q(x.formMethod)
+      ? await V(g, h, {
+          submission: { ...x, formAction: f },
+          preventScrollReset: u || ie,
+          enableViewTransition: a ? I : void 0,
+          dataStrategyInitiator: o,
         })
-      : await U(p, f, {
-          overrideNavigation: on(f, [], p, o),
-          fetcherSubmission: s,
-          preventScrollReset: l || P,
-          enableViewTransition: a ? L : void 0,
+      : await V(g, h, {
+          overrideNavigation: bn(h, [], g, c),
+          fetcherSubmission: l,
+          preventScrollReset: u || ie,
+          enableViewTransition: a ? I : void 0,
+          dataStrategyInitiator: o,
         });
   }
-  async function Oe(e, t, n, r, i) {
-    let a,
-      o = {};
+  async function W(e, t, n, r, i, a, o = null) {
+    let c,
+      l = {};
     try {
-      a = await Tt(l, e, t, n, i, r, !1);
+      c = await zt(d, e, t, n, i, a, r, !1, o);
     } catch (e) {
       return (
         n
           .filter((e) => e.shouldLoad)
           .forEach((t) => {
-            o[t.route.id] = { type: `error`, error: e };
+            l[t.route.id] = { type: `error`, error: e };
           }),
-        o
+        l
       );
     }
-    if (e.signal.aborted) return o;
-    if (!$(e.method))
+    if (e.signal.aborted) return l;
+    if (!Q(e.method))
       for (let e of n) {
-        if (a[e.route.id]?.type === `error`) break;
-        a.hasOwnProperty(e.route.id) ||
-          A.loaderData.hasOwnProperty(e.route.id) ||
-          (A.errors && A.errors.hasOwnProperty(e.route.id)) ||
+        if (c[e.route.id]?.type === `error`) break;
+        c.hasOwnProperty(e.route.id) ||
+          j.loaderData.hasOwnProperty(e.route.id) ||
+          (j.errors && j.errors.hasOwnProperty(e.route.id)) ||
           !e.shouldCallHandler() ||
-          (a[e.route.id] = {
+          (c[e.route.id] = {
             type: `error`,
             result: Error(`No result returned from dataStrategy for route ${e.route.id}`),
           });
       }
-    for (let [t, r] of Object.entries(a))
-      if (Jt(r)) {
+    for (let [t, r] of Object.entries(c))
+      if (ln(r)) {
         let i = r.result;
-        o[t] = { type: `redirect`, response: kt(i, e, t, n, c) };
-      } else o[t] = await Ot(r);
-    return o;
+        l[t] = { type: `redirect`, response: Ut(i, e, t, n, s) };
+      } else l[t] = await Ht(r);
+    return l;
   }
-  async function Ae(e, t, n, r, i) {
-    let a = Oe(n, r, e, i, null),
-      o = Promise.all(
+  async function Ie(e, t, n, r, i, a, o = null) {
+    let s = W(n, r, e, i, null, a, o),
+      c = Promise.all(
         t.map(async (e) => {
           if (e.matches && e.match && e.request && e.controller) {
-            let t = (await Oe(e.request, e.path, e.matches, i, e.key))[e.match.route.id];
+            let t = (await W(e.request, e.path, e.matches, i, e.key, a, o))[e.match.route.id];
             return { [e.key]: t };
           }
           return Promise.resolve({
-            [e.key]: { type: `error`, error: Z(404, { pathname: e.path }) },
+            [e.key]: { type: `error`, error: X(404, { pathname: e.path }) },
           });
         }),
       );
     return {
-      loaderResults: await a,
-      fetcherResults: (await o).reduce((e, t) => Object.assign(e, t), {}),
+      loaderResults: await s,
+      fetcherResults: (await c).reduce((e, t) => Object.assign(e, t), {}),
     };
   }
-  function je() {
-    (ie = !0),
-      ue.forEach((e, t) => {
-        R.has(t) && ae.add(t), q(t);
+  function Le() {
+    (le = !0),
+      me.forEach((e, t) => {
+        (o.unstable_customRouteDiscovery && e.isDiscovering) || (L.has(t) && ue.add(t), q(t));
       });
   }
   function G(e, t, n = {}) {
-    let r = new Map(A.fetchers);
-    r.set(e, t), H({ fetchers: r }, { flushSync: (n && n.flushSync) === !0 });
+    let r = new Map(j.fetchers);
+    r.set(e, t), B({ fetchers: r }, { flushSync: (n && n.flushSync) === !0 });
   }
   function K(e, t, n, r = {}) {
-    let i = Bt(A.matches, t),
-      a = new Map(A.fetchers);
-    Ie(a, e),
-      H({ errors: { [i.route.id]: n }, fetchers: a }, { flushSync: (r && r.flushSync) === !0 });
+    let i = en(j.matches, t),
+      a = new Map(j.fetchers);
+    He(a, e),
+      B({ errors: { [i.route.id]: n }, fetchers: a }, { flushSync: (r && r.flushSync) === !0 });
   }
-  function Me(e) {
-    return z.set(e, (z.get(e) || 0) + 1), B.has(e) && B.delete(e), A.fetchers.get(e) || Xe;
+  function Re(e) {
+    return he.set(e, (he.get(e) || 0) + 1), z.has(e) && z.delete(e), j.fetchers.get(e) || ct;
   }
-  function Ne(e, t) {
-    q(e, t?.reason), G(e, un(null));
+  function Ve(e, t) {
+    q(e, t?.reason), me.delete(e), ue.delete(e), G(e, $(null));
   }
-  function Ie(e, t) {
-    let n = A.fetchers.get(t);
-    R.has(t) && !(n && n.state === `loading` && ce.has(t)) && q(t),
+  function He(e, t) {
+    let n = j.fetchers.get(t);
+    L.has(t) && !(n && n.state === `loading` && R.has(t)) && q(t),
+      me.delete(t),
+      R.delete(t),
+      pe.delete(t),
+      z.delete(t),
       ue.delete(t),
-      ce.delete(t),
-      le.delete(t),
-      B.delete(t),
-      ae.delete(t),
       e.delete(t);
   }
-  function Le(e) {
-    let t = (z.get(e) || 0) - 1;
-    t <= 0 ? (z.delete(e), B.add(e)) : z.set(e, t), H({ fetchers: new Map(A.fetchers) });
+  function Ue(e) {
+    let t = (he.get(e) || 0) - 1;
+    t <= 0 ? (he.delete(e), z.add(e)) : he.set(e, t), B({ fetchers: new Map(j.fetchers) });
   }
   function q(e, t) {
-    let n = R.get(e);
-    n && (n.abort(t), R.delete(e));
+    let n = L.get(e);
+    n && (n.abort(t), L.delete(e));
   }
   function J(e, t) {
     for (let n of e) {
       let e = t.get(n);
-      h(e, `Expected fetcher: ${n}`);
-      let r = un(e.data);
+      y(e, `Expected fetcher: ${n}`);
+      let r = $(e.data);
       t.set(n, r);
     }
   }
   function Y(e) {
     let t = [],
       n = !1;
-    for (let r of le) {
+    for (let r of pe) {
       let i = e.get(r);
-      h(i, `Expected fetcher: ${r}`), i.state === `loading` && (le.delete(r), t.push(r), (n = !0));
+      y(i, `Expected fetcher: ${r}`), i.state === `loading` && (pe.delete(r), t.push(r), (n = !0));
     }
     return J(t, e), n;
   }
-  function X(e, t) {
+  function Ge(e, t) {
     let n = [];
-    for (let [r, i] of ce)
+    for (let [r, i] of R)
       if (i < e) {
         let e = t.get(r);
-        h(e, `Expected fetcher: ${r}`), e.state === `loading` && (q(r), ce.delete(r), n.push(r));
+        y(e, `Expected fetcher: ${r}`), e.state === `loading` && (q(r), R.delete(r), n.push(r));
       }
     return J(n, t), n.length > 0;
   }
-  function ze(e, t) {
-    let n = A.blockers.get(e) || Ze;
-    return V.get(e) !== t && V.set(e, t), n;
+  function Ke(e, t) {
+    let n = j.blockers.get(e) || lt;
+    return ge.get(e) !== t && ge.set(e, t), n;
   }
-  function Be(e) {
-    A.blockers.delete(e), V.delete(e);
+  function qe(e) {
+    j.blockers.delete(e), ge.delete(e);
   }
-  function Ve(e, t) {
-    let n = A.blockers.get(e) || Ze;
-    h(
+  function Je(e, t) {
+    let n = j.blockers.get(e) || lt;
+    y(
       (n.state === `unblocked` && t.state === `blocked`) ||
         (n.state === `blocked` && t.state === `blocked`) ||
         (n.state === `blocked` && t.state === `proceeding`) ||
@@ -1836,166 +2012,167 @@ function tt(e) {
         (n.state === `proceeding` && t.state === `unblocked`),
       `Invalid blocker state transition: ${n.state} -> ${t.state}`,
     );
-    let r = new Map(A.blockers);
-    r.set(e, t), H({ blockers: r });
+    let r = new Map(j.blockers);
+    r.set(e, t), B({ blockers: r });
   }
-  function He({ currentLocation: e, nextLocation: t, historyAction: n }) {
-    if (V.size === 0) return;
-    V.size > 1 && g(!1, `A router only supports one blocker at a time`);
-    let r = Array.from(V.entries()),
+  function Ye({ currentLocation: e, nextLocation: t, historyAction: n }) {
+    if (ge.size === 0) return;
+    ge.size > 1 && b(!1, `A router only supports one blocker at a time`);
+    let r = Array.from(ge.entries()),
       [i, a] = r[r.length - 1],
-      o = A.blockers.get(i);
+      o = j.blockers.get(i);
     if (
       !(o && o.state === `proceeding`) &&
       a({ currentLocation: e, nextLocation: t, historyAction: n })
     )
       return i;
   }
-  function Ue(e) {
-    let t = Z(404, { pathname: e }),
-      n = s.activeRoutes,
-      { matches: r, route: i } = Vt(n);
+  function Xe(e) {
+    let t = X(404, { pathname: e }),
+      n = u.activeRoutes,
+      { matches: r, route: i } = tn(n);
     return { notFoundMatches: r, route: i, error: t };
   }
-  function We(e, t, n) {
-    if (((m = e), (v = t), (_ = n || null), !b && A.navigation === Ye)) {
-      b = !0;
-      let e = qe(A.location, A.matches);
-      e != null && H({ restoreScrollPosition: e });
+  function Ze(e, t, n) {
+    if (((h = e), (_ = t), (g = n || null), !v && j.navigation === st)) {
+      v = !0;
+      let e = tt(j.location, j.matches);
+      e != null && B({ restoreScrollPosition: e });
     }
     return () => {
-      (m = null), (v = null), (_ = null);
+      (h = null), (_ = null), (g = null);
     };
   }
-  function Ge(e, t) {
+  function Qe(e, t) {
     return (
-      (_ &&
-        _(
+      (g &&
+        g(
           e,
-          t.map((e) => ee(e, A.loaderData)),
+          t.map((e) => ae(e, j.loaderData)),
         )) ||
       e.key
     );
   }
-  function Ke(e, t) {
-    if (m && v) {
-      let n = Ge(e, t);
-      m[n] = v();
+  function $e(e, t) {
+    if (h && _) {
+      let n = Qe(e, t);
+      h[n] = _();
     }
   }
-  function qe(e, t) {
-    if (m) {
-      let n = Ge(e, t),
-        r = m[n];
+  function tt(e, t) {
+    if (h) {
+      let n = Qe(e, t),
+        r = h[n];
       if (typeof r == `number`) return r;
     }
     return null;
   }
-  function Qe(t, n, r) {
+  function nt(t, n) {
     if (e.patchRoutesOnNavigation) {
-      let e = s.branches;
-      if (!t) return { active: !0, matches: F(n, r, c, !0, e) || [] };
-      if (Object.keys(t[0].params).length > 0) return { active: !0, matches: F(n, r, c, !0, e) };
+      if (!t) return { active: !0, matches: c.match(n, !0) || [] };
+      if (Object.keys(t[0].params).length > 0) return { active: !0, matches: c.match(n, !0) };
     }
     return { active: !1, matches: null };
   }
-  async function $e(t, n, r, i) {
+  async function rt(t, n, r, i) {
     if (!e.patchRoutesOnNavigation) return { type: `success`, matches: t };
-    let l = t;
+    let s = t;
     for (;;) {
-      let t = o;
+      let t = l;
       try {
         await e.patchRoutesOnNavigation({
           signal: r,
           path: n,
-          matches: l,
+          matches: s,
           fetcherKey: i,
           patch: (e, n) => {
-            r.aborted || dt(e, n, s, t, a, !1);
+            r.aborted || Tt(e, n, u, t, a, !1);
           },
         });
       } catch (e) {
-        return { type: `error`, error: e, partialMatches: l };
+        if (o.unstable_customRouteDiscovery) {
+          if (r.aborted) return { type: `aborted` };
+          if (e instanceof O) return { type: `cancelled` };
+        }
+        return { type: `error`, error: e, partialMatches: s };
       }
       if (r.aborted) return { type: `aborted` };
-      let u = s.branches,
-        d = F(s.activeRoutes, n, c, !1, u),
+      let d = c.match(n),
         f = null;
       if (
         d &&
         (Object.keys(d[0].params).length === 0 ||
-          ((f = F(s.activeRoutes, n, c, !0, u)),
-          !(f && l.length < f.length && tt(l, f.slice(0, l.length)))))
+          ((f = c.match(n, !0)), !(f && s.length < f.length && it(s, f.slice(0, s.length)))))
       )
         return { type: `success`, matches: d };
-      if (((f ||= F(s.activeRoutes, n, c, !0, u)), !f || tt(l, f)))
-        return { type: `success`, matches: null };
-      l = f;
+      if (((f ||= c.match(n, !0)), !f || it(s, f))) return { type: `success`, matches: null };
+      s = f;
     }
   }
-  function tt(e, t) {
+  function it(e, t) {
     return e.length === t.length && e.every((e, n) => e.route.id === t[n].route.id);
   }
-  function nt(e) {
-    (o = {}), s.setHmrRoutes(M(e, a, void 0, o));
+  function at(e) {
+    (l = {}), u.setHmrRoutes(re(e, a, void 0, l));
   }
-  function ct(e, t, n = !1) {
-    dt(e, t, s, o, a, n), s.hasHMRRoutes || H({});
+  function ut(e, t, n = !1) {
+    Tt(e, t, u, l, a, n), u.hasHMRRoutes || B({});
   }
   return (
-    (k = {
+    (A = {
       get basename() {
-        return c;
+        return s;
       },
       get future() {
-        return u;
+        return o;
       },
       get state() {
-        return A;
+        return j;
       },
       get routes() {
-        return s.stableRoutes;
+        return u.stableRoutes;
       },
-      get branches() {
-        return s.branches;
+      match(e) {
+        return c.match(e);
       },
       get manifest() {
-        return o;
+        return l;
       },
       get window() {
         return t;
       },
-      initialize: pe,
-      subscribe: ge,
-      enableScrollRestoration: We,
-      navigate: ye,
-      fetch: we,
-      revalidate: be,
+      initialize: ye,
+      subscribe: xe,
+      enableScrollRestoration: Ze,
+      navigate: Ee,
+      fetch: Me,
+      revalidate: De,
       createHref: (t) => e.history.createHref(t),
+      createURL: (t) => e.history.createURL(t),
       encodeLocation: (t) => e.history.encodeLocation(t),
-      getFetcher: Me,
-      resetFetcher: Ne,
-      deleteFetcher: Le,
-      dispose: me,
-      getBlocker: ze,
-      deleteBlocker: Be,
-      patchRoutes: ct,
-      _internalFetchControllers: R,
-      _internalSetRoutes: nt,
+      getFetcher: Re,
+      resetFetcher: Ve,
+      deleteFetcher: Ue,
+      dispose: be,
+      getBlocker: Ke,
+      deleteBlocker: qe,
+      patchRoutes: ut,
+      _internalFetchControllers: L,
+      _internalSetRoutes: at,
       _internalSetStateDoNotUseOrYouWillBreakYourApp(e) {
-        H(e);
+        B(e);
       },
     }),
-    e.instrumentations && (k = Fe(k, e.instrumentations.map((e) => e.router).filter(Boolean))),
-    k
+    e.instrumentations && (A = Be(A, e.instrumentations.map((e) => e.router).filter(Boolean))),
+    A
   );
 }
-function nt(e) {
+function gt(e) {
   return (
     e != null && ((`formData` in e && e.formData != null) || (`body` in e && e.body !== void 0))
   );
 }
-function rt(e, t, n, r, i, a) {
+function _t(e, t, n, r, i, a) {
   let o, s;
   if (i) {
     o = [];
@@ -2005,11 +2182,11 @@ function rt(e, t, n, r, i, a) {
         break;
       }
   } else (o = t), (s = t[t.length - 1]);
-  let c = xe(r || `.`, U(o), he(e.pathname, n) || e.pathname, a === `path`);
+  let c = Oe(r || `.`, V(o), Se(e.pathname, n) || e.pathname, a === `path`);
   if (
     (r ?? ((c.search = e.search), (c.hash = e.hash)), (r == null || r === `` || r === `.`) && s)
   ) {
-    let e = tn(c.search);
+    let e = gn(c.search);
     if (s.route.index && !e) c.search = c.search ? c.search.replace(/^\?/, `?index&`) : `?index`;
     else if (!s.route.index && e) {
       let e = new URLSearchParams(c.search),
@@ -2019,18 +2196,18 @@ function rt(e, t, n, r, i, a) {
       c.search = n ? `?${n}` : ``;
     }
   }
-  return n !== `/` && (c.pathname = ge({ basename: n, pathname: c.pathname })), b(c);
+  return n !== `/` && (c.pathname = B({ basename: n, pathname: c.pathname })), w(c);
 }
-function it(e, t, n) {
-  if (!n || !nt(n)) return { path: t };
-  if (n.formMethod && !en(n.formMethod))
-    return { path: t, error: Z(405, { method: n.formMethod }) };
-  let r = () => ({ path: t, error: Z(400, { type: `invalid-body` }) }),
+function vt(e, t, n) {
+  if (!n || !gt(n)) return { path: t };
+  if (n.formMethod && !hn(n.formMethod))
+    return { path: t, error: X(405, { method: n.formMethod }) };
+  let r = () => ({ path: t, error: X(400, { type: `invalid-body` }) }),
     i = (n.formMethod || `get`).toUpperCase(),
-    a = Ut(t);
+    a = rn(t);
   if (n.body !== void 0) {
     if (n.formEncType === `text/plain`) {
-      if (!$(i)) return r();
+      if (!Q(i)) return r();
       let e =
         typeof n.body == `string`
           ? n.body
@@ -2050,7 +2227,7 @@ function it(e, t, n) {
       };
     }
     if (n.formEncType === `application/json`) {
-      if (!$(i)) return r();
+      if (!Q(i)) return r();
       try {
         let e = typeof n.body == `string` ? JSON.parse(n.body) : n.body;
         return {
@@ -2069,15 +2246,15 @@ function it(e, t, n) {
       }
     }
   }
-  h(typeof FormData == `function`, `FormData is not available in this environment`);
+  y(typeof FormData == `function`, `FormData is not available in this environment`);
   let o, s;
-  if (n.formData) (o = Pt(n.formData)), (s = n.formData);
-  else if (n.body instanceof FormData) (o = Pt(n.body)), (s = n.body);
-  else if (n.body instanceof URLSearchParams) (o = n.body), (s = Ft(o));
+  if (n.formData) (o = Jt(n.formData)), (s = n.formData);
+  else if (n.body instanceof FormData) (o = Jt(n.body)), (s = n.body);
+  else if (n.body instanceof URLSearchParams) (o = n.body), (s = Yt(o));
   else if (n.body == null) (o = new URLSearchParams()), (s = new FormData());
   else
     try {
-      (o = new URLSearchParams(n.body)), (s = Ft(o));
+      (o = new URLSearchParams(n.body)), (s = Yt(o));
     } catch {
       return r();
     }
@@ -2089,72 +2266,71 @@ function it(e, t, n) {
     json: void 0,
     text: void 0,
   };
-  if ($(c.formMethod)) return { path: t, submission: c };
-  let l = x(t);
+  if (Q(c.formMethod)) return { path: t, submission: c };
+  let l = T(t);
   return (
-    e && l.search && tn(l.search) && o.append(`index`, ``),
+    e && l.search && gn(l.search) && o.append(`index`, ``),
     (l.search = `?${o}`),
-    { path: b(l), submission: c }
+    { path: w(l), submission: c }
   );
 }
-function at(e, t, n, r, i, a, o, s, c, l, u, d, f, p, m, h, g, _, v, y, b, x) {
-  let S = b ? (Q(b[1]) ? b[1].error : b[1].data) : void 0,
-    C = i.createURL(a.location),
-    w = i.createURL(c),
-    T;
+function yt(e, t, n, r, i, a, o, s, c, l, u, d, f, p, m, h, g, _, v) {
+  let y = _ ? (Z(_[1]) ? _[1].error : _[1].data) : void 0,
+    b = i.createURL(a.location),
+    x = i.createURL(c),
+    S;
   if (u && a.errors) {
     let e = Object.keys(a.errors)[0];
-    T = o.findIndex((t) => t.route.id === e);
-  } else if (b && Q(b[1])) {
-    let e = b[0];
-    T = o.findIndex((t) => t.route.id === e) - 1;
+    S = o.findIndex((t) => t.route.id === e);
+  } else if (_ && Z(_[1])) {
+    let e = _[0];
+    S = o.findIndex((t) => t.route.id === e) - 1;
   }
-  let E = b ? b[1].statusCode : void 0,
-    D = E && E >= 400,
-    O = {
-      currentUrl: C,
+  let C = _ ? _[1].statusCode : void 0,
+    w = C && C >= 400,
+    T = {
+      currentUrl: b,
       currentParams: a.matches[0]?.params || {},
-      nextUrl: w,
+      nextUrl: x,
       nextParams: o[0].params,
       ...s,
-      actionResult: S,
-      actionStatus: E,
+      actionResult: y,
+      actionStatus: C,
     },
-    k = Ae(o),
-    A = o.map((i, o) => {
+    E = W(o),
+    ee = o.map((i, o) => {
       let { route: s } = i,
         f = null;
-      if (T != null && o > T) f = !1;
+      if (S != null && o > S) f = !1;
       else if (s.lazy) f = !0;
-      else if (!ot(s)) f = !1;
+      else if (!bt(s)) f = !1;
       else if (u) {
-        let { shouldLoad: e } = st(s, a.loaderData, a.errors);
+        let { shouldLoad: e } = xt(s, a.loaderData, a.errors);
         f = e;
-      } else ct(a.loaderData, a.matches[o], i) && (f = !0);
-      if (f !== null) return Ct(n, r, e, c, k, i, l, t, f);
+      } else St(a.loaderData, a.matches[o], i) && (f = !0);
+      if (f !== null) return Lt(n, r, e, c, E, i, l, t, f);
       let p = !1;
-      typeof x == `boolean`
-        ? (p = x)
-        : D
+      typeof v == `boolean`
+        ? (p = v)
+        : w
           ? (p = !1)
-          : d || C.pathname + C.search === w.pathname + w.search
+          : d || b.pathname + b.search === x.pathname + x.search
             ? (p = !0)
-            : C.search === w.search
-              ? lt(a.matches[o], i) && (p = !0)
+            : b.search === x.search
+              ? Ct(a.matches[o], i) && (p = !0)
               : (p = !0);
-      let m = { ...O, defaultShouldRevalidate: p };
-      return Ct(n, r, e, c, k, i, l, t, ut(i, m), m, x);
+      let m = { ...T, defaultShouldRevalidate: p };
+      return Lt(n, r, e, c, E, i, l, t, wt(i, m), m, v);
     }),
-    j = [];
+    D = [];
   return (
     m.forEach((e, s) => {
-      if (u || !o.some((t) => t.route.id === e.routeId) || p.has(s)) return;
+      if (u || !o.some((t) => t.route.id === e.routeId) || p.has(s) || e.isDiscovering) return;
       let c = a.fetchers.get(s),
         m = c && c.state !== `idle` && c.data === void 0,
-        b = F(g, e.path, _ ?? `/`, !1, y);
-      if (!b) {
-        if (v && m) return;
-        j.push({
+        _ = g.match(e.path);
+      if (!_) {
+        D.push({
           key: s,
           routeId: e.routeId,
           path: e.path,
@@ -2166,38 +2342,38 @@ function at(e, t, n, r, i, a, o, s, c, l, u, d, f, p, m, h, g, _, v, y, b, x) {
         return;
       }
       if (h.has(s)) return;
-      let S = nn(b, e.path),
-        C = new AbortController(),
-        w = Nt(i, e.path, C.signal),
-        T = null;
-      if (f.has(s)) f.delete(s), (T = wt(n, r, w, e.path, b, S, l, t));
-      else if (m) d && (T = wt(n, r, w, e.path, b, S, l, t));
+      let y = _n(_, e.path),
+        b = new AbortController(),
+        x = qt(i, e.path, b.signal),
+        S = null;
+      if (f.has(s)) f.delete(s), (S = Rt(n, r, x, e.path, _, y, l, t));
+      else if (m) d && (S = Rt(n, r, x, e.path, _, y, l, t));
       else {
         let i;
-        i = typeof x == `boolean` ? x : !D && d;
-        let a = { ...O, defaultShouldRevalidate: i };
-        ut(S, a) && (T = wt(n, r, w, e.path, b, S, l, t, a));
+        i = typeof v == `boolean` ? v : !w && d;
+        let a = { ...T, defaultShouldRevalidate: i };
+        wt(y, a) && (S = Rt(n, r, x, e.path, _, y, l, t, a));
       }
-      T &&
-        j.push({
+      S &&
+        D.push({
           key: s,
           routeId: e.routeId,
           path: e.path,
-          matches: T,
-          match: S,
-          request: w,
-          controller: C,
+          matches: S,
+          match: y,
+          request: x,
+          controller: b,
         });
     }),
-    { dsMatches: A, revalidatingFetchers: j }
+    { dsMatches: ee, revalidatingFetchers: D }
   );
 }
-function ot(e) {
+function bt(e) {
   return e.loader != null || (e.middleware != null && e.middleware.length > 0);
 }
-function st(e, t, n) {
+function xt(e, t, n) {
   if (e.lazy) return { shouldLoad: !0, renderFallback: !0 };
-  if (!ot(e)) return { shouldLoad: !1, renderFallback: !1 };
+  if (!bt(e)) return { shouldLoad: !1, renderFallback: !1 };
   let r = t != null && e.id in t,
     i = n != null && n[e.id] !== void 0;
   if (!r && i) return { shouldLoad: !1, renderFallback: !1 };
@@ -2206,29 +2382,29 @@ function st(e, t, n) {
   let a = !r && !i;
   return { shouldLoad: a, renderFallback: a };
 }
-function ct(e, t, n) {
+function St(e, t, n) {
   let r = !t || n.route.id !== t.route.id,
     i = !e.hasOwnProperty(n.route.id);
   return r || i;
 }
-function lt(e, t) {
+function Ct(e, t) {
   let n = e.route.path;
   return (
     e.pathname !== t.pathname || (n != null && n.endsWith(`*`) && e.params[`*`] !== t.params[`*`])
   );
 }
-function ut(e, t) {
+function wt(e, t) {
   if (e.route.shouldRevalidate) {
     let n = e.route.shouldRevalidate(t);
     if (typeof n == `boolean`) return n;
   }
   return t.defaultShouldRevalidate;
 }
-function dt(e, t, n, r, i, a) {
+function Tt(e, t, n, r, i, a) {
   let o;
   if (e) {
     let t = r[e];
-    h(t, `No route found to patch children into: routeId = ${e}`),
+    y(t, `No route found to patch children into: routeId = ${e}`),
       (t.children ||= []),
       (o = t.children);
   } else o = n.activeRoutes;
@@ -2236,19 +2412,19 @@ function dt(e, t, n, r, i, a) {
     c = [];
   if (
     (t.forEach((e) => {
-      let t = o.find((t) => ft(e, t));
+      let t = o.find((t) => Et(e, t));
       t ? c.push({ existingRoute: t, newRoute: e }) : s.push(e);
     }),
     s.length > 0)
   ) {
-    let t = M(s, i, [e || `_`, `patch`, String(o?.length || `0`)], r);
+    let t = re(s, i, [e || `_`, `patch`, String(o?.length || `0`)], r);
     o.push(...t);
   }
   if (a && c.length > 0)
     for (let e = 0; e < c.length; e++) {
       let { existingRoute: t, newRoute: n } = c[e],
         r = t,
-        [a] = M([n], i, [], {}, !0);
+        [a] = re([n], i, [], {}, !0);
       Object.assign(r, {
         element: a.element ? a.element : r.element,
         errorElement: a.errorElement ? a.errorElement : r.errorElement,
@@ -2259,30 +2435,30 @@ function dt(e, t, n, r, i, a) {
     }
   n.hasHMRRoutes || n.setRoutes([...n.activeRoutes]);
 }
-function ft(e, t) {
+function Et(e, t) {
   return `id` in e && `id` in t && e.id === t.id
     ? !0
     : e.index !== t.index || e.path !== t.path || e.caseSensitive !== t.caseSensitive
       ? !1
       : (!e.children || e.children.length === 0) && (!t.children || t.children.length === 0)
         ? !0
-        : (e.children?.every((e, n) => t.children?.some((t) => ft(e, t))) ?? !1);
+        : (e.children?.every((e, n) => t.children?.some((t) => Et(e, t))) ?? !1);
 }
-var pt = new WeakMap(),
-  mt = ({ key: e, route: t, manifest: n, mapRouteProperties: r }) => {
+var Dt = new WeakMap(),
+  Ot = ({ key: e, route: t, manifest: n, mapRouteProperties: r }) => {
     let i = n[t.id];
-    if ((h(i, `No route found in manifest`), !i.lazy || typeof i.lazy != `object`)) return;
+    if ((y(i, `No route found in manifest`), !i.lazy || typeof i.lazy != `object`)) return;
     let a = i.lazy[e];
     if (!a) return;
-    let o = pt.get(i);
-    o || ((o = {}), pt.set(i, o));
+    let o = Dt.get(i);
+    o || ((o = {}), Dt.set(i, o));
     let s = o[e];
     if (s) return s;
     let c = (async () => {
-      let t = D(e),
+      let t = A(e),
         n = i[e] !== void 0;
       if (t)
-        g(
+        b(
           !t,
           `Route property ` +
             e +
@@ -2290,7 +2466,7 @@ var pt = new WeakMap(),
         ),
           (o[e] = Promise.resolve());
       else if (n)
-        g(
+        b(
           !1,
           `Route "${i.id}" has a static property "${e}" defined. The lazy property will be ignored.`,
         );
@@ -2302,34 +2478,40 @@ var pt = new WeakMap(),
         ((i.lazy[e] = void 0),
         Object.values(i.lazy).every((e) => e === void 0) && (i.lazy = void 0));
     })();
-    return (o[e] = c), c;
+    return (
+      (o[e] = c),
+      c.catch(() => {
+        o[e] === c && delete o[e];
+      }),
+      c
+    );
   },
-  ht = new WeakMap();
-function gt(e, t, n, r, i) {
+  kt = new WeakMap();
+function At(e, t, n, r, i) {
   let a = n[e.id];
-  if ((h(a, `No route found in manifest`), !e.lazy))
+  if ((y(a, `No route found in manifest`), !e.lazy))
     return { lazyRoutePromise: void 0, lazyHandlerPromise: void 0 };
   if (typeof e.lazy == `function`) {
-    let t = ht.get(a);
+    let t = kt.get(a);
     if (t) return { lazyRoutePromise: t, lazyHandlerPromise: t };
     let n = (async () => {
-      h(typeof e.lazy == `function`, `No lazy route function found`);
+      y(typeof e.lazy == `function`, `No lazy route function found`);
       let t = await e.lazy(),
         n = {};
       for (let e in t) {
         let r = t[e];
         if (r === void 0) continue;
-        let i = k(e),
+        let i = M(e),
           o = a[e] !== void 0;
         i
-          ? g(
+          ? b(
               !i,
               `Route property ` +
                 e +
                 ` is not a supported property to be returned from a lazy route function. This property will be ignored.`,
             )
           : o
-            ? g(
+            ? b(
                 !o,
                 `Route "${a.id}" has a static property "${e}" defined but its lazy function is also returning a value for this property. The lazy route property "${e}" will be ignored.`,
               )
@@ -2337,20 +2519,26 @@ function gt(e, t, n, r, i) {
       }
       Object.assign(a, n), Object.assign(a, { ...r(a), lazy: void 0 });
     })();
-    return ht.set(a, n), n.catch(() => {}), { lazyRoutePromise: n, lazyHandlerPromise: n };
+    return (
+      kt.set(a, n),
+      n.catch(() => {
+        kt.get(a) === n && kt.delete(a);
+      }),
+      { lazyRoutePromise: n, lazyHandlerPromise: n }
+    );
   }
   let o = Object.keys(e.lazy),
     s = [],
     c;
   for (let a of o) {
     if (i && i.includes(a)) continue;
-    let o = mt({ key: a, route: e, manifest: n, mapRouteProperties: r });
+    let o = Ot({ key: a, route: e, manifest: n, mapRouteProperties: r });
     o && (s.push(o), a === t && (c = o));
   }
   let l = s.length > 0 ? Promise.all(s).then(() => {}) : void 0;
   return l?.catch(() => {}), c?.catch(() => {}), { lazyRoutePromise: l, lazyHandlerPromise: c };
 }
-async function _t(e) {
+async function jt(e) {
   let t = e.matches.filter((e) => e.shouldLoad),
     n = {};
   return (
@@ -2360,18 +2548,18 @@ async function _t(e) {
     n
   );
 }
-async function vt(e) {
-  return e.matches.some((e) => e.route.middleware) ? yt(e, () => _t(e)) : _t(e);
+async function Mt(e) {
+  return e.matches.some((e) => e.route.middleware) ? Nt(e, () => jt(e)) : jt(e);
 }
-function yt(e, t) {
-  return bt(
+function Nt(e, t) {
+  return Pt(
     e,
     t,
     (e) => {
-      if ($t(e)) throw e;
+      if (mn(e)) throw e;
       return e;
     },
-    Kt,
+    sn,
     n,
   );
   async function n(t, n, r) {
@@ -2396,13 +2584,13 @@ function yt(e, t) {
           a = e.route.id;
           break;
         }
-      return { [Bt(r, a).route.id]: { type: `error`, result: t } };
+      return { [en(r, a).route.id]: { type: `error`, result: t } };
     }
   }
 }
-async function bt(e, t, n, r, i) {
+async function Pt(e, t, n, r, i) {
   let { matches: a, ...o } = e;
-  return await xt(
+  return await Ft(
     o,
     a.flatMap((e) => (e.route.middleware ? e.route.middleware.map((t) => [e.route.id, t]) : [])),
     t,
@@ -2411,7 +2599,7 @@ async function bt(e, t, n, r, i) {
     i,
   );
 }
-async function xt(e, t, n, r, i, a, o = 0) {
+async function Ft(e, t, n, r, i, a, o = 0) {
   let { request: s } = e;
   if (s.signal.aborted) throw s.signal.reason ?? Error(`Request aborted: ${s.method} ${s.url}`);
   let c = t[o];
@@ -2421,7 +2609,7 @@ async function xt(e, t, n, r, i, a, o = 0) {
     f = async () => {
       if (d) throw Error("You may only call `next()` once per middleware");
       try {
-        return (d = { value: await xt(e, t, n, r, i, a, o + 1) }), d.value;
+        return (d = { value: await Ft(e, t, n, r, i, a, o + 1) }), d.value;
       } catch (e) {
         return (d = { value: await a(e, l, d) }), d.value;
       }
@@ -2434,14 +2622,14 @@ async function xt(e, t, n, r, i, a, o = 0) {
     return await a(e, l, d);
   }
 }
-function St(e, t, n, r, i) {
-  let a = mt({ key: `middleware`, route: r.route, manifest: t, mapRouteProperties: e }),
-    o = gt(r.route, $(n.method) ? `action` : `loader`, t, e, i);
+function It(e, t, n, r, i) {
+  let a = Ot({ key: `middleware`, route: r.route, manifest: t, mapRouteProperties: e }),
+    o = At(r.route, Q(n.method) ? `action` : `loader`, t, e, i);
   return { middleware: a, route: o.lazyRoutePromise, handler: o.lazyHandlerPromise };
 }
-function Ct(e, t, n, r, i, a, o, s, c, l = null, u) {
+function Lt(e, t, n, r, i, a, o, s, c, l = null, u) {
   let d = !1,
-    f = St(e, t, n, a, o);
+    f = It(e, t, n, a, o);
   return {
     ...a,
     _lazyPromises: f,
@@ -2452,19 +2640,19 @@ function Ct(e, t, n, r, i, a, o, s, c, l = null, u) {
         (d = !0),
         l
           ? typeof u == `boolean`
-            ? ut(a, { ...l, defaultShouldRevalidate: u })
+            ? wt(a, { ...l, defaultShouldRevalidate: u })
             : typeof e == `boolean`
-              ? ut(a, { ...l, defaultShouldRevalidate: e })
-              : ut(a, l)
+              ? wt(a, { ...l, defaultShouldRevalidate: e })
+              : wt(a, l)
           : c
       );
     },
     resolve(e) {
       let { lazy: t, loader: o, middleware: l } = a.route,
-        u = d || c || (e && !$(n.method) && (t || o)),
+        u = d || c || (e && !Q(n.method) && (t || o)),
         p = l && l.length > 0 && !o && !t;
-      return u && ($(n.method) || !p)
-        ? Et({
+      return u && (Q(n.method) || !p)
+        ? Bt({
             request: n,
             path: r,
             pattern: i,
@@ -2478,40 +2666,42 @@ function Ct(e, t, n, r, i, a, o, s, c, l = null, u) {
     },
   };
 }
-function wt(e, t, n, r, i, a, o, s, c = null) {
+function Rt(e, t, n, r, i, a, o, s, c = null) {
   return i.map((l) =>
     l.route.id === a.route.id
-      ? Ct(e, t, n, r, Ae(i), l, o, s, !0, c)
+      ? Lt(e, t, n, r, W(i), l, o, s, !0, c)
       : {
           ...l,
           shouldLoad: !1,
           shouldRevalidateArgs: c,
           shouldCallHandler: () => !1,
-          _lazyPromises: St(e, t, n, l, o),
+          _lazyPromises: It(e, t, n, l, o),
           resolve: () => Promise.resolve({ type: `data`, result: void 0 }),
         },
   );
 }
-async function Tt(e, t, n, r, i, a, o) {
+async function zt(e, t, n, r, i, a, o, s, c = null) {
   r.some((e) => e._lazyPromises?.middleware) &&
     (await Promise.all(r.map((e) => e._lazyPromises?.middleware)));
-  let s = {
+  let l = {
       request: t,
-      url: je(t, n),
-      pattern: Ae(r),
+      url: Ie(t, n),
+      pattern: W(r),
       params: r[0].params,
-      context: a,
+      context: o,
       matches: r,
+      unstable_initiator: a,
+      unstable_navigationType: a === `navigation` ? c : null,
     },
-    c = o
+    u = s
       ? () => {
           throw Error(
             "You cannot call `runClientMiddleware()` from a static handler `dataStrategy`. Middleware is run outside of `dataStrategy` during SSR in order to bubble up the Response.  You can enable middleware via the `respond` API in `query`/`queryRoute`",
           );
         }
       : (e) => {
-          let t = s;
-          return yt(t, () =>
+          let t = l;
+          return Nt(t, () =>
             e({
               ...t,
               fetcherKey: i,
@@ -2523,13 +2713,13 @@ async function Tt(e, t, n, r, i, a, o) {
             }),
           );
         },
-    l = await e({ ...s, fetcherKey: i, runClientMiddleware: c });
+    d = await e({ ...l, fetcherKey: i, runClientMiddleware: u });
   try {
     await Promise.all(r.flatMap((e) => [e._lazyPromises?.handler, e._lazyPromises?.route]));
   } catch {}
-  return l;
+  return d;
 }
-async function Et({
+async function Bt({
   request: e,
   path: t,
   pattern: n,
@@ -2541,7 +2731,7 @@ async function Et({
 }) {
   let c,
     l,
-    u = $(e.method),
+    u = Q(e.method),
     d = u ? `action` : `loader`,
     f = (i) => {
       let a,
@@ -2550,7 +2740,7 @@ async function Et({
       let u = (a) =>
           typeof i == `function`
             ? i(
-                { request: e, url: je(e, t), pattern: n, params: r.params, context: s },
+                { request: e, url: Ie(e, t), pattern: n, params: r.params, context: s },
                 ...(a === void 0 ? [] : [a]),
               )
             : Promise.reject(
@@ -2588,13 +2778,13 @@ async function Et({
         else if (d === `action`) {
           let t = new URL(e.url),
             n = t.pathname + t.search;
-          throw Z(405, { method: e.method, pathname: n, routeId: r.route.id });
-        } else return { type: `data`, result: void 0 };
+          throw X(405, { method: e.method, pathname: n, routeId: r.route.id });
+        } else return await a, { type: `data`, result: void 0 };
       }
     } else if (t) c = await f(t);
     else {
       let t = new URL(e.url);
-      throw Z(404, { pathname: t.pathname + t.search });
+      throw X(404, { pathname: t.pathname + t.search });
     }
   } catch (e) {
     return { type: `error`, result: e };
@@ -2603,30 +2793,30 @@ async function Et({
   }
   return c;
 }
-async function Dt(e) {
+async function Vt(e) {
   let t = e.headers.get(`Content-Type`);
   return t && /\bapplication\/json\b/.test(t) ? (e.body == null ? null : e.json()) : e.text();
 }
-async function Ot(e) {
+async function Ht(e) {
   let { result: t, type: n } = e;
-  if (Zt(t)) {
+  if (fn(t)) {
     let e;
     try {
-      e = await Dt(t);
+      e = await Vt(t);
     } catch (e) {
       return { type: `error`, error: e };
     }
     return n === `error`
       ? {
           type: `error`,
-          error: new Oe(t.status, t.statusText, e),
+          error: new U(t.status, t.statusText, e),
           statusCode: t.status,
           headers: t.headers,
         }
       : { type: `data`, data: e, statusCode: t.status, headers: t.headers };
   }
   return n === `error`
-    ? Xt(t)
+    ? dn(t)
       ? t.data instanceof Error
         ? {
             type: `error`,
@@ -2636,12 +2826,12 @@ async function Ot(e) {
           }
         : {
             type: `error`,
-            error: Gt(t),
-            statusCode: ke(t) ? t.status : void 0,
+            error: on(t),
+            statusCode: Fe(t) ? t.status : void 0,
             headers: t.init?.headers ? new Headers(t.init.headers) : void 0,
           }
-      : { type: `error`, error: t, statusCode: ke(t) ? t.status : void 0 }
-    : Xt(t)
+      : { type: `error`, error: t, statusCode: Fe(t) ? t.status : void 0 }
+    : dn(t)
       ? {
           type: `data`,
           data: t.data,
@@ -2650,17 +2840,17 @@ async function Ot(e) {
         }
       : { type: `data`, data: t };
 }
-function kt(e, t, n, r, i) {
+function Ut(e, t, n, r, i) {
   let a = e.headers.get(`Location`);
   if (
-    (h(a, `Redirects returned/thrown from loaders/actions must have a Location header`), !_e(a))
+    (y(a, `Redirects returned/thrown from loaders/actions must have a Location header`), !Ce(a))
   ) {
     let o = r.slice(0, r.findIndex((e) => e.route.id === n) + 1);
-    (a = rt(new URL(t.url), o, i, a)), e.headers.set(`Location`, a);
+    (a = _t(new URL(t.url), o, i, a)), e.headers.set(`Location`, a);
   }
   return e;
 }
-var At = [
+var Wt = [
   `about:`,
   `blob:`,
   `chrome:`,
@@ -2672,30 +2862,30 @@ var At = [
   `filesystem:`,
   `javascript:`,
 ];
-function jt(e) {
+function Gt(e) {
   try {
-    return At.includes(new URL(e).protocol);
+    return Wt.includes(new URL(e).protocol);
   } catch {
     return !1;
   }
 }
-function Mt(e, t, n, r) {
-  if (_e(e)) {
+function Kt(e, t, n, r) {
+  if (Ce(e)) {
     let r = e,
-      i = u.test(r) ? new URL(d(r, t.protocol)) : new URL(r);
-    if (jt(i.toString())) throw Error(`Invalid redirect location`);
-    let a = he(i.pathname, n) != null;
-    if (i.origin === t.origin && a) return Se(i.pathname) + i.search + i.hash;
+      i = m.test(r) ? new URL(h(r, t.protocol)) : new URL(r);
+    if (Gt(i.toString())) throw Error(`Invalid redirect location`);
+    let a = Se(i.pathname, n) != null;
+    if (i.origin === t.origin && a) return ke(i.pathname) + i.search + i.hash;
   }
   try {
-    if (jt(r.createURL(e).toString())) throw Error(`Invalid redirect location`);
+    if (Gt(r.createURL(e).toString())) throw Error(`Invalid redirect location`);
   } catch {}
   return e;
 }
-function Nt(e, t, n, r) {
-  let i = e.createURL(Ut(t)).toString(),
+function qt(e, t, n, r) {
+  let i = e.createURL(rn(t)).toString(),
     a = { signal: n };
-  if (r && $(r.formMethod)) {
+  if (r && Q(r.formMethod)) {
     let { formMethod: e, formEncType: t } = r;
     (a.method = e.toUpperCase()),
       t === `application/json`
@@ -2704,42 +2894,42 @@ function Nt(e, t, n, r) {
             t === `text/plain`
               ? r.text
               : t === `application/x-www-form-urlencoded` && r.formData
-                ? Pt(r.formData)
+                ? Jt(r.formData)
                 : r.formData);
   }
   return new Request(i, a);
 }
-function Pt(e) {
+function Jt(e) {
   let t = new URLSearchParams();
   for (let [n, r] of e.entries()) t.append(n, typeof r == `string` ? r : r.name);
   return t;
 }
-function Ft(e) {
+function Yt(e) {
   let t = new FormData();
   for (let [n, r] of e.entries()) t.append(n, r);
   return t;
 }
-function It(e, t, n, r = !1, i = !1) {
+function Xt(e, t, n, r = !1, i = !1) {
   let a = {},
     o = null,
     s,
     c = !1,
     l = {},
-    u = n && Q(n[1]) ? n[1].error : void 0;
+    u = n && Z(n[1]) ? n[1].error : void 0;
   return (
     e.forEach((n) => {
       if (!(n.route.id in t)) return;
       let d = n.route.id,
         f = t[d];
-      if ((h(!Yt(f), `Cannot handle redirect results in processLoaderData`), Q(f))) {
+      if ((y(!un(f), `Cannot handle redirect results in processLoaderData`), Z(f))) {
         let t = f.error;
         if ((u !== void 0 && ((t = u), (u = void 0)), (o ||= {}), i)) o[d] = t;
         else {
-          let n = Bt(e, d);
+          let n = en(e, d);
           o[n.route.id] ?? (o[n.route.id] = t);
         }
-        r || (a[d] = $e),
-          c || ((c = !0), (s = ke(f.error) ? f.error.status : 500)),
+        r || (a[d] = dt),
+          c || ((c = !0), (s = Fe(f.error) ? f.error.status : 500)),
           f.headers && (l[d] = f.headers);
       } else
         (a[d] = f.data),
@@ -2750,59 +2940,60 @@ function It(e, t, n, r = !1, i = !1) {
     { loaderData: a, errors: o, statusCode: s || 200, loaderHeaders: l }
   );
 }
-function Lt(e, t, n, r, i, a, o) {
-  let { loaderData: s, errors: c } = It(t, n, r);
+function Zt(e, t, n, r, i, a, o) {
+  let { loaderData: s, errors: c } = Xt(t, n, r);
   return (
     i
       .filter((e) => !e.matches || e.matches.some((e) => e.shouldLoad))
       .forEach((t) => {
-        let { key: n, match: r, controller: i } = t;
+        let { key: n, routeId: r, controller: i } = t;
         if (i && i.signal.aborted) return;
         let s = a[n];
-        if ((h(s, `Did not find corresponding fetcher result`), Q(s))) {
-          let t = Bt(e.matches, r?.route.id);
+        if ((y(s, `Did not find corresponding fetcher result`), Z(s))) {
+          let t = en(e.matches, r);
           (c && c[t.route.id]) || (c = { ...c, [t.route.id]: s.error }), o.delete(n);
-        } else if (Yt(s)) h(!1, `Unhandled fetcher revalidation redirect`);
+        } else if (un(s)) y(!1, `Unhandled fetcher revalidation redirect`);
         else {
-          let e = un(s.data);
+          let e = $(s.data);
           o.set(n, e);
         }
       }),
     { loaderData: s, errors: c }
   );
 }
-function Rt(e, t, n, r) {
+function Qt(e, t, n, r) {
   let i = Object.entries(t)
-    .filter(([, e]) => e !== $e)
-    .reduce((e, [t, n]) => ((e[t] = n), e), {});
-  for (let a of n) {
-    let n = a.route.id;
+      .filter(([, e]) => e !== dt)
+      .reduce((e, [t, n]) => ((e[t] = n), e), {}),
+    a = 0;
+  for (let o of n) {
+    let n = o.route.id;
     if (
-      (!t.hasOwnProperty(n) && e.hasOwnProperty(n) && a.route.loader && (i[n] = e[n]),
+      (!t.hasOwnProperty(n) && e.hasOwnProperty(n) && o.route.loader && ((i[n] = e[n]), a++),
       r && r.hasOwnProperty(n))
     )
       break;
   }
-  return i;
+  return Object.keys(t).length === 0 && a === Object.keys(e).length ? e : i;
 }
-function zt(e) {
-  return e ? (Q(e[1]) ? { actionData: {} } : { actionData: { [e[0]]: e[1].data } }) : {};
+function $t(e) {
+  return e ? (Z(e[1]) ? { actionData: {} } : { actionData: { [e[0]]: e[1].data } }) : {};
 }
-function Bt(e, t) {
+function en(e, t) {
   return (
     (t ? e.slice(0, e.findIndex((e) => e.route.id === t) + 1) : [...e])
       .reverse()
       .find((e) => e.route.ErrorBoundary != null || e.route.errorElement != null) || e[0]
   );
 }
-function Vt(e) {
+function tn(e) {
   let t =
     e.length === 1
       ? e[0]
       : e.find((e) => e.index || !e.path || e.path === `/`) || { id: `__shim-error-route__` };
   return { matches: [{ params: {}, pathname: ``, pathnameBase: ``, route: t }], route: t };
 }
-function Z(e, { pathname: t, routeId: n, method: r, type: i, message: a } = {}) {
+function X(e, { pathname: t, routeId: n, method: r, type: i, message: a } = {}) {
   let o = `Unknown Server Error`,
     s = `Unknown @remix-run/router error`;
   return (
@@ -2820,37 +3011,37 @@ function Z(e, { pathname: t, routeId: n, method: r, type: i, message: a } = {}) 
             r && t && n
               ? (s = `You made a ${r.toUpperCase()} request to "${t}" but did not provide an \`action\` for route "${n}", so there is no way to handle the request.`)
               : r && (s = `Invalid request method "${r.toUpperCase()}"`)),
-    new Oe(e || 500, o, Error(s), !0)
+    new U(e || 500, o, Error(s), !0)
   );
 }
-function Ht(e) {
+function nn(e) {
   let t = Object.entries(e);
   for (let e = t.length - 1; e >= 0; e--) {
     let [n, r] = t[e];
-    if (Yt(r)) return { key: n, result: r };
+    if (un(r)) return { key: n, result: r };
   }
 }
-function Ut(e) {
-  return b({ ...(typeof e == `string` ? x(e) : e), hash: `` });
+function rn(e) {
+  return w({ ...(typeof e == `string` ? T(e) : e), hash: `` });
 }
-function Wt(e, t) {
+function an(e, t) {
   return e.pathname !== t.pathname || e.search !== t.search
     ? !1
     : e.hash === ``
       ? t.hash !== ``
       : e.hash === t.hash || t.hash !== ``;
 }
-function Gt(e) {
-  return new Oe(e.init?.status ?? 500, e.init?.statusText ?? `Internal Server Error`, e.data);
+function on(e) {
+  return new U(e.init?.status ?? 500, e.init?.statusText ?? `Internal Server Error`, e.data);
 }
-function Kt(e) {
+function sn(e) {
   return (
     typeof e == `object` &&
     !!e &&
-    Object.entries(e).every(([e, t]) => typeof e == `string` && qt(t))
+    Object.entries(e).every(([e, t]) => typeof e == `string` && cn(t))
   );
 }
-function qt(e) {
+function cn(e) {
   return (
     typeof e == `object` &&
     !!e &&
@@ -2859,16 +3050,16 @@ function qt(e) {
     (e.type === `data` || e.type === `error`)
   );
 }
-function Jt(e) {
-  return Zt(e.result) && qe.has(e.result.status);
+function ln(e) {
+  return fn(e.result) && at.has(e.result.status);
 }
-function Q(e) {
+function Z(e) {
   return e.type === `error`;
 }
-function Yt(e) {
+function un(e) {
   return (e && e.type) === `redirect`;
 }
-function Xt(e) {
+function dn(e) {
   return (
     typeof e == `object` &&
     !!e &&
@@ -2878,7 +3069,7 @@ function Xt(e) {
     e.type === `DataWithResponseInit`
   );
 }
-function Zt(e) {
+function fn(e) {
   return (
     e != null &&
     typeof e.status == `number` &&
@@ -2887,35 +3078,35 @@ function Zt(e) {
     e.body !== void 0
   );
 }
-function Qt(e) {
-  return qe.has(e);
+function pn(e) {
+  return at.has(e);
 }
-function $t(e) {
-  return Zt(e) && Qt(e.status) && e.headers.has(`Location`);
+function mn(e) {
+  return fn(e) && pn(e.status) && e.headers.has(`Location`);
 }
-function en(e) {
-  return Ke.has(e.toUpperCase());
+function hn(e) {
+  return it.has(e.toUpperCase());
 }
-function $(e) {
-  return We.has(e.toUpperCase());
+function Q(e) {
+  return nt.has(e.toUpperCase());
 }
-function tn(e) {
+function gn(e) {
   return new URLSearchParams(e).getAll(`index`).some((e) => e === ``);
 }
-function nn(e, t) {
-  let n = typeof t == `string` ? x(t).search : t.search;
-  if (e[e.length - 1].route.index && tn(n || ``)) return e[e.length - 1];
-  let r = be(e);
+function _n(e, t) {
+  let n = typeof t == `string` ? T(t).search : t.search;
+  if (e[e.length - 1].route.index && gn(n || ``)) return e[e.length - 1];
+  let r = De(e);
   return r[r.length - 1];
 }
-function rn(e, t, n) {
+function vn(e, t, n) {
   return {
-    url: je(e.createURL(t), t),
-    pattern: n ? Ae(n) : ``,
+    url: Ie(e.createURL(t), t),
+    pattern: n ? W(n) : ``,
     params: n?.[0]?.params ? { ...n[0].params } : {},
   };
 }
-function an(e) {
+function yn(e) {
   let { formMethod: t, formAction: n, formEncType: r, text: i, formData: a, json: o } = e;
   if (t && n && r) {
     if (i != null)
@@ -2947,7 +3138,7 @@ function an(e) {
       };
   }
 }
-function on(e, t, n, r) {
+function bn(e, t, n, r) {
   return r
     ? {
         state: `loading`,
@@ -2974,7 +3165,7 @@ function on(e, t, n, r) {
         text: void 0,
       };
 }
-function sn(e, t, n, r) {
+function xn(e, t, n, r) {
   return {
     state: `submitting`,
     location: e,
@@ -2988,7 +3179,7 @@ function sn(e, t, n, r) {
     text: r.text,
   };
 }
-function cn(e, t) {
+function Sn(e, t) {
   return e
     ? {
         state: `loading`,
@@ -3011,7 +3202,7 @@ function cn(e, t) {
         data: t,
       };
 }
-function ln(e, t) {
+function Cn(e, t) {
   return {
     state: `submitting`,
     formMethod: e.formMethod,
@@ -3023,7 +3214,7 @@ function ln(e, t) {
     data: t ? t.data : void 0,
   };
 }
-function un(e) {
+function $(e) {
   return {
     state: `idle`,
     formMethod: void 0,
@@ -3035,9 +3226,9 @@ function un(e) {
     data: e,
   };
 }
-function dn(e, t) {
+function wn(e, t) {
   try {
-    let n = e.sessionStorage.getItem(Qe);
+    let n = e.sessionStorage.getItem(ut);
     if (n) {
       let e = JSON.parse(n);
       for (let [n, r] of Object.entries(e || {}))
@@ -3045,18 +3236,18 @@ function dn(e, t) {
     }
   } catch {}
 }
-function fn(e, t) {
+function Tn(e, t) {
   if (t.size > 0) {
     let n = {};
     for (let [e, r] of t) n[e] = [...r];
     try {
-      e.sessionStorage.setItem(Qe, JSON.stringify(n));
+      e.sessionStorage.setItem(ut, JSON.stringify(n));
     } catch (e) {
-      g(!1, `Failed to save applied view transitions in sessionStorage (${e}).`);
+      b(!1, `Failed to save applied view transitions in sessionStorage (${e}).`);
     }
   }
 }
-function pn() {
+function En() {
   let e,
     t,
     n = new Promise((r, i) => {
@@ -3075,11 +3266,11 @@ function pn() {
     });
   return { promise: n, resolve: e, reject: t };
 }
-var mn = `REACT_ROUTER_ERROR`,
-  hn = `REDIRECT`,
-  gn = `ROUTE_ERROR_RESPONSE`;
-function _n(e) {
-  if (e.startsWith(`${mn}:${hn}:{`))
+var Dn = `REACT_ROUTER_ERROR`,
+  On = `REDIRECT`,
+  kn = `ROUTE_ERROR_RESPONSE`;
+function An(e) {
+  if (e.startsWith(`${Dn}:${On}:{`))
     try {
       let t = JSON.parse(e.slice(28));
       if (
@@ -3094,8 +3285,8 @@ function _n(e) {
         return t;
     } catch {}
 }
-function vn(e) {
-  if (e.startsWith(`${mn}:${gn}:{`))
+function jn(e) {
+  if (e.startsWith(`${Dn}:${kn}:{`))
     try {
       let t = JSON.parse(e.slice(40));
       if (
@@ -3104,91 +3295,91 @@ function vn(e) {
         typeof t.status == `number` &&
         typeof t.statusText == `string`
       )
-        return new Oe(t.status, t.statusText, t.data);
+        return new U(t.status, t.statusText, t.data);
     } catch {}
 }
-function yn(e, { relative: t } = {}) {
-  h(bn(), `useHref() may be used only in the context of a <Router> component.`);
-  let { basename: n, navigator: r } = w.useContext(i),
-    { hash: a, pathname: o, search: s } = kn(e, { relative: t }),
-    c = o;
+function Mn(e, { relative: t } = {}) {
+  y(Nn(), `useHref() may be used only in the context of a <Router> component.`);
+  let { basename: n, navigator: r } = D.useContext(o),
+    { hash: i, pathname: a, search: s } = Hn(e, { relative: t }),
+    c = a;
   return (
-    n !== `/` && (c = o === `/` ? n : W([n, o])), r.createHref({ pathname: c, search: s, hash: a })
+    n !== `/` && (c = a === `/` ? n : H([n, a])), r.createHref({ pathname: c, search: s, hash: i })
   );
 }
-function bn() {
-  return w.useContext(r) != null;
+function Nn() {
+  return D.useContext(c) != null;
 }
-function xn() {
+function Pn() {
   return (
-    h(bn(), `useLocation() may be used only in the context of a <Router> component.`),
-    w.useContext(r).location
+    y(Nn(), `useLocation() may be used only in the context of a <Router> component.`),
+    D.useContext(c).location
   );
 }
-function Sn() {
-  return w.useContext(r).navigationType;
+function Fn() {
+  return D.useContext(c).navigationType;
 }
-var Cn = `You should call navigate() in a React.useEffect(), not when your component is first rendered.`;
-function wn() {
-  let { isDataRoute: e } = w.useContext(s);
-  return e ? qn() : Tn();
+var In = `You should call navigate() in a React.useEffect(), not when your component is first rendered.`;
+function Ln() {
+  return D.useContext(l) ? or() : Rn();
 }
-function Tn() {
-  h(bn(), `useNavigate() may be used only in the context of a <Router> component.`);
-  let e = w.useContext(n),
-    { basename: t, navigator: r } = w.useContext(i),
-    { matches: a } = w.useContext(s),
-    { pathname: o } = xn(),
-    c = JSON.stringify(U(a)),
-    l = w.useRef(!1);
+function Rn() {
+  y(Nn(), `useNavigate() may be used only in the context of a <Router> component.`);
+  let e = D.useContext(r),
+    { basename: t, navigator: i } = D.useContext(o),
+    { matches: a } = D.useContext(n),
+    { pathname: s } = Pn(),
+    c = JSON.stringify(V(a)),
+    l = D.useRef(!1);
   return (
-    w.useLayoutEffect(() => {
+    D.useLayoutEffect(() => {
       l.current = !0;
     }),
-    w.useCallback(
-      (n, i = {}) => {
-        if ((g(l.current, Cn), !l.current)) return;
+    D.useCallback(
+      (n, r = {}) => {
+        if ((b(l.current, In), !l.current)) return;
         if (typeof n == `number`) {
-          r.go(n);
+          i.go(n);
           return;
         }
-        let a = xe(n, JSON.parse(c), o, i.relative === `path`);
-        e == null && t !== `/` && (a.pathname = a.pathname === `/` ? t : W([t, a.pathname])),
-          (i.replace ? r.replace : r.push)(a, i.state, i);
+        let a = Oe(n, JSON.parse(c), s, r.relative === `path`);
+        e == null && t !== `/` && (a.pathname = a.pathname === `/` ? t : H([t, a.pathname])),
+          et(typeof n == `string` ? n : w(n), i.createHref(a), Ze(i), `reject`),
+          (r.replace ? i.replace : i.push)(a, r.state, r);
       },
-      [t, r, c, o, e],
+      [t, i, c, s, e],
     )
   );
 }
-var En = w.createContext(null);
-function Dn(e) {
-  let t = w.useContext(s).outlet;
-  return w.useMemo(() => t && w.createElement(En.Provider, { value: e }, t), [t, e]);
+var zn = D.createContext(null);
+function Bn(e) {
+  let t = D.useContext(n).outlet;
+  return D.useMemo(() => t && D.createElement(zn.Provider, { value: e }, t), [t, e]);
 }
-function On() {
-  let { matches: e } = w.useContext(s);
+function Vn() {
+  let { matches: e } = D.useContext(n);
   return e[e.length - 1]?.params ?? {};
 }
-function kn(e, { relative: t } = {}) {
-  let { matches: n } = w.useContext(s),
-    { pathname: r } = xn(),
-    i = JSON.stringify(U(n));
-  return w.useMemo(() => xe(e, JSON.parse(i), r, t === `path`), [e, i, r, t]);
+function Hn(e, { relative: t } = {}) {
+  let { matches: r } = D.useContext(n),
+    { pathname: i } = Pn(),
+    a = JSON.stringify(V(r));
+  return D.useMemo(() => Oe(e, JSON.parse(a), i, t === `path`), [e, a, i, t]);
 }
-function An(e, t, n) {
-  h(bn(), `useRoutes() may be used only in the context of a <Router> component.`);
-  let { navigator: a } = w.useContext(i),
-    { matches: o } = w.useContext(s),
-    c = o[o.length - 1],
-    l = c ? c.params : {};
-  c && c.pathname;
-  let u = c ? c.pathnameBase : `/`;
-  c && c.route;
-  let d = xn(),
+function Un(e, t, r) {
+  y(Nn(), `useRoutes() may be used only in the context of a <Router> component.`);
+  let { navigator: i } = D.useContext(o),
+    { matches: a } = D.useContext(n),
+    s = a[a.length - 1],
+    l = s ? s.params : {};
+  s && s.pathname;
+  let u = s ? s.pathnameBase : `/`;
+  s && s.route;
+  let d = Pn(),
     f;
   if (t) {
-    let e = typeof t == `string` ? x(t) : t;
-    h(
+    let e = typeof t == `string` ? T(t) : t;
+    y(
       u === `/` || e.pathname?.startsWith(u),
       `When overriding the location using \`<Routes location>\` or \`useRoutes(routes, location)\`, the location pathname must begin with the portion of the URL pathname that was matched by all parent routes. The current pathname base is "${u}" but pathname "${e.pathname}" was given in the \`location\` prop.`,
     ),
@@ -3200,45 +3391,47 @@ function An(e, t, n) {
     let e = u.replace(/^\//, ``).split(`/`);
     m = `/` + p.replace(/^\//, ``).split(`/`).slice(e.length).join(`/`);
   }
-  let g =
-      n && n.state.matches.length
-        ? n.state.matches.map((e) => Object.assign(e, { route: n.manifest[e.route.id] || e.route }))
-        : P(e, { pathname: m }),
-    _ = Ln(
-      g &&
-        g.map((e) =>
-          Object.assign({}, e, {
-            params: Object.assign({}, l, e.params),
-            pathname: W([
-              u,
-              a.encodeLocation
-                ? a.encodeLocation(
-                    e.pathname.replace(/%/g, `%25`).replace(/\?/g, `%3F`).replace(/#/g, `%23`),
-                  ).pathname
-                : e.pathname,
-            ]),
-            pathnameBase:
-              e.pathnameBase === `/`
-                ? u
-                : W([
-                    u,
-                    a.encodeLocation
-                      ? a.encodeLocation(
-                          e.pathnameBase
-                            .replace(/%/g, `%25`)
-                            .replace(/\?/g, `%3F`)
-                            .replace(/#/g, `%23`),
-                        ).pathname
-                      : e.pathnameBase,
-                  ]),
-          }),
-        ),
-      o,
-      n,
-    );
-  return t && _
-    ? w.createElement(
-        r.Provider,
+  let h;
+  h = r
+    ? r.state.matches.length
+      ? r.state.matches.map((e) => Object.assign(e, { route: r.manifest[e.route.id] || e.route }))
+      : r.router.match(r.state.location)
+    : ie(e, { pathname: m });
+  let g = Xn(
+    h &&
+      h.map((e) =>
+        Object.assign({}, e, {
+          params: Object.assign({}, l, e.params),
+          pathname: H([
+            u,
+            i.encodeLocation
+              ? i.encodeLocation(
+                  e.pathname.replace(/%/g, `%25`).replace(/\?/g, `%3F`).replace(/#/g, `%23`),
+                ).pathname
+              : e.pathname,
+          ]),
+          pathnameBase:
+            e.pathnameBase === `/`
+              ? u
+              : H([
+                  u,
+                  i.encodeLocation
+                    ? i.encodeLocation(
+                        e.pathnameBase
+                          .replace(/%/g, `%25`)
+                          .replace(/\?/g, `%3F`)
+                          .replace(/#/g, `%23`),
+                      ).pathname
+                    : e.pathnameBase,
+                ]),
+        }),
+      ),
+    a,
+    r,
+  );
+  return t && g
+    ? D.createElement(
+        c.Provider,
         {
           value: {
             location: {
@@ -3253,21 +3446,21 @@ function An(e, t, n) {
             navigationType: `POP`,
           },
         },
-        _,
+        g,
       )
-    : _;
+    : g;
 }
-function jn() {
-  let e = Kn(),
-    t = ke(e) ? `${e.status} ${e.statusText}` : e instanceof Error ? e.message : JSON.stringify(e),
+function Wn() {
+  let e = ar(),
+    t = Fe(e) ? `${e.status} ${e.statusText}` : e instanceof Error ? e.message : JSON.stringify(e),
     n = e instanceof Error ? e.stack : null;
-  return w.createElement(
-    w.Fragment,
+  return D.createElement(
+    D.Fragment,
     null,
-    w.createElement(`h2`, null, `Unexpected Application Error!`),
-    w.createElement(`h3`, { style: { fontStyle: `italic` } }, t),
+    D.createElement(`h2`, null, `Unexpected Application Error!`),
+    D.createElement(`h3`, { style: { fontStyle: `italic` } }, t),
     n
-      ? w.createElement(
+      ? D.createElement(
           `pre`,
           { style: { padding: `0.5rem`, backgroundColor: `rgba(200,200,200, 0.5)` } },
           n,
@@ -3276,13 +3469,13 @@ function jn() {
     null,
   );
 }
-var Mn = w.createElement(jn, null),
-  Nn = class extends w.Component {
+var Gn = D.createElement(Wn, null),
+  Kn = class extends D.Component {
     constructor(e) {
       super(e),
         (this.state = { location: e.location, revalidation: e.revalidation, error: e.error });
     }
-    static contextType = c;
+    static contextType = a;
     static getDerivedStateFromError(e) {
       return { error: e };
     }
@@ -3309,57 +3502,78 @@ var Mn = w.createElement(jn, null),
         `digest` in e &&
         typeof e.digest == `string`
       ) {
-        let t = vn(e.digest);
+        let t = jn(e.digest);
         t && (e = t);
       }
       let t =
         e === void 0
           ? this.props.children
-          : w.createElement(
-              s.Provider,
+          : D.createElement(
+              n.Provider,
               { value: this.props.routeContext },
-              w.createElement(a.Provider, { value: e, children: this.props.component }),
+              D.createElement(
+                l.Provider,
+                { value: this.props.routeContext.isDataRoute },
+                D.createElement(
+                  f.Provider,
+                  {
+                    value:
+                      this.props.routeContext.matches[this.props.routeContext.matches.length - 1]
+                        ?.route.id,
+                  },
+                  D.createElement(d.Provider, { value: e, children: this.props.component }),
+                ),
+              ),
             );
-      return this.context ? w.createElement(Fn, { error: e }, t) : t;
+      return this.context ? D.createElement(Jn, { error: e }, t) : t;
     }
   },
-  Pn = new WeakMap();
-function Fn({ children: e, error: t }) {
-  let { basename: n } = w.useContext(i);
+  qn = new WeakMap();
+function Jn({ children: e, error: t }) {
+  let { basename: n, navigator: r } = D.useContext(o);
   if (typeof t == `object` && t && `digest` in t && typeof t.digest == `string`) {
-    let e = _n(t.digest);
+    let e = An(t.digest);
     if (e) {
-      let r = Pn.get(t);
-      if (r) throw r;
-      let i = K(e.location, n),
-        a = i.absoluteURL || i.to;
-      if (jt(a)) throw Error(`Invalid redirect location`);
-      if (G && !Pn.get(t)) {
-        if (i.isExternal || e.reloadDocument) window.location.href = a;
+      let i = qn.get(t);
+      if (i) throw i;
+      let a = G(e.location, n),
+        o = a.absoluteURL || a.to;
+      if ((et(e.location, o, Ze(r), `allow-explicit`), Gt(o)))
+        throw Error(`Invalid redirect location`);
+      if (Le && !qn.get(t)) {
+        if (a.isExternal || e.reloadDocument) window.location.href = o;
         else {
           let n = Promise.resolve().then(() =>
-            window.__reactRouterDataRouter.navigate(i.to, { replace: e.replace }),
+            window.__reactRouterDataRouter.navigate(a.to, { replace: e.replace }),
           );
-          throw (Pn.set(t, n), n);
+          throw (qn.set(t, n), n);
         }
       }
-      return w.createElement(`meta`, { httpEquiv: `refresh`, content: `0;url=${a}` });
+      return D.createElement(`meta`, { httpEquiv: `refresh`, content: `0;url=${o}` });
     }
   }
   return e;
 }
-function In({ routeContext: e, match: t, children: r }) {
-  let i = w.useContext(n);
+function Yn({ routeContext: e, match: t, children: i }) {
+  let a = D.useContext(r);
   return (
-    i &&
-      i.static &&
-      i.staticContext &&
+    a &&
+      a.static &&
+      a.staticContext &&
       (t.route.errorElement || t.route.ErrorBoundary) &&
-      (i.staticContext._deepestRenderedBoundaryId = t.route.id),
-    w.createElement(s.Provider, { value: e }, r)
+      (a.staticContext._deepestRenderedBoundaryId = t.route.id),
+    D.createElement(
+      n.Provider,
+      { value: e },
+      D.createElement(
+        l.Provider,
+        { value: e.isDataRoute },
+        D.createElement(f.Provider, { value: t.route.id }, i),
+      ),
+    )
   );
 }
-function Ln(e, t = [], n) {
+function Xn(e, t = [], n) {
   let r = n?.state;
   if (e == null) {
     if (!r) return null;
@@ -3371,7 +3585,7 @@ function Ln(e, t = [], n) {
     a = r?.errors;
   if (a != null) {
     let e = i.findIndex((e) => e.route.id && a?.[e.route.id] !== void 0);
-    h(
+    y(
       e >= 0,
       `Could not find a matching route for errors on route IDs: ${Object.keys(a).join(`,`)}`,
     ),
@@ -3400,7 +3614,7 @@ function Ln(e, t = [], n) {
             c(e, {
               location: r.location,
               params: r.matches?.[0]?.params ?? {},
-              pattern: Ae(r.matches),
+              pattern: W(r.matches),
               errorInfo: t,
             });
           }
@@ -3412,10 +3626,10 @@ function Ln(e, t = [], n) {
       p = null;
     r &&
       ((u = a && n.route.id ? a[n.route.id] : void 0),
-      (f = n.route.errorElement || Mn),
+      (f = n.route.errorElement || Gn),
       o &&
         (s < 0 && c === 0
-          ? (Yn(
+          ? (cr(
               `route-fallback`,
               !1,
               "No `HydrateFallback` element provided to render during initial hydration",
@@ -3432,11 +3646,11 @@ function Ln(e, t = [], n) {
             : d
               ? p
               : n.route.Component
-                ? w.createElement(n.route.Component, null)
+                ? D.createElement(n.route.Component, null)
                 : n.route.element
                   ? n.route.element
                   : e),
-          w.createElement(In, {
+          D.createElement(Yn, {
             match: n,
             routeContext: { outlet: e, matches: m, isDataRoute: r != null },
             children: t,
@@ -3444,7 +3658,7 @@ function Ln(e, t = [], n) {
         );
       };
     return r && (n.route.ErrorBoundary || n.route.errorElement || c === 0)
-      ? w.createElement(Nn, {
+      ? D.createElement(Kn, {
           location: r.location,
           revalidation: r.revalidation,
           component: f,
@@ -3456,57 +3670,58 @@ function Ln(e, t = [], n) {
       : h();
   }, null);
 }
-function Rn(e) {
+function Zn(e) {
   return `${e} must be used within a data router.  See https://reactrouter.com/en/main/routers/picking-a-router.`;
 }
-function zn(e) {
-  let t = w.useContext(n);
-  return h(t, Rn(e)), t;
+function Qn(e) {
+  let t = D.useContext(r);
+  return y(t, Zn(e)), t;
 }
-function Bn(e) {
-  let t = w.useContext(o);
-  return h(t, Rn(e)), t;
+function $n(e) {
+  let t = D.useContext(i);
+  return y(t, Zn(e)), t;
 }
-function Vn(e) {
-  let t = w.useContext(s);
-  return h(t, Rn(e)), t;
+function er(e) {
+  let t = D.useContext(s);
+  return y(t, Zn(e)), t;
 }
-function Hn(e) {
-  let t = Vn(e),
-    n = t.matches[t.matches.length - 1];
-  return h(n.route.id, `${e} can only be used on routes that contain a unique "id"`), n.route.id;
+function tr(e) {
+  let t = D.useContext(u);
+  return y(t, Zn(e)), t;
 }
-function Un() {
-  return Hn(`useRouteId`);
+function nr(e) {
+  let t = D.useContext(f);
+  return y(t, `${e} can only be used on routes that contain a unique "id"`), t;
 }
-function Wn() {
-  let e = Bn(`useNavigation`);
-  return w.useMemo(() => {
-    let { matches: t, historyAction: n, ...r } = e.navigation;
+function rr() {
+  let { navigation: e } = tr(`useNavigation`);
+  return D.useMemo(() => {
+    let { matches: t, historyAction: n, ...r } = e;
     return r;
-  }, [e.navigation]);
+  }, [e]);
 }
-function Gn() {
-  let { matches: e, loaderData: t } = Bn(`useMatches`);
-  return w.useMemo(() => e.map((e) => ee(e, t)), [e, t]);
+function ir() {
+  let { matches: e } = $n(`useMatches`),
+    { loaderData: t } = er(`useMatches`);
+  return D.useMemo(() => e.map((e) => ae(e, t)), [e, t]);
 }
-function Kn() {
-  let e = w.useContext(a),
-    t = Bn(`useRouteError`),
-    n = Hn(`useRouteError`);
+function ar() {
+  let e = D.useContext(d),
+    t = er(`useRouteError`),
+    n = nr(`useRouteError`);
   return e === void 0 ? t.errors?.[n] : e;
 }
-function qn() {
-  let { router: e } = zn(`useNavigate`),
-    t = Hn(`useNavigate`),
-    n = w.useRef(!1);
+function or() {
+  let { router: e } = Qn(`useNavigate`),
+    t = nr(`useNavigate`),
+    n = D.useRef(!1);
   return (
-    w.useLayoutEffect(() => {
+    D.useLayoutEffect(() => {
       n.current = !0;
     }),
-    w.useCallback(
+    D.useCallback(
       async (r, i = {}) => {
-        g(n.current, Cn),
+        b(n.current, In),
           n.current &&
             (typeof r == `number`
               ? await e.navigate(r)
@@ -3516,41 +3731,46 @@ function qn() {
     )
   );
 }
-var Jn = {};
-function Yn(e, t, n) {
-  !t && !Jn[e] && ((Jn[e] = !0), g(!1, n));
+var sr = {};
+function cr(e, t, n) {
+  !t && !sr[e] && ((sr[e] = !0), b(!1, n));
 }
 export {
-  g as A,
-  K as C,
-  b as D,
-  m as E,
-  h as O,
-  P as S,
-  he as T,
-  j as _,
-  wn as a,
-  W as b,
-  Dn as c,
-  Kn as d,
-  Un as f,
-  De as g,
-  Oe as h,
-  Gn as i,
-  l as j,
-  x as k,
-  On as l,
-  tt as m,
-  bn as n,
-  Wn as o,
-  An as p,
-  xn as r,
-  Sn as s,
-  yn as t,
-  kn as u,
-  U as v,
-  xe as w,
-  de as x,
-  Ae as y,
+  Se as A,
+  N as C,
+  ve as D,
+  H as E,
+  b as F,
+  p as I,
+  w as M,
+  y as N,
+  G as O,
+  T as P,
+  Pe as S,
+  W as T,
+  mt as _,
+  Mn as a,
+  et as b,
+  ir as c,
+  Fn as d,
+  Bn as f,
+  Un as g,
+  ar as h,
+  $n as i,
+  v as j,
+  Oe as k,
+  Ln as l,
+  Hn as m,
+  Qn as n,
+  Nn as o,
+  Vn as p,
+  er as r,
+  Pn as s,
+  nr as t,
+  rr as u,
+  ht as v,
+  V as w,
+  U as x,
+  Ze as y,
 };
 //# sourceMappingURL=hooks.js.map

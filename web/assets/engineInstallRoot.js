@@ -1,170 +1,82 @@
-const __vite__mapDeps = (
-  i,
-  m = __vite__mapDeps,
-  d = m.f ||
-    (m.f = [
-      "assets/webview.js",
-      "assets/rolldown-runtime.js",
-      "assets/window.js",
-      "assets/global.js",
-      "assets/global.css",
-      "assets/image.js",
-      "assets/dist-js-Drt5j2Y6.js",
-    ]),
-) => i.map((i) => d[i]);
 import { r as e } from "./rolldown-runtime.js";
-import { S as t, a as n, c as r } from "./global.js";
-import { Pt as i } from "./notificationStore.js";
-import { i as a, n as o } from "./ipc.js";
-import { pt as s } from "./useLaunchArgsPreview.js";
-async function c() {
-  try {
-    let { getCurrentWebview: e } = await n(
-      async () => {
-        let { getCurrentWebview: e } = await import(`./webview.js`).then((e) => e.r);
-        return { getCurrentWebview: e };
-      },
-      __vite__mapDeps([0, 1, 2, 3, 4, 5]),
-    );
-    await e().setFocus();
-  } catch (e) {
-    r(`warn`, `App.DialogFocusRestoreFailed`, `could not refocus the webview after a dialog`, {
-      ...i(e),
-      context: { error: e },
-    });
-  }
-}
-async function l() {
-  try {
-    let { getCurrentWindow: e } = await n(
-      async () => {
-        let { getCurrentWindow: e } = await import(`./window.js`).then((e) => e.r);
-        return { getCurrentWindow: e };
-      },
-      __vite__mapDeps([2, 1, 3, 4, 5]),
-    );
-    return await e().isFocused();
-  } catch (e) {
-    return (
-      r(`warn`, `App.DialogFocusRestoreFailed`, `could not read window focus after a dialog`, {
-        ...i(e),
-        context: { error: e },
-      }),
-      !1
-    );
-  }
-}
+import { S as t, c as n } from "./global.js";
+import { Pt as r } from "./notificationStore.js";
+import { n as i } from "./ipc.js";
+import { pt as a } from "./useLaunchArgsPreview.js";
+var o = e(t(), 1),
+  s = new Map(),
+  c = new Map(),
+  l = new Set();
 function u(e) {
-  e?.isConnected && document.activeElement !== e && e.focus({ preventScroll: !0 });
-}
-async function d(e) {
-  try {
-    a() &&
-      (await c(),
-      setTimeout(() => {
-        document.hasFocus() ||
-          l().then(async (t) => {
-            t &&
-              (r(
-                `debug`,
-                `App.DialogFocusRestoreRetried`,
-                `webview still lacked focus after the dialog closed; refocusing`,
-              ),
-              await c(),
-              u(e));
-          });
-      }, 100)),
-      u(e);
-  } catch (e) {
-    r(`warn`, `App.DialogFocusRestoreFailed`, `could not restore focus after a dialog`, {
-      ...i(e),
-      context: { error: e },
-    });
-  }
-}
-async function f(e) {
-  let t = document.activeElement instanceof HTMLElement ? document.activeElement : null,
-    r = await n(() => import(`./dist-js-Drt5j2Y6.js`), __vite__mapDeps([6, 3, 1, 4]));
-  try {
-    return await r.open(e);
-  } finally {
-    await d(t);
-  }
-}
-var p = e(t(), 1),
-  m = new Map(),
-  h = new Map(),
-  g = new Set();
-function _(e) {
   return (
-    g.add(e),
+    l.add(e),
     () => {
-      g.delete(e);
+      l.delete(e);
     }
   );
 }
-function v(e, t) {
-  m.set(e, t);
-  for (let e of g) e();
+function d(e, t) {
+  s.set(e, t);
+  for (let e of l) e();
 }
-function y(e) {
+function f(e) {
   return e.startsWith(`/run/`);
 }
-function b(e) {
-  if (m.has(e) || h.has(e)) return;
-  let t = o(`get_display_path`, { path: e })
+function p(e) {
+  if (s.has(e) || c.has(e)) return;
+  let t = i(`get_display_path`, { path: e })
     .then(
       (t) => {
         typeof t == `string` && t !== ``
-          ? v(e, t)
-          : (r(
+          ? d(e, t)
+          : (n(
               `warn`,
               `App.DisplayPathLookupFailed`,
               `unusable display path answer for ${e}; showing it as held`,
             ),
-            v(e, e));
+            d(e, e));
       },
       (t) => {
-        r(
+        n(
           `warn`,
           `App.DisplayPathLookupFailed`,
           `display path lookup failed for ${e}; showing it as held`,
-          { ...i(t), context: { error: t } },
+          { ...r(t), context: { error: t } },
         ),
-          v(e, e);
+          d(e, e);
       },
     )
     .finally(() => {
-      h.get(e) === t && h.delete(e);
+      c.get(e) === t && c.delete(e);
     });
-  h.set(e, t);
+  c.set(e, t);
 }
-function x(e) {
-  let t = () => m.get(e) ?? e,
-    n = (0, p.useSyncExternalStore)(_, t, t);
+function m(e) {
+  let t = () => s.get(e) ?? e,
+    n = (0, o.useSyncExternalStore)(u, t, t);
   return (
-    (0, p.useEffect)(() => {
-      y(e) && b(e);
+    (0, o.useEffect)(() => {
+      f(e) && p(e);
     }, [e]),
     n
   );
 }
-function S(e) {
+function h(e) {
   return (e.latestVersion ?? e.appId.appName.replace(/^UE_/, ``)).split(/[.\-+]/).map((e) => {
     let t = Number.parseInt(e, 10);
     return Number.isNaN(t) ? 0 : t;
   });
 }
-function C(e, t) {
-  let n = S(e),
-    r = S(t);
+function g(e, t) {
+  let n = h(e),
+    r = h(t);
   for (let e = 0; e < Math.max(n.length, r.length); e++) {
     let t = (r[e] ?? 0) - (n[e] ?? 0);
     if (t !== 0) return t;
   }
   return 0;
 }
-function w(e) {
+function _(e) {
   let t = e.replace(/[\\/]+$/, ``),
     n = Math.max(t.lastIndexOf(`\\`), t.lastIndexOf(`/`));
   if (n < 0) return null;
@@ -177,32 +89,32 @@ function w(e) {
       ? `${r}${t[n]}`
       : r;
 }
-function T(e) {
+function v(e) {
   return (
     /^[A-Za-z]:[\\/](program files|program files \(x86\)|windows)([\\/]|$)/i.test(e) ||
     /^\/(applications|library|system)(\/|$)/i.test(e)
   );
 }
-function E(e) {
+function y(e) {
   let t = [
-    ...e.filter((e) => (e.installed || e.incomplete) && e.installLocation && !T(e.installLocation)),
-  ].sort(C)[0];
-  return t?.installLocation ? w(t.installLocation) : null;
+    ...e.filter((e) => (e.installed || e.incomplete) && e.installLocation && !v(e.installLocation)),
+  ].sort(g)[0];
+  return t?.installLocation ? _(t.installLocation) : null;
 }
-function D(e, t) {
+function b(e, t) {
   let n = (e) => e.replace(/[\\/]+$/, ``).toLowerCase();
   return n(e) === n(t);
 }
-function O(e, t, n = null) {
+function x(e, t, n = null) {
   return e.toolsInstallDir
     ? e.toolsInstallDir
-    : E(t) ||
-        (!n || !D(e.defaultInstallDir, n.games)
+    : y(t) ||
+        (!n || !b(e.defaultInstallDir, n.games)
           ? e.defaultInstallDir
           : n.tools || e.defaultInstallDir);
 }
-function k(e, t, n, r = null) {
-  return s(e.namespaceId) ? O(t, n, r) : t.defaultInstallDir;
+function S(e, t, n, r = null) {
+  return a(e.namespaceId) ? x(t, n, r) : t.defaultInstallDir;
 }
-export { f as a, x as i, D as n, O as r, k as t };
+export { m as i, b as n, x as r, S as t };
 //# sourceMappingURL=engineInstallRoot.js.map

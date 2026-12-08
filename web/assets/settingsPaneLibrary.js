@@ -12,13 +12,13 @@ import {
   lt as f,
 } from "./notificationStore.js";
 import { Ct as p, at as m, bt as h, dt as g, gt as _, st as v } from "./useLaunchArgsPreview.js";
-import { M as y, m as b, p as x } from "./main.js";
+import { N as y, h as b, m as x } from "./main.js";
 import { n as S, r as C } from "./SettingsModal.js";
-import { I as w } from "./EdsViewModeSelect.js";
+import { B as w } from "./EdsViewModeSelect.js";
 import { S as T, c as E, n as D, x as O } from "./global.js";
 import { It as k, xt as A } from "./icons.js";
 import { n as j, t as M } from "./useInstallScanEntryPoint.js";
-import { a as N, p as P, t as F } from "./useLibrary.js";
+import { a as N, m as P, t as F } from "./useLibrary.js";
 import { k as I } from "./ipc.js";
 import { n as L } from "./bindings.js";
 function R() {
@@ -117,33 +117,49 @@ function G({ catalogItem: e, className: t }) {
   });
 }
 var K = { hiddenList: `rr0AviHp`, hiddenRow: `Uf-EnY0j`, hiddenTitle: `Vp6rY9fs` };
-function q({ items: e, onUnhide: t }) {
-  let { t: r } = w(`games`),
-    o = g((e) => e.catalog);
+function q({ items: e, onUnhide: t, focusAfterLast: r }) {
+  let { t: o } = w(`games`),
+    s = g((e) => e.catalog),
+    c = (0, U.useRef)(new Map()),
+    l = (n) => {
+      let a = e[n + 1] ?? e[n - 1],
+        o = a && c.current.get(i(a.appId));
+      o ? o.focus() : r(), t(e[n]);
+    },
+    u = (e) => {
+      e.key === `Enter` && e.repeat && e.preventDefault();
+    };
   return (0, V.jsx)(`ul`, {
     id: `library-hidden-items-list`,
     className: K.hiddenList,
-    children: e.map((e) => {
-      let s = i(e.appId),
-        c = a(e, o[e.appId.itemId]);
+    children: e.map((e, t) => {
+      let r = i(e.appId),
+        d = a(e, s[e.appId.itemId]);
       return (0, V.jsxs)(
         `li`,
         {
           className: K.hiddenRow,
           children: [
-            (0, V.jsx)(G, { catalogItem: o[e.appId.itemId] }),
-            (0, V.jsx)(`span`, { className: K.hiddenTitle, title: c, children: c }),
+            (0, V.jsx)(G, { catalogItem: s[e.appId.itemId] }),
+            (0, V.jsx)(`span`, { className: K.hiddenTitle, title: d, children: d }),
             (0, V.jsx)(n, {
               variant: `secondary`,
               size: `sm`,
-              onClick: () => t(e),
-              "data-testid": D.settingsPage.unhideItemButton(s),
-              "aria-label": `${r(`actions.unhide`)} ${c}`,
-              children: r(`actions.unhide`),
+              ref: (e) => (
+                e && c.current.set(r, e),
+                () => {
+                  c.current.delete(r);
+                }
+              ),
+              onClick: () => l(t),
+              onKeyDown: u,
+              "data-testid": D.settingsPage.unhideItemButton(r),
+              "aria-label": `${o(`actions.unhide`)} ${d}`,
+              children: o(`actions.unhide`),
             }),
           ],
         },
-        s,
+        r,
       );
     }),
   });
@@ -214,7 +230,8 @@ function X() {
     a = Y(),
     o = j(),
     { data: s } = R(),
-    c = Z(s ?? [], i.language);
+    c = Z(s ?? [], i.language),
+    l = (0, U.useRef)(null);
   return (0, V.jsxs)(S, {
     heading: e(`settings:nav.library`),
     "data-testid": D.settingsPage.librarySection,
@@ -227,6 +244,7 @@ function X() {
           (0, V.jsx)(r, {
             size: `lg`,
             checked: a.showHiddenItems,
+            ref: l,
             onChange: a.setShowHiddenItems,
             disabled: a.busy,
             "aria-labelledby": e,
@@ -252,7 +270,12 @@ function X() {
                 className: a.listOpen ? J.chevronOpen : J.chevron,
               }),
             }),
-            a.listOpen && (0, V.jsx)(q, { items: a.hiddenOwnedItems, onUnhide: a.unhide }),
+            a.listOpen &&
+              (0, V.jsx)(q, {
+                items: a.hiddenOwnedItems,
+                onUnhide: a.unhide,
+                focusAfterLast: () => l.current?.focus(),
+              }),
           ],
         }),
       o.offered && (0, V.jsx)(Q, {}),

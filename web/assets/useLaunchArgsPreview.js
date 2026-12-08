@@ -1,6 +1,6 @@
 import { r as e } from "./rolldown-runtime.js";
 import { S as t, c as n, i as r, o as i } from "./global.js";
-import { I as a, n as o } from "./EdsViewModeSelect.js";
+import { B as a, n as o } from "./EdsViewModeSelect.js";
 import {
   A as s,
   At as c,
@@ -857,9 +857,9 @@ var mt = 21e3,
   R = { request: null, phase: `idle`, resolvedRelationshipId: null, dismissed: !1 };
 function z(e) {
   return {
-    namespace: e.target?.namespaceId ?? null,
-    item: e.target?.itemId ?? null,
-    offer: e.target?.offerId ?? null,
+    namespace: e.target.namespaceId,
+    item: e.target.itemId ?? null,
+    offer: e.target.offerId ?? null,
     acquisition: e.acquisition,
   };
 }
@@ -910,7 +910,7 @@ var _t = r((e, t) => ({
     let { request: i, phase: a, dismissed: o } = t();
     if (!i || i.id !== r || a !== `pending`) return;
     let s = Date.now() - i.requestedAt;
-    i.acquisition && (!i.target || o)
+    i.acquisition && o
       ? (e(R),
         n(`warn`, `Library.Focus.NotFound`, `acquired game did not arrive; giving up`, {
           trigger: i.trigger,

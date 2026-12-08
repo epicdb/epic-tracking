@@ -1,7 +1,7 @@
 import { r as e } from "./rolldown-runtime.js";
 import { G as t, H as n, j as r } from "./notificationStore.js";
 import { S as i } from "./global.js";
-import { I as a } from "./EdsViewModeSelect.js";
+import { B as a } from "./EdsViewModeSelect.js";
 var o = e(i(), 1);
 function s(e) {
   return e === `Mac` ? 1e3 : 1024;

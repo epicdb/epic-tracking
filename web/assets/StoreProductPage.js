@@ -1,5 +1,5 @@
 import { t as e } from "./useStoreRouteWebview.js";
-import { l as t, r as n } from "./hooks.js";
+import { p as t, s as n } from "./hooks.js";
 import { n as r, x as i } from "./global.js";
 import { n as a } from "./main.js";
 var o = i();

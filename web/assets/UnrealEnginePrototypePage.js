@@ -1,247 +1,248 @@
 import { r as e } from "./rolldown-runtime.js";
 import {
   $t as t,
-  At as n,
-  Bn as r,
-  Bt as i,
-  Cn as a,
-  Ct as o,
-  Dn as s,
-  Dt as c,
-  En as l,
-  Et as u,
-  Ft as d,
-  Gt as f,
-  Hn as p,
-  Ht as m,
-  In as h,
-  It as g,
-  Jt as _,
-  Kt as v,
-  Ln as y,
-  Lt as b,
-  Mt as x,
-  Nt as S,
-  On as C,
-  Ot as w,
-  P as T,
-  Pt as E,
-  Q as D,
-  Qt as O,
-  Rn as k,
-  Rt as ee,
-  St as te,
-  Tn as ne,
-  Tt as A,
-  Un as j,
-  Ut as re,
-  Vn as ie,
-  Wn as M,
-  Wt as ae,
-  Xt as oe,
-  Yt as se,
-  Zt as ce,
-  _n as le,
-  _r as ue,
-  _t as de,
-  a as fe,
-  an as pe,
-  at as me,
-  bt as he,
-  ci as ge,
-  cn as _e,
-  d as ve,
-  dn as ye,
-  dr as be,
-  dt as xe,
-  en as Se,
-  fn as Ce,
-  ft as we,
-  gn as Te,
-  gr as Ee,
-  gt as De,
-  h as Oe,
-  hn as ke,
-  hr as Ae,
-  ht as je,
-  in as Me,
-  it as Ne,
-  j as N,
-  jt as Pe,
-  kr as Fe,
-  kt as Ie,
-  l as Le,
-  ln as Re,
-  lr as ze,
-  lt as Be,
-  mn as Ve,
-  mr as He,
-  mt as Ue,
-  nn as We,
-  nt as Ge,
-  on as Ke,
-  ot as qe,
-  pn as Je,
-  pr as Ye,
-  pt as Xe,
-  qt as Ze,
-  r as Qe,
-  rn as $e,
-  rr as et,
-  rt as tt,
-  sn as nt,
-  sr as P,
-  st as rt,
-  tn as it,
-  un as at,
-  ut as ot,
-  v as st,
-  vn as ct,
-  vt as lt,
-  wn as ut,
-  wt as dt,
-  xn as ft,
-  xt as pt,
-  yn as mt,
-  yt as ht,
-  zn as gt,
-  zt as _t,
+  An as n,
+  At as r,
+  Bn as i,
+  Bt as a,
+  Cn as o,
+  Ct as s,
+  Dn as c,
+  Dt as l,
+  En as u,
+  Et as d,
+  F as f,
+  Ft as p,
+  Gn as m,
+  Gt as h,
+  Hn as g,
+  Ht as _,
+  It as v,
+  Jt as y,
+  Kn as b,
+  Kt as x,
+  Lt as S,
+  M as C,
+  Mt as w,
+  Nt as T,
+  On as E,
+  Ot as D,
+  Pt as ee,
+  Q as O,
+  Qt as te,
+  Rn as ne,
+  Rt as k,
+  St as re,
+  Tn as ie,
+  Tt as ae,
+  Un as oe,
+  Vn as A,
+  Vt as j,
+  Wn as se,
+  Wt as ce,
+  Xt as le,
+  Yt as ue,
+  Zt as de,
+  _n as fe,
+  _r as pe,
+  _t as me,
+  a as he,
+  an as ge,
+  ar as _e,
+  at as ve,
+  bn as ye,
+  bt as be,
+  cn as xe,
+  di as Se,
+  dn as Ce,
+  dr as we,
+  en as Te,
+  f as Ee,
+  fn as De,
+  g as Oe,
+  gn as ke,
+  gr as Ae,
+  gt as je,
+  hn as Me,
+  hr as Ne,
+  ht as Pe,
+  in as Fe,
+  it as Ie,
+  jr as Le,
+  jt as Re,
+  kn as ze,
+  kt as Be,
+  l as Ve,
+  ln as He,
+  lr as M,
+  lt as Ue,
+  mn as We,
+  mt as Ge,
+  nn as Ke,
+  nt as qe,
+  on as Je,
+  ot as Ye,
+  pn as Xe,
+  pr as Ze,
+  pt as Qe,
+  qt as $e,
+  r as et,
+  rn as tt,
+  rt as nt,
+  sn as rt,
+  st as it,
+  tn as at,
+  u as ot,
+  un as st,
+  ut as ct,
+  vn as lt,
+  vr as ut,
+  vt as dt,
+  wt as ft,
+  xn as pt,
+  xt as mt,
+  y as ht,
+  yn as gt,
+  yr as _t,
+  yt as vt,
+  zn as yt,
+  zt as bt,
 } from "./main.js";
-import { h as vt, n as F, v as yt } from "./ipc.js";
-import { S as bt, c as I, i as xt, n as L, o as St, r as Ct, x as wt } from "./global.js";
-import { a as Tt, r as Et } from "./hooks.js";
+import { h as xt, n as N, v as St } from "./ipc.js";
+import { S as Ct, c as P, i as wt, n as F, o as Tt, r as Et, x as Dt } from "./global.js";
+import { l as Ot, s as kt } from "./hooks.js";
 import {
-  _ as Dt,
-  d as Ot,
-  f as kt,
-  g as At,
-  h as jt,
-  l as Mt,
-  m as Nt,
-  n as Pt,
-  p as Ft,
-  r as It,
-  s as Lt,
-  v as Rt,
+  _ as At,
+  d as jt,
+  f as Mt,
+  g as Nt,
+  h as Pt,
+  l as Ft,
+  m as It,
+  n as Lt,
+  p as Rt,
+  r as zt,
+  s as Bt,
+  v as Vt,
 } from "./useGameLaunch.js";
 import {
-  A as R,
-  F as zt,
-  H as Bt,
-  L as Vt,
-  Nt as Ht,
-  Pt as Ut,
-  Q as Wt,
-  d as Gt,
-  k as Kt,
-  lt as qt,
+  A as I,
+  F as Ht,
+  H as Ut,
+  L as Wt,
+  Nt as Gt,
+  Pt as Kt,
+  Q as qt,
+  d as Jt,
+  k as Yt,
+  lt as Xt,
 } from "./notificationStore.js";
-import { I as z, r as Jt } from "./EdsViewModeSelect.js";
+import { B as L, r as Zt } from "./EdsViewModeSelect.js";
 import {
-  C as Yt,
-  Ct as Xt,
-  D as Zt,
-  J as Qt,
-  Nt as $t,
-  Q as en,
-  St as tn,
-  T as nn,
-  U as rn,
-  Ut as an,
-  Y as on,
-  Z as sn,
-  _ as cn,
-  a as ln,
-  c as un,
-  d as dn,
-  et as fn,
-  ft as pn,
-  g as mn,
-  h as hn,
-  i as gn,
-  l as _n,
-  m as vn,
-  o as yn,
-  p as bn,
-  r as xn,
-  s as B,
-  t as Sn,
-  u as Cn,
-  v as wn,
+  $ as Qt,
+  C as $t,
+  D as en,
+  Ht as tn,
+  J as nn,
+  Mt as rn,
+  Q as an,
+  St as on,
+  T as sn,
+  U as cn,
+  Y as ln,
+  Z as un,
+  _ as dn,
+  a as fn,
+  c as pn,
+  d as mn,
+  dt as hn,
+  g as gn,
+  h as _n,
+  i as vn,
+  l as yn,
+  m as bn,
+  o as xn,
+  p as Sn,
+  r as Cn,
+  s as R,
+  t as wn,
+  u as Tn,
+  v as En,
+  xt as Dn,
 } from "./useOpenInstallLocation.js";
-import { t as Tn } from "./useLibrary.js";
-import { i as En, o as Dn, r as On, t as kn } from "./productStateStore.js";
+import { t as On } from "./useLibrary.js";
+import { i as kn, o as An, r as jn, t as Mn } from "./productStateStore.js";
 import {
-  A as An,
-  Ct as jn,
-  E as Mn,
-  F as Nn,
-  G as Pn,
-  Ht as Fn,
-  M as In,
-  Mt as Ln,
-  O as Rn,
-  Pt as zn,
-  Q as Bn,
-  S as Vn,
-  Tt as Hn,
-  X as Un,
-  c as Wn,
-  ct as Gn,
-  i as Kn,
-  jt as qn,
-  k as Jn,
-  l as Yn,
-  n as Xn,
-  pt as Zn,
-  st as Qn,
-  t as $n,
-  u as er,
-  ut as tr,
-  vt as nr,
-  w as rr,
-  x as ir,
+  A as Nn,
+  Ct as Pn,
+  E as Fn,
+  F as In,
+  G as Ln,
+  Ht as Rn,
+  M as zn,
+  Mt as Bn,
+  O as Vn,
+  Pt as Hn,
+  Q as Un,
+  S as Wn,
+  Tt as Gn,
+  X as Kn,
+  c as qn,
+  ct as Jn,
+  i as Yn,
+  jt as Xn,
+  k as Zn,
+  l as Qn,
+  n as $n,
+  pt as er,
+  st as tr,
+  t as nr,
+  u as rr,
+  ut as ir,
+  vt as ar,
+  w as or,
+  x as sr,
 } from "./icons.js";
 import {
-  E as ar,
-  I as or,
-  L as V,
-  N as H,
-  T as sr,
-  _ as cr,
-  a as lr,
-  b as ur,
-  c as dr,
-  f as fr,
-  i as pr,
-  j as mr,
-  m as hr,
-  n as gr,
-  o as U,
-  p as _r,
-  r as vr,
-  s as yr,
-  t as br,
-  u as xr,
-  v as Sr,
+  E as cr,
+  I as lr,
+  L as z,
+  N as B,
+  T as ur,
+  _ as dr,
+  a as fr,
+  b as pr,
+  c as mr,
+  f as hr,
+  i as gr,
+  j as _r,
+  m as vr,
+  n as yr,
+  o as V,
+  p as br,
+  r as H,
+  s as xr,
+  t as Sr,
+  u as Cr,
+  v as wr,
 } from "./eds.js";
-import { t as Cr } from "./useByteFormatters.js";
-import { h as wr, m as Tr, t as Er } from "./useEngines.js";
-import { t as Dr } from "./Trans.js";
-import { n as Or } from "./bindings.js";
-import { r as kr } from "./unwrapResult.js";
-import { dt as Ar, ft as jr, h as Mr, ht as Nr, rt as Pr } from "./useLaunchArgsPreview.js";
-import { o as Fr } from "./useBridge.js";
-import { n as Ir, t as Lr } from "./toolGateStore.js";
-import { C as Rr, i as zr, x as Br } from "./downloadStore.js";
-import { n as Vr, r as Hr, t as Ur } from "./useEnginePlugins.js";
-import { i as Wr } from "./engineInstallRoot.js";
-import { t as Gr } from "./useNonCabinedAccess.js";
-import { n as Kr, r as qr, t as Jr } from "./purify.es.js";
-import { r as Yr } from "./uiStore.js";
-var W = e(bt(), 1),
-  Xr = { shell: `Zx2m5RTd`, content: `K9uDVeld`, surface: `_7VsOC-w9`, placeholder: `_0VJ-icQ-` },
-  Zr = new Set([
+import { t as Tr } from "./useByteFormatters.js";
+import { h as Er, m as Dr, t as Or } from "./useEngines.js";
+import { t as kr } from "./Trans.js";
+import { n as Ar } from "./bindings.js";
+import { r as jr } from "./unwrapResult.js";
+import { dt as Mr, ft as Nr, h as Pr, ht as Fr, rt as Ir } from "./useLaunchArgsPreview.js";
+import { o as Lr } from "./useBridge.js";
+import { n as Rr, t as zr } from "./toolGateStore.js";
+import { C as Br, i as Vr, x as Hr } from "./downloadStore.js";
+import { n as Ur, r as Wr, t as Gr } from "./useEnginePlugins.js";
+import { i as Kr } from "./engineInstallRoot.js";
+import { t as qr } from "./useNonCabinedAccess.js";
+import { n as Jr, r as Yr, t as Xr } from "./purify.es.js";
+import { r as Zr } from "./uiStore.js";
+var U = e(Ct(), 1),
+  Qr = { shell: `Zx2m5RTd`, content: `K9uDVeld`, surface: `_7VsOC-w9`, placeholder: `_0VJ-icQ-` },
+  $r = new Set([
     `queued`,
     `installing`,
     `updating`,
@@ -251,71 +252,71 @@ var W = e(bt(), 1),
     `repairingPaused`,
     `preloading`,
   ]),
-  Qr = new Set([`running`, `installingPrereqs`]),
-  $r = new Set([`canResumeInstall`, `preloaded`, `canResumePreload`]);
-function ei(e, t) {
+  ei = new Set([`running`, `installingPrereqs`]),
+  ti = new Set([`canResumeInstall`, `preloaded`, `canResumePreload`]);
+function ni(e, t) {
   return e === null || e === `canInstall`
     ? `notInstalled`
-    : Qr.has(e)
+    : ei.has(e)
       ? `running`
-      : Zr.has(e) || (t !== null && Zr.has(t))
+      : $r.has(e) || (t !== null && $r.has(t))
         ? `busy`
-        : $r.has(e)
+        : ti.has(e)
           ? `incomplete`
           : e === `update`
             ? `updateRequired`
             : null;
 }
-var ti = {
+var ri = {
   notInstalled: `projects.uefn.notInstalled`,
   incomplete: `projects.uefn.incomplete`,
   running: `projects.uefn.alreadyRunning`,
   busy: `projects.uefn.busy`,
   updateRequired: `projects.uefn.updateRequired`,
 };
-function ni() {
-  let { t: e } = z(`unrealEngine`),
-    t = le(),
-    { data: n } = Tn(),
-    { startLaunch: r } = Pt(`ue_projects`),
-    i = Gt((e) => e.addToast),
-    a = qt(),
-    o = (0, W.useMemo)(() => {
-      let e = ke(n);
-      return e ? R(e.appId) : null;
+function ii() {
+  let { t: e } = L(`unrealEngine`),
+    t = gt(),
+    { data: n } = On(),
+    { startLaunch: r } = Lt(`ue_projects`),
+    i = Jt((e) => e.addToast),
+    a = Xt(),
+    o = (0, U.useMemo)(() => {
+      let e = fe(n);
+      return e ? I(e.appId) : null;
     }, [n]);
-  return (0, W.useCallback)(
+  return (0, U.useCallback)(
     (n) => {
-      let s = t?.installed ? kn(R(t.item.appId)) : null,
-        c = o ? kn(o) : null,
-        l = ei(s, c);
+      let s = t?.installed ? Mn(I(t.item.appId)) : null,
+        c = o ? Mn(o) : null,
+        l = ni(s, c);
       if (l !== null || !t) {
         let t = l ?? `notInstalled`;
-        I(`debug`, `Engines.UefnProjectOpenBlocked`, `UEFN can't open an island now`, {
+        P(`debug`, `Engines.UefnProjectOpenBlocked`, `UEFN can't open an island now`, {
           context: { reason: t, uefnState: s, fortniteState: c },
         }),
-          i(e(ti[t]), t === `running` ? `info` : `error`, void 0, { userInitiated: !0 });
+          i(e(ri[t]), t === `running` ? `info` : `error`, void 0, { userInitiated: !0 });
         return;
       }
       let u = { uefnProjectPath: n };
       r(t.item.appId, t.catalog.title || e(`projects.kind.uefn`), void 0, u).then(async (e) => {
         if (!e) {
           try {
-            let { missing: e, sourcesChanged: t } = await F(`ue_missing_project_files`, {
+            let { missing: e, sourcesChanged: t } = await N(`ue_missing_project_files`, {
               descriptorPaths: [n],
             });
             if (e.length === 0 && !t) return;
           } catch (e) {
-            I(`warn`, `Projects.PresenceCheckFailed`, `island presence check failed`, { ...Ut(e) });
+            P(`warn`, `Projects.PresenceCheckFailed`, `island presence check failed`, { ...Kt(e) });
           }
-          a.invalidateQueries({ queryKey: gt.all });
+          a.invalidateQueries({ queryKey: A.all });
         }
       });
     },
     [t, o, r, i, a, e],
   );
 }
-var ri = {
+var ai = {
   card: `_-1tg7l-U`,
   ghost: `nj9Lj8P2`,
   solid: `o1g4BCBJ`,
@@ -342,7 +343,7 @@ var ri = {
   gap24: `_9wySPvHd`,
   gap32: `dit9gNgn`,
 };
-function ii({
+function oi({
   variant: e = `material`,
   padding: t = 24,
   radius: n = 16,
@@ -354,18 +355,18 @@ function ii({
   ...c
 }) {
   let l = [
-    ri.card,
-    ri[e],
-    ri[`p${t}`],
-    ri[`r${n}`],
-    ri[r],
-    ri[`gap${i}`],
-    a === `button` ? ri.interactive : ``,
+    ai.card,
+    ai[e],
+    ai[`p${t}`],
+    ai[`r${n}`],
+    ai[r],
+    ai[`gap${i}`],
+    a === `button` ? ai.interactive : ``,
     o ?? ``,
   ]
     .filter(Boolean)
     .join(` `);
-  return (0, W.createElement)(
+  return (0, U.createElement)(
     a,
     {
       "data-component": `CosmosCard`,
@@ -376,9 +377,9 @@ function ii({
     s,
   );
 }
-var ai = { link: `dRMF-hMN`, tail: `EvuhsY97`, icon: `_7MPweGwi` },
-  G = wt();
-function oi({
+var si = { link: `dRMF-hMN`, tail: `EvuhsY97`, icon: `_7MPweGwi` },
+  W = Dt();
+function ci({
   label: e,
   onClick: t,
   icon: n = `external`,
@@ -389,50 +390,50 @@ function oi({
   let o = e.split(` `),
     s = o.pop() ?? ``,
     c = o.length ? `${o.join(` `)} ` : ``;
-  return (0, G.jsxs)(`button`, {
+  return (0, W.jsxs)(`button`, {
     type: `button`,
     "data-component": `CosmosTextLink`,
     "aria-label": i,
     "data-testid": a,
-    className: r ? `${ai.link} ${r}` : ai.link,
+    className: r ? `${si.link} ${r}` : si.link,
     onClick: t,
     children: [
       c,
-      (0, G.jsxs)(`span`, {
-        className: ai.tail,
+      (0, W.jsxs)(`span`, {
+        className: si.tail,
         children: [
           s,
           n === `external` &&
-            (0, G.jsx)(Fn, { className: ai.icon, width: 14, height: 14, "aria-hidden": !0 }),
+            (0, W.jsx)(Rn, { className: si.icon, width: 14, height: 14, "aria-hidden": !0 }),
           n === `chevron` &&
-            (0, G.jsx)(Ln, { className: ai.icon, width: 14, height: 14, "aria-hidden": !0 }),
+            (0, W.jsx)(Bn, { className: si.icon, width: 14, height: 14, "aria-hidden": !0 }),
         ],
       }),
     ],
   });
 }
-var si = 500,
-  ci = Symbol(`not-latched`);
-function li(e, t, { ready: n }) {
-  let r = et((e) => e.saveOffset),
-    i = et((e) => e.getOffset),
-    a = (0, W.useRef)(ci),
-    o = (0, W.useRef)(null),
-    s = (0, W.useRef)(t);
+var li = 500,
+  ui = Symbol(`not-latched`);
+function di(e, t, { ready: n }) {
+  let r = _e((e) => e.saveOffset),
+    i = _e((e) => e.getOffset),
+    a = (0, U.useRef)(ui),
+    o = (0, U.useRef)(null),
+    s = (0, U.useRef)(t);
   s.current !== t && ((s.current = t), (o.current = null)),
-    (0, W.useLayoutEffect)(() => {
+    (0, U.useLayoutEffect)(() => {
       if (a.current === t) return;
       let r = e.current,
         s = t ? i(t) : 0;
       s <= 0
-        ? (a.current !== ci && r && (r.scrollTop = 0), (a.current = t))
+        ? (a.current !== ui && r && (r.scrollTop = 0), (a.current = t))
         : n &&
           (o.current === null && (o.current = performance.now()),
           ((r && ((r.scrollTop = s), r.scrollTop >= s - 1)) ||
-            performance.now() - o.current >= si) &&
+            performance.now() - o.current >= li) &&
             (a.current = t));
     }),
-    (0, W.useLayoutEffect)(() => {
+    (0, U.useLayoutEffect)(() => {
       if (a.current === t) return;
       let e = () => {
           a.current = t;
@@ -443,7 +444,7 @@ function li(e, t, { ready: n }) {
         for (let t of n) document.removeEventListener(t, e);
       };
     }, [t]),
-    (0, W.useLayoutEffect)(() => {
+    (0, U.useLayoutEffect)(() => {
       let n = e.current;
       if (!n || !t) return;
       let i = n.scrollTop,
@@ -458,15 +459,15 @@ function li(e, t, { ready: n }) {
       );
     }, [e, r, t]);
 }
-var ui = new Map();
-function di(e) {
-  let t = ui.get(e);
-  return t || ((t = new Intl.RelativeTimeFormat(e, { numeric: `auto` })), ui.set(e, t)), t;
+var fi = new Map();
+function pi(e) {
+  let t = fi.get(e);
+  return t || ((t = new Intl.RelativeTimeFormat(e, { numeric: `auto` })), fi.set(e, t)), t;
 }
-function fi(e, t, n) {
-  return D(e, t, n) ?? e;
+function mi(e, t, n) {
+  return O(e, t, n) ?? e;
 }
-var pi = [
+var hi = [
   [`year`, 31557600],
   [`month`, 2629800],
   [`week`, 604800],
@@ -475,67 +476,67 @@ var pi = [
   [`minute`, 60],
   [`second`, 1],
 ];
-function mi(e, t, n = new Date()) {
+function gi(e, t, n = new Date()) {
   let r = Math.min(0, Math.round((new Date(e).getTime() - n.getTime()) / 1e3)),
-    i = di(t),
+    i = pi(t),
     a = Math.abs(r);
-  for (let [e, t] of pi) if (a >= t || e === `second`) return i.format(Math.round(r / t), e);
+  for (let [e, t] of hi) if (a >= t || e === `second`) return i.format(Math.round(r / t), e);
   return i.format(0, `second`);
 }
-var hi = new Map();
-function gi(e) {
-  let t = hi.get(e);
-  return t || ((t = new Intl.NumberFormat(e)), hi.set(e, t)), t;
-}
-function _i(e, t) {
-  return gi(t).format(e);
-}
+var _i = new Map();
 function vi(e) {
+  let t = _i.get(e);
+  return t || ((t = new Intl.NumberFormat(e)), _i.set(e, t)), t;
+}
+function yi(e, t) {
+  return vi(t).format(e);
+}
+function bi(e) {
   return e === `running` || e === `installingPrereqs`;
 }
-function yi(e) {
-  return `editor-cold-start:${R(e)}`;
+function xi(e) {
+  return `editor-cold-start:${I(e)}`;
 }
-function bi(e, t) {
-  if (!Nt(kt(e))) return;
-  let n = yi(e),
-    r = R(e);
-  Ot(
+function Si(e, t) {
+  if (!It(Mt(e))) return;
+  let n = xi(e),
+    r = I(e);
+  jt(
     n,
     (e) =>
-      Dn.subscribe((t, n) => {
-        On(n, r) === `running` && !vi(On(t, r)) && e();
+      An.subscribe((t, n) => {
+        jn(n, r) === `running` && !bi(jn(t, r)) && e();
       }),
     1e4,
   ) &&
-    (Ft(n, t, Mt),
+    (Rt(n, t, Ft),
     t.then(
       (e) => {
-        e || Dt(n);
+        e || At(n);
       },
-      () => Dt(n),
+      () => At(n),
     ));
 }
-function xi(e) {
-  let { t } = z(`unrealEngine`),
-    n = qt(),
-    r = Gt((e) => e.addToast),
-    { data: i } = on(e),
-    a = (0, W.useCallback)(
+function Ci(e) {
+  let { t } = L(`unrealEngine`),
+    n = Xt(),
+    r = Jt((e) => e.addToast),
+    { data: i } = ln(e),
+    a = (0, U.useCallback)(
       (i) => {
         if (!e) return;
-        let a = Qt.byApp(R(e)),
+        let a = nn.byApp(I(e)),
           o = n.getQueryData(a);
         if (!o) return;
         let s = { ...o, autoUpdate: i };
         n.cancelQueries({ queryKey: a }),
           n.setQueryData(a, s),
-          kr(Or.setGameSettings(e, s))
+          jr(Ar.setGameSettings(e, s))
             .catch((s) => {
               n.setQueryData(a, o),
-                I(`warn`, `Library.Manage.SettingsSaveFailed`, `engine auto-update save failed`, {
-                  ...Ut(s),
-                  context: { appName: e.appName, enabled: i, err: Ht(s) },
+                P(`warn`, `Library.Manage.SettingsSaveFailed`, `engine auto-update save failed`, {
+                  ...Kt(s),
+                  context: { appName: e.appName, enabled: i, err: Gt(s) },
                 }),
                 r(t(`autoUpdate.saveFailed`), `error`);
             })
@@ -547,56 +548,56 @@ function xi(e) {
   return {
     enabled: o,
     set: a,
-    toggle: (0, W.useCallback)(() => {
+    toggle: (0, U.useCallback)(() => {
       o !== void 0 && a(!o);
     }, [o, a]),
   };
 }
-function Si(e, t, n) {
-  let r = qt(),
-    i = Gt((e) => e.addToast),
-    [a, o] = (0, W.useState)(!1),
-    [s, c] = (0, W.useState)(`modules`),
+function wi(e, t, n) {
+  let r = Xt(),
+    i = Jt((e) => e.addToast),
+    [a, o] = (0, U.useState)(!1),
+    [s, c] = (0, U.useState)(`modules`),
     l = !!e && n,
-    { data: u, isFetched: d } = Mr(e ?? Ci, { enabled: l, purpose: `manage_dialog` }),
-    { data: f } = Fr(),
-    p = (0, W.useMemo)(() => {
+    { data: u, isFetched: d } = Pr(e ?? Ti, { enabled: l, purpose: `manage_dialog` }),
+    { data: f } = Lr(),
+    p = (0, U.useMemo)(() => {
       if (!e || !f) return null;
-      let t = R(e);
-      return f.find((e) => R(e.appId) === t) ?? null;
+      let t = I(e);
+      return f.find((e) => I(e.appId) === t) ?? null;
     }, [e, f]),
     m = u?.components ?? [],
-    h = (0, W.useMemo)(
+    h = (0, U.useMemo)(
       () => ({ baseDownloadSize: u?.baseDownloadSize, baseInstallSize: u?.baseInstallSize }),
       [u?.baseDownloadSize, u?.baseInstallSize],
     ),
     g = p?.installedTags ?? null,
     _ = !!e && n && m.length > 0 && g !== null,
     v = f !== void 0 && (!l || d),
-    y = (0, W.useCallback)(() => o(!1), []),
-    b = (0, W.useCallback)((e = `modules`) => {
+    y = (0, U.useCallback)(() => o(!1), []),
+    b = (0, U.useCallback)((e = `modules`) => {
       c(e), o(!0);
     }, []),
-    x = (0, W.useCallback)(
+    x = (0, U.useCallback)(
       (n) => {
         if ((o(!1), !e)) return;
         let a = new Set(n),
           s = Array.from(new Set(m.filter((e) => a.has(e.uniqueId)).flatMap((e) => e.tags)));
         (async () => {
-          nn(e);
+          sn(e);
           try {
-            await F(`modify_install`, { appId: e, newTags: s });
+            await N(`modify_install`, { appId: e, newTags: s });
           } catch (r) {
-            if (Lt(r, { appId: e, action: `modify`, continue: () => x(n) })) return;
-            let a = zt(r) ? Vt(r, St.getFixedT(null, `errors`)) : String(r);
-            i(St.t(`games:toasts.modifyFailed`, { title: t, message: a }), `error`, 1e4, {
+            if (Bt(r, { appId: e, action: `modify`, continue: () => x(n) })) return;
+            let a = Ht(r) ? Wt(r, Tt.getFixedT(null, `errors`)) : String(r);
+            i(Tt.t(`games:toasts.modifyFailed`, { title: t, message: a }), `error`, 1e4, {
               userInitiated: !0,
             });
             return;
           } finally {
-            Yt(e);
+            $t(e);
           }
-          await r.invalidateQueries({ queryKey: Pr.installed });
+          await r.invalidateQueries({ queryKey: Ir.installed });
         })();
       },
       [e, m, r, i, t],
@@ -616,31 +617,31 @@ function Si(e, t, n) {
     base: h,
   };
 }
-var Ci = { namespaceId: ``, itemId: ``, appName: `` },
-  wi = {
-    store: Ir,
+var Ti = { namespaceId: ``, itemId: ``, appName: `` },
+  Ei = {
+    store: Rr,
     bulkCommand: `check_engine_install_requirements_bulk`,
     singleCommand: `check_engine_install_requirements`,
     acquireCommand: `acquire_engine_entitlement`,
-    refreshAfterAcquire: Er.all,
+    refreshAfterAcquire: Or.all,
   },
-  Ti = {
-    store: Lr,
+  Di = {
+    store: zr,
     bulkCommand: `check_tool_install_requirements_bulk`,
     singleCommand: null,
     acquireCommand: `acquire_tool_entitlement`,
   };
-function Ei(e) {
-  return jr(e.namespaceId) ? Ti : wi;
+function Oi(e) {
+  return Nr(e.namespaceId) ? Di : Ei;
 }
-async function Di(e) {
-  let t = await fe(e.namespaceId);
+async function ki(e) {
+  let t = await he(e.namespaceId);
   return t ? `/store/${encodeURIComponent(t)}` : null;
 }
-function Oi(e, t) {
-  if (e) return { actionLabel: t, actionHandler: () => $t({ targetRoute: e }), targetRoute: e };
+function Ai(e, t) {
+  if (e) return { actionLabel: t, actionHandler: () => rn({ targetRoute: e }), targetRoute: e };
 }
-var ki = {
+var ji = {
   needsEula: !0,
   entitled: !1,
   eulaBody: null,
@@ -648,26 +649,26 @@ var ki = {
   eulaLocale: null,
   eulaKey: null,
 };
-function Ai() {
-  let { t: e } = z(`unrealEngine`),
-    t = Gt((e) => e.addToast),
-    n = (0, W.useCallback)(async (e) => {
-      if (j.getState().forceEula) return ki;
-      let t = Ei(e),
-        n = t.store.getState().gates[R(e)];
+function Mi() {
+  let { t: e } = L(`unrealEngine`),
+    t = Jt((e) => e.addToast),
+    n = (0, U.useCallback)(async (e) => {
+      if (m.getState().forceEula) return ji;
+      let t = Oi(e),
+        n = t.store.getState().gates[I(e)];
       if (n) return n;
       let r = t.store.getState().epoch,
         i = t.singleCommand
-          ? await F(t.singleCommand, { appId: e })
-          : (await F(t.bulkCommand, { appIds: [e] }))[0]?.requirements;
-      if (!i) throw Error(`No install requirements returned for ${R(e)}`);
+          ? await N(t.singleCommand, { appId: e })
+          : (await N(t.bulkCommand, { appIds: [e] }))[0]?.requirements;
+      if (!i) throw Error(`No install requirements returned for ${I(e)}`);
       return t.store.getState().epoch === r && t.store.getState().setGate(e, i), i;
     }, []),
-    r = (0, W.useCallback)(async (e) => {
+    r = (0, U.useCallback)(async (e) => {
       if (e.length === 0) return;
       let t = new Map();
       for (let n of e) {
-        let e = Ei(n),
+        let e = Oi(n),
           r = t.get(e);
         r ? r.push(n) : t.set(e, [n]);
       }
@@ -676,7 +677,7 @@ function Ai() {
           if (!e.store.getState().beginPrefetch()) return;
           let n = e.store.getState().epoch;
           try {
-            let r = await F(e.bulkCommand, { appIds: t });
+            let r = await N(e.bulkCommand, { appIds: t });
             if (e.store.getState().epoch !== n) return;
             e.store.getState().setGates(r);
           } catch {
@@ -688,33 +689,33 @@ function Ai() {
     }, []);
   return {
     prepare: n,
-    accept: (0, W.useCallback)(
+    accept: (0, U.useCallback)(
       async (n, r) => {
         try {
-          let e = Ei(n);
+          let e = Oi(n);
           return (
-            await F(e.acquireCommand, { appId: n, eulaKey: r }),
+            await N(e.acquireCommand, { appId: n, eulaKey: r }),
             e.store.getState().markEntitled(n),
             e.refreshAfterAcquire &&
-              (I(
+              (P(
                 `debug`,
                 `Engines.ListRefreshAfterAcquire`,
                 `re-asking the engine list after an entitlement`,
-                { context: { appId: R(n) } },
+                { context: { appId: I(n) } },
               ),
-              Nr.invalidateQueries({ queryKey: e.refreshAfterAcquire })),
+              Fr.invalidateQueries({ queryKey: e.refreshAfterAcquire })),
             !0
           );
         } catch (r) {
           let i = r?.code;
           if (i === `CANCELLED`) return !1;
           if (i === `PRODUCT_NOT_AVAILABLE`) {
-            let r = await Di(n);
+            let r = await ki(n);
             return (
-              I(`debug`, `Engines.ProductNotAvailable`, `free order refused for this account`, {
-                context: { appId: R(n), hasStorePage: r !== null },
+              P(`debug`, `Engines.ProductNotAvailable`, `free order refused for this account`, {
+                context: { appId: I(n), hasStorePage: r !== null },
               }),
-              t(e(`install.productNotAvailable`), `error`, 1e4, Oi(r, e(`install.goToStorePage`))),
+              t(e(`install.productNotAvailable`), `error`, 1e4, Ai(r, e(`install.goToStorePage`))),
               !1
             );
           }
@@ -726,9 +727,9 @@ function Ai() {
     prefetchGates: r,
   };
 }
-function ji(e) {
+function Ni(e) {
   return {
-    relationshipId: R(e),
+    relationshipId: I(e),
     appId: e,
     recordType: `APPLICATION`,
     acquisitionDate: null,
@@ -736,23 +737,23 @@ function ji(e) {
     owned: !0,
   };
 }
-function Mi() {
-  let { t: e } = z(`unrealEngine`),
-    t = Gt((e) => e.addToast),
-    { prepare: n, accept: r } = Ai(),
-    { data: i } = Tn(),
-    a = Ar((e) => e.catalog),
-    [o, s] = (0, W.useState)(null),
-    [c, l] = (0, W.useState)(!1),
-    [u, d] = (0, W.useState)(null),
-    [f, p] = (0, W.useState)(null),
-    [m, h] = (0, W.useState)(),
-    g = (0, W.useRef)(null),
-    _ = (0, W.useRef)(`configure`),
-    v = (0, W.useRef)(void 0),
-    { quickInstall: y } = rn(),
-    b = (0, W.useCallback)((e) => (i ?? []).find((t) => R(t.appId) === R(e)) ?? ji(e), [i]),
-    x = (0, W.useCallback)(
+function Pi() {
+  let { t: e } = L(`unrealEngine`),
+    t = Jt((e) => e.addToast),
+    { prepare: n, accept: r } = Mi(),
+    { data: i } = On(),
+    a = Mr((e) => e.catalog),
+    [o, s] = (0, U.useState)(null),
+    [c, l] = (0, U.useState)(!1),
+    [u, d] = (0, U.useState)(null),
+    [f, p] = (0, U.useState)(null),
+    [m, h] = (0, U.useState)(),
+    g = (0, U.useRef)(null),
+    _ = (0, U.useRef)(`configure`),
+    v = (0, U.useRef)(void 0),
+    { quickInstall: y } = cn(),
+    b = (0, U.useCallback)((e) => (i ?? []).find((t) => I(t.appId) === I(e)) ?? Ni(e), [i]),
+    x = (0, U.useCallback)(
       async (e, t, n, r) => {
         (n !== `quick` || (await y(e, { surface: r })).status === `needsDialog`) &&
           (p(t), h(r), d(e));
@@ -760,10 +761,10 @@ function Mi() {
       [y],
     );
   return {
-    beginInstall: (0, W.useCallback)(
+    beginInstall: (0, U.useCallback)(
       async (i, o, c = `configure`, l) => {
         let u = b(i);
-        if (Kt(a[i.itemId])) {
+        if (Yt(a[i.itemId])) {
           await x(u, o, c, l);
           return;
         }
@@ -772,8 +773,8 @@ function Mi() {
         try {
           f = await n(i);
         } catch (n) {
-          I(`warn`, `Engines.InstallGateCheckFailed`, `Install gate failed`, {
-            ...Ut(n),
+          P(`warn`, `Engines.InstallGateCheckFailed`, `Install gate failed`, {
+            ...Kt(n),
             context: { error: n },
           }),
             t(e(`install.prepareFailed`), `error`, 1e4);
@@ -796,7 +797,7 @@ function Mi() {
     ),
     eula: o,
     isAccepting: c,
-    acceptEula: (0, W.useCallback)(async () => {
+    acceptEula: (0, U.useCallback)(async () => {
       if (!o) return;
       l(!0);
       let e = await r(o.appId, o.eulaKey);
@@ -805,76 +806,76 @@ function Mi() {
       let t = g.current;
       (g.current = null), t && (await x(t, o.title, _.current, v.current));
     }, [o, r, x]),
-    closeEula: (0, W.useCallback)(() => {
+    closeEula: (0, U.useCallback)(() => {
       s(null), l(!1), (g.current = null), (_.current = `configure`), (v.current = void 0);
     }, []),
     installTarget: u,
     installTitle: f,
     installSurface: m,
-    closeInstall: (0, W.useCallback)(() => {
+    closeInstall: (0, U.useCallback)(() => {
       d(null), p(null), h(void 0);
     }, []),
   };
 }
-function Ni() {
-  let { records: e } = A(),
-    { tools: t } = Ve(),
-    { prefetchGates: n } = Ai(),
+function Fi() {
+  let { records: e } = l(),
+    { tools: t } = ke(),
+    { prefetchGates: n } = Mi(),
     r = [...e.map((e) => e.version.id), ...t.map((e) => e.appId.itemId)].join(`,`);
-  (0, W.useEffect)(() => {
+  (0, U.useEffect)(() => {
     let r = [...e.map((e) => e.version.appId), ...t.map((e) => e.appId)].filter((e) => !!e);
     r.length > 0 && n(r);
   }, [r]);
 }
-function Pi(e, t) {
+function Ii(e, t) {
   let n =
-    Sn(e) === `notFound`
+    wn(e) === `notFound`
       ? t(`card.openInstallLocationNotFound`)
       : t(`card.openInstallLocationFailed`);
-  Gt.getState().addToast(n, `error`, void 0, { userInitiated: !0 });
+  Jt.getState().addToast(n, `error`, void 0, { userInitiated: !0 });
 }
-function Fi() {
-  let e = rn(),
-    { updateGame: t } = pn(),
-    { startLaunch: n } = Pt(),
-    [r, i] = (0, W.useState)(null),
-    { t: a } = z(`unrealEngine`),
-    o = (0, W.useCallback)((e, t) => n(e, t), [n]),
-    s = (0, W.useCallback)((e, n) => void t(e, n), [t]),
-    c = (0, W.useCallback)((e) => Zt(e, `engine`), []),
-    l = (0, W.useCallback)((t) => void e.pauseDownload(t), [e]),
-    u = (0, W.useCallback)((t) => void e.resumeDownload(t), [e]),
-    d = (0, W.useCallback)((t) => void e.resumeIncompleteInstall(t, `engine_page`), [e]),
-    f = (0, W.useCallback)(
+function Li() {
+  let e = cn(),
+    { updateGame: t } = hn(),
+    { startLaunch: n } = Lt(),
+    [r, i] = (0, U.useState)(null),
+    { t: a } = L(`unrealEngine`),
+    o = (0, U.useCallback)((e, t) => n(e, t), [n]),
+    s = (0, U.useCallback)((e, n) => void t(e, n), [t]),
+    c = (0, U.useCallback)((e) => en(e, `engine`), []),
+    l = (0, U.useCallback)((t) => void e.pauseDownload(t), [e]),
+    u = (0, U.useCallback)((t) => void e.resumeDownload(t), [e]),
+    d = (0, U.useCallback)((t) => void e.resumeIncompleteInstall(t, `engine_page`), [e]),
+    f = (0, U.useCallback)(
       (t) => {
-        zr(Br.getState().activeDownloads, t) && e.cancelDownload(t, void 0, `engine_table`);
+        Vr(Hr.getState().activeDownloads, t) && e.cancelDownload(t, void 0, `engine_table`);
       },
       [e.cancelDownload],
     ),
-    p = (0, W.useCallback)(
+    p = (0, U.useCallback)(
       (e) =>
-        void F(`open_install_location`, { appId: e }).catch((t) => {
-          I(`warn`, `Engines.FolderOpenFailed`, `open_install_location failed`, {
-            ...Ut(t),
-            app_id: R(e),
-            context: { error: Ht(t) },
+        void N(`open_install_location`, { appId: e }).catch((t) => {
+          P(`warn`, `Engines.FolderOpenFailed`, `open_install_location failed`, {
+            ...Kt(t),
+            app_id: I(e),
+            context: { error: Gt(t) },
           }),
-            Pi(t, a);
+            Ii(t, a);
         }),
       [a],
     ),
-    m = (0, W.useCallback)(
+    m = (0, U.useCallback)(
       (e) =>
-        void F(`open_url`, { url: e }).catch((t) => {
-          I(`warn`, `Engines.LinkOpenFailed`, `open_url failed`, {
-            ...Ut(t),
-            context: { url: e, error: Ht(t) },
+        void N(`open_url`, { url: e }).catch((t) => {
+          P(`warn`, `Engines.LinkOpenFailed`, `open_url failed`, {
+            ...Kt(t),
+            context: { url: e, error: Gt(t) },
           });
         }),
       [],
     ),
-    h = (0, W.useCallback)((e, t) => i({ appId: e, version: t }), []),
-    g = (0, W.useCallback)(() => i(null), []);
+    h = (0, U.useCallback)((e, t) => i({ appId: e, version: t }), []),
+    g = (0, U.useCallback)(() => i(null), []);
   return {
     launch: o,
     update: s,
@@ -887,33 +888,33 @@ function Fi() {
     openExternal: m,
     requestUninstall: h,
     uninstallTarget: r,
-    confirmUninstall: (0, W.useCallback)(() => {
+    confirmUninstall: (0, U.useCallback)(() => {
       r && (e.uninstallGame(r.appId, `Unreal Engine ${r.version}`), i(null));
     }, [e, r]),
     cancelUninstall: g,
   };
 }
-function Ii(e) {
+function Ri(e) {
   return e.filter((e) => e.installed).length;
 }
-function Li(e, t, n) {
-  let r = qt(),
-    { t: i } = z(`uePdp`),
-    a = Gt((e) => e.addToast),
-    [o, s] = (0, W.useState)(null),
-    [c, l] = (0, W.useState)(zi),
-    { plugins: u, isLoading: d } = Hr(e ?? Bi, !!e && t),
-    { data: f } = Fr(),
-    p = Br((e) => e.queueTopology),
-    { updateGame: m } = pn(),
-    h = Dn(Rr((e) => u.map((t) => On(e, R(t.appId))))),
-    g = (0, W.useMemo)(() => {
-      let e = new Set((f ?? []).map((e) => R(e.appId))),
+function zi(e, t, n) {
+  let r = Xt(),
+    { t: i } = L(`uePdp`),
+    a = Jt((e) => e.addToast),
+    [o, s] = (0, U.useState)(null),
+    [c, l] = (0, U.useState)(Vi),
+    { plugins: u, isLoading: d } = Wr(e ?? Hi, !!e && t),
+    { data: f } = Lr(),
+    p = Hr((e) => e.queueTopology),
+    { updateGame: m } = hn(),
+    h = An(Br((e) => u.map((t) => jn(e, I(t.appId))))),
+    g = (0, U.useMemo)(() => {
+      let e = new Set((f ?? []).map((e) => I(e.appId))),
         t = new Set(p.queued.filter((e) => e.kind !== `Uninstall`).map((e) => e.appKey));
       return (
         p.active && t.add(p.active.appKey),
         u.map((n, r) => {
-          let i = R(n.appId),
+          let i = I(n.appId),
             a = n.kind === `marketplace` ? n.recordState === `installed` : e.has(i),
             o = !a && n.recordState === `incomplete`;
           return {
@@ -925,13 +926,13 @@ function Li(e, t, n) {
             incomplete: o,
             present: a || o,
             installing: !a && t.has(i),
-            update: a ? Ri(h[r]) : null,
+            update: a ? Bi(h[r]) : null,
           };
         })
       );
     }, [u, f, p, h]),
     _ = !!e && t && g.length > 0,
-    v = (0, W.useCallback)(
+    v = (0, U.useCallback)(
       (t, o) => {
         if (!e) return;
         l((e) => new Set(e).add(t.key));
@@ -945,9 +946,9 @@ function Li(e, t, n) {
         };
         (async () => {
           try {
-            let r = await Or.setEnginePluginInstalled(e, t.appId, o);
+            let r = await Ar.setEnginePluginInstalled(e, t.appId, o);
             r.status === `error` &&
-              (!o && zt(r.error) && r.error.code === `ENGINE_EDITOR_RUNNING`
+              (!o && Ht(r.error) && r.error.code === `ENGINE_EDITOR_RUNNING`
                 ? a(
                     i(`plugin.toast.removeBlockedEditorRunning`, { plugin: t.title, engine: n }),
                     `error`,
@@ -963,18 +964,18 @@ function Li(e, t, n) {
               return n.delete(t.key), n;
             }),
               await Promise.all([
-                r.invalidateQueries({ queryKey: Pr.installed }),
-                r.invalidateQueries({ queryKey: Ur.all }),
+                r.invalidateQueries({ queryKey: Ir.installed }),
+                r.invalidateQueries({ queryKey: Gr.all }),
               ]);
           }
         })();
       },
       [e, n, r, a, i],
     ),
-    y = (0, W.useCallback)((e) => v(e, !0), [v]),
-    b = (0, W.useCallback)((e) => s(e), []),
-    x = (0, W.useCallback)((e) => void m(e.appId, e.title), [m]),
-    S = (0, W.useCallback)(() => s(null), []);
+    y = (0, U.useCallback)((e) => v(e, !0), [v]),
+    b = (0, U.useCallback)((e) => s(e), []),
+    x = (0, U.useCallback)((e) => void m(e.appId, e.title), [m]),
+    S = (0, U.useCallback)(() => s(null), []);
   return {
     available: _,
     rows: g,
@@ -983,70 +984,74 @@ function Li(e, t, n) {
     requestRemove: b,
     applyUpdate: x,
     removeTarget: o,
-    confirmRemove: (0, W.useCallback)(() => {
+    confirmRemove: (0, U.useCallback)(() => {
       o && (v(o, !1), s(null));
     }, [v, o]),
     cancelRemove: S,
     pending: c,
   };
 }
-function Ri(e) {
+function Bi(e) {
   return e === `update` ? `available` : e === `queued` || e === `updating` ? `inProgress` : null;
 }
-var zi = new Set(),
-  Bi = { namespaceId: ``, itemId: ``, appName: `` };
-function Vi(e, t) {
-  let { data: n } = Mr(e ?? Hi, { enabled: !!e, purpose: `detail_pane` }),
-    { data: r, isPending: i } = Fr(),
-    a = (0, W.useMemo)(() => (n?.components ?? []).filter((e) => !e.invisible), [n]),
-    o = (0, W.useMemo)(() => {
+var Vi = new Set(),
+  Hi = { namespaceId: ``, itemId: ``, appName: `` };
+function Ui(e, t) {
+  let { data: n } = Pr(e ?? Wi, { enabled: !!e, purpose: `detail_pane` }),
+    { data: r, isPending: i } = Lr(),
+    a = (0, U.useMemo)(() => (n?.components ?? []).filter((e) => !e.invisible), [n]),
+    o = (0, U.useMemo)(() => {
       if (!e || !r) return null;
-      let t = R(e);
-      return r.find((e) => R(e.appId) === t)?.installedTags ?? null;
+      let t = I(e);
+      return r.find((e) => I(e.appId) === t)?.installedTags ?? null;
     }, [e, r]),
-    s = (0, W.useMemo)(() => (t ? fn(a, o) : null), [t, a, o]),
-    c = (0, W.useMemo)(() => {
+    s = (0, U.useMemo)(() => (t ? Qt(a, o) : null), [t, a, o]),
+    c = (0, U.useMemo)(() => (s ? Array.from(s) : null), [s]),
+    l = Ve(e ?? Wi, n?.components, t ? c : null, !!e && (!t || c !== null)),
+    u = (0, U.useMemo)(() => {
       if (a.length === 0) return null;
-      let e = t ? s && Array.from(s) : en(a, !0);
+      let e = t ? c : an(a);
       if (!e) return null;
-      let { downloadSize: r, installSize: i } = sn(a, e, n);
+      if (l && l.installSize > 0)
+        return { downloadBytes: l.downloadSize, installBytes: l.installSize };
+      let { downloadSize: r, installSize: i } = un(a, e, n);
       return { downloadBytes: r, installBytes: i };
-    }, [a, t, s, n]);
+    }, [a, t, c, l, n]);
   return {
     components: a,
     installedIds: s,
     installedCount: s?.size ?? null,
     totalCount: a.length,
-    sizes: c,
+    sizes: u,
     recordPending: !!e && t && i,
   };
 }
-var Hi = { namespaceId: ``, itemId: ``, appName: `` };
-function Ui(e) {
-  let t = ae(A().versions),
-    n = (0, W.useMemo)(() => c(t), [t]),
-    { tools: r } = Ve(),
-    i = dt(),
-    a = e?.kind === `tool` ? e.id : void 0,
-    o = a ? r.find((e) => e.family === a) : void 0,
-    s = a ? i.find((e) => e.id === a) : void 0;
+var Wi = { namespaceId: ``, itemId: ``, appName: `` };
+function Gi(e) {
+  let t = x(l().versions),
+    n = (0, U.useMemo)(() => Be(t), [t]),
+    { tools: i } = ke(),
+    a = d(),
+    o = e?.kind === `tool` ? e.id : void 0,
+    s = o ? i.find((e) => e.family === o) : void 0,
+    c = o ? a.find((e) => e.id === o) : void 0;
   return e
     ? e.kind === `engine`
       ? (n ?? null)
-      : (w(u[e.id], o, s?.descriptionKey) ?? null)
+      : (r(D[e.id], s, c?.descriptionKey) ?? null)
     : null;
 }
-var Wi = `/assets/ue-horizontal.svg`;
-function Gi(e) {
+var Ki = `/assets/ue-horizontal.svg`;
+function qi(e) {
   let t = e.filter((e) => e.appId);
   return t.length > 0 ? t : e;
 }
-function Ki(e, t) {
-  let n = e ? S(Gi(e.releases))?.id : void 0,
+function Ji(e, t) {
+  let n = e ? p(qi(e.releases))?.id : void 0,
     r = t?.group ?? `ue5`,
-    [i, a] = (0, W.useState)(r === `ue5`),
-    [o, s] = (0, W.useState)(r === `ue4`),
-    [c, l] = (0, W.useState)(r === `other`),
+    [i, a] = (0, U.useState)(r === `ue5`),
+    [o, s] = (0, U.useState)(r === `ue4`),
+    [c, l] = (0, U.useState)(r === `other`),
     u = (e) =>
       e.internal
         ? `internal`
@@ -1064,30 +1069,30 @@ function Ki(e, t) {
       { id: `other`, expanded: c, toggle: () => l((e) => !e) },
     ],
     f = d.map((t) => e.releases.filter((e) => e.group === t.id)),
-    p = f.some((e) => e.length > 0),
-    m = (e, t) => ({ kind: `release`, release: e, nested: t, tag: u(e) });
-  if (!p) return { entries: e.releases.map((e) => m(e, !1)), grouped: p, tagFor: u };
-  let h = [];
+    m = f.some((e) => e.length > 0),
+    h = (e, t) => ({ kind: `release`, release: e, nested: t, tag: u(e) });
+  if (!m) return { entries: e.releases.map((e) => h(e, !1)), grouped: m, tagFor: u };
+  let g = [];
   return (
     d.forEach((e, t) => {
       let n = f[t] ?? [];
       n.length !== 0 &&
-        (h.push({ kind: `group`, ...e, dividerBefore: h.length > 0 }),
-        e.expanded && h.push(...n.map((e) => m(e, !0))));
+        (g.push({ kind: `group`, ...e, dividerBefore: g.length > 0 }),
+        e.expanded && g.push(...n.map((e) => h(e, !0))));
     }),
-    { entries: h, grouped: p, tagFor: u }
+    { entries: g, grouped: m, tagFor: u }
   );
 }
-var qi = {
+var Yi = {
   destructive: `lNr7Qmgm`,
   update: `_0z6bIgdE`,
   externalRow: `WUsu7pkX`,
   rowWithHint: `tgm1QU8o`,
   rowHint: `XEBa9mYK`,
 };
-function Ji(e) {
-  let { t } = z([`unrealEngine`, `downloads`]),
-    n = Cr(),
+function Xi(e) {
+  let { t } = L([`unrealEngine`, `downloads`]),
+    n = Tr(),
     r = t(`type.${e.type}`),
     i,
     a = `secondary`,
@@ -1101,7 +1106,7 @@ function Ji(e) {
           ? t(`card.upToDate`, { size: n(e.sizeBytes) })
           : t(`card.installed`, { type: r })),
         (o = t(`card.launch`)),
-        (c = (0, G.jsx)(Jn, { width: 16, height: 16 }));
+        (c = (0, W.jsx)(Zn, { width: 16, height: 16 }));
       break;
     case `update`:
       (i = e.updateDeltaBytes
@@ -1109,35 +1114,35 @@ function Ji(e) {
         : t(`card.updateAvailablePlain`)),
         (a = `accent`),
         (o = t(`card.launch`)),
-        (c = (0, G.jsx)(Jn, { width: 16, height: 16 }));
+        (c = (0, W.jsx)(Zn, { width: 16, height: 16 }));
       break;
     case `installing`:
-      (i = e.downloadPhase ? t(an(e.downloadPhase)) : t(`status.installing`)),
+      (i = e.downloadPhase ? t(tn(e.downloadPhase)) : t(`status.installing`)),
         (o = t(`card.pause`)),
         (s = `secondary`),
-        (c = (0, G.jsx)(Nn, { width: 16, height: 16 }));
+        (c = (0, W.jsx)(In, { width: 16, height: 16 }));
       break;
     case `resume`:
       if (e.failure) {
         (i = t(`status.failed`)),
           (o = t(`card.retry`)),
-          (c = (0, G.jsx)(Mn, { width: 16, height: 16 }));
+          (c = (0, W.jsx)(Fn, { width: 16, height: 16 }));
         break;
       }
       if (e.needsRepair) {
         (i = t(`card.missingFiles`)),
           (o = t(`card.repair`)),
-          (c = (0, G.jsx)(Mn, { width: 16, height: 16 }));
+          (c = (0, W.jsx)(Fn, { width: 16, height: 16 }));
         break;
       }
       (i = t(`card.interrupted`)),
         (o = t(`card.resume`)),
-        (c = (0, G.jsx)(Hn, { width: 16, height: 16 }));
+        (c = (0, W.jsx)(Gn, { width: 16, height: 16 }));
       break;
     case `not-installed`:
       (i = t(`card.notInstalled`, { type: r })),
         (o = t(`card.get`)),
-        (c = (0, G.jsx)(Hn, { width: 16, height: 16 }));
+        (c = (0, W.jsx)(Gn, { width: 16, height: 16 }));
   }
   return {
     statusText: i,
@@ -1153,23 +1158,23 @@ function Ji(e) {
     progressPhase: e.downloadPhase === `verifying` ? `verify` : `transfer`,
   };
 }
-var Yi = (0, G.jsx)(Fn, { width: 14, height: 14, "aria-hidden": `true` });
-function Xi(e, t, { launching: n = !1, running: r = !1 } = {}) {
-  let { t: i } = z(`unrealEngine`);
+var Zi = (0, W.jsx)(Rn, { width: 14, height: 14, "aria-hidden": `true` });
+function Qi(e, t, { launching: n = !1, running: r = !1 } = {}) {
+  let { t: i } = L(`unrealEngine`);
   if (n) return { label: i(`card.launching`), rightIcon: null };
   if (r) return { label: i(`card.running`), rightIcon: null };
-  if (ye(e)) return { label: i(`card.notBuilt`), rightIcon: null };
-  if (at(e)) return { label: i(`card.folderMissing`), rightIcon: null };
+  if (Xe(e)) return { label: i(`card.notBuilt`), rightIcon: null };
+  if (De(e)) return { label: i(`card.folderMissing`), rightIcon: null };
   if (e.status !== `not-installed`) return { label: t.primaryLabel, rightIcon: null };
   switch (e.acquisition.via) {
     case `launcher`:
       return { label: i(`card.install`), rightIcon: null };
     case `download`: {
       let e = i(`card.install`);
-      return { label: e, rightIcon: Yi, ariaLabel: Zi(i, e) };
+      return { label: e, rightIcon: Zi, ariaLabel: $i(i, e) };
     }
     case `web`:
-      return { label: i(`card.openInBrowser`), rightIcon: Yi };
+      return { label: i(`card.openInBrowser`), rightIcon: Zi };
     case `appStores`:
       return { label: i(`card.getApp`), rightIcon: null };
     case `acquire`:
@@ -1179,66 +1184,66 @@ function Xi(e, t, { launching: n = !1, running: r = !1 } = {}) {
       };
   }
 }
-function Zi(e, t) {
+function $i(e, t) {
   return e(`learn.externalAria`, { name: t });
 }
-function Qi(e, t, n) {
-  return n === void 0 ? t : t ? Zi(e, n) : void 0;
+function ea(e, t, n) {
+  return n === void 0 ? t : t ? $i(e, n) : void 0;
 }
-var $i = xt((e) => ({ isOpen: !1, open: () => e({ isOpen: !0 }), close: () => e({ isOpen: !1 }) }));
-function ea() {
-  let e = qt(),
-    { t } = z(`unrealEngine`);
+var ta = wt((e) => ({ isOpen: !1, open: () => e({ isOpen: !0 }), close: () => e({ isOpen: !1 }) }));
+function na() {
+  let e = Xt(),
+    { t } = L(`unrealEngine`);
   return {
-    launch: (0, W.useCallback)((e) => {
-      let t = jt(e);
-      Ot(t, void 0, 1e4) &&
-        F(`launch_ue_engine`, { path: e, source: `tools` }).catch((e) => {
-          Dt(t);
+    launch: (0, U.useCallback)((e) => {
+      let t = Pt(e);
+      jt(t, void 0, 1e4) &&
+        N(`launch_ue_engine`, { path: e, source: `tools` }).catch((e) => {
+          At(t);
         });
     }, []),
-    reveal: (0, W.useCallback)(
+    reveal: (0, U.useCallback)(
       (e) => {
-        F(`open_ue_engine_dir`, { path: e }).catch((e) => {
-          I(`warn`, `Engines.FolderOpenFailed`, `open_ue_engine_dir failed`, {
-            ...Ut(e),
-            context: { error: Ht(e) },
+        N(`open_ue_engine_dir`, { path: e }).catch((e) => {
+          P(`warn`, `Engines.FolderOpenFailed`, `open_ue_engine_dir failed`, {
+            ...Kt(e),
+            context: { error: Gt(e) },
           }),
-            Pi(e, t);
+            Ii(e, t);
         });
       },
       [t],
     ),
-    forget: (0, W.useCallback)(
+    forget: (0, U.useCallback)(
       (n, r) => {
-        let i = (e, t) => Gt.getState().addToast(e, t, void 0, { userInitiated: !0 });
+        let i = (e, t) => Jt.getState().addToast(e, t, void 0, { userInitiated: !0 });
         (async () => {
           try {
-            await F(`remove_custom_ue_engine`, { path: n });
+            await N(`remove_custom_ue_engine`, { path: n });
           } catch (e) {
-            I(`warn`, `Engines.LocalEngineRemoveFailed`, `remove_custom_ue_engine failed`, {
-              ...Ut(e),
-              context: { error: Ht(e) },
+            P(`warn`, `Engines.LocalEngineRemoveFailed`, `remove_custom_ue_engine failed`, {
+              ...Kt(e),
+              context: { error: Gt(e) },
             }),
               i(t(`card.forgetLocalFailed`), `error`);
             return;
           }
           i(t(`card.forgetLocalDone`, { name: r }), `success`),
-            await e.invalidateQueries({ queryKey: a.all });
+            await e.invalidateQueries({ queryKey: ie.all });
         })();
       },
       [e, t],
     ),
   };
 }
-var ta = [`showLocalDetails`, `revealLocal`, `forgetLocal`],
-  na = (e) => `engine-menu-${e}`,
-  ra = [
+var ra = [`showLocalDetails`, `revealLocal`, `forgetLocal`],
+  ia = (e) => `engine-menu-${e}`,
+  aa = [
     [`update`, `setCurrent`, `manage`, `installOtherVersions`],
     [`goToProductPage`, `showSourceOnGitHub`, `openInstallLocation`, `autoUpdate`, `verify`],
     [`uninstall`],
   ],
-  ia = {
+  oa = {
     card: {
       ok: [
         `autoUpdate`,
@@ -1278,7 +1283,7 @@ var ta = [`showLocalDetails`, `revealLocal`, `forgetLocal`],
       ],
     },
   };
-function aa(
+function sa(
   e,
   t,
   {
@@ -1289,29 +1294,29 @@ function aa(
     addUpdate: o = !1,
   } = {},
 ) {
-  let s = new Set(ia[e][t]);
+  let s = new Set(oa[e][t]);
   o && s.add(`update`),
     n || (s.delete(`manage`), s.delete(`setCurrent`), s.delete(`installOtherVersions`)),
     r || s.delete(`showSourceOnGitHub`),
     i || s.delete(`goToProductPage`),
     a === void 0 && s.delete(`autoUpdate`);
   let c = [];
-  for (let e of ra) {
+  for (let e of aa) {
     let t = e.filter((e) => s.has(e));
     if (t.length !== 0)
       for (let [e, n] of t.entries()) c.push({ key: n, dividerBefore: e === 0 && c.length > 0 });
   }
   return c;
 }
-function oa(e, t, n, r) {
+function ca(e, t, n, r) {
   if (t === `revealLocal`) return { label: e(`card.openInstallLocation`) };
   if (t === `forgetLocal`)
     return {
-      label: (0, G.jsxs)(`span`, {
-        className: qi.rowWithHint,
+      label: (0, W.jsxs)(`span`, {
+        className: Yi.rowWithHint,
         children: [
-          (0, G.jsx)(`span`, { children: e(`card.forgetLocal`) }),
-          (0, G.jsx)(`span`, { className: qi.rowHint, children: e(`card.forgetLocalHint`) }),
+          (0, W.jsx)(`span`, { children: e(`card.forgetLocal`) }),
+          (0, W.jsx)(`span`, { className: Yi.rowHint, children: e(`card.forgetLocalHint`) }),
         ],
       }),
     };
@@ -1320,36 +1325,36 @@ function oa(e, t, n, r) {
   if (t === `manage`) return { label: e(`card.manageModulesAndPlugins`) };
   let i = e(`card.${t}`);
   if (t === `uninstall`)
-    return { label: (0, G.jsx)(`span`, { className: qi.destructive, children: i }) };
+    return { label: (0, W.jsx)(`span`, { className: Yi.destructive, children: i }) };
   if (t === `update`) {
     let t = r ? e(`card.updateParent`, { name: r }) : i;
-    return { label: (0, G.jsx)(`span`, { className: qi.update, children: t }) };
+    return { label: (0, W.jsx)(`span`, { className: Yi.update, children: t }) };
   }
   return t === `showSourceOnGitHub`
     ? {
-        label: (0, G.jsxs)(`span`, { className: qi.externalRow, children: [i, Yi] }),
-        ariaLabel: Zi(e, i),
+        label: (0, W.jsxs)(`span`, { className: Yi.externalRow, children: [i, Zi] }),
+        ariaLabel: $i(e, i),
       }
     : { label: i };
 }
-function sa(e) {
-  return e.internal && e.buildName ? $e(e.version, e.buildName) : wr(e.short, e.previewName);
-}
-function ca(e) {
-  return Ce(e.id)?.kind === `engine`;
-}
 function la(e) {
+  return e.internal && e.buildName ? ge(e.version, e.buildName) : Er(e.short, e.previewName);
+}
+function ua(e) {
+  return We(e.id)?.kind === `engine`;
+}
+function da(e) {
   switch (e.details.via) {
     case `web`:
     case `store`:
       return !0;
     case `pdp`:
     case `none`:
-      return Ce(e.id) !== null;
+      return We(e.id) !== null;
   }
 }
-function ua(e) {
-  let t = v(e.appId);
+function fa(e) {
+  let t = y(e.appId);
   return t
     ? {
         ...e,
@@ -1362,16 +1367,16 @@ function ua(e) {
       }
     : e;
 }
-function da(e) {
+function pa(e) {
   return e === `ok` || e === `update`;
 }
-function fa(e, t) {
-  let { t: n } = z(`unrealEngine`),
+function ma(e, t) {
+  let { t: n } = L(`unrealEngine`),
     r = e.parent,
-    i = r && e.status === `ok` && !e.local ? R(r.appId) : null,
-    a = Dn((e) => (i ? En(e, i) : !1)),
-    o = e.status === `ok` && e.appId ? R(e.appId) : null,
-    s = Dn((e) => (o ? En(e, o) : !1));
+    i = r && e.status === `ok` && !e.local ? I(r.appId) : null,
+    a = An((e) => (i ? kn(e, i) : !1)),
+    o = e.status === `ok` && e.appId ? I(e.appId) : null,
+    s = An((e) => (o ? kn(e, o) : !1));
   return e.local || !e.appId
     ? null
     : e.status === `update`
@@ -1387,24 +1392,24 @@ function fa(e, t) {
             }
           : null;
 }
-function pa(e) {
+function ha(e) {
   let t = e?.local,
     n = e?.appId,
-    r = t ? jt(t.path) : n ? kt(n) : null,
-    i = e && !t && n && ma(e) ? yi(n) : null,
-    a = Rt(r),
-    o = Rt(i);
-  return !!e && (a || o) && da(e.status);
+    r = t ? Pt(t.path) : n ? Mt(n) : null,
+    i = e && !t && n && ga(e) ? xi(n) : null,
+    a = Vt(r),
+    o = Vt(i);
+  return !!e && (a || o) && pa(e.status);
 }
-function ma(e) {
+function ga(e) {
   return e.type === `engine`;
 }
-function ha(e) {
+function _a(e) {
   let t = e?.appId,
-    n = t ? R(t) : null;
-  return Dn((e) => (n ? On(e, n) === `running` : !1));
+    n = t ? I(t) : null;
+  return An((e) => (n ? jn(e, n) === `running` : !1));
 }
-function ga({
+function va({
   item: e,
   lifecycle: t,
   updateTarget: n,
@@ -1453,7 +1458,7 @@ function ga({
         l && t.cancel(l);
         break;
       case `uninstall`:
-        l && t.requestUninstall(l, sa(e));
+        l && t.requestUninstall(l, la(e));
         break;
       case `resume`:
         l && t.resumeIncomplete(l);
@@ -1469,7 +1474,7 @@ function ga({
     }
   };
 }
-function _a({
+function ya({
   item: e,
   lifecycle: t,
   onOpen: n,
@@ -1489,11 +1494,11 @@ function _a({
       if (p) u.launch(p.path);
       else if (f) {
         let n = t.launch(f, e.name);
-        ma(e) && bi(f, n);
+        ga(e) && Si(f, n);
       } else a(e.id);
     },
     h = () => {
-      let r = Re(e);
+      let r = Ce(e);
       switch (r.kind) {
         case `url`:
           t.openExternal(r.url);
@@ -1509,7 +1514,7 @@ function _a({
     g = () => i(e.id),
     _ = () => r(e.id, `configure`),
     v = () => {
-      let n = Je(e);
+      let n = Me(e);
       n.kind === `appStores` ? s() : n.kind === `url` ? t.openExternal(n.url) : r(e.id, `install`);
     };
   return {
@@ -1533,7 +1538,7 @@ function _a({
       }
     },
     configureInstall: () => r(e.id, `configure`),
-    onMenuSelect: ga({
+    onMenuSelect: va({
       item: e,
       lifecycle: t,
       updateTarget: l,
@@ -1546,38 +1551,38 @@ function _a({
     }),
   };
 }
-function va(e) {
-  return e.status === `not-installed` && Je(e).kind === `pdp`;
+function ba(e) {
+  return e.status === `not-installed` && Me(e).kind === `pdp`;
 }
-function ya({ item: e, lifecycle: t, targets: n, autoUpdate: r, pendingUpdate: i }) {
-  let { t: a } = z(`unrealEngine`),
-    { t: o } = z(`downloads`),
+function xa({ item: e, lifecycle: t, targets: n, autoUpdate: r, pendingUpdate: i }) {
+  let { t: a } = L(`unrealEngine`),
+    { t: o } = L(`downloads`),
     s = e.appId;
   if (e.local)
     return {
       kind: `menu`,
-      items: ta.map((t) => ({
-        ...oa(a, t),
+      items: ra.map((t) => ({
+        ...ca(a, t),
         value: t,
-        testId: na(t),
-        disabled: t === `revealLocal` && at(e),
+        testId: ia(t),
+        disabled: t === `revealLocal` && De(e),
       })),
       onSelect: n.onMenuSelect,
     };
-  if (da(e.status)) {
+  if (pa(e.status)) {
     let t = i?.source === `parent` ? i.name : void 0;
     return {
       kind: `menu`,
-      items: aa(`card`, e.status, {
-        hasModules: ca(e),
-        hasProductPage: la(e),
+      items: sa(`card`, e.status, {
+        hasModules: ua(e),
+        hasProductPage: da(e),
         autoUpdate: r,
         addUpdate: e.status === `ok` && i !== null,
       }).map(({ key: e, dividerBefore: n }) => ({
-        ...oa(a, e, r, t),
+        ...ca(a, e, r, t),
         value: e,
         dividerBefore: n,
-        testId: na(e),
+        testId: ia(e),
       })),
       onSelect: n.onMenuSelect,
     };
@@ -1609,21 +1614,21 @@ function ya({ item: e, lifecycle: t, targets: n, autoUpdate: r, pendingUpdate: i
       label: a(`card.uninstall`),
       rightIcon: null,
       run: () => {
-        s && t.requestUninstall(s, sa(e));
+        s && t.requestUninstall(s, la(e));
       },
     };
   if (e.details.via === `none`) return { kind: `none` };
   let c = a(`card.moreInfo`),
-    l = ba(e.details);
+    l = Sa(e.details);
   return {
     kind: `secondary`,
     label: c,
-    rightIcon: l ? Yi : null,
-    ariaLabel: l ? Zi(a, c) : void 0,
+    rightIcon: l ? Zi : null,
+    ariaLabel: l ? $i(a, c) : void 0,
     run: n.openDetails,
   };
 }
-function ba(e) {
+function Sa(e) {
   switch (e.via) {
     case `web`:
       return !0;
@@ -1633,7 +1638,7 @@ function ba(e) {
       return !1;
   }
 }
-function xa({
+function Ca({
   item: e,
   lifecycle: t,
   onOpen: n,
@@ -1642,31 +1647,31 @@ function xa({
   onLaunch: a,
   onOpenStoreProduct: o,
 }) {
-  let { t: s } = z(`unrealEngine`),
-    { t: c } = z(`uePdp`),
-    [l, u] = (0, W.useState)(!1),
-    d = ea(),
-    f = Bt(),
-    p = ua(e),
-    m = Je(p).kind,
-    h = p.status === `not-installed` && m === `pdp` && !_t(p.platforms, f),
+  let { t: s } = L(`unrealEngine`),
+    { t: c } = L(`uePdp`),
+    [l, u] = (0, U.useState)(!1),
+    d = na(),
+    f = Ut(),
+    p = fa(e),
+    m = Me(p).kind,
+    h = p.status === `not-installed` && m === `pdp` && !j(p.platforms, f),
     g = h && f === `Linux` && p.type === `engine`,
-    _ = $i((e) => e.open),
-    v = pa(p),
-    y = ha(p) && !ma(p),
-    b = ye(p),
-    x = at(p),
-    [S, C] = (0, W.useState)(!1),
-    w = Ji(p),
-    T = da(p.status) && !b && !x && (p.appId !== void 0 || p.local !== void 0),
-    E = Xi(p, w, { launching: v, running: y }),
-    D = fa(p, w),
-    O = xi(
-      p.appId && !p.local && ca(p) && (p.status === `ok` || p.status === `update`)
+    _ = ta((e) => e.open),
+    v = ha(p),
+    y = _a(p) && !ga(p),
+    b = Xe(p),
+    x = De(p),
+    [S, C] = (0, U.useState)(!1),
+    w = Xi(p),
+    T = pa(p.status) && !b && !x && (p.appId !== void 0 || p.local !== void 0),
+    E = Qi(p, w, { launching: v, running: y }),
+    D = ma(p, w),
+    ee = Ci(
+      p.appId && !p.local && ua(p) && (p.status === `ok` || p.status === `update`)
         ? p.appId
         : void 0,
     ),
-    k = _a({
+    O = ya({
       item: p,
       lifecycle: t,
       onOpen: n,
@@ -1675,19 +1680,19 @@ function xa({
       onLaunch: a,
       onOpenStoreProduct: o,
       openStorePicker: () => u(!0),
-      toggleAutoUpdate: O.toggle,
+      toggleAutoUpdate: ee.toggle,
       updateTarget: D ?? void 0,
       localActions: d,
       openLocalDetails: () => C(!0),
     }),
-    ee = ya({ item: p, lifecycle: t, targets: k, autoUpdate: O.enabled, pendingUpdate: D }),
-    te = p.acquisition.via === `appStores` ? p.acquisition.stores : null,
-    ne =
+    te = xa({ item: p, lifecycle: t, targets: O, autoUpdate: ee.enabled, pendingUpdate: D }),
+    ne = p.acquisition.via === `appStores` ? p.acquisition.stores : null,
+    k =
       p.status === `resume` && p.failure
         ? {
-            message: tn(p.failure, {
+            message: Dn(p.failure, {
               title: p.name,
-              isEngine: p.appId !== void 0 && Xt(R(p.appId)),
+              isEngine: p.appId !== void 0 && on(I(p.appId)),
             }),
           }
         : void 0;
@@ -1709,34 +1714,34 @@ function xa({
           label: E.label,
           rightIcon: E.rightIcon,
           ariaLabel: E.ariaLabel,
-          variant: da(p.status) ? `primary` : `secondary`,
+          variant: pa(p.status) ? `primary` : `secondary`,
           busy: v || y || b || x,
           hint: x ? s(`card.folderMissingHint`) : b ? s(`card.notBuiltHint`) : void 0,
           reserve: T
-            ? [s(`card.launch`), s(`card.launching`), ...(ma(p) ? [] : [s(`card.running`)])]
+            ? [s(`card.launch`), s(`card.launching`), ...(ga(p) ? [] : [s(`card.running`)])]
             : [],
-          run: k.runPrimary,
-          configureInstall: va(p) ? k.configureInstall : void 0,
+          run: O.runPrimary,
+          configureInstall: ba(p) ? O.configureInstall : void 0,
           unavailable: h ? c(`state.notCompatible`) : void 0,
         },
-    trailing: ee,
+    trailing: te,
     pendingUpdate: D,
-    failure: ne,
+    failure: k,
     activate: () => {
       p.details.via === `none`
         ? p.local
           ? C(!0)
-          : p.status === `not-installed` && !h && k.runPrimary()
-        : k.openDetails();
+          : p.status === `not-installed` && !h && O.runPrimary()
+        : O.openDetails();
     },
-    storePicker: te ? { isOpen: l, close: () => u(!1), stores: te } : null,
+    storePicker: ne ? { isOpen: l, close: () => u(!1), stores: ne } : null,
     localDetails: p.local ? { isOpen: S, close: () => C(!1) } : null,
   };
 }
-var Sa = { body: `_4tpVlrfB` };
-function Ca({ version: e, dependentCount: t, onConfirm: n, onClose: r }) {
-  let { t: i } = z(`unrealEngine`);
-  return (0, G.jsx)(ur, {
+var wa = { body: `_4tpVlrfB` };
+function Ta({ version: e, dependentCount: t, onConfirm: n, onClose: r }) {
+  let { t: i } = L(`unrealEngine`);
+  return (0, W.jsx)(pr, {
     isOpen: !0,
     onClose: r,
     title: i(`engines.uninstallGuard.title`, { version: e }),
@@ -1744,14 +1749,14 @@ function Ca({ version: e, dependentCount: t, onConfirm: n, onClose: r }) {
     variant: `v2`,
     titleGap: `sm`,
     size: `w472`,
-    footer: (0, G.jsxs)(mr, {
+    footer: (0, W.jsxs)(_r, {
       children: [
-        (0, G.jsx)(H, {
+        (0, W.jsx)(B, {
           variant: `ghost`,
           onClick: r,
           children: i(`engines.uninstallGuard.cancel`),
         }),
-        (0, G.jsx)(H, {
+        (0, W.jsx)(B, {
           variant: `danger`,
           onClick: n,
           "data-testid": `engine-uninstall-confirm`,
@@ -1759,9 +1764,9 @@ function Ca({ version: e, dependentCount: t, onConfirm: n, onClose: r }) {
         }),
       ],
     }),
-    children: (0, G.jsx)(`div`, {
-      className: Sa.body,
-      children: (0, G.jsx)(V, {
+    children: (0, W.jsx)(`div`, {
+      className: wa.body,
+      children: (0, W.jsx)(z, {
         variant: `body-md`,
         as: `p`,
         children:
@@ -1772,77 +1777,77 @@ function Ca({ version: e, dependentCount: t, onConfirm: n, onClose: r }) {
     }),
   });
 }
-var wa = { trigger: `T4uqutwU`, tag: `sq-mqCmA` };
-function Ta({ size: e }) {
-  let { t } = z(`unrealEngine`),
-    n = (0, W.useId)(),
+var Ea = { trigger: `T4uqutwU`, tag: `sq-mqCmA` };
+function Da({ size: e }) {
+  let { t } = L(`unrealEngine`),
+    n = (0, U.useId)(),
     r = t(`card.installedSeparatelyHint`);
-  return (0, G.jsxs)(dr, {
+  return (0, W.jsxs)(mr, {
     content: r,
     placement: `top`,
-    className: wa.trigger,
+    className: Ea.trigger,
     children: [
-      (0, G.jsx)(fr, {
+      (0, W.jsx)(hr, {
         label: t(`card.installedSeparately`),
         color: `default`,
         size: e,
         tabIndex: 0,
         "aria-describedby": n,
-        className: wa.tag,
+        className: Ea.tag,
         "data-no-card-click": !0,
-        "data-testid": L.develop.engineLocalTag,
+        "data-testid": F.develop.engineLocalTag,
       }),
-      (0, G.jsx)(`span`, { id: n, hidden: !0, children: r }),
+      (0, W.jsx)(`span`, { id: n, hidden: !0, children: r }),
     ],
   });
 }
-var Ea = {
+var Oa = {
   rows: `GKuRd4O8`,
   row: `_5kiozELh`,
   label: `IEvu5NRi`,
   value: `cbjbJ8kW`,
   path: `_2A1mhejp`,
 };
-function Da({ item: e, isOpen: t, onClose: n }) {
-  let { t: r } = z(`unrealEngine`),
-    i = Cr(),
+function ka({ item: e, isOpen: t, onClose: n }) {
+  let { t: r } = L(`unrealEngine`),
+    i = Tr(),
     a = e.local,
-    o = Wr(a?.path ?? ``);
+    o = Kr(a?.path ?? ``);
   if (!a) return null;
   let s = e.build?.version ?? e.version,
     c = e.build?.changelist === void 0 ? e.build?.branch : void 0;
-  return (0, G.jsx)(ur, {
+  return (0, W.jsx)(pr, {
     isOpen: t,
     onClose: n,
     title: e.name,
     size: `sm`,
-    children: (0, G.jsxs)(`div`, {
-      className: Ea.rows,
-      "data-testid": L.develop.localEngineDetails,
+    children: (0, W.jsxs)(`div`, {
+      className: Oa.rows,
+      "data-testid": F.develop.localEngineDetails,
       children: [
-        (0, G.jsx)(Oa, {
+        (0, W.jsx)(Aa, {
           id: `path`,
           label: r(`localDetails.path`),
-          children: (0, G.jsx)(`code`, {
-            className: Ea.path,
-            children: (0, G.jsx)(P, { dir: `ltr`, children: o }),
+          children: (0, W.jsx)(`code`, {
+            className: Oa.path,
+            children: (0, W.jsx)(M, { dir: `ltr`, children: o }),
           }),
         }),
         s &&
-          (0, G.jsx)(Oa, {
+          (0, W.jsx)(Aa, {
             id: `buildVersion`,
             label: r(`localDetails.buildVersion`),
-            children: (0, G.jsx)(P, { dir: `ltr`, children: s }),
+            children: (0, W.jsx)(M, { dir: `ltr`, children: s }),
           }),
         c &&
-          (0, G.jsx)(Oa, {
+          (0, W.jsx)(Aa, {
             id: `branch`,
             label: r(`localDetails.branch`),
-            children: (0, G.jsx)(P, { dir: `ltr`, children: c }),
+            children: (0, W.jsx)(M, { dir: `ltr`, children: c }),
           }),
         e.sizeBytes > 0 &&
-          (0, G.jsx)(Oa, { id: `size`, label: r(`localDetails.size`), children: i(e.sizeBytes) }),
-        (0, G.jsx)(Oa, {
+          (0, W.jsx)(Aa, { id: `size`, label: r(`localDetails.size`), children: i(e.sizeBytes) }),
+        (0, W.jsx)(Aa, {
           id: `added`,
           label: r(`localDetails.added`),
           children:
@@ -1850,7 +1855,7 @@ function Da({ item: e, isOpen: t, onClose: n }) {
         }),
         a.buildType &&
           !a.folderMissing &&
-          (0, G.jsx)(Oa, {
+          (0, W.jsx)(Aa, {
             id: `buildType`,
             label: r(`localDetails.buildType`),
             children:
@@ -1862,94 +1867,94 @@ function Da({ item: e, isOpen: t, onClose: n }) {
     }),
   });
 }
-function Oa({ id: e, label: t, children: n }) {
-  return (0, G.jsxs)(`div`, {
-    className: Ea.row,
-    "data-testid": L.develop.localEngineDetailsRow,
+function Aa({ id: e, label: t, children: n }) {
+  return (0, W.jsxs)(`div`, {
+    className: Oa.row,
+    "data-testid": F.develop.localEngineDetailsRow,
     "data-row": e,
     children: [
-      (0, G.jsx)(V, {
+      (0, W.jsx)(z, {
         variant: `body-sm`,
         color: `secondary`,
         as: `span`,
-        className: Ea.label,
+        className: Oa.label,
         children: t,
       }),
-      (0, G.jsx)(V, {
+      (0, W.jsx)(z, {
         variant: `body-md`,
         color: `primary`,
         as: `span`,
-        className: Ea.value,
+        className: Oa.value,
         children: n,
       }),
     ],
   });
 }
-var ka = `/assets/bg-DjymGw_w.svg`,
-  Aa = `/assets/cs-BhKow4op.svg`,
-  ja = `/assets/da-DZpbiVg2.svg`,
-  Ma = `/assets/de-mjudjKYt.svg`,
-  Na = `/assets/en-CVyK0T4N.svg`,
-  Pa = `/assets/es-MX-C55pGxs5.svg`,
-  Fa = `/assets/es-CzEg77PD.svg`,
-  Ia = `/assets/fi-V9Ohyy2-.svg`,
-  La = `/assets/fil-EHRKQ4_x.svg`,
-  Ra = `/assets/fr-CPsov_ea.svg`,
-  za = `/assets/hi-JMJCkeye.svg`,
-  Ba = `/assets/hu-dLqj6qdP.svg`,
-  Va = `/assets/id-CkjpMYwe.svg`,
-  Ha = `/assets/it-q0g4GRW2.svg`,
-  Ua = `/assets/ja-BuVGl1mZ.svg`,
-  Wa = `/assets/ko-DZULf_o-.svg`,
-  Ga = `/assets/ms-DOFoYxpb.svg`,
-  Ka = `/assets/nl-DTRzUpkl.svg`,
-  qa = `/assets/no-09443WB5.svg`,
-  Ja = `/assets/pl-iPos8heR.svg`,
-  Ya = `/assets/pt-BR-B2f2RYb9.svg`,
-  Xa = `/assets/pt-CggFkx3l.svg`,
-  Za = `/assets/ro-D0s5vikR.svg`,
-  Qa = `/assets/ru-vrL2fR1O.svg`,
-  $a = `/assets/sv-ChDNxPGE.svg`,
-  eo = `/assets/th-BoIq4Sh0.svg`,
-  to = `/assets/tr-DZU6b731.svg`,
-  no = `/assets/uk-fatxZgzy.svg`,
-  ro = `/assets/vi-B2irUgBm.svg`,
-  io = `/assets/zh-CN-B6iCCvXs.svg`,
-  ao = `/assets/zh-Hant-DHYn3HJG.svg`,
-  oo = `/assets/bg-Dx1Ibj5P.svg`,
-  so = `/assets/cs-DB4BLXZK.svg`,
-  co = `/assets/da-DAKzpJ-r.svg`,
-  lo = `/assets/de-0ezeHUOQ.svg`,
-  uo = `/assets/en-DSKn-J0G.svg`,
-  fo = `/assets/es-MX-CrxsUDOf.svg`,
-  po = `/assets/es-DtujJUKl.svg`,
-  mo = `/assets/fi-DFX-qfDf.svg`,
-  ho = `/assets/fil-DD5g8WYL.svg`,
-  go = `/assets/fr-D_5TJ9En.svg`,
-  _o = `/assets/hi-C4oNzqC0.svg`,
-  vo = `/assets/hu-BBnIvzbb.svg`,
-  yo = `/assets/id-BqToaGfg.svg`,
-  bo = `/assets/it-BouFhEJk.svg`,
-  xo = `/assets/ja-DkRnb0o_.svg`,
-  So = `/assets/ko-CbMl9MXJ.svg`,
-  Co = `/assets/ms-CavdV7Tb.svg`,
-  wo = `/assets/nl-DE2wPJUM.svg`,
-  To = `/assets/no-DlAucIZa.svg`,
-  Eo = `/assets/pl-BOFFpnoB.svg`,
-  Do = `/assets/pt-BR-BDzMyajG.svg`,
-  Oo = `/assets/pt-B384D5mH.svg`,
-  ko = `/assets/ro-CoQVFscZ.svg`,
-  Ao = `/assets/ru-uuIdoajz.svg`,
-  jo = `/assets/sv-Bi4Sasdb.svg`,
-  Mo = `/assets/th-DsMU3Wgu.svg`,
-  No = `/assets/tr-DluCNWvM.svg`,
-  Po = `/assets/uk-BVIVgkJV.svg`,
-  Fo = `/assets/vi-WmA4MtTl.svg`,
-  Io = `/assets/zh-CN-BOw8pxPy.svg`,
-  Lo = `/assets/zh-Hant-DriNqmTk.svg`,
-  Ro = `/assets/galaxy-store.webp`,
-  zo = { body: `hjEo2gkz`, list: `x2ccKgpm`, badgeButton: `mbHTqxAJ`, badge: `pMe--pdJ` };
-function Bo(e) {
+var ja = `/assets/bg-DjymGw_w.svg`,
+  Ma = `/assets/cs-BhKow4op.svg`,
+  Na = `/assets/da-DZpbiVg2.svg`,
+  Pa = `/assets/de-mjudjKYt.svg`,
+  Fa = `/assets/en-CVyK0T4N.svg`,
+  Ia = `/assets/es-MX-C55pGxs5.svg`,
+  La = `/assets/es-CzEg77PD.svg`,
+  Ra = `/assets/fi-V9Ohyy2-.svg`,
+  za = `/assets/fil-EHRKQ4_x.svg`,
+  Ba = `/assets/fr-CPsov_ea.svg`,
+  Va = `/assets/hi-JMJCkeye.svg`,
+  Ha = `/assets/hu-dLqj6qdP.svg`,
+  Ua = `/assets/id-CkjpMYwe.svg`,
+  Wa = `/assets/it-q0g4GRW2.svg`,
+  Ga = `/assets/ja-BuVGl1mZ.svg`,
+  Ka = `/assets/ko-DZULf_o-.svg`,
+  qa = `/assets/ms-DOFoYxpb.svg`,
+  Ja = `/assets/nl-DTRzUpkl.svg`,
+  Ya = `/assets/no-09443WB5.svg`,
+  Xa = `/assets/pl-iPos8heR.svg`,
+  Za = `/assets/pt-BR-B2f2RYb9.svg`,
+  Qa = `/assets/pt-CggFkx3l.svg`,
+  $a = `/assets/ro-D0s5vikR.svg`,
+  eo = `/assets/ru-vrL2fR1O.svg`,
+  to = `/assets/sv-ChDNxPGE.svg`,
+  no = `/assets/th-BoIq4Sh0.svg`,
+  ro = `/assets/tr-DZU6b731.svg`,
+  io = `/assets/uk-fatxZgzy.svg`,
+  ao = `/assets/vi-B2irUgBm.svg`,
+  oo = `/assets/zh-CN-B6iCCvXs.svg`,
+  so = `/assets/zh-Hant-DHYn3HJG.svg`,
+  co = `/assets/bg-Dx1Ibj5P.svg`,
+  lo = `/assets/cs-DB4BLXZK.svg`,
+  uo = `/assets/da-DAKzpJ-r.svg`,
+  fo = `/assets/de-0ezeHUOQ.svg`,
+  po = `/assets/en-DSKn-J0G.svg`,
+  mo = `/assets/es-MX-CrxsUDOf.svg`,
+  ho = `/assets/es-DtujJUKl.svg`,
+  go = `/assets/fi-DFX-qfDf.svg`,
+  _o = `/assets/fil-DD5g8WYL.svg`,
+  vo = `/assets/fr-D_5TJ9En.svg`,
+  yo = `/assets/hi-C4oNzqC0.svg`,
+  bo = `/assets/hu-BBnIvzbb.svg`,
+  xo = `/assets/id-BqToaGfg.svg`,
+  So = `/assets/it-BouFhEJk.svg`,
+  Co = `/assets/ja-DkRnb0o_.svg`,
+  wo = `/assets/ko-CbMl9MXJ.svg`,
+  To = `/assets/ms-CavdV7Tb.svg`,
+  Eo = `/assets/nl-DE2wPJUM.svg`,
+  Do = `/assets/no-DlAucIZa.svg`,
+  Oo = `/assets/pl-BOFFpnoB.svg`,
+  ko = `/assets/pt-BR-BDzMyajG.svg`,
+  Ao = `/assets/pt-B384D5mH.svg`,
+  jo = `/assets/ro-CoQVFscZ.svg`,
+  Mo = `/assets/ru-uuIdoajz.svg`,
+  No = `/assets/sv-Bi4Sasdb.svg`,
+  Po = `/assets/th-DsMU3Wgu.svg`,
+  Fo = `/assets/tr-DluCNWvM.svg`,
+  Io = `/assets/uk-BVIVgkJV.svg`,
+  Lo = `/assets/vi-WmA4MtTl.svg`,
+  Ro = `/assets/zh-CN-BOw8pxPy.svg`,
+  zo = `/assets/zh-Hant-DriNqmTk.svg`,
+  Bo = `/assets/galaxy-store.webp`,
+  Vo = { body: `hjEo2gkz`, list: `x2ccKgpm`, badgeButton: `mbHTqxAJ`, badge: `pMe--pdJ` };
+function Ho(e) {
   let t = {};
   for (let [n, r] of Object.entries(e)) {
     let e = n
@@ -1960,126 +1965,126 @@ function Bo(e) {
   }
   return t;
 }
-var Vo = Bo(
+var Uo = Ho(
     Object.assign({
-      "../assets/stores/apple/bg.svg": ka,
-      "../assets/stores/apple/cs.svg": Aa,
-      "../assets/stores/apple/da.svg": ja,
-      "../assets/stores/apple/de.svg": Ma,
-      "../assets/stores/apple/en.svg": Na,
-      "../assets/stores/apple/es-MX.svg": Pa,
-      "../assets/stores/apple/es.svg": Fa,
-      "../assets/stores/apple/fi.svg": Ia,
-      "../assets/stores/apple/fil.svg": La,
-      "../assets/stores/apple/fr.svg": Ra,
-      "../assets/stores/apple/hi.svg": za,
-      "../assets/stores/apple/hu.svg": Ba,
-      "../assets/stores/apple/id.svg": Va,
-      "../assets/stores/apple/it.svg": Ha,
-      "../assets/stores/apple/ja.svg": Ua,
-      "../assets/stores/apple/ko.svg": Wa,
-      "../assets/stores/apple/ms.svg": Ga,
-      "../assets/stores/apple/nl.svg": Ka,
-      "../assets/stores/apple/no.svg": qa,
-      "../assets/stores/apple/pl.svg": Ja,
-      "../assets/stores/apple/pt-BR.svg": Ya,
-      "../assets/stores/apple/pt.svg": Xa,
-      "../assets/stores/apple/ro.svg": Za,
-      "../assets/stores/apple/ru.svg": Qa,
-      "../assets/stores/apple/sv.svg": $a,
-      "../assets/stores/apple/th.svg": eo,
-      "../assets/stores/apple/tr.svg": to,
-      "../assets/stores/apple/uk.svg": no,
-      "../assets/stores/apple/vi.svg": ro,
-      "../assets/stores/apple/zh-CN.svg": io,
-      "../assets/stores/apple/zh-Hant.svg": ao,
+      "../assets/stores/apple/bg.svg": ja,
+      "../assets/stores/apple/cs.svg": Ma,
+      "../assets/stores/apple/da.svg": Na,
+      "../assets/stores/apple/de.svg": Pa,
+      "../assets/stores/apple/en.svg": Fa,
+      "../assets/stores/apple/es-MX.svg": Ia,
+      "../assets/stores/apple/es.svg": La,
+      "../assets/stores/apple/fi.svg": Ra,
+      "../assets/stores/apple/fil.svg": za,
+      "../assets/stores/apple/fr.svg": Ba,
+      "../assets/stores/apple/hi.svg": Va,
+      "../assets/stores/apple/hu.svg": Ha,
+      "../assets/stores/apple/id.svg": Ua,
+      "../assets/stores/apple/it.svg": Wa,
+      "../assets/stores/apple/ja.svg": Ga,
+      "../assets/stores/apple/ko.svg": Ka,
+      "../assets/stores/apple/ms.svg": qa,
+      "../assets/stores/apple/nl.svg": Ja,
+      "../assets/stores/apple/no.svg": Ya,
+      "../assets/stores/apple/pl.svg": Xa,
+      "../assets/stores/apple/pt-BR.svg": Za,
+      "../assets/stores/apple/pt.svg": Qa,
+      "../assets/stores/apple/ro.svg": $a,
+      "../assets/stores/apple/ru.svg": eo,
+      "../assets/stores/apple/sv.svg": to,
+      "../assets/stores/apple/th.svg": no,
+      "../assets/stores/apple/tr.svg": ro,
+      "../assets/stores/apple/uk.svg": io,
+      "../assets/stores/apple/vi.svg": ao,
+      "../assets/stores/apple/zh-CN.svg": oo,
+      "../assets/stores/apple/zh-Hant.svg": so,
     }),
   ),
-  Ho = Bo(
+  Wo = Ho(
     Object.assign({
-      "../assets/stores/google/bg.svg": oo,
-      "../assets/stores/google/cs.svg": so,
-      "../assets/stores/google/da.svg": co,
-      "../assets/stores/google/de.svg": lo,
-      "../assets/stores/google/en.svg": uo,
-      "../assets/stores/google/es-MX.svg": fo,
-      "../assets/stores/google/es.svg": po,
-      "../assets/stores/google/fi.svg": mo,
-      "../assets/stores/google/fil.svg": ho,
-      "../assets/stores/google/fr.svg": go,
-      "../assets/stores/google/hi.svg": _o,
-      "../assets/stores/google/hu.svg": vo,
-      "../assets/stores/google/id.svg": yo,
-      "../assets/stores/google/it.svg": bo,
-      "../assets/stores/google/ja.svg": xo,
-      "../assets/stores/google/ko.svg": So,
-      "../assets/stores/google/ms.svg": Co,
-      "../assets/stores/google/nl.svg": wo,
-      "../assets/stores/google/no.svg": To,
-      "../assets/stores/google/pl.svg": Eo,
-      "../assets/stores/google/pt-BR.svg": Do,
-      "../assets/stores/google/pt.svg": Oo,
-      "../assets/stores/google/ro.svg": ko,
-      "../assets/stores/google/ru.svg": Ao,
-      "../assets/stores/google/sv.svg": jo,
-      "../assets/stores/google/th.svg": Mo,
-      "../assets/stores/google/tr.svg": No,
-      "../assets/stores/google/uk.svg": Po,
-      "../assets/stores/google/vi.svg": Fo,
-      "../assets/stores/google/zh-CN.svg": Io,
-      "../assets/stores/google/zh-Hant.svg": Lo,
+      "../assets/stores/google/bg.svg": co,
+      "../assets/stores/google/cs.svg": lo,
+      "../assets/stores/google/da.svg": uo,
+      "../assets/stores/google/de.svg": fo,
+      "../assets/stores/google/en.svg": po,
+      "../assets/stores/google/es-MX.svg": mo,
+      "../assets/stores/google/es.svg": ho,
+      "../assets/stores/google/fi.svg": go,
+      "../assets/stores/google/fil.svg": _o,
+      "../assets/stores/google/fr.svg": vo,
+      "../assets/stores/google/hi.svg": yo,
+      "../assets/stores/google/hu.svg": bo,
+      "../assets/stores/google/id.svg": xo,
+      "../assets/stores/google/it.svg": So,
+      "../assets/stores/google/ja.svg": Co,
+      "../assets/stores/google/ko.svg": wo,
+      "../assets/stores/google/ms.svg": To,
+      "../assets/stores/google/nl.svg": Eo,
+      "../assets/stores/google/no.svg": Do,
+      "../assets/stores/google/pl.svg": Oo,
+      "../assets/stores/google/pt-BR.svg": ko,
+      "../assets/stores/google/pt.svg": Ao,
+      "../assets/stores/google/ro.svg": jo,
+      "../assets/stores/google/ru.svg": Mo,
+      "../assets/stores/google/sv.svg": No,
+      "../assets/stores/google/th.svg": Po,
+      "../assets/stores/google/tr.svg": Fo,
+      "../assets/stores/google/uk.svg": Io,
+      "../assets/stores/google/vi.svg": Lo,
+      "../assets/stores/google/zh-CN.svg": Ro,
+      "../assets/stores/google/zh-Hant.svg": zo,
     }),
   );
-function Uo(e, t) {
+function Go(e, t) {
   return e[t] ?? e[t.split(`-`)[0]] ?? e.en;
 }
-var Wo = {
-  apple: { src: (e) => Uo(Vo, e) },
-  google: { src: (e) => Uo(Ho, e) },
-  samsung: { src: () => Ro, pillRatio: 0.8408 },
+var Ko = {
+  apple: { src: (e) => Go(Uo, e) },
+  google: { src: (e) => Go(Wo, e) },
+  samsung: { src: () => Bo, pillRatio: 0.8408 },
 };
-function Go({ isOpen: e, onClose: t, productName: n, stores: r, onOpenStore: i }) {
-  let { t: a, i18n: o } = z(`unrealEngine`),
+function qo({ isOpen: e, onClose: t, productName: n, stores: r, onOpenStore: i }) {
+  let { t: a, i18n: o } = L(`unrealEngine`),
     s = o.language,
     c = r.flatMap((e) => {
-      let t = Wo[e.id].src(s);
+      let t = Ko[e.id].src(s);
       return t ? [{ store: e, badge: t }] : [];
     }),
     l = c.some(({ store: e }) => e.id === `apple`);
-  return (0, G.jsx)(ur, {
+  return (0, W.jsx)(pr, {
     isOpen: e,
     onClose: t,
     title: a(`stores.title`, { name: n }),
     variant: `v2`,
     titleGap: `sm`,
     size: `w472`,
-    children: (0, G.jsxs)(`div`, {
-      className: zo.body,
+    children: (0, W.jsxs)(`div`, {
+      className: Vo.body,
       children: [
-        (0, G.jsx)(V, {
+        (0, W.jsx)(z, {
           variant: `body-md`,
           color: `secondary`,
           as: `p`,
           children: a(`stores.subtitle`, { name: n }),
         }),
-        (0, G.jsx)(`ul`, {
-          className: zo.list,
+        (0, W.jsx)(`ul`, {
+          className: Vo.list,
           "data-layout": c.length > 2 ? `stack` : `row`,
           children: c.map(({ store: e, badge: r }) => {
-            let o = Wo[e.id],
+            let o = Ko[e.id],
               s = a(`stores.download`, { name: n, store: e.name });
-            return (0, G.jsx)(
+            return (0, W.jsx)(
               `li`,
               {
-                children: (0, G.jsx)(`button`, {
+                children: (0, W.jsx)(`button`, {
                   type: `button`,
-                  className: zo.badgeButton,
+                  className: Vo.badgeButton,
                   "aria-label": s,
                   onClick: () => {
                     i(e.url), t();
                   },
-                  children: (0, G.jsx)(`img`, {
-                    className: zo.badge,
+                  children: (0, W.jsx)(`img`, {
+                    className: Vo.badge,
                     style: o.pillRatio ? { "--pill-ratio": o.pillRatio } : void 0,
                     src: r,
                     alt: ``,
@@ -2092,7 +2097,7 @@ function Go({ isOpen: e, onClose: t, productName: n, stores: r, onOpenStore: i }
           }),
         }),
         l &&
-          (0, G.jsx)(V, {
+          (0, W.jsx)(z, {
             variant: `body-sm`,
             color: `secondary`,
             as: `p`,
@@ -2102,19 +2107,19 @@ function Go({ isOpen: e, onClose: t, productName: n, stores: r, onOpenStore: i }
     }),
   });
 }
-function Ko({ kind: e, internal: t, size: n = `sm`, emphasis: r = `low` }) {
-  let { t: i } = z(`uePdp`),
+function Jo({ kind: e, internal: t, size: n = `sm`, emphasis: r = `low` }) {
+  let { t: i } = L(`uePdp`),
     a = t ? `internal` : e === `unstable` ? `unstable` : `preview`;
-  return (0, G.jsx)(fr, {
+  return (0, W.jsx)(hr, {
     label: i(`versionPicker.${a}`),
     color: t ? `default` : `amber`,
     size: n,
     emphasis: r,
-    "data-testid": L.develop.enginePrereleaseTag,
+    "data-testid": F.develop.enginePrereleaseTag,
     "data-kind": a,
   });
 }
-var K = {
+var G = {
     cardWrapper: `MAHKoLsS`,
     card: `QV209W-v`,
     thumb: `c0dcI7DP`,
@@ -2141,17 +2146,17 @@ var K = {
     logoHorizontal: `u3FNmiEt`,
     versionRow: `tv24omgw`,
   },
-  qo = `data-compact`;
-function Jo(e, t) {
-  let [n, r] = (0, W.useState)(!1);
+  Yo = `data-compact`;
+function Xo(e, t) {
+  let [n, r] = (0, U.useState)(!1);
   return (
-    (0, W.useEffect)(() => {
+    (0, U.useEffect)(() => {
       if (!e || !e.parentElement) return;
       let t = e.parentElement,
         n = 0,
         i = () => {
           let r = e.cloneNode(!0);
-          r.removeAttribute(qo),
+          r.removeAttribute(Yo),
             r.setAttribute(`aria-hidden`, `true`),
             (r.style.cssText = `position:absolute;visibility:hidden;pointer-events:none;width:max-content;inset-inline-start:0;top:0;`),
             t.appendChild(r),
@@ -2180,11 +2185,11 @@ function Jo(e, t) {
     n
   );
 }
-function Yo(e) {
-  let [t, n] = (0, W.useState)(null),
-    [r, i] = (0, W.useState)(!1);
+function Zo(e) {
+  let [t, n] = (0, U.useState)(null),
+    [r, i] = (0, U.useState)(!1);
   return (
-    (0, W.useEffect)(() => {
+    (0, U.useEffect)(() => {
       let e =
         t?.querySelector(`[data-reserved-label-text]`) ??
         t?.querySelector(`[data-eds-button-label]`);
@@ -2200,41 +2205,41 @@ function Yo(e) {
     { ref: n, title: r ? e : void 0 }
   );
 }
-var Xo = { note: `QZirA7is` };
-function Zo({ label: e, variant: t = `body-sm` }) {
-  return (0, G.jsxs)(`span`, {
-    className: Xo.note,
+var Qo = { note: `QZirA7is` };
+function $o({ label: e, variant: t = `body-sm` }) {
+  return (0, W.jsxs)(`span`, {
+    className: Qo.note,
     title: e,
     children: [
-      (0, G.jsx)(ir, { width: 16, height: 16, "aria-hidden": `true` }),
-      (0, G.jsx)(V, { variant: t, color: `secondary`, as: `span`, truncate: !0, children: e }),
+      (0, W.jsx)(sr, { width: 16, height: 16, "aria-hidden": `true` }),
+      (0, W.jsx)(z, { variant: t, color: `secondary`, as: `span`, truncate: !0, children: e }),
     ],
   });
 }
-var Qo = { trigger: `Oy2Wqwa0` };
-function $o({ hint: e, children: t }) {
+var es = { trigger: `Oy2Wqwa0` };
+function ts({ hint: e, children: t }) {
   return e
-    ? (0, G.jsx)(dr, { content: e, placement: `top`, className: Qo.trigger, children: t })
+    ? (0, W.jsx)(mr, { content: e, placement: `top`, className: es.trigger, children: t })
     : t;
 }
-function es(e, t) {
+function ns(e, t) {
   return e ? { tabIndex: 0, role: `group`, "aria-describedby": t } : {};
 }
-var ts = { root: `_0F8ACM8e`, text: `hB3oeyGv`, sizer: `mzxYu3tm` };
-function ns({ label: e, reserve: t }) {
+var rs = { root: `_0F8ACM8e`, text: `hB3oeyGv`, sizer: `mzxYu3tm` };
+function is({ label: e, reserve: t }) {
   return t.length === 0
-    ? (0, G.jsx)(G.Fragment, { children: e })
-    : (0, G.jsxs)(`span`, {
-        className: ts.root,
+    ? (0, W.jsx)(W.Fragment, { children: e })
+    : (0, W.jsxs)(`span`, {
+        className: rs.root,
         children: [
-          (0, G.jsx)(`span`, { className: ts.text, "data-reserved-label-text": !0, children: e }),
+          (0, W.jsx)(`span`, { className: rs.text, "data-reserved-label-text": !0, children: e }),
           [...new Set(t)].map((e) =>
-            (0, G.jsx)(`span`, { className: ts.sizer, "aria-hidden": `true`, children: e }, e),
+            (0, W.jsx)(`span`, { className: rs.sizer, "aria-hidden": `true`, children: e }, e),
           ),
         ],
       });
 }
-var q = {
+var K = {
   actions: `FhTsbV96`,
   failureNote: `FaF9xidu`,
   actionRow: `Os32S14T`,
@@ -2254,10 +2259,10 @@ var q = {
   actionSplitMd: `E4UyLzDa`,
   iconButtonMd: `MBShYjPr MgeVxg-x`,
 };
-function rs(e) {
+function as(e) {
   return e ? { "data-testid": e } : {};
 }
-function is({
+function os({
   actions: e,
   size: t = `sm`,
   primaryLabel: n,
@@ -2266,59 +2271,59 @@ function is({
   secondaryLabel: a,
   testIds: o,
 }) {
-  let { t: s } = z(`unrealEngine`),
+  let { t: s } = L(`unrealEngine`),
     { item: c, presentation: l, primary: u, trailing: d, failure: f } = e,
     p = n ?? u.label,
-    m = o?.primary ?? (f ? L.develop.engineCardRetry : void 0),
+    m = o?.primary ?? (f ? F.develop.engineCardRetry : void 0),
     h = d.kind === `secondary` ? (a ?? d.label) : void 0,
-    g = Yo(p),
-    _ = Yo(d.kind === `uninstall` ? d.label : (h ?? ``)),
-    v = (0, W.useId)(),
+    g = Zo(p),
+    _ = Zo(d.kind === `uninstall` ? d.label : (h ?? ``)),
+    v = (0, U.useId)(),
     y = (e) => (t) => {
       t.stopPropagation(), e();
     },
     b = t === `md`,
-    x = b ? q.actionBtnMd : q.actionBtn,
-    [S, C] = (0, W.useState)(null),
-    w = Jo(S, `${p}|${h ?? ``}`);
-  return (0, G.jsxs)(`div`, {
-    className: q.actions,
+    x = b ? K.actionBtnMd : K.actionBtn,
+    [S, C] = (0, U.useState)(null),
+    w = Xo(S, `${p}|${h ?? ``}`);
+  return (0, W.jsxs)(`div`, {
+    className: K.actions,
     children: [
       f &&
-        (0, G.jsx)(V, {
+        (0, W.jsx)(z, {
           variant: `body-sm`,
           color: `secondary`,
           as: `p`,
-          className: q.failureNote,
-          "data-testid": L.develop.engineCardFailure,
+          className: K.failureNote,
+          "data-testid": F.develop.engineCardFailure,
           children: f.message,
         }),
-      (0, G.jsxs)(`div`, {
+      (0, W.jsxs)(`div`, {
         ref: C,
-        [qo]: w || void 0,
-        className: [q.actionRow, b ? q.actionRowMd : ``, l.isInstalling ? q.actionRowInFlight : ``]
+        [Yo]: w || void 0,
+        className: [K.actionRow, b ? K.actionRowMd : ``, l.isInstalling ? K.actionRowInFlight : ``]
           .filter(Boolean)
           .join(` `),
         children: [
           l.isInstalling
-            ? (0, G.jsxs)(`div`, {
-                className: q.progressCluster,
+            ? (0, W.jsxs)(`div`, {
+                className: K.progressCluster,
                 "data-no-card-click": !0,
                 children: [
-                  (0, G.jsx)(dr, {
+                  (0, W.jsx)(mr, {
                     content:
                       l.progressPct === null
                         ? ``
                         : s(`card.percentComplete`, { percent: Math.floor(l.progressPct) }),
                     placement: `top`,
                     disabled: l.progressPct === null,
-                    children: (0, G.jsx)(
-                      Sr,
+                    children: (0, W.jsx)(
+                      wr,
                       { value: l.progressPct ?? void 0, "aria-label": l.statusText },
                       l.progressPhase,
                     ),
                   }),
-                  (0, G.jsx)(V, {
+                  (0, W.jsx)(z, {
                     variant: `body-md`,
                     color: `secondary`,
                     as: `span`,
@@ -2328,24 +2333,24 @@ function is({
                 ],
               })
             : u.unavailable
-              ? (0, G.jsx)(Zo, { label: u.unavailable })
-              : (0, G.jsx)($o, {
+              ? (0, W.jsx)($o, { label: u.unavailable })
+              : (0, W.jsx)(ts, {
                   hint: u.hint,
-                  children: (0, G.jsxs)(`span`, {
-                    className: q.actionSlot,
+                  children: (0, W.jsxs)(`span`, {
+                    className: K.actionSlot,
                     "data-no-card-click": !0,
                     ref: g.ref,
                     title: u.hint ? void 0 : g.title,
-                    ...es(u.hint, v),
+                    ...ns(u.hint, v),
                     children: [
-                      u.hint && (0, G.jsx)(`span`, { id: v, hidden: !0, children: u.hint }),
+                      u.hint && (0, W.jsx)(`span`, { id: v, hidden: !0, children: u.hint }),
                       u.configureInstall
-                        ? (0, G.jsx)(Le, {
+                        ? (0, W.jsx)(ot, {
                             variant: i ?? u.variant,
                             size: t,
                             leftIcon: r,
-                            className: b ? q.actionSplitMd : q.actionSplit,
-                            labelClassName: b ? void 0 : q.actionSplitLabel,
+                            className: b ? K.actionSplitMd : K.actionSplit,
+                            labelClassName: b ? void 0 : K.actionSplitLabel,
                             labelTestId: o?.primary,
                             onClick: y(u.run),
                             chevron: {
@@ -2357,84 +2362,84 @@ function is({
                             },
                             children: p,
                           })
-                        : (0, G.jsx)(H, {
+                        : (0, W.jsx)(B, {
                             variant: i ?? u.variant,
                             size: t,
                             className: x,
-                            ...rs(m),
+                            ...as(m),
                             leftIcon: r,
                             rightIcon: u.rightIcon,
-                            "aria-label": Qi(s, u.ariaLabel, n),
+                            "aria-label": ea(s, u.ariaLabel, n),
                             "aria-describedby": u.hint ? v : void 0,
                             disabled: u.busy,
                             onClick: y(u.run),
-                            children: (0, G.jsx)(ns, { label: p, reserve: u.reserve }),
+                            children: (0, W.jsx)(is, { label: p, reserve: u.reserve }),
                           }),
                     ],
                   }),
                 }),
           d.kind === `menu`
-            ? (0, G.jsx)(`span`, {
+            ? (0, W.jsx)(`span`, {
                 "data-no-card-click": !0,
-                children: (0, G.jsx)(Jt, {
+                children: (0, W.jsx)(Zt, {
                   align: `end`,
                   items: d.items,
                   onSelect: d.onSelect,
                   "aria-label": s(`card.optionsAria`, { name: c.name }),
-                  trigger: (0, G.jsx)(`span`, {
-                    className: b ? q.iconButtonMd : q.iconButton,
-                    children: (0, G.jsx)(jn, { width: 20, height: 20 }),
+                  trigger: (0, W.jsx)(`span`, {
+                    className: b ? K.iconButtonMd : K.iconButton,
+                    children: (0, W.jsx)(Pn, { width: 20, height: 20 }),
                   }),
                 }),
               })
             : d.kind === `downloadControls`
-              ? (0, G.jsxs)(`div`, {
-                  className: q.progressControls,
+              ? (0, W.jsxs)(`div`, {
+                  className: K.progressControls,
                   "data-no-card-click": !0,
                   children: [
-                    (0, G.jsx)(`button`, {
+                    (0, W.jsx)(`button`, {
                       type: `button`,
-                      className: b ? q.iconButtonMd : q.iconButton,
+                      className: b ? K.iconButtonMd : K.iconButton,
                       onClick: y(d.pause.run),
                       disabled: d.disabled || d.pause.disabled,
                       "aria-label": d.pause.label,
                       title: d.pause.label,
                       children: d.pause.isPaused
-                        ? (0, G.jsx)(Jn, { width: 20, height: 20 })
-                        : (0, G.jsx)(Nn, { width: 16, height: 16 }),
+                        ? (0, W.jsx)(Zn, { width: 20, height: 20 })
+                        : (0, W.jsx)(In, { width: 16, height: 16 }),
                     }),
-                    (0, G.jsx)(`button`, {
+                    (0, W.jsx)(`button`, {
                       type: `button`,
-                      className: b ? q.iconButtonMd : q.iconButton,
+                      className: b ? K.iconButtonMd : K.iconButton,
                       onClick: y(d.cancel.run),
                       disabled: d.disabled,
                       "aria-label": d.cancel.label,
                       title: d.cancel.label,
-                      children: (0, G.jsx)(Xn, { width: 16, height: 16 }),
+                      children: (0, W.jsx)($n, { width: 16, height: 16 }),
                     }),
                   ],
                 })
               : d.kind === `none`
                 ? null
-                : (0, G.jsx)(`span`, {
-                    className: q.actionSlot,
+                : (0, W.jsx)(`span`, {
+                    className: K.actionSlot,
                     ref: _.ref,
                     title: _.title,
-                    children: (0, G.jsx)(H, {
+                    children: (0, W.jsx)(B, {
                       variant: b ? `secondary` : `outline`,
-                      ...rs(d.kind === `secondary` ? o?.secondary : void 0),
+                      ...as(d.kind === `secondary` ? o?.secondary : void 0),
                       size: t,
                       className:
-                        d.kind === `secondary` ? `${x} ${b ? q.compactableMd : q.compactable}` : x,
+                        d.kind === `secondary` ? `${x} ${b ? K.compactableMd : K.compactable}` : x,
                       rightIcon:
                         d.rightIcon ??
                         (d.kind === `secondary`
-                          ? (0, G.jsx)(`span`, {
-                              className: q.compactIcon,
-                              children: (0, G.jsx)(Bn, { width: 16, height: 16 }),
+                          ? (0, W.jsx)(`span`, {
+                              className: K.compactIcon,
+                              children: (0, W.jsx)(Un, { width: 16, height: 16 }),
                             })
                           : null),
-                      "aria-label": Qi(s, d.ariaLabel, d.kind === `secondary` ? a : void 0),
+                      "aria-label": ea(s, d.ariaLabel, d.kind === `secondary` ? a : void 0),
                       onClick: y(d.run),
                       children: d.kind === `secondary` ? h : d.label,
                     }),
@@ -2444,36 +2449,36 @@ function is({
     ],
   });
 }
-var as = { dot: `l7J7C8ek`, titleRow: `D9xXbAcc` };
-function os({ update: e }) {
-  return (0, G.jsx)(dr, {
+var ss = { dot: `l7J7C8ek`, titleRow: `D9xXbAcc` };
+function cs({ update: e }) {
+  return (0, W.jsx)(mr, {
     content: e.label,
     placement: `top`,
-    children: (0, G.jsx)(`span`, {
-      className: as.dot,
+    children: (0, W.jsx)(`span`, {
+      className: ss.dot,
       role: `img`,
       "aria-label": e.label,
       "data-update-source": e.source,
-      "data-testid": L.develop.toolUpdateDot,
+      "data-testid": F.develop.toolUpdateDot,
     }),
   });
 }
-function ss() {
-  return (0, G.jsx)(`span`, {
-    className: as.dot,
+function ls() {
+  return (0, W.jsx)(`span`, {
+    className: ss.dot,
     "aria-hidden": `true`,
-    "data-testid": L.develop.toolUpdateDot,
+    "data-testid": F.develop.toolUpdateDot,
   });
 }
-function cs({ update: e, children: t }) {
+function us({ update: e, children: t }) {
   return e
-    ? (0, G.jsxs)(`div`, { className: as.titleRow, children: [t, (0, G.jsx)(os, { update: e })] })
+    ? (0, W.jsxs)(`div`, { className: ss.titleRow, children: [t, (0, W.jsx)(cs, { update: e })] })
     : t;
 }
-function ls(e) {
+function ds(e) {
   return !e || e >= 1300 ? 3 : e >= 880 ? 2 : 1;
 }
-function us({
+function fs({
   item: e,
   variant: t = `grid`,
   logoHorizontal: n,
@@ -2484,8 +2489,8 @@ function us({
   onLaunch: s,
   onOpenStoreProduct: c,
 }) {
-  let { t: l } = z(`unrealEngine`),
-    u = Fi(),
+  let { t: l } = L(`unrealEngine`),
+    u = Li(),
     {
       item: d,
       presentation: f,
@@ -2496,7 +2501,7 @@ function us({
       activate: _,
       storePicker: v,
       localDetails: y,
-    } = xa({
+    } = Ca({
       item: e,
       lifecycle: u,
       onOpen: i,
@@ -2506,7 +2511,7 @@ function us({
       onOpenStoreProduct: c,
     }),
     b = d.local,
-    x = Wr(b?.path ?? ``),
+    x = Kr(b?.path ?? ``),
     S = d.thumbUrl ?? d.artUrl,
     C = (e) => {
       let t = e.target;
@@ -2520,81 +2525,81 @@ function us({
     T = t === `installModal`,
     E = T ? null : h,
     D = !!d.internal && !T,
-    O = Tr(d.build?.version) ?? d.version,
-    k = D && O ? l(`card.localEngineName`, { version: O }) : d.name,
-    ee = !D && d.engineIdentity?.type === `named` && !!d.version && d.version !== d.short,
-    te = !!d.prerelease || !!d.internal,
-    ne = !!b,
-    A = (0, G.jsx)(V, {
+    ee = Dr(d.build?.version) ?? d.version,
+    O = D && ee ? l(`card.localEngineName`, { version: ee }) : d.name,
+    te = !D && d.engineIdentity?.type === `named` && !!d.version && d.version !== d.short,
+    ne = !!d.prerelease || !!d.internal,
+    k = !!b,
+    re = (0, W.jsx)(z, {
       variant: `heading-sm`,
       color: `primary`,
       as: `h3`,
       truncate: !0,
-      children: k,
+      children: O,
     }),
-    j =
-      D && d.build?.version
-        ? (0, G.jsx)(dr, {
-            content: (0, G.jsx)(P, { dir: `ltr`, children: d.build.version }),
-            placement: `top`,
-            className: K.titleTooltip,
-            children: A,
-          })
-        : A,
-    re =
-      d.logoUrl && (0, G.jsx)(`img`, { className: K.logo, src: d.logoUrl, alt: ``, draggable: !1 }),
     ie =
-      (ee || te || ne) &&
+      D && d.build?.version
+        ? (0, W.jsx)(mr, {
+            content: (0, W.jsx)(M, { dir: `ltr`, children: d.build.version }),
+            placement: `top`,
+            className: G.titleTooltip,
+            children: re,
+          })
+        : re,
+    ae =
+      d.logoUrl && (0, W.jsx)(`img`, { className: G.logo, src: d.logoUrl, alt: ``, draggable: !1 }),
+    oe =
+      (te || ne || k) &&
       !T &&
-      (0, G.jsxs)(`div`, {
-        className: K.prereleaseRow,
+      (0, W.jsxs)(`div`, {
+        className: G.prereleaseRow,
         children: [
-          ee &&
-            (0, G.jsx)(V, {
+          te &&
+            (0, W.jsx)(z, {
               variant: `body-sm`,
               color: `secondary`,
               as: `span`,
               children: d.version,
             }),
-          te && (0, G.jsx)(Ko, { kind: d.kind, internal: d.internal, size: `md` }),
-          ne && (0, G.jsx)(Ta, { size: `md` }),
+          ne && (0, W.jsx)(Jo, { kind: d.kind, internal: d.internal, size: `md` }),
+          k && (0, W.jsx)(Da, { size: `md` }),
         ],
       }),
-    M = d.build?.changelist,
-    ae =
+    A = d.build?.changelist,
+    j =
       D &&
-      (d.buildName || M !== void 0) &&
-      (0, G.jsxs)(`div`, {
-        className: K.internalLines,
+      (d.buildName || A !== void 0) &&
+      (0, W.jsxs)(`div`, {
+        className: G.internalLines,
         children: [
           d.buildName &&
-            (0, G.jsx)(V, {
+            (0, W.jsx)(z, {
               variant: `paragraph-sm`,
               color: `secondary`,
               as: `p`,
-              className: K.internalLine,
-              "data-testid": L.develop.engineBuildName,
+              className: G.internalLine,
+              "data-testid": F.develop.engineBuildName,
               children: d.buildName,
             }),
-          M !== void 0 &&
-            (0, G.jsx)(V, {
+          A !== void 0 &&
+            (0, W.jsx)(z, {
               variant: `paragraph-sm`,
               color: `secondary`,
               as: `p`,
-              className: K.internalLine,
-              "data-testid": L.develop.engineChangelist,
-              "data-changelist": M,
-              children: l(`card.changelist`, { changelist: String(M) }),
+              className: G.internalLine,
+              "data-testid": F.develop.engineChangelist,
+              "data-changelist": A,
+              children: l(`card.changelist`, { changelist: String(A) }),
             }),
         ],
       });
-  return (0, G.jsxs)(`div`, {
-    className: K.cardWrapper,
+  return (0, W.jsxs)(`div`, {
+    className: G.cardWrapper,
     "data-testid": `tool-card-${d.id}`,
     "data-app-name": d.appId?.appName,
     children: [
-      (0, G.jsxs)(`div`, {
-        className: [K.card, T ? K.cardModal : ``].filter(Boolean).join(` `),
+      (0, W.jsxs)(`div`, {
+        className: [G.card, T ? G.cardModal : ``].filter(Boolean).join(` `),
         role: T ? void 0 : `button`,
         tabIndex: T ? void 0 : 0,
         "aria-label": T
@@ -2605,72 +2610,72 @@ function us({
         onClick: T ? void 0 : C,
         onKeyDown: T ? void 0 : w,
         children: [
-          (0, G.jsx)(`div`, {
-            className: [K.thumb, T ? K.thumbModal : ``].filter(Boolean).join(` `),
+          (0, W.jsx)(`div`, {
+            className: [G.thumb, T ? G.thumbModal : ``].filter(Boolean).join(` `),
             children: S
-              ? (0, G.jsx)(`img`, { className: K.thumbImg, src: S, alt: ``, draggable: !1 })
-              : (0, G.jsx)(`div`, {
-                  className: K.monogram,
-                  children: (0, G.jsx)(V, {
+              ? (0, W.jsx)(`img`, { className: G.thumbImg, src: S, alt: ``, draggable: !1 })
+              : (0, W.jsx)(`div`, {
+                  className: G.monogram,
+                  children: (0, W.jsx)(z, {
                     variant: `display-sm`,
                     color: `disabled`,
                     as: `span`,
-                    className: K.monogramLabel,
+                    className: G.monogramLabel,
                     children: d.short,
                   }),
                 }),
           }),
-          (0, G.jsxs)(`div`, {
-            className: [K.content, T ? K.contentModal : ``].filter(Boolean).join(` `),
+          (0, W.jsxs)(`div`, {
+            className: [G.content, T ? G.contentModal : ``].filter(Boolean).join(` `),
             children: [
-              (0, G.jsxs)(`div`, {
-                className: [K.body, T ? K.bodyModal : ``].filter(Boolean).join(` `),
+              (0, W.jsxs)(`div`, {
+                className: [G.body, T ? G.bodyModal : ``].filter(Boolean).join(` `),
                 children: [
                   T &&
                     n &&
-                    (0, G.jsx)(`img`, {
-                      className: K.logoHorizontal,
+                    (0, W.jsx)(`img`, {
+                      className: G.logoHorizontal,
                       src: n,
                       alt: d.name,
                       draggable: !1,
                     }),
                   !(T && n) &&
-                    (0, G.jsxs)(`div`, {
-                      className: T ? K.logoRow : K.brand,
+                    (0, W.jsxs)(`div`, {
+                      className: T ? G.logoRow : G.brand,
                       children: [
-                        ie ? (0, G.jsxs)(`div`, { className: K.logoBar, children: [re, ie] }) : re,
-                        (0, G.jsx)(cs, { update: E, children: j }),
+                        oe ? (0, W.jsxs)(`div`, { className: G.logoBar, children: [ae, oe] }) : ae,
+                        (0, W.jsx)(us, { update: E, children: ie }),
                       ],
                     }),
                   b &&
                     !T &&
-                    (0, G.jsx)(dr, {
-                      content: (0, G.jsx)(P, { dir: `ltr`, children: x }),
+                    (0, W.jsx)(mr, {
+                      content: (0, W.jsx)(M, { dir: `ltr`, children: x }),
                       placement: `top`,
-                      className: K.localPath,
-                      children: (0, G.jsx)(V, {
+                      className: G.localPath,
+                      children: (0, W.jsx)(z, {
                         variant: `paragraph-sm`,
                         color: `secondary`,
                         as: `p`,
                         truncate: !0,
-                        children: (0, G.jsx)(P, { dir: `ltr`, children: x }),
+                        children: (0, W.jsx)(M, { dir: `ltr`, children: x }),
                       }),
                     }),
-                  ae,
+                  j,
                   d.descriptionKey &&
                     !D &&
-                    (0, G.jsx)(V, {
+                    (0, W.jsx)(z, {
                       variant: `paragraph-sm`,
                       color: `secondary`,
                       as: `p`,
-                      className: [K.desc, T ? K.descModal : ``].filter(Boolean).join(` `),
+                      className: [G.desc, T ? G.descModal : ``].filter(Boolean).join(` `),
                       children: l(d.descriptionKey),
                     }),
                 ],
               }),
               T
-                ? (0, G.jsx)(`div`, { className: K.versionRow, children: r })
-                : (0, G.jsx)(is, {
+                ? (0, W.jsx)(`div`, { className: G.versionRow, children: r })
+                : (0, W.jsx)(os, {
                     actions: { item: d, presentation: f, primary: p, trailing: m, failure: g },
                   }),
             ],
@@ -2678,16 +2683,16 @@ function us({
         ],
       }),
       v &&
-        (0, G.jsx)(Go, {
+        (0, W.jsx)(qo, {
           isOpen: v.isOpen,
           onClose: v.close,
           productName: d.name,
           stores: v.stores,
           onOpenStore: u.openExternal,
         }),
-      y && (0, G.jsx)(Da, { item: d, isOpen: y.isOpen, onClose: y.close }),
+      y && (0, W.jsx)(ka, { item: d, isOpen: y.isOpen, onClose: y.close }),
       u.uninstallTarget &&
-        (0, G.jsx)(Ca, {
+        (0, W.jsx)(Ta, {
           version: u.uninstallTarget.version,
           dependentCount: 0,
           onConfirm: u.confirmUninstall,
@@ -2696,51 +2701,51 @@ function us({
     ],
   });
 }
-var ds = {
+var ps = {
   ue5: `uePdp:versionPicker.groupUe5`,
   ue4: `uePdp:versionPicker.groupUe4`,
   other: `uePdp:versionPicker.groupOther`,
 };
-function fs({ item: e, subject: t, release: n, onSelectRelease: r, onOpenDetails: i }) {
-  let { t: a } = z([`uePdp`, `unrealEngine`]),
-    { entries: o, grouped: s, tagFor: c } = Ki(t, n),
-    l = f(),
+function ms({ item: e, subject: t, release: n, onSelectRelease: r, onOpenDetails: i }) {
+  let { t: a } = L([`uePdp`, `unrealEngine`]),
+    { entries: o, grouped: s, tagFor: c } = Ji(t, n),
+    l = $e(),
     u = (e) => {
       if (e === `preview`)
-        return (0, G.jsx)(fr, {
+        return (0, W.jsx)(hr, {
           label: a(`uePdp:versionPicker.preview`),
           color: `amber`,
           size: `sm`,
         });
       if (e === `unstable`)
-        return (0, G.jsx)(fr, {
+        return (0, W.jsx)(hr, {
           label: a(`uePdp:versionPicker.unstable`),
           color: `amber`,
           size: `sm`,
         });
       if (e === `internal`)
-        return (0, G.jsx)(fr, {
+        return (0, W.jsx)(hr, {
           label: a(`uePdp:versionPicker.internal`),
           color: `default`,
           size: `sm`,
         });
       if (e === `latest`)
-        return (0, G.jsx)(fr, {
+        return (0, W.jsx)(hr, {
           label: a(`uePdp:versionPicker.latest`),
           color: `green`,
           size: `sm`,
         });
     },
     d = (e, t) => {
-      let n = re(l(e.appId));
+      let n = h(l(e.appId));
       return {
         value: e.id,
         label: e.label,
-        adornment: (0, G.jsxs)(G.Fragment, {
+        adornment: (0, W.jsxs)(W.Fragment, {
           children: [
             u(t),
             n &&
-              (0, G.jsx)(fr, {
+              (0, W.jsx)(hr, {
                 label: a(`unrealEngine:${n.labelKey}`),
                 color: n.labelKey === `status.update` ? `blue` : `default`,
                 size: `sm`,
@@ -2749,7 +2754,7 @@ function fs({ item: e, subject: t, release: n, onSelectRelease: r, onOpenDetails
           ],
         }),
         disabled: n?.blocksFreshInstall ?? !1,
-        testId: L.installDialog.versionOption(e.id),
+        testId: F.installDialog.versionOption(e.id),
         dataAttributes: {
           "data-app-name": e.appId?.appName,
           "data-release-group": e.group,
@@ -2757,44 +2762,44 @@ function fs({ item: e, subject: t, release: n, onSelectRelease: r, onOpenDetails
         },
       };
     },
-    p = s
+    f = s
       ? o.flatMap((e) =>
           e.kind === `group`
             ? [
                 {
-                  label: a(ds[e.id]),
+                  label: a(ps[e.id]),
                   expanded: e.expanded,
                   onToggle: e.toggle,
                   options: t.releases.filter((t) => t.group === e.id).map((e) => d(e, c(e))),
-                  testId: L.installDialog.versionGroup(e.id),
+                  testId: F.installDialog.versionGroup(e.id),
                 },
               ]
             : [],
         )
       : void 0,
-    m = s ? void 0 : t.releases.map((e) => d(e, c(e)));
-  return (0, G.jsx)(us, {
+    p = s ? void 0 : t.releases.map((e) => d(e, c(e)));
+  return (0, W.jsx)(fs, {
     item: e,
     variant: `installModal`,
-    logoHorizontal: e.type === `engine` || e.type === `uefn` ? Wi : void 0,
-    versionRow: (0, G.jsxs)(G.Fragment, {
+    logoHorizontal: e.type === `engine` || e.type === `uefn` ? Ki : void 0,
+    versionRow: (0, W.jsxs)(W.Fragment, {
       children: [
-        Pe(t)
-          ? (0, G.jsx)(ar, {
+        T(t)
+          ? (0, W.jsx)(cr, {
               label: a(`uePdp:versionPicker.label`),
               value: n.id,
               onChange: r,
-              options: m,
-              groups: p,
-              "data-testid": L.installDialog.versionSelect,
+              options: p,
+              groups: f,
+              "data-testid": F.installDialog.versionSelect,
             })
-          : (0, G.jsx)(V, {
+          : (0, W.jsx)(z, {
               variant: `body-md`,
               as: `span`,
               "data-testid": `install-dialog-version`,
               children: n.label,
             }),
-        (0, G.jsx)(sr, {
+        (0, W.jsx)(ur, {
           href: `#`,
           onClick: (e) => {
             e.preventDefault(), i();
@@ -2811,26 +2816,26 @@ function fs({ item: e, subject: t, release: n, onSelectRelease: r, onOpenDetails
     onOpenStoreProduct: () => {},
   });
 }
-var ps = /^UE_\d+\.\d+$/;
-function ms(e) {
+var hs = /^UE_\d+\.\d+$/;
+function gs(e) {
   let t = [
     [`listing_types`, `tool-and-plugin`],
     [`asset_formats`, `unreal-engine`],
   ];
   return (
-    e && ps.test(e) && t.push([`min_unreal_engine_version`, e], [`max_unreal_engine_version`, e]),
+    e && hs.test(e) && t.push([`min_unreal_engine_version`, e], [`max_unreal_engine_version`, e]),
     { path: `/search`, params: t, replace: !0 }
   );
 }
-function hs() {
-  let e = Tt(),
-    t = Gr(),
-    n = C(),
-    r = (0, W.useCallback)((t) => e(n ? `/fab` : Ye, { state: { fabNavigation: t } }), [e, n]);
-  return t ? r : void 0;
+function _s() {
+  let e = Ot(),
+    t = qr(),
+    r = n(),
+    i = (0, U.useCallback)((t) => e(r ? `/fab` : Ne, { state: { fabNavigation: t } }), [e, r]);
+  return t ? i : void 0;
 }
-var gs = { body: `hmsAp-Hd`, agreement: `_9--9pH7X`, eula: `MZJbgBYv`, actions: `_2rRbuOXy` };
-function _s({
+var vs = { body: `hmsAp-Hd`, agreement: `_9--9pH7X`, eula: `MZJbgBYv`, actions: `_2rRbuOXy` };
+function ys({
   engineTitle: e,
   eulaTitle: t,
   eulaBody: n,
@@ -2838,33 +2843,33 @@ function _s({
   onAccept: i,
   onClose: a,
 }) {
-  let { t: o } = z(`unrealEngine`),
+  let { t: o } = L(`unrealEngine`),
     s = n ?? ``,
     c = s.trim().length > 0,
-    l = (0, W.useMemo)(() => (s.trim().length > 0 ? Jr.sanitize(Kr(s)) : ``), [s]),
-    u = qr(t ?? ``);
-  return (0, G.jsx)(ur, {
+    l = (0, U.useMemo)(() => (s.trim().length > 0 ? Xr.sanitize(Jr(s)) : ``), [s]),
+    u = Yr(t ?? ``);
+  return (0, W.jsx)(pr, {
     isOpen: !0,
     onClose: a,
     title: o(`engines.eula.title`),
     size: `lg`,
     "data-testid": `engine-eula-modal`,
-    children: (0, G.jsxs)(`div`, {
-      className: gs.body,
+    children: (0, W.jsxs)(`div`, {
+      className: vs.body,
       children: [
-        (0, G.jsx)(V, {
+        (0, W.jsx)(z, {
           variant: `body-md`,
           as: `p`,
           children: o(`engines.eula.intro`, { title: e }),
         }),
-        (0, G.jsxs)(`div`, {
-          className: gs.agreement,
+        (0, W.jsxs)(`div`, {
+          className: vs.agreement,
           "data-testid": `engine-eula-text`,
           children: [
-            u ? (0, G.jsx)(V, { variant: `body-md`, as: `p`, children: u }) : null,
+            u ? (0, W.jsx)(z, { variant: `body-md`, as: `p`, children: u }) : null,
             c
-              ? (0, G.jsx)(`div`, { className: gs.eula, dangerouslySetInnerHTML: { __html: l } })
-              : (0, G.jsx)(V, {
+              ? (0, W.jsx)(`div`, { className: vs.eula, dangerouslySetInnerHTML: { __html: l } })
+              : (0, W.jsx)(z, {
                   variant: `body-sm`,
                   color: `secondary`,
                   as: `p`,
@@ -2872,10 +2877,10 @@ function _s({
                 }),
           ],
         }),
-        (0, G.jsxs)(`div`, {
-          className: gs.actions,
+        (0, W.jsxs)(`div`, {
+          className: vs.actions,
           children: [
-            (0, G.jsx)(H, {
+            (0, W.jsx)(B, {
               variant: `ghost`,
               size: `md`,
               onClick: a,
@@ -2883,7 +2888,7 @@ function _s({
               "data-testid": `engine-eula-refuse`,
               children: o(`engines.eula.refuse`),
             }),
-            (0, G.jsx)(H, {
+            (0, W.jsx)(B, {
               variant: `primary`,
               size: `md`,
               onClick: i,
@@ -2897,7 +2902,7 @@ function _s({
     }),
   });
 }
-function vs({
+function bs({
   gameTitle: e,
   initialTab: t = `modules`,
   modulesUnavailable: n,
@@ -2908,20 +2913,20 @@ function vs({
   viewMode: s,
   onViewModeChange: c,
 }) {
-  let { t: l } = z([`games`, `unrealEngine`]),
-    [u, d] = (0, W.useState)(t),
-    [f, p] = (0, W.useState)(``);
-  return (0, G.jsx)(`div`, {
-    className: B.tabsBody,
-    children: (0, G.jsx)(_r, {
+  let { t: l } = L([`games`, `unrealEngine`]),
+    [u, d] = (0, U.useState)(t),
+    [f, p] = (0, U.useState)(``);
+  return (0, W.jsx)(`div`, {
+    className: R.tabsBody,
+    children: (0, W.jsx)(br, {
       tabs: [
         {
           id: `modules`,
           label: l(`unrealEngine:install.tabModules`),
           content: n
-            ? (0, G.jsx)(`div`, {
-                className: B.tabPanel,
-                children: (0, G.jsx)(V, {
+            ? (0, W.jsx)(`div`, {
+                className: R.tabPanel,
+                children: (0, W.jsx)(z, {
                   variant: `body-sm`,
                   color: `secondary`,
                   as: `p`,
@@ -2929,12 +2934,12 @@ function vs({
                   children: n,
                 }),
               })
-            : (0, G.jsxs)(`div`, {
-                className: B.tabPanel,
+            : (0, W.jsxs)(`div`, {
+                className: R.tabPanel,
                 children: [
-                  (0, G.jsx)(`div`, { className: B.pillsRow, children: r }),
-                  (0, G.jsx)(`fieldset`, {
-                    className: B.fieldset,
+                  (0, W.jsx)(`div`, { className: R.pillsRow, children: r }),
+                  (0, W.jsx)(`fieldset`, {
+                    className: R.fieldset,
                     "aria-label": l(`selectiveInstall.componentsAria`),
                     children: i,
                   }),
@@ -2944,7 +2949,7 @@ function vs({
         {
           id: `plugins`,
           label: l(`unrealEngine:install.tabPlugins`),
-          content: (0, G.jsx)(Cn, {
+          content: (0, W.jsx)(Tn, {
             mode: `manage`,
             plugins: o.items,
             query: f,
@@ -2954,21 +2959,21 @@ function vs({
             onRemove: o.onRemove,
             onUpdate: o.onUpdate,
             onGetMore: o.onGetMore,
-            className: B.tabPanel,
+            className: R.tabPanel,
           }),
         },
       ],
       value: u,
       onChange: d,
       ariaLabel: l(`unrealEngine:install.manageTabsAria`, { title: e }),
-      testIdPrefix: L.selectiveInstall.tabPrefix,
+      testIdPrefix: F.selectiveInstall.tabPrefix,
       fill: !0,
       trailing:
         u === `modules`
           ? n
             ? void 0
             : a
-          : (0, G.jsx)(_n, {
+          : (0, W.jsx)(yn, {
               query: f,
               onQueryChange: p,
               viewMode: s,
@@ -2978,7 +2983,7 @@ function vs({
     }),
   });
 }
-function ys({
+function xs({
   isOpen: e,
   appId: t,
   gameTitle: n,
@@ -2999,11 +3004,11 @@ function ys({
   modulesUnavailable: _,
   title: v,
 }) {
-  let { t: y } = z([`games`, `unrealEngine`]),
-    [b, x] = (0, W.useState)(``),
-    [S, C] = (0, W.useState)(`all`),
-    [w, T] = wn(),
-    E = yn({
+  let { t: y } = L([`games`, `unrealEngine`]),
+    [b, x] = (0, U.useState)(``),
+    [S, C] = (0, U.useState)(`all`),
+    [w, T] = En(),
+    E = xn({
       appId: t,
       components: r,
       installedTags: i,
@@ -3013,27 +3018,27 @@ function ys({
       lockedSelection: l,
     }),
     D = E.selectedIds,
-    O = (0, W.useCallback)(() => {
+    ee = (0, U.useCallback)(() => {
       f(Array.from(D));
     }, [D, f]),
-    k = (0, W.useMemo)(() => E.sizedComponents.filter((e) => !e.invisible), [E.sizedComponents]),
-    ee = b.trim().toLowerCase(),
-    te = ee ? k.filter((e) => e.title.toLowerCase().includes(ee)) : k;
+    O = (0, U.useMemo)(() => E.sizedComponents.filter((e) => !e.invisible), [E.sizedComponents]),
+    te = b.trim().toLowerCase(),
+    ne = te ? O.filter((e) => e.title.toLowerCase().includes(te)) : O;
   if (!e) return null;
-  let ne = (0, G.jsxs)(`div`, {
-      className: B.footerRow,
+  let k = (0, W.jsxs)(`div`, {
+      className: R.footerRow,
       children: [
-        (0, G.jsx)(ln, { text: m, visible: E.hasRemovals, className: B.removalWarning }),
-        (0, G.jsx)(`div`, {
-          className: B.summary,
-          children: (0, G.jsx)(gn, { selection: E, installed: o }),
+        (0, W.jsx)(fn, { text: m, visible: E.hasRemovals, className: R.removalWarning }),
+        (0, W.jsx)(`div`, {
+          className: R.summary,
+          children: (0, W.jsx)(vn, { selection: E, installed: o }),
         }),
-        (0, G.jsx)(`div`, {
-          className: B.actions,
-          children: (0, G.jsx)(H, {
+        (0, W.jsx)(`div`, {
+          className: R.actions,
+          children: (0, W.jsx)(B, {
             variant: `primary`,
             size: `md`,
-            onClick: O,
+            onClick: ee,
             disabled: c || E.hasGroupErrors,
             "data-testid": `sd-confirm`,
             children: s ?? y(`actions.apply`),
@@ -3041,11 +3046,11 @@ function ys({
         }),
       ],
     }),
-    A = cn(k, i ?? []),
-    j = (0, G.jsxs)(`div`, {
-      className: B.searchRow,
+    re = dn(O, i ?? []),
+    ie = (0, W.jsxs)(`div`, {
+      className: R.searchRow,
       children: [
-        (0, G.jsx)(cr, {
+        (0, W.jsx)(dr, {
           size: `md`,
           variant: `highEmphasis`,
           value: b,
@@ -3053,16 +3058,16 @@ function ys({
           placeholder: y(`unrealEngine:install.modulesSearchLabel`),
           "aria-label": y(`unrealEngine:install.modulesSearchLabel`),
           "data-testid": `selective-install-search`,
-          className: B.search,
+          className: R.search,
         }),
-        (0, G.jsx)(mn, { value: w, onChange: T }),
+        (0, W.jsx)(gn, { value: w, onChange: T }),
       ],
     }),
-    re = (0, G.jsx)(hn, { value: A ? S : `all`, onChange: C, disabled: !A }),
-    ie = (0, G.jsxs)(`div`, { className: B.subheader, children: [j, re] }),
-    M = p && h !== void 0,
-    ae = (0, G.jsx)(vn, {
-      components: k,
+    ae = (0, W.jsx)(_n, { value: re ? S : `all`, onChange: C, disabled: !re }),
+    oe = (0, W.jsxs)(`div`, { className: R.subheader, children: [ie, ae] }),
+    A = p && h !== void 0,
+    j = (0, W.jsx)(bn, {
+      components: O,
       installedTags: i ?? [],
       selectedIds: D,
       lockedIds: E.forcedIds,
@@ -3071,7 +3076,7 @@ function ys({
       installFilter: S,
       removingIds: m ? E.removedIds : void 0,
       viewMode: w,
-      emptyMessage: (0, G.jsx)(V, {
+      emptyMessage: (0, W.jsx)(z, {
         variant: `body-sm`,
         color: `secondary`,
         as: `p`,
@@ -3079,42 +3084,42 @@ function ys({
         children: y(`unrealEngine:install.modulesNoMatch`, { query: b.trim() }),
       }),
     });
-  return (0, G.jsx)(ur, {
+  return (0, W.jsx)(pr, {
     isOpen: e,
     onClose: d,
     title: v ?? n,
     size: p ? `xl` : void 0,
     variant: p ? `spacious` : void 0,
-    height: p ? bn : void 0,
-    subheader: p && !M ? ie : void 0,
-    bodyScroll: !M,
-    footer: M && _ ? void 0 : ne,
-    "data-testid": L.selectiveInstall.dialog,
-    children: M
-      ? (0, G.jsx)(vs, {
+    height: p ? Sn : void 0,
+    subheader: p && !A ? oe : void 0,
+    bodyScroll: !A,
+    footer: A && _ ? void 0 : k,
+    "data-testid": F.selectiveInstall.dialog,
+    children: A
+      ? (0, W.jsx)(bs, {
           gameTitle: n,
           initialTab: g,
           modulesUnavailable: _,
-          pills: re,
-          moduleGrid: ae,
-          moduleSearch: j,
+          pills: ae,
+          moduleGrid: j,
+          moduleSearch: ie,
           plugins: h,
           viewMode: w,
           onViewModeChange: T,
         })
-      : (0, G.jsxs)(`fieldset`, {
-          className: p ? B.fieldsetCards : B.fieldset,
+      : (0, W.jsxs)(`fieldset`, {
+          className: p ? R.fieldsetCards : R.fieldset,
           "aria-label": y(`selectiveInstall.componentsAria`),
           children: [
-            p && ae,
+            p && j,
             !p &&
-              (0, G.jsx)(xn, {
-                components: te,
+              (0, W.jsx)(Cn, {
+                components: ne,
                 selectedIds: D,
                 onToggle: E.toggle,
                 forcedIds: E.forcedIds,
                 groupErrorMessages: E.groupErrorMessages,
-                flat: ee !== ``,
+                flat: te !== ``,
                 locked: c,
                 pendingIds: u,
               }),
@@ -3122,11 +3127,11 @@ function ys({
         }),
   });
 }
-function bs({ manage: e }) {
-  let { t } = z(`uePdp`),
+function Ss({ manage: e }) {
+  let { t } = L(`uePdp`),
     n = e.removeTarget;
   return n
-    ? (0, G.jsx)(ur, {
+    ? (0, W.jsx)(pr, {
         isOpen: !0,
         onClose: e.cancelRemove,
         title: t(`plugin.remove.title`, { plugin: n.title }),
@@ -3134,14 +3139,14 @@ function bs({ manage: e }) {
         titleGap: `sm`,
         size: `w472`,
         "data-testid": `pdp-plugin-remove-guard`,
-        footer: (0, G.jsxs)(mr, {
+        footer: (0, W.jsxs)(_r, {
           children: [
-            (0, G.jsx)(H, {
+            (0, W.jsx)(B, {
               variant: `secondary`,
               onClick: e.cancelRemove,
               children: t(`plugin.remove.cancel`),
             }),
-            (0, G.jsx)(H, {
+            (0, W.jsx)(B, {
               variant: `danger`,
               onClick: e.confirmRemove,
               "data-testid": `pdp-plugin-remove-confirm`,
@@ -3149,7 +3154,7 @@ function bs({ manage: e }) {
             }),
           ],
         }),
-        children: (0, G.jsx)(V, {
+        children: (0, W.jsx)(z, {
           variant: `body-md`,
           color: `secondary`,
           as: `p`,
@@ -3161,24 +3166,24 @@ function bs({ manage: e }) {
       })
     : null;
 }
-function xs({ modify: e }) {
-  let { t } = z([`unrealEngine`, `uePdp`]),
+function Cs({ modify: e }) {
+  let { t } = L([`unrealEngine`, `uePdp`]),
     n = e?.appId?.namespaceId === `ue`,
-    r = Li(n ? e?.appId : null, !!e?.isOpen, e?.title ?? ``),
-    i = (0, W.useMemo)(() => r.rows.map((e) => e.appId), [r.rows]),
-    { sizes: a } = Vr(e?.appId ?? ws, i, n && !!e?.isOpen),
-    o = dn(),
-    s = hs();
+    r = zi(n ? e?.appId : null, !!e?.isOpen, e?.title ?? ``),
+    i = (0, U.useMemo)(() => r.rows.map((e) => e.appId), [r.rows]),
+    { sizes: a } = Ur(e?.appId ?? Es, i, n && !!e?.isOpen),
+    o = mn(),
+    s = _s();
   if (!e?.isOpen) return null;
   let c = e.available;
   if ((!c && !n) || (!c && r.loading)) return null;
   let l = n
     ? {
         items: r.rows.map((e) => ({
-          ...Ss(e, o(e.appId.itemId)),
+          ...ws(e, o(e.appId.itemId)),
           installSize: a[e.key]?.installSize,
         })),
-        pendingKeys: Cs(r),
+        pendingKeys: Ts(r),
         onToggle: (e, t) => {
           let n = r.rows.find((t) => t.key === e);
           n && (t ? r.install(n) : r.requestRemove(n));
@@ -3194,13 +3199,13 @@ function xs({ modify: e }) {
         onGetMore:
           s &&
           (() => {
-            e.close(), s(ms(e.appId?.appName));
+            e.close(), s(gs(e.appId?.appName));
           }),
       }
     : void 0;
-  return (0, G.jsxs)(G.Fragment, {
+  return (0, W.jsxs)(W.Fragment, {
     children: [
-      (0, G.jsx)(ys, {
+      (0, W.jsx)(xs, {
         isOpen: !0,
         appId: e.appId ?? void 0,
         gameTitle: e.title,
@@ -3218,11 +3223,11 @@ function xs({ modify: e }) {
         modulesUnavailable: c ? void 0 : t(`uePdp:module.summary.unavailable`),
         title: n ? t(`install.manageTitle`, { title: e.title }) : void 0,
       }),
-      (0, G.jsx)(bs, { manage: r }),
+      (0, W.jsx)(Ss, { manage: r }),
     ],
   });
 }
-function Ss(e, t) {
+function ws(e, t) {
   return {
     key: e.key,
     appName: e.appId.appName,
@@ -3240,17 +3245,17 @@ function Ss(e, t) {
     update: e.update ?? void 0,
   };
 }
-function Cs(e) {
+function Ts(e) {
   let t = e.rows.filter((e) => e.installing || e.update === `inProgress`).map((e) => e.key);
   return t.length > 0 ? new Set([...e.pending, ...t]) : e.pending;
 }
-var ws = { namespaceId: ``, itemId: ``, appName: `` };
-function Ts({ ctrl: e, modify: t, subjectCard: n, installBlocked: r }) {
-  let i = hs();
-  return (0, G.jsxs)(G.Fragment, {
+var Es = { namespaceId: ``, itemId: ``, appName: `` };
+function Ds({ ctrl: e, modify: t, subjectCard: n, installBlocked: r }) {
+  let i = _s();
+  return (0, W.jsxs)(W.Fragment, {
     children: [
       e.eula &&
-        (0, G.jsx)(_s, {
+        (0, W.jsx)(ys, {
           engineTitle: e.eula.title,
           eulaTitle: e.eula.agreementTitle,
           eulaBody: e.eula.body,
@@ -3259,7 +3264,7 @@ function Ts({ ctrl: e, modify: t, subjectCard: n, installBlocked: r }) {
           onClose: e.closeEula,
         }),
       e.installTarget &&
-        (0, G.jsx)(un, {
+        (0, W.jsx)(pn, {
           game: e.installTarget,
           isOpen: !0,
           onClose: e.closeInstall,
@@ -3270,15 +3275,15 @@ function Ts({ ctrl: e, modify: t, subjectCard: n, installBlocked: r }) {
           onGetMorePlugins:
             i &&
             (() => {
-              e.closeInstall(), i(ms(e.installTarget?.appId.appName));
+              e.closeInstall(), i(gs(e.installTarget?.appId.appName));
             }),
         }),
-      (0, G.jsx)(xs, { modify: t }),
+      (0, W.jsx)(Cs, { modify: t }),
     ],
   });
 }
-var Es = 6e4;
-function Ds(e) {
+var Os = 6e4;
+function ks(e) {
   switch (e) {
     case `EULA_DECLINED`:
     case `CANCELLED`:
@@ -3300,151 +3305,151 @@ function Ds(e) {
       return { kind: `toast` };
   }
 }
-function Os(e, t, n) {
+function As(e, t, n) {
   return e?.kind === `tool` ? e.id : (t ?? n);
 }
-function ks(e) {
-  let t = Ce(e);
+function js(e) {
+  let t = We(e);
   if (t?.kind === `engine`) return t.versionId === `ue-all-versions` ? void 0 : t.versionId;
 }
-function As({ surface: e, onOpenDetails: t, onOpenStoreProduct: n, modify: r }) {
-  let i = he(),
-    a = (0, W.useMemo)(() => [...i.items, ...i.discoveryItems], [i.items, i.discoveryItems]),
-    { engineItems: o, versions: s } = A(),
-    c = ae(s),
-    l = Mi(),
-    [u, f] = (0, W.useState)(null),
-    [p, h] = (0, W.useState)(),
-    g = (0, W.useMemo)(() => (u ? Ce(u) : null), [u]),
-    _ = Ui(g),
-    v = _ && _.releases.length > 0 ? d(_, p) : null,
-    y = (0, W.useRef)(`configure`),
-    x = (0, W.useRef)(e),
-    S = le(),
-    C = Te(),
-    { beginInstall: w } = l,
-    { t: T } = z(`unrealEngine`),
-    E = Gt((e) => e.addToast),
-    [D, O] = (0, W.useState)(null),
-    k = (0, W.useRef)(!1),
-    ee = (0, W.useCallback)(
+function Ms({ surface: e, onOpenDetails: t, onOpenStoreProduct: n, modify: r }) {
+  let i = re(),
+    a = (0, U.useMemo)(() => [...i.items, ...i.discoveryItems], [i.items, i.discoveryItems]),
+    { engineItems: o, versions: s } = l(),
+    c = x(s),
+    u = Pi(),
+    [d, f] = (0, U.useState)(null),
+    [p, m] = (0, U.useState)(),
+    h = (0, U.useMemo)(() => (d ? We(d) : null), [d]),
+    g = Gi(h),
+    _ = g && g.releases.length > 0 ? S(g, p) : null,
+    v = (0, U.useRef)(`configure`),
+    y = (0, U.useRef)(e),
+    b = gt(),
+    C = lt(),
+    { beginInstall: w } = u,
+    { t: T } = L(`unrealEngine`),
+    E = Jt((e) => e.addToast),
+    [D, ee] = (0, U.useState)(null),
+    O = (0, U.useRef)(!1),
+    ne = (0, U.useCallback)(
       async (e) => {
-        if (!k.current) {
-          k.current = !0;
+        if (!O.current) {
+          O.current = !0;
           try {
-            await kr(Or.acquireUefnEntitlement()),
-              I(
+            await jr(Ar.acquireUefnEntitlement()),
+              P(
                 `debug`,
                 `Engines.UefnAcquired`,
                 `UEFN acquired; installing once the library lists it`,
                 { context: { intent: e } },
               ),
-              O(e);
+              ee(e);
           } catch (e) {
-            k.current = !1;
-            let t = zt(e) ? e.code : void 0,
-              r = Ds(t);
+            O.current = !1;
+            let t = Ht(e) ? e.code : void 0,
+              r = ks(t);
             r.kind === `declined`
-              ? I(`debug`, `Engines.UefnAcquireDeclined`, `UEFN acquisition declined`, {
+              ? P(`debug`, `Engines.UefnAcquireDeclined`, `UEFN acquisition declined`, {
                   context: { code: t },
                 })
               : r.kind === `storePage`
-                ? (I(`warn`, r.category, r.message, { ...Ut(e) }), n?.(oe))
-                : (I(`warn`, `Engines.UefnAcquireFailed`, `UEFN acquisition failed`, { ...Ut(e) }),
+                ? (P(`warn`, r.category, r.message, { ...Kt(e) }), n?.(te))
+                : (P(`warn`, `Engines.UefnAcquireFailed`, `UEFN acquisition failed`, { ...Kt(e) }),
                   E(T(`install.prepareFailed`), `error`, 1e4));
           }
         }
       },
       [n, E, T],
     );
-  (0, W.useEffect)(() => {
+  (0, U.useEffect)(() => {
     D &&
-      S &&
+      b &&
       C &&
-      (O(null),
-      (k.current = !1),
-      w(S.item.appId, se, D === `install` ? `quick` : `configure`, x.current));
-  }, [D, S, C, w]),
-    (0, W.useEffect)(() => {
+      (ee(null),
+      (O.current = !1),
+      w(b.item.appId, de, D === `install` ? `quick` : `configure`, y.current));
+  }, [D, b, C, w]),
+    (0, U.useEffect)(() => {
       if (!D) return;
       let e = setTimeout(() => {
-        I(`warn`, `Engines.UefnOwnershipNotVisible`, `UEFN acquired but not yet in the library`, {
-          context: { waitedMs: Es },
+        P(`warn`, `Engines.UefnOwnershipNotVisible`, `UEFN acquired but not yet in the library`, {
+          context: { waitedMs: Os },
         }),
-          O(null),
-          (k.current = !1);
-      }, Es);
+          ee(null),
+          (O.current = !1);
+      }, Os);
       return () => clearTimeout(e);
     }, [D]);
-  let te = (0, W.useCallback)(
+  let k = (0, U.useCallback)(
       (t, n = `configure`, r = e) => {
-        if (((x.current = r), t === `uefn`)) {
-          if (!S) {
-            ee(n);
+        if (((y.current = r), t === `uefn`)) {
+          if (!b) {
+            ne(n);
             return;
           }
-          w(S.item.appId, se, n === `install` ? `quick` : `configure`, r);
-        } else (y.current = n), f(t), h(ks(t));
+          w(b.item.appId, de, n === `install` ? `quick` : `configure`, r);
+        } else (v.current = n), f(t), m(js(t));
       },
-      [S, w, ee, e],
+      [b, w, ne, e],
     ),
-    ne = (0, W.useMemo)(() => {
-      if (!_) return !1;
-      let e = new Set(c.filter(Ie).map((e) => e.id));
-      return _.releases.some((t) => e.has(t.id));
-    }, [_, c]),
-    j = (0, W.useRef)(null);
-  (0, W.useEffect)(() => {
-    if (!u) {
-      j.current = null;
+    ie = (0, U.useMemo)(() => {
+      if (!g) return !1;
+      let e = new Set(c.filter(Re).map((e) => e.id));
+      return g.releases.some((t) => e.has(t.id));
+    }, [g, c]),
+    ae = (0, U.useRef)(null);
+  (0, U.useEffect)(() => {
+    if (!d) {
+      ae.current = null;
       return;
     }
-    if (!_ || !v?.appId) return;
-    let e = `${u}:${v.id}`;
-    if (j.current === e) return;
-    (j.current = e), p === void 0 && h(v.id);
-    let t = u === _e,
-      n = y.current === `install` && !(t && ne) ? `quick` : `configure`;
-    l.beginInstall(v.appId, b(_, v), n, x.current), n === `quick` && f(null);
-  }, [u, v?.id, v?.appId, ne]);
-  let re = (0, W.useMemo)(() => {
+    if (!g || !_?.appId) return;
+    let e = `${d}:${_.id}`;
+    if (ae.current === e) return;
+    (ae.current = e), p === void 0 && m(_.id);
+    let t = d === st,
+      n = v.current === `install` && !(t && ie) ? `quick` : `configure`;
+    u.beginInstall(_.appId, bt(g, _), n, y.current), n === `quick` && f(null);
+  }, [d, _?.id, _?.appId, ie]);
+  let oe = (0, U.useMemo)(() => {
       let e = () => {
-        f(null), h(void 0);
+        f(null), m(void 0);
       };
       return {
-        ...l,
+        ...u,
         closeInstall: () => {
-          l.closeInstall(), e();
+          u.closeInstall(), e();
         },
         closeEula: () => {
-          l.closeEula(), e();
+          u.closeEula(), e();
         },
       };
-    }, [l]),
-    ie = u ? a.find((e) => e.id === u) : void 0,
-    M = (v ? o.find((e) => e.id === v.id) : void 0) ?? ie,
-    ce = Os(g, v?.id, u),
-    ue = l.installTarget ? R(l.installTarget.appId) : null,
-    de = ue !== null && !!_?.releases.some((e) => e.appId && R(e.appId) === ue),
+    }, [u]),
+    A = d ? a.find((e) => e.id === d) : void 0,
+    j = (_ ? o.find((e) => e.id === _.id) : void 0) ?? A,
+    se = As(h, _?.id, d),
+    le = u.installTarget ? I(u.installTarget.appId) : null,
+    ue = le !== null && !!g?.releases.some((e) => e.appId && I(e.appId) === le),
     fe =
-      M && _ && v && de
-        ? (0, G.jsx)(fs, {
-            item: M,
-            subject: _,
-            release: v,
-            onSelectRelease: h,
+      j && g && _ && ue
+        ? (0, W.jsx)(ms, {
+            item: j,
+            subject: g,
+            release: _,
+            onSelectRelease: m,
             onOpenDetails: () => {
-              re.closeInstall(), t(ce);
+              oe.closeInstall(), t(se);
             },
           })
         : void 0,
-    pe = c.some((e) => e.id === v?.id && m(e.status));
+    pe = c.some((e) => e.id === _?.id && ce(e.status));
   return {
-    startInstall: te,
-    dialogs: (0, G.jsx)(Ts, { ctrl: re, modify: r, subjectCard: fe, installBlocked: pe }),
+    startInstall: k,
+    dialogs: (0, W.jsx)(Ds, { ctrl: oe, modify: r, subjectCard: fe, installBlocked: pe }),
   };
 }
-var J = {
+var q = {
     pdp: `DGLemjsu`,
     scroll: `fNtRrZft`,
     page: `_2d0RckYa`,
@@ -3471,7 +3476,7 @@ var J = {
     overviewBody: `yduiFhJY`,
     inlineLink: `dOtF1G0O`,
   },
-  Y = {
+  J = {
     hero: `xEmOR8wv`,
     art: `btEhNtsn`,
     thumbnail: `_5vxiUNNf`,
@@ -3494,7 +3499,7 @@ var J = {
     progressTooltipRow: `gfsakuqu`,
     phaseLabel: `OSoJqgVC`,
   };
-function js({
+function Ns({
   subject: e,
   release: t,
   state: n,
@@ -3506,63 +3511,63 @@ function js({
   actions: c,
   autoUpdate: l,
 }) {
-  let { t: u } = z([`uePdp`, `unrealEngine`, `downloads`]),
+  let { t: u } = L([`uePdp`, `unrealEngine`, `downloads`]),
     { identity: d } = e,
     f = t.heroArtUrl ?? d.heroArtUrl;
-  return (0, G.jsxs)(`header`, {
-    className: Y.hero,
+  return (0, W.jsxs)(`header`, {
+    className: J.hero,
     children: [
       f &&
-        (0, G.jsx)(`img`, {
-          className: Y.art,
+        (0, W.jsx)(`img`, {
+          className: J.art,
           src: f,
           alt: ``,
           decoding: `async`,
           draggable: !1,
-          "data-testid": L.develop.pdpHeroArt,
+          "data-testid": F.develop.pdpHeroArt,
         }),
-      (0, G.jsxs)(`div`, {
-        className: Y.column,
+      (0, W.jsxs)(`div`, {
+        className: J.column,
         children: [
-          (0, G.jsxs)(`div`, {
-            className: Y.identity,
+          (0, W.jsxs)(`div`, {
+            className: J.identity,
             children: [
               d.logoUrl &&
-                (0, G.jsx)(`div`, {
-                  className: Y.thumbnail,
-                  children: (0, G.jsx)(`img`, {
-                    className: Y.logo,
+                (0, W.jsx)(`div`, {
+                  className: J.thumbnail,
+                  children: (0, W.jsx)(`img`, {
+                    className: J.logo,
                     src: d.logoUrl,
                     alt: ``,
                     draggable: !1,
                   }),
                 }),
-              (0, G.jsxs)(`div`, {
-                className: Y.identityText,
+              (0, W.jsxs)(`div`, {
+                className: J.identityText,
                 children: [
-                  (0, G.jsxs)(`div`, {
-                    className: Y.titleRow,
+                  (0, W.jsxs)(`div`, {
+                    className: J.titleRow,
                     children: [
-                      (0, G.jsx)(V, {
+                      (0, W.jsx)(z, {
                         variant: `display-sm`,
                         as: `h1`,
                         color: `primary`,
-                        className: Y.title,
-                        children: b(e, t),
+                        className: J.title,
+                        children: bt(e, t),
                       }),
                       ((t.prerelease && !t.previewName) || t.internal) &&
-                        (0, G.jsx)(Ko, {
+                        (0, W.jsx)(Jo, {
                           kind: t.kind,
                           internal: t.internal,
                           size: `md`,
                           emphasis: `high`,
                         }),
-                      (0, G.jsx)(Ms, { state: n }),
+                      (0, W.jsx)(Ps, { state: n }),
                       n === `unavailable` &&
                         !c.onGetForLinux &&
-                        (0, G.jsx)(fr, {
+                        (0, W.jsx)(hr, {
                           label: u(`uePdp:state.notCompatible`),
-                          icon: (0, G.jsx)(ir, { width: 16, height: 16, "aria-hidden": `true` }),
+                          icon: (0, W.jsx)(sr, { width: 16, height: 16, "aria-hidden": `true` }),
                           color: `default`,
                           emphasis: `high`,
                           size: `md`,
@@ -3570,20 +3575,20 @@ function js({
                     ],
                   }),
                   d.descriptionKey &&
-                    (0, G.jsx)(V, {
+                    (0, W.jsx)(z, {
                       variant: `body-md`,
                       color: `primary`,
                       as: `p`,
-                      className: Y.tagline,
+                      className: J.tagline,
                       children: u(`unrealEngine:${d.descriptionKey}`),
                     }),
                 ],
               }),
             ],
           }),
-          (0, G.jsx)(`div`, {
-            className: Y.actions,
-            children: (0, G.jsx)(Ps, {
+          (0, W.jsx)(`div`, {
+            className: J.actions,
+            children: (0, W.jsx)(Is, {
               state: n,
               installed: r,
               launching: i,
@@ -3592,7 +3597,7 @@ function js({
               actions: c,
               phase: o,
               percent: s,
-              releaseLabel: wr(t.label, t.previewName),
+              releaseLabel: Er(t.label, t.previewName),
               hasModules: t.modules !== void 0,
               hasSource: t.githubUrl !== void 0,
               autoUpdate: l,
@@ -3604,17 +3609,17 @@ function js({
     ],
   });
 }
-function Ms({ state: e }) {
-  let { t } = z(`uePdp`);
+function Ps({ state: e }) {
+  let { t } = L(`uePdp`);
   return e === `update-available`
-    ? (0, G.jsx)(fr, {
+    ? (0, W.jsx)(hr, {
         label: t(`state.updateAvailable`),
         color: `blue`,
         size: `md`,
         emphasis: `high`,
       })
     : e === `in-progress`
-      ? (0, G.jsx)(fr, {
+      ? (0, W.jsx)(hr, {
           label: t(`state.updateInProgress`),
           color: `blue`,
           size: `md`,
@@ -3622,40 +3627,40 @@ function Ms({ state: e }) {
         })
       : null;
 }
-function Ns({ phase: e, releaseLabel: t, onPause: n, onCancel: r }) {
-  let { t: i } = z(`downloads`),
+function Fs({ phase: e, releaseLabel: t, onPause: n, onCancel: r }) {
+  let { t: i } = L(`downloads`),
     a = e === `paused`,
     o = e === `finalizing`,
     s = o || e === `verifying`,
     c = i(a ? `aria.resumeDownload` : `aria.pauseDownload`, { title: t }),
     l = i(`aria.cancelDownloadFor`, { title: t });
-  return (0, G.jsxs)(`div`, {
-    className: Y.progressControls,
+  return (0, W.jsxs)(`div`, {
+    className: J.progressControls,
     children: [
-      (0, G.jsx)(`button`, {
+      (0, W.jsx)(`button`, {
         type: `button`,
-        className: Y.iconButton,
+        className: J.iconButton,
         onClick: n,
         disabled: s,
         "aria-label": c,
         title: c,
         children: a
-          ? (0, G.jsx)(Jn, { width: 20, height: 20 })
-          : (0, G.jsx)(Nn, { width: 16, height: 16 }),
+          ? (0, W.jsx)(Zn, { width: 20, height: 20 })
+          : (0, W.jsx)(In, { width: 16, height: 16 }),
       }),
-      (0, G.jsx)(`button`, {
+      (0, W.jsx)(`button`, {
         type: `button`,
-        className: Y.iconButton,
+        className: J.iconButton,
         onClick: r,
         disabled: o,
         "aria-label": l,
         title: l,
-        children: (0, G.jsx)(Xn, { width: 16, height: 16 }),
+        children: (0, W.jsx)($n, { width: 16, height: 16 }),
       }),
     ],
   });
 }
-function Ps({
+function Is({
   state: e,
   installed: t,
   launching: n,
@@ -3670,31 +3675,31 @@ function Ps({
   autoUpdate: d,
   needsRepair: f = !1,
 }) {
-  let { t: p } = z([`uePdp`, `unrealEngine`, `downloads`, `games`]),
+  let { t: p } = L([`uePdp`, `unrealEngine`, `downloads`, `games`]),
     m = [i.identity.name, c].filter(Boolean).join(` `),
     h = n || r,
-    g = o ? p(an(o)) : null,
-    _ = (0, G.jsx)(
-      Sr,
-      { className: Y.progressRing, value: s ?? void 0, "aria-hidden": !0 },
+    g = o ? p(tn(o)) : null,
+    _ = (0, W.jsx)(
+      wr,
+      { className: J.progressRing, value: s ?? void 0, "aria-hidden": !0 },
       o === `verifying` ? `verify` : `transfer`,
     ),
     v = (e, t) =>
       s == null
         ? e
-        : (0, G.jsx)(dr, {
+        : (0, W.jsx)(mr, {
             content: p(`unrealEngine:card.percentComplete`, { percent: Math.floor(s) }),
             placement: `top`,
             className: t,
             children: e,
           }),
-    y = (0, G.jsx)(Ns, { phase: o, releaseLabel: c, onPause: a.onPause, onCancel: a.onCancel }),
-    b = (0, G.jsx)(H, {
+    y = (0, W.jsx)(Fs, { phase: o, releaseLabel: c, onPause: a.onPause, onCancel: a.onCancel }),
+    b = (0, W.jsx)(B, {
       variant: `primary`,
       size: `md`,
       disabled: h,
       onClick: h ? void 0 : a.onLaunch,
-      children: (0, G.jsx)(ns, {
+      children: (0, W.jsx)(is, {
         label: p(
           n
             ? `unrealEngine:card.launching`
@@ -3709,7 +3714,7 @@ function Ps({
         ],
       }),
     }),
-    x = (0, G.jsx)(Fs, {
+    x = (0, W.jsx)(Ls, {
       status: e === `update-available` || e === `in-progress` ? `update` : `ok`,
       subject: i,
       releaseLabel: c,
@@ -3719,22 +3724,22 @@ function Ps({
       onSelect: a.onMenuSelect,
     }),
     S = (e) =>
-      (0, G.jsx)(H, {
+      (0, W.jsx)(B, {
         variant: `secondary`,
         size: `md`,
-        className: Y.actionFill,
+        className: J.actionFill,
         disabled: e,
         onClick: e ? void 0 : a.onOpenOptions,
         children: p(l ? `unrealEngine:card.manageModulesAndPlugins` : `unrealEngine:card.manage`),
       });
   switch (e) {
     case `not-installed`:
-      return (0, G.jsx)(Le, {
+      return (0, W.jsx)(ot, {
         variant: `primary`,
         size: `md`,
-        className: Y.installSplit,
-        labelClassName: Y.installSplitLabel,
-        leftIcon: (0, G.jsx)(Hn, { width: 20, height: 20 }),
+        className: J.installSplit,
+        labelClassName: J.installSplitLabel,
+        leftIcon: (0, W.jsx)(Gn, { width: 20, height: 20 }),
         onClick: a.onInstall,
         chevron: {
           ariaLabel: p(`unrealEngine:card.configureInstallAria`, { name: m }),
@@ -3745,16 +3750,16 @@ function Ps({
         children: p(`unrealEngine:card.install`),
       });
     case `resume`:
-      return (0, G.jsxs)(`div`, {
-        className: Y.actionRow,
+      return (0, W.jsxs)(`div`, {
+        className: J.actionRow,
         children: [
-          (0, G.jsx)(H, {
+          (0, W.jsx)(B, {
             variant: `primary`,
             size: `md`,
             onClick: a.onResume,
             children: p(f ? `unrealEngine:card.repair` : `unrealEngine:card.resume`),
           }),
-          (0, G.jsx)(H, {
+          (0, W.jsx)(B, {
             variant: `secondary`,
             size: `md`,
             onClick: () => a.onMenuSelect(`uninstall`),
@@ -3763,22 +3768,22 @@ function Ps({
         ],
       });
     case `installed`:
-      return (0, G.jsxs)(G.Fragment, {
-        children: [b, (0, G.jsxs)(`div`, { className: Y.actionRow, children: [S(!1), x] })],
+      return (0, W.jsxs)(W.Fragment, {
+        children: [b, (0, W.jsxs)(`div`, { className: J.actionRow, children: [S(!1), x] })],
       });
     case `update-available`:
-      return (0, G.jsxs)(G.Fragment, {
+      return (0, W.jsxs)(W.Fragment, {
         children: [
           b,
-          (0, G.jsxs)(`div`, {
-            className: Y.actionRow,
+          (0, W.jsxs)(`div`, {
+            className: J.actionRow,
             children: [
-              (0, G.jsx)(H, {
+              (0, W.jsx)(B, {
                 variant: `secondary`,
                 size: `md`,
-                className: Y.actionFill,
+                className: J.actionFill,
                 onClick: a.onUpdate,
-                leftIcon: (0, G.jsx)(ss, {}),
+                leftIcon: (0, W.jsx)(ls, {}),
                 children: p(`unrealEngine:card.update`),
               }),
               S(!1),
@@ -3788,49 +3793,49 @@ function Ps({
         ],
       });
     case `installing`:
-      return (0, G.jsxs)(`div`, {
-        className: Y.actionRow,
+      return (0, W.jsxs)(`div`, {
+        className: J.actionRow,
         children: [
           v(
-            (0, G.jsx)(H, {
+            (0, W.jsx)(B, {
               variant: `primary`,
               size: `md`,
-              className: Y.actionFill,
+              className: J.actionFill,
               disabled: !0,
               leftIcon: _,
               children: g ?? p(`uePdp:state.installing`),
             }),
-            Y.progressTooltipRow,
+            J.progressTooltipRow,
           ),
           y,
         ],
       });
     case `in-progress`:
-      return (0, G.jsxs)(G.Fragment, {
+      return (0, W.jsxs)(W.Fragment, {
         children: [
-          (0, G.jsx)(H, {
+          (0, W.jsx)(B, {
             variant: `primary`,
             size: `md`,
             disabled: !0,
             children: p(`unrealEngine:card.launch`),
           }),
-          (0, G.jsxs)(`div`, {
-            className: Y.actionRow,
+          (0, W.jsxs)(`div`, {
+            className: J.actionRow,
             children: [
               v(
-                (0, G.jsxs)(H, {
+                (0, W.jsxs)(B, {
                   variant: `secondary`,
                   size: `md`,
-                  className: Y.actionFill,
+                  className: J.actionFill,
                   disabled: !0,
                   children: [
                     _,
                     g
-                      ? (0, G.jsx)(`span`, { className: Y.phaseLabel, children: g })
-                      : (0, G.jsx)(or, { children: p(`uePdp:state.updateInProgress`) }),
+                      ? (0, W.jsx)(`span`, { className: J.phaseLabel, children: g })
+                      : (0, W.jsx)(lr, { children: p(`uePdp:state.updateInProgress`) }),
                   ],
                 }),
-                Y.progressTooltipRow,
+                J.progressTooltipRow,
               ),
               y,
               S(!0),
@@ -3841,28 +3846,28 @@ function Ps({
       });
     case `unavailable`:
       return !t && a.onGetForLinux
-        ? (0, G.jsx)(H, {
+        ? (0, W.jsx)(B, {
             variant: `primary`,
             size: `md`,
             onClick: a.onGetForLinux,
             "aria-label": p(`unrealEngine:engines.linux.ctaAria`, { name: m }),
-            "data-testid": L.develop.ueOnLinux.pdpCta,
+            "data-testid": F.develop.ueOnLinux.pdpCta,
             children: p(`unrealEngine:engines.linux.cta`),
           })
-        : (0, G.jsxs)(G.Fragment, {
+        : (0, W.jsxs)(W.Fragment, {
             children: [
-              (0, G.jsx)(H, {
+              (0, W.jsx)(B, {
                 variant: `primary`,
                 size: `md`,
                 disabled: !0,
                 children: p(t ? `unrealEngine:card.launch` : `games:state.unavailable`),
               }),
-              t && (0, G.jsxs)(`div`, { className: Y.actionRow, children: [S(!0), x] }),
+              t && (0, W.jsxs)(`div`, { className: J.actionRow, children: [S(!0), x] }),
             ],
           });
   }
 }
-function Fs({
+function Ls({
   status: e,
   subject: t,
   releaseLabel: n,
@@ -3871,30 +3876,30 @@ function Fs({
   autoUpdate: a,
   onSelect: o,
 }) {
-  let { t: s } = z([`uePdp`, `unrealEngine`, `downloads`]),
-    { t: c } = z(`unrealEngine`),
-    l = aa(`hero`, e, { hasModules: r, hasSource: i, autoUpdate: a }).map(
+  let { t: s } = L([`uePdp`, `unrealEngine`, `downloads`]),
+    { t: c } = L(`unrealEngine`),
+    l = sa(`hero`, e, { hasModules: r, hasSource: i, autoUpdate: a }).map(
       ({ key: e, dividerBefore: t }) => ({
-        ...oa(c, e, a),
+        ...ca(c, e, a),
         value: e,
         dividerBefore: t,
-        testId: na(e),
+        testId: ia(e),
       }),
     );
-  return (0, G.jsx)(Jt, {
+  return (0, W.jsx)(Zt, {
     align: `end`,
     items: l,
     onSelect: (e) => o(e),
     "aria-label": s(`unrealEngine:card.optionsAria`, {
       name: [t.identity.name, n].filter(Boolean).join(` `),
     }),
-    trigger: (0, G.jsx)(`span`, {
-      className: Y.iconButton,
-      children: (0, G.jsx)(jn, { width: 20, height: 20 }),
+    trigger: (0, W.jsx)(`span`, {
+      className: J.iconButton,
+      children: (0, W.jsx)(Pn, { width: 20, height: 20 }),
     }),
   });
 }
-var Is = {
+var Y = {
     gallery: `KWGIPiuV`,
     main: `wsQVqQvJ`,
     mainImg: `_1lEUTSCR`,
@@ -3909,50 +3914,50 @@ var Is = {
     variant2: `IaT5YHqx`,
     variant3: `_9P4o5lkT`,
   },
-  Ls = [Is.variant0, Is.variant1, Is.variant2, Is.variant3],
-  Rs = 4;
-function zs({ coverArtUrl: e, name: t }) {
-  let { t: n } = z(`unrealEngine`),
+  Rs = [Y.variant0, Y.variant1, Y.variant2, Y.variant3],
+  zs = 4;
+function Bs({ coverArtUrl: e, name: t }) {
+  let { t: n } = L(`unrealEngine`),
     r = [
-      { id: `cover`, src: e, variant: Ls[0] },
-      ...Array.from({ length: Rs }, (e, t) => ({
+      { id: `cover`, src: e, variant: Rs[0] },
+      ...Array.from({ length: zs }, (e, t) => ({
         id: `ph-${t}`,
-        variant: Ls[(t + 1) % Ls.length],
+        variant: Rs[(t + 1) % Rs.length],
       })),
     ],
-    [i, a] = (0, W.useState)(`cover`),
-    o = hr(),
+    [i, a] = (0, U.useState)(`cover`),
+    o = vr(),
     s = r.find((e) => e.id === i) ?? r[0];
-  return (0, G.jsxs)(`section`, {
-    className: Is.gallery,
+  return (0, W.jsxs)(`section`, {
+    className: Y.gallery,
     "aria-label": n(`pdp.mediaAria`, { name: t }),
     children: [
-      (0, G.jsx)(`div`, {
-        className: Is.main,
+      (0, W.jsx)(`div`, {
+        className: Y.main,
         children: s.src
-          ? (0, G.jsx)(`img`, { className: Is.mainImg, src: s.src, alt: ``, draggable: !1 })
-          : (0, G.jsx)(`div`, {
-              className: `${Is.placeholder} ${s.variant}`,
+          ? (0, W.jsx)(`img`, { className: Y.mainImg, src: s.src, alt: ``, draggable: !1 })
+          : (0, W.jsx)(`div`, {
+              className: `${Y.placeholder} ${s.variant}`,
               "aria-hidden": `true`,
             }),
       }),
-      (0, G.jsx)(`div`, {
+      (0, W.jsx)(`div`, {
         ref: o,
-        className: Is.thumbs,
+        className: Y.thumbs,
         children: r.map((e, t) => {
           let r = e.id === i;
-          return (0, G.jsx)(
+          return (0, W.jsx)(
             `button`,
             {
               type: `button`,
-              className: `${Is.thumb} ${r ? Is.thumbActive : ``}`,
+              className: `${Y.thumb} ${r ? Y.thumbActive : ``}`,
               "aria-label": n(`pdp.mediaThumbAria`, { index: t + 1 }),
               "aria-current": r,
               onClick: () => a(e.id),
               children: e.src
-                ? (0, G.jsx)(`img`, { className: Is.thumbImg, src: e.src, alt: ``, draggable: !1 })
-                : (0, G.jsx)(`span`, {
-                    className: `${Is.thumbFill} ${e.variant}`,
+                ? (0, W.jsx)(`img`, { className: Y.thumbImg, src: e.src, alt: ``, draggable: !1 })
+                : (0, W.jsx)(`span`, {
+                    className: `${Y.thumbFill} ${e.variant}`,
                     "aria-hidden": `true`,
                   }),
             },
@@ -3963,13 +3968,13 @@ function zs({ coverArtUrl: e, name: t }) {
     ],
   });
 }
-var Bs = `data:image/svg+xml,%3csvg%20preserveAspectRatio='none'%20overflow='visible'%20style='display:%20block;'%20width='40'%20height='40'%20viewBox='0%200%2040%2040'%20fill='none'%20xmlns='http://www.w3.org/2000/svg'%3e%3cg%20id='Icon%20File%20Lines'%3e%3cg%20id='vector'%3e%3cpath%20d='M13.75%2023.3333C13.75%2022.643%2014.3096%2022.0833%2015%2022.0833H25C25.6904%2022.0833%2026.25%2022.643%2026.25%2023.3333C26.25%2024.0237%2025.6904%2024.5833%2025%2024.5833H15C14.3096%2024.5833%2013.75%2024.0237%2013.75%2023.3333Z'%20fill='url(%23paint0_linear_0_6092)'/%3e%3cpath%20d='M13.75%2028.3333C13.75%2027.643%2014.3096%2027.0833%2015%2027.0833H21.6667C22.357%2027.0833%2022.9167%2027.643%2022.9167%2028.3333C22.9167%2029.0237%2022.357%2029.5833%2021.6667%2029.5833H15C14.3096%2029.5833%2013.75%2029.0237%2013.75%2028.3333Z'%20fill='url(%23paint1_linear_0_6092)'/%3e%3cpath%20fill-rule='evenodd'%20clip-rule='evenodd'%20d='M10.8333%203.75C8.76227%203.75%207.08333%205.42893%207.08333%207.5V32.5C7.08333%2034.5711%208.76227%2036.25%2010.8333%2036.25H29.1667C31.2377%2036.25%2032.9167%2034.5711%2032.9167%2032.5V14.3689C32.9167%2013.3743%2032.5216%2012.4205%2031.8183%2011.7172L24.9495%204.84835C24.2462%204.14509%2023.2924%203.75%2022.2978%203.75H10.8333ZM10.8333%206.25C10.143%206.25%209.58333%206.80964%209.58333%207.5V32.5C9.58333%2033.1904%2010.143%2033.75%2010.8333%2033.75H29.1667C29.857%2033.75%2030.4167%2033.1904%2030.4167%2032.5V16.25H23.3333C21.7225%2016.25%2020.4167%2014.9442%2020.4167%2013.3333V6.25H10.8333ZM22.9167%206.41395V13.3333C22.9167%2013.5635%2023.1032%2013.75%2023.3333%2013.75H30.2527C30.1979%2013.6539%2030.1302%2013.5646%2030.0506%2013.485L23.1817%206.61612C23.1021%206.5365%2023.0128%206.46873%2022.9167%206.41395Z'%20fill='url(%23paint2_linear_0_6092)'/%3e%3c/g%3e%3c/g%3e%3cdefs%3e%3clinearGradient%20id='paint0_linear_0_6092'%20x1='32.7372'%20y1='3.75'%20x2='1.07522'%20y2='28.9172'%20gradientUnits='userSpaceOnUse'%3e%3cstop%20stop-color='%23F1B8DD'/%3e%3cstop%20offset='1'%20stop-color='%23868AFD'/%3e%3c/linearGradient%3e%3clinearGradient%20id='paint1_linear_0_6092'%20x1='32.7372'%20y1='3.75'%20x2='1.07522'%20y2='28.9172'%20gradientUnits='userSpaceOnUse'%3e%3cstop%20stop-color='%23F1B8DD'/%3e%3cstop%20offset='1'%20stop-color='%23868AFD'/%3e%3c/linearGradient%3e%3clinearGradient%20id='paint2_linear_0_6092'%20x1='32.7372'%20y1='3.75'%20x2='1.07522'%20y2='28.9172'%20gradientUnits='userSpaceOnUse'%3e%3cstop%20stop-color='%23F1B8DD'/%3e%3cstop%20offset='1'%20stop-color='%23868AFD'/%3e%3c/linearGradient%3e%3c/defs%3e%3c/svg%3e`,
-  Vs = `data:image/svg+xml,%3csvg%20preserveAspectRatio='none'%20overflow='visible'%20style='display:%20block;'%20width='40'%20height='40'%20viewBox='0%200%2040%2040'%20fill='none'%20xmlns='http://www.w3.org/2000/svg'%3e%3cg%20id='Icon%20Gamepad'%3e%3cg%20id='vector'%3e%3cpath%20d='M30%2016.6667C30%2018.5076%2028.5076%2020%2026.6667%2020C24.8257%2020%2023.3333%2018.5076%2023.3333%2016.6667C23.3333%2014.8257%2024.8257%2013.3333%2026.6667%2013.3333C28.5076%2013.3333%2030%2014.8257%2030%2016.6667Z'%20fill='url(%23paint0_linear_0_6092)'/%3e%3cpath%20d='M14.5833%2014.1667C14.5833%2013.4763%2014.0237%2012.9167%2013.3333%2012.9167C12.643%2012.9167%2012.0833%2013.4763%2012.0833%2014.1667V15.4167H10.8333C10.143%2015.4167%209.58331%2015.9763%209.58331%2016.6667C9.58331%2017.357%2010.143%2017.9167%2010.8333%2017.9167H12.0833V19.1667C12.0833%2019.857%2012.643%2020.4167%2013.3333%2020.4167C14.0237%2020.4167%2014.5833%2019.857%2014.5833%2019.1667V17.9167H15.8333C16.5237%2017.9167%2017.0833%2017.357%2017.0833%2016.6667C17.0833%2015.9763%2016.5237%2015.4167%2015.8333%2015.4167H14.5833V14.1667Z'%20fill='url(%23paint1_linear_0_6092)'/%3e%3cpath%20fill-rule='evenodd'%20clip-rule='evenodd'%20d='M3.71744%2012.1112C4.31957%208.25754%207.63881%205.41667%2011.5392%205.41667H28.4608C32.3612%205.41667%2035.6804%208.25755%2036.2825%2012.1112L38.827%2028.3961C39.3349%2031.6467%2036.8215%2034.5833%2033.5315%2034.5833C31.986%2034.5833%2030.5157%2033.9161%2029.4979%2032.753L25.2661%2027.9167H14.7339L10.5021%2032.753C9.48431%2033.9161%208.01399%2034.5833%206.46843%2034.5833C3.17843%2034.5833%200.665018%2031.6467%201.17292%2028.3961L3.71744%2012.1112ZM11.5392%207.91667C8.87051%207.91667%206.59946%209.86043%206.18747%2012.4971L3.64295%2028.7821C3.37195%2030.5165%204.71301%2032.0833%206.46843%2032.0833C7.29308%2032.0833%208.07759%2031.7273%208.62063%2031.1067L13.2259%2025.8435C13.4633%2025.5723%2013.8062%2025.4167%2014.1666%2025.4167H25.8333C26.1938%2025.4167%2026.5367%2025.5723%2026.774%2025.8435L31.3793%2031.1067C31.9224%2031.7273%2032.7069%2032.0833%2033.5315%2032.0833C35.2869%2032.0833%2036.628%2030.5165%2036.357%2028.7821L33.8125%2012.4971C33.4005%209.86043%2031.1294%207.91667%2028.4608%207.91667H11.5392Z'%20fill='url(%23paint2_linear_0_6092)'/%3e%3c/g%3e%3c/g%3e%3cdefs%3e%3clinearGradient%20id='paint0_linear_0_6092'%20x1='38.63'%20y1='5.41667'%20x2='10.4141'%20y2='41.9699'%20gradientUnits='userSpaceOnUse'%3e%3cstop%20stop-color='%23FBED9C'/%3e%3cstop%20offset='1'%20stop-color='%23FE8539'/%3e%3c/linearGradient%3e%3clinearGradient%20id='paint1_linear_0_6092'%20x1='38.63'%20y1='5.41667'%20x2='10.4141'%20y2='41.9699'%20gradientUnits='userSpaceOnUse'%3e%3cstop%20stop-color='%23FBED9C'/%3e%3cstop%20offset='1'%20stop-color='%23FE8539'/%3e%3c/linearGradient%3e%3clinearGradient%20id='paint2_linear_0_6092'%20x1='38.63'%20y1='5.41667'%20x2='10.4141'%20y2='41.9699'%20gradientUnits='userSpaceOnUse'%3e%3cstop%20stop-color='%23FBED9C'/%3e%3cstop%20offset='1'%20stop-color='%23FE8539'/%3e%3c/linearGradient%3e%3c/defs%3e%3c/svg%3e`,
-  Hs = `data:image/svg+xml,%3csvg%20preserveAspectRatio='none'%20overflow='visible'%20style='display:%20block;'%20width='40'%20height='40'%20viewBox='0%200%2040%2040'%20fill='none'%20xmlns='http://www.w3.org/2000/svg'%3e%3cg%20id='Icon%20Location%20Drop'%3e%3cpath%20id='vector'%20d='M20%203.75C27.1337%203.75%2032.9167%209.53299%2032.9167%2016.6667C32.9167%2022.129%2029.7512%2027.0045%2026.7741%2030.4069C25.2669%2032.1293%2023.7631%2033.5251%2022.6367%2034.4906C22.0728%2034.9739%2021.6011%2035.3519%2021.2679%2035.6104C21.1012%2035.7396%2020.9677%2035.8399%2020.8757%2035.9082C20.8303%2035.9419%2020.7949%2035.9681%2020.7699%2035.9863C20.7572%2035.9955%2020.7461%2036.0023%2020.7389%2036.0075C20.7355%2036.01%2020.7329%2036.0125%2020.7308%2036.014L20.7275%2036.0156V36.0173L20%2035L20.7259%2036.0173C20.2915%2036.3273%2019.7085%2036.3273%2019.2741%2036.0173L20%2035L19.2725%2036.0173V36.0156L19.2692%2036.014C19.2671%2036.0125%2019.2645%2036.01%2019.2611%2036.0075C19.2539%2036.0023%2019.2428%2035.9955%2019.2301%2035.9863C19.2051%2035.9681%2019.1697%2035.9419%2019.1243%2035.9082C19.0323%2035.8399%2018.8988%2035.7396%2018.7321%2035.6104C18.3989%2035.3519%2017.9272%2034.9739%2017.3633%2034.4906C16.2369%2033.5251%2014.7331%2032.1293%2013.2259%2030.4069C10.2488%2027.0045%207.08333%2022.129%207.08333%2016.6667C7.08333%209.53299%2012.8663%203.75%2020%203.75ZM20%206.25C14.247%206.25%209.58333%2010.9137%209.58333%2016.6667C9.58333%2021.2043%2012.2513%2025.4956%2015.1074%2028.7598C16.5168%2030.3704%2017.9298%2031.6833%2018.9909%2032.5928C19.3816%2032.9277%2019.7253%2033.2045%2020%2033.4229C20.2747%2033.2045%2020.6184%2032.9277%2021.0091%2032.5928C22.0702%2031.6833%2023.4832%2030.3704%2024.8926%2028.7598C27.7487%2025.4956%2030.4167%2021.2043%2030.4167%2016.6667C30.4167%2010.9137%2025.753%206.25%2020%206.25ZM20%2011.25C22.9915%2011.25%2025.4167%2013.6751%2025.4167%2016.6667C25.4167%2019.6582%2022.9915%2022.0833%2020%2022.0833C17.0085%2022.0833%2014.5833%2019.6582%2014.5833%2016.6667C14.5833%2013.6751%2017.0085%2011.25%2020%2011.25ZM20%2013.75C18.3892%2013.75%2017.0833%2015.0558%2017.0833%2016.6667C17.0833%2018.2775%2018.3892%2019.5833%2020%2019.5833C21.6108%2019.5833%2022.9167%2018.2775%2022.9167%2016.6667C22.9167%2015.0558%2021.6108%2013.75%2020%2013.75Z'%20fill='url(%23paint0_linear_0_6096)'/%3e%3c/g%3e%3cdefs%3e%3clinearGradient%20id='paint0_linear_0_6096'%20x1='32.7372'%20y1='3.75'%20x2='1.0754'%20y2='28.9172'%20gradientUnits='userSpaceOnUse'%3e%3cstop%20stop-color='%23FCD796'/%3e%3cstop%20offset='1'%20stop-color='%23FD5E5E'/%3e%3c/linearGradient%3e%3c/defs%3e%3c/svg%3e`,
-  Us = `data:image/svg+xml,%3csvg%20preserveAspectRatio='none'%20overflow='visible'%20style='display:%20block;'%20width='40'%20height='40'%20viewBox='0%200%2040%2040'%20fill='none'%20xmlns='http://www.w3.org/2000/svg'%3e%3cg%20id='Icon%20Gamepad'%3e%3cg%20id='vector'%3e%3cpath%20d='M30%2016.6667C30%2018.5076%2028.5076%2020%2026.6667%2020C24.8257%2020%2023.3333%2018.5076%2023.3333%2016.6667C23.3333%2014.8257%2024.8257%2013.3333%2026.6667%2013.3333C28.5076%2013.3333%2030%2014.8257%2030%2016.6667Z'%20fill='url(%23paint0_linear_0_6092)'/%3e%3cpath%20d='M14.5833%2014.1667C14.5833%2013.4763%2014.0237%2012.9167%2013.3333%2012.9167C12.643%2012.9167%2012.0833%2013.4763%2012.0833%2014.1667V15.4167H10.8333C10.143%2015.4167%209.58331%2015.9763%209.58331%2016.6667C9.58331%2017.357%2010.143%2017.9167%2010.8333%2017.9167H12.0833V19.1667C12.0833%2019.857%2012.643%2020.4167%2013.3333%2020.4167C14.0237%2020.4167%2014.5833%2019.857%2014.5833%2019.1667V17.9167H15.8333C16.5237%2017.9167%2017.0833%2017.357%2017.0833%2016.6667C17.0833%2015.9763%2016.5237%2015.4167%2015.8333%2015.4167H14.5833V14.1667Z'%20fill='url(%23paint1_linear_0_6092)'/%3e%3cpath%20fill-rule='evenodd'%20clip-rule='evenodd'%20d='M3.71744%2012.1112C4.31957%208.25754%207.63881%205.41667%2011.5392%205.41667H28.4608C32.3612%205.41667%2035.6804%208.25755%2036.2825%2012.1112L38.827%2028.3961C39.3349%2031.6467%2036.8215%2034.5833%2033.5315%2034.5833C31.986%2034.5833%2030.5157%2033.9161%2029.4979%2032.753L25.2661%2027.9167H14.7339L10.5021%2032.753C9.48431%2033.9161%208.01399%2034.5833%206.46843%2034.5833C3.17843%2034.5833%200.665018%2031.6467%201.17292%2028.3961L3.71744%2012.1112ZM11.5392%207.91667C8.87051%207.91667%206.59946%209.86043%206.18747%2012.4971L3.64295%2028.7821C3.37195%2030.5165%204.71301%2032.0833%206.46843%2032.0833C7.29308%2032.0833%208.07759%2031.7273%208.62063%2031.1067L13.2259%2025.8435C13.4633%2025.5723%2013.8062%2025.4167%2014.1666%2025.4167H25.8333C26.1938%2025.4167%2026.5367%2025.5723%2026.774%2025.8435L31.3793%2031.1067C31.9224%2031.7273%2032.7069%2032.0833%2033.5315%2032.0833C35.2869%2032.0833%2036.628%2030.5165%2036.357%2028.7821L33.8125%2012.4971C33.4005%209.86043%2031.1294%207.91667%2028.4608%207.91667H11.5392Z'%20fill='url(%23paint2_linear_0_6092)'/%3e%3c/g%3e%3c/g%3e%3cdefs%3e%3clinearGradient%20id='paint0_linear_0_6092'%20x1='38.63'%20y1='5.41667'%20x2='10.4141'%20y2='41.9699'%20gradientUnits='userSpaceOnUse'%3e%3cstop%20stop-color='%23FEB4B4'/%3e%3cstop%20offset='1'%20stop-color='%23BB6BF0'/%3e%3c/linearGradient%3e%3clinearGradient%20id='paint1_linear_0_6092'%20x1='38.63'%20y1='5.41667'%20x2='10.4141'%20y2='41.9699'%20gradientUnits='userSpaceOnUse'%3e%3cstop%20stop-color='%23FEB4B4'/%3e%3cstop%20offset='1'%20stop-color='%23BB6BF0'/%3e%3c/linearGradient%3e%3clinearGradient%20id='paint2_linear_0_6092'%20x1='38.63'%20y1='5.41667'%20x2='10.4141'%20y2='41.9699'%20gradientUnits='userSpaceOnUse'%3e%3cstop%20stop-color='%23FEB4B4'/%3e%3cstop%20offset='1'%20stop-color='%23BB6BF0'/%3e%3c/linearGradient%3e%3c/defs%3e%3c/svg%3e`,
-  Ws = `data:image/svg+xml,%3csvg%20preserveAspectRatio='none'%20overflow='visible'%20style='display:%20block;'%20width='40'%20height='40'%20viewBox='0%200%2040%2040'%20fill='none'%20xmlns='http://www.w3.org/2000/svg'%3e%3cg%20id='Icon%20Folder'%3e%3cpath%20id='vector'%20d='M13.9648%205.41667C14.9593%205.41677%2015.913%205.81213%2016.6162%206.5153L20.5176%2010.4167H32.5C34.5711%2010.4167%2036.25%2012.0956%2036.25%2014.1667V30.8333C36.25%2032.9044%2034.5711%2034.5833%2032.5%2034.5833H7.5C5.42893%2034.5833%203.75%2032.9044%203.75%2030.8333V9.16667C3.75%207.0956%205.42893%205.41667%207.5%205.41667H13.9648ZM7.5%207.91667C6.80964%207.91667%206.25%208.47631%206.25%209.16667V30.8333C6.25%2031.5237%206.80964%2032.0833%207.5%2032.0833H32.5C33.1904%2032.0833%2033.75%2031.5237%2033.75%2030.8333V14.1667C33.75%2013.4763%2033.1904%2012.9167%2032.5%2012.9167H20C19.6685%2012.9167%2019.3506%2012.7849%2019.1162%2012.5505L14.8486%208.28288C14.6143%208.04855%2014.2962%207.91677%2013.9648%207.91667H7.5Z'%20fill='url(%23paint0_linear_0_6096)'/%3e%3c/g%3e%3cdefs%3e%3clinearGradient%20id='paint0_linear_0_6096'%20x1='36.0242'%20y1='5.41667'%20x2='7.02747'%20y2='37.7273'%20gradientUnits='userSpaceOnUse'%3e%3cstop%20stop-color='%23FFC6A3'/%3e%3cstop%20offset='1'%20stop-color='%23E166B6'/%3e%3c/linearGradient%3e%3c/defs%3e%3c/svg%3e`,
-  Gs = `data:image/svg+xml,%3csvg%20preserveAspectRatio='none'%20overflow='visible'%20style='display:%20block;'%20width='40'%20height='40'%20viewBox='0%200%2040%2040'%20fill='none'%20xmlns='http://www.w3.org/2000/svg'%3e%3cg%20id='Icon%20Graduation%20Cap'%3e%3cpath%20id='vector'%20fill-rule='evenodd'%20clip-rule='evenodd'%20d='M20%2034.5833C16.9215%2034.5833%2013.8013%2034.0734%2011.25%2033.0926V33.6678C11.9973%2034.1001%2012.5%2034.908%2012.5%2035.8333C12.5%2037.214%2011.3807%2038.3333%2010%2038.3333C8.61929%2038.3333%207.5%2037.214%207.5%2035.8333C7.5%2034.908%208.00275%2034.1001%208.75%2033.6678V31.854C6.84494%2030.6394%205.41667%2028.9236%205.41667%2026.6667V26.6043L6.18809%2018.8901L1.0681%2016.0974C0.666525%2015.8783%200.416667%2015.4574%200.416667%2015C0.416667%2014.5426%200.666525%2014.1217%201.0681%2013.9026L17.0072%205.20859C18.8727%204.19105%2021.1273%204.19105%2022.9928%205.20859L38.9319%2013.9026C39.3335%2014.1217%2039.5833%2014.5426%2039.5833%2015C39.5833%2015.4574%2039.3335%2015.8783%2038.9319%2016.0974L33.8119%2018.8901L34.5833%2026.6043V26.6667C34.5833%2029.5091%2032.3178%2031.4933%2029.6875%2032.6988C26.9868%2033.9366%2023.467%2034.5833%2020%2034.5833ZM18.2043%207.40333C19.3236%206.79281%2020.6764%206.79281%2021.7957%207.40333L35.7229%2015L21.7957%2022.5967C20.6764%2023.2072%2019.3236%2023.2072%2018.2043%2022.5967L13.1335%2019.8308L20.559%2016.118C21.1765%2015.8093%2021.4268%2015.0585%2021.118%2014.441C20.8093%2013.8235%2020.0585%2013.5732%2019.441%2013.882L10.46%2018.3725L4.27707%2015L18.2043%207.40333ZM8.5706%2020.1896L8.75%2020.2875V28.6394C8.20053%2028.0177%207.93197%2027.3677%207.9173%2026.7226L8.5706%2020.1896ZM11.25%2021.6511V30.3779C11.2844%2030.394%2011.3191%2030.4101%2011.3542%2030.4262C13.6535%2031.48%2016.8004%2032.0833%2020%2032.0833C23.1996%2032.0833%2026.3465%2031.48%2028.6458%2030.4262C30.9822%2029.3553%2032.053%2028.0288%2032.0827%2026.7226L31.4294%2020.1896L22.9928%2024.7914C21.1273%2025.8089%2018.8727%2025.8089%2017.0072%2024.7914L11.25%2021.6511Z'%20fill='url(%23paint0_linear_0_6092)'/%3e%3c/g%3e%3cdefs%3e%3clinearGradient%20id='paint0_linear_0_6092'%20x1='39.3112'%20y1='4.44544'%20x2='5.77534'%20y2='43.2052'%20gradientUnits='userSpaceOnUse'%3e%3cstop%20stop-color='%23DFBAF8'/%3e%3cstop%20offset='1'%20stop-color='%2333BFFF'/%3e%3c/linearGradient%3e%3c/defs%3e%3c/svg%3e`,
-  Ks = {
+var Vs = `data:image/svg+xml,%3csvg%20preserveAspectRatio='none'%20overflow='visible'%20style='display:%20block;'%20width='40'%20height='40'%20viewBox='0%200%2040%2040'%20fill='none'%20xmlns='http://www.w3.org/2000/svg'%3e%3cg%20id='Icon%20File%20Lines'%3e%3cg%20id='vector'%3e%3cpath%20d='M13.75%2023.3333C13.75%2022.643%2014.3096%2022.0833%2015%2022.0833H25C25.6904%2022.0833%2026.25%2022.643%2026.25%2023.3333C26.25%2024.0237%2025.6904%2024.5833%2025%2024.5833H15C14.3096%2024.5833%2013.75%2024.0237%2013.75%2023.3333Z'%20fill='url(%23paint0_linear_0_6092)'/%3e%3cpath%20d='M13.75%2028.3333C13.75%2027.643%2014.3096%2027.0833%2015%2027.0833H21.6667C22.357%2027.0833%2022.9167%2027.643%2022.9167%2028.3333C22.9167%2029.0237%2022.357%2029.5833%2021.6667%2029.5833H15C14.3096%2029.5833%2013.75%2029.0237%2013.75%2028.3333Z'%20fill='url(%23paint1_linear_0_6092)'/%3e%3cpath%20fill-rule='evenodd'%20clip-rule='evenodd'%20d='M10.8333%203.75C8.76227%203.75%207.08333%205.42893%207.08333%207.5V32.5C7.08333%2034.5711%208.76227%2036.25%2010.8333%2036.25H29.1667C31.2377%2036.25%2032.9167%2034.5711%2032.9167%2032.5V14.3689C32.9167%2013.3743%2032.5216%2012.4205%2031.8183%2011.7172L24.9495%204.84835C24.2462%204.14509%2023.2924%203.75%2022.2978%203.75H10.8333ZM10.8333%206.25C10.143%206.25%209.58333%206.80964%209.58333%207.5V32.5C9.58333%2033.1904%2010.143%2033.75%2010.8333%2033.75H29.1667C29.857%2033.75%2030.4167%2033.1904%2030.4167%2032.5V16.25H23.3333C21.7225%2016.25%2020.4167%2014.9442%2020.4167%2013.3333V6.25H10.8333ZM22.9167%206.41395V13.3333C22.9167%2013.5635%2023.1032%2013.75%2023.3333%2013.75H30.2527C30.1979%2013.6539%2030.1302%2013.5646%2030.0506%2013.485L23.1817%206.61612C23.1021%206.5365%2023.0128%206.46873%2022.9167%206.41395Z'%20fill='url(%23paint2_linear_0_6092)'/%3e%3c/g%3e%3c/g%3e%3cdefs%3e%3clinearGradient%20id='paint0_linear_0_6092'%20x1='32.7372'%20y1='3.75'%20x2='1.07522'%20y2='28.9172'%20gradientUnits='userSpaceOnUse'%3e%3cstop%20stop-color='%23F1B8DD'/%3e%3cstop%20offset='1'%20stop-color='%23868AFD'/%3e%3c/linearGradient%3e%3clinearGradient%20id='paint1_linear_0_6092'%20x1='32.7372'%20y1='3.75'%20x2='1.07522'%20y2='28.9172'%20gradientUnits='userSpaceOnUse'%3e%3cstop%20stop-color='%23F1B8DD'/%3e%3cstop%20offset='1'%20stop-color='%23868AFD'/%3e%3c/linearGradient%3e%3clinearGradient%20id='paint2_linear_0_6092'%20x1='32.7372'%20y1='3.75'%20x2='1.07522'%20y2='28.9172'%20gradientUnits='userSpaceOnUse'%3e%3cstop%20stop-color='%23F1B8DD'/%3e%3cstop%20offset='1'%20stop-color='%23868AFD'/%3e%3c/linearGradient%3e%3c/defs%3e%3c/svg%3e`,
+  Hs = `data:image/svg+xml,%3csvg%20preserveAspectRatio='none'%20overflow='visible'%20style='display:%20block;'%20width='40'%20height='40'%20viewBox='0%200%2040%2040'%20fill='none'%20xmlns='http://www.w3.org/2000/svg'%3e%3cg%20id='Icon%20Gamepad'%3e%3cg%20id='vector'%3e%3cpath%20d='M30%2016.6667C30%2018.5076%2028.5076%2020%2026.6667%2020C24.8257%2020%2023.3333%2018.5076%2023.3333%2016.6667C23.3333%2014.8257%2024.8257%2013.3333%2026.6667%2013.3333C28.5076%2013.3333%2030%2014.8257%2030%2016.6667Z'%20fill='url(%23paint0_linear_0_6092)'/%3e%3cpath%20d='M14.5833%2014.1667C14.5833%2013.4763%2014.0237%2012.9167%2013.3333%2012.9167C12.643%2012.9167%2012.0833%2013.4763%2012.0833%2014.1667V15.4167H10.8333C10.143%2015.4167%209.58331%2015.9763%209.58331%2016.6667C9.58331%2017.357%2010.143%2017.9167%2010.8333%2017.9167H12.0833V19.1667C12.0833%2019.857%2012.643%2020.4167%2013.3333%2020.4167C14.0237%2020.4167%2014.5833%2019.857%2014.5833%2019.1667V17.9167H15.8333C16.5237%2017.9167%2017.0833%2017.357%2017.0833%2016.6667C17.0833%2015.9763%2016.5237%2015.4167%2015.8333%2015.4167H14.5833V14.1667Z'%20fill='url(%23paint1_linear_0_6092)'/%3e%3cpath%20fill-rule='evenodd'%20clip-rule='evenodd'%20d='M3.71744%2012.1112C4.31957%208.25754%207.63881%205.41667%2011.5392%205.41667H28.4608C32.3612%205.41667%2035.6804%208.25755%2036.2825%2012.1112L38.827%2028.3961C39.3349%2031.6467%2036.8215%2034.5833%2033.5315%2034.5833C31.986%2034.5833%2030.5157%2033.9161%2029.4979%2032.753L25.2661%2027.9167H14.7339L10.5021%2032.753C9.48431%2033.9161%208.01399%2034.5833%206.46843%2034.5833C3.17843%2034.5833%200.665018%2031.6467%201.17292%2028.3961L3.71744%2012.1112ZM11.5392%207.91667C8.87051%207.91667%206.59946%209.86043%206.18747%2012.4971L3.64295%2028.7821C3.37195%2030.5165%204.71301%2032.0833%206.46843%2032.0833C7.29308%2032.0833%208.07759%2031.7273%208.62063%2031.1067L13.2259%2025.8435C13.4633%2025.5723%2013.8062%2025.4167%2014.1666%2025.4167H25.8333C26.1938%2025.4167%2026.5367%2025.5723%2026.774%2025.8435L31.3793%2031.1067C31.9224%2031.7273%2032.7069%2032.0833%2033.5315%2032.0833C35.2869%2032.0833%2036.628%2030.5165%2036.357%2028.7821L33.8125%2012.4971C33.4005%209.86043%2031.1294%207.91667%2028.4608%207.91667H11.5392Z'%20fill='url(%23paint2_linear_0_6092)'/%3e%3c/g%3e%3c/g%3e%3cdefs%3e%3clinearGradient%20id='paint0_linear_0_6092'%20x1='38.63'%20y1='5.41667'%20x2='10.4141'%20y2='41.9699'%20gradientUnits='userSpaceOnUse'%3e%3cstop%20stop-color='%23FBED9C'/%3e%3cstop%20offset='1'%20stop-color='%23FE8539'/%3e%3c/linearGradient%3e%3clinearGradient%20id='paint1_linear_0_6092'%20x1='38.63'%20y1='5.41667'%20x2='10.4141'%20y2='41.9699'%20gradientUnits='userSpaceOnUse'%3e%3cstop%20stop-color='%23FBED9C'/%3e%3cstop%20offset='1'%20stop-color='%23FE8539'/%3e%3c/linearGradient%3e%3clinearGradient%20id='paint2_linear_0_6092'%20x1='38.63'%20y1='5.41667'%20x2='10.4141'%20y2='41.9699'%20gradientUnits='userSpaceOnUse'%3e%3cstop%20stop-color='%23FBED9C'/%3e%3cstop%20offset='1'%20stop-color='%23FE8539'/%3e%3c/linearGradient%3e%3c/defs%3e%3c/svg%3e`,
+  Us = `data:image/svg+xml,%3csvg%20preserveAspectRatio='none'%20overflow='visible'%20style='display:%20block;'%20width='40'%20height='40'%20viewBox='0%200%2040%2040'%20fill='none'%20xmlns='http://www.w3.org/2000/svg'%3e%3cg%20id='Icon%20Location%20Drop'%3e%3cpath%20id='vector'%20d='M20%203.75C27.1337%203.75%2032.9167%209.53299%2032.9167%2016.6667C32.9167%2022.129%2029.7512%2027.0045%2026.7741%2030.4069C25.2669%2032.1293%2023.7631%2033.5251%2022.6367%2034.4906C22.0728%2034.9739%2021.6011%2035.3519%2021.2679%2035.6104C21.1012%2035.7396%2020.9677%2035.8399%2020.8757%2035.9082C20.8303%2035.9419%2020.7949%2035.9681%2020.7699%2035.9863C20.7572%2035.9955%2020.7461%2036.0023%2020.7389%2036.0075C20.7355%2036.01%2020.7329%2036.0125%2020.7308%2036.014L20.7275%2036.0156V36.0173L20%2035L20.7259%2036.0173C20.2915%2036.3273%2019.7085%2036.3273%2019.2741%2036.0173L20%2035L19.2725%2036.0173V36.0156L19.2692%2036.014C19.2671%2036.0125%2019.2645%2036.01%2019.2611%2036.0075C19.2539%2036.0023%2019.2428%2035.9955%2019.2301%2035.9863C19.2051%2035.9681%2019.1697%2035.9419%2019.1243%2035.9082C19.0323%2035.8399%2018.8988%2035.7396%2018.7321%2035.6104C18.3989%2035.3519%2017.9272%2034.9739%2017.3633%2034.4906C16.2369%2033.5251%2014.7331%2032.1293%2013.2259%2030.4069C10.2488%2027.0045%207.08333%2022.129%207.08333%2016.6667C7.08333%209.53299%2012.8663%203.75%2020%203.75ZM20%206.25C14.247%206.25%209.58333%2010.9137%209.58333%2016.6667C9.58333%2021.2043%2012.2513%2025.4956%2015.1074%2028.7598C16.5168%2030.3704%2017.9298%2031.6833%2018.9909%2032.5928C19.3816%2032.9277%2019.7253%2033.2045%2020%2033.4229C20.2747%2033.2045%2020.6184%2032.9277%2021.0091%2032.5928C22.0702%2031.6833%2023.4832%2030.3704%2024.8926%2028.7598C27.7487%2025.4956%2030.4167%2021.2043%2030.4167%2016.6667C30.4167%2010.9137%2025.753%206.25%2020%206.25ZM20%2011.25C22.9915%2011.25%2025.4167%2013.6751%2025.4167%2016.6667C25.4167%2019.6582%2022.9915%2022.0833%2020%2022.0833C17.0085%2022.0833%2014.5833%2019.6582%2014.5833%2016.6667C14.5833%2013.6751%2017.0085%2011.25%2020%2011.25ZM20%2013.75C18.3892%2013.75%2017.0833%2015.0558%2017.0833%2016.6667C17.0833%2018.2775%2018.3892%2019.5833%2020%2019.5833C21.6108%2019.5833%2022.9167%2018.2775%2022.9167%2016.6667C22.9167%2015.0558%2021.6108%2013.75%2020%2013.75Z'%20fill='url(%23paint0_linear_0_6096)'/%3e%3c/g%3e%3cdefs%3e%3clinearGradient%20id='paint0_linear_0_6096'%20x1='32.7372'%20y1='3.75'%20x2='1.0754'%20y2='28.9172'%20gradientUnits='userSpaceOnUse'%3e%3cstop%20stop-color='%23FCD796'/%3e%3cstop%20offset='1'%20stop-color='%23FD5E5E'/%3e%3c/linearGradient%3e%3c/defs%3e%3c/svg%3e`,
+  Ws = `data:image/svg+xml,%3csvg%20preserveAspectRatio='none'%20overflow='visible'%20style='display:%20block;'%20width='40'%20height='40'%20viewBox='0%200%2040%2040'%20fill='none'%20xmlns='http://www.w3.org/2000/svg'%3e%3cg%20id='Icon%20Gamepad'%3e%3cg%20id='vector'%3e%3cpath%20d='M30%2016.6667C30%2018.5076%2028.5076%2020%2026.6667%2020C24.8257%2020%2023.3333%2018.5076%2023.3333%2016.6667C23.3333%2014.8257%2024.8257%2013.3333%2026.6667%2013.3333C28.5076%2013.3333%2030%2014.8257%2030%2016.6667Z'%20fill='url(%23paint0_linear_0_6092)'/%3e%3cpath%20d='M14.5833%2014.1667C14.5833%2013.4763%2014.0237%2012.9167%2013.3333%2012.9167C12.643%2012.9167%2012.0833%2013.4763%2012.0833%2014.1667V15.4167H10.8333C10.143%2015.4167%209.58331%2015.9763%209.58331%2016.6667C9.58331%2017.357%2010.143%2017.9167%2010.8333%2017.9167H12.0833V19.1667C12.0833%2019.857%2012.643%2020.4167%2013.3333%2020.4167C14.0237%2020.4167%2014.5833%2019.857%2014.5833%2019.1667V17.9167H15.8333C16.5237%2017.9167%2017.0833%2017.357%2017.0833%2016.6667C17.0833%2015.9763%2016.5237%2015.4167%2015.8333%2015.4167H14.5833V14.1667Z'%20fill='url(%23paint1_linear_0_6092)'/%3e%3cpath%20fill-rule='evenodd'%20clip-rule='evenodd'%20d='M3.71744%2012.1112C4.31957%208.25754%207.63881%205.41667%2011.5392%205.41667H28.4608C32.3612%205.41667%2035.6804%208.25755%2036.2825%2012.1112L38.827%2028.3961C39.3349%2031.6467%2036.8215%2034.5833%2033.5315%2034.5833C31.986%2034.5833%2030.5157%2033.9161%2029.4979%2032.753L25.2661%2027.9167H14.7339L10.5021%2032.753C9.48431%2033.9161%208.01399%2034.5833%206.46843%2034.5833C3.17843%2034.5833%200.665018%2031.6467%201.17292%2028.3961L3.71744%2012.1112ZM11.5392%207.91667C8.87051%207.91667%206.59946%209.86043%206.18747%2012.4971L3.64295%2028.7821C3.37195%2030.5165%204.71301%2032.0833%206.46843%2032.0833C7.29308%2032.0833%208.07759%2031.7273%208.62063%2031.1067L13.2259%2025.8435C13.4633%2025.5723%2013.8062%2025.4167%2014.1666%2025.4167H25.8333C26.1938%2025.4167%2026.5367%2025.5723%2026.774%2025.8435L31.3793%2031.1067C31.9224%2031.7273%2032.7069%2032.0833%2033.5315%2032.0833C35.2869%2032.0833%2036.628%2030.5165%2036.357%2028.7821L33.8125%2012.4971C33.4005%209.86043%2031.1294%207.91667%2028.4608%207.91667H11.5392Z'%20fill='url(%23paint2_linear_0_6092)'/%3e%3c/g%3e%3c/g%3e%3cdefs%3e%3clinearGradient%20id='paint0_linear_0_6092'%20x1='38.63'%20y1='5.41667'%20x2='10.4141'%20y2='41.9699'%20gradientUnits='userSpaceOnUse'%3e%3cstop%20stop-color='%23FEB4B4'/%3e%3cstop%20offset='1'%20stop-color='%23BB6BF0'/%3e%3c/linearGradient%3e%3clinearGradient%20id='paint1_linear_0_6092'%20x1='38.63'%20y1='5.41667'%20x2='10.4141'%20y2='41.9699'%20gradientUnits='userSpaceOnUse'%3e%3cstop%20stop-color='%23FEB4B4'/%3e%3cstop%20offset='1'%20stop-color='%23BB6BF0'/%3e%3c/linearGradient%3e%3clinearGradient%20id='paint2_linear_0_6092'%20x1='38.63'%20y1='5.41667'%20x2='10.4141'%20y2='41.9699'%20gradientUnits='userSpaceOnUse'%3e%3cstop%20stop-color='%23FEB4B4'/%3e%3cstop%20offset='1'%20stop-color='%23BB6BF0'/%3e%3c/linearGradient%3e%3c/defs%3e%3c/svg%3e`,
+  Gs = `data:image/svg+xml,%3csvg%20preserveAspectRatio='none'%20overflow='visible'%20style='display:%20block;'%20width='40'%20height='40'%20viewBox='0%200%2040%2040'%20fill='none'%20xmlns='http://www.w3.org/2000/svg'%3e%3cg%20id='Icon%20Folder'%3e%3cpath%20id='vector'%20d='M13.9648%205.41667C14.9593%205.41677%2015.913%205.81213%2016.6162%206.5153L20.5176%2010.4167H32.5C34.5711%2010.4167%2036.25%2012.0956%2036.25%2014.1667V30.8333C36.25%2032.9044%2034.5711%2034.5833%2032.5%2034.5833H7.5C5.42893%2034.5833%203.75%2032.9044%203.75%2030.8333V9.16667C3.75%207.0956%205.42893%205.41667%207.5%205.41667H13.9648ZM7.5%207.91667C6.80964%207.91667%206.25%208.47631%206.25%209.16667V30.8333C6.25%2031.5237%206.80964%2032.0833%207.5%2032.0833H32.5C33.1904%2032.0833%2033.75%2031.5237%2033.75%2030.8333V14.1667C33.75%2013.4763%2033.1904%2012.9167%2032.5%2012.9167H20C19.6685%2012.9167%2019.3506%2012.7849%2019.1162%2012.5505L14.8486%208.28288C14.6143%208.04855%2014.2962%207.91677%2013.9648%207.91667H7.5Z'%20fill='url(%23paint0_linear_0_6096)'/%3e%3c/g%3e%3cdefs%3e%3clinearGradient%20id='paint0_linear_0_6096'%20x1='36.0242'%20y1='5.41667'%20x2='7.02747'%20y2='37.7273'%20gradientUnits='userSpaceOnUse'%3e%3cstop%20stop-color='%23FFC6A3'/%3e%3cstop%20offset='1'%20stop-color='%23E166B6'/%3e%3c/linearGradient%3e%3c/defs%3e%3c/svg%3e`,
+  Ks = `data:image/svg+xml,%3csvg%20preserveAspectRatio='none'%20overflow='visible'%20style='display:%20block;'%20width='40'%20height='40'%20viewBox='0%200%2040%2040'%20fill='none'%20xmlns='http://www.w3.org/2000/svg'%3e%3cg%20id='Icon%20Graduation%20Cap'%3e%3cpath%20id='vector'%20fill-rule='evenodd'%20clip-rule='evenodd'%20d='M20%2034.5833C16.9215%2034.5833%2013.8013%2034.0734%2011.25%2033.0926V33.6678C11.9973%2034.1001%2012.5%2034.908%2012.5%2035.8333C12.5%2037.214%2011.3807%2038.3333%2010%2038.3333C8.61929%2038.3333%207.5%2037.214%207.5%2035.8333C7.5%2034.908%208.00275%2034.1001%208.75%2033.6678V31.854C6.84494%2030.6394%205.41667%2028.9236%205.41667%2026.6667V26.6043L6.18809%2018.8901L1.0681%2016.0974C0.666525%2015.8783%200.416667%2015.4574%200.416667%2015C0.416667%2014.5426%200.666525%2014.1217%201.0681%2013.9026L17.0072%205.20859C18.8727%204.19105%2021.1273%204.19105%2022.9928%205.20859L38.9319%2013.9026C39.3335%2014.1217%2039.5833%2014.5426%2039.5833%2015C39.5833%2015.4574%2039.3335%2015.8783%2038.9319%2016.0974L33.8119%2018.8901L34.5833%2026.6043V26.6667C34.5833%2029.5091%2032.3178%2031.4933%2029.6875%2032.6988C26.9868%2033.9366%2023.467%2034.5833%2020%2034.5833ZM18.2043%207.40333C19.3236%206.79281%2020.6764%206.79281%2021.7957%207.40333L35.7229%2015L21.7957%2022.5967C20.6764%2023.2072%2019.3236%2023.2072%2018.2043%2022.5967L13.1335%2019.8308L20.559%2016.118C21.1765%2015.8093%2021.4268%2015.0585%2021.118%2014.441C20.8093%2013.8235%2020.0585%2013.5732%2019.441%2013.882L10.46%2018.3725L4.27707%2015L18.2043%207.40333ZM8.5706%2020.1896L8.75%2020.2875V28.6394C8.20053%2028.0177%207.93197%2027.3677%207.9173%2026.7226L8.5706%2020.1896ZM11.25%2021.6511V30.3779C11.2844%2030.394%2011.3191%2030.4101%2011.3542%2030.4262C13.6535%2031.48%2016.8004%2032.0833%2020%2032.0833C23.1996%2032.0833%2026.3465%2031.48%2028.6458%2030.4262C30.9822%2029.3553%2032.053%2028.0288%2032.0827%2026.7226L31.4294%2020.1896L22.9928%2024.7914C21.1273%2025.8089%2018.8727%2025.8089%2017.0072%2024.7914L11.25%2021.6511Z'%20fill='url(%23paint0_linear_0_6092)'/%3e%3c/g%3e%3cdefs%3e%3clinearGradient%20id='paint0_linear_0_6092'%20x1='39.3112'%20y1='4.44544'%20x2='5.77534'%20y2='43.2052'%20gradientUnits='userSpaceOnUse'%3e%3cstop%20stop-color='%23DFBAF8'/%3e%3cstop%20offset='1'%20stop-color='%2333BFFF'/%3e%3c/linearGradient%3e%3c/defs%3e%3c/svg%3e`,
+  qs = {
     grid: `z5uxtsD-`,
     card: `h5xp9qfn`,
     icon: `BZ-Sl-Y-`,
@@ -3978,53 +3983,53 @@ var Bs = `data:image/svg+xml,%3csvg%20preserveAspectRatio='none'%20overflow='vis
     external: `vY3dSLb9`,
     description: `AqzkbdlS`,
   },
-  qs = {
-    tutorials: Gs,
-    documentation: Bs,
-    samples: Us,
-    snippets: Ws,
-    roadmap: Hs,
-    forums: Vs,
-    plugins: Ws,
-    onlineLearning: Gs,
+  Js = {
+    tutorials: Ks,
+    documentation: Vs,
+    samples: Ws,
+    snippets: Gs,
+    roadmap: Us,
+    forums: Hs,
+    plugins: Gs,
+    onlineLearning: Ks,
   };
-function Js({ resources: e, onOpenExternal: t }) {
-  let { t: n } = z(`uePdp`);
-  return (0, G.jsx)(`div`, {
-    className: Ks.grid,
+function Ys({ resources: e, onOpenExternal: t }) {
+  let { t: n } = L(`uePdp`);
+  return (0, W.jsx)(`div`, {
+    className: qs.grid,
     children: e.map((e) => {
       let r = e.url;
       return r
-        ? (0, G.jsxs)(
-            ii,
+        ? (0, W.jsxs)(
+            oi,
             {
               as: `button`,
               variant: `material`,
               padding: 16,
               radius: 16,
               gap: 16,
-              className: Ks.card,
+              className: qs.card,
               onClick: () => t(r),
               "data-testid": `pdp-resource-${e.id}`,
               children: [
-                (0, G.jsx)(`img`, { className: Ks.icon, src: qs[e.id], alt: `` }),
-                (0, G.jsxs)(`span`, {
-                  className: Ks.body,
+                (0, W.jsx)(`img`, { className: qs.icon, src: Js[e.id], alt: `` }),
+                (0, W.jsxs)(`span`, {
+                  className: qs.body,
                   children: [
-                    (0, G.jsxs)(`span`, {
-                      className: Ks.title,
+                    (0, W.jsxs)(`span`, {
+                      className: qs.title,
                       children: [
                         n(e.titleKey),
-                        (0, G.jsx)(Fn, {
-                          className: Ks.external,
+                        (0, W.jsx)(Rn, {
+                          className: qs.external,
                           width: 14,
                           height: 14,
                           "aria-hidden": `true`,
                         }),
                       ],
                     }),
-                    (0, G.jsx)(`span`, {
-                      className: Ks.description,
+                    (0, W.jsx)(`span`, {
+                      className: qs.description,
                       children: n(e.descriptionKey),
                     }),
                   ],
@@ -4037,58 +4042,58 @@ function Js({ resources: e, onOpenExternal: t }) {
     }),
   });
 }
-var Ys = { row: `kcf2ENkv`, link: `jZ134Duz` },
-  Xs = {
-    x: { Icon: Yn, name: `X` },
-    facebook: { Icon: Zn, name: `Facebook` },
-    instagram: { Icon: Un, name: `Instagram` },
-    youtube: { Icon: $n, name: `YouTube` },
-    twitch: { Icon: er, name: `Twitch` },
-    linkedin: { Icon: Pn, name: `LinkedIn` },
-    rss: { Icon: rr, name: `RSS` },
+var Xs = { row: `kcf2ENkv`, link: `jZ134Duz` },
+  Zs = {
+    x: { Icon: Qn, name: `X` },
+    facebook: { Icon: er, name: `Facebook` },
+    instagram: { Icon: Kn, name: `Instagram` },
+    youtube: { Icon: nr, name: `YouTube` },
+    twitch: { Icon: rr, name: `Twitch` },
+    linkedin: { Icon: Ln, name: `LinkedIn` },
+    rss: { Icon: or, name: `RSS` },
   };
-function Zs({ social: e, subjectName: t, onOpenExternal: n }) {
-  let { t: r } = z(`uePdp`);
-  return (0, G.jsx)(`div`, {
-    className: Ys.row,
+function Qs({ social: e, subjectName: t, onOpenExternal: n }) {
+  let { t: r } = L(`uePdp`);
+  return (0, W.jsx)(`div`, {
+    className: Xs.row,
     children: e.map(({ network: e, url: i }) => {
-      let { Icon: a, name: o } = Xs[e];
-      return (0, G.jsx)(
+      let { Icon: a, name: o } = Zs[e];
+      return (0, W.jsx)(
         `button`,
         {
           type: `button`,
-          className: Ys.link,
+          className: Xs.link,
           onClick: () => n(i),
           "aria-label": r(`social.followAria`, { subject: t, network: o }),
-          children: (0, G.jsx)(a, { width: 28, height: 28 }),
+          children: (0, W.jsx)(a, { width: 28, height: 28 }),
         },
         e,
       );
     }),
   });
 }
-var Qs = {
+var $s = {
     panel: `ZvcaEuEW`,
     tiers: `_-8O08hMD`,
     tier: `ldP2hy9m`,
     entry: `aMwDoTii`,
     notes: `GQcC2ym9`,
   },
-  $s = { windows: `Windows`, macos: `macOS`, linux: `Linux` };
-function ec(e) {
+  ec = { windows: `Windows`, macos: `macOS`, linux: `Linux` };
+function tc(e) {
   return e.entries.some((e) => Object.keys(e.values).length > 0);
 }
-function tc(e) {
+function nc(e) {
   return e.tiers.filter((t) => e.entries.some((e) => e.values[t] !== void 0));
 }
-function nc({ requirements: e }) {
-  let { t } = z(`uePdp`),
-    n = (0, W.useMemo)(() => e.hosts.filter(ec), [e]),
-    [r, i] = (0, W.useState)(n[0]?.id);
+function rc({ requirements: e }) {
+  let { t } = L(`uePdp`),
+    n = (0, U.useMemo)(() => e.hosts.filter(tc), [e]),
+    [r, i] = (0, U.useState)(n[0]?.id);
   if (n.length === 0) return null;
   let a = n.find((e) => e.id === r) ?? n[0],
-    o = (0, G.jsx)(rc, { host: a });
-  return (0, G.jsx)(ii, {
+    o = (0, W.jsx)(ic, { host: a });
+  return (0, W.jsx)(oi, {
     variant: `material`,
     padding: 24,
     radius: 16,
@@ -4096,11 +4101,11 @@ function nc({ requirements: e }) {
     children:
       n.length === 1
         ? o
-        : (0, G.jsx)(_r, {
+        : (0, W.jsx)(br, {
             tabs: n.map((e) => ({
               id: e.id,
-              label: $s[e.id],
-              content: (0, G.jsx)(rc, { host: e }),
+              label: ec[e.id],
+              content: (0, W.jsx)(ic, { host: e }),
             })),
             value: a.id,
             onChange: i,
@@ -4109,23 +4114,23 @@ function nc({ requirements: e }) {
           }),
   });
 }
-function rc({ host: e }) {
-  let { t } = z(`uePdp`),
-    n = tc(e);
-  return (0, G.jsxs)(`div`, {
-    className: Qs.panel,
+function ic({ host: e }) {
+  let { t } = L(`uePdp`),
+    n = nc(e);
+  return (0, W.jsxs)(`div`, {
+    className: $s.panel,
     "data-testid": `sysreq-panel-${e.id}`,
     children: [
-      (0, G.jsx)(`div`, {
-        className: Qs.tiers,
+      (0, W.jsx)(`div`, {
+        className: $s.tiers,
         children: n.map((n) =>
-          (0, G.jsxs)(
+          (0, W.jsxs)(
             `div`,
             {
-              className: Qs.tier,
+              className: $s.tier,
               "data-testid": `sysreq-tier-${n}`,
               children: [
-                (0, G.jsx)(V, {
+                (0, W.jsx)(z, {
                   variant: `body-md`,
                   weight: `bold`,
                   color: `primary`,
@@ -4136,18 +4141,18 @@ function rc({ host: e }) {
                   let r = e.values[n];
                   return r === void 0
                     ? null
-                    : (0, G.jsxs)(
+                    : (0, W.jsxs)(
                         `div`,
                         {
-                          className: Qs.entry,
+                          className: $s.entry,
                           children: [
-                            (0, G.jsx)(V, {
+                            (0, W.jsx)(z, {
                               variant: `body-sm`,
                               color: `secondary`,
                               as: `span`,
                               children: t(`sysReq.label.${e.label}`),
                             }),
-                            (0, G.jsx)(V, {
+                            (0, W.jsx)(z, {
                               variant: `body-md`,
                               color: `primary`,
                               as: `span`,
@@ -4165,14 +4170,14 @@ function rc({ host: e }) {
         ),
       }),
       e.notes.length > 0 &&
-        (0, G.jsx)(`ul`, {
-          className: Qs.notes,
+        (0, W.jsx)(`ul`, {
+          className: $s.notes,
           "data-testid": `sysreq-notes-${e.id}`,
           children: e.notes.map((e) =>
-            (0, G.jsx)(
+            (0, W.jsx)(
               `li`,
               {
-                children: (0, G.jsx)(V, {
+                children: (0, W.jsx)(z, {
                   variant: `body-sm`,
                   color: `secondary`,
                   as: `span`,
@@ -4200,101 +4205,101 @@ var X = {
   articleDesc: `_8gInwVGz`,
   articleTag: `TPYYxPlE`,
 };
-function ic({ whatsNew: e, releaseTitle: t, onOpenExternal: r }) {
-  let { t: a } = z(`uePdp`),
-    [o, s] = (0, W.useState)(),
-    [c, l] = (0, W.useState)(),
-    [u, d] = (0, W.useState)(e.videoUrl);
-  e.videoUrl !== u && (d(e.videoUrl), l(void 0));
-  let { videoUrl: f, videoPosterUrl: p } = e,
-    m = f ? i(f) : null,
-    h = p === o ? void 0 : p,
-    g = h ? (0, G.jsx)(`img`, { className: X.poster, src: h, alt: ``, onError: () => s(h) }) : null;
-  return (0, G.jsxs)(`div`, {
+function ac({ whatsNew: e, releaseTitle: t, onOpenExternal: n }) {
+  let { t: r } = L(`uePdp`),
+    [i, a] = (0, U.useState)(),
+    [o, s] = (0, U.useState)(),
+    [c, l] = (0, U.useState)(e.videoUrl);
+  e.videoUrl !== c && (l(e.videoUrl), s(void 0));
+  let { videoUrl: u, videoPosterUrl: d } = e,
+    f = u ? _(u) : null,
+    p = d === i ? void 0 : d,
+    m = p ? (0, W.jsx)(`img`, { className: X.poster, src: p, alt: ``, onError: () => a(p) }) : null;
+  return (0, W.jsxs)(`div`, {
     className: X.block,
     children: [
-      g &&
-        (n(e) && f
-          ? f === c && m
-            ? (0, G.jsx)(`iframe`, {
+      m &&
+        (w(e) && u
+          ? u === o && f
+            ? (0, W.jsx)(`iframe`, {
                 className: X.video,
-                src: m,
-                title: a(`whatsNew.playAria`, { release: t }),
+                src: f,
+                title: r(`whatsNew.playAria`, { release: t }),
                 sandbox: `allow-scripts allow-same-origin allow-presentation`,
                 allow: `autoplay; encrypted-media; picture-in-picture; fullscreen`,
                 referrerPolicy: `strict-origin-when-cross-origin`,
               })
-            : (0, G.jsxs)(`button`, {
+            : (0, W.jsxs)(`button`, {
                 type: `button`,
                 className: X.video,
-                onClick: () => (m ? l(f) : r(f)),
-                "aria-label": a(`whatsNew.playAria`, { release: t }),
+                onClick: () => (f ? s(u) : n(u)),
+                "aria-label": r(`whatsNew.playAria`, { release: t }),
                 children: [
-                  g,
-                  (0, G.jsx)(`span`, {
+                  m,
+                  (0, W.jsx)(`span`, {
                     className: X.play,
                     "aria-hidden": `true`,
-                    children: (0, G.jsx)(An, { width: 20, height: 20 }),
+                    children: (0, W.jsx)(Nn, { width: 20, height: 20 }),
                   }),
                 ],
               })
-          : (0, G.jsx)(`div`, { className: X.video, children: g })),
-      (0, G.jsx)(`div`, {
+          : (0, W.jsx)(`div`, { className: X.video, children: m })),
+      (0, W.jsx)(`div`, {
         className: X.articles,
         children: e.articles.map((e) =>
-          (0, G.jsx)(ac, { article: e, releaseTitle: t, onOpenExternal: r }, e.id),
+          (0, W.jsx)(oc, { article: e, releaseTitle: t, onOpenExternal: n }, e.id),
         ),
       }),
     ],
   });
 }
-function ac({ article: e, releaseTitle: t, onOpenExternal: n }) {
-  let { t: r } = z(`uePdp`),
-    i = (0, G.jsxs)(G.Fragment, {
+function oc({ article: e, releaseTitle: t, onOpenExternal: n }) {
+  let { t: r } = L(`uePdp`),
+    i = (0, W.jsxs)(W.Fragment, {
       children: [
-        e.thumbnailUrl && (0, G.jsx)(`img`, { className: X.thumb, src: e.thumbnailUrl, alt: `` }),
-        (0, G.jsxs)(`span`, {
+        e.thumbnailUrl && (0, W.jsx)(`img`, { className: X.thumb, src: e.thumbnailUrl, alt: `` }),
+        (0, W.jsxs)(`span`, {
           className: X.articleBody,
           children: [
-            (0, G.jsxs)(`span`, {
+            (0, W.jsxs)(`span`, {
               className: X.articleTitle,
               children: [
-                (0, G.jsx)(V, {
+                (0, W.jsx)(z, {
                   variant: `heading-sm`,
                   as: `span`,
                   color: `primary`,
                   children: r(e.titleKey, { release: t }),
                 }),
-                e.url && (0, G.jsx)(Fn, { width: 16, height: 16, "aria-hidden": `true` }),
+                e.url && (0, W.jsx)(Rn, { width: 16, height: 16, "aria-hidden": `true` }),
               ],
             }),
             e.descriptionKey &&
-              (0, G.jsx)(`span`, {
+              (0, W.jsx)(`span`, {
                 className: X.articleDesc,
                 children: r(e.descriptionKey, { release: t }),
               }),
-            (0, G.jsx)(`span`, {
+            (0, W.jsx)(`span`, {
               className: X.articleTag,
-              children: (0, G.jsx)(fr, { label: r(`whatsNew.tag.${e.tag}`), size: `md` }),
+              children: (0, W.jsx)(hr, { label: r(`whatsNew.tag.${e.tag}`), size: `md` }),
             }),
           ],
         }),
       ],
     });
-  if (!e.url) return (0, G.jsx)(`div`, { className: X.article, children: i });
+  if (!e.url) return (0, W.jsx)(`div`, { className: X.article, children: i });
   let a = e.url;
-  return (0, G.jsx)(`button`, {
+  return (0, W.jsx)(`button`, {
     type: `button`,
     className: `${X.article} ${X.articleLink}`,
     onClick: () => n(a),
     children: i,
   });
 }
-var oc = { title: `aFCTdcJP` };
-function sc({ children: e, as: t = `h2`, className: n, id: r }) {
-  return (0, G.jsx)(t, { id: r, className: n ? `${oc.title} ${n}` : oc.title, children: e });
+var sc = { title: `aFCTdcJP` };
+function cc({ children: e, as: t = `h2`, className: n, id: r }) {
+  return (0, W.jsx)(t, { id: r, className: n ? `${sc.title} ${n}` : sc.title, children: e });
 }
-function cc({
+function lc({
   appId: e,
   release: t,
   installEntryId: n,
@@ -4322,21 +4327,21 @@ function cc({
         e && i.repair(e);
         break;
       case `uninstall`:
-        e && i.requestUninstall(e, wr(t.label, t.previewName));
+        e && i.requestUninstall(e, Er(t.label, t.previewName));
     }
   };
 }
-function lc({ target: e, onLaunch: t, onOpenItem: n }) {
-  let { getUeVersion: r } = A(),
-    i = Ui(e),
-    a = dt(),
+function uc({ target: e, onLaunch: t, onOpenItem: n }) {
+  let { getUeVersion: r } = l(),
+    i = Gi(e),
+    a = d(),
     o = e.kind === `tool` ? a.find((t) => t.id === e.id) : void 0;
   return (
     Oe(o?.appId, o?.status === `not-installed`),
     !i || i.releases.length === 0
-      ? (0, G.jsx)(`div`, { className: J.pdp })
-      : (0, G.jsx)(
-          uc,
+      ? (0, W.jsx)(`div`, { className: q.pdp })
+      : (0, W.jsx)(
+          dc,
           {
             subject: i,
             initialReleaseId: e.kind === `engine` ? e.versionId : void 0,
@@ -4349,7 +4354,7 @@ function lc({ target: e, onLaunch: t, onOpenItem: n }) {
         )
   );
 }
-function uc({
+function dc({
   subject: e,
   initialReleaseId: t,
   getUeVersion: n,
@@ -4357,232 +4362,232 @@ function uc({
   onLaunch: i,
   onOpenItem: a,
 }) {
-  let [o] = (0, W.useState)(() => d(e, t).id),
+  let [o] = (0, U.useState)(() => S(e, t).id),
     s = r.kind === `engine` ? r.versionId : r.id,
-    c = (0, W.useRef)(null);
-  li(c, `develop:pdp:${r.kind}:${s}`, { ready: !0 });
-  let [l, u] = (0, W.useState)(null),
-    f = d(e, o),
-    p = r.kind === `tool` ? r.id : f.id,
-    m = v(f.appId),
-    h = m?.status ?? n(f.id)?.status ?? `not-installed`,
-    g = h === `ok` || h === `update`,
-    _ = b(e, f),
-    y = f.appId,
-    S = Vi(f.appId, g),
-    C = (0, W.useMemo)(() => {
-      let e = f.id ? (n(f.id)?.sizeBytes ?? 0) : 0;
+    c = (0, U.useRef)(null);
+  di(c, `develop:pdp:${r.kind}:${s}`, { ready: !0 });
+  let [l, u] = (0, U.useState)(null),
+    d = S(e, o),
+    f = r.kind === `tool` ? r.id : d.id,
+    p = y(d.appId),
+    m = p?.status ?? n(d.id)?.status ?? `not-installed`,
+    h = m === `ok` || m === `update`,
+    g = bt(e, d),
+    _ = d.appId,
+    b = Ui(d.appId, h),
+    x = (0, U.useMemo)(() => {
+      let e = d.id ? (n(d.id)?.sizeBytes ?? 0) : 0;
       return e > 0 ? e : null;
-    }, [f.id, n]),
-    w = Si(y, _, g),
-    T = Li(y, g, _),
-    D = As({
+    }, [d.id, n]),
+    C = wi(_, g, h),
+    w = zi(_, h, g),
+    T = Ms({
       surface: r.kind === `engine` ? `engine_page` : `tool_page`,
       onOpenDetails: a,
-      modify: w,
+      modify: C,
     }),
-    O = Fi(),
-    k = r.kind === `engine`,
-    ee = It(y),
-    te = Rt(k && y ? yi(y) : null),
-    ne = ee || te,
-    A = xi(k && g ? y : void 0),
-    j = Dn((e) => (y ? On(e, R(y)) : `unknown`)),
-    re = j === `running` && !k;
-  Ni();
-  let ie = Bt(),
-    M = $i((e) => e.open),
-    ae = x(f, ie)
-      ? h === `installing`
-        ? j === `updating`
+    E = Li(),
+    D = r.kind === `engine`,
+    O = zt(_),
+    te = Vt(D && _ ? xi(_) : null),
+    ne = O || te,
+    k = Ci(D && h ? _ : void 0),
+    re = An((e) => (_ ? jn(e, I(_)) : `unknown`)),
+    ie = re === `running` && !D;
+  Fi();
+  let ae = Ut(),
+    oe = ta((e) => e.open),
+    A = ee(d, ae)
+      ? m === `installing`
+        ? re === `updating`
           ? `in-progress`
           : `installing`
-        : h === `resume`
+        : m === `resume`
           ? `resume`
-          : h === `update`
+          : m === `update`
             ? `update-available`
-            : h === `ok`
+            : m === `ok`
               ? `installed`
               : `not-installed`
       : `unavailable`,
-    oe = E(e, f),
+    j = v(e, d),
     se = {
       onInstall: () => {
-        D.startInstall(p, `install`);
+        T.startInstall(f, `install`);
       },
       onConfigureInstall: () => {
-        D.startInstall(p, `configure`);
+        T.startInstall(f, `configure`);
       },
       onResume: () => {
-        y && O.resumeIncomplete(y);
+        _ && E.resumeIncomplete(_);
       },
       onPause: () => {
-        y && (m?.phase === `paused` ? O.resume(y) : O.pause(y));
+        _ && (p?.phase === `paused` ? E.resume(_) : E.pause(_));
       },
       onCancel: () => {
-        y && O.cancel(y);
+        _ && E.cancel(_);
       },
       onLaunch: () => {
-        if (y) {
-          let e = O.launch(y, _);
-          k && bi(y, e);
-        } else i(f.id);
+        if (_) {
+          let e = E.launch(_, g);
+          D && Si(_, e);
+        } else i(d.id);
       },
       onUpdate: () => {
-        y && O.update(y, _);
+        _ && E.update(_, g);
       },
       onOpenOptions: () => {
-        g && w.available
-          ? w.open()
-          : k && w.availabilityResolved
-            ? w.open(`plugins`)
-            : D.startInstall(p, `configure`);
+        h && C.available
+          ? C.open()
+          : D && C.availabilityResolved
+            ? C.open(`plugins`)
+            : T.startInstall(f, `configure`);
       },
-      onGetForLinux: k && ie === `Linux` ? M : void 0,
-      onMenuSelect: cc({
-        appId: y,
-        release: f,
-        installEntryId: p,
-        installer: D,
-        lifecycle: O,
-        toggleAutoUpdate: A.toggle,
+      onGetForLinux: D && ae === `Linux` ? oe : void 0,
+      onMenuSelect: lc({
+        appId: _,
+        release: d,
+        installEntryId: f,
+        installer: T,
+        lifecycle: E,
+        toggleAutoUpdate: k.toggle,
       }),
     },
-    ce = g && (ae === `installed` || ae === `update-available`),
-    le = ce && w.available ? () => w.open(`modules`) : void 0,
-    ue = ce && T.available ? () => w.open(`plugins`) : void 0,
+    ce = h && (A === `installed` || A === `update-available`),
+    le = ce && C.available ? () => C.open(`modules`) : void 0,
+    ue = ce && w.available ? () => C.open(`plugins`) : void 0,
     de = (t) =>
-      (0, G.jsx)(
-        dc,
+      (0, W.jsx)(
+        fc,
         {
           kind: t,
           subject: e,
-          release: f,
-          modules: S,
-          recordedInstallBytes: C,
-          installed: g,
-          pluginManage: T,
+          release: d,
+          modules: b,
+          recordedInstallBytes: x,
+          installed: h,
+          pluginManage: w,
           onOpenModules: le,
           onOpenPlugins: ue,
-          autoUpdate: A,
-          title: _,
-          onOpenExternal: (e) => O.openExternal(e),
+          autoUpdate: k,
+          title: g,
+          onOpenExternal: (e) => E.openExternal(e),
           onOpenAppStores: u,
         },
         t,
       ),
-    fe = l ? Me.find((e) => e.id === l) : void 0,
+    fe = l ? Je.find((e) => e.id === l) : void 0,
     pe = fe?.acquisition.via === `appStores` ? fe.acquisition.stores : null;
-  return (0, G.jsxs)(`div`, {
-    className: J.pdp,
+  return (0, W.jsxs)(`div`, {
+    className: q.pdp,
     children: [
-      (0, G.jsx)(`div`, {
+      (0, W.jsx)(`div`, {
         ref: c,
-        className: J.scroll,
-        "data-testid": L.develop.pdpScroll,
-        children: (0, G.jsxs)(`div`, {
-          className: J.page,
+        className: q.scroll,
+        "data-testid": F.develop.pdpScroll,
+        children: (0, W.jsxs)(`div`, {
+          className: q.page,
           children: [
-            (0, G.jsx)(js, {
+            (0, W.jsx)(Ns, {
               subject: e,
-              release: f,
-              state: ae,
-              installed: g,
+              release: d,
+              state: A,
+              installed: h,
               launching: ne,
-              running: re,
-              phase: m?.phase,
+              running: ie,
+              phase: p?.phase,
               percent:
-                m?.progressTotalBytes && m.progressDoneBytes != null
-                  ? (m.progressDoneBytes * 100) / m.progressTotalBytes
+                p?.progressTotalBytes && p.progressDoneBytes != null
+                  ? (p.progressDoneBytes * 100) / p.progressTotalBytes
                   : null,
               actions: se,
-              autoUpdate: A.enabled,
+              autoUpdate: k.enabled,
             }),
-            (0, G.jsxs)(`div`, {
-              className: J.row,
+            (0, W.jsxs)(`div`, {
+              className: q.row,
               children: [
-                (0, G.jsx)(`div`, { className: J.mainColumn, children: oe.main.map(de) }),
-                (0, G.jsx)(`aside`, { className: J.rail, children: oe.rail.map(de) }),
+                (0, W.jsx)(`div`, { className: q.mainColumn, children: j.main.map(de) }),
+                (0, W.jsx)(`aside`, { className: q.rail, children: j.rail.map(de) }),
               ],
             }),
-            (0, G.jsx)(`div`, { className: J.fullBlocks, children: oe.full.map(de) }),
+            (0, W.jsx)(`div`, { className: q.fullBlocks, children: j.full.map(de) }),
           ],
         }),
       }),
-      D.dialogs,
+      T.dialogs,
       fe &&
         pe &&
-        (0, G.jsx)(Go, {
+        (0, W.jsx)(qo, {
           isOpen: !0,
           onClose: () => u(null),
           productName: fe.name,
           stores: pe,
-          onOpenStore: O.openExternal,
+          onOpenStore: E.openExternal,
         }),
-      O.uninstallTarget &&
-        (0, G.jsx)(Ca, {
-          version: O.uninstallTarget.version,
+      E.uninstallTarget &&
+        (0, W.jsx)(Ta, {
+          version: E.uninstallTarget.version,
           dependentCount: 0,
-          onConfirm: O.confirmUninstall,
-          onClose: O.cancelUninstall,
+          onConfirm: E.confirmUninstall,
+          onClose: E.cancelUninstall,
         }),
     ],
   });
 }
-function dc({
+function fc({
   kind: e,
   subject: t,
   release: n,
   modules: r,
   recordedInstallBytes: i,
-  installed: a,
-  pluginManage: o,
-  onOpenModules: s,
-  onOpenPlugins: c,
-  autoUpdate: l,
-  onOpenAppStores: u,
-  title: d,
-  onOpenExternal: f,
+  installed: o,
+  pluginManage: s,
+  onOpenModules: c,
+  onOpenPlugins: l,
+  autoUpdate: u,
+  onOpenAppStores: d,
+  title: f,
+  onOpenExternal: p,
 }) {
-  let { t: p, i18n: m } = z([`uePdp`, `unrealEngine`]),
-    h = Cr(),
-    _ = p(`uePdp:heading.${e}`);
+  let { t: m, i18n: h } = L([`uePdp`, `unrealEngine`]),
+    g = Tr(),
+    _ = m(`uePdp:heading.${e}`);
   switch (e) {
     case `media`:
-      return (0, G.jsx)(fc, {
+      return (0, W.jsx)(pc, {
         heading: _,
-        children: (0, G.jsx)(zs, {
+        children: (0, W.jsx)(Bs, {
           coverArtUrl: t.media?.screenshots[0]?.url,
           name: t.identity.name,
         }),
       });
     case `overview`: {
       let e = n.overviewLink;
-      return (0, G.jsx)(fc, {
+      return (0, W.jsx)(pc, {
         heading: _,
-        children: (0, G.jsx)(`div`, {
-          className: J.overviewBody,
+        children: (0, W.jsx)(`div`, {
+          className: q.overviewBody,
           children: n.overviewKeys?.map((t) =>
-            (0, G.jsx)(
-              V,
+            (0, W.jsx)(
+              z,
               {
                 variant: `body-md`,
                 color: `secondary`,
                 as: `p`,
                 children: e
-                  ? (0, G.jsx)(Dr, {
-                      t: p,
+                  ? (0, W.jsx)(kr, {
+                      t: m,
                       ns: `uePdp`,
                       i18nKey: t,
                       components: {
-                        storeLink: (0, G.jsx)(`button`, {
+                        storeLink: (0, W.jsx)(`button`, {
                           type: `button`,
-                          className: J.inlineLink,
-                          onClick: () => u(e.appStorePickerFor),
+                          className: q.inlineLink,
+                          onClick: () => d(e.appStorePickerFor),
                         }),
                       },
                     })
-                  : p(`uePdp:${t}`),
+                  : m(`uePdp:${t}`),
               },
               t,
             ),
@@ -4593,129 +4598,129 @@ function dc({
     case `whatsNew`: {
       let e = n.whatsNew;
       return e
-        ? (0, G.jsx)(fc, {
+        ? (0, W.jsx)(pc, {
             heading: _,
-            children: (0, G.jsx)(ic, { whatsNew: e, releaseTitle: d, onOpenExternal: f }, n.id),
+            children: (0, W.jsx)(ac, { whatsNew: e, releaseTitle: f, onOpenExternal: p }, n.id),
           })
         : null;
     }
     case `details`: {
-      let e = g(n, r.sizes),
-        u = i ?? e?.installBytes ?? null;
-      return (0, G.jsx)(fc, {
+      let e = k(n, r.sizes),
+        a = i ?? e?.installBytes ?? null;
+      return (0, W.jsx)(pc, {
         heading: _,
         variant: `rail`,
-        children: (0, G.jsxs)(pc, {
+        children: (0, W.jsxs)(mc, {
           children: [
-            (0, G.jsxs)(`dl`, {
-              className: J.facts,
+            (0, W.jsxs)(`dl`, {
+              className: q.facts,
               children: [
-                (0, G.jsx)(hc, {
-                  label: p(`uePdp:details.developer`),
+                (0, W.jsx)(gc, {
+                  label: m(`uePdp:details.developer`),
                   value: t.identity.developer,
                 }),
-                (0, G.jsx)(hc, {
-                  label: p(`uePdp:details.version`),
+                (0, W.jsx)(gc, {
+                  label: m(`uePdp:details.version`),
                   value: n.details.version,
                   dir: `ltr`,
                 }),
-                (0, G.jsx)(hc, {
-                  label: p(`uePdp:details.releaseDate`),
+                (0, W.jsx)(gc, {
+                  label: m(`uePdp:details.releaseDate`),
                   value:
                     n.details.releaseDate &&
-                    fi(n.details.releaseDate, m.language, { timeZone: `UTC` }),
+                    mi(n.details.releaseDate, h.language, { timeZone: `UTC` }),
                 }),
-                (0, G.jsx)(hc, {
-                  label: p(`uePdp:details.platform`),
+                (0, W.jsx)(gc, {
+                  label: m(`uePdp:details.platform`),
                   value: n.details.hostPlatforms?.join(`, `),
                 }),
-                a &&
-                  u !== null &&
-                  (0, G.jsx)(hc, { label: p(`uePdp:details.installSize`), value: h(u) }),
-                a &&
+                o &&
+                  a !== null &&
+                  (0, W.jsx)(gc, { label: m(`uePdp:details.installSize`), value: g(a) }),
+                o &&
                   r.installedCount !== null &&
                   r.totalCount > 0 &&
-                  (0, G.jsx)(mc, {
-                    label: p(`uePdp:details.modulesInstalled`),
-                    value: p(`uePdp:details.modulesInstalledValue`, {
+                  (0, W.jsx)(hc, {
+                    label: m(`uePdp:details.modulesInstalled`),
+                    value: m(`uePdp:details.modulesInstalledValue`, {
                       installed: r.installedCount,
                       total: r.totalCount,
                     }),
-                    linkLabel: (e) => p(`uePdp:details.modulesManageAria`, { value: e }),
-                    onOpen: s,
-                    testId: L.develop.pdpModulesCount,
-                  }),
-                o.available &&
-                  (0, G.jsx)(mc, {
-                    label: p(`uePdp:details.pluginsInstalled`),
-                    value: p(`uePdp:details.pluginsInstalledValue`, {
-                      installed: Ii(o.rows),
-                      total: o.rows.length,
-                    }),
-                    linkLabel: (e) => p(`uePdp:details.pluginsManageAria`, { value: e }),
+                    linkLabel: (e) => m(`uePdp:details.modulesManageAria`, { value: e }),
                     onOpen: c,
-                    testId: L.develop.pdpPluginsCount,
+                    testId: F.develop.pdpModulesCount,
+                  }),
+                s.available &&
+                  (0, W.jsx)(hc, {
+                    label: m(`uePdp:details.pluginsInstalled`),
+                    value: m(`uePdp:details.pluginsInstalledValue`, {
+                      installed: Ri(s.rows),
+                      total: s.rows.length,
+                    }),
+                    linkLabel: (e) => m(`uePdp:details.pluginsManageAria`, { value: e }),
+                    onOpen: l,
+                    testId: F.develop.pdpPluginsCount,
                   }),
                 e &&
-                  !a &&
-                  (0, G.jsxs)(G.Fragment, {
+                  !o &&
+                  (0, W.jsxs)(W.Fragment, {
                     children: [
-                      (0, G.jsx)(hc, {
-                        label: p(`uePdp:details.downloadSize`),
-                        value: h(e.downloadBytes),
+                      (0, W.jsx)(gc, {
+                        label: m(`uePdp:details.downloadSize`),
+                        value: g(e.downloadBytes),
                       }),
-                      (0, G.jsx)(hc, {
-                        label: p(`uePdp:details.requiredSpace`),
-                        value: h(e.installBytes),
+                      (0, W.jsx)(gc, {
+                        label: m(`uePdp:details.requiredSpace`),
+                        value: g(e.installBytes),
                       }),
                     ],
                   }),
                 t.productUrl &&
-                  (0, G.jsxs)(`div`, {
-                    className: J.fact,
+                  (0, W.jsxs)(`div`, {
+                    className: q.fact,
                     children: [
-                      (0, G.jsx)(`dt`, {
-                        className: J.factLabel,
-                        children: p(`uePdp:details.moreInfo`),
+                      (0, W.jsx)(`dt`, {
+                        className: q.factLabel,
+                        children: m(`uePdp:details.moreInfo`),
                       }),
-                      (0, G.jsx)(`dd`, {
-                        className: J.factValue,
-                        children: (0, G.jsx)(oi, {
-                          label: p(`uePdp:details.productWebsite`),
-                          onClick: () => f(t.productUrl ?? ``),
+                      (0, W.jsx)(`dd`, {
+                        className: q.factValue,
+                        children: (0, W.jsx)(ci, {
+                          label: m(`uePdp:details.productWebsite`),
+                          onClick: () => p(t.productUrl ?? ``),
                         }),
                       }),
                     ],
                   }),
               ],
             }),
-            a &&
-              l.enabled !== void 0 &&
-              (0, G.jsxs)(`div`, {
-                className: J.toggleRow,
+            o &&
+              u.enabled !== void 0 &&
+              (0, W.jsxs)(`div`, {
+                className: q.toggleRow,
                 children: [
-                  (0, G.jsxs)(`div`, {
-                    className: J.toggleInfo,
+                  (0, W.jsxs)(`div`, {
+                    className: q.toggleInfo,
                     children: [
-                      (0, G.jsx)(V, {
+                      (0, W.jsx)(z, {
                         variant: `body-md`,
                         as: `span`,
-                        children: p(`unrealEngine:autoUpdate.title`),
+                        children: m(`unrealEngine:autoUpdate.title`),
                       }),
-                      (0, G.jsx)(V, {
+                      (0, W.jsx)(z, {
                         variant: `body-sm`,
                         color: `secondary`,
                         as: `span`,
-                        children: p(`unrealEngine:autoUpdate.description`),
+                        children: m(`unrealEngine:autoUpdate.description`),
                       }),
                     ],
                   }),
-                  (0, G.jsx)(xr, {
-                    checked: l.enabled,
-                    onChange: (e) => l.set(e),
+                  (0, W.jsx)(Cr, {
+                    checked: u.enabled,
+                    onChange: (e) => u.set(e),
                     size: `sm`,
-                    "aria-label": p(`unrealEngine:autoUpdate.title`),
-                    "data-testid": L.develop.pdpAutoUpdate,
+                    "aria-label": m(`unrealEngine:autoUpdate.title`),
+                    "data-testid": F.develop.pdpAutoUpdate,
                   }),
                 ],
               }),
@@ -4724,87 +4729,87 @@ function dc({
       });
     }
     case `documentation`:
-      return (0, G.jsx)(fc, {
+      return (0, W.jsx)(pc, {
         heading: _,
         variant: `rail`,
-        children: (0, G.jsxs)(pc, {
+        children: (0, W.jsxs)(mc, {
           children: [
             n.documentation &&
-              (0, G.jsx)(`div`, {
-                className: J.docLinks,
+              (0, W.jsx)(`div`, {
+                className: q.docLinks,
                 children: n.documentation.map((e) =>
-                  (0, G.jsx)(
-                    oi,
+                  (0, W.jsx)(
+                    ci,
                     {
-                      label: p(`uePdp:${e.labelKey}`),
+                      label: m(`uePdp:${e.labelKey}`),
                       icon: e.external ? `external` : `chevron`,
-                      onClick: () => f(e.url),
+                      onClick: () => p(e.url),
                     },
                     e.id,
                   ),
                 ),
               }),
             n.documentationAllUrl &&
-              (0, G.jsx)(H, {
+              (0, W.jsx)(B, {
                 variant: `secondary`,
                 size: `md`,
-                className: J.docCta,
-                onClick: () => f(n.documentationAllUrl ?? ``),
-                children: p(`uePdp:link.seeAllDocumentation`),
+                className: q.docCta,
+                onClick: () => p(n.documentationAllUrl ?? ``),
+                children: m(`uePdp:link.seeAllDocumentation`),
               }),
           ],
         }),
       });
     case `resources`: {
-      let e = ee(t);
+      let e = a(t);
       return e.length === 0
         ? null
-        : (0, G.jsx)(fc, {
+        : (0, W.jsx)(pc, {
             heading: _,
-            children: (0, G.jsx)(Js, { resources: e, onOpenExternal: f }),
+            children: (0, W.jsx)(Ys, { resources: e, onOpenExternal: p }),
           });
     }
     case `social`:
       return t.social
-        ? (0, G.jsx)(pc, {
+        ? (0, W.jsx)(mc, {
             ariaLabel: _,
-            children: (0, G.jsx)(Zs, {
+            children: (0, W.jsx)(Qs, {
               social: t.social,
               subjectName: t.identity.name,
-              onOpenExternal: f,
+              onOpenExternal: p,
             }),
           })
         : null;
     case `systemRequirements`:
       return n.systemRequirements
-        ? (0, G.jsx)(fc, {
+        ? (0, W.jsx)(pc, {
             heading: _,
-            children: (0, G.jsx)(nc, { requirements: n.systemRequirements }),
+            children: (0, W.jsx)(rc, { requirements: n.systemRequirements }),
           })
         : null;
   }
 }
-function fc({ heading: e, aside: t, trailing: n, children: r, id: i, variant: a = `page` }) {
-  let o = `${(0, W.useId)()}-heading`;
-  return (0, G.jsxs)(`section`, {
-    className: a === `rail` ? J.railSection : J.section,
+function pc({ heading: e, aside: t, trailing: n, children: r, id: i, variant: a = `page` }) {
+  let o = `${(0, U.useId)()}-heading`;
+  return (0, W.jsxs)(`section`, {
+    className: a === `rail` ? q.railSection : q.section,
     id: i,
     "aria-labelledby": o,
     children: [
-      (0, G.jsxs)(`div`, {
-        className: J.sectionHeadingRow,
+      (0, W.jsxs)(`div`, {
+        className: q.sectionHeadingRow,
         children: [
-          (0, G.jsx)(sc, { id: o, className: J.sectionHeading, children: e }),
+          (0, W.jsx)(cc, { id: o, className: q.sectionHeading, children: e }),
           t,
-          n && (0, G.jsx)(`div`, { className: J.sectionHeadingTrailing, children: n }),
+          n && (0, W.jsx)(`div`, { className: q.sectionHeadingTrailing, children: n }),
         ],
       }),
       r,
     ],
   });
 }
-function pc({ ariaLabel: e, children: t }) {
-  return (0, G.jsx)(ii, {
+function mc({ ariaLabel: e, children: t }) {
+  return (0, W.jsx)(oi, {
     as: `div`,
     variant: `material`,
     padding: 24,
@@ -4815,16 +4820,16 @@ function pc({ ariaLabel: e, children: t }) {
     children: t,
   });
 }
-function mc({ label: e, value: t, linkLabel: n, onOpen: r, testId: i }) {
-  return (0, G.jsxs)(`div`, {
-    className: J.fact,
+function hc({ label: e, value: t, linkLabel: n, onOpen: r, testId: i }) {
+  return (0, W.jsxs)(`div`, {
+    className: q.fact,
     children: [
-      (0, G.jsx)(`dt`, { className: J.factLabel, children: e }),
-      (0, G.jsx)(`dd`, {
-        className: J.factValue,
+      (0, W.jsx)(`dt`, { className: q.factLabel, children: e }),
+      (0, W.jsx)(`dd`, {
+        className: q.factValue,
         "data-testid": r ? void 0 : i,
         children: r
-          ? (0, G.jsx)(oi, {
+          ? (0, W.jsx)(ci, {
               label: t,
               icon: `none`,
               ariaLabel: n(t),
@@ -4836,40 +4841,40 @@ function mc({ label: e, value: t, linkLabel: n, onOpen: r, testId: i }) {
     ],
   });
 }
-function hc({ label: e, value: t, dir: n }) {
+function gc({ label: e, value: t, dir: n }) {
   return t
-    ? (0, G.jsxs)(`div`, {
-        className: J.fact,
+    ? (0, W.jsxs)(`div`, {
+        className: q.fact,
         children: [
-          (0, G.jsx)(`dt`, { className: J.factLabel, children: e }),
-          (0, G.jsx)(`dd`, {
-            className: J.factValue,
-            children: n ? (0, G.jsx)(P, { dir: n, children: t }) : t,
+          (0, W.jsx)(`dt`, { className: q.factLabel, children: e }),
+          (0, W.jsx)(`dd`, {
+            className: q.factValue,
+            children: n ? (0, W.jsx)(M, { dir: n, children: t }) : t,
           }),
         ],
       })
     : null;
 }
-function gc(e) {
-  let { t } = z(`unrealEngine`),
-    n = le(),
-    r = Bt();
+function _c(e) {
+  let { t } = L(`unrealEngine`),
+    n = gt(),
+    r = Ut();
   if (!e) return [];
-  let i = e.uefn ?? (n ? de(n) : null),
+  let i = e.uefn ?? (n ? vt(n) : null),
     a = {
-      name: se,
+      name: de,
       description: t(`engines.getStarted.uefnDescription`),
       primaryLabel: t(i ? `engines.getStarted.installUefn` : `engines.getStarted.getUefn`),
       secondaryLabel: t(`engines.getStarted.learnUefn`),
     },
-    o = { id: `uefn`, item: i ?? De, copy: a };
+    o = { id: `uefn`, item: i ?? dt, copy: a };
   return [
-    ...(_t(o.item.platforms, r) ? [o] : []),
+    ...(j(o.item.platforms, r) ? [o] : []),
     {
       id: `ue`,
-      item: e.ue ?? pe,
+      item: e.ue ?? rt,
       copy: {
-        name: pe.name,
+        name: rt.name,
         description: t(`engines.getStarted.ueDescription`),
         primaryLabel: t(`engines.getStarted.installUe`),
         secondaryLabel: t(`engines.getStarted.learnUe`),
@@ -4877,10 +4882,10 @@ function gc(e) {
     },
   ];
 }
-function _c(e) {
+function vc(e) {
   return e.item;
 }
-function vc(e) {
+function yc(e) {
   return e.item.status === `not-installed`
     ? e.id === `ue`
       ? `ue:all_versions`
@@ -4889,56 +4894,56 @@ function vc(e) {
         : `${e.id}:unowned`
     : `${e.id}:${e.item.status}`;
 }
-function yc(e) {
-  let n = ct(),
+function bc(e) {
+  let n = ye(),
     r = e.installedSettled && n,
-    i = ce(e.installedRows, r, je),
+    i = t(e.installedRows, r, me),
     a = i.show ? i.subjects : null,
-    o = gc(a),
-    s = o.filter((t) => e.isVisible(_c(t))),
+    o = _c(a),
+    s = o.filter((t) => e.isVisible(vc(t))),
     c = o.some((e) => e.id === `uefn`),
-    l = a ? Se(e.discoveryTools, je, c) : e.discoveryTools;
+    l = a ? Ke(e.discoveryTools, me, c) : e.discoveryTools;
   return (
-    bc(i.show ? null : i.reason, o),
+    xc(i.show ? null : i.reason, o),
     {
       installedPending: !r && e.installedCount === 0,
       installedIsEmptyState: a !== null,
       visibleOffers: s,
       uefnOffered: c,
       availableTools: l,
-      top: t(s.length, l.length + e.discoveryServices.length),
+      top: at(s.length, l.length + e.discoveryServices.length),
     }
   );
 }
-function bc(e, t) {
-  let n = t.map(vc).join(`,`),
+function xc(e, t) {
+  let n = t.map(yc).join(`,`),
     r = t.length;
-  (0, W.useEffect)(() => {
+  (0, U.useEffect)(() => {
     e !== `pending` &&
       (e
-        ? I(`debug`, `Engines.GetStartedHidden`, `Get started offers not shown: ${e}`, {
+        ? P(`debug`, `Engines.GetStartedHidden`, `Get started offers not shown: ${e}`, {
             reason: e,
           })
-        : I(`debug`, `Engines.GetStartedShown`, `Get started offers shown: ${n}`, {
+        : P(`debug`, `Engines.GetStartedShown`, `Get started offers shown: ${n}`, {
             count: r,
             context: { offers: n },
           }));
   }, [e, n, r]);
 }
-function xc(e, t) {
+function Sc(e, t) {
   return e ? `open` : t ? `handOff` : `wait`;
 }
-function Sc({ onOpenDetails: e }) {
-  let [t, n] = (0, W.useState)(null),
-    r = he(),
-    i = (0, W.useMemo)(
+function Cc({ onOpenDetails: e }) {
+  let [t, n] = (0, U.useState)(null),
+    r = re(),
+    i = (0, U.useMemo)(
       () => (t ? [...r.items, ...r.discoveryItems].find((e) => e.id === t) : void 0),
       [t, r.items, r.discoveryItems],
     ),
-    a = Si(i?.appId, i?.name ?? ``, !!i);
-  (0, W.useEffect)(() => {
+    a = wi(i?.appId, i?.name ?? ``, !!i);
+  (0, U.useEffect)(() => {
     if (t)
-      switch (xc(a.available, a.availabilityResolved)) {
+      switch (Sc(a.available, a.availabilityResolved)) {
         case `open`:
           a.open();
           break;
@@ -4946,7 +4951,7 @@ function Sc({ onOpenDetails: e }) {
           n(null), e(t);
       }
   }, [t, a.available, a.availabilityResolved]);
-  let o = (0, W.useMemo)(
+  let o = (0, U.useMemo)(
     () => ({
       ...a,
       close: () => {
@@ -4955,44 +4960,44 @@ function Sc({ onOpenDetails: e }) {
     }),
     [a],
   );
-  return { openModules: n, dialogs: (0, G.jsx)(xs, { modify: o }) };
+  return { openModules: n, dialogs: (0, W.jsx)(Cs, { modify: o }) };
 }
-var Cc = Ct();
-function wc() {
-  let [e, t] = (0, W.useState)(null);
+var wc = Et();
+function Tc() {
+  let [e, t] = (0, U.useState)(null);
   return (
-    (0, W.useLayoutEffect)(() => {
+    (0, U.useLayoutEffect)(() => {
       let e = document.querySelector(`[data-develop-frame]`);
       t(e?.querySelector(`:scope > [data-develop-tabbar]`) ? e : null);
     }, []),
     e
   );
 }
-function Tc({ name: e, value: t, options: n, onChange: r }) {
-  let { t: i } = z(`library`);
-  return (0, G.jsxs)(G.Fragment, {
+function Ec({ name: e, value: t, options: n, onChange: r }) {
+  let { t: i } = L(`library`);
+  return (0, W.jsxs)(W.Fragment, {
     children: [
-      (0, G.jsxs)(`div`, {
-        className: N.sortGroup,
+      (0, W.jsxs)(`div`, {
+        className: C.sortGroup,
         role: `radiogroup`,
         "aria-label": i(`filters.sort`),
         children: [
-          (0, G.jsx)(`span`, { className: N.sortLegend, children: i(`filters.sort`) }),
+          (0, W.jsx)(`span`, { className: C.sortLegend, children: i(`filters.sort`) }),
           n.map((n) =>
-            (0, G.jsxs)(
+            (0, W.jsxs)(
               `label`,
               {
-                className: N.radioLabel,
+                className: C.radioLabel,
                 children: [
-                  (0, G.jsx)(`input`, {
+                  (0, W.jsx)(`input`, {
                     type: `radio`,
                     name: e,
                     value: n.value,
-                    className: N.radio,
+                    className: C.radio,
                     checked: t === n.value,
                     onChange: () => r(n.value),
                   }),
-                  (0, G.jsx)(`span`, { className: N.checkboxText, children: n.label }),
+                  (0, W.jsx)(`span`, { className: C.checkboxText, children: n.label }),
                 ],
               },
               n.value,
@@ -5000,19 +5005,19 @@ function Tc({ name: e, value: t, options: n, onChange: r }) {
           ),
         ],
       }),
-      (0, G.jsx)(`div`, { className: N.divider }),
+      (0, W.jsx)(`div`, { className: C.divider }),
     ],
   });
 }
-var Ec = { belowTabBar: `wXQ1mE0E` },
-  Dc = {
+var Dc = { belowTabBar: `wXQ1mE0E` },
+  Oc = {
     ok: `installed`,
     update: `update`,
     installing: `installing`,
     resume: `resume`,
     "not-installed": `notInstalled`,
   };
-function Oc({
+function kc({
   isOpen: e,
   onClose: t,
   filters: n,
@@ -5021,14 +5026,14 @@ function Oc({
   onReset: a,
   versionOptions: o,
 }) {
-  let { t: s } = z([`unrealEngine`, `library`]),
-    c = pt((e) => e.sortOrder),
-    l = pt((e) => e.setSortOrder),
-    u = [
+  let { t: c } = L([`unrealEngine`, `library`]),
+    l = s((e) => e.sortOrder),
+    u = s((e) => e.setSortOrder),
+    d = [
       {
         group: `status`,
         titleKey: `engines.filters.groupStatus`,
-        options: Xe.map((e) => ({ value: e, label: s(`status.${Dc[e]}`) })),
+        options: Pe.map((e) => ({ value: e, label: c(`status.${Oc[e]}`) })),
       },
       {
         group: `version`,
@@ -5036,107 +5041,107 @@ function Oc({
         options: o.map((e) => ({ value: e, label: e })),
       },
     ],
-    [d, f] = (0, W.useState)(() => new Set()),
-    p = (e) => {
-      f((t) => {
+    [f, p] = (0, U.useState)(() => new Set()),
+    m = (e) => {
+      p((t) => {
         let n = new Set(t);
         return n.has(e) ? n.delete(e) : n.add(e), n;
       });
     },
-    m = (0, W.useRef)(null),
-    h = (0, W.useRef)(null),
-    g = ot({ isOpen: e, closeRef: h, panelRef: m }),
-    _ = (e) => {
-      g(e), t();
+    h = (0, U.useRef)(null),
+    g = (0, U.useRef)(null),
+    _ = ct({ isOpen: e, closeRef: g, panelRef: h }),
+    v = (e) => {
+      _(e), t();
     };
-  Be({ isOpen: e, onClose: _, panelRef: m });
-  let v = wc(),
-    y = (0, G.jsxs)(`aside`, {
-      ref: m,
-      className: `${N.panel} ${v ? `` : Ec.belowTabBar} ${e ? N.panelOpen : ``}`,
-      "aria-label": s(`engines.filters.panelAria`),
+  Ue({ isOpen: e, onClose: v, panelRef: h });
+  let y = Tc(),
+    b = (0, W.jsxs)(`aside`, {
+      ref: h,
+      className: `${C.panel} ${y ? `` : Dc.belowTabBar} ${e ? C.panelOpen : ``}`,
+      "aria-label": c(`engines.filters.panelAria`),
       "aria-hidden": !e,
       inert: !e,
       children: [
-        (0, G.jsxs)(`div`, {
-          className: N.header,
+        (0, W.jsxs)(`div`, {
+          className: C.header,
           children: [
-            (0, G.jsx)(`span`, {
-              className: N.headerTitle,
-              children: s(`library:filters.titleAndSort`),
+            (0, W.jsx)(`span`, {
+              className: C.headerTitle,
+              children: c(`library:filters.titleAndSort`),
             }),
-            (0, G.jsxs)(`div`, {
-              className: N.headerActions,
+            (0, W.jsxs)(`div`, {
+              className: C.headerActions,
               children: [
-                (0, G.jsx)(`button`, {
+                (0, W.jsx)(`button`, {
                   type: `button`,
-                  className: N.clearButton,
+                  className: C.clearButton,
                   onClick: a,
                   disabled: i === 0,
-                  children: s(`engines.filters.clear`),
+                  children: c(`engines.filters.clear`),
                 }),
-                (0, G.jsx)(`button`, {
+                (0, W.jsx)(`button`, {
                   type: `button`,
-                  ref: h,
-                  className: N.closeButton,
-                  onClick: () => _(`close`),
-                  "aria-label": s(`engines.filters.closeAria`),
-                  children: (0, G.jsx)(Xn, { width: 16, height: 16, "aria-hidden": `true` }),
+                  ref: g,
+                  className: C.closeButton,
+                  onClick: () => v(`close`),
+                  "aria-label": c(`engines.filters.closeAria`),
+                  children: (0, W.jsx)($n, { width: 16, height: 16, "aria-hidden": `true` }),
                 }),
               ],
             }),
           ],
         }),
-        (0, G.jsx)(`div`, { className: N.divider }),
-        (0, G.jsx)(Tc, {
+        (0, W.jsx)(`div`, { className: C.divider }),
+        (0, W.jsx)(Ec, {
           name: `engines-sort`,
-          value: c,
-          options: ht(c).map((e) => ({ value: e, label: s(`engines.sort.${e}`) })),
-          onChange: l,
+          value: l,
+          options: mt(l).map((e) => ({ value: e, label: c(`engines.sort.${e}`) })),
+          onChange: u,
         }),
-        u
+        d
           .filter((e) => e.options.length > 0)
           .map((e) => {
-            let t = !d.has(e.group),
+            let t = !f.has(e.group),
               i = n[e.group];
-            return (0, G.jsxs)(
+            return (0, W.jsxs)(
               `div`,
               {
                 children: [
-                  (0, G.jsxs)(`button`, {
+                  (0, W.jsxs)(`button`, {
                     type: `button`,
-                    className: N.sectionHeader,
-                    onClick: () => p(e.group),
+                    className: C.sectionHeader,
+                    onClick: () => m(e.group),
                     "aria-expanded": t,
                     children: [
-                      (0, G.jsx)(`span`, { className: N.sectionLabel, children: s(e.titleKey) }),
-                      (0, G.jsx)(qn, {
+                      (0, W.jsx)(`span`, { className: C.sectionLabel, children: c(e.titleKey) }),
+                      (0, W.jsx)(Xn, {
                         width: 20,
                         height: 20,
-                        className: `${N.sectionChevron} ${t ? `` : N.sectionChevronCollapsed}`,
+                        className: `${C.sectionChevron} ${t ? `` : C.sectionChevronCollapsed}`,
                       }),
                     ],
                   }),
-                  (0, G.jsx)(`div`, {
-                    className: `${N.sectionContent} ${t ? N.sectionContentOpen : ``}`,
-                    children: (0, G.jsx)(`div`, {
-                      className: N.sectionContentInner,
-                      children: (0, G.jsx)(`div`, {
-                        className: `${N.optionsGrid} ${t ? N.optionsGridVisible : ``}`,
+                  (0, W.jsx)(`div`, {
+                    className: `${C.sectionContent} ${t ? C.sectionContentOpen : ``}`,
+                    children: (0, W.jsx)(`div`, {
+                      className: C.sectionContentInner,
+                      children: (0, W.jsx)(`div`, {
+                        className: `${C.optionsGrid} ${t ? C.optionsGridVisible : ``}`,
                         children: e.options.map((t) =>
-                          (0, G.jsxs)(
+                          (0, W.jsxs)(
                             `label`,
                             {
-                              className: N.checkboxLabel,
+                              className: C.checkboxLabel,
                               children: [
-                                (0, G.jsx)(`input`, {
+                                (0, W.jsx)(`input`, {
                                   type: `checkbox`,
-                                  className: N.checkbox,
+                                  className: C.checkbox,
                                   checked: i.has(t.value),
                                   onChange: () => r(e.group, t.value),
                                 }),
-                                (0, G.jsx)(`span`, {
-                                  className: N.checkboxText,
+                                (0, W.jsx)(`span`, {
+                                  className: C.checkboxText,
                                   children: t.label,
                                 }),
                               ],
@@ -5147,7 +5152,7 @@ function Oc({
                       }),
                     }),
                   }),
-                  (0, G.jsx)(`div`, { className: N.divider }),
+                  (0, W.jsx)(`div`, { className: C.divider }),
                 ],
               },
               e.group,
@@ -5155,7 +5160,7 @@ function Oc({
           }),
       ],
     });
-  return v ? (0, Cc.createPortal)(y, v) : y;
+  return y ? (0, wc.createPortal)(b, y) : b;
 }
 var Z = {
     surface: `wW2CUSMV`,
@@ -5169,7 +5174,7 @@ var Z = {
     list: `dENAoxxv`,
     empty: `Ei9narhY`,
   },
-  kc = {
+  Ac = {
     columns: `BsACMm5s ZA91AbYw`,
     buildValue: `_4rAYBOTs`,
     withOffers: `cdXvLBlr`,
@@ -5181,7 +5186,7 @@ var Z = {
     localPath: `hBW3-LvF`,
     tooltipLines: `HdXXMdF6`,
   },
-  Ac = { columns: `Cs2mofzp ZA91AbYw`, primaryFloor: `kYNx3YgD`, reserveGlyph: `IbNQnHXz` },
+  jc = { columns: `Cs2mofzp ZA91AbYw`, primaryFloor: `kYNx3YgD`, reserveGlyph: `IbNQnHXz` },
   Q = {
     fixedTable: `grlBFAPZ`,
     responsiveTable: `ZA91AbYw`,
@@ -5200,28 +5205,28 @@ var Z = {
     menuLabel: `UNWABnPw`,
     menuHint: `x9WyZLeu`,
   };
-function jc({ children: e }) {
-  return (0, G.jsx)(U, {
+function Mc({ children: e }) {
+  return (0, W.jsx)(V, {
     noStretch: !0,
-    children: (0, G.jsx)(`div`, { className: Q.actions, children: e }),
+    children: (0, W.jsx)(`div`, { className: Q.actions, children: e }),
   });
 }
-function Mc({ items: e, onSelect: t, ariaLabel: n }) {
-  return (0, G.jsx)(`span`, {
+function Nc({ items: e, onSelect: t, ariaLabel: n }) {
+  return (0, W.jsx)(`span`, {
     "data-no-card-click": !0,
-    children: (0, G.jsx)(Jt, {
+    children: (0, W.jsx)(Zt, {
       align: `end`,
       items: e,
       onSelect: t,
       "aria-label": n,
-      trigger: (0, G.jsx)(`span`, {
+      trigger: (0, W.jsx)(`span`, {
         className: Q.iconButton,
-        children: (0, G.jsx)(jn, { width: 20, height: 20 }),
+        children: (0, W.jsx)(Pn, { width: 20, height: 20 }),
       }),
     }),
   });
 }
-function Nc({
+function Pc({
   columns: e,
   hiddenIds: t,
   droppedIds: n = [],
@@ -5230,16 +5235,16 @@ function Nc({
   ariaLabel: a,
   testId: o,
 }) {
-  return (0, G.jsx)(Jt, {
+  return (0, W.jsx)(Zt, {
     align: `end`,
     items: e.map((e) => {
       let t = n.includes(e.id);
       return {
         label:
           t && r
-            ? (0, G.jsxs)(`span`, {
+            ? (0, W.jsxs)(`span`, {
                 className: Q.menuLabel,
-                children: [e.label, (0, G.jsx)(`span`, { className: Q.menuHint, children: r })],
+                children: [e.label, (0, W.jsx)(`span`, { className: Q.menuHint, children: r })],
               })
             : e.label,
         value: e.id,
@@ -5250,15 +5255,15 @@ function Nc({
     checkedValues: e.filter((e) => !t.includes(e.id)).map((e) => e.id),
     onSelect: i,
     "aria-label": a,
-    trigger: (0, G.jsx)(`span`, {
+    trigger: (0, W.jsx)(`span`, {
       className: Q.iconButton,
       "data-testid": o,
-      children: (0, G.jsx)(Vn, { width: 20, height: 20 }),
+      children: (0, W.jsx)(Wn, { width: 20, height: 20 }),
     }),
   });
 }
-var Pc = { 5: 1256, 4: 1106, 3: 1006, 2: 896, 1: 712 },
-  Fc = {
+var Fc = { 5: 1256, 4: 1106, 3: 1006, 2: 896, 1: 712 },
+  Ic = {
     label: `Installed tools`,
     stylesheet: `EnginesTable.module.css`,
     columns: [
@@ -5270,7 +5275,7 @@ var Pc = { 5: 1256, 4: 1106, 3: 1006, 2: 896, 1: 712 },
       { id: `actions` },
     ],
   },
-  Ic = {
+  Lc = {
     label: `More tools and services`,
     stylesheet: `MoreToolsTable.module.css`,
     columns: [
@@ -5280,7 +5285,7 @@ var Pc = { 5: 1256, 4: 1106, 3: 1006, 2: 896, 1: 712 },
       { id: `actions` },
     ],
   },
-  Lc = {
+  Rc = {
     label: `Projects`,
     stylesheet: `ProjectsTable.module.css`,
     columns: [
@@ -5296,17 +5301,17 @@ var Pc = { 5: 1256, 4: 1106, 3: 1006, 2: 896, 1: 712 },
       { id: `more` },
     ],
   },
-  Rc = [],
-  zc = [5, 4, 3, 2, 1];
-function Bc(e, t) {
-  let [n, r] = (0, W.useState)(Rc);
+  zc = [],
+  Bc = [5, 4, 3, 2, 1];
+function Vc(e, t) {
+  let [n, r] = (0, U.useState)(zc);
   return (
-    (0, W.useLayoutEffect)(() => {
+    (0, U.useLayoutEffect)(() => {
       let n = e.current;
       if (!n) return;
       let i = () => {
         let e = n.getBoundingClientRect().width,
-          i = e === 0 ? [] : zc.filter((t) => e < Pc[t]),
+          i = e === 0 ? [] : Bc.filter((t) => e < Fc[t]),
           a = i.join(` `);
         (n.dataset.droppedTiers ?? ``) !== a &&
           (a ? (n.dataset.droppedTiers = a) : delete n.dataset.droppedTiers);
@@ -5322,18 +5327,18 @@ function Bc(e, t) {
     n
   );
 }
-function Vc(e, t, n) {
-  (0, W.useLayoutEffect)(() => {
+function Hc(e, t, n) {
+  (0, U.useLayoutEffect)(() => {
     let n = e.current;
     if (!n) return;
     let r = new Set(t.columns.filter((e) => e.flex).map((e) => e.id)),
-      i = () => Hc(n, r);
+      i = () => Uc(n, r);
     i(), document.fonts?.ready.then(i);
     let a = new ResizeObserver(i);
     return a.observe(n), () => a.disconnect();
   }, [e, t, n]);
 }
-function Hc(e, t) {
+function Uc(e, t) {
   let n = Array.from(e.querySelectorAll(`thead th`));
   for (let e of n)
     delete e.dataset.fit, e.style.removeProperty(`--fit-width`), (e.style.whiteSpace = `nowrap`);
@@ -5344,7 +5349,7 @@ function Hc(e, t) {
     if (n !== 0) {
       if (t.has(e.dataset.col ?? ``)) r.push(e);
       else {
-        let t = Wc(e);
+        let t = Gc(e);
         t > n && i.push({ th: e, width: t });
       }
     }
@@ -5352,18 +5357,18 @@ function Hc(e, t) {
   for (let e of n) e.style.removeProperty(`white-space`);
   let a = e.querySelector(`table`),
     o = () => r.every((e) => e.offsetWidth >= 160) && (!a || a.offsetWidth <= e.clientWidth);
-  for (let e of i) Uc(e);
+  for (let e of i) Wc(e);
   if (!(i.length === 0 || o())) {
-    for (let e of i) Uc(e, !1);
-    for (let e of i) Uc(e), o() || Uc(e, !1);
+    for (let e of i) Wc(e, !1);
+    for (let e of i) Wc(e), o() || Wc(e, !1);
   }
 }
-function Uc({ th: e, width: t }, n = !0) {
+function Wc({ th: e, width: t }, n = !0) {
   n
     ? ((e.dataset.fit = ``), e.style.setProperty(`--fit-width`, `${t}px`))
     : (delete e.dataset.fit, e.style.removeProperty(`--fit-width`));
 }
-function Wc(e) {
+function Gc(e) {
   let t = Array.from(e.childNodes).filter(
     (e) => !(e instanceof HTMLElement && getComputedStyle(e).position === `absolute`),
   );
@@ -5380,21 +5385,21 @@ function Wc(e) {
       Number.parseFloat(a.paddingRight),
   );
 }
-function Gc(e, t) {
+function Kc(e, t) {
   return e ? { "data-testid": t } : {};
 }
-var Kc = `—`;
-function qc(e) {
+var qc = `—`;
+function Jc(e) {
   return e.some((e) => e.internal && e.build);
 }
-var Jc = [`changelist`, `status`, `size`, `usedInProjects`];
-function Yc(e, t) {
+var Yc = [`changelist`, `status`, `size`, `usedInProjects`];
+function Xc(e, t) {
   let n = e.columns.find((e) => e.id === t)?.priority;
   return n === void 0 ? { "data-col": t } : { "data-col": t, "data-col-priority": String(n) };
 }
-function Xc({ lifecycle: e }) {
+function Zc({ lifecycle: e }) {
   return e.uninstallTarget
-    ? (0, G.jsx)(Ca, {
+    ? (0, W.jsx)(Ta, {
         version: e.uninstallTarget.version,
         dependentCount: 0,
         onConfirm: e.confirmUninstall,
@@ -5402,11 +5407,11 @@ function Xc({ lifecycle: e }) {
       })
     : null;
 }
-function Zc(e) {
-  let t = qc(e),
-    n = Yr((e) => e.ueToolsHiddenColumns),
-    r = Yr((e) => e.toggleUeToolsColumn),
-    i = Jc.filter((e) => e !== `changelist` || t);
+function Qc(e) {
+  let t = Jc(e),
+    n = Zr((e) => e.ueToolsHiddenColumns),
+    r = Zr((e) => e.toggleUeToolsColumn),
+    i = Yc.filter((e) => e !== `changelist` || t);
   return {
     buildColumns: t,
     hideable: i,
@@ -5415,64 +5420,60 @@ function Zc(e) {
     toggleColumn: r,
   };
 }
-function Qc() {
-  let e = pt((e) => e.sortOrder),
-    t = pt((e) => e.setSortOrder),
-    { sorted: n, onChange: r } = br();
-  (0, W.useEffect)(() => {
+function $c() {
+  let e = s((e) => e.sortOrder),
+    t = s((e) => e.setSortOrder),
+    { sorted: n, onChange: r } = Sr();
+  (0, U.useEffect)(() => {
     if (!n || n.order === `none`) return;
-    let e = Ue[n.id]?.[n.order];
+    let e = je[n.id]?.[n.order];
     e && t(e);
   }, [n, t]);
-  let i = lt(e);
+  let i = be(e);
   return { onChange: r, orderFor: (e) => (i?.columnId === e ? i.direction : void 0) };
 }
-function $c({ columns: e, orderFor: t, t: n }) {
+function el({ columns: e, orderFor: t, t: n }) {
   let r = (e, n, r = !1) =>
-      (0, G.jsx)(
-        vr,
+      (0, W.jsx)(
+        H,
         {
           id: e,
           sortable: !0,
           defaultOrder: t(e),
           ...(r ? { numeric: !0, className: Q.num } : {}),
-          ...Yc(Fc, e),
+          ...Xc(Ic, e),
           children: n,
         },
         e,
       ),
     i = {
       changelist: r(`changelist`, n(`engines.table.changelist`)),
-      status: (0, G.jsx)(
-        vr,
-        { ...Yc(Fc, `status`), children: n(`engines.table.status`) },
-        `status`,
-      ),
+      status: (0, W.jsx)(H, { ...Xc(Ic, `status`), children: n(`engines.table.status`) }, `status`),
       size: r(`size`, n(`engines.table.size`), !0),
       usedInProjects: r(`usedInProjects`, n(`engines.table.usedInProjects`), !0),
     };
   return [r(`title`, n(`engines.table.name`)), ...e.map((e) => i[e])];
 }
-function el({ hideable: e, hidden: t, dropped: n, onToggle: r }) {
-  let { t: i } = z(`unrealEngine`);
-  return (0, G.jsx)(`div`, {
+function tl({ hideable: e, hidden: t, dropped: n, onToggle: r }) {
+  let { t: i } = L(`unrealEngine`);
+  return (0, W.jsx)(`div`, {
     className: Q.actions,
-    children: (0, G.jsx)(Nc, {
+    children: (0, W.jsx)(Pc, {
       columns: e.map((e) => ({
         id: e,
         label: i(`engines.table.${e}`),
-        testId: `${L.develop.toolsColumnOption}-${e}`,
+        testId: `${F.develop.toolsColumnOption}-${e}`,
       })),
       hiddenIds: t,
       droppedIds: n,
       droppedLabel: i(`table.notEnoughRoom`),
       onToggle: r,
       ariaLabel: i(`engines.table.columnsMenuAria`),
-      testId: L.develop.toolsColumnsMenu,
+      testId: F.develop.toolsColumnsMenu,
     }),
   });
 }
-function tl({
+function nl({
   items: e,
   leadOffers: t = [],
   onInstallOffer: n,
@@ -5480,106 +5481,106 @@ function tl({
   ariaLabel: i,
   ...a
 }) {
-  let { t: o, i18n: s } = z(`unrealEngine`),
-    c = Fi(),
-    { liveProjects: l } = ie(),
-    u = (0, W.useMemo)(() => it(l), [l]),
-    { buildColumns: d, hideable: f, columns: p, hiddenColumns: m, toggleColumn: h } = Zc(e),
-    g = (0, W.useRef)(null),
-    _ = Bc(g, Fc);
-  Vc(g, Fc, `${p.join()}|${s.language}`);
-  let { onChange: v, orderFor: y } = Qc(),
+  let { t: o, i18n: s } = L(`unrealEngine`),
+    c = Li(),
+    { liveProjects: l } = oe(),
+    u = (0, U.useMemo)(() => tt(l), [l]),
+    { buildColumns: d, hideable: f, columns: p, hiddenColumns: m, toggleColumn: h } = Qc(e),
+    g = (0, U.useRef)(null),
+    _ = Vc(g, Ic);
+  Hc(g, Ic, `${p.join()}|${s.language}`);
+  let { onChange: v, orderFor: y } = $c(),
     b = (e) => ({
       variant: `installed`,
       item: e,
       lifecycle: c,
-      usage: We(e, u),
+      usage: Fe(e, u),
       columns: p,
       buildColumns: d,
       ...a,
     });
-  return (0, G.jsxs)(G.Fragment, {
+  return (0, W.jsxs)(W.Fragment, {
     children: [
-      (0, G.jsx)(`div`, {
+      (0, W.jsx)(`div`, {
         ref: g,
-        className: t.length > 0 ? `${kc.columns} ${kc.withOffers}` : kc.columns,
-        "data-testid": L.develop.installedToolsTable,
-        children: (0, G.jsxs)(yr, {
+        className: t.length > 0 ? `${Ac.columns} ${Ac.withOffers}` : Ac.columns,
+        "data-testid": F.develop.installedToolsTable,
+        children: (0, W.jsxs)(xr, {
           className: `${Q.fixedTable} ${Q.twoLineRows}`,
           stickyHeader: !0,
           "aria-labelledby": r,
           "aria-label": r ? void 0 : i,
           onStateChange: v,
           children: [
-            (0, G.jsx)(gr, {
-              children: (0, G.jsxs)(lr, {
+            (0, W.jsx)(yr, {
+              children: (0, W.jsxs)(fr, {
                 children: [
-                  $c({ columns: p, orderFor: y, t: o }),
-                  (0, G.jsxs)(vr, {
+                  el({ columns: p, orderFor: y, t: o }),
+                  (0, W.jsxs)(H, {
                     "data-col": `actions`,
                     noStretch: !0,
                     children: [
-                      (0, G.jsx)(or, { children: o(`engines.table.actionsAria`) }),
-                      (0, G.jsx)(el, { hideable: f, hidden: m, dropped: _, onToggle: h }),
+                      (0, W.jsx)(lr, { children: o(`engines.table.actionsAria`) }),
+                      (0, W.jsx)(tl, { hideable: f, hidden: m, dropped: _, onToggle: h }),
                     ],
                   }),
                 ],
               }),
             }),
-            (0, G.jsxs)(pr, {
+            (0, W.jsxs)(gr, {
               children: [
                 t.map(({ id: e, item: t, copy: r }) =>
-                  (0, G.jsx)(
-                    vl,
+                  (0, W.jsx)(
+                    yl,
                     { offerId: e, copy: r, ...b(t), onInstall: n ?? a.onInstall },
                     `offer-${e}`,
                   ),
                 ),
-                e.map((e) => (0, G.jsx)(vl, { ...b(e) }, e.id)),
+                e.map((e) => (0, W.jsx)(yl, { ...b(e) }, e.id)),
               ],
             }),
           ],
         }),
       }),
-      (0, G.jsx)(Xc, { lifecycle: c }),
+      (0, W.jsx)(Zc, { lifecycle: c }),
     ],
   });
 }
-function nl({ items: e, labelledBy: t, ...n }) {
-  let { t: r, i18n: i } = z(`unrealEngine`),
-    a = Fi(),
-    o = (0, W.useRef)(null);
-  Bc(o, Ic), Vc(o, Ic, i.language);
-  let s = (e) => Yc(Ic, e);
-  return (0, G.jsxs)(G.Fragment, {
+function rl({ items: e, labelledBy: t, ...n }) {
+  let { t: r, i18n: i } = L(`unrealEngine`),
+    a = Li(),
+    o = (0, U.useRef)(null);
+  Vc(o, Lc), Hc(o, Lc, i.language);
+  let s = (e) => Xc(Lc, e);
+  return (0, W.jsxs)(W.Fragment, {
     children: [
-      (0, G.jsx)(`div`, {
+      (0, W.jsx)(`div`, {
         ref: o,
-        className: Ac.columns,
-        "data-testid": L.develop.moreToolsTable,
-        children: (0, G.jsxs)(yr, {
+        className: jc.columns,
+        "data-testid": F.develop.moreToolsTable,
+        children: (0, W.jsxs)(xr, {
           className: `${Q.fixedTable} ${Q.twoLineRows}`,
           stickyHeader: !0,
           "aria-labelledby": t,
           children: [
-            (0, G.jsx)(gr, {
-              children: (0, G.jsxs)(lr, {
+            (0, W.jsx)(yr, {
+              children: (0, W.jsxs)(fr, {
                 children: [
-                  (0, G.jsx)(vr, { ...s(`title`), children: r(`engines.table.name`) }),
-                  (0, G.jsx)(vr, { ...s(`description`), children: r(`engines.table.description`) }),
-                  (0, G.jsx)(vr, { ...s(`category`), children: r(`engines.table.category`) }),
-                  (0, G.jsx)(vr, {
+                  (0, W.jsx)(H, { ...s(`title`), children: r(`engines.table.name`) }),
+                  (0, W.jsx)(H, { ...s(`description`), children: r(`engines.table.description`) }),
+                  (0, W.jsx)(H, { ...s(`category`), children: r(`engines.table.category`) }),
+                  (0, W.jsx)(H, {
                     "data-col": `actions`,
                     noStretch: !0,
-                    children: (0, G.jsx)(or, { children: r(`engines.table.actionsAria`) }),
+                    children: (0, W.jsx)(lr, { children: r(`engines.table.actionsAria`) }),
                   }),
                 ],
               }),
             }),
-            (0, G.jsx)(pr, {
+            (0, W.jsx)(gr, {
               children: e.map((e) =>
-                (0, G.jsx)(
-                  vl,
+                (0, W.jsx)(
+                  yl,
                   { variant: `discovery`, item: e, lifecycle: a, usage: null, columns: [], ...n },
                   e.id,
                 ),
@@ -5588,34 +5589,34 @@ function nl({ items: e, labelledBy: t, ...n }) {
           ],
         }),
       }),
-      (0, G.jsx)(Xc, { lifecycle: a }),
+      (0, W.jsx)(Zc, { lifecycle: a }),
     ],
   });
 }
-function rl({ buildVersion: e, path: t }) {
-  let n = (0, G.jsx)(V, {
+function il({ buildVersion: e, path: t }) {
+  let n = (0, W.jsx)(z, {
     variant: `ui-sm`,
     color: `secondary`,
     as: `span`,
     truncate: !0,
     title: t ? void 0 : e,
-    "data-testid": L.develop.engineBuildString,
+    "data-testid": F.develop.engineBuildString,
     "data-build-version": e,
-    children: (0, G.jsx)(P, { dir: `ltr`, children: e }),
+    children: (0, W.jsx)(M, { dir: `ltr`, children: e }),
   });
   return t
-    ? (0, G.jsx)(dr, {
-        content: (0, G.jsxs)(`span`, {
-          className: kc.tooltipLines,
-          children: [(0, G.jsx)(P, { dir: `ltr`, children: e }), t],
+    ? (0, W.jsx)(mr, {
+        content: (0, W.jsxs)(`span`, {
+          className: Ac.tooltipLines,
+          children: [(0, W.jsx)(M, { dir: `ltr`, children: e }), t],
         }),
         placement: `top`,
-        className: kc.localPath,
+        className: Ac.localPath,
         children: n,
       })
     : n;
 }
-function il({
+function al({
   variant: e,
   item: t,
   copy: n,
@@ -5624,10 +5625,10 @@ function il({
   description: a,
   displayLocalPath: o,
 }) {
-  if (r) return (0, G.jsx)(Zo, { label: r, variant: `ui-sm` });
+  if (r) return (0, W.jsx)($o, { label: r, variant: `ui-sm` });
   if (e !== `installed`) return null;
   if (n)
-    return (0, G.jsx)(V, {
+    return (0, W.jsx)(z, {
       variant: `ui-sm`,
       color: `secondary`,
       as: `span`,
@@ -5635,15 +5636,15 @@ function il({
       title: n.description,
       children: n.description,
     });
-  let s = t.local ? (0, G.jsx)(P, { dir: `ltr`, children: o }) : null;
+  let s = t.local ? (0, W.jsx)(M, { dir: `ltr`, children: o }) : null;
   return i
-    ? (0, G.jsx)(rl, { buildVersion: i, path: s })
+    ? (0, W.jsx)(il, { buildVersion: i, path: s })
     : s
-      ? (0, G.jsx)(dr, {
+      ? (0, W.jsx)(mr, {
           content: s,
           placement: `top`,
-          className: kc.localPath,
-          children: (0, G.jsx)(V, {
+          className: Ac.localPath,
+          children: (0, W.jsx)(z, {
             variant: `ui-sm`,
             color: `secondary`,
             as: `span`,
@@ -5652,18 +5653,18 @@ function il({
           }),
         })
       : t.internal && t.build?.branch
-        ? (0, G.jsx)(V, {
+        ? (0, W.jsx)(z, {
             variant: `ui-sm`,
             color: `secondary`,
             as: `span`,
             truncate: !0,
             title: t.build.branch,
-            "data-testid": L.develop.engineBranchCell,
+            "data-testid": F.develop.engineBranchCell,
             "data-branch": t.build.branch,
-            children: (0, G.jsx)(P, { dir: `ltr`, children: t.build.branch }),
+            children: (0, W.jsx)(M, { dir: `ltr`, children: t.build.branch }),
           })
         : t.type !== `engine` && a
-          ? (0, G.jsx)(V, {
+          ? (0, W.jsx)(z, {
               variant: `ui-sm`,
               color: `secondary`,
               as: `span`,
@@ -5673,19 +5674,19 @@ function il({
             })
           : null;
 }
-function al({ item: e, presentation: t, failure: n, isService: r, t: i }) {
+function ol({ item: e, presentation: t, failure: n, isService: r, t: i }) {
   return r
     ? null
     : t.isInstalling
-      ? (0, G.jsxs)(`div`, {
-          className: kc.statusProgress,
+      ? (0, W.jsxs)(`div`, {
+          className: Ac.statusProgress,
           children: [
-            (0, G.jsx)(
-              Sr,
+            (0, W.jsx)(
+              wr,
               { value: t.progressPct ?? void 0, "aria-label": t.statusText },
               t.progressPhase,
             ),
-            (0, G.jsx)(V, {
+            (0, W.jsx)(z, {
               variant: `body-md`,
               color: `secondary`,
               as: `span`,
@@ -5694,16 +5695,16 @@ function al({ item: e, presentation: t, failure: n, isService: r, t: i }) {
           ],
         })
       : n
-        ? (0, G.jsxs)(V, {
+        ? (0, W.jsxs)(z, {
             variant: `body-md`,
             color: t.statusColor,
             as: `span`,
             title: n.message,
-            "data-testid": L.develop.engineCardFailure,
-            children: [t.statusText, ` `, (0, G.jsx)(or, { children: n.message })],
+            "data-testid": F.develop.engineCardFailure,
+            children: [t.statusText, ` `, (0, W.jsx)(lr, { children: n.message })],
           })
         : e.status === `update` || e.status === `resume`
-          ? (0, G.jsx)(V, {
+          ? (0, W.jsx)(z, {
               variant: `body-md`,
               color: t.statusColor,
               as: `span`,
@@ -5717,57 +5718,57 @@ function al({ item: e, presentation: t, failure: n, isService: r, t: i }) {
             })
           : null;
 }
-var ol = (e) => (t) => {
+var sl = (e) => (t) => {
   t.stopPropagation(), e();
 };
-function sl({ variant: e, actions: t, copy: n, offerId: r, lifecycle: i }) {
+function cl({ variant: e, actions: t, copy: n, offerId: r, lifecycle: i }) {
   let { item: a, trailing: o, storePicker: s, localDetails: c } = t,
     l = { variant: e, actions: t, copy: n, offerId: r };
-  return (0, G.jsxs)(G.Fragment, {
+  return (0, W.jsxs)(W.Fragment, {
     children: [
-      o.kind !== `downloadControls` && (0, G.jsx)(ll, { ...l }),
-      (0, G.jsx)(fl, { ...l }),
+      o.kind !== `downloadControls` && (0, W.jsx)(ul, { ...l }),
+      (0, W.jsx)(pl, { ...l }),
       s &&
-        (0, G.jsx)(Go, {
+        (0, W.jsx)(qo, {
           isOpen: s.isOpen,
           onClose: s.close,
           productName: a.name,
           stores: s.stores,
           onOpenStore: i.openExternal,
         }),
-      c && (0, G.jsx)(Da, { item: a, isOpen: c.isOpen, onClose: c.close }),
+      c && (0, W.jsx)(ka, { item: a, isOpen: c.isOpen, onClose: c.close }),
     ],
   });
 }
-function cl({ actions: { item: e, primary: t, failure: n }, copy: r, offerId: i }) {
+function ll({ actions: { item: e, primary: t, failure: n }, copy: r, offerId: i }) {
   let a = r !== void 0 && e.status === `not-installed`,
     o = a && !t.getsUeForLinux;
   return {
     label: o ? r.primaryLabel : t.label,
     offerLabel: o,
     variant: a ? `primary` : t.variant,
-    testId: i ? L.develop.getStartedPrimary : n ? L.develop.engineCardRetry : void 0,
+    testId: i ? F.develop.getStartedPrimary : n ? F.develop.engineCardRetry : void 0,
     hostCannotRun: t.unavailable !== void 0,
   };
 }
-function ll({ variant: e, actions: t, copy: n, offerId: r }) {
+function ul({ variant: e, actions: t, copy: n, offerId: r }) {
   let { primary: i, trailing: a } = t,
-    o = cl({ actions: t, copy: n, offerId: r }),
-    s = Yo(o.label),
-    c = (0, W.useId)();
-  return (0, G.jsx)($o, {
+    o = ll({ actions: t, copy: n, offerId: r }),
+    s = Zo(o.label),
+    c = (0, U.useId)();
+  return (0, W.jsx)(ts, {
     hint: i.hint,
-    children: (0, G.jsxs)(`span`, {
+    children: (0, W.jsxs)(`span`, {
       className: Q.actionSlot,
       "data-no-card-click": !0,
       ref: s.ref,
       title: i.hint ? void 0 : s.title,
-      ...es(i.hint, c),
+      ...ns(i.hint, c),
       children: [
-        i.hint && (0, G.jsx)(`span`, { id: c, hidden: !0, children: i.hint }),
+        i.hint && (0, W.jsx)(`span`, { id: c, hidden: !0, children: i.hint }),
         i.configureInstall
-          ? (0, G.jsx)(ul, { actions: t, look: o, offerId: r, configure: i.configureInstall })
-          : (0, G.jsx)(dl, {
+          ? (0, W.jsx)(dl, { actions: t, look: o, offerId: r, configure: i.configureInstall })
+          : (0, W.jsx)(fl, {
               actions: t,
               look: o,
               hintId: i.hint ? c : void 0,
@@ -5777,55 +5778,55 @@ function ll({ variant: e, actions: t, copy: n, offerId: r }) {
     }),
   });
 }
-function ul({ actions: { item: e, primary: t }, look: n, offerId: r, configure: i }) {
-  let { t: a } = z(`unrealEngine`);
-  return (0, G.jsx)(Le, {
+function dl({ actions: { item: e, primary: t }, look: n, offerId: r, configure: i }) {
+  let { t: a } = L(`unrealEngine`);
+  return (0, W.jsx)(ot, {
     variant: n.variant,
     size: `sm`,
-    labelTestId: r && L.develop.getStartedPrimary,
+    labelTestId: r && F.develop.getStartedPrimary,
     disabled: n.hostCannotRun,
-    onClick: ol(t.run),
+    onClick: sl(t.run),
     chevron: {
       ariaLabel: a(`card.configureInstallAria`, { name: e.name }),
       opens: `dialog`,
-      testId: r && L.develop.getStartedConfigure,
+      testId: r && F.develop.getStartedConfigure,
       disabled: n.hostCannotRun,
-      onClick: ol(i),
+      onClick: sl(i),
     },
     children: n.label,
   });
 }
-function dl({ actions: { primary: e }, look: t, hintId: n, paired: r }) {
-  let { t: i } = z(`unrealEngine`);
-  return (0, G.jsx)(H, {
+function fl({ actions: { primary: e }, look: t, hintId: n, paired: r }) {
+  let { t: i } = L(`unrealEngine`);
+  return (0, W.jsx)(B, {
     variant: t.variant,
     size: `sm`,
-    className: r ? Ac.primaryFloor : void 0,
-    ...rs(t.testId),
+    className: r ? jc.primaryFloor : void 0,
+    ...as(t.testId),
     rightIcon: e.rightIcon,
-    "aria-label": Qi(i, e.ariaLabel, t.offerLabel ? t.label : void 0),
+    "aria-label": ea(i, e.ariaLabel, t.offerLabel ? t.label : void 0),
     "aria-describedby": n,
     disabled: e.busy || t.hostCannotRun,
-    onClick: ol(e.run),
-    children: (0, G.jsx)(ns, { label: t.label, reserve: e.reserve }),
+    onClick: sl(e.run),
+    children: (0, W.jsx)(is, { label: t.label, reserve: e.reserve }),
   });
 }
-function fl({ variant: e, actions: t, copy: n, offerId: r }) {
-  let { t: i } = z(`unrealEngine`),
+function pl({ variant: e, actions: t, copy: n, offerId: r }) {
+  let { t: i } = L(`unrealEngine`),
     { item: a, trailing: o } = t;
   switch (o.kind) {
     case `menu`:
-      return (0, G.jsx)(Mc, {
+      return (0, W.jsx)(Nc, {
         items: o.items,
         onSelect: o.onSelect,
         ariaLabel: i(`card.optionsAria`, { name: a.name }),
       });
     case `downloadControls`:
-      return (0, G.jsx)(pl, { controls: o });
+      return (0, W.jsx)(ml, { controls: o });
     case `none`:
       return null;
     default:
-      return (0, G.jsx)(ml, {
+      return (0, W.jsx)(hl, {
         variant: e,
         trailing: o,
         override: o.kind === `secondary` ? n?.secondaryLabel : void 0,
@@ -5833,55 +5834,55 @@ function fl({ variant: e, actions: t, copy: n, offerId: r }) {
       });
   }
 }
-function pl({ controls: e }) {
+function ml({ controls: e }) {
   let { pause: t, cancel: n, disabled: r } = e;
-  return (0, G.jsxs)(`div`, {
-    className: kc.rowControls,
+  return (0, W.jsxs)(`div`, {
+    className: Ac.rowControls,
     children: [
-      (0, G.jsx)(`button`, {
+      (0, W.jsx)(`button`, {
         type: `button`,
-        className: kc.iconButton,
-        onClick: ol(t.run),
+        className: Ac.iconButton,
+        onClick: sl(t.run),
         disabled: r || t.disabled,
         "aria-label": t.label,
         title: t.label,
         children: t.isPaused
-          ? (0, G.jsx)(Jn, { width: 20, height: 20 })
-          : (0, G.jsx)(Nn, { width: 16, height: 16 }),
+          ? (0, W.jsx)(Zn, { width: 20, height: 20 })
+          : (0, W.jsx)(In, { width: 16, height: 16 }),
       }),
-      (0, G.jsx)(`button`, {
+      (0, W.jsx)(`button`, {
         type: `button`,
-        className: kc.iconButton,
-        onClick: ol(n.run),
+        className: Ac.iconButton,
+        onClick: sl(n.run),
         disabled: r,
         "aria-label": n.label,
         title: n.label,
-        children: (0, G.jsx)(Xn, { width: 16, height: 16 }),
+        children: (0, W.jsx)($n, { width: 16, height: 16 }),
       }),
     ],
   });
 }
-function ml({ variant: e, trailing: t, override: n, offerId: r }) {
-  let { t: i } = z(`unrealEngine`),
+function hl({ variant: e, trailing: t, override: n, offerId: r }) {
+  let { t: i } = L(`unrealEngine`),
     a = n ?? t.label,
-    o = Yo(a);
-  return (0, G.jsx)(`span`, {
+    o = Zo(a);
+  return (0, W.jsx)(`span`, {
     className: Q.actionSlot,
     ref: o.ref,
     title: o.title,
-    children: (0, G.jsx)(H, {
+    children: (0, W.jsx)(B, {
       variant: `outline`,
       size: `sm`,
-      className: e === `discovery` && !t.rightIcon ? Ac.reserveGlyph : void 0,
-      ...Gc(r, L.develop.getStartedSecondary),
+      className: e === `discovery` && !t.rightIcon ? jc.reserveGlyph : void 0,
+      ...Kc(r, F.develop.getStartedSecondary),
       rightIcon: t.rightIcon,
-      "aria-label": Qi(i, t.ariaLabel, n),
-      onClick: ol(t.run),
+      "aria-label": ea(i, t.ariaLabel, n),
+      onClick: sl(t.run),
       children: a,
     }),
   });
 }
-function hl({
+function gl({
   item: e,
   columns: t,
   usage: n,
@@ -5893,73 +5894,73 @@ function hl({
 }) {
   let c = e.build?.changelist,
     l = {
-      changelist: (0, G.jsx)(
-        U,
+      changelist: (0, W.jsx)(
+        V,
         {
-          ...Yc(Fc, `changelist`),
+          ...Xc(Ic, `changelist`),
           children: c
-            ? (0, G.jsx)(`span`, {
-                className: kc.buildValue,
-                "data-testid": L.develop.engineChangelistCell,
+            ? (0, W.jsx)(`span`, {
+                className: Ac.buildValue,
+                "data-testid": F.develop.engineChangelistCell,
                 "data-changelist": c,
                 children: o(`card.changelist`, { changelist: String(c) }),
               })
-            : Kc,
+            : qc,
         },
         `changelist`,
       ),
-      status: (0, G.jsx)(U, { ...Yc(Fc, `status`), children: r }, `status`),
-      size: (0, G.jsx)(
-        U,
+      status: (0, W.jsx)(V, { ...Xc(Ic, `status`), children: r }, `status`),
+      size: (0, W.jsx)(
+        V,
         {
-          ...Yc(Fc, `size`),
+          ...Xc(Ic, `size`),
           numeric: !0,
           className: Q.num,
-          children: !i && e.sizeBytes > 0 ? a(e.sizeBytes) : Kc,
+          children: !i && e.sizeBytes > 0 ? a(e.sizeBytes) : qc,
         },
         `size`,
       ),
-      usedInProjects: (0, G.jsx)(
-        U,
+      usedInProjects: (0, W.jsx)(
+        V,
         {
-          ...Yc(Fc, `usedInProjects`),
+          ...Xc(Ic, `usedInProjects`),
           numeric: !0,
           className: Q.num,
-          children: n === null ? Kc : _i(n, s),
+          children: n === null ? qc : yi(n, s),
         },
         `usedInProjects`,
       ),
     };
   return t.map((e) => l[e]);
 }
-function gl({ item: e, description: t, t: n }) {
-  let r = ut(e);
+function _l({ item: e, description: t, t: n }) {
+  let r = u(e);
   return [
-    (0, G.jsx)(
-      U,
+    (0, W.jsx)(
+      V,
       {
-        ...Yc(Ic, `description`),
-        children: t ? (0, G.jsx)(`span`, { className: Q.desc, title: t, children: t }) : Kc,
+        ...Xc(Lc, `description`),
+        children: t ? (0, W.jsx)(`span`, { className: Q.desc, title: t, children: t }) : qc,
       },
       `description`,
     ),
-    (0, G.jsx)(
-      U,
+    (0, W.jsx)(
+      V,
       {
-        ...Yc(Ic, `category`),
+        ...Xc(Lc, `category`),
         children: r
-          ? (0, G.jsx)(`span`, {
-              className: kc.buildValue,
+          ? (0, W.jsx)(`span`, {
+              className: Ac.buildValue,
               title: n(`engines.categories.${r}`),
               children: n(`engines.categories.${r}`),
             })
-          : Kc,
+          : qc,
       },
       `category`,
     ),
   ];
 }
-function _l({
+function vl({
   variant: e,
   item: t,
   copy: n,
@@ -5968,14 +5969,14 @@ function _l({
   buildVersion: a,
   description: o,
 }) {
-  let s = Wr(t.local?.path ?? ``),
+  let s = Kr(t.local?.path ?? ``),
     c = (t.prerelease && !t.previewName) || t.internal,
-    l = (0, G.jsxs)(`span`, {
-      className: kc.nameWithTag,
+    l = (0, W.jsxs)(`span`, {
+      className: Ac.nameWithTag,
       children: [
-        (0, G.jsx)(cs, {
+        (0, W.jsx)(us, {
           update: r,
-          children: (0, G.jsx)(V, {
+          children: (0, W.jsx)(z, {
             variant: `ui-md`,
             color: `primary`,
             as: `span`,
@@ -5984,11 +5985,11 @@ function _l({
             children: n?.name ?? t.name,
           }),
         }),
-        c && (0, G.jsx)(Ko, { kind: t.kind, internal: t.internal }),
-        t.local && (0, G.jsx)(Ta, { size: `sm` }),
+        c && (0, W.jsx)(Jo, { kind: t.kind, internal: t.internal }),
+        t.local && (0, W.jsx)(Da, { size: `sm` }),
       ],
     }),
-    u = il({
+    u = al({
       variant: e,
       item: t,
       copy: n,
@@ -5998,15 +5999,15 @@ function _l({
       displayLocalPath: s,
     }),
     d = t.logoUrl;
-  return (0, G.jsxs)(`div`, {
+  return (0, W.jsxs)(`div`, {
     className: Q.titleCell,
     children: [
-      (0, G.jsx)(`span`, {
+      (0, W.jsx)(`span`, {
         className: d ? Q.thumb : `${Q.thumb} ${Q.thumbChip}`,
         "aria-hidden": `true`,
         children: d
-          ? (0, G.jsx)(`img`, { className: Q.thumbImg, src: d, alt: ``, draggable: !1 })
-          : (0, G.jsx)(V, {
+          ? (0, W.jsx)(`img`, { className: Q.thumbImg, src: d, alt: ``, draggable: !1 })
+          : (0, W.jsx)(z, {
               variant: `body-sm`,
               color: `disabled`,
               as: `span`,
@@ -6014,11 +6015,11 @@ function _l({
               children: t.short,
             }),
       }),
-      u ? (0, G.jsxs)(`div`, { className: Q.textCaption, children: [l, u] }) : l,
+      u ? (0, W.jsxs)(`div`, { className: Q.textCaption, children: [l, u] }) : l,
     ],
   });
 }
-function vl({
+function yl({
   variant: e,
   item: t,
   copy: n,
@@ -6034,9 +6035,9 @@ function vl({
   onOpenStoreProduct: f,
   ...p
 }) {
-  let { t: m, i18n: h } = z(`unrealEngine`),
-    g = Cr(),
-    _ = xa({
+  let { t: m, i18n: h } = L(`unrealEngine`),
+    g = Tr(),
+    _ = Ca({
       item: t,
       lifecycle: i,
       onOpen: c,
@@ -6052,17 +6053,17 @@ function vl({
       t.closest(`button`) || t.closest(`[data-no-card-click]`) || C();
     },
     E = n?.description ?? (v.descriptionKey ? m(v.descriptionKey) : ``);
-  return (0, G.jsxs)(lr, {
+  return (0, W.jsxs)(fr, {
     ...p,
-    ...Gc(r, L.develop.getStartedRow),
+    ...Kc(r, F.develop.getStartedRow),
     "data-offer": r,
     "data-item-id": v.id,
     className: Q.clickableRow,
     onClick: T,
     children: [
-      (0, G.jsx)(U, {
+      (0, W.jsx)(V, {
         "data-col": `title`,
-        children: (0, G.jsx)(_l, {
+        children: (0, W.jsx)(vl, {
           variant: e,
           item: v,
           copy: n,
@@ -6073,24 +6074,24 @@ function vl({
         }),
       }),
       e === `installed`
-        ? hl({
+        ? gl({
             item: v,
             columns: o,
             usage: a,
-            status: al({ item: v, presentation: y, failure: S, isService: w, t: m }),
+            status: ol({ item: v, presentation: y, failure: S, isService: w, t: m }),
             isService: w,
             fmtBytes: g,
             t: m,
             language: h.language,
           })
-        : gl({ item: v, description: E, t: m }),
-      (0, G.jsx)(jc, {
-        children: (0, G.jsx)(sl, { variant: e, actions: _, copy: n, offerId: r, lifecycle: i }),
+        : _l({ item: v, description: E, t: m }),
+      (0, W.jsx)(Mc, {
+        children: (0, W.jsx)(cl, { variant: e, actions: _, copy: n, offerId: r, lifecycle: i }),
       }),
     ],
   });
 }
-var yl = {
+var bl = {
     cardWrapper: `_0WJSnBIS`,
     card: `d-jFTBux`,
     content: `WXa5buPJ`,
@@ -6098,7 +6099,7 @@ var yl = {
     desc: `Wm2EW1eB`,
     actionRow: `Y7d33Dfa`,
   },
-  bl = {
+  xl = {
     layers: `sfWZmebn`,
     bleedFade: `XoXCQOPw`,
     bleed: `BGYUjihe`,
@@ -6107,35 +6108,35 @@ var yl = {
     frame: `r--NPPex`,
     cover: `gexmdTpm`,
   },
-  xl = 1500,
-  Sl = 62,
-  Cl = 33;
-function wl(e, t, n) {
+  Sl = 1500,
+  Cl = 62,
+  wl = 33;
+function Tl(e, t, n) {
   let { naturalWidth: r, naturalHeight: i } = t;
   if (!t.complete || r === 0 || i === 0) return;
-  let a = Math.max(Sl / r, Cl / i),
+  let a = Math.max(Cl / r, wl / i),
     o = r * a,
     s = i * a;
-  (e.globalAlpha = n), e.drawImage(t, (Sl - o) / 2, (Cl - s) / 2, o, s), (e.globalAlpha = 1);
+  (e.globalAlpha = n), e.drawImage(t, (Cl - o) / 2, (wl - s) / 2, o, s), (e.globalAlpha = 1);
 }
-var Tl = { shown: -1, held: -1 },
-  El = (e) => (t) => (t.shown === e ? t : { shown: e, held: t.shown });
-function Dl({ posterUrl: e, frameUrls: t, playing: n }) {
-  let r = (0, W.useRef)(null),
-    i = (0, W.useRef)(null),
-    a = (0, W.useRef)([]),
-    [o, s] = (0, W.useState)(!1),
-    [c, l] = (0, W.useState)(!1),
-    [{ shown: u, held: d }, f] = (0, W.useState)(Tl),
+var El = { shown: -1, held: -1 },
+  Dl = (e) => (t) => (t.shown === e ? t : { shown: e, held: t.shown });
+function Ol({ posterUrl: e, frameUrls: t, playing: n }) {
+  let r = (0, U.useRef)(null),
+    i = (0, U.useRef)(null),
+    a = (0, U.useRef)([]),
+    [o, s] = (0, U.useState)(!1),
+    [c, l] = (0, U.useState)(!1),
+    [{ shown: u, held: d }, f] = (0, U.useState)(El),
     p = n ? u : -1,
-    m = (0, W.useRef)(-1),
-    h = (0, W.useRef)(-1);
-  (0, W.useLayoutEffect)(() => {
+    m = (0, U.useRef)(-1),
+    h = (0, U.useRef)(-1);
+  (0, U.useLayoutEffect)(() => {
     h.current = p;
   }, [p]),
     n && !o && s(!0);
-  let g = (0, W.useCallback)((e) => (e < 0 ? i.current : a.current[e]), []);
-  (0, W.useEffect)(() => {
+  let g = (0, U.useCallback)((e) => (e < 0 ? i.current : a.current[e]), []);
+  (0, U.useEffect)(() => {
     let e = r.current?.getContext(`2d`),
       t = g(p);
     if (!e || !t) return;
@@ -6144,13 +6145,13 @@ function Dl({ posterUrl: e, frameUrls: t, playing: n }) {
       a = performance.now(),
       o = (r) => {
         let s = Math.min(1, (r - a) / 400);
-        n && n !== t && wl(e, n, 1),
-          wl(e, t, n && n !== t ? s : 1),
+        n && n !== t && Tl(e, n, 1),
+          Tl(e, t, n && n !== t ? s : 1),
           s < 1 ? (i = requestAnimationFrame(o)) : (m.current = p);
       };
     return (i = requestAnimationFrame(o)), () => cancelAnimationFrame(i);
   }, [p, g]),
-    (0, W.useEffect)(() => {
+    (0, U.useEffect)(() => {
       let e = a.current[0];
       if (!o || c || !e) return;
       let t = !1;
@@ -6165,41 +6166,41 @@ function Dl({ posterUrl: e, frameUrls: t, playing: n }) {
         }
       );
     }, [o, c]),
-    (0, W.useEffect)(() => {
+    (0, U.useEffect)(() => {
       if (!n || !c || t.length === 0) return;
-      f(El(0));
+      f(Dl(0));
       let e = setInterval(() => {
-        f((e) => El((e.shown + 1) % t.length)(e));
-      }, xl);
+        f((e) => Dl((e.shown + 1) % t.length)(e));
+      }, Sl);
       return () => clearInterval(e);
     }, [n, t.length, c]),
-    (0, W.useEffect)(() => {
+    (0, U.useEffect)(() => {
       if (d < 0) return;
       let e = setTimeout(() => f((e) => ({ ...e, held: -1 })), 400);
       return () => clearTimeout(e);
     }, [d]);
   let _ = !n && u < 0 && d < 0,
-    v = (0, W.useCallback)(() => {
+    v = (0, U.useCallback)(() => {
       let e = r.current?.getContext(`2d`),
         t = i.current;
-      e && t && p === -1 && (wl(e, t, 1), (m.current = -1));
+      e && t && p === -1 && (Tl(e, t, 1), (m.current = -1));
     }, [p]);
-  return (0, G.jsxs)(`div`, {
-    className: bl.layers,
+  return (0, W.jsxs)(`div`, {
+    className: xl.layers,
     "aria-hidden": `true`,
     "data-playing": n || void 0,
     "data-resting": _ || void 0,
     children: [
-      (0, G.jsx)(`div`, {
-        className: bl.bleedFade,
-        children: (0, G.jsx)(`canvas`, { ref: r, className: bl.bleed, width: Sl, height: Cl }),
+      (0, W.jsx)(`div`, {
+        className: xl.bleedFade,
+        children: (0, W.jsx)(`canvas`, { ref: r, className: xl.bleed, width: Cl, height: wl }),
       }),
-      (0, G.jsxs)(`div`, {
-        className: bl.thumb,
+      (0, W.jsxs)(`div`, {
+        className: xl.thumb,
         children: [
-          (0, G.jsx)(`img`, {
+          (0, W.jsx)(`img`, {
             ref: i,
-            className: bl.media,
+            className: xl.media,
             src: e,
             alt: ``,
             draggable: !1,
@@ -6207,13 +6208,13 @@ function Dl({ posterUrl: e, frameUrls: t, playing: n }) {
           }),
           o &&
             t.map((e, t) =>
-              (0, G.jsx)(
+              (0, W.jsx)(
                 `img`,
                 {
                   ref: (e) => {
                     a.current[t] = e;
                   },
-                  className: `${bl.media} ${bl.frame}`,
+                  className: `${xl.media} ${xl.frame}`,
                   "data-visible": t === u || void 0,
                   "data-held": t === d || void 0,
                   "data-frame": t,
@@ -6223,21 +6224,21 @@ function Dl({ posterUrl: e, frameUrls: t, playing: n }) {
                   decoding: `async`,
                   onLoad: (e) => {
                     let n = r.current?.getContext(`2d`);
-                    n && t === h.current && (wl(n, e.currentTarget, 1), (m.current = t));
+                    n && t === h.current && (Tl(n, e.currentTarget, 1), (m.current = t));
                   },
                 },
                 e,
               ),
             ),
           o &&
-            (0, G.jsx)(`img`, {
-              className: `${bl.media} ${bl.cover}`,
+            (0, W.jsx)(`img`, {
+              className: `${xl.media} ${xl.cover}`,
               "data-cover": !0,
               src: e,
               alt: ``,
               draggable: !1,
               onTransitionEnd: () => {
-                n || f(Tl);
+                n || f(El);
               },
             }),
         ],
@@ -6245,7 +6246,7 @@ function Dl({ posterUrl: e, frameUrls: t, playing: n }) {
     ],
   });
 }
-function Ol({
+function kl({
   item: e,
   onOpen: t,
   onInstall: n,
@@ -6254,8 +6255,8 @@ function Ol({
   onOpenStoreProduct: a,
   ...o
 }) {
-  let s = Fi(),
-    c = xa({
+  let s = Li(),
+    c = Ca({
       item: e,
       lifecycle: s,
       onOpen: t,
@@ -6266,13 +6267,13 @@ function Ol({
     }),
     l = c.item.status === `not-installed`,
     u = l && !c.primary.getsUeForLinux;
-  return (0, G.jsxs)(G.Fragment, {
+  return (0, W.jsxs)(W.Fragment, {
     children: [
-      (0, G.jsx)(kl, {
+      (0, W.jsx)(Al, {
         ...o,
         activateLabel: o.secondaryLabel,
         onActivate: c.activate,
-        children: (0, G.jsx)(is, {
+        children: (0, W.jsx)(os, {
           actions: c,
           size: `md`,
           primaryLabel: u ? o.primaryLabel : void 0,
@@ -6280,14 +6281,14 @@ function Ol({
           primaryVariant: l ? `primary` : void 0,
           secondaryLabel: o.secondaryLabel,
           testIds: {
-            primary: L.develop.getStartedPrimary,
-            configure: L.develop.getStartedConfigure,
-            secondary: L.develop.getStartedSecondary,
+            primary: F.develop.getStartedPrimary,
+            configure: F.develop.getStartedConfigure,
+            secondary: F.develop.getStartedSecondary,
           },
         }),
       }),
       s.uninstallTarget &&
-        (0, G.jsx)(Ca, {
+        (0, W.jsx)(Ta, {
           version: s.uninstallTarget.version,
           dependentCount: 0,
           onConfirm: s.confirmUninstall,
@@ -6296,7 +6297,7 @@ function Ol({
     ],
   });
 }
-function kl({
+function Al({
   offerId: e,
   name: t,
   media: n,
@@ -6307,20 +6308,20 @@ function kl({
   onActivate: s,
   children: c,
 }) {
-  let l = Fe(),
-    u = (0, W.useId)(),
-    d = (0, W.useId)(),
-    [f, p] = (0, W.useState)(!1),
-    [m, h] = (0, W.useState)(!1),
+  let l = Le(),
+    u = (0, U.useId)(),
+    d = (0, U.useId)(),
+    [f, p] = (0, U.useState)(!1),
+    [m, h] = (0, U.useState)(!1),
     g = (f || m) && !l;
-  return (0, G.jsx)(`div`, {
-    className: a ? `${yl.cardWrapper} ${a}` : yl.cardWrapper,
-    children: (0, G.jsxs)(`div`, {
-      className: yl.card,
+  return (0, W.jsx)(`div`, {
+    className: a ? `${bl.cardWrapper} ${a}` : bl.cardWrapper,
+    children: (0, W.jsxs)(`div`, {
+      className: bl.card,
       role: `button`,
       tabIndex: 0,
       "aria-label": t,
-      "data-testid": L.develop.getStartedCard,
+      "data-testid": F.develop.getStartedCard,
       "data-offer": e,
       "aria-describedby": `${u} ${d}`,
       onClick: (e) => {
@@ -6341,20 +6342,20 @@ function kl({
         e.currentTarget.contains(e.relatedTarget) || h(!1);
       },
       children: [
-        (0, G.jsx)(Dl, { posterUrl: n.posterUrl, frameUrls: n.frameUrls, playing: g }),
-        (0, G.jsxs)(`div`, {
-          className: yl.content,
+        (0, W.jsx)(Ol, { posterUrl: n.posterUrl, frameUrls: n.frameUrls, playing: g }),
+        (0, W.jsxs)(`div`, {
+          className: bl.content,
           children: [
-            (0, G.jsx)(`img`, { className: yl.logo, src: r, alt: t, draggable: !1 }),
-            (0, G.jsx)(V, {
+            (0, W.jsx)(`img`, { className: bl.logo, src: r, alt: t, draggable: !1 }),
+            (0, W.jsx)(z, {
               id: u,
               variant: `paragraph-sm`,
               color: `secondary`,
               as: `p`,
-              className: yl.desc,
+              className: bl.desc,
               children: i,
             }),
-            (0, G.jsx)(or, { id: d, children: o }),
+            (0, W.jsx)(lr, { id: d, children: o }),
             c,
           ],
         }),
@@ -6362,42 +6363,42 @@ function kl({
     }),
   });
 }
-var Al = { grid: `UnKA5I2F`, sideBySide: `f7q18Er2`, slotUefn: `_4iXcP6YJ`, slotUe: `CPA4Tk2P` };
-function jl({ offers: e, sideBySide: t, uefnSlot: n = e.some((e) => e.id === `uefn`), ...r }) {
-  return (0, G.jsx)(`div`, {
-    "data-testid": L.develop.getStarted,
-    children: (0, G.jsx)(`div`, {
-      className: `${Al.grid} ${t ? Al.sideBySide : ``}`,
+var jl = { grid: `UnKA5I2F`, sideBySide: `f7q18Er2`, slotUefn: `_4iXcP6YJ`, slotUe: `CPA4Tk2P` };
+function Ml({ offers: e, sideBySide: t, uefnSlot: n = e.some((e) => e.id === `uefn`), ...r }) {
+  return (0, W.jsx)(`div`, {
+    "data-testid": F.develop.getStarted,
+    children: (0, W.jsx)(`div`, {
+      className: `${jl.grid} ${t ? jl.sideBySide : ``}`,
       "data-layout": t ? `row` : `stack`,
       children: e.map(({ id: e, item: t, copy: i }) => {
         let a = {
           ...i,
           offerId: e,
-          media: _[e],
-          logoUrl: Ze[e],
-          primaryLeftIcon: e === `ue` ? (0, G.jsx)(Hn, { width: 16, height: 16 }) : void 0,
-          className: e === `uefn` ? Al.slotUefn : n ? Al.slotUe : void 0,
+          media: le[e],
+          logoUrl: ue[e],
+          primaryLeftIcon: e === `ue` ? (0, W.jsx)(Gn, { width: 16, height: 16 }) : void 0,
+          className: e === `uefn` ? jl.slotUefn : n ? jl.slotUe : void 0,
         };
-        return (0, G.jsx)(Ol, { ...a, ...r, item: t }, e);
+        return (0, W.jsx)(kl, { ...a, ...r, item: t }, e);
       }),
     }),
   });
 }
-function Ml(e) {
-  let t = l(),
-    n = o();
-  ne(`surface:develop:ready:installed`, n);
-  let r = s(`develop-engines`, t && n);
-  return ge(`develop`, r), r ? (0, G.jsx)(Nl, { ...e }) : (0, G.jsx)(T, {});
+function Nl(e) {
+  let t = E(),
+    n = ae();
+  c(`surface:develop:ready:installed`, n);
+  let r = ze(`develop-engines`, t && n);
+  return Se(`develop`, r), r ? (0, W.jsx)(Pl, { ...e }) : (0, W.jsx)(f, {});
 }
-function Nl({ onOpenItem: e, onOpenStoreProduct: t }) {
-  let { t: n } = z(`unrealEngine`),
-    r = Cr(),
-    i = he();
-  Ni();
-  let a = As({ surface: `tools_grid`, onOpenDetails: e, onOpenStoreProduct: t }),
+function Pl({ onOpenItem: e, onOpenStoreProduct: t }) {
+  let { t: n } = L(`unrealEngine`),
+    r = Tr(),
+    i = re();
+  Fi();
+  let a = Ms({ surface: `tools_grid`, onOpenDetails: e, onOpenStoreProduct: t }),
     o = (e, t) => a.startInstall(e, t, `get_started`),
-    s = Sc({ onOpenDetails: e }),
+    s = Cc({ onOpenDetails: e }),
     c = i.items,
     {
       installedPending: l,
@@ -6406,51 +6407,51 @@ function Nl({ onOpenItem: e, onOpenStoreProduct: t }) {
       uefnOffered: f,
       availableTools: p,
       top: m,
-    } = yc(i),
+    } = bc(i),
     h = i.viewMode === `list`,
     g =
       !u && i.installedCount > 0 && i.totalInstalledBytes > 0
-        ? (0, G.jsx)(`span`, {
+        ? (0, W.jsx)(`span`, {
             className: Z.installedFootprint,
             children: n(`engines.footprint`, { size: r(i.totalInstalledBytes) }),
           })
         : void 0,
-    _ = (0, W.useId)(),
-    v = (0, W.useId)(),
+    _ = (0, U.useId)(),
+    v = (0, U.useId)(),
     y = [...p, ...i.discoveryServices],
     b = (e) => {},
-    x = (0, W.useRef)(null),
-    { containerWidth: S } = ve(x),
-    C = ls(S),
+    x = (0, U.useRef)(null),
+    { containerWidth: S } = Ee(x),
+    C = ds(S),
     w =
       d.length > 0 &&
-      (0, G.jsx)(jl, {
+      (0, W.jsx)(Ml, {
         offers: d,
         uefnSlot: f,
-        sideBySide: O(C),
+        sideBySide: Te(C),
         onOpen: e,
         onInstall: o,
         onLaunch: b,
         onOpenModules: s.openModules,
         onOpenStoreProduct: t,
       }),
-    T = (0, W.useRef)(null);
-  li(T, `develop:engines`, { ready: S > 0 });
+    T = (0, U.useRef)(null);
+  di(T, `develop:engines`, { ready: S > 0 });
   let E = (n, r) =>
     r.length > 0
-      ? (0, G.jsxs)(`section`, {
+      ? (0, W.jsxs)(`section`, {
           className: Z.section,
           children: [
-            (0, G.jsx)(`div`, {
+            (0, W.jsx)(`div`, {
               className: Z.installedHeading,
-              children: (0, G.jsx)(sc, { className: Z.installedHeadingTitle, children: n }),
+              children: (0, W.jsx)(cc, { className: Z.installedHeadingTitle, children: n }),
             }),
-            (0, G.jsx)(`div`, {
+            (0, W.jsx)(`div`, {
               className: Z.grid,
               style: { gridTemplateColumns: `repeat(${C}, minmax(0, 1fr))`, gap: `16px` },
               children: r.map((n) =>
-                (0, G.jsx)(
-                  us,
+                (0, W.jsx)(
+                  fs,
                   {
                     item: n,
                     onOpen: e,
@@ -6466,24 +6467,24 @@ function Nl({ onOpenItem: e, onOpenStoreProduct: t }) {
           ],
         })
       : null;
-  return (0, G.jsxs)(`div`, {
+  return (0, W.jsxs)(`div`, {
     className: Z.surface,
     children: [
-      (0, G.jsx)(`div`, {
+      (0, W.jsx)(`div`, {
         ref: T,
         className: Z.scrollArea,
-        "data-testid": L.develop.enginesScroll,
-        children: (0, G.jsx)(`div`, {
+        "data-testid": F.develop.enginesScroll,
+        children: (0, W.jsx)(`div`, {
           ref: x,
           className: Z.gridArea,
           children: h
-            ? (0, G.jsxs)(G.Fragment, {
+            ? (0, W.jsxs)(W.Fragment, {
                 children: [
                   u
                     ? m === `cards`
-                      ? (0, G.jsx)(`section`, {
+                      ? (0, W.jsx)(`section`, {
                           className: Z.section,
-                          children: (0, G.jsx)(tl, {
+                          children: (0, W.jsx)(nl, {
                             items: [],
                             leadOffers: d,
                             onOpen: e,
@@ -6496,22 +6497,22 @@ function Nl({ onOpenItem: e, onOpenStoreProduct: t }) {
                           }),
                         })
                       : m === `noMatches` &&
-                        (0, G.jsx)(`section`, {
+                        (0, W.jsx)(`section`, {
                           className: Z.section,
-                          children: (0, G.jsx)(`p`, {
+                          children: (0, W.jsx)(`p`, {
                             className: Z.empty,
                             children: n(`engines.empty`),
                           }),
                         })
                     : l
                       ? null
-                      : (0, G.jsxs)(`section`, {
+                      : (0, W.jsxs)(`section`, {
                           className: Z.section,
                           children: [
-                            (0, G.jsxs)(`div`, {
+                            (0, W.jsxs)(`div`, {
                               className: Z.installedHeading,
                               children: [
-                                (0, G.jsx)(sc, {
+                                (0, W.jsx)(cc, {
                                   id: _,
                                   className: Z.installedHeadingTitle,
                                   children: n(`engines.sectionInstalled`),
@@ -6520,11 +6521,11 @@ function Nl({ onOpenItem: e, onOpenStoreProduct: t }) {
                               ],
                             }),
                             c.length === 0
-                              ? (0, G.jsx)(`p`, {
+                              ? (0, W.jsx)(`p`, {
                                   className: Z.empty,
                                   children: n(`engines.empty`),
                                 })
-                              : (0, G.jsx)(tl, {
+                              : (0, W.jsx)(nl, {
                                   items: c,
                                   onOpen: e,
                                   onInstall: a.startInstall,
@@ -6536,18 +6537,18 @@ function Nl({ onOpenItem: e, onOpenStoreProduct: t }) {
                           ],
                         }),
                   y.length > 0 &&
-                    (0, G.jsxs)(`section`, {
+                    (0, W.jsxs)(`section`, {
                       className: Z.section,
                       children: [
-                        (0, G.jsx)(`div`, {
+                        (0, W.jsx)(`div`, {
                           className: Z.installedHeading,
-                          children: (0, G.jsx)(sc, {
+                          children: (0, W.jsx)(cc, {
                             id: v,
                             className: Z.installedHeadingTitle,
                             children: n(`engines.sectionToolsAndServices`),
                           }),
                         }),
-                        (0, G.jsx)(nl, {
+                        (0, W.jsx)(rl, {
                           items: y,
                           onOpen: e,
                           onInstall: a.startInstall,
@@ -6560,28 +6561,28 @@ function Nl({ onOpenItem: e, onOpenStoreProduct: t }) {
                     }),
                 ],
               })
-            : (0, G.jsxs)(G.Fragment, {
+            : (0, W.jsxs)(W.Fragment, {
                 children: [
                   u
                     ? m === `cards`
-                      ? (0, G.jsx)(`section`, { className: Z.section, children: w })
+                      ? (0, W.jsx)(`section`, { className: Z.section, children: w })
                       : m === `noMatches` &&
-                        (0, G.jsx)(`section`, {
+                        (0, W.jsx)(`section`, {
                           className: Z.section,
-                          children: (0, G.jsx)(`p`, {
+                          children: (0, W.jsx)(`p`, {
                             className: Z.empty,
                             children: n(`engines.empty`),
                           }),
                         })
                     : l
                       ? null
-                      : (0, G.jsxs)(`section`, {
+                      : (0, W.jsxs)(`section`, {
                           className: Z.section,
                           children: [
-                            (0, G.jsxs)(`div`, {
+                            (0, W.jsxs)(`div`, {
                               className: Z.installedHeading,
                               children: [
-                                (0, G.jsx)(sc, {
+                                (0, W.jsx)(cc, {
                                   className: Z.installedHeadingTitle,
                                   children: n(`engines.sectionInstalled`),
                                 }),
@@ -6589,19 +6590,19 @@ function Nl({ onOpenItem: e, onOpenStoreProduct: t }) {
                               ],
                             }),
                             c.length === 0
-                              ? (0, G.jsx)(`p`, {
+                              ? (0, W.jsx)(`p`, {
                                   className: Z.empty,
                                   children: n(`engines.empty`),
                                 })
-                              : (0, G.jsx)(`div`, {
+                              : (0, W.jsx)(`div`, {
                                   className: Z.grid,
                                   style: {
                                     gridTemplateColumns: `repeat(${C}, minmax(0, 1fr))`,
                                     gap: `16px`,
                                   },
                                   children: c.map((n) =>
-                                    (0, G.jsx)(
-                                      us,
+                                    (0, W.jsx)(
+                                      fs,
                                       {
                                         item: n,
                                         onOpen: e,
@@ -6624,7 +6625,7 @@ function Nl({ onOpenItem: e, onOpenStoreProduct: t }) {
       }),
       a.dialogs,
       s.dialogs,
-      (0, G.jsx)(Oc, {
+      (0, W.jsx)(kc, {
         isOpen: i.isFilterPanelOpen,
         onClose: () => i.setFilterPanelOpen(!1),
         filters: i.filters,
@@ -6636,7 +6637,7 @@ function Nl({ onOpenItem: e, onOpenStoreProduct: t }) {
     ],
   });
 }
-var Pl = `/assets/fab-key-art.webp`,
+var Fl = `/assets/fab-key-art.webp`,
   $ = {
     surface: `iL9t4RH7`,
     scrollArea: `CLXQFMhO ZTxQNQTI MElDGyMm BDLuQZWJ`,
@@ -6654,70 +6655,70 @@ var Pl = `/assets/fab-key-art.webp`,
     glowAnchor: `_5SrjG-iB`,
     glow: `FWs2L2o4`,
   },
-  Fl = `https://www.fab.com/sellers/Epic%20Games`;
-function Il({ onOpenExternal: e }) {
-  let { t } = z(`unrealEngine`),
+  Il = `https://www.fab.com/sellers/Epic%20Games`;
+function Ll({ onOpenExternal: e }) {
+  let { t } = L(`unrealEngine`),
     n = t(`learn.samples.action`),
-    r = () => e(Fl);
-  return (0, G.jsx)(`div`, {
+    r = () => e(Il);
+  return (0, W.jsx)(`div`, {
     className: $.surface,
-    children: (0, G.jsx)(`div`, {
+    children: (0, W.jsx)(`div`, {
       className: $.scrollArea,
-      "data-testid": L.develop.learnScroll,
-      children: (0, G.jsx)(`div`, {
+      "data-testid": F.develop.learnScroll,
+      children: (0, W.jsx)(`div`, {
         className: $.content,
-        children: (0, G.jsxs)(`section`, {
+        children: (0, W.jsxs)(`section`, {
           className: $.samples,
           "aria-labelledby": `learn-samples-heading`,
-          "data-testid": L.develop.learnSamplesCard,
+          "data-testid": F.develop.learnSamplesCard,
           children: [
-            (0, G.jsxs)(`div`, {
+            (0, W.jsxs)(`div`, {
               className: $.text,
               children: [
-                (0, G.jsxs)(`div`, {
+                (0, W.jsxs)(`div`, {
                   className: $.copy,
                   children: [
-                    (0, G.jsx)(`p`, { className: $.eyebrow, children: t(`learn.samples.eyebrow`) }),
-                    (0, G.jsx)(`h2`, {
+                    (0, W.jsx)(`p`, { className: $.eyebrow, children: t(`learn.samples.eyebrow`) }),
+                    (0, W.jsx)(`h2`, {
                       id: `learn-samples-heading`,
                       className: $.title,
                       children: t(`learn.samples.heading`),
                     }),
-                    (0, G.jsx)(`p`, {
+                    (0, W.jsx)(`p`, {
                       className: $.description,
                       children: t(`learn.samples.description`),
                     }),
                   ],
                 }),
-                (0, G.jsx)(H, {
+                (0, W.jsx)(B, {
                   variant: `primary`,
                   size: `md`,
                   onClick: r,
-                  rightIcon: (0, G.jsx)(Fn, { width: 16, height: 16, "aria-hidden": !0 }),
+                  rightIcon: (0, W.jsx)(Rn, { width: 16, height: 16, "aria-hidden": !0 }),
                   "aria-label": t(`learn.externalAria`, { name: n }),
-                  "data-testid": L.develop.learnFindSamples,
+                  "data-testid": F.develop.learnFindSamples,
                   children: n,
                 }),
               ],
             }),
-            (0, G.jsxs)(`button`, {
+            (0, W.jsxs)(`button`, {
               type: `button`,
               className: $.art,
               onClick: r,
               tabIndex: -1,
               "aria-hidden": `true`,
-              "data-testid": L.develop.learnArtLink,
+              "data-testid": F.develop.learnArtLink,
               children: [
-                (0, G.jsx)(`span`, {
+                (0, W.jsx)(`span`, {
                   className: $.glowBox,
-                  children: (0, G.jsx)(`span`, {
+                  children: (0, W.jsx)(`span`, {
                     className: $.glowAnchor,
-                    children: (0, G.jsx)(`img`, { className: $.glow, src: Pl, alt: `` }),
+                    children: (0, W.jsx)(`img`, { className: $.glow, src: Fl, alt: `` }),
                   }),
                 }),
-                (0, G.jsx)(`span`, {
+                (0, W.jsx)(`span`, {
                   className: $.frame,
-                  children: (0, G.jsx)(`img`, { className: $.image, src: Pl, alt: `` }),
+                  children: (0, W.jsx)(`img`, { className: $.image, src: Fl, alt: `` }),
                 }),
               ],
             }),
@@ -6727,13 +6728,13 @@ function Il({ onOpenExternal: e }) {
     }),
   });
 }
-function Ll(e) {
+function Rl(e) {
   return e.tags.filter((e) => e.categoryId !== null);
 }
-function Rl(e) {
+function zl(e) {
   return e.tags.filter((e) => e.categoryId === null);
 }
-function zl(e) {
+function Bl(e) {
   if (!e.originUrl || !e.url) return null;
   try {
     return new URL(e.url, e.originUrl).toString();
@@ -6741,24 +6742,24 @@ function zl(e) {
     return null;
   }
 }
-var Bl = `auto_image`;
-function Vl(e, t = 1200) {
+var Vl = `auto_image`;
+function Hl(e, t = 1200) {
   let n;
   try {
     n = new URL(e);
   } catch {
     return e;
   }
-  if (n.pathname.includes(Bl)) return e;
+  if (n.pathname.includes(Vl)) return e;
   let r = n.pathname.split(`/`).filter(Boolean),
     i = r.pop();
   return !i || r.length === 0
     ? e
-    : ((n.pathname = [...r, `resize=width:${t}`, `quality=value:90`, Bl, i].join(`/`)),
+    : ((n.pathname = [...r, `resize=width:${t}`, `quality=value:90`, Vl, i].join(`/`)),
       n.searchParams.set(`width`, String(t)),
       n.toString());
 }
-var Hl = {
+var Ul = {
     blog: `news`,
     events: `event`,
     community: `community`,
@@ -6768,7 +6769,7 @@ var Hl = {
     interviews: `interview`,
     spotlights: `spotlight`,
   },
-  Ul = {
+  Wl = {
     architecture: `architecture`,
     "automotive-transportation": `automotiveTransportation`,
     animation: `animation`,
@@ -6778,36 +6779,36 @@ var Hl = {
     simulation: `simulation`,
     "more-uses": `moreUses`,
   };
-function Wl(e) {
+function Gl(e) {
   return e.length >= 4 ? (e[0] ?? null) : null;
 }
-function Gl(e) {
+function Kl(e) {
   let t = 0;
   for (let n = 0; n < e.length; n++) t = (t * 31 + e.charCodeAt(n)) % 1e5;
   return t % 6;
 }
-function Kl(e) {
-  let t = new Map(Ll(e).map((e) => [e.categoryId ?? ``, e.label])),
+function ql(e) {
+  let t = new Map(Rl(e).map((e) => [e.categoryId ?? ``, e.label])),
     n = [],
     r = [];
   for (let i of e.categories) {
-    let e = Hl[i];
+    let e = Ul[i];
     e ? n.includes(e) || n.push(e) : r.push(t.get(i) ?? i);
   }
   return { categories: n, unmapped: r };
 }
-function ql(e) {
+function Jl(e) {
   let t = [],
     n = [];
-  for (let r of Rl(e)) {
-    let e = Ul[r.tagId];
+  for (let r of zl(e)) {
+    let e = Wl[r.tagId];
     e ? t.includes(e) || t.push(e) : n.push(r);
   }
   return { useTags: t, topics: n };
 }
-function Jl(e, t) {
-  let { categories: n, unmapped: r } = Kl(e),
-    { useTags: i, topics: a } = ql(e),
+function Yl(e, t) {
+  let { categories: n, unmapped: r } = ql(e),
+    { useTags: i, topics: a } = Jl(e),
     o = e.image;
   return {
     id: e.id,
@@ -6820,53 +6821,53 @@ function Jl(e, t) {
     useTags: i,
     topics: a,
     pinned: e.sticky,
-    imageVariant: Gl(e.id),
-    coverSrc: (e) => (o ? Vl(o.url, e) : null),
-    href: zl(e),
+    imageVariant: Kl(e.id),
+    coverSrc: (e) => (o ? Hl(o.url, e) : null),
+    href: Bl(e),
     isForumPost: e.origin === `forum`,
   };
 }
-function Yl(e) {
+function Xl(e) {
   let t = e.length >= 4;
-  return e.map((e, n) => Jl(e, t && n === 0 ? `featured` : `card`));
+  return e.map((e, n) => Yl(e, t && n === 0 ? `featured` : `card`));
 }
-var Xl = { all: [`ueNewsFeed`], page: (e, t) => [`ueNewsFeed`, e, t] },
-  Zl = 9e5,
-  Ql = 36e5,
-  $l = { items: [], total: 0, source: `live`, unavailable: !0 };
-function eu(e) {
-  let { i18n: t } = z();
-  return Wt({
-    queryKey: Xl.page(t.language, e),
+var Zl = { all: [`ueNewsFeed`], page: (e, t) => [`ueNewsFeed`, e, t] },
+  Ql = 9e5,
+  $l = 36e5,
+  eu = { items: [], total: 0, source: `live`, unavailable: !0 };
+function tu(e) {
+  let { i18n: t } = L();
+  return qt({
+    queryKey: Zl.page(t.language, e),
     queryFn: async () => {
-      let t = await Or.getUeNewsFeed(e);
+      let t = await Ar.getUeNewsFeed(e);
       return t.status === `error`
-        ? (I(`warn`, `Engines.NewsFeedLoadFailed`, `read failed; the feed will be empty`, {
-            ...Ut(t.error),
-            context: { err: Ht(t.error) },
+        ? (P(`warn`, `Engines.NewsFeedLoadFailed`, `read failed; the feed will be empty`, {
+            ...Kt(t.error),
+            context: { err: Gt(t.error) },
           }),
-          $l)
+          eu)
         : t.data;
     },
-    staleTime: Zl,
-    gcTime: Ql,
+    staleTime: Ql,
+    gcTime: $l,
     retry: !1,
     networkMode: `offlineFirst`,
   });
 }
-var tu = 100;
-function nu() {
-  let e = eu((0, W.useMemo)(() => ({ limit: tu }), [])),
-    t = (0, W.useMemo)(() => Yl(e.data?.items ?? []), [e.data]);
+var nu = 100;
+function ru() {
+  let e = tu((0, U.useMemo)(() => ({ limit: nu }), [])),
+    t = (0, U.useMemo)(() => Xl(e.data?.items ?? []), [e.data]);
   return {
     items: t,
-    hero: Wl(t),
+    hero: Gl(t),
     isLoading: e.isLoading,
     source: e.data?.source ?? null,
     isUnavailable: e.data?.unavailable ?? !1,
   };
 }
-var ru = {
+var iu = {
     coverPills: `zw9izmPb`,
     text: `RnwszXcH`,
     title: `qbCNkZ7w`,
@@ -6878,79 +6879,79 @@ var ru = {
     variant4: `Bjn-2Uh7`,
     variant5: `_3FngoXb6`,
   },
-  iu = { img: `_3yknFtft` };
-function au({ item: e, width: t }) {
-  let [n, r] = (0, W.useState)(!1),
+  au = { img: `_3yknFtft` };
+function ou({ item: e, width: t }) {
+  let [n, r] = (0, U.useState)(!1),
     i = e.coverSrc(t);
   return n || !i
     ? null
-    : (0, G.jsx)(`img`, {
-        className: iu.img,
+    : (0, W.jsx)(`img`, {
+        className: au.img,
         src: i,
         alt: ``,
         loading: `lazy`,
         onError: () => r(!0),
       });
 }
-var ou = { pills: `_1FfRYYof`, pill: `SAqfjVGU`, star: `MRORJNrj` };
-function su({ tags: e, pinned: t }) {
-  let { t: n } = z(`unrealEngine`);
-  return (0, G.jsxs)(`div`, {
-    className: ou.pills,
+var su = { pills: `_1FfRYYof`, pill: `SAqfjVGU`, star: `MRORJNrj` };
+function cu({ tags: e, pinned: t }) {
+  let { t: n } = L(`unrealEngine`);
+  return (0, W.jsxs)(`div`, {
+    className: su.pills,
     children: [
       t &&
-        (0, G.jsxs)(`span`, {
-          className: ou.pill,
+        (0, W.jsxs)(`span`, {
+          className: su.pill,
           children: [
-            (0, G.jsx)(`span`, { className: ou.star, "aria-hidden": `true`, children: `★` }),
+            (0, W.jsx)(`span`, { className: su.star, "aria-hidden": `true`, children: `★` }),
             n(`news.featuredLabel`),
           ],
         }),
-      e.map((e) => (0, G.jsx)(`span`, { className: ou.pill, children: n(`news.tags.${e}`) }, e)),
+      e.map((e) => (0, W.jsx)(`span`, { className: su.pill, children: n(`news.tags.${e}`) }, e)),
     ],
   });
 }
-var cu = { card: `ZWNVNbOL`, thumb: `yDNYfnhv`, scrim: `rjZbxUMR`, overlay: `-ZCxLbh0` };
-function lu({ item: e, onOpen: t }) {
-  let { i18n: n } = z();
-  return (0, G.jsxs)(`button`, {
+var lu = { card: `ZWNVNbOL`, thumb: `yDNYfnhv`, scrim: `rjZbxUMR`, overlay: `-ZCxLbh0` };
+function uu({ item: e, onOpen: t }) {
+  let { i18n: n } = L();
+  return (0, W.jsxs)(`button`, {
     type: `button`,
-    className: cu.card,
+    className: lu.card,
     onClick: () => t(),
     "data-testid": `news-card-${e.id}`,
     children: [
-      (0, G.jsxs)(`span`, {
-        className: `${cu.thumb} ${ru[`variant${e.imageVariant}`]}`,
+      (0, W.jsxs)(`span`, {
+        className: `${lu.thumb} ${iu[`variant${e.imageVariant}`]}`,
         children: [
-          (0, G.jsx)(au, { item: e }),
-          (0, G.jsx)(`span`, {
-            className: ru.coverPills,
-            children: (0, G.jsx)(su, { tags: e.categories, pinned: e.pinned }),
+          (0, W.jsx)(ou, { item: e }),
+          (0, W.jsx)(`span`, {
+            className: iu.coverPills,
+            children: (0, W.jsx)(cu, { tags: e.categories, pinned: e.pinned }),
           }),
         ],
       }),
-      (0, G.jsxs)(`span`, {
-        className: ru.text,
+      (0, W.jsxs)(`span`, {
+        className: iu.text,
         children: [
-          (0, G.jsx)(V, {
+          (0, W.jsx)(z, {
             variant: `eyebrow`,
             color: `secondary`,
             as: `span`,
             truncate: !0,
-            children: fi(e.dateIso, n.language, { timeZone: `UTC` }),
+            children: mi(e.dateIso, n.language, { timeZone: `UTC` }),
           }),
-          (0, G.jsx)(V, {
+          (0, W.jsx)(z, {
             variant: `heading-sm`,
             color: `primary`,
             as: `h3`,
-            className: ru.title,
+            className: iu.title,
             children: e.title,
           }),
-          (0, G.jsx)(V, {
+          (0, W.jsx)(z, {
             variant: `body-md`,
             color: `secondary`,
             as: `p`,
-            className: ru.excerpt,
+            className: iu.excerpt,
             children: e.excerpt,
           }),
         ],
@@ -6958,7 +6959,7 @@ function lu({ item: e, onOpen: t }) {
     ],
   });
 }
-var uu = {
+var du = {
   featured: `tkQjc36F`,
   cover: `_9U8GixCX`,
   coverPills: `FWrovmh-`,
@@ -6974,10 +6975,10 @@ var uu = {
   excerpt: `_7aVsydfR`,
   actions: `yR2o5UQm`,
 };
-function du({ item: e, onOpen: t }) {
-  let { t: n, i18n: r } = z(`unrealEngine`);
-  return (0, G.jsxs)(`div`, {
-    className: uu.featured,
+function fu({ item: e, onOpen: t }) {
+  let { t: n, i18n: r } = L(`unrealEngine`);
+  return (0, W.jsxs)(`div`, {
+    className: du.featured,
     role: `button`,
     tabIndex: 0,
     "aria-label": e.title,
@@ -6989,44 +6990,44 @@ function du({ item: e, onOpen: t }) {
     },
     "data-testid": `news-featured-${e.id}`,
     children: [
-      (0, G.jsxs)(`div`, {
-        className: `${uu.cover} ${uu[`variant${e.imageVariant}`]}`,
+      (0, W.jsxs)(`div`, {
+        className: `${du.cover} ${du[`variant${e.imageVariant}`]}`,
         children: [
-          (0, G.jsx)(au, { item: e, width: 1600 }),
-          (0, G.jsx)(`div`, {
-            className: uu.coverPills,
-            children: (0, G.jsx)(su, { tags: e.categories, pinned: e.pinned }),
+          (0, W.jsx)(ou, { item: e, width: 1600 }),
+          (0, W.jsx)(`div`, {
+            className: du.coverPills,
+            children: (0, W.jsx)(cu, { tags: e.categories, pinned: e.pinned }),
           }),
         ],
       }),
-      (0, G.jsxs)(`div`, {
-        className: uu.body,
+      (0, W.jsxs)(`div`, {
+        className: du.body,
         children: [
-          (0, G.jsx)(V, {
+          (0, W.jsx)(z, {
             variant: `body-sm`,
             color: `secondary`,
             as: `span`,
-            className: uu.date,
-            children: fi(e.dateIso, r.language, { timeZone: `UTC` }),
+            className: du.date,
+            children: mi(e.dateIso, r.language, { timeZone: `UTC` }),
           }),
-          (0, G.jsx)(V, {
+          (0, W.jsx)(z, {
             variant: `display-sm`,
             weight: `bold`,
             color: `primary`,
             as: `h2`,
-            className: uu.title,
+            className: du.title,
             children: e.title,
           }),
-          (0, G.jsx)(V, {
+          (0, W.jsx)(z, {
             variant: `body-md`,
             color: `secondary`,
             as: `p`,
-            className: uu.excerpt,
+            className: du.excerpt,
             children: e.excerpt,
           }),
-          (0, G.jsx)(`div`, {
-            className: uu.actions,
-            children: (0, G.jsx)(H, {
+          (0, W.jsx)(`div`, {
+            className: du.actions,
+            children: (0, W.jsx)(B, {
               variant: `primary`,
               size: `md`,
               onClick: () => t(),
@@ -7038,14 +7039,14 @@ function du({ item: e, onOpen: t }) {
     ],
   });
 }
-var fu = {
+var pu = {
   pagination: `LNO8U9XE`,
   page: `_4RwSJpya`,
   arrow: `XEXhOSDz`,
   pageActive: `is6xBV2I`,
   ellipsis: `_1Ac8nzSF`,
 };
-function pu(e, t) {
+function mu(e, t) {
   if (t <= 7) return Array.from({ length: t }, (e, t) => t + 1);
   let n = [1],
     r = Math.max(2, e - 1),
@@ -7054,33 +7055,33 @@ function pu(e, t) {
   for (let e = r; e <= i; e++) n.push(e);
   return i < t - 1 && n.push(`…`), n.push(t), n;
 }
-function mu({ page: e, pageCount: t, onPage: n, label: r, prevAria: i, nextAria: a, pageAria: o }) {
+function hu({ page: e, pageCount: t, onPage: n, label: r, prevAria: i, nextAria: a, pageAria: o }) {
   return t <= 1
     ? null
-    : (0, G.jsxs)(`nav`, {
-        className: fu.pagination,
+    : (0, W.jsxs)(`nav`, {
+        className: pu.pagination,
         "aria-label": r,
         children: [
-          (0, G.jsx)(`button`, {
+          (0, W.jsx)(`button`, {
             type: `button`,
-            className: fu.arrow,
+            className: pu.arrow,
             onClick: () => n(e - 1),
             disabled: e === 1,
             "aria-label": i,
-            children: (0, G.jsx)(zn, { width: 18, height: 18 }),
+            children: (0, W.jsx)(Hn, { width: 18, height: 18 }),
           }),
-          pu(e, t).map((t, r) =>
+          mu(e, t).map((t, r) =>
             t === `…`
-              ? (0, G.jsx)(
+              ? (0, W.jsx)(
                   `span`,
-                  { className: fu.ellipsis, "aria-hidden": `true`, children: `…` },
+                  { className: pu.ellipsis, "aria-hidden": `true`, children: `…` },
                   `gap-${r}`,
                 )
-              : (0, G.jsx)(
+              : (0, W.jsx)(
                   `button`,
                   {
                     type: `button`,
-                    className: `${fu.page} ${t === e ? fu.pageActive : ``}`,
+                    className: `${pu.page} ${t === e ? pu.pageActive : ``}`,
                     onClick: () => n(t),
                     "aria-label": o(t),
                     "aria-current": t === e ? `page` : void 0,
@@ -7089,20 +7090,20 @@ function mu({ page: e, pageCount: t, onPage: n, label: r, prevAria: i, nextAria:
                   t,
                 ),
           ),
-          (0, G.jsx)(`button`, {
+          (0, W.jsx)(`button`, {
             type: `button`,
-            className: fu.arrow,
+            className: pu.arrow,
             onClick: () => n(e + 1),
             disabled: e === t,
             "aria-label": a,
-            children: (0, G.jsx)(Ln, { width: 18, height: 18 }),
+            children: (0, W.jsx)(Bn, { width: 18, height: 18 }),
           }),
         ],
       });
 }
-function hu({ page: e, pageCount: t, onPage: n }) {
-  let { t: r } = z(`unrealEngine`);
-  return (0, G.jsx)(mu, {
+function gu({ page: e, pageCount: t, onPage: n }) {
+  let { t: r } = L(`unrealEngine`);
+  return (0, W.jsx)(hu, {
     page: e,
     pageCount: t,
     onPage: n,
@@ -7112,7 +7113,7 @@ function hu({ page: e, pageCount: t, onPage: n }) {
     pageAria: (e) => r(`news.pagination.pageAria`, { page: e }),
   });
 }
-var gu = {
+var _u = {
   surface: `HEP-VHo9`,
   scrollArea: `k2HRIMzJ ZTxQNQTI MElDGyMm BDLuQZWJ`,
   content: `xq9tW44K`,
@@ -7120,25 +7121,25 @@ var gu = {
   grid: `pfaJa38e`,
   empty: `yqfUwePx`,
 };
-function _u(e) {
+function vu(e) {
   return e ? (e < 640 ? 1 : e < 1e3 ? 2 : 3) : 3;
 }
-var vu = 9;
-function yu({ onOpenArticle: e }) {
-  let { t } = z(`unrealEngine`),
-    n = rt((e) => e.category),
-    r = rt((e) => e.selectedTags),
-    i = rt((e) => e.page),
-    a = rt((e) => e.setPage),
+var yu = 9;
+function bu({ onOpenArticle: e }) {
+  let { t } = L(`unrealEngine`),
+    n = it((e) => e.category),
+    r = it((e) => e.selectedTags),
+    i = it((e) => e.page),
+    a = it((e) => e.setPage),
     o = (t) => {
       t.href && e(t.href);
     },
-    s = (0, W.useRef)(null),
-    { containerWidth: c } = ve(s),
-    l = _u(c),
-    { items: u, hero: d, isLoading: f } = nu(),
+    s = (0, U.useRef)(null),
+    { containerWidth: c } = Ee(s),
+    l = vu(c),
+    { items: u, hero: d, isLoading: f } = ru(),
     p = n === `all` && r.length === 0,
-    m = (0, W.useMemo)(
+    m = (0, U.useMemo)(
       () =>
         u.filter(
           (e) =>
@@ -7150,35 +7151,35 @@ function yu({ onOpenArticle: e }) {
         ),
       [u, n, r, p, d?.id],
     ),
-    h = Math.max(1, Math.ceil(m.length / vu)),
+    h = Math.max(1, Math.ceil(m.length / yu)),
     g = Math.min(i, h),
-    _ = m.slice((g - 1) * vu, g * vu),
-    v = (0, W.useRef)(null);
+    _ = m.slice((g - 1) * yu, g * yu),
+    v = (0, U.useRef)(null);
   return (
-    li(v, `develop:news`, { ready: c > 0 && !f }),
-    (0, G.jsx)(`div`, {
-      className: gu.surface,
-      children: (0, G.jsx)(`div`, {
+    di(v, `develop:news`, { ready: c > 0 && !f }),
+    (0, W.jsx)(`div`, {
+      className: _u.surface,
+      children: (0, W.jsx)(`div`, {
         ref: v,
-        className: gu.scrollArea,
-        "data-testid": L.develop.newsScroll,
-        children: (0, G.jsx)(`div`, {
+        className: _u.scrollArea,
+        "data-testid": F.develop.newsScroll,
+        children: (0, W.jsx)(`div`, {
           ref: s,
-          className: gu.content,
-          children: (0, G.jsxs)(`div`, {
-            className: gu.feed,
+          className: _u.content,
+          children: (0, W.jsxs)(`div`, {
+            className: _u.feed,
             children: [
-              p && d && (0, G.jsx)(du, { item: d, onOpen: () => o(d) }),
+              p && d && (0, W.jsx)(fu, { item: d, onOpen: () => o(d) }),
               f
                 ? null
                 : _.length === 0
-                  ? (0, G.jsx)(`p`, { className: gu.empty, children: t(`news.empty`) })
-                  : (0, G.jsx)(`div`, {
-                      className: gu.grid,
+                  ? (0, W.jsx)(`p`, { className: _u.empty, children: t(`news.empty`) })
+                  : (0, W.jsx)(`div`, {
+                      className: _u.grid,
                       style: { gridTemplateColumns: `repeat(${l}, minmax(0, 1fr))`, gap: `16px` },
-                      children: _.map((e) => (0, G.jsx)(lu, { item: e, onOpen: () => o(e) }, e.id)),
+                      children: _.map((e) => (0, W.jsx)(uu, { item: e, onOpen: () => o(e) }, e.id)),
                     }),
-              (0, G.jsx)(hu, { page: g, pageCount: h, onPage: a }),
+              (0, W.jsx)(gu, { page: g, pageCount: h, onPage: a }),
             ],
           }),
         }),
@@ -7186,21 +7187,21 @@ function yu({ onOpenArticle: e }) {
     })
   );
 }
-var bu = { body: `Xxi8yXZ6`, list: `EZG-oljV`, rowText: `_4gpKidlK`, empty: `T7N3qOkE` },
-  xu = { all: [`ueLaunchEngines`] };
-function Su({ project: e, onConfirm: t, onClose: n, onOpenTools: r }) {
-  let { t: i } = z([`unrealEngine`, `common`]),
+var xu = { body: `Xxi8yXZ6`, list: `EZG-oljV`, rowText: `_4gpKidlK`, empty: `T7N3qOkE` },
+  Su = { all: [`ueLaunchEngines`] };
+function Cu({ project: e, onConfirm: t, onClose: n, onOpenTools: r }) {
+  let { t: i } = L([`unrealEngine`, `common`]),
     {
       data: a,
       isLoading: o,
       isError: s,
       refetch: c,
-    } = Wt({ queryKey: xu.all, queryFn: () => F(`list_ue_launch_engines`), enabled: e !== null }),
-    [l, u] = (0, W.useState)(null),
+    } = qt({ queryKey: Su.all, queryFn: () => N(`list_ue_launch_engines`), enabled: e !== null }),
+    [l, u] = (0, U.useState)(null),
     d = a?.[0]?.path ?? null,
     f = e?.id;
   if (
-    ((0, W.useEffect)(() => {
+    ((0, U.useEffect)(() => {
       f && u(d);
     }, [f, d]),
     !e)
@@ -7208,76 +7209,76 @@ function Su({ project: e, onConfirm: t, onClose: n, onOpenTools: r }) {
     return null;
   let p = !o && !s && (a?.length ?? 0) === 0,
     m = s ? null : l;
-  return (0, G.jsx)(ur, {
+  return (0, W.jsx)(pr, {
     isOpen: !0,
     onClose: n,
     title: i(`projects.openWith.title`, { name: e.name }),
-    "data-testid": L.develop.projectOpenWithDialog,
+    "data-testid": F.develop.projectOpenWithDialog,
     variant: `v2`,
     size: `w472`,
-    footer: (0, G.jsxs)(mr, {
+    footer: (0, W.jsxs)(_r, {
       children: [
-        (0, G.jsx)(H, {
+        (0, W.jsx)(B, {
           variant: `ghost`,
           type: `button`,
           onClick: n,
-          "data-testid": L.develop.projectOpenWithCancel,
+          "data-testid": F.develop.projectOpenWithCancel,
           children: i(`projects.openWith.cancel`),
         }),
-        (0, G.jsx)(H, {
+        (0, W.jsx)(B, {
           variant: `primary`,
           type: `button`,
           disabled: !m,
           onClick: () => {
             m && (t(e, m), n());
           },
-          "data-testid": L.develop.projectOpenWithConfirm,
+          "data-testid": F.develop.projectOpenWithConfirm,
           children: i(`projects.openWith.open`),
         }),
       ],
     }),
-    children: (0, G.jsxs)(`div`, {
-      className: bu.body,
+    children: (0, W.jsxs)(`div`, {
+      className: xu.body,
       children: [
-        (0, G.jsx)(V, {
+        (0, W.jsx)(z, {
           variant: `body-md`,
           color: `secondary`,
           as: `p`,
           children: i(`projects.openWith.body`),
         }),
         s
-          ? (0, G.jsxs)(`div`, {
-              className: bu.empty,
-              "data-testid": L.develop.projectOpenWithError,
+          ? (0, W.jsxs)(`div`, {
+              className: xu.empty,
+              "data-testid": F.develop.projectOpenWithError,
               children: [
-                (0, G.jsx)(V, {
+                (0, W.jsx)(z, {
                   variant: `body-md`,
                   color: `primary`,
                   as: `p`,
                   children: i(`projects.openWith.loadFailed`),
                 }),
-                (0, G.jsx)(H, {
+                (0, W.jsx)(B, {
                   variant: `secondary`,
                   size: `sm`,
                   type: `button`,
                   onClick: () => void c(),
-                  "data-testid": L.develop.projectOpenWithRetry,
+                  "data-testid": F.develop.projectOpenWithRetry,
                   children: i(`common:actions.retry`),
                 }),
               ],
             })
           : p
-            ? (0, G.jsxs)(`div`, {
-                className: bu.empty,
-                "data-testid": L.develop.projectOpenWithEmpty,
+            ? (0, W.jsxs)(`div`, {
+                className: xu.empty,
+                "data-testid": F.develop.projectOpenWithEmpty,
                 children: [
-                  (0, G.jsx)(V, {
+                  (0, W.jsx)(z, {
                     variant: `body-md`,
                     color: `primary`,
                     as: `p`,
                     children: i(`projects.openWith.empty`),
                   }),
-                  (0, G.jsx)(H, {
+                  (0, W.jsx)(B, {
                     variant: `secondary`,
                     size: `sm`,
                     type: `button`,
@@ -7288,13 +7289,13 @@ function Su({ project: e, onConfirm: t, onClose: n, onOpenTools: r }) {
                   }),
                 ],
               })
-            : (0, G.jsx)(`div`, {
-                className: bu.list,
+            : (0, W.jsx)(`div`, {
+                className: xu.list,
                 role: `radiogroup`,
                 "aria-label": i(`projects.openWith.listLabel`),
                 children: a?.map((e) =>
-                  (0, G.jsx)(
-                    Cu,
+                  (0, W.jsx)(
+                    wu,
                     { engine: e, checked: l === e.path, onPick: () => u(e.path) },
                     e.path,
                   ),
@@ -7302,7 +7303,7 @@ function Su({ project: e, onConfirm: t, onClose: n, onOpenTools: r }) {
               }),
         !p &&
           !s &&
-          (0, G.jsx)(V, {
+          (0, W.jsx)(z, {
             variant: `body-sm`,
             color: `secondary`,
             as: `p`,
@@ -7312,29 +7313,29 @@ function Su({ project: e, onConfirm: t, onClose: n, onOpenTools: r }) {
     }),
   });
 }
-function Cu({ engine: e, checked: t, onPick: n }) {
-  let { t: r } = z(`unrealEngine`),
-    i = Wr(e.path),
+function wu({ engine: e, checked: t, onPick: n }) {
+  let { t: r } = L(`unrealEngine`),
+    i = Kr(e.path),
     a =
       e.identity.type === `named`
         ? e.identity.identifier
         : r(`projects.openWith.engine`, { version: e.version });
-  return (0, G.jsxs)(`label`, {
-    className: N.radioLabel,
-    "data-testid": L.develop.projectOpenWithEngine,
+  return (0, W.jsxs)(`label`, {
+    className: C.radioLabel,
+    "data-testid": F.develop.projectOpenWithEngine,
     "data-engine-path": e.path,
     children: [
-      (0, G.jsx)(`input`, {
+      (0, W.jsx)(`input`, {
         type: `radio`,
         name: `open-with-engine`,
-        className: N.radio,
+        className: C.radio,
         checked: t,
         onChange: n,
       }),
-      (0, G.jsxs)(`span`, {
-        className: bu.rowText,
+      (0, W.jsxs)(`span`, {
+        className: xu.rowText,
         children: [
-          (0, G.jsxs)(V, {
+          (0, W.jsxs)(z, {
             variant: `body-md`,
             color: `primary`,
             as: `span`,
@@ -7342,7 +7343,7 @@ function Cu({ engine: e, checked: t, onPick: n }) {
             children: [
               a,
               e.custom &&
-                (0, G.jsx)(V, {
+                (0, W.jsx)(z, {
                   variant: `body-sm`,
                   color: `secondary`,
                   as: `span`,
@@ -7350,7 +7351,7 @@ function Cu({ engine: e, checked: t, onPick: n }) {
                 }),
             ],
           }),
-          (0, G.jsx)(V, {
+          (0, W.jsx)(z, {
             variant: `body-sm`,
             color: `secondary`,
             as: `span`,
@@ -7363,50 +7364,50 @@ function Cu({ engine: e, checked: t, onPick: n }) {
     ],
   });
 }
-var wu = { kind: `installed` },
-  Tu = { kind: `installing` },
-  Eu = { kind: `missing` },
-  Du = { kind: `unknown` };
-function Ou(e) {
+var Tu = { kind: `installed` },
+  Eu = { kind: `installing` },
+  Du = { kind: `missing` },
+  Ou = { kind: `unknown` };
+function ku(e) {
   return e.kind === `installable` || e.kind === `installing` || e.kind === `missing`;
 }
-var ku;
-function Au() {
-  let { versions: e, isLoading: t } = A(),
-    n = ae(e),
-    r = Bt(),
-    i = (0, W.useMemo)(() => {
+var Au;
+function ju() {
+  let { versions: e, isLoading: t } = l(),
+    n = x(e),
+    r = Ut(),
+    i = (0, U.useMemo)(() => {
       let e = new Map();
       for (let t of n)
         t.appId &&
           t.identity?.type === `numbered` &&
-          _t(t.hostPlatforms, r) &&
+          j(t.hostPlatforms, r) &&
           e.set(t.identity.majorMinor, t);
       return e;
     }, [n, r]),
-    a = qt(),
+    a = Xt(),
     o = n
       .filter((e) => e.appId && (e.status === `ok` || e.status === `update`))
       .map((e) => e.id)
       .sort()
       .join(`,`);
   return (
-    (0, W.useEffect)(() => {
-      t || (ku !== void 0 && ku !== o && a.invalidateQueries({ queryKey: gt.all }), (ku = o));
+    (0, U.useEffect)(() => {
+      t || (Au !== void 0 && Au !== o && a.invalidateQueries({ queryKey: A.all }), (Au = o));
     }, [o, t, a]),
-    (0, W.useCallback)(
+    (0, U.useCallback)(
       (e) => {
-        if (e.engineUnknown) return Du;
-        if (!e.engineMissing) return wu;
+        if (e.engineUnknown) return Ou;
+        if (!e.engineMissing) return Tu;
         let t = e.engineIdentity,
           n = t?.type === `numbered` ? i.get(t.majorMinor) : void 0;
-        if (!n) return Eu;
+        if (!n) return Du;
         switch (n.status) {
           case `ok`:
           case `update`:
-            return wu;
-          case `installing`:
             return Tu;
+          case `installing`:
+            return Eu;
           default:
             return { kind: `installable`, engineId: n.id };
         }
@@ -7415,33 +7416,33 @@ function Au() {
     )
   );
 }
-var ju = 5e3;
-function Mu(e) {
-  let t = qt(),
-    n = (0, W.useRef)(e);
-  (0, W.useEffect)(() => {
+var Mu = 5e3;
+function Nu(e) {
+  let t = Xt(),
+    n = (0, U.useRef)(e);
+  (0, U.useEffect)(() => {
     n.current = e;
   }, [e]),
-    (0, W.useEffect)(() => {
+    (0, U.useEffect)(() => {
       let e = !1,
         r = async () => {
           if (!(e || document.visibilityState !== `visible`)) {
             e = !0;
             try {
-              let { missing: e, sourcesChanged: r } = await F(`ue_missing_project_files`, {
+              let { missing: e, sourcesChanged: r } = await N(`ue_missing_project_files`, {
                 descriptorPaths: n.current,
               });
-              (e.length > 0 || r) && (await t.invalidateQueries({ queryKey: gt.all }));
+              (e.length > 0 || r) && (await t.invalidateQueries({ queryKey: A.all }));
             } catch (e) {
-              I(`warn`, `Projects.PresenceCheckFailed`, `project presence check failed`, {
-                ...Ut(e),
+              P(`warn`, `Projects.PresenceCheckFailed`, `project presence check failed`, {
+                ...Kt(e),
               });
             } finally {
               e = !1;
             }
           }
         },
-        i = window.setInterval(() => void r(), ju),
+        i = window.setInterval(() => void r(), Mu),
         a = () => void r();
       return (
         document.addEventListener(`visibilitychange`, a),
@@ -7451,227 +7452,227 @@ function Mu(e) {
       );
     }, [t]);
 }
-function Nu(e, t, n, r) {
+function Pu(e, t, n, r) {
   if (!t.contains(document.activeElement)) return;
   let i = e.indexOf(t);
   ((i < 0 ? void 0 : (e[i + 1] ?? e[i - 1]))?.querySelector(n) ?? r)?.focus();
 }
-var Pu = { externalItem: `z0CPKZNA`, externalIcon: `f4axvHRs` },
-  Fu = `creatorPortal`,
-  Iu = `https://create.fortnite.com/`;
-function Lu(e) {
+var Fu = { externalItem: `z0CPKZNA`, externalIcon: `f4axvHRs` },
+  Iu = `creatorPortal`,
+  Lu = `https://create.fortnite.com/`;
+function Ru(e) {
   return {
-    label: (0, G.jsxs)(`span`, {
-      className: Pu.externalItem,
+    label: (0, W.jsxs)(`span`, {
+      className: Fu.externalItem,
       children: [
         e(`projects.creatorPortal`),
-        (0, G.jsx)(Fn, {
+        (0, W.jsx)(Rn, {
           width: 14,
           height: 14,
-          className: Pu.externalIcon,
+          className: Fu.externalIcon,
           "aria-hidden": `true`,
         }),
       ],
     }),
-    value: Fu,
+    value: Iu,
   };
 }
-function Ru() {
-  F(`open_url`, { url: Iu }).catch((e) => {
-    I(`debug`, `Engines.CreatorPortalOpenFailed`, `open_url failed`, {
+function zu() {
+  N(`open_url`, { url: Lu }).catch((e) => {
+    P(`debug`, `Engines.CreatorPortalOpenFailed`, `open_url failed`, {
       context: { error: String(e) },
     });
   });
 }
-var zu = { label: `ox2KHBIV` };
-function Bu() {
-  let { t: e } = z(`unrealEngine`);
-  return (0, G.jsxs)(V, {
+var Bu = { label: `ox2KHBIV` };
+function Vu() {
+  let { t: e } = L(`unrealEngine`);
+  return (0, W.jsxs)(z, {
     variant: `eyebrow-sm`,
     color: `warning`,
     as: `span`,
-    className: zu.label,
-    "data-testid": L.develop.projectEngineNotInstalled,
+    className: Bu.label,
+    "data-testid": F.develop.projectEngineNotInstalled,
     children: [
-      (0, G.jsx)(nr, { width: 10, height: 10, "aria-hidden": `true` }),
+      (0, W.jsx)(ar, { width: 10, height: 10, "aria-hidden": `true` }),
       e(`projects.notInstalled`),
     ],
   });
 }
-var Vu = {
+var Hu = {
     visibilityPill: `O2XXkcq8`,
     openButton: `h1BkIlzU`,
     header: `ts4HaDLK`,
     text: `oGqaAUEM`,
     ellipsisButton: `UUPPf8Wl`,
   },
-  Hu = `removeFromList`;
-function Uu(e) {
+  Uu = `removeFromList`;
+function Wu(e) {
   let t = e.addedLocation;
   return !!t && (t === e.path || t === e.uprojectPath);
 }
-function Wu(e, t) {
-  return Uu(e)
+function Gu(e, t) {
+  return Wu(e)
     ? [
         {
           label: t(`projects.card.removeFromList`),
-          value: Hu,
-          testId: L.develop.projectRemoveFromList,
+          value: Uu,
+          testId: F.develop.projectRemoveFromList,
         },
       ]
     : [];
 }
-var Gu = [`showInFolder`, `clone`, `showDetails`];
-function Ku({
+var Ku = [`showInFolder`, `clone`, `showDetails`];
+function qu({
   project: e,
   onOpen: t,
   onReveal: n,
-  onShowDetails: i,
-  isPinned: a,
-  onTogglePin: o,
-  onRename: s,
-  onRemoveFromList: c,
-  engine: l = wu,
-  onInstall: u,
+  onShowDetails: r,
+  isPinned: i,
+  onTogglePin: a,
+  onRename: o,
+  onRemoveFromList: s,
+  engine: c = Tu,
+  onInstall: l,
 }) {
-  let { t: d, i18n: f } = z(`unrealEngine`),
-    p = r(e.thumbUrl ? void 0 : e.path),
-    m = e.versionLabel
+  let { t: u, i18n: d } = L(`unrealEngine`),
+    f = g(e.thumbUrl ? void 0 : e.path),
+    p = e.versionLabel
       ? e.versionLabel === `UEFN`
         ? `UEFN`
-        : d(`projects.version`, { version: e.versionLabel })
-      : d(`projects.versionUnknown`),
-    h = e.kind === `uefn` ? `UEFN` : d(`projects.kind.ue`),
-    g = () => t(e.id),
-    _ = Rt(At(e.id)),
-    v = l.kind === `installable` ? l.engineId : null,
-    y = l.kind === `installing`,
-    b = l.kind === `unknown`,
-    x = () => {
-      v ? u?.(v) : y || g();
+        : u(`projects.version`, { version: e.versionLabel })
+      : u(`projects.versionUnknown`),
+    m = e.kind === `uefn` ? `UEFN` : u(`projects.kind.ue`),
+    h = () => t(e.id),
+    _ = Vt(Nt(e.id)),
+    v = c.kind === `installable` ? c.engineId : null,
+    y = c.kind === `installing`,
+    x = c.kind === `unknown`,
+    S = () => {
+      v ? l?.(v) : y || h();
     },
-    S = [
-      ...(o ? [{ label: d(a ? `projects.card.unpin` : `projects.card.pin`), value: `pin` }] : []),
-      ...(s ? [{ label: d(`projects.card.rename`), value: `rename` }] : []),
-      ...Gu.map((e) => ({ label: d(`projects.card.${e}`), value: e })),
-      ...(c ? Wu(e, d) : []),
-      Lu(d),
+    C = [
+      ...(a ? [{ label: u(i ? `projects.card.unpin` : `projects.card.pin`), value: `pin` }] : []),
+      ...(o ? [{ label: u(`projects.card.rename`), value: `rename` }] : []),
+      ...Ku.map((e) => ({ label: u(`projects.card.${e}`), value: e })),
+      ...(s ? Gu(e, u) : []),
+      Ru(u),
     ];
-  return (0, G.jsxs)(`div`, {
-    className: cu.card,
+  return (0, W.jsxs)(`div`, {
+    className: lu.card,
     role: `button`,
     tabIndex: 0,
     "aria-label": v
-      ? d(`projects.installEngineAria`, { version: e.versionLabel, name: e.name })
-      : d(b ? `projects.openWith.aria` : `projects.openAria`, { name: e.name }),
+      ? u(`projects.installEngineAria`, { version: e.versionLabel, name: e.name })
+      : u(x ? `projects.openWith.aria` : `projects.openAria`, { name: e.name }),
     "data-testid": `project-card-${e.id}`,
     "data-project-id": e.id,
     "data-opening": _ || void 0,
     "aria-busy": _ || void 0,
     onClick: (e) => {
       let t = e.target;
-      t.closest(`button`) || t.closest(`[data-no-card-click]`) || x();
+      t.closest(`button`) || t.closest(`[data-no-card-click]`) || S();
     },
     onKeyDown: (e) => {
       e.target === e.currentTarget &&
         (e.key === `Enter` || e.key === ` `) &&
-        (e.preventDefault(), x());
+        (e.preventDefault(), S());
     },
     children: [
-      (0, G.jsxs)(`div`, {
-        className: cu.thumb,
+      (0, W.jsxs)(`div`, {
+        className: lu.thumb,
         children: [
-          (0, G.jsx)(`img`, { src: e.thumbUrl ?? p ?? M, alt: ``, draggable: !1 }),
+          (0, W.jsx)(`img`, { src: e.thumbUrl ?? f ?? b, alt: ``, draggable: !1 }),
           e.visibility &&
-            (0, G.jsx)(`span`, {
-              className: Vu.visibilityPill,
-              children: d(`projects.uefn.visibility.${e.visibility}`),
+            (0, W.jsx)(`span`, {
+              className: Hu.visibilityPill,
+              children: u(`projects.uefn.visibility.${e.visibility}`),
             }),
-          (0, G.jsx)(`div`, { className: cu.scrim, "aria-hidden": `true` }),
-          (0, G.jsx)(`div`, {
-            className: cu.overlay,
+          (0, W.jsx)(`div`, { className: lu.scrim, "aria-hidden": `true` }),
+          (0, W.jsx)(`div`, {
+            className: lu.overlay,
             "aria-hidden": `true`,
-            children: (0, G.jsx)(H, {
+            children: (0, W.jsx)(B, {
               variant: `primary`,
               size: `sm`,
               tabIndex: -1,
-              className: Vu.openButton,
+              className: Hu.openButton,
               "data-testid":
                 v || y
-                  ? L.develop.projectInstallEngine
-                  : b
-                    ? L.develop.projectOpenWith
-                    : L.develop.projectOpen,
-              leftIcon: (0, G.jsx)(Wn, { width: 16, height: 16 }),
+                  ? F.develop.projectInstallEngine
+                  : x
+                    ? F.develop.projectOpenWith
+                    : F.develop.projectOpen,
+              leftIcon: (0, W.jsx)(qn, { width: 16, height: 16 }),
               disabled: _ || y,
-              onClick: x,
+              onClick: S,
               children: y
-                ? d(`projects.installingEngine`)
+                ? u(`projects.installingEngine`)
                 : v
-                  ? d(`projects.installEngine`, { version: e.versionLabel })
+                  ? u(`projects.installEngine`, { version: e.versionLabel })
                   : _
-                    ? d(`projects.opening`)
-                    : b
-                      ? d(`projects.openWith.button`)
-                      : d(`projects.card.openIn`, { tool: h }),
+                    ? u(`projects.opening`)
+                    : x
+                      ? u(`projects.openWith.button`)
+                      : u(`projects.card.openIn`, { tool: m }),
             }),
           }),
         ],
       }),
-      (0, G.jsxs)(`div`, {
-        className: Vu.header,
+      (0, W.jsxs)(`div`, {
+        className: Hu.header,
         children: [
-          (0, G.jsxs)(`div`, {
-            className: Vu.text,
+          (0, W.jsxs)(`div`, {
+            className: Hu.text,
             children: [
-              (0, G.jsxs)(V, {
+              (0, W.jsxs)(z, {
                 variant: `eyebrow`,
                 color: `secondary`,
                 as: `span`,
                 truncate: !0,
                 children: [
-                  m,
-                  Ou(l) && (0, G.jsxs)(G.Fragment, { children: [` `, (0, G.jsx)(Bu, {})] }),
+                  p,
+                  ku(c) && (0, W.jsxs)(W.Fragment, { children: [` `, (0, W.jsx)(Vu, {})] }),
                 ],
               }),
-              (0, G.jsx)(V, {
+              (0, W.jsx)(z, {
                 variant: `heading-sm`,
                 color: `primary`,
                 as: `h3`,
                 truncate: !0,
                 children: e.name,
               }),
-              (0, G.jsx)(V, {
+              (0, W.jsx)(z, {
                 variant: `body-md`,
                 color: `secondary`,
                 as: `p`,
                 truncate: !0,
-                children: d(`projects.opened`, { relative: mi(e.lastOpenedIso, f.language) }),
+                children: u(`projects.opened`, { relative: gi(e.lastOpenedIso, d.language) }),
               }),
             ],
           }),
-          (0, G.jsx)(`span`, {
+          (0, W.jsx)(`span`, {
             "data-no-card-click": !0,
-            children: (0, G.jsx)(Jt, {
+            children: (0, W.jsx)(Zt, {
               align: `end`,
-              items: S,
+              items: C,
               onSelect: (t) => {
                 t === `pin`
-                  ? o?.(e.id)
+                  ? a?.(e.id)
                   : t === `rename`
-                    ? s?.(e)
+                    ? o?.(e)
                     : t === `removeFromList`
-                      ? c?.(e)
+                      ? s?.(e)
                       : t === `showDetails`
-                        ? i(e)
+                        ? r(e)
                         : t === `showInFolder`
                           ? n(e.id)
-                          : t === `creatorPortal` && Ru();
+                          : t === `creatorPortal` && zu();
               },
-              "aria-label": d(`projects.card.optionsAria`, { name: e.name }),
-              trigger: (0, G.jsx)(`span`, {
-                className: Vu.ellipsisButton,
-                children: (0, G.jsx)(jn, { width: 20, height: 20 }),
+              "aria-label": u(`projects.card.optionsAria`, { name: e.name }),
+              trigger: (0, W.jsx)(`span`, {
+                className: Hu.ellipsisButton,
+                children: (0, W.jsx)(Pn, { width: 20, height: 20 }),
               }),
             }),
           }),
@@ -7680,159 +7681,159 @@ function Ku({
     ],
   });
 }
-function qu({ project: e, onClose: t }) {
-  let { t: n, i18n: r } = z(`unrealEngine`),
-    i = Wr(e?.path ?? ``),
+function Ju({ project: e, onClose: t }) {
+  let { t: n, i18n: r } = L(`unrealEngine`),
+    i = Kr(e?.path ?? ``),
     a = e?.versionLabel
       ? e.versionLabel === `UEFN`
         ? `UEFN`
         : n(`projects.version`, { version: e.versionLabel })
       : n(`projects.versionUnknown`);
-  return (0, G.jsx)(ur, {
+  return (0, W.jsx)(pr, {
     isOpen: e !== null,
     onClose: t,
     title: e?.name ?? ``,
     size: `sm`,
     children:
       e &&
-      (0, G.jsxs)(`div`, {
-        className: Ea.rows,
+      (0, W.jsxs)(`div`, {
+        className: Oa.rows,
         children: [
-          (0, G.jsx)(Ju, {
+          (0, W.jsx)(Yu, {
             label: n(`projects.details.installLocation`),
-            children: (0, G.jsx)(`code`, {
-              className: Ea.path,
-              children: (0, G.jsx)(P, { children: i }),
+            children: (0, W.jsx)(`code`, {
+              className: Oa.path,
+              children: (0, W.jsx)(M, { children: i }),
             }),
           }),
           e.lastOpenedIso &&
-            (0, G.jsx)(Ju, {
+            (0, W.jsx)(Yu, {
               label: n(`projects.details.lastOpened`),
-              children: fi(e.lastOpenedIso, r.language),
+              children: mi(e.lastOpenedIso, r.language),
             }),
-          (0, G.jsx)(Ju, {
+          (0, W.jsx)(Yu, {
             label: n(`projects.details.kind`),
             children: n(`projects.kind.${e.kind}`),
           }),
           e.visibility &&
-            (0, G.jsx)(Ju, {
+            (0, W.jsx)(Yu, {
               label: n(`projects.details.visibility`),
               children: n(`projects.uefn.visibility.${e.visibility}`),
             }),
           e.latestState &&
-            (0, G.jsx)(Ju, {
+            (0, W.jsx)(Yu, {
               label: n(`projects.details.latestState`),
               children: n(`projects.uefn.latestState.${e.latestState}`),
             }),
-          e.kind === `ue` && (0, G.jsx)(Ju, { label: n(`projects.details.version`), children: a }),
+          e.kind === `ue` && (0, W.jsx)(Yu, { label: n(`projects.details.version`), children: a }),
           e.fortniteVersion &&
-            (0, G.jsx)(Ju, {
+            (0, W.jsx)(Yu, {
               label: n(`projects.details.fortniteVersion`),
-              children: (0, G.jsx)(P, { dir: `ltr`, children: e.fortniteVersion }),
+              children: (0, W.jsx)(M, { dir: `ltr`, children: e.fortniteVersion }),
             }),
         ],
       }),
   });
 }
-function Ju({ label: e, children: t }) {
-  return (0, G.jsxs)(`div`, {
-    className: Ea.row,
+function Yu({ label: e, children: t }) {
+  return (0, W.jsxs)(`div`, {
+    className: Oa.row,
     children: [
-      (0, G.jsx)(V, {
+      (0, W.jsx)(z, {
         variant: `body-sm`,
         color: `secondary`,
         as: `span`,
-        className: Ea.label,
+        className: Oa.label,
         children: e,
       }),
-      (0, G.jsx)(V, {
+      (0, W.jsx)(z, {
         variant: `body-md`,
         color: `primary`,
         as: `span`,
-        className: Ea.value,
+        className: Oa.value,
         children: t,
       }),
     ],
   });
 }
-var Yu = {
+var Xu = {
     body: `d--Dazlq`,
     list: `-KB8NtbK`,
     row: `xi37kLtv`,
     path: `xBxGh6BR`,
     empty: `sePQvnFx`,
   },
-  Xu = (e) => `[data-testid="${e}"]`;
-function Zu(e) {
+  Zu = (e) => `[data-testid="${e}"]`;
+function Qu(e) {
   e?.parentElement &&
-    Nu(
+    Pu(
       Array.from(e.parentElement.children),
       e,
-      Xu(L.develop.projectFolderRemove),
-      e.closest(`[role="dialog"]`)?.querySelector(Xu(L.develop.projectFoldersAdd)),
+      Zu(F.develop.projectFolderRemove),
+      e.closest(`[role="dialog"]`)?.querySelector(Zu(F.develop.projectFoldersAdd)),
     );
 }
-function Qu({ isOpen: e, onClose: t }) {
-  let { t: n } = z(`unrealEngine`),
-    r = k(e),
-    i = h(),
-    a = y();
+function $u({ isOpen: e, onClose: t }) {
+  let { t: n } = L(`unrealEngine`),
+    r = i(e),
+    a = ne(),
+    o = yt();
   if (!e) return null;
-  let o = r.data ?? [];
-  return (0, G.jsx)(ur, {
+  let s = r.data ?? [];
+  return (0, W.jsx)(pr, {
     isOpen: !0,
     onClose: t,
     title: n(`projects.folders.title`),
     size: `md`,
-    "data-testid": L.develop.projectFoldersModal,
-    footer: (0, G.jsxs)(mr, {
+    "data-testid": F.develop.projectFoldersModal,
+    footer: (0, W.jsxs)(_r, {
       children: [
-        (0, G.jsx)(H, {
+        (0, W.jsx)(B, {
           variant: `ghost`,
           onClick: t,
-          "data-testid": L.develop.projectFoldersClose,
+          "data-testid": F.develop.projectFoldersClose,
           children: n(`projects.folders.close`),
         }),
-        (0, G.jsx)(H, {
+        (0, W.jsx)(B, {
           variant: `primary`,
-          onClick: () => void i.add(),
-          loading: i.pending,
-          disabled: i.pending,
-          "data-testid": L.develop.projectFoldersAdd,
+          onClick: () => void a.add(),
+          loading: a.pending,
+          disabled: a.pending,
+          "data-testid": F.develop.projectFoldersAdd,
           children: n(`projects.folders.add`),
         }),
       ],
     }),
-    children: (0, G.jsxs)(`div`, {
-      className: Yu.body,
+    children: (0, W.jsxs)(`div`, {
+      className: Xu.body,
       children: [
-        (0, G.jsx)(V, {
+        (0, W.jsx)(z, {
           variant: `body-sm`,
           color: `secondary`,
           as: `p`,
           children: n(`projects.folders.description`),
         }),
         r.isLoading
-          ? (0, G.jsx)(V, {
+          ? (0, W.jsx)(z, {
               variant: `body-sm`,
               color: `secondary`,
               as: `p`,
               children: n(`projects.folders.loading`),
             })
-          : o.length === 0
-            ? (0, G.jsx)(V, {
+          : s.length === 0
+            ? (0, W.jsx)(z, {
                 variant: `body-md`,
                 as: `p`,
-                className: Yu.empty,
-                "data-testid": L.develop.projectFoldersEmpty,
+                className: Xu.empty,
+                "data-testid": F.develop.projectFoldersEmpty,
                 children: n(`projects.folders.empty`),
               })
-            : (0, G.jsx)(`ul`, {
-                className: Yu.list,
-                children: o.map((e) =>
-                  (0, G.jsx)(
-                    $u,
-                    { path: e.path, onRemove: (t) => void a(e.path, () => Zu(t)) },
+            : (0, W.jsx)(`ul`, {
+                className: Xu.list,
+                children: s.map((e) =>
+                  (0, W.jsx)(
+                    ed,
+                    { path: e.path, onRemove: (t) => void o(e.path, () => Qu(t)) },
                     e.path,
                   ),
                 ),
@@ -7841,34 +7842,34 @@ function Qu({ isOpen: e, onClose: t }) {
     }),
   });
 }
-function $u({ path: e, onRemove: t }) {
-  let { t: n } = z(`unrealEngine`),
-    r = Wr(e);
-  return (0, G.jsxs)(`li`, {
-    className: Yu.row,
-    "data-testid": L.develop.projectFolderRow,
+function ed({ path: e, onRemove: t }) {
+  let { t: n } = L(`unrealEngine`),
+    r = Kr(e);
+  return (0, W.jsxs)(`li`, {
+    className: Xu.row,
+    "data-testid": F.develop.projectFolderRow,
     "data-path": e,
     children: [
-      (0, G.jsx)(`span`, { className: Yu.path, children: r }),
-      (0, G.jsx)(H, {
+      (0, W.jsx)(`span`, { className: Xu.path, children: r }),
+      (0, W.jsx)(B, {
         variant: `ghost`,
         size: `sm`,
         onClick: (e) => t(e.currentTarget.closest(`li`)),
         "aria-label": n(`projects.folders.removeAria`, { path: r }),
-        "data-testid": L.develop.projectFolderRemove,
+        "data-testid": F.develop.projectFolderRemove,
         children: n(`projects.folders.remove`),
       }),
     ],
   });
 }
-function ed(e) {
+function td(e) {
   let t = e.filter(
       (e) =>
         e.type === `engine` &&
         (e.status === `ok` || e.status === `update`) &&
         (e.appId !== void 0 || e.local !== void 0) &&
         !e.local?.folderMissing &&
-        !ye(e),
+        !Xe(e),
     ),
     n = (e) => [+!e.prerelease, e.versionSort, +!e.local],
     r = null;
@@ -7884,30 +7885,30 @@ function ed(e) {
   }
   return r;
 }
-function td(e) {
-  let { installed: t, installedSettled: n } = te(),
-    r = Fi(),
-    i = ea(),
-    a = le(),
-    o = ct(),
-    s = Bt(),
-    c = (0, W.useMemo)(() => ed(t), [t]),
-    l = (0, W.useCallback)(() => {
-      c && (c.local ? i.launch(c.local.path) : c.appId && bi(c.appId, r.launch(c.appId, c.name)));
+function nd(e) {
+  let { installed: t, installedSettled: n } = ft(),
+    r = Li(),
+    i = na(),
+    a = gt(),
+    o = ye(),
+    s = Ut(),
+    c = (0, U.useMemo)(() => td(t), [t]),
+    l = (0, U.useCallback)(() => {
+      c && (c.local ? i.launch(c.local.path) : c.appId && Si(c.appId, r.launch(c.appId, c.name)));
     }, [c, r, i]),
-    u = pa(c),
+    u = ha(c),
     d = n
       ? c
         ? { kind: `open`, run: l, engineName: c.name, status: u ? `launching` : void 0 }
         : { kind: `getFromTools`, run: e }
       : { kind: `pending` },
-    f = a ? de(a) : De,
+    f = a ? vt(a) : dt,
     p = a?.installed ? f : null,
-    m = pa(p),
-    h = ha(p) && !ma(f);
+    m = ha(p),
+    h = _a(p) && !ga(f);
   return {
     project: d,
-    island: _t(f.platforms, s)
+    island: j(f.platforms, s)
       ? o
         ? a?.installed
           ? {
@@ -7920,7 +7921,7 @@ function td(e) {
       : null,
   };
 }
-var nd = {
+var rd = {
   root: `hIXjEWbL`,
   glyph: `pedLxQ5I`,
   textBlock: `d-IeHnU5`,
@@ -7930,25 +7931,25 @@ var nd = {
   cardText: `_6QjlOQF4`,
   cardActions: `juLkW9rv`,
 };
-function rd({ icon: e, title: t, description: n, children: r, testId: i }) {
-  return (0, G.jsxs)(`div`, {
-    className: nd.card,
+function id({ icon: e, title: t, description: n, children: r, testId: i }) {
+  return (0, W.jsxs)(`div`, {
+    className: rd.card,
     "data-testid": i,
     children: [
-      (0, G.jsx)(`span`, { className: nd.cardIcon, children: e }),
-      (0, G.jsxs)(`div`, {
-        className: nd.cardText,
+      (0, W.jsx)(`span`, { className: rd.cardIcon, children: e }),
+      (0, W.jsxs)(`div`, {
+        className: rd.cardText,
         children: [
-          (0, G.jsx)(V, { as: `h3`, variant: `ui-lg`, weight: `bold`, children: t }),
-          (0, G.jsx)(V, { as: `p`, variant: `body-md`, color: `secondary`, children: n }),
+          (0, W.jsx)(z, { as: `h3`, variant: `ui-lg`, weight: `bold`, children: t }),
+          (0, W.jsx)(z, { as: `p`, variant: `body-md`, color: `secondary`, children: n }),
         ],
       }),
-      (0, G.jsx)(`div`, { className: nd.cardActions, children: r }),
+      (0, W.jsx)(`div`, { className: rd.cardActions, children: r }),
     ],
   });
 }
-function id({ starters: e, onAdd: t, addPending: n, onManageFolders: r }) {
-  let { t: i } = z(`unrealEngine`),
+function ad({ starters: e, onAdd: t, addPending: n, onManageFolders: r }) {
+  let { t: i } = L(`unrealEngine`),
     { project: a, island: o } = e,
     s = { width: 24, height: 24, "aria-hidden": !0 },
     c = (e) =>
@@ -7956,21 +7957,21 @@ function id({ starters: e, onAdd: t, addPending: n, onManageFolders: r }) {
     l = a.kind === `getFromTools` && o?.kind === `getFromTools`,
     u = a.kind === `open` ? a.status : void 0,
     d = o?.kind === `open` ? o.status : void 0;
-  return (0, G.jsxs)(`div`, {
-    className: nd.root,
-    "data-testid": L.develop.projectsEmptyState,
+  return (0, W.jsxs)(`div`, {
+    className: rd.root,
+    "data-testid": F.develop.projectsEmptyState,
     role: `status`,
     children: [
-      (0, G.jsx)(tr, { width: 32, height: 32, className: nd.glyph }),
-      (0, G.jsxs)(`div`, {
-        className: nd.textBlock,
+      (0, W.jsx)(ir, { width: 32, height: 32, className: rd.glyph }),
+      (0, W.jsxs)(`div`, {
+        className: rd.textBlock,
         children: [
-          (0, G.jsx)(V, {
+          (0, W.jsx)(z, {
             variant: `heading-md`,
             as: `h2`,
             children: i(`projects.emptyState.title`),
           }),
-          (0, G.jsx)(V, {
+          (0, W.jsx)(z, {
             variant: `body-lg`,
             color: `secondary`,
             as: `p`,
@@ -7978,35 +7979,35 @@ function id({ starters: e, onAdd: t, addPending: n, onManageFolders: r }) {
           }),
         ],
       }),
-      (0, G.jsxs)(`div`, {
-        className: nd.cards,
+      (0, W.jsxs)(`div`, {
+        className: rd.cards,
         children: [
           l
-            ? (0, G.jsx)(rd, {
-                icon: (0, G.jsx)(Kn, { ...s }),
+            ? (0, W.jsx)(id, {
+                icon: (0, W.jsx)(Yn, { ...s }),
                 title: i(`projects.emptyState.toolsTitle`),
                 description: i(`projects.emptyState.toolsDescription`),
-                testId: L.develop.projectsEmptyToolsCard,
-                children: (0, G.jsx)(H, {
+                testId: F.develop.projectsEmptyToolsCard,
+                children: (0, W.jsx)(B, {
                   variant: `primary`,
                   fullWidth: !0,
                   onClick: a.run,
-                  "data-testid": L.develop.projectsEmptyTools,
+                  "data-testid": F.develop.projectsEmptyTools,
                   children: i(`projects.emptyState.goToTools`),
                 }),
               })
-            : (0, G.jsxs)(G.Fragment, {
+            : (0, W.jsxs)(W.Fragment, {
                 children: [
                   o &&
-                    (0, G.jsx)(rd, {
-                      icon: (0, G.jsx)(Qn, { ...s }),
+                    (0, W.jsx)(id, {
+                      icon: (0, W.jsx)(tr, { ...s }),
                       title: i(`projects.emptyState.islandTitle`),
                       description:
                         o.kind === `getFromTools`
                           ? i(`projects.emptyState.islandInstallDescription`)
                           : i(`projects.emptyState.islandDescription`),
-                      testId: L.develop.projectsEmptyIslandCard,
-                      children: (0, G.jsx)(H, {
+                      testId: F.develop.projectsEmptyIslandCard,
+                      children: (0, W.jsx)(B, {
                         variant: `primary`,
                         fullWidth: !0,
                         onClick: o.kind === `pending` ? void 0 : o.run,
@@ -8014,7 +8015,7 @@ function id({ starters: e, onAdd: t, addPending: n, onManageFolders: r }) {
                         disabled: d !== void 0,
                         "data-starter": o.kind,
                         "data-launch": d,
-                        "data-testid": L.develop.projectsEmptyIsland,
+                        "data-testid": F.develop.projectsEmptyIsland,
                         children:
                           c(d) ??
                           (o.kind === `getFromTools`
@@ -8022,8 +8023,8 @@ function id({ starters: e, onAdd: t, addPending: n, onManageFolders: r }) {
                             : i(`projects.emptyState.islandOpen`)),
                       }),
                     }),
-                  (0, G.jsx)(rd, {
-                    icon: (0, G.jsx)(Wn, { ...s }),
+                  (0, W.jsx)(id, {
+                    icon: (0, W.jsx)(qn, { ...s }),
                     title: i(`projects.emptyState.createTitle`),
                     description:
                       a.kind === `open` && a.engineName
@@ -8031,8 +8032,8 @@ function id({ starters: e, onAdd: t, addPending: n, onManageFolders: r }) {
                         : a.kind === `getFromTools`
                           ? i(`projects.emptyState.createInstallDescription`)
                           : i(`projects.emptyState.createPendingDescription`),
-                    testId: L.develop.projectsEmptyCreateCard,
-                    children: (0, G.jsx)(H, {
+                    testId: F.develop.projectsEmptyCreateCard,
+                    children: (0, W.jsx)(B, {
                       variant: `primary`,
                       fullWidth: !0,
                       onClick: a.kind === `pending` ? void 0 : a.run,
@@ -8040,7 +8041,7 @@ function id({ starters: e, onAdd: t, addPending: n, onManageFolders: r }) {
                       disabled: u !== void 0,
                       "data-starter": a.kind,
                       "data-launch": u,
-                      "data-testid": L.develop.projectsEmptyCreate,
+                      "data-testid": F.develop.projectsEmptyCreate,
                       children:
                         c(u) ??
                         (a.kind === `getFromTools`
@@ -8050,38 +8051,38 @@ function id({ starters: e, onAdd: t, addPending: n, onManageFolders: r }) {
                   }),
                 ],
               }),
-          (0, G.jsx)(rd, {
-            icon: (0, G.jsx)(Gn, { ...s }),
+          (0, W.jsx)(id, {
+            icon: (0, W.jsx)(Jn, { ...s }),
             title: i(`projects.emptyState.addTitle`),
             description: i(`projects.add.hint`),
-            testId: L.develop.projectsEmptyAddCard,
-            children: (0, G.jsx)(H, {
+            testId: F.develop.projectsEmptyAddCard,
+            children: (0, W.jsx)(B, {
               variant: `secondary`,
               fullWidth: !0,
-              leftIcon: (0, G.jsx)(Rn, { width: 16, height: 16, "aria-hidden": `true` }),
+              leftIcon: (0, W.jsx)(Vn, { width: 16, height: 16, "aria-hidden": `true` }),
               onClick: t,
               loading: n,
               disabled: n,
-              "data-testid": L.develop.projectsEmptyAdd,
+              "data-testid": F.develop.projectsEmptyAdd,
               children: i(`projects.add.button`),
             }),
           }),
         ],
       }),
       r &&
-        (0, G.jsx)(H, {
+        (0, W.jsx)(B, {
           variant: `ghost`,
           onClick: r,
-          "data-testid": L.develop.projectsEmptyManageFolders,
+          "data-testid": F.develop.projectsEmptyManageFolders,
           children: i(`projects.folders.manage`),
         }),
     ],
   });
 }
-function ad({ onOpenTools: e, ...t }) {
-  return (0, G.jsx)(id, { starters: td(e), ...t });
+function od({ onOpenTools: e, ...t }) {
+  return (0, W.jsx)(ad, { starters: nd(e), ...t });
 }
-function od({
+function sd({
   isOpen: e,
   onClose: t,
   filters: n,
@@ -8093,10 +8094,10 @@ function od({
   latestStateOptions: c,
   versionOptions: l,
 }) {
-  let { t: u } = z([`unrealEngine`, `library`]),
-    d = qe((e) => e.sortOrder),
-    f = qe((e) => e.setSortOrder),
-    p = Yr((e) => e.ueProjectsViewMode) !== `list`,
+  let { t: u } = L([`unrealEngine`, `library`]),
+    d = Ye((e) => e.sortOrder),
+    f = Ye((e) => e.setSortOrder),
+    p = Zr((e) => e.ueProjectsViewMode) !== `list`,
     m = [
       {
         group: `visibility`,
@@ -8119,63 +8120,63 @@ function od({
         options: l.map((e) => ({ value: e, label: u(`projects.version`, { version: e }) })),
       },
     ],
-    [h, g] = (0, W.useState)(() => new Set()),
+    [h, g] = (0, U.useState)(() => new Set()),
     _ = (e) => {
       g((t) => {
         let n = new Set(t);
         return n.has(e) ? n.delete(e) : n.add(e), n;
       });
     },
-    v = (0, W.useRef)(null),
-    y = (0, W.useRef)(null),
-    b = ot({ isOpen: e, closeRef: y, panelRef: v }),
+    v = (0, U.useRef)(null),
+    y = (0, U.useRef)(null),
+    b = ct({ isOpen: e, closeRef: y, panelRef: v }),
     x = (e) => {
       b(e), t();
     };
-  Be({ isOpen: e, onClose: x, panelRef: v });
-  let S = wc(),
-    C = (0, G.jsxs)(`aside`, {
+  Ue({ isOpen: e, onClose: x, panelRef: v });
+  let S = Tc(),
+    w = (0, W.jsxs)(`aside`, {
       ref: v,
-      className: `${N.panel} ${S ? `` : Ec.belowTabBar} ${e ? N.panelOpen : ``}`,
+      className: `${C.panel} ${S ? `` : Dc.belowTabBar} ${e ? C.panelOpen : ``}`,
       "aria-label": u(`engines.filters.panelAria`),
       "aria-hidden": !e,
       inert: !e,
       children: [
-        (0, G.jsxs)(`div`, {
-          className: N.header,
+        (0, W.jsxs)(`div`, {
+          className: C.header,
           children: [
-            (0, G.jsx)(`span`, {
-              className: N.headerTitle,
+            (0, W.jsx)(`span`, {
+              className: C.headerTitle,
               children: u(p ? `library:filters.titleAndSort` : `engines.filters.label`),
             }),
-            (0, G.jsxs)(`div`, {
-              className: N.headerActions,
+            (0, W.jsxs)(`div`, {
+              className: C.headerActions,
               children: [
-                (0, G.jsx)(`button`, {
+                (0, W.jsx)(`button`, {
                   type: `button`,
-                  className: N.clearButton,
+                  className: C.clearButton,
                   onClick: a,
                   disabled: i === 0,
                   children: u(`engines.filters.clear`),
                 }),
-                (0, G.jsx)(`button`, {
+                (0, W.jsx)(`button`, {
                   type: `button`,
                   ref: y,
-                  className: N.closeButton,
+                  className: C.closeButton,
                   onClick: () => x(`close`),
                   "aria-label": u(`engines.filters.closeAria`),
-                  children: (0, G.jsx)(Xn, { width: 16, height: 16, "aria-hidden": `true` }),
+                  children: (0, W.jsx)($n, { width: 16, height: 16, "aria-hidden": `true` }),
                 }),
               ],
             }),
           ],
         }),
-        (0, G.jsx)(`div`, { className: N.divider }),
+        (0, W.jsx)(`div`, { className: C.divider }),
         p &&
-          (0, G.jsx)(Tc, {
+          (0, W.jsx)(Ec, {
             name: `projects-sort`,
             value: d,
-            options: Ne(d).map((e) => ({ value: e, label: u(`projects.sort.${e}`) })),
+            options: Ie(d).map((e) => ({ value: e, label: u(`projects.sort.${e}`) })),
             onChange: f,
           }),
         m
@@ -8183,44 +8184,44 @@ function od({
           .map((e) => {
             let t = !h.has(e.group),
               i = n[e.group];
-            return (0, G.jsxs)(
+            return (0, W.jsxs)(
               `div`,
               {
                 children: [
-                  (0, G.jsxs)(`button`, {
+                  (0, W.jsxs)(`button`, {
                     type: `button`,
-                    className: N.sectionHeader,
+                    className: C.sectionHeader,
                     onClick: () => _(e.group),
                     "aria-expanded": t,
                     children: [
-                      (0, G.jsx)(`span`, { className: N.sectionLabel, children: u(e.titleKey) }),
-                      (0, G.jsx)(qn, {
+                      (0, W.jsx)(`span`, { className: C.sectionLabel, children: u(e.titleKey) }),
+                      (0, W.jsx)(Xn, {
                         width: 20,
                         height: 20,
-                        className: `${N.sectionChevron} ${t ? `` : N.sectionChevronCollapsed}`,
+                        className: `${C.sectionChevron} ${t ? `` : C.sectionChevronCollapsed}`,
                       }),
                     ],
                   }),
-                  (0, G.jsx)(`div`, {
-                    className: `${N.sectionContent} ${t ? N.sectionContentOpen : ``}`,
-                    children: (0, G.jsx)(`div`, {
-                      className: N.sectionContentInner,
-                      children: (0, G.jsx)(`div`, {
-                        className: `${N.optionsGrid} ${t ? N.optionsGridVisible : ``}`,
+                  (0, W.jsx)(`div`, {
+                    className: `${C.sectionContent} ${t ? C.sectionContentOpen : ``}`,
+                    children: (0, W.jsx)(`div`, {
+                      className: C.sectionContentInner,
+                      children: (0, W.jsx)(`div`, {
+                        className: `${C.optionsGrid} ${t ? C.optionsGridVisible : ``}`,
                         children: e.options.map((t) =>
-                          (0, G.jsxs)(
+                          (0, W.jsxs)(
                             `label`,
                             {
-                              className: N.checkboxLabel,
+                              className: C.checkboxLabel,
                               children: [
-                                (0, G.jsx)(`input`, {
+                                (0, W.jsx)(`input`, {
                                   type: `checkbox`,
-                                  className: N.checkbox,
+                                  className: C.checkbox,
                                   checked: i.has(t.value),
                                   onChange: () => r(e.group, t.value),
                                 }),
-                                (0, G.jsx)(`span`, {
-                                  className: N.checkboxText,
+                                (0, W.jsx)(`span`, {
+                                  className: C.checkboxText,
                                   children: t.label,
                                 }),
                               ],
@@ -8231,7 +8232,7 @@ function od({
                       }),
                     }),
                   }),
-                  (0, G.jsx)(`div`, { className: N.divider }),
+                  (0, W.jsx)(`div`, { className: C.divider }),
                 ],
               },
               e.group,
@@ -8239,9 +8240,9 @@ function od({
           }),
       ],
     });
-  return S ? (0, Cc.createPortal)(C, S) : C;
+  return S ? (0, wc.createPortal)(w, S) : w;
 }
-var sd = {
+var cd = {
     surface: `lS2Jq2Bj`,
     scrollArea: `eEthXH5z ZTxQNQTI MElDGyMm BDLuQZWJ`,
     gridArea: `_9Pb53eVZ`,
@@ -8252,27 +8253,27 @@ var sd = {
     grid: `JG7PeJfH`,
     empty: `NaUDDOGF`,
   },
-  cd = {
+  ld = {
     columns: `Wfbiq7Kx ZA91AbYw`,
     coverCell: `MkNC5lZa`,
     pin: `jN17NtfR`,
     createdWith: `-pXE4Sgq`,
     createdWithText: `CtjBpyep`,
   },
-  ld = { draft: `default`, inReview: `blue`, approved: `amber`, failed: `red`, upToDate: `green` },
-  ud = `—`,
-  dd = [`showInFolder`, `clone`, `showDetails`],
-  fd = [`description`, `createdWith`, `lastOpened`, `size`, `visibility`, `status`];
-function pd(e) {
-  let t = Lc.columns.find((t) => t.id === e)?.priority;
+  ud = { draft: `default`, inReview: `blue`, approved: `amber`, failed: `red`, upToDate: `green` },
+  dd = `—`,
+  fd = [`showInFolder`, `clone`, `showDetails`],
+  pd = [`description`, `createdWith`, `lastOpened`, `size`, `visibility`, `status`];
+function md(e) {
+  let t = Rc.columns.find((t) => t.id === e)?.priority;
   return t === void 0 ? { "data-col": e } : { "data-col": e, "data-col-priority": String(t) };
 }
-function md(e, t, n) {
-  if (e === `description`) return (0, G.jsx)(vr, { ...pd(e), children: t }, e);
+function hd(e, t, n) {
+  if (e === `description`) return (0, W.jsx)(H, { ...md(e), children: t }, e);
   let r = e === `size` ? { numeric: !0, className: Q.num } : {};
-  return (0, G.jsx)(vr, { id: e, sortable: !0, defaultOrder: n, ...r, ...pd(e), children: t }, e);
+  return (0, W.jsx)(H, { id: e, sortable: !0, defaultOrder: n, ...r, ...md(e), children: t }, e);
 }
-function hd({
+function gd({
   items: e,
   onOpen: t,
   onReveal: n,
@@ -8285,71 +8286,71 @@ function hd({
   onInstall: l,
   ariaLabel: u,
 }) {
-  let { t: d, i18n: f } = z(`unrealEngine`),
-    p = qe((e) => e.sortOrder),
-    m = qe((e) => e.setSortOrder),
-    h = Yr((e) => e.ueProjectsHiddenColumns),
-    g = qe((e) => e.toggleColumn),
-    _ = fd.filter((e) => !h.includes(e)),
-    v = (0, W.useRef)(null),
-    y = Bc(v, Lc);
-  Vc(v, Lc, `${_.join()}|${f.language}`);
-  let { sorted: b, onChange: x } = br();
-  (0, W.useEffect)(() => {
+  let { t: d, i18n: f } = L(`unrealEngine`),
+    p = Ye((e) => e.sortOrder),
+    m = Ye((e) => e.setSortOrder),
+    h = Zr((e) => e.ueProjectsHiddenColumns),
+    g = Ye((e) => e.toggleColumn),
+    _ = pd.filter((e) => !h.includes(e)),
+    v = (0, U.useRef)(null),
+    y = Vc(v, Rc);
+  Hc(v, Rc, `${_.join()}|${f.language}`);
+  let { sorted: b, onChange: x } = Sr();
+  (0, U.useEffect)(() => {
     if (!b || b.order === `none`) return;
-    let e = Ge[b.id];
+    let e = qe[b.id];
     e && m(e[b.order]);
   }, [b, m]);
-  let S = tt(p),
+  let S = nt(p),
     C = (e) => (S?.columnId === e ? S.direction : void 0);
-  return (0, G.jsx)(`div`, {
+  return (0, W.jsx)(`div`, {
     ref: v,
-    className: cd.columns,
-    children: (0, G.jsxs)(yr, {
+    className: ld.columns,
+    children: (0, W.jsxs)(xr, {
       className: Q.fixedTable,
       stickyHeader: !0,
       "aria-label": u,
       onStateChange: x,
       children: [
-        (0, G.jsx)(gr, {
-          children: (0, G.jsxs)(lr, {
+        (0, W.jsx)(yr, {
+          children: (0, W.jsxs)(fr, {
             children: [
-              (0, G.jsx)(vr, {
+              (0, W.jsx)(H, {
                 "data-col": `thumbnail`,
-                children: (0, G.jsx)(or, { children: d(`projects.table.thumbnailAria`) }),
+                children: (0, W.jsx)(lr, { children: d(`projects.table.thumbnailAria`) }),
               }),
-              (0, G.jsx)(vr, {
+              (0, W.jsx)(H, {
                 id: `name`,
                 sortable: !0,
                 defaultOrder: C(`name`),
                 "data-col": `name`,
                 children: d(`projects.table.name`),
               }),
-              _.map((e) => md(e, d(`projects.table.${e}`), C(e))),
-              (0, G.jsx)(vr, {
+              _.map((e) => hd(e, d(`projects.table.${e}`), C(e))),
+              (0, W.jsx)(H, {
                 noStretch: !0,
                 "data-col": `open`,
-                children: (0, G.jsx)(or, { children: d(`projects.table.openAria`) }),
+                children: (0, W.jsx)(lr, { children: d(`projects.table.openAria`) }),
               }),
-              (0, G.jsxs)(vr, {
+              (0, W.jsxs)(H, {
                 noStretch: !0,
                 "data-col": `more`,
                 children: [
-                  (0, G.jsx)(or, { children: d(`projects.table.moreAria`) }),
-                  (0, G.jsx)(`div`, {
+                  (0, W.jsx)(lr, { children: d(`projects.table.moreAria`) }),
+                  (0, W.jsx)(`div`, {
                     className: Q.actions,
-                    children: (0, G.jsx)(Nc, {
-                      columns: fd.map((e) => ({
+                    children: (0, W.jsx)(Pc, {
+                      columns: pd.map((e) => ({
                         id: e,
                         label: d(`projects.table.${e}`),
-                        testId: `${L.develop.projectsColumnOption}-${e}`,
+                        testId: `${F.develop.projectsColumnOption}-${e}`,
                       })),
                       hiddenIds: h,
                       droppedIds: y,
                       droppedLabel: d(`table.notEnoughRoom`),
                       onToggle: g,
                       ariaLabel: d(`projects.table.columnsMenuAria`),
-                      testId: L.develop.projectsColumnsMenu,
+                      testId: F.develop.projectsColumnsMenu,
                     }),
                   }),
                 ],
@@ -8357,10 +8358,10 @@ function hd({
             ],
           }),
         }),
-        (0, G.jsx)(pr, {
+        (0, W.jsx)(gr, {
           children: e.map((e) =>
-            (0, G.jsx)(
-              gd,
+            (0, W.jsx)(
+              _d,
               {
                 project: e,
                 columns: _,
@@ -8371,7 +8372,7 @@ function hd({
                 isPinned: a(e.id),
                 onTogglePin: o,
                 onRemoveFromList: s,
-                engine: c?.(e) ?? wu,
+                engine: c?.(e) ?? Tu,
                 onInstall: l,
               },
               e.id,
@@ -8382,93 +8383,93 @@ function hd({
     }),
   });
 }
-function gd({
+function _d({
   project: e,
   columns: t,
   onOpen: n,
-  onReveal: i,
-  onShowDetails: a,
-  onRename: o,
-  isPinned: s,
-  onTogglePin: c,
-  onRemoveFromList: l,
-  engine: u,
-  onInstall: d,
-  ...f
+  onReveal: r,
+  onShowDetails: i,
+  onRename: a,
+  isPinned: o,
+  onTogglePin: s,
+  onRemoveFromList: c,
+  engine: l,
+  onInstall: u,
+  ...d
 }) {
-  let { t: p, i18n: m } = z(`unrealEngine`),
-    h = Cr(),
-    g = r(e.thumbUrl ? void 0 : e.path),
-    _ = e.thumbUrl ?? g ?? M,
-    v = Rt(At(e.id)),
-    y = u.kind === `installable` ? u.engineId : null,
-    b = u.kind === `installing`,
-    x = u.kind === `unknown`,
-    S = e.versionLabel
+  let { t: f, i18n: p } = L(`unrealEngine`),
+    m = Tr(),
+    h = g(e.thumbUrl ? void 0 : e.path),
+    _ = e.thumbUrl ?? h ?? b,
+    v = Vt(Nt(e.id)),
+    y = l.kind === `installable` ? l.engineId : null,
+    x = l.kind === `installing`,
+    S = l.kind === `unknown`,
+    C = e.versionLabel
       ? e.kind === `uefn`
         ? e.versionLabel
-        : p(`projects.table.createdWithUe`, { version: e.versionLabel })
-      : p(`projects.versionUnknown`),
-    C = [
-      { label: p(s ? `projects.card.unpin` : `projects.card.pin`), value: `pin` },
-      { label: p(`projects.card.rename`), value: `rename` },
-      ...dd.map((e) => ({ label: p(`projects.card.${e}`), value: e })),
-      ...(l ? Wu(e, p) : []),
-      Lu(p),
+        : f(`projects.table.createdWithUe`, { version: e.versionLabel })
+      : f(`projects.versionUnknown`),
+    w = [
+      { label: f(o ? `projects.card.unpin` : `projects.card.pin`), value: `pin` },
+      { label: f(`projects.card.rename`), value: `rename` },
+      ...fd.map((e) => ({ label: f(`projects.card.${e}`), value: e })),
+      ...(c ? Gu(e, f) : []),
+      Ru(f),
     ],
-    w = (t) => {
+    T = (t) => {
       t === `pin`
-        ? c(e.id)
+        ? s(e.id)
         : t === `rename`
-          ? o(e)
+          ? a(e)
           : t === `removeFromList`
-            ? l?.(e)
+            ? c?.(e)
             : t === `showDetails`
-              ? a(e)
+              ? i(e)
               : t === `showInFolder`
-                ? i(e.id)
-                : t === `creatorPortal` && Ru();
+                ? r(e.id)
+                : t === `creatorPortal` && zu();
     },
-    T = e.description ?? ``,
-    E = e.sizeBytes > 0 ? h(e.sizeBytes) : ud,
-    D = e.lastOpenedIso ? fi(e.lastOpenedIso, m.language) : ud,
+    E = e.description ?? ``,
+    D = e.sizeBytes > 0 ? m(e.sizeBytes) : dd,
+    ee = e.lastOpenedIso ? mi(e.lastOpenedIso, p.language) : dd,
     O = {
-      description: (0, G.jsx)(
-        U,
+      description: (0, W.jsx)(
+        V,
         {
-          ...pd(`description`),
-          children: T ? (0, G.jsx)(`span`, { className: Q.desc, title: T, children: T }) : ud,
+          ...md(`description`),
+          children: E ? (0, W.jsx)(`span`, { className: Q.desc, title: E, children: E }) : dd,
         },
         `description`,
       ),
-      createdWith: (0, G.jsx)(
-        U,
+      createdWith: (0, W.jsx)(
+        V,
         {
-          ...pd(`createdWith`),
-          children: (0, G.jsxs)(`div`, {
-            className: cd.createdWith,
+          ...md(`createdWith`),
+          children: (0, W.jsxs)(`div`, {
+            className: ld.createdWith,
             children: [
-              (0, G.jsx)(`span`, {
+              (0, W.jsx)(`span`, {
                 className: Q.thumb,
                 "aria-hidden": `true`,
-                children: (0, G.jsx)(`img`, {
+                children: (0, W.jsx)(`img`, {
                   className: Q.thumbImg,
-                  src: nt,
+                  src: He,
                   alt: ``,
                   draggable: !1,
                 }),
               }),
-              (0, G.jsxs)(`span`, {
-                className: cd.createdWithText,
+              (0, W.jsxs)(`span`, {
+                className: ld.createdWithText,
                 children: [
-                  (0, G.jsx)(V, {
+                  (0, W.jsx)(z, {
                     variant: `body-md`,
                     color: `primary`,
                     as: `span`,
                     truncate: !0,
-                    children: S,
+                    children: C,
                   }),
-                  Ou(u) && (0, G.jsx)(Bu, {}),
+                  ku(l) && (0, W.jsx)(Vu, {}),
                 ],
               }),
             ],
@@ -8476,61 +8477,61 @@ function gd({
         },
         `createdWith`,
       ),
-      lastOpened: (0, G.jsx)(U, { ...pd(`lastOpened`), children: D }, `lastOpened`),
-      size: (0, G.jsx)(U, { ...pd(`size`), numeric: !0, className: Q.num, children: E }, `size`),
-      visibility: (0, G.jsx)(
-        U,
+      lastOpened: (0, W.jsx)(V, { ...md(`lastOpened`), children: ee }, `lastOpened`),
+      size: (0, W.jsx)(V, { ...md(`size`), numeric: !0, className: Q.num, children: D }, `size`),
+      visibility: (0, W.jsx)(
+        V,
         {
-          ...pd(`visibility`),
-          children: e.visibility ? p(`projects.uefn.visibility.${e.visibility}`) : ud,
+          ...md(`visibility`),
+          children: e.visibility ? f(`projects.uefn.visibility.${e.visibility}`) : dd,
         },
         `visibility`,
       ),
-      status: (0, G.jsx)(
-        U,
+      status: (0, W.jsx)(
+        V,
         {
-          ...pd(`status`),
+          ...md(`status`),
           children: e.latestState
-            ? (0, G.jsx)(fr, {
-                label: p(`projects.table.statusLabels.${e.latestState}`),
-                color: ld[e.latestState],
+            ? (0, W.jsx)(hr, {
+                label: f(`projects.table.statusLabels.${e.latestState}`),
+                color: ud[e.latestState],
                 size: `sm`,
               })
-            : ud,
+            : dd,
         },
         `status`,
       ),
     };
-  return (0, G.jsxs)(lr, {
-    ...f,
+  return (0, W.jsxs)(fr, {
+    ...d,
     "data-testid": `project-row-${e.id}`,
     "data-project-id": e.id,
     "data-opening": v || void 0,
     children: [
-      (0, G.jsx)(U, {
-        children: (0, G.jsx)(`div`, {
-          className: `${Q.titleCell} ${cd.coverCell}`,
-          children: (0, G.jsx)(`span`, {
+      (0, W.jsx)(V, {
+        children: (0, W.jsx)(`div`, {
+          className: `${Q.titleCell} ${ld.coverCell}`,
+          children: (0, W.jsx)(`span`, {
             className: Q.thumb,
             style: { backgroundImage: `url(${_})` },
             "aria-hidden": `true`,
           }),
         }),
       }),
-      (0, G.jsx)(U, {
-        children: (0, G.jsxs)(`div`, {
+      (0, W.jsx)(V, {
+        children: (0, W.jsxs)(`div`, {
           className: Q.titleCell,
           children: [
-            s &&
-              (0, G.jsxs)(`span`, {
-                className: cd.pin,
-                title: p(`projects.table.pinnedAria`),
+            o &&
+              (0, W.jsxs)(`span`, {
+                className: ld.pin,
+                title: f(`projects.table.pinnedAria`),
                 children: [
-                  (0, G.jsx)(In, { width: 14, height: 14 }),
-                  (0, G.jsx)(or, { children: p(`projects.table.pinnedAria`) }),
+                  (0, W.jsx)(zn, { width: 14, height: 14 }),
+                  (0, W.jsx)(lr, { children: f(`projects.table.pinnedAria`) }),
                 ],
               }),
-            (0, G.jsx)(V, {
+            (0, W.jsx)(z, {
               variant: `body-md`,
               color: `primary`,
               as: `span`,
@@ -8542,53 +8543,53 @@ function gd({
         }),
       }),
       t.map((e) => O[e]),
-      (0, G.jsx)(jc, {
+      (0, W.jsx)(Mc, {
         children:
-          y || b
-            ? (0, G.jsx)(H, {
+          y || x
+            ? (0, W.jsx)(B, {
                 variant: `primary`,
                 size: `sm`,
-                "data-testid": L.develop.projectInstallEngine,
-                disabled: b,
-                onClick: () => y && d?.(y),
-                children: (0, G.jsx)(ns, {
-                  label: b
-                    ? p(`projects.installingEngine`)
-                    : p(`projects.installEngine`, { version: e.versionLabel }),
+                "data-testid": F.develop.projectInstallEngine,
+                disabled: x,
+                onClick: () => y && u?.(y),
+                children: (0, W.jsx)(is, {
+                  label: x
+                    ? f(`projects.installingEngine`)
+                    : f(`projects.installEngine`, { version: e.versionLabel }),
                   reserve: [
-                    p(`projects.installEngine`, { version: e.versionLabel }),
-                    p(`projects.installingEngine`),
+                    f(`projects.installEngine`, { version: e.versionLabel }),
+                    f(`projects.installingEngine`),
                   ],
                 }),
               })
-            : (0, G.jsx)(H, {
+            : (0, W.jsx)(B, {
                 variant: `primary`,
                 size: `sm`,
-                "data-testid": x ? L.develop.projectOpenWith : L.develop.projectOpen,
+                "data-testid": S ? F.develop.projectOpenWith : F.develop.projectOpen,
                 disabled: v,
                 onClick: () => n(e.id),
-                children: (0, G.jsx)(ns, {
-                  label: p(
-                    v ? `projects.opening` : x ? `projects.openWith.button` : `projects.card.open`,
+                children: (0, W.jsx)(is, {
+                  label: f(
+                    v ? `projects.opening` : S ? `projects.openWith.button` : `projects.card.open`,
                   ),
                   reserve: [
-                    p(x ? `projects.openWith.button` : `projects.card.open`),
-                    p(`projects.opening`),
+                    f(S ? `projects.openWith.button` : `projects.card.open`),
+                    f(`projects.opening`),
                   ],
                 }),
               }),
       }),
-      (0, G.jsx)(jc, {
-        children: (0, G.jsx)(Mc, {
-          items: C,
-          onSelect: w,
-          ariaLabel: p(`projects.card.optionsAria`, { name: e.name }),
+      (0, W.jsx)(Mc, {
+        children: (0, W.jsx)(Nc, {
+          items: w,
+          onSelect: T,
+          ariaLabel: f(`projects.card.optionsAria`, { name: e.name }),
         }),
       }),
     ],
   });
 }
-var _d = {
+var vd = {
     body: `_6Iro3o4U`,
     field: `ziaCQKIt`,
     labelRow: `Z6l99GFN`,
@@ -8597,17 +8598,17 @@ var _d = {
     counterWarn: `txqngwbG`,
     input: `wYPSIPPS`,
   },
-  vd = 8;
-function yd({ project: e, onConfirm: t, onClose: n }) {
-  let { t: r } = z(`unrealEngine`),
-    [i, a] = (0, W.useState)(``),
-    o = (0, W.useRef)(null),
-    s = (0, W.useId)(),
-    c = (0, W.useId)(),
+  yd = 8;
+function bd({ project: e, onConfirm: t, onClose: n }) {
+  let { t: r } = L(`unrealEngine`),
+    [i, a] = (0, U.useState)(``),
+    o = (0, U.useRef)(null),
+    s = (0, U.useId)(),
+    c = (0, U.useId)(),
     l = e?.id,
     u = e?.name;
   if (
-    ((0, W.useEffect)(() => {
+    ((0, U.useEffect)(() => {
       if (!l) return;
       a(u ?? ``);
       let e = setTimeout(() => o.current?.select(), 0);
@@ -8618,22 +8619,22 @@ function yd({ project: e, onConfirm: t, onClose: n }) {
     return null;
   let d = i.trim(),
     f = d.length > 0;
-  return (0, G.jsx)(ur, {
+  return (0, W.jsx)(pr, {
     isOpen: !0,
     onClose: n,
     title: r(`projects.rename.title`),
     "data-testid": `project-rename-modal`,
     variant: `v2`,
     size: `w472`,
-    footer: (0, G.jsxs)(mr, {
+    footer: (0, W.jsxs)(_r, {
       children: [
-        (0, G.jsx)(H, {
+        (0, W.jsx)(B, {
           variant: `ghost`,
           type: `button`,
           onClick: n,
           children: r(`projects.rename.cancel`),
         }),
-        (0, G.jsx)(H, {
+        (0, W.jsx)(B, {
           variant: `primary`,
           type: `submit`,
           form: c,
@@ -8643,34 +8644,34 @@ function yd({ project: e, onConfirm: t, onClose: n }) {
         }),
       ],
     }),
-    children: (0, G.jsx)(`form`, {
+    children: (0, W.jsx)(`form`, {
       id: c,
-      className: _d.body,
+      className: vd.body,
       onSubmit: (r) => {
         r.preventDefault(), f && (t(e.id, d), n());
       },
       noValidate: !0,
-      children: (0, G.jsxs)(`div`, {
-        className: _d.field,
+      children: (0, W.jsxs)(`div`, {
+        className: vd.field,
         children: [
-          (0, G.jsxs)(`div`, {
-            className: _d.labelRow,
+          (0, W.jsxs)(`div`, {
+            className: vd.labelRow,
             children: [
-              (0, G.jsx)(`label`, {
+              (0, W.jsx)(`label`, {
                 htmlFor: s,
-                className: _d.label,
+                className: vd.label,
                 children: r(`projects.rename.fieldLabel`),
               }),
-              (0, G.jsx)(`span`, {
-                className: `${_d.counter} ${i.length >= 60 - vd ? _d.counterWarn : ``}`,
+              (0, W.jsx)(`span`, {
+                className: `${vd.counter} ${i.length >= 60 - yd ? vd.counterWarn : ``}`,
                 children: `${i.length}/60`,
               }),
             ],
           }),
-          (0, G.jsx)(`input`, {
+          (0, W.jsx)(`input`, {
             id: s,
             ref: o,
-            className: _d.input,
+            className: vd.input,
             type: `text`,
             value: i,
             onChange: (e) => a(e.target.value),
@@ -8678,7 +8679,7 @@ function yd({ project: e, onConfirm: t, onClose: n }) {
             autoComplete: `off`,
             spellCheck: !1,
           }),
-          (0, G.jsx)(V, {
+          (0, W.jsx)(z, {
             variant: `body-sm`,
             color: `secondary`,
             as: `p`,
@@ -8689,321 +8690,321 @@ function yd({ project: e, onConfirm: t, onClose: n }) {
     }),
   });
 }
-function bd(e) {
+function xd(e) {
   return e ? (e < 560 ? 1 : e < 860 ? 2 : e < 1200 ? 3 : e < 1600 ? 4 : 5) : 3;
 }
-var xd = 24;
-function Sd(e, t) {
+var Sd = 24;
+function Cd(e, t) {
   if (!e) return;
   let n = Array.from(e.querySelectorAll(`[data-project-id]`)),
     r = n.find((e) => e.getAttribute(`data-project-id`) === t);
   r &&
-    Nu(
+    Pu(
       n,
       r,
       `[data-component="EdsDropdown"]`,
       document
-        .querySelector(`[data-testid="${L.develop.projectsMoreActions}"]`)
+        .querySelector(`[data-testid="${F.develop.projectsMoreActions}"]`)
         ?.closest(`[data-component="EdsDropdown"]`),
     );
 }
-function Cd({ onOpenProject: e, onRevealProject: t, onOpenTools: n, onOpenItem: r }) {
-  let { t: i } = z(`unrealEngine`),
-    a = Au(),
-    o = As({ surface: `projects`, onOpenDetails: r }),
-    s = (e) => o.startInstall(e, `configure`),
-    c = Cr(),
-    { projects: l, liveProjects: u, isLoading: d } = ie();
-  Mu((0, W.useMemo)(() => u.map((e) => e.id), [u]));
-  let f = me(l);
-  Qe({ context: `ue_projects`, keyword: f.keyword.trim(), resultCount: f.pinnedFirstItems.length });
-  let [m, g] = (0, W.useState)(null),
-    [_, v] = (0, W.useState)(null),
-    b = p(),
-    x = h(),
-    S = y(),
-    C = qe((e) => e.isFoldersOpen),
-    w = qe((e) => e.setFoldersOpen),
-    T = (e) => {
-      e.addedLocation && S(e.addedLocation, () => Sd(le.current, e.id));
+function wd({ onOpenProject: e, onRevealProject: t, onOpenTools: n, onOpenItem: r }) {
+  let { t: a } = L(`unrealEngine`),
+    o = ju(),
+    s = Ms({ surface: `projects`, onOpenDetails: r }),
+    c = (e) => s.startInstall(e, `configure`),
+    l = Tr(),
+    { projects: u, liveProjects: d, isLoading: f } = oe();
+  Nu((0, U.useMemo)(() => d.map((e) => e.id), [d]));
+  let p = ve(u);
+  et({ context: `ue_projects`, keyword: p.keyword.trim(), resultCount: p.pinnedFirstItems.length });
+  let [m, h] = (0, U.useState)(null),
+    [g, _] = (0, U.useState)(null),
+    v = se(),
+    y = ne(),
+    b = yt(),
+    x = Ye((e) => e.isFoldersOpen),
+    S = Ye((e) => e.setFoldersOpen),
+    C = (e) => {
+      e.addedLocation && b(e.addedLocation, () => Cd(le.current, e.id));
     },
-    E = !d && f.projectCount === 0,
-    { isFilterPanelOpen: D, setFilterPanelOpen: O } = f;
-  (0, W.useEffect)(() => {
-    E && D && O(!1);
-  }, [E, D, O]);
-  let ee = (k(E).data?.length ?? 0) > 0,
-    te = (0, W.useRef)(null),
-    { containerWidth: ne } = ve(te),
-    A = bd(ne),
-    j = f.viewMode === `list`,
-    re = j ? f.pinnedFirstItems : f.items,
-    { page: M, setPage: ae } = f,
-    oe = Math.max(1, Math.ceil(re.length / xd)),
-    se = Math.min(M, oe),
-    ce = re.slice((se - 1) * xd, se * xd),
-    le = (0, W.useRef)(null);
-  li(le, `develop:projects`, { ready: ne > 0 && !d });
+    w = !f && p.projectCount === 0,
+    { isFilterPanelOpen: T, setFilterPanelOpen: E } = p;
+  (0, U.useEffect)(() => {
+    w && T && E(!1);
+  }, [w, T, E]);
+  let D = (i(w).data?.length ?? 0) > 0,
+    ee = (0, U.useRef)(null),
+    { containerWidth: O } = Ee(ee),
+    te = xd(O),
+    k = p.viewMode === `list`,
+    re = k ? p.pinnedFirstItems : p.items,
+    { page: ie, setPage: ae } = p,
+    A = Math.max(1, Math.ceil(re.length / Sd)),
+    j = Math.min(ie, A),
+    ce = re.slice((j - 1) * Sd, j * Sd),
+    le = (0, U.useRef)(null);
+  di(le, `develop:projects`, { ready: O > 0 && !f });
   let ue = (n) =>
-    (0, G.jsx)(`div`, {
-      className: sd.grid,
-      style: { gridTemplateColumns: `repeat(${A}, minmax(0, 1fr))`, gap: `16px` },
+    (0, W.jsx)(`div`, {
+      className: cd.grid,
+      style: { gridTemplateColumns: `repeat(${te}, minmax(0, 1fr))`, gap: `16px` },
       children: n.map((n) =>
-        (0, G.jsx)(
-          Ku,
+        (0, W.jsx)(
+          qu,
           {
             project: n,
             onOpen: (t) => e(t, `projects_grid`),
             onReveal: t,
-            onShowDetails: g,
-            isPinned: f.isPinned(n.id),
-            onTogglePin: f.togglePin,
-            onRename: v,
-            onRemoveFromList: T,
-            engine: a(n),
-            onInstall: s,
+            onShowDetails: h,
+            isPinned: p.isPinned(n.id),
+            onTogglePin: p.togglePin,
+            onRename: _,
+            onRemoveFromList: C,
+            engine: o(n),
+            onInstall: c,
           },
           n.id,
         ),
       ),
     });
-  return (0, G.jsxs)(`div`, {
-    className: sd.surface,
+  return (0, W.jsxs)(`div`, {
+    className: cd.surface,
     children: [
-      (0, G.jsx)(`div`, {
+      (0, W.jsx)(`div`, {
         ref: le,
-        className: sd.scrollArea,
-        "data-testid": L.develop.projectsScroll,
-        children: (0, G.jsxs)(`div`, {
-          ref: te,
-          className: sd.gridArea,
+        className: cd.scrollArea,
+        "data-testid": F.develop.projectsScroll,
+        children: (0, W.jsxs)(`div`, {
+          ref: ee,
+          className: cd.gridArea,
           children: [
-            !j &&
-              f.pinnedItems.length > 0 &&
-              (0, G.jsxs)(`section`, {
-                className: sd.pinnedSection,
+            !k &&
+              p.pinnedItems.length > 0 &&
+              (0, W.jsxs)(`section`, {
+                className: cd.pinnedSection,
                 children: [
-                  (0, G.jsxs)(`div`, {
-                    className: sd.headingRow,
+                  (0, W.jsxs)(`div`, {
+                    className: cd.headingRow,
                     children: [
-                      (0, G.jsx)(sc, {
+                      (0, W.jsx)(cc, {
                         as: `h2`,
-                        className: sd.headingTitle,
-                        children: i(`projects.pinnedTitle`),
+                        className: cd.headingTitle,
+                        children: a(`projects.pinnedTitle`),
                       }),
-                      (0, G.jsx)(`span`, {
-                        className: sd.count,
-                        children: i(`projects.count`, { count: f.pinnedItems.length }),
+                      (0, W.jsx)(`span`, {
+                        className: cd.count,
+                        children: a(`projects.count`, { count: p.pinnedItems.length }),
                       }),
                     ],
                   }),
-                  ue(f.pinnedItems),
+                  ue(p.pinnedItems),
                 ],
               }),
-            f.projectCount > 0 &&
-              (0, G.jsxs)(`div`, {
-                className: sd.headingRow,
+            p.projectCount > 0 &&
+              (0, W.jsxs)(`div`, {
+                className: cd.headingRow,
                 children: [
-                  (0, G.jsx)(sc, {
+                  (0, W.jsx)(cc, {
                     as: `h2`,
-                    className: sd.headingTitle,
-                    children: i(`projects.allTitle`),
+                    className: cd.headingTitle,
+                    children: a(`projects.allTitle`),
                   }),
-                  (0, G.jsx)(`span`, {
-                    className: sd.count,
+                  (0, W.jsx)(`span`, {
+                    className: cd.count,
                     children:
-                      f.totalSizeBytes > 0
-                        ? i(`projects.footprint`, {
-                            count: f.projectCount,
-                            size: c(f.totalSizeBytes),
+                      p.totalSizeBytes > 0
+                        ? a(`projects.footprint`, {
+                            count: p.projectCount,
+                            size: l(p.totalSizeBytes),
                           })
-                        : i(`projects.count`, { count: f.projectCount }),
+                        : a(`projects.count`, { count: p.projectCount }),
                   }),
                 ],
               }),
-            f.projectCount === 0
-              ? d
-                ? (0, G.jsx)(`p`, { className: sd.empty, children: i(`projects.loading`) })
-                : (0, G.jsx)(ad, {
-                    onAdd: () => void x.add(),
-                    addPending: x.pending,
-                    onManageFolders: ee ? () => w(!0) : void 0,
+            p.projectCount === 0
+              ? f
+                ? (0, W.jsx)(`p`, { className: cd.empty, children: a(`projects.loading`) })
+                : (0, W.jsx)(od, {
+                    onAdd: () => void y.add(),
+                    addPending: y.pending,
+                    onManageFolders: D ? () => S(!0) : void 0,
                     onOpenTools: n,
                   })
               : re.length === 0
-                ? j || f.pinnedItems.length === 0
-                  ? (0, G.jsx)(st, {
-                      onResetFilters: f.reset,
+                ? k || p.pinnedItems.length === 0
+                  ? (0, W.jsx)(ht, {
+                      onResetFilters: p.reset,
                       testIds: {
-                        root: L.develop.projectsNoResults,
-                        reset: L.develop.projectsNoResultsReset,
+                        root: F.develop.projectsNoResults,
+                        reset: F.develop.projectsNoResultsReset,
                       },
                     })
                   : null
-                : (0, G.jsxs)(G.Fragment, {
+                : (0, W.jsxs)(W.Fragment, {
                     children: [
-                      j
-                        ? (0, G.jsx)(hd, {
+                      k
+                        ? (0, W.jsx)(gd, {
                             items: ce,
                             onOpen: (t) => e(t, `projects_list`),
                             onReveal: t,
-                            onShowDetails: g,
-                            onRename: v,
-                            isPinned: f.isPinned,
-                            onTogglePin: f.togglePin,
-                            onRemoveFromList: T,
-                            engineStateOf: a,
-                            onInstall: s,
-                            ariaLabel: i(`projects.table.ariaLabel`),
+                            onShowDetails: h,
+                            onRename: _,
+                            isPinned: p.isPinned,
+                            onTogglePin: p.togglePin,
+                            onRemoveFromList: C,
+                            engineStateOf: o,
+                            onInstall: c,
+                            ariaLabel: a(`projects.table.ariaLabel`),
                           })
                         : ue(ce),
-                      (0, G.jsx)(mu, {
-                        page: se,
-                        pageCount: oe,
+                      (0, W.jsx)(hu, {
+                        page: j,
+                        pageCount: A,
                         onPage: ae,
-                        label: i(`projects.title`),
-                        prevAria: i(`projects.pagination.prevAria`),
-                        nextAria: i(`projects.pagination.nextAria`),
-                        pageAria: (e) => i(`projects.pagination.pageAria`, { page: e }),
+                        label: a(`projects.title`),
+                        prevAria: a(`projects.pagination.prevAria`),
+                        nextAria: a(`projects.pagination.nextAria`),
+                        pageAria: (e) => a(`projects.pagination.pageAria`, { page: e }),
                       }),
                     ],
                   }),
           ],
         }),
       }),
-      (0, G.jsx)(od, {
-        isOpen: f.isFilterPanelOpen,
-        onClose: () => f.setFilterPanelOpen(!1),
-        filters: f.filters,
-        onToggle: f.toggleFilter,
-        activeFilterCount: f.activeFilterCount,
-        onReset: f.reset,
-        kindOptions: f.kindOptions,
-        visibilityOptions: f.visibilityOptions,
-        latestStateOptions: f.latestStateOptions,
-        versionOptions: f.versionOptions,
+      (0, W.jsx)(sd, {
+        isOpen: p.isFilterPanelOpen,
+        onClose: () => p.setFilterPanelOpen(!1),
+        filters: p.filters,
+        onToggle: p.toggleFilter,
+        activeFilterCount: p.activeFilterCount,
+        onReset: p.reset,
+        kindOptions: p.kindOptions,
+        visibilityOptions: p.visibilityOptions,
+        latestStateOptions: p.latestStateOptions,
+        versionOptions: p.versionOptions,
       }),
-      (0, G.jsx)(qu, { project: m, onClose: () => g(null) }),
-      (0, G.jsx)(yd, { project: _, onConfirm: b, onClose: () => v(null) }),
-      (0, G.jsx)(Qu, { isOpen: C, onClose: () => w(!1) }),
-      o.dialogs,
+      (0, W.jsx)(Ju, { project: m, onClose: () => h(null) }),
+      (0, W.jsx)(bd, { project: g, onConfirm: v, onClose: () => _(null) }),
+      (0, W.jsx)($u, { isOpen: x, onClose: () => S(!1) }),
+      s.dialogs,
     ],
   });
 }
-var wd = { body: `Q-qDQsNe`, section: `W9L532uB`, actions: `Y3l4u6Hq` },
-  Td = `https://www.unrealengine.com/ue-on-github`,
-  Ed = `https://dev.epicgames.com/documentation/unreal-engine/linux-development-quickstart-for-unreal-engine`;
-function Dd({ onOpenExternal: e }) {
-  let { t } = z(`unrealEngine`),
-    n = $i((e) => e.isOpen),
-    r = $i((e) => e.close),
-    i = we(),
-    a = xe(),
+var Td = { body: `Q-qDQsNe`, section: `W9L532uB`, actions: `Y3l4u6Hq` },
+  Ed = `https://www.unrealengine.com/ue-on-github`,
+  Dd = `https://dev.epicgames.com/documentation/unreal-engine/linux-development-quickstart-for-unreal-engine`;
+function Od({ onOpenExternal: e }) {
+  let { t } = L(`unrealEngine`),
+    n = ta((e) => e.isOpen),
+    r = ta((e) => e.close),
+    i = Ge(),
+    a = Qe(),
     o = (n, r, i) =>
-      (0, G.jsx)(H, {
+      (0, W.jsx)(B, {
         variant: `secondary`,
         size: `sm`,
         onClick: () => e(r),
-        rightIcon: (0, G.jsx)(Fn, { width: 16, height: 16, "aria-hidden": !0 }),
+        rightIcon: (0, W.jsx)(Rn, { width: 16, height: 16, "aria-hidden": !0 }),
         "aria-label": t(`learn.externalAria`, { name: n }),
         "data-testid": i,
         children: n,
       });
-  return (0, G.jsx)(ur, {
+  return (0, W.jsx)(pr, {
     isOpen: n,
     onClose: r,
     title: t(`engines.linux.title`),
-    "data-testid": L.develop.ueOnLinux.modal,
+    "data-testid": F.develop.ueOnLinux.modal,
     variant: `v2`,
     titleGap: `sm`,
     size: `w472`,
-    children: (0, G.jsxs)(`div`, {
-      className: wd.body,
+    children: (0, W.jsxs)(`div`, {
+      className: Td.body,
       children: [
-        (0, G.jsx)(V, {
+        (0, W.jsx)(z, {
           variant: `body-md`,
           color: `secondary`,
           as: `p`,
           children: t(`engines.linux.intro`),
         }),
-        (0, G.jsxs)(`section`, {
-          className: wd.section,
+        (0, W.jsxs)(`section`, {
+          className: Td.section,
           children: [
-            (0, G.jsx)(V, {
+            (0, W.jsx)(z, {
               variant: `heading-sm`,
               color: `primary`,
               as: `h3`,
               children: t(`engines.linux.quickstartHeading`),
             }),
-            (0, G.jsx)(V, {
+            (0, W.jsx)(z, {
               variant: `body-sm`,
               color: `secondary`,
               as: `p`,
               children: t(`engines.linux.quickstartBody`),
             }),
-            (0, G.jsx)(`div`, {
-              className: wd.actions,
-              children: o(t(`engines.linux.openQuickstart`), Ed, L.develop.ueOnLinux.quickstart),
+            (0, W.jsx)(`div`, {
+              className: Td.actions,
+              children: o(t(`engines.linux.openQuickstart`), Dd, F.develop.ueOnLinux.quickstart),
             }),
           ],
         }),
-        (0, G.jsxs)(`section`, {
-          className: wd.section,
+        (0, W.jsxs)(`section`, {
+          className: Td.section,
           children: [
-            (0, G.jsx)(V, {
+            (0, W.jsx)(z, {
               variant: `heading-sm`,
               color: `primary`,
               as: `h3`,
               children: t(`engines.linux.sourceHeading`),
             }),
-            (0, G.jsx)(V, {
+            (0, W.jsx)(z, {
               variant: `body-sm`,
               color: `secondary`,
               as: `p`,
               children: t(`engines.linux.sourceBody`),
             }),
-            (0, G.jsxs)(`div`, {
-              className: wd.actions,
+            (0, W.jsxs)(`div`, {
+              className: Td.actions,
               children: [
-                o(t(`engines.linux.openSource`), Ke, L.develop.ueOnLinux.source),
-                o(t(`engines.linux.linkAccount`), Td, L.develop.ueOnLinux.linkAccount),
+                o(t(`engines.linux.openSource`), xe, F.develop.ueOnLinux.source),
+                o(t(`engines.linux.linkAccount`), Ed, F.develop.ueOnLinux.linkAccount),
               ],
             }),
           ],
         }),
-        (0, G.jsxs)(`section`, {
-          className: wd.section,
+        (0, W.jsxs)(`section`, {
+          className: Td.section,
           children: [
-            (0, G.jsx)(V, {
+            (0, W.jsx)(z, {
               variant: `heading-sm`,
               color: `primary`,
               as: `h3`,
               children: t(`engines.linux.localHeading`),
             }),
-            (0, G.jsx)(V, {
+            (0, W.jsx)(z, {
               variant: `body-sm`,
               color: `secondary`,
               as: `p`,
               children: t(`engines.linux.localBody`),
             }),
-            (0, G.jsxs)(`div`, {
-              className: wd.actions,
+            (0, W.jsxs)(`div`, {
+              className: Td.actions,
               children: [
-                (0, G.jsx)(H, {
+                (0, W.jsx)(B, {
                   variant: `secondary`,
                   size: `sm`,
                   disabled: a.pending,
                   onClick: () => void a.rescan(),
-                  "data-testid": L.develop.ueOnLinux.rescan,
+                  "data-testid": F.develop.ueOnLinux.rescan,
                   children: t(`engines.rescanLocal`),
                 }),
-                (0, G.jsx)(H, {
+                (0, W.jsx)(B, {
                   variant: `secondary`,
                   size: `sm`,
                   onClick: () => {
                     r(), i();
                   },
-                  "data-testid": L.develop.ueOnLinux.addFolder,
+                  "data-testid": F.develop.ueOnLinux.addFolder,
                   children: t(`engines.addLocal`),
                 }),
               ],
@@ -9014,15 +9015,15 @@ function Dd({ onOpenExternal: e }) {
     }),
   });
 }
-function Od({ nav: e, base: t }) {
-  let { t: n } = z(`unrealEngine`),
-    r = Tt(),
-    { projects: i } = ie(),
-    a = ni(),
-    o = Gt((e) => e.addToast),
-    [s, c] = (0, W.useState)(null),
+function kd({ nav: e, base: t }) {
+  let { t: n } = L(`unrealEngine`),
+    r = Ot(),
+    { projects: i } = oe(),
+    a = ii(),
+    o = Jt((e) => e.addToast),
+    [s, c] = (0, U.useState)(null),
     l = (e) => {
-      Ce(e) && r(Ae(t, e));
+      We(e) && r(pe(t, e));
     },
     u = (e) => {
       r(`/store/${e}`);
@@ -9034,20 +9035,20 @@ function Od({ nav: e, base: t }) {
     },
     p = (e, t, r) => {
       let a = i.find((t) => t.id === e),
-        s = At(e);
-      Ot(s, void 0, 6e4) &&
-        F(`launch_ue_project`, {
+        s = Nt(e);
+      jt(s, void 0, 6e4) &&
+        N(`launch_ue_project`, {
           uprojectPath: e,
           engineVersion: null,
           enginePath: r,
           source: t,
         }).catch((e) => {
-          Dt(s),
-            I(`warn`, `Engines.ProjectLaunchFailed`, `launch_ue_project failed`, {
-              ...Ut(e),
+          At(s),
+            P(`warn`, `Engines.ProjectLaunchFailed`, `launch_ue_project failed`, {
+              ...Kt(e),
               context: { error: e },
             });
-          let t = zt(e) ? e.code : void 0;
+          let t = Ht(e) ? e.code : void 0;
           o(
             t === `ENGINE_VERSION_UNKNOWN`
               ? n(`projects.engineUnknown`)
@@ -9063,41 +9064,41 @@ function Od({ nav: e, base: t }) {
         });
     },
     m = (e) => {
-      F(`reveal_ue_project`, { uprojectPath: e }).catch(() => {
+      N(`reveal_ue_project`, { uprojectPath: e }).catch(() => {
         o(n(`projects.revealFailed`), `error`);
       });
     },
     h = (e) => {
-      F(`open_url`, { url: e }).catch((t) => {
-        I(`warn`, `Engines.LinkOpenFailed`, `open_url failed`, {
-          ...Ut(t),
-          context: { url: e, error: Ht(t) },
+      N(`open_url`, { url: e }).catch((t) => {
+        P(`warn`, `Engines.LinkOpenFailed`, `open_url failed`, {
+          ...Kt(t),
+          context: { url: e, error: Gt(t) },
         });
       });
     },
     g = (e) => {
       switch (e) {
         case `engines`:
-          return (0, G.jsx)(Ml, { onOpenItem: l, onOpenStoreProduct: u });
+          return (0, W.jsx)(Nl, { onOpenItem: l, onOpenStoreProduct: u });
         case `projects`:
-          return (0, G.jsx)(Cd, {
+          return (0, W.jsx)(wd, {
             onOpenProject: f,
             onRevealProject: m,
             onOpenTools: () => r(t),
             onOpenItem: l,
           });
         case `news`:
-          return (0, G.jsx)(yu, { onOpenArticle: h });
+          return (0, W.jsx)(bu, { onOpenArticle: h });
         case `learn`:
-          return (0, G.jsx)(Il, { onOpenExternal: h });
+          return (0, W.jsx)(Ll, { onOpenExternal: h });
       }
     },
-    _ = e.pdpId ? Ce(e.pdpId) : null;
-  return (0, G.jsxs)(G.Fragment, {
+    _ = e.pdpId ? We(e.pdpId) : null;
+  return (0, W.jsxs)(W.Fragment, {
     children: [
-      _ ? (0, G.jsx)(lc, { target: _, onLaunch: d, onOpenItem: l }) : g(e.section),
-      (0, G.jsx)(Dd, { onOpenExternal: h }),
-      (0, G.jsx)(Su, {
+      _ ? (0, W.jsx)(uc, { target: _, onLaunch: d, onOpenItem: l }) : g(e.section),
+      (0, W.jsx)(Od, { onOpenExternal: h }),
+      (0, W.jsx)(Cu, {
         project: s?.project ?? null,
         onConfirm: (e, t) => s && p(e.id, s.source, t),
         onClose: () => c(null),
@@ -9106,38 +9107,38 @@ function Od({ nav: e, base: t }) {
     ],
   });
 }
-function kd() {
-  let { pathname: e } = Et(),
-    { allowed: t } = ze(),
-    n = He(e, Ee, be(ue, t));
+function Ad() {
+  let { pathname: e } = kt(),
+    { allowed: t } = we(),
+    n = Ae(e, ut, Ze(_t, t));
   return (
-    (0, W.useEffect)(() => {
-      yt(`unreal-engine`), vt(`unreal-engine`);
+    (0, U.useEffect)(() => {
+      St(`unreal-engine`), xt(`unreal-engine`);
     }, []),
-    ge(`develop`),
-    (0, G.jsx)(`div`, {
-      className: Xr.shell,
+    Se(`develop`),
+    (0, W.jsx)(`div`, {
+      className: Qr.shell,
       "data-component": `DevelopShell`,
-      "data-testid": L.pages.unrealEngine,
-      children: (0, G.jsx)(`div`, {
-        className: Xr.content,
-        children: (0, G.jsx)(`div`, {
-          className: Xr.surface,
-          children: (0, G.jsx)(Od, { nav: n, base: Ee }),
+      "data-testid": F.pages.unrealEngine,
+      children: (0, W.jsx)(`div`, {
+        className: Qr.content,
+        children: (0, W.jsx)(`div`, {
+          className: Qr.surface,
+          children: (0, W.jsx)(kd, { nav: n, base: ut }),
         }),
       }),
     })
   );
 }
-var Ad = !1;
-function jd() {
-  if (Ad) return;
-  Ad = !0;
+var jd = !1;
+function Md() {
+  if (jd) return;
+  jd = !0;
   let e = [
-    pe.thumbUrl,
-    ft,
-    ...Object.values(mt).flatMap((e) => [e.thumbUrl, e.logoUrl]),
-    ...Me.flatMap((e) => [e.thumbUrl, e.logoUrl]),
+    rt.thumbUrl,
+    o,
+    ...Object.values(pt).flatMap((e) => [e.thumbUrl, e.logoUrl]),
+    ...Je.flatMap((e) => [e.thumbUrl, e.logoUrl]),
   ];
   for (let t of new Set(e)) {
     if (!t) continue;
@@ -9145,8 +9146,8 @@ function jd() {
     (e.src = t), e.decode().catch(() => {});
   }
 }
-function Md() {
-  return (0, G.jsx)(kd, {});
+function Nd() {
+  return (0, W.jsx)(Ad, {});
 }
-export { Md as UnrealEnginePrototypePage, jd as warmDevelopAssets };
+export { Nd as UnrealEnginePrototypePage, Md as warmDevelopAssets };
 //# sourceMappingURL=UnrealEnginePrototypePage.js.map

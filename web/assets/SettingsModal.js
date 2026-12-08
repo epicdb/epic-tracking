@@ -3,7 +3,7 @@ const __vite__mapDeps = (
   m = __vite__mapDeps,
   d = m.f ||
     (m.f = [
-      "assets/dist-js-Bi_dVJDy.js",
+      "assets/dist-js-BLD1JNE6.js",
       "assets/rolldown-runtime.js",
       "assets/global.js",
       "assets/global.css",
@@ -26,6 +26,7 @@ const __vite__mapDeps = (
       "assets/bindings.js",
       "assets/unwrapResult.js",
       "assets/authApi.js",
+      "assets/clipsBanNotice.js",
       "assets/clipsQueryKeys.js",
       "assets/useEngines.js",
       "assets/destroyFabWebview.js",
@@ -39,12 +40,16 @@ const __vite__mapDeps = (
       "assets/uiStore.js",
       "assets/useGameLaunch.js",
       "assets/useLibrary.js",
+      "assets/linux-unavailable-apps.js",
       "assets/useByteFormatters.js",
+      "assets/nativeDialog.js",
       "assets/engineInstallRoot.js",
       "assets/useEnginePlugins.js",
       "assets/useOpenInstallLocation.css",
       "assets/components.js",
       "assets/hooks.js",
+      "assets/ContentCurtain.js",
+      "assets/ContentCurtain.css",
       "assets/useNonCabinedAccess.js",
       "assets/webview.js",
       "assets/window.js",
@@ -64,7 +69,7 @@ const __vite__mapDeps = (
       "assets/settingsPaneAbout.js",
       "assets/settingsPaneAbout.css",
       "assets/settingsPaneEgStaff.js",
-      "assets/clipsMocks.js",
+      "assets/usePostpartyAuth.js",
       "assets/settingsPaneEgStaff.css",
       "assets/settingsPaneLdFlags.js",
       "assets/settingsPaneLdFlags.css",
@@ -80,15 +85,15 @@ const __vite__mapDeps = (
 import { r as e } from "./rolldown-runtime.js";
 import {
   $ as t,
-  Di as n,
-  Nr as r,
-  Tr as i,
-  br as a,
-  ei as o,
-  ki as s,
-  oi as c,
-  ti as l,
-  tr as u,
+  Ai as n,
+  Dr as r,
+  Fr as i,
+  Mi as a,
+  Sr as o,
+  ii as s,
+  li as c,
+  ri as l,
+  rr as u,
 } from "./main.js";
 import { A as d, L as f, _ as p, b as m, c as h, g, h as _ } from "./eds.js";
 import {
@@ -115,7 +120,7 @@ import {
   lt as P,
   z as F,
 } from "./notificationStore.js";
-import { C as I, I as L, N as se, T as ce, r as le, w as ue } from "./EdsViewModeSelect.js";
+import { B as I, D as L, L as se, O as ce, k as le, r as ue } from "./EdsViewModeSelect.js";
 import { n as de } from "./ipc.js";
 import { J as R, Y as fe } from "./useLaunchArgsPreview.js";
 import { n as pe } from "./useNonCabinedAccess.js";
@@ -159,7 +164,7 @@ function me() {
           try {
             let { platform: n } = await C(
                 async () => {
-                  let { platform: e } = await import(`./dist-js-Bi_dVJDy.js`).then((e) => e.t);
+                  let { platform: e } = await import(`./dist-js-BLD1JNE6.js`).then((e) => e.t);
                   return { platform: e };
                 },
                 __vite__mapDeps([0, 1, 2, 3]),
@@ -178,7 +183,7 @@ function me() {
 }
 function he() {
   let { active: e } = c();
-  return e ? ce : ue;
+  return e ? le : ce;
 }
 var V = { trigger: `_3ADN9lqc`, wide: `Pq9yuueh`, label: `dSDpdO-9`, chevron: `pzVwQvUs` },
   H = D();
@@ -219,7 +224,7 @@ function G({
   "data-testid": u,
   ...d
 }) {
-  let { t: p } = L(`settings`),
+  let { t: p } = I(`settings`),
     m = (0, z.useId)(),
     g = `${m}-label`,
     _ = n ?? t,
@@ -335,16 +340,16 @@ function _e() {
 }
 var ve = `default`,
   ye = [ve, `store`, `library`, `develop`, `fab`],
-  be = ye.filter((e) => e === "default" || a(e)),
+  be = ye.filter((e) => e === "default" || o(e)),
   xe = `store`;
 function Se(e) {
-  return e === "default" ? null : l(e);
+  return e === "default" ? null : s(e);
 }
 function Ce(e) {
-  return o(e) ?? `default`;
+  return l(e) ?? `default`;
 }
 function we() {
-  let { t: e } = L([`settings`, `app`]);
+  let { t: e } = I([`settings`, `app`]);
   return (0, z.useCallback)(
     (t) => {
       switch (t) {
@@ -366,11 +371,11 @@ function we() {
   );
 }
 function Te() {
-  let { t: e, i18n: t } = L(`settings`),
+  let { t: e, i18n: t } = I(`settings`),
     n = me(),
     r = we(),
     i = he(),
-    [a, o] = (0, z.useState)(() => ce.find((e) => e === t.language) ?? `en`),
+    [a, o] = (0, z.useState)(() => le.find((e) => e === t.language) ?? `en`),
     s = (0, z.useCallback)(
       (e) => {
         let t = i.find((t) => t === e);
@@ -413,10 +418,10 @@ function Te() {
         label: e(`language.title`),
         "data-testid": T.settingsPage.languageDropdown,
         children: ({ labelId: e }) =>
-          (0, H.jsx)(le, {
-            trigger: (0, H.jsx)(U, { label: I[a] }),
+          (0, H.jsx)(ue, {
+            trigger: (0, H.jsx)(U, { label: L[a] }),
             matchTriggerWidth: !0,
-            items: i.map((e) => ({ value: e, label: I[e] })),
+            items: i.map((e) => ({ value: e, label: L[e] })),
             onSelect: s,
             "aria-labelledby": e,
           }),
@@ -429,7 +434,7 @@ function Te() {
         children: ({ labelId: e, descriptionId: t }) =>
           l === `unknown`
             ? null
-            : (0, H.jsx)(le, {
+            : (0, H.jsx)(ue, {
                 trigger: (0, H.jsx)(U, { label: r(ee) }),
                 matchTriggerWidth: !0,
                 items: d.map((e) => ({ value: e, label: r(e), dividerBefore: e === xe })),
@@ -510,115 +515,115 @@ function Te() {
     ],
   });
 }
-var Ee = i(() =>
+var Ee = r(() =>
     C(
       () => import(`./settingsPaneNavigation.js`).then((e) => e.t),
       __vite__mapDeps([
         4, 1, 5, 2, 3, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25,
-        26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 0, 40, 41, 42, 43, 44, 45, 46, 47,
-        48, 49,
+        26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 0, 43, 44, 45, 46, 47,
+        48, 49, 50, 51, 52, 53, 54,
       ]),
     ),
   ),
-  De = i(() =>
+  De = r(() =>
     C(
       () => import(`./settingsPaneNotifications.js`),
-      __vite__mapDeps([50, 1, 5, 2, 3, 6, 7, 8, 9, 10, 13, 14]),
+      __vite__mapDeps([55, 1, 5, 2, 3, 6, 7, 8, 9, 10, 13, 14]),
     ),
   ),
-  Oe = i(() =>
+  Oe = r(() =>
     C(
       () => import(`./settingsPaneLibrary.js`),
       __vite__mapDeps([
-        51, 1, 5, 2, 3, 6, 7, 8, 9, 10, 13, 14, 18, 19, 20, 21, 11, 12, 15, 16, 17, 22, 23, 24, 25,
-        26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 0, 40, 41, 42, 43, 44, 45, 46, 47,
-        48, 52, 53,
+        56, 1, 5, 2, 3, 6, 7, 8, 9, 10, 13, 14, 18, 19, 20, 21, 11, 12, 15, 16, 17, 22, 23, 24, 25,
+        26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 0, 43, 44, 45, 46, 47,
+        48, 49, 50, 51, 52, 53, 57, 58,
       ]),
     ),
   ),
-  ke = i(() =>
+  ke = r(() =>
     C(
       () => import(`./settingsPaneDownloads.js`),
       __vite__mapDeps([
-        54, 1, 5, 2, 3, 6, 7, 8, 9, 10, 36, 13, 14, 24, 18, 19, 20, 21, 37, 55, 11, 12, 15, 16, 17,
-        22, 23, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 38, 39, 0, 40, 41, 42, 43, 44, 45, 46,
-        47, 48, 56,
+        59, 1, 5, 2, 3, 6, 7, 8, 9, 10, 38, 13, 14, 25, 18, 19, 20, 21, 40, 60, 39, 11, 12, 15, 16,
+        17, 22, 23, 24, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 41, 42, 0, 43, 44, 45, 46,
+        47, 48, 49, 50, 51, 52, 53, 61,
       ]),
     ),
   ),
-  Ae = i(() =>
+  Ae = r(() =>
     C(
       () => import(`./settingsPaneSystem.js`),
       __vite__mapDeps([
-        57, 1, 5, 2, 3, 6, 7, 8, 9, 10, 13, 14, 11, 12, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25,
-        26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 0, 40, 41, 42, 43, 44, 45, 46, 47,
-        48,
+        62, 1, 5, 2, 3, 6, 7, 8, 9, 10, 13, 14, 11, 12, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25,
+        26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 0, 43, 44, 45, 46, 47,
+        48, 49, 50, 51, 52, 53,
       ]),
     ),
   ),
-  je = i(() =>
+  je = r(() =>
     C(
       () => import(`./settingsPaneAbout.js`),
       __vite__mapDeps([
-        58, 1, 11, 12, 5, 2, 3, 6, 7, 8, 9, 10, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25,
-        26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 0, 40, 41, 42, 43, 44, 45, 46, 47,
-        48, 59,
+        63, 1, 11, 12, 5, 2, 3, 6, 7, 8, 9, 10, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25,
+        26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 0, 43, 44, 45, 46, 47,
+        48, 49, 50, 51, 52, 53, 64,
       ]),
     ),
   ),
-  Me = i(() =>
+  Me = r(() =>
     C(
       () => import(`./settingsPaneEgStaff.js`),
       __vite__mapDeps([
-        60, 1, 5, 2, 3, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25,
-        26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 0, 40, 41, 42, 43, 44, 45, 46, 47,
-        48, 61, 62,
+        65, 1, 5, 2, 3, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25,
+        26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 0, 43, 44, 45, 46, 47,
+        48, 49, 50, 51, 52, 53, 66, 67,
       ]),
     ),
   ),
-  Ne = i(() =>
+  Ne = r(() =>
     C(
       () => import(`./settingsPaneLdFlags.js`),
-      __vite__mapDeps([63, 1, 5, 2, 3, 6, 7, 8, 9, 10, 13, 14, 20, 21, 64]),
+      __vite__mapDeps([68, 1, 5, 2, 3, 6, 7, 8, 9, 10, 13, 14, 37, 20, 21, 69]),
     ),
   ),
-  Pe = i(() =>
+  Pe = r(() =>
     C(
       () => import(`./settingsPaneAdvancedPerformance.js`),
       __vite__mapDeps([
-        65, 1, 18, 2, 3, 7, 6, 8, 13, 14, 19, 20, 21, 5, 9, 10, 11, 12, 15, 16, 17, 22, 23, 24, 25,
-        26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 0, 40, 41, 42, 43, 44, 45, 46, 47,
-        48, 66,
+        70, 1, 18, 2, 3, 7, 6, 8, 13, 14, 19, 20, 21, 5, 9, 10, 11, 12, 15, 16, 17, 22, 23, 24, 25,
+        26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 0, 43, 44, 45, 46, 47,
+        48, 49, 50, 51, 52, 53, 71,
       ]),
     ),
   ),
-  Fe = i(() =>
+  Fe = r(() =>
     C(
       () => import(`./settingsPaneV1Migration.js`),
       __vite__mapDeps([
-        67, 1, 11, 12, 5, 2, 3, 6, 7, 8, 9, 10, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25,
-        26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 0, 40, 41, 42, 43, 44, 45, 46, 47,
-        48, 52, 68,
+        72, 1, 11, 12, 5, 2, 3, 6, 7, 8, 9, 10, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25,
+        26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 0, 43, 44, 45, 46, 47,
+        48, 49, 50, 51, 52, 53, 57, 73,
       ]),
     ),
   ),
-  Ie = i(() =>
+  Ie = r(() =>
     C(
       () => import(`./settingsPaneReleaseNotes.js`),
       __vite__mapDeps([
-        69, 11, 1, 12, 5, 2, 3, 6, 7, 8, 9, 10, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25,
-        26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 0, 40, 41, 42, 43, 44, 45, 46, 47,
-        48,
+        74, 11, 1, 12, 5, 2, 3, 6, 7, 8, 9, 10, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25,
+        26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 0, 43, 44, 45, 46, 47,
+        48, 49, 50, 51, 52, 53,
       ]),
     ),
   ),
-  Le = i(() =>
+  Le = r(() =>
     C(
       () => import(`./settingsPaneFeedbackHistory.js`),
       __vite__mapDeps([
-        70, 1, 11, 12, 5, 2, 3, 6, 7, 8, 9, 10, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25,
-        26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 0, 40, 41, 42, 43, 44, 45, 46, 47,
-        48, 71,
+        75, 1, 11, 12, 5, 2, 3, 6, 7, 8, 9, 10, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25,
+        26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 0, 43, 44, 45, 46, 47,
+        48, 49, 50, 51, 52, 53, 76,
       ]),
     ),
   ),
@@ -652,8 +657,8 @@ function q() {
   return Be();
 }
 function Ve({ onNavigate: e }) {
-  let { t } = L([`settings`, `whatsNew`, `feedback`, `importScan`]),
-    [n, i] = (0, z.useState)(``),
+  let { t } = I([`settings`, `whatsNew`, `feedback`, `importScan`]),
+    [n, r] = (0, z.useState)(``),
     [a, o] = (0, z.useState)(-1),
     [s, l] = (0, z.useState)(null),
     u = t,
@@ -665,7 +670,7 @@ function Ve({ onNavigate: e }) {
       return (
         d || e.add(`egStaff`),
         f || e.add(`system`),
-        r(n, u).filter((t) => !e.has(t.pane) && (p || t.id !== `keep-running`))
+        i(n, u).filter((t) => !e.has(t.pane) && (p || t.id !== `keep-running`))
       );
     }, [n, u, d, f, p]),
     h = n.trim().length > 0;
@@ -674,7 +679,7 @@ function Ve({ onNavigate: e }) {
   (0, z.useEffect)(() => {
     if (!h) return;
     let e = (e) => {
-      g.current?.contains(e.target) || i(``);
+      g.current?.contains(e.target) || r(``);
     };
     return (
       document.addEventListener(`pointerdown`, e),
@@ -683,14 +688,14 @@ function Ve({ onNavigate: e }) {
   }, [h]);
   let _ = (0, z.useCallback)(
     (t) => {
-      e(t.pane), i(``), l(t.id);
+      e(t.pane), r(``), l(t.id);
     },
     [e],
   );
   return {
     containerRef: g,
     query: n,
-    setQuery: i,
+    setQuery: r,
     results: m,
     isOpen: h,
     activeIndex: a,
@@ -705,7 +710,7 @@ function Ve({ onNavigate: e }) {
           } else if (e.key === `Enter`) {
             let t = m[a] ?? (m.length === 1 ? m[0] : void 0);
             t && (e.preventDefault(), _(t));
-          } else e.key === `Escape` && (e.preventDefault(), e.stopPropagation(), i(``));
+          } else e.key === `Escape` && (e.preventDefault(), e.stopPropagation(), r(``));
         }
       },
       [h, m, a, _],
@@ -725,7 +730,7 @@ var J = { layout: `gmxeNcSt`, rail: `TNRxUXz3`, panel: `ZWqi88Yf MElDGyMm` },
     empty: `SbOrqMRY`,
   };
 function He({ results: e, activeIndex: t, onSelect: n, onHover: r }) {
-  let { t: i } = L(`settings`);
+  let { t: i } = I(`settings`);
   return e.length === 0
     ? (0, H.jsx)(`div`, {
         className: Y.results,
@@ -842,7 +847,7 @@ function Ge({
   searchAreaRef: d,
   className: f,
 }) {
-  let { t: m } = L(`settings`);
+  let { t: m } = I(`settings`);
   return (0, H.jsxs)(`div`, {
     className: [We.sidebar, f ?? ``].filter(Boolean).join(` `),
     children: [
@@ -880,7 +885,7 @@ var Z = {
   content: `uFBeeV74`,
 };
 function Q({ title: e, onBack: t, children: n }) {
-  let { t: r } = L(`common`),
+  let { t: r } = I(`common`),
     i = (0, z.useRef)(null);
   return (
     (0, z.useEffect)(() => {
@@ -934,16 +939,16 @@ function Je({
   isOpen: e,
   onClose: r,
   initialPane: i = `general`,
-  initialTarget: a = null,
-  onPaneChange: o,
+  initialTarget: o = null,
+  onPaneChange: s,
 }) {
-  let { t: l } = L([`settings`, `whatsNew`, `feedback`]),
+  let { t: l } = I([`settings`, `whatsNew`, `feedback`]),
     [u, d] = (0, z.useState)(i),
     f = (0, z.useCallback)(
       (e) => {
-        d(e), o?.(e);
+        d(e), s?.(e);
       },
-      [o],
+      [s],
     ),
     p = (0, z.useRef)(null),
     [h, g] = (0, z.useState)(null),
@@ -1003,8 +1008,8 @@ function Je({
     });
   }, [x.pendingTarget, x.clearPendingTarget, C, T]),
     (0, z.useEffect)(() => {
-      if (e && a) return T(a, () => C(a));
-    }, [e, a, C, T]),
+      if (e && o) return T(o, () => C(o));
+    }, [e, o, C, T]),
     (0, z.useEffect)(() => {
       if (e) return n(ze);
     }, [e]);
@@ -1039,7 +1044,7 @@ function Je({
           )?.focus();
     }, [h, S]);
   let { entries: P, ready: F } = t(`history`, null),
-    I = [
+    L = [
       { id: `general`, label: l(`settings:nav.general`), Icon: ne },
       { id: `navigation`, label: l(`settings:nav.navigation`), Icon: v },
       { id: `notifications`, label: l(`settings:nav.notifications`), Icon: re },
@@ -1060,7 +1065,7 @@ function Je({
       className: J.layout,
       children: [
         (0, H.jsx)(Ge, {
-          items: I,
+          items: L,
           active: M,
           onSelect: (e) => {
             g(null), f(e);
@@ -1083,7 +1088,7 @@ function Je({
           id: `settings-panel-${M}`,
           "aria-labelledby": `settings-tab-${M}`,
           children: (0, H.jsx)(
-            s,
+            a,
             {
               children: (0, H.jsxs)(z.Suspense, {
                 fallback: null,

@@ -1,16 +1,16 @@
 import { r as e } from "./rolldown-runtime.js";
 import { S as t, s as n } from "./global.js";
 import {
-  B as r,
-  F as i,
-  G as a,
-  H as o,
-  K as s,
-  L as c,
-  R as l,
-  U as u,
-  V as d,
-  W as f,
+  G as r,
+  H as i,
+  J as a,
+  K as o,
+  U as s,
+  V as c,
+  W as l,
+  X as u,
+  Y as d,
+  q as f,
   z as p,
 } from "./EdsViewModeSelect.js";
 var m = e(t()),
@@ -248,66 +248,66 @@ var k = { parse: T, stringify: O },
     let n = { ...t };
     return (n.props = { ...t.props, ...e.props }), n;
   },
-  F = (e) => {
+  ee = (e) => {
     let t = {};
     if (!e) return t;
     let n = (e) => {
       N(e).forEach((e) => {
-        f(e) || (A(e) ? n(j(e)) : u(e) && !(0, m.isValidElement)(e) && Object.assign(t, e));
+        a(e) || (A(e) ? n(j(e)) : f(e) && !(0, m.isValidElement)(e) && Object.assign(t, e));
       });
     };
     return n(e), t;
   },
-  I = (e, t, n, r) => {
+  F = (e, t, n, r) => {
     if (!e) return ``;
     let i = ``,
       o = N(e),
       s = t?.transSupportBasicHtmlNodes ? (t.transKeepBasicHtmlNodesFor ?? []) : [];
     return (
       o.forEach((e, o) => {
-        if (f(e)) i += `${e}`;
+        if (a(e)) i += `${e}`;
         else if ((0, m.isValidElement)(e)) {
-          let { props: a, type: c } = e,
-            l = Object.keys(a).length,
-            u = s.indexOf(c) > -1,
-            d = a.children;
-          if (!d && u && !l) {
-            i += `<${c}/>`;
+          let { props: c, type: l } = e,
+            u = Object.keys(c).length,
+            d = s.indexOf(l) > -1,
+            f = c.children;
+          if (!f && d && !u) {
+            i += `<${l}/>`;
             return;
           }
-          if ((!d && (!u || l)) || a.i18nIsDynamicList) {
+          if ((!f && (!d || u)) || c.i18nIsDynamicList) {
             i += `<${o}></${o}>`;
             return;
           }
-          if (u && l <= 1) {
-            let e = f(d) ? d : I(d, t, n, r);
-            i += `<${c}>${e}</${c}>`;
+          if (d && u <= 1) {
+            let e = a(f) ? f : F(f, t, n, r);
+            i += `<${l}>${e}</${l}>`;
             return;
           }
-          let p = I(d, t, n, r);
+          let p = F(f, t, n, r);
           i += `<${o}>${p}</${o}>`;
         } else if (e === null)
-          a(n, `TRANS_NULL_VALUE`, `Passed in a null value as child`, { i18nKey: r });
-        else if (u(e)) {
-          let { format: t, ...o } = e,
-            s = Object.keys(o);
-          if (s.length === 1) {
-            let e = t ? `${s[0]}, ${t}` : s[0];
+          d(n, `TRANS_NULL_VALUE`, `Passed in a null value as child`, { i18nKey: r });
+        else if (f(e)) {
+          let { format: t, ...a } = e,
+            o = Object.keys(a);
+          if (o.length === 1) {
+            let e = t ? `${o[0]}, ${t}` : o[0];
             i += `{{${e}}}`;
             return;
           }
-          if (!s.length && Object.keys(e).length === 1 && `format` in e) {
+          if (!o.length && Object.keys(e).length === 1 && `format` in e) {
             i += `{{format}}`;
             return;
           }
-          a(
+          d(
             n,
             `TRANS_INVALID_OBJ`,
             `Invalid child - Object should only have keys {{ value, format }} (format is optional).`,
             { i18nKey: r, child: e },
           );
         } else
-          a(
+          d(
             n,
             `TRANS_INVALID_VAR`,
             `Passed in a variable like {number} - pass variables for interpolation as full objects like {{number}}.`,
@@ -317,24 +317,24 @@ var k = { parse: T, stringify: O },
       i
     );
   },
-  ee = (e, t, n, r, i, a) => {
+  I = (e, t, n, r, i, o) => {
     if (n === ``) return [];
-    let o = i.transKeepBasicHtmlNodesFor || [],
-      s = n && new RegExp(o.map((e) => `<${e}`).join(`|`)).test(n),
-      c = typeof i.unescape == `function` ? i.unescape : p().unescape;
-    if (!e && !t && !s) return [f(n) ? c(n) : n];
-    let l = t ?? {},
-      d = (e) => {
+    let c = i.transKeepBasicHtmlNodesFor || [],
+      l = n && new RegExp(c.map((e) => `<${e}`).join(`|`)).test(n),
+      u = typeof i.unescape == `function` ? i.unescape : s().unescape;
+    if (!e && !t && !l) return [a(n) ? u(n) : n];
+    let d = t ?? {},
+      p = (e) => {
         N(e).forEach((e) => {
-          f(e) || (A(e) ? d(j(e)) : u(e) && !(0, m.isValidElement)(e) && Object.assign(l, e));
+          a(e) || (A(e) ? p(j(e)) : f(e) && !(0, m.isValidElement)(e) && Object.assign(d, e));
         });
       };
-    d(e);
-    let h = Object.keys(l),
+    p(e);
+    let h = Object.keys(d),
       g = k.parse(`<0>${n}</0>`, {
-        allowedTags: (e) => /^\d+$/.test(e) || o.indexOf(e) > -1 || h.indexOf(e) > -1,
+        allowedTags: (e) => /^\d+$/.test(e) || c.indexOf(e) > -1 || h.indexOf(e) > -1,
       }),
-      _ = { ...l, ...a },
+      _ = { ...d, ...o },
       v = (e, t, n) => {
         let r = j(e),
           i = b(r, t.children, n);
@@ -368,52 +368,52 @@ var k = { parse: T, stringify: O },
               }),
             );
       },
-      b = (e, n, a) => {
-        let l = N(e),
+      b = (e, n, o) => {
+        let s = N(e),
           d = N(n),
           p = {};
         return d.reduce((e, n, d) => {
           let h =
               n.children?.[0]?.content &&
               r.services.interpolator.interpolate(n.children[0].content, _, r.language),
-            g = h && c(h);
+            g = h && u(h);
           if (n.type === `tag`) {
-            let h = l[parseInt(n.name, 10)];
+            let h = s[parseInt(n.name, 10)];
             !h && t && (h = t[n.name]),
-              a.length === 1 && !h && u(a[0]) && (h = a[0][n.name]),
+              o.length === 1 && !h && f(o[0]) && (h = o[0][n.name]),
               (h ||= {});
             let x = { ...n.attrs };
             Object.keys(x).forEach((e) => {
               let t = x[e];
-              f(t) && (x[e] = c(t));
+              a(t) && (x[e] = u(t));
             });
             let S = Object.keys(x).length === 0 ? h : P({ props: x }, h),
               C = (0, m.isValidElement)(S),
               w = C && A(n, !0) && !n.voidElement,
-              T = s && u(S) && S.dummy && !C,
-              E = u(t) && Object.hasOwnProperty.call(t, n.name);
-            if (f(S)) {
+              T = l && f(S) && S.dummy && !C,
+              E = f(t) && Object.hasOwnProperty.call(t, n.name);
+            if (a(S)) {
               let t = r.services.interpolator.interpolate(S, _, r.language);
               e.push(t);
             } else if (A(S) || w) {
-              let t = v(S, n, a);
+              let t = v(S, n, o);
               y(S, t, e, d);
             } else if (T) {
-              let t = b(l, n.children, a);
+              let t = b(s, n.children, o);
               y(S, t, e, d);
             } else if (Number.isNaN(parseFloat(n.name))) {
               if (E) {
-                let t = v(S, n, a);
+                let t = v(S, n, o);
                 y(S, t, e, d, n.voidElement);
-              } else if (i.transSupportBasicHtmlNodes && o.indexOf(n.name) > -1) {
+              } else if (i.transSupportBasicHtmlNodes && c.indexOf(n.name) > -1) {
                 if (n.voidElement) e.push((0, m.createElement)(n.name, { key: `${n.name}-${d}` }));
                 else {
                   let t = p[n.name] || 0;
                   p[n.name] = t + 1;
                   let r,
                     i = 0;
-                  for (let e = 0; e < l.length; e += 1) {
-                    let a = l[e];
+                  for (let e = 0; e < s.length; e += 1) {
+                    let a = s[e];
                     if ((0, m.isValidElement)(a) && a.type === n.name) {
                       if (i === t) {
                         r = a;
@@ -422,22 +422,22 @@ var k = { parse: T, stringify: O },
                       i += 1;
                     }
                   }
-                  let o = r ? N(j(r)) : l,
-                    s = b(o, n.children, a);
-                  e.push((0, m.createElement)(n.name, { key: `${n.name}-${d}` }, s));
+                  let a = r ? N(j(r)) : s,
+                    c = b(a, n.children, o);
+                  e.push((0, m.createElement)(n.name, { key: `${n.name}-${d}` }, c));
                 }
               } else if (n.voidElement) e.push(`<${n.name} />`);
               else {
-                let t = b(l, n.children, a);
+                let t = b(s, n.children, o);
                 e.push(`<${n.name}>${t}</${n.name}>`);
               }
-            } else if (u(S) && !C) {
+            } else if (f(S) && !C) {
               let t = n.children[0] ? g : null;
               t && e.push(t);
             } else y(S, g, e, d, n.children.length !== 1 || !g);
           } else if (n.type === `text`) {
             let t = i.transWrapTextNodes,
-              a = c(r.services.interpolator.interpolate(n.content, _, r.language));
+              a = u(r.services.interpolator.interpolate(n.content, _, r.language));
             t ? e.push((0, m.createElement)(t, { key: `${n.name}-${d}` }, a)) : e.push(a);
           }
           return e;
@@ -469,9 +469,9 @@ var R = (e, t, n) => {
     e
       ? Array.isArray(e)
         ? z(e, t)
-        : u(e)
+        : f(e)
           ? B(e, t)
-          : (s(
+          : (u(
               n,
               `TRANS_INVALID_COMPONENTS`,
               `<Trans /> "components" prop expects an object or array`,
@@ -480,16 +480,16 @@ var R = (e, t, n) => {
             null)
       : null,
   ne = (e) =>
-    !u(e) || Array.isArray(e)
+    !f(e) || Array.isArray(e)
       ? !1
       : Object.keys(e).reduce((e, t) => e && Number.isNaN(Number.parseFloat(t)), !0);
 function V({
   children: e,
   count: t,
-  parent: i,
-  i18nKey: a,
-  context: c,
-  tOptions: u = {},
+  parent: c,
+  i18nKey: d,
+  context: f,
+  tOptions: p = {},
   values: h,
   defaults: g,
   components: _,
@@ -499,45 +499,45 @@ function V({
   shouldUnescape: x,
   ...S
 }) {
-  let C = y || l();
+  let C = y || i();
   if (!C)
     return (
-      s(
+      u(
         C,
         `NO_I18NEXT_INSTANCE`,
         `Trans: You need to pass in an i18next instance using initReactI18next or by passing it via props or context. In monorepo setups, make sure there is only one instance of react-i18next.`,
-        { i18nKey: a },
+        { i18nKey: d },
       ),
       e
     );
   let w = b || C.t.bind(C) || ((e) => e),
-    T = { ...p(), ...C.options?.react },
+    T = { ...s(), ...C.options?.react },
     E = v || (w.ns ? void 0 : C.options?.defaultNS || `translation`);
-  f(E) && (E = [E]);
+  a(E) && (E = [E]);
   let { transDefaultProps: D } = T,
-    O = D?.tOptions ? { ...D.tOptions, ...u } : u;
+    O = D?.tOptions ? { ...D.tOptions, ...p } : p;
   (x !== void 0 || D?.shouldUnescape !== void 0) &&
     o() &&
-    s(
+    u(
       C,
       `DEPRECATED_OPTION`,
       `Trans: shouldUnescape is ignored, Trans always decodes HTML entities now. Remove it from your Trans props and transDefaultProps.`,
-      { i18nKey: a },
+      { i18nKey: d },
     );
   let k = D?.values ? { ...D.values, ...h } : h,
     A = D?.components ? { ...D.components, ..._ } : _,
-    j = I(e, T, C, a),
-    M = Array.isArray(a) ? a[a.length - 1] : a,
+    j = F(e, T, C, d),
+    M = Array.isArray(d) ? d[d.length - 1] : d,
     N = g || O?.defaultValue || j || T.transEmptyNodeValue || (typeof M == `function` ? n(M) : M),
     { hashTransKey: P } = T,
-    L = a || (P ? P(j || N) : j || N);
+    L = d || (P ? P(j || N) : j || N);
   h = C.options?.interpolation?.defaultVariables
     ? { ...C.options.interpolation.defaultVariables, ...k }
     : k;
-  let R = F(e);
+  let R = ee(e);
   R && typeof R.count == `number` && t === void 0 && (t = R.count), t === void 0 && (t = O?.count);
   let z = h || (t !== void 0 && !C.options?.interpolation?.alwaysFormat) || !e,
-    B = d(C),
+    B = r(C),
     V =
       z &&
       (B
@@ -559,10 +559,10 @@ function V({
       !C.options?.missingInterpolationHandler &&
       typeof W == `function` &&
       G.every((e) => W(e) === e),
-    K = V && B ? r : (e) => e,
+    K = V && B ? l : (e) => e,
     q = {
       ...K(O),
-      context: c || O.context,
+      context: f || O.context,
       count: t,
       ...K(h),
       ...(re && {
@@ -575,12 +575,12 @@ function V({
     },
     J = L ? w(L, q) : N;
   J === L && N && (J = N);
-  let Y = te(A, J, C, a),
+  let Y = te(A, J, C, d),
     X = Y || e,
     Z = null;
   ne(Y) ? ((Z = Y), (X = e)) : Y && !Array.isArray(Y) && ((Z = Y), (X = void 0));
-  let Q = ee(X, Z, J, C, T, q),
-    $ = i ?? T.defaultTransParent;
+  let Q = I(X, Z, J, C, T, q),
+    $ = c ?? T.defaultTransParent;
   return $ ? (0, m.createElement)($, S, Q) : Q;
 }
 function H({
@@ -591,17 +591,17 @@ function H({
   context: a,
   tOptions: o = {},
   values: s,
-  defaults: u,
-  components: d,
-  ns: f,
-  i18n: p,
+  defaults: l,
+  components: u,
+  ns: d,
+  i18n: f,
   t: h,
   shouldUnescape: g,
   ..._
 }) {
   let { i18n: v, defaultNS: y } = (0, m.useContext)(c) || {},
-    b = p || v || l();
-  i(b);
+    b = f || v || i();
+  p(b);
   let x = h || b?.t.bind(b);
   return V({
     children: e,
@@ -611,9 +611,9 @@ function H({
     context: a,
     tOptions: o,
     values: s,
-    defaults: u,
-    components: d,
-    ns: f || (x?.ns ? void 0 : y || b?.options?.defaultNS),
+    defaults: l,
+    components: u,
+    ns: d || (x?.ns ? void 0 : y || b?.options?.defaultNS),
     i18n: b,
     t: h,
     shouldUnescape: g,

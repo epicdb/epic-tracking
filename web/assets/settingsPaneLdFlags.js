@@ -1,12 +1,13 @@
 import { r as e } from "./rolldown-runtime.js";
 import { L as t, f as n } from "./eds.js";
 import { F as r, Nt as i, Pt as a } from "./notificationStore.js";
-import { S as o, c as s, x as c } from "./global.js";
-import { I as l } from "./EdsViewModeSelect.js";
-import { n as u } from "./bindings.js";
-import { n as d } from "./unwrapResult.js";
-import { n as f, r as p } from "./SettingsModal.js";
-var m = [
+import { n as o, t as s } from "./linux-unavailable-apps.js";
+import { S as c, c as l, x as u } from "./global.js";
+import { B as d } from "./EdsViewModeSelect.js";
+import { n as f } from "./bindings.js";
+import { n as p } from "./unwrapResult.js";
+import { n as m, r as h } from "./SettingsModal.js";
+var g = [
     {
       key: `developer-mode`,
       type: `boolean`,
@@ -41,6 +42,13 @@ var m = [
       defaultValue: !0,
       description: `Kill switch for in-place updates (#7051): on patches changed files where they sit, off stages every changed file whole beside the old one. An update already patching in place finishes in place.`,
       owner: `backend/src/download/in_place.rs (enabled)`,
+    },
+    {
+      key: `in-place-parallel-giants-enabled`,
+      type: `boolean`,
+      defaultValue: !0,
+      description: `Kill switch for building two large files at once during an in-place update (#9043): on, an update on a solid-state drive rebuilds two files over 1 GiB side by side when the drive holds the room for both; off, one at a time on every drive. HDDs always build one at a time. Read when an update plans its disk room.`,
+      owner: `backend/src/download/temp_gate.rs (parallel_giants_enabled)`,
     },
     {
       key: `install-disk-profile-enabled`,
@@ -213,8 +221,15 @@ var m = [
     {
       key: `telemetry-datarouter-log-sample-rate`,
       type: `number`,
-      defaultValue: 1,
-      description: `Of the machines that send to Data Router, the share, 0 to 1, that also send Launcher.Log rows (plain logs and the row mirroring each analytics event). Applied inside telemetry-datarouter-sample-rate, so 0.5 there and 0.8 here sends logs from 40% of machines. Named analytics events and Sentry are not affected.`,
+      defaultValue: 0.05,
+      description: `Of the machines that send to Data Router, the share, 0 to 1, that also send Launcher.Log rows (plain logs and the row mirroring each user-driven event). Applied inside telemetry-datarouter-sample-rate, so 0.5 there and 0.8 here sends logs from 40% of machines. Named analytics events and Sentry are not affected. Staff machines ignore it while telemetry-datarouter-log-staff-force-send-enabled is on.`,
+      owner: `backend/src/telemetry (sink gates; backend-evaluated)`,
+    },
+    {
+      key: `telemetry-datarouter-log-staff-force-send-enabled`,
+      type: `boolean`,
+      defaultValue: !0,
+      description: `On: a machine that is staff right now (an internal build, a verified Epic email this session, or a live developer-mode) sends every Launcher.Log row, ignoring telemetry-datarouter-log-sample-rate. Off: staff follow that rate like everyone else. The launcher decides who is staff itself, because the flag relay sends no identity. Switches live when staff status changes.`,
       owner: `backend/src/telemetry (sink gates; backend-evaluated)`,
     },
     {
@@ -234,8 +249,8 @@ var m = [
     {
       key: `telemetry-heartbeat-interval-secs`,
       type: `number`,
-      defaultValue: 60,
-      description: `Seconds between App.Heartbeat events. Used only within 15 to 3600; anything else falls back to 60. A change re-arms the heartbeat timer without a relaunch.`,
+      defaultValue: 300,
+      description: `Seconds between App.Heartbeat events. Used only within 15 to 3600; anything else falls back to 300. A change re-arms the heartbeat timer without a relaunch.`,
       owner: `app/useHeartbeat.ts`,
     },
     {
@@ -281,6 +296,13 @@ var m = [
       owner: `backend/src/compat/fortnite_gate.rs (backend-evaluated); frontend FortniteLinuxUnavailableHost and install pre-checks`,
     },
     {
+      key: o,
+      type: `json`,
+      defaultValue: s,
+      description: `Array of Fortnite-family apps (namespace fn) refused on Linux even with fortnite-linux-unavailable off, each as namespace:itemId:artifactId. Installing, resuming and launching them is refused with a notice naming the app, and on Linux their library tile is hidden unless the app is on disk, so Uninstall stays reachable. Empty by default: LaunchDarkly lists the apps per environment (for #8735, the Coronado beta FortniteRainbow, its TestExe and its two UEFN builds). An entry that is not namespace:itemId:artifactId is skipped, and a value that is not an array lists nothing. Other hosts are unaffected. Takes effect on the next install, resume or Play; the library follows at once.`,
+      owner: `backend/src/compat/fortnite_gate.rs (backend-evaluated); frontend useLibrary, FortniteLinuxUnavailableHost and install pre-checks`,
+    },
+    {
       key: `quiet-hours-enabled`,
       type: `boolean`,
       defaultValue: !0,
@@ -323,10 +345,10 @@ var m = [
       owner: `backend/src/download/preferred_cdn.rs (backend-evaluated)`,
     },
   ],
-  h = e(o(), 1),
-  g = { valueLine: `H2qNxmo9`, value: `-u-aVIbP` },
-  _ = c();
-function v(e, t, n) {
+  _ = e(c(), 1),
+  v = { valueLine: `H2qNxmo9`, value: `-u-aVIbP` },
+  y = u();
+function b(e, t, n) {
   return e.overridden
     ? `overridden`
     : t?.has(e.name)
@@ -337,18 +359,18 @@ function v(e, t, n) {
           : `matchesDefault`
         : `remote`;
 }
-var y = new Map(m.map((e) => [e.key, e.defaultValue]));
-function b(e, t) {
-  return y.has(e) ? JSON.stringify(y.get(e)) === JSON.stringify(t) : !1;
+var x = new Map(g.map((e) => [e.key, e.defaultValue]));
+function S(e, t) {
+  return x.has(e) ? JSON.stringify(x.get(e)) === JSON.stringify(t) : !1;
 }
-var x = {
+var C = {
     overridden: { label: `developer.flagOverridden`, color: `amber` },
     absent: { label: `developer.flagNotInSource`, color: `purple` },
     remote: { label: `developer.flagFromSource`, color: `blue` },
     servedDefault: { label: `developer.flagFromSourceSameAsDefault`, color: `default` },
     matchesDefault: { label: `developer.flagMatchesDefault`, color: `default` },
   },
-  S = {
+  w = {
     relay: {
       label: `developer.flagSourceRelay`,
       description: `developer.flagSourceRelayDescription`,
@@ -362,73 +384,73 @@ var x = {
       description: `developer.flagSourceDefaultsDescription`,
     },
   };
-function C() {
-  let { t: e } = l(`settings`),
-    [o, c] = (0, h.useState)(null),
-    [m, y] = (0, h.useState)(null),
-    [C, w] = (0, h.useState)(null),
-    [T, E] = (0, h.useState)(!1),
-    [D, O] = (0, h.useState)(!0);
+function T() {
+  let { t: e } = d(`settings`),
+    [o, s] = (0, _.useState)(null),
+    [c, u] = (0, _.useState)(null),
+    [g, x] = (0, _.useState)(null),
+    [T, E] = (0, _.useState)(!1),
+    [D, O] = (0, _.useState)(!0);
   return (
-    (0, h.useEffect)(() => {
+    (0, _.useEffect)(() => {
       let e = !1;
       return (
         (async () => {
-          s(`info`, `Settings.Staff.FlagViewerOpened`, `user opened LD flag viewer in Settings`);
+          l(`info`, `Settings.Staff.FlagViewerOpened`, `user opened LD flag viewer in Settings`);
           try {
-            let [t, n] = await Promise.all([u.getFeatureFlags(), u.getFlagOverrides()]),
-              r = d(t),
+            let [t, n] = await Promise.all([f.getFeatureFlags(), f.getFlagOverrides()]),
+              r = p(t),
               i = r.flags,
               a = n.status === `ok` && n.data.armed ? n.data.overrides : {},
               o = new Set(Object.keys(i)),
-              l = new Set(Object.keys(a)),
-              f = [...new Set([...o, ...l])]
+              c = new Set(Object.keys(a)),
+              d = [...new Set([...o, ...c])]
                 .map((e) => {
                   let t = o.has(e) ? i[e] : a[e];
                   return {
                     name: e,
                     value: JSON.stringify(t),
-                    overridden: l.has(e),
-                    equalsDefault: b(e, t),
+                    overridden: c.has(e),
+                    equalsDefault: S(e, t),
                   };
                 })
                 .sort((e, t) => e.name.localeCompare(t.name));
-            s(`info`, `Settings.Staff.FlagViewerLoaded`, `LD flag viewer populated`, {
-              count: f.length,
+            l(`info`, `Settings.Staff.FlagViewerLoaded`, `LD flag viewer populated`, {
+              count: d.length,
               status: r.status,
               context: {
-                overriddenCount: f.filter((e) => e.overridden).length,
-                matchesDefaultCount: f.filter((e) => !e.overridden && e.equalsDefault).length,
-                remoteCount: f.filter((e) => !e.overridden && !e.equalsDefault).length,
+                overriddenCount: d.filter((e) => e.overridden).length,
+                matchesDefaultCount: d.filter((e) => !e.overridden && e.equalsDefault).length,
+                remoteCount: d.filter((e) => !e.overridden && !e.equalsDefault).length,
                 source: r.source,
-                flagKeys: f.map((e) => e.name).join(`,`),
+                flagKeys: d.map((e) => e.name).join(`,`),
               },
             }),
-              e || (c(f), y(r.source), E(r.live));
+              e || (s(d), u(r.source), E(r.live));
           } catch (t) {
-            s(
+            l(
               r(t) ? `warn` : `error`,
               `Settings.Staff.FlagViewerReadFailed`,
               `LD flag viewer: failed to read flags from backend`,
               { ...a(t), context: { error: i(t) } },
             ),
-              e || c([]);
+              e || s([]);
           } finally {
             e || O(!1);
           }
         })(),
         (async () => {
           try {
-            let t = d(await u.getAbsentFlagKeys());
+            let t = p(await f.getAbsentFlagKeys());
             if (e || !t) return;
-            s(`info`, `Settings.Staff.FlagViewerPresenceChecked`, `LD flag presence checked`, {
+            l(`info`, `Settings.Staff.FlagViewerPresenceChecked`, `LD flag presence checked`, {
               count: t.length,
               context: { absentKeys: t.join(`,`) },
             }),
-              e || w(new Set(t));
+              e || x(new Set(t));
           } catch (t) {
             if (e) return;
-            s(
+            l(
               `warn`,
               `Settings.Staff.FlagViewerPresenceCheckFailed`,
               `LD flag presence check failed`,
@@ -442,49 +464,49 @@ function C() {
       );
     }, []),
     D
-      ? (0, _.jsx)(t, {
+      ? (0, y.jsx)(t, {
           as: `p`,
           variant: `ui-md`,
           color: `secondary`,
           children: e(`developer.loadingFlags`),
         })
       : !o || o.length === 0
-        ? (0, _.jsx)(t, {
+        ? (0, y.jsx)(t, {
             as: `p`,
             variant: `ui-md`,
             color: `secondary`,
             children: e(`developer.noFlagsFound`),
           })
-        : (0, _.jsxs)(f, {
+        : (0, y.jsxs)(m, {
             "data-testid": `ld-flags-list`,
             children: [
-              m &&
-                (0, _.jsx)(p, {
+              c &&
+                (0, y.jsx)(h, {
                   "data-testid": `ld-flags-source`,
                   label: e(`developer.flagSourceLabel`),
-                  description: e(S[m].description),
-                  children: (0, _.jsx)(n, {
-                    color: m === `defaults` ? `amber` : `blue`,
-                    label: e(S[m].label),
+                  description: e(w[c].description),
+                  children: (0, y.jsx)(n, {
+                    color: c === `defaults` ? `amber` : `blue`,
+                    label: e(w[c].label),
                   }),
                 }),
               o.map((r) => {
-                let i = v(r, C, T);
-                return (0, _.jsx)(
-                  p,
+                let i = b(r, g, T);
+                return (0, y.jsx)(
+                  h,
                   {
                     label: r.name,
-                    descriptionNode: (0, _.jsxs)(`span`, {
-                      className: g.valueLine,
+                    descriptionNode: (0, y.jsxs)(`span`, {
+                      className: v.valueLine,
                       children: [
-                        (0, _.jsx)(t, {
+                        (0, y.jsx)(t, {
                           as: `span`,
                           variant: `ui-sm`,
                           color: `secondary`,
-                          className: g.value,
+                          className: v.value,
                           children: r.value,
                         }),
-                        (0, _.jsx)(n, { color: x[i].color, size: `sm`, label: e(x[i].label) }),
+                        (0, y.jsx)(n, { color: C[i].color, size: `sm`, label: e(C[i].label) }),
                       ],
                     }),
                   },
@@ -495,5 +517,5 @@ function C() {
           })
   );
 }
-export { C as default };
+export { T as default };
 //# sourceMappingURL=settingsPaneLdFlags.js.map

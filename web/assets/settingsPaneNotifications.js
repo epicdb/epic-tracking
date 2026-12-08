@@ -3,7 +3,7 @@ import { h as t } from "./eds.js";
 import { a as n, n as r, r as i } from "./SettingsModal.js";
 import { h as a } from "./notificationStore.js";
 import { S as o, n as s, x as c } from "./global.js";
-import { I as l } from "./EdsViewModeSelect.js";
+import { B as l } from "./EdsViewModeSelect.js";
 var u = e(o(), 1),
   d = c();
 function f() {

@@ -762,16 +762,14 @@ function F() {
   };
 }
 function I(e) {
-  let { requested: t, mode: n } = e ?? {},
-    r = F().components,
-    i = new Set(t ?? []),
-    a = r.filter(
-      (e) => e.isRequired || (t ? i.has(e.uniqueId) : n !== `requiredOnly` && e.isDefaultSelected),
-    );
+  let { requested: t } = e ?? {},
+    n = F().components,
+    r = new Set(t ?? []),
+    i = n.filter((e) => e.isRequired || (t ? r.has(e.uniqueId) : e.isDefaultSelected));
   return {
-    selected: a.map((e) => e.uniqueId),
-    locked: a.filter((e) => e.isRequired).map((e) => e.uniqueId),
-    tags: [``, ...new Set(a.flatMap((e) => e.tags))],
+    selected: i.map((e) => e.uniqueId),
+    locked: i.filter((e) => e.isRequired).map((e) => e.uniqueId),
+    tags: [``, ...new Set(i.flatMap((e) => e.tags))],
     groupErrors: [],
     hasRules: !1,
     rowSizes: [],

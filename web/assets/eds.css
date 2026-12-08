@@ -1825,7 +1825,7 @@
   color: #fffffff2;
 }
 ._80AyEWY9 {
-  color: #fbc05b;
+  color: var(--app-color-text-amber);
   background-color: #f9a91f33;
 }
 ._1CgdJzhE {

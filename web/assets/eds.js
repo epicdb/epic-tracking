@@ -38,7 +38,7 @@ import {
   yt as ae,
   z as oe,
 } from "./icons.js";
-import { I as se, S as ce, r as le } from "./EdsViewModeSelect.js";
+import { B as se, E as ce, r as le } from "./EdsViewModeSelect.js";
 import { t as ue } from "./useOverlayRegion.js";
 var F = e(t(), 1),
   de = { skeleton: `_0toeyjks`, edsSkeletonPulse: `Wt6pYsEE` },

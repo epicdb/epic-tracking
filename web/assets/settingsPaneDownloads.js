@@ -20,8 +20,8 @@ import {
   d as S,
   lt as C,
 } from "./notificationStore.js";
-import { I as w, r as he } from "./EdsViewModeSelect.js";
-import { sr as T } from "./main.js";
+import { B as w, r as he } from "./EdsViewModeSelect.js";
+import { lr as T } from "./main.js";
 import { n as E } from "./bindings.js";
 import { r as D } from "./unwrapResult.js";
 var O = e(se(), 1),

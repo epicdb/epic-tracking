@@ -39,7 +39,7 @@ const __vite__mapDeps = (
       "assets/global.js",
       "assets/global.css",
       "assets/ipc.js",
-      "assets/dist-js-Bi_dVJDy.js",
+      "assets/dist-js-BLD1JNE6.js",
       "assets/refetchForLocaleChange.js",
       "assets/useLaunchArgsPreview.js",
       "assets/notificationStore.js",
@@ -168,15 +168,15 @@ var m = e(t()),
   P = (e) => {
     N = e;
   },
-  te = () => N,
-  ne = {
+  F = () => N,
+  te = {
     type: `3rdParty`,
     init(e) {
       P(e);
     },
   },
-  re = (0, m.createContext)(),
-  ie = class {
+  ne = (0, m.createContext)(),
+  re = class {
     constructor() {
       this.usedNamespaces = {};
     }
@@ -189,7 +189,7 @@ var m = e(t()),
       return Object.keys(this.usedNamespaces);
     }
   },
-  ae = (e, t) => {
+  ie = (e, t) => {
     if (w(t)) return t;
     if (T(t) && w(t.defaultValue)) return t.defaultValue;
     if (typeof e == `function`) return ``;
@@ -199,37 +199,37 @@ var m = e(t()),
     }
     return e;
   },
-  oe = (e) => `${e.language}|${e.resolvedLanguage}|${e.languages?.join(`,`)}`,
-  se = (e) => new Proxy(e, { get: (e, t) => (t === `__original` ? e : Reflect.get(e, t)) }),
-  ce = { t: ae, ready: !1 },
-  le = () => () => {},
-  ue = (e, { bindI18n: t, bindI18nStore: n }, r) => (
+  ae = (e) => `${e.language}|${e.resolvedLanguage}|${e.languages?.join(`,`)}`,
+  oe = (e) => new Proxy(e, { get: (e, t) => (t === `__original` ? e : Reflect.get(e, t)) }),
+  se = { t: ie, ready: !1 },
+  ce = () => () => {},
+  le = (e, { bindI18n: t, bindI18nStore: n }, r) => (
     t && e.on(t, r),
     n && e.store.on(n, r),
     () => {
       t && e.off(t, r), n && e.store.off(n, r);
     }
   ),
-  de = (e) => {
+  ue = (e) => {
     let { bindI18n: t, bindI18nStore: n } = { ...M(), ...e?.options?.react },
       r = (0, m.useRef)(0),
       i = (0, m.useCallback)(
         (i) =>
           e
-            ? ue(e, { bindI18n: t, bindI18nStore: n }, () => {
+            ? le(e, { bindI18n: t, bindI18nStore: n }, () => {
                 (r.current += 1), i();
               })
             : () => {},
         [e, t, n],
       ),
-      a = () => (t && e ? `${r.current}|${oe(e)}` : String(r.current));
+      a = () => (t && e ? `${r.current}|${ae(e)}` : String(r.current));
     (0, m.useSyncExternalStore)(i, a, a);
   },
-  F = (e, t = {}) => {
+  I = (e, t = {}) => {
     let { i18n: n } = t,
-      { i18n: r, defaultNS: i } = (0, m.useContext)(re) || {},
-      a = n || r || te();
-    a && !a.reportNamespaces && (a.reportNamespaces = new ie()),
+      { i18n: r, defaultNS: i } = (0, m.useContext)(ne) || {},
+      a = n || r || F();
+    a && !a.reportNamespaces && (a.reportNamespaces = new re()),
       a ||
         v(
           a,
@@ -247,15 +247,15 @@ var m = e(t()),
       b = (0, m.useCallback)(
         (e) =>
           a
-            ? ue(a, { bindI18n: u, bindI18nStore: d }, () => {
+            ? le(a, { bindI18n: u, bindI18nStore: d }, () => {
                 (_.current += 1), e();
               })
-            : le,
+            : ce,
         [a, u, d],
       ),
       T = (0, m.useRef)(),
       E = (0, m.useCallback)(() => {
-        if (!a) return ce;
+        if (!a) return se;
         let e = !!(a.isInitialized || a.initializedStoreOnce) && g.every((e) => C(e, a, o)),
           n = t.lng || a.language,
           r = _.current,
@@ -303,9 +303,9 @@ var m = e(t()),
       N = (0, m.useRef)(null),
       P = (0, m.useMemo)(() => {
         let e = j,
-          t = oe(e);
+          t = ae(e);
         (N.current?.original !== e || N.current.lang !== t) &&
-          (N.current = { original: e, lang: t, wrapper: se(e) });
+          (N.current = { original: e, lang: t, wrapper: oe(e) });
         let n = N.current.wrapper,
           r =
             !k && !s
@@ -333,7 +333,7 @@ var m = e(t()),
       );
     return P;
   },
-  fe = {
+  de = {
     brand: { epicGames: `EPIC GAMES`, launcher: `Epic Games Launcher` },
     errorBoundary: {
       copyDetails: `Copy Error Details`,
@@ -372,9 +372,48 @@ var m = e(t()),
       unrealEngine: `Unreal Engine`,
     },
     clips: {
+      accountBanned: `Clips isn't available for this account`,
+      accountBannedBody: `This Epic account can't save or watch clips right now. If you think this is a mistake, contact Player Support.`,
+      accountBannedSupport: `Contact Player Support`,
+      addSticker: `Add sticker`,
+      banner: {
+        title: `Clipping available`,
+        noLinks: `Clipping is now available in Fortnite. Clip on PC with this Epic account, or link your PlayStation, Xbox or Nintendo account to it to clip on console too.`,
+        crossPlatform: `Your clips go wherever you play: clips you record on your phone or console show up here too.`,
+        connectedAccount: `Connected account`,
+        hint: `Create a clip to dismiss this message`,
+        xbox: `Xbox`,
+        playStation: `PlayStation`,
+        nintendo: `Nintendo`,
+        pc: `PC`,
+      },
+      bringToFront: `Bring to front`,
       clearFilters: `Clear filters`,
+      delete: `Delete clip`,
+      deleteAccept: `Delete`,
+      deleteBody: `Are you sure you want to delete this clip? Deleting it can't be undone.`,
+      deleteCancel: `Cancel`,
+      deleteFailed: `Couldn't delete the clip. Try again.`,
+      deleteManyBody: `Are you sure you want to delete these clips? Deleting them can't be undone.`,
+      deleteManyFailed: `Couldn't delete the clips. Try again.`,
+      deleteManyTitle: `{count, plural, one {Delete # clip?} other {Delete # clips?}}`,
+      deleteManyWithReelsBody: `Are you sure you want to delete these clips? Highlight reels that use them are deleted with them. Deleting can't be undone.`,
+      deleteManyWithReelsTitle: `{count, plural, one {Delete # clip and highlight reels?} other {Delete # clips and highlight reels?}}`,
+      deleteSelected: `Delete`,
+      deleteTitle: `Delete clip?`,
+      deleteWithReelsBody: `Are you sure you want to delete this clip? Highlight reels that use it are deleted with it. Deleting can't be undone.`,
+      deleteWithReelsCount: `{count, plural, one {This also deletes # highlight reel.} other {This also deletes # highlight reels.}}`,
+      deleteWithReelsTitle: `Delete clip and highlight reels?`,
       displayMode: `Change clip display mode`,
+      edit: `Edit`,
       edited: `Edited`,
+      editorCancel: `Cancel`,
+      editorDiscard: `Discard`,
+      editorDiscardBody: `Your edits to this clip will be lost.`,
+      editorDiscardTitle: `Discard changes?`,
+      editorKeep: `Keep editing`,
+      editorSave: `Save`,
+      editorSaveFailed: `Couldn't save your edit. Try again.`,
       empty: `No clips`,
       emptyCombined: `Filter empty`,
       emptyCombinedDescription: `There are no clips in this filter.`,
@@ -392,14 +431,18 @@ var m = e(t()),
       eventElimination: `Elimination`,
       eventGoal: `Goal`,
       eventVictoryRoyale: `Victory Royale`,
-      expiresIn_one: `Expires in {{count}} day`,
-      expiresIn_other: `Expires in {{count}} days`,
+      expiresIn: `{count, plural, one {Expires in # day} other {Expires in # days}}`,
       expiry: {
         title: `Expiring clips`,
-        body_one: `Attention! Your unwatched clips will expire after {{count}} day. Watch your clips to ensure they're saved!`,
-        body_other: `Attention! Your unwatched clips will expire after {{count}} days. Watch your clips to ensure they're saved!`,
+        body: `{count, plural, one {Attention! Your unwatched clips will expire after # day. Watch your clips to ensure they're saved!} other {Attention! Your unwatched clips will expire after # days. Watch your clips to ensure they're saved!}}`,
         ok: `OK`,
       },
+      export: `Export`,
+      exportCancel: `Cancel export`,
+      exportFailed: `Couldn't export this clip.`,
+      exported: `Exported`,
+      favoriteAria: `Add {{game}} clip to favorites`,
+      favoriteFailed: `Couldn't update favorites. Try again.`,
       filterClear: `Clear`,
       filterClose: `Close filters`,
       filterFavorites: `Favorites`,
@@ -419,8 +462,7 @@ var m = e(t()),
       more: `More clip actions`,
       mute: `Mute`,
       newCountMany: `More than 9 new clips`,
-      newCount_one: `{{count}} new clip`,
-      newCount_other: `{{count}} new clips`,
+      newCount: `{count, plural, one {# new clip} other {# new clips}}`,
       newTag: `New`,
       next: `Next clip`,
       pause: `Pause`,
@@ -428,20 +470,27 @@ var m = e(t()),
       playFailed: `This clip can't be played.`,
       previous: `Previous clip`,
       processingBanner: {
-        title_one: `{{count}} clip processing…`,
-        title_other: `{{count}} clips processing…`,
+        title: `{count, plural, one {# clip processing…} other {# clips processing…}}`,
         description: `May take several minutes to receive clips`,
       },
+      progressExport: `Exporting clip`,
+      progressMore: `+{{more}}`,
+      recordHint: `On PC, hold Esc in game to save a clip. You can change the key in the game's settings, under Controls.`,
       reel: `Highlight reel`,
       refresh: `Refresh`,
       refreshFailed: `Couldn't refresh your clips`,
+      removeSticker: `Remove sticker`,
       replay: `Replay`,
       retry: `Try again`,
       seek: `Seek`,
+      select: `Select`,
+      selectCancel: `Cancel`,
+      selectedCount: `{count, plural, one {# selected} other {# selected}}`,
+      showInFolder: `Show in folder`,
       staff: {
         heading: `Clips`,
         mockClipsLabel: `Mock clips`,
-        mockClipsDescription: `Adds mock tiles made from your newest loaded clip that can play: a basic one, one per upload status, one whose media won't load, unseen, seen and favorite, each event, three near expiry and a highlight reel. With no such clip loaded, it adds nothing.`,
+        mockClipsDescription: `Adds mock tiles made from your newest loaded clip that can play: a basic one, one per upload status, one whose media won't load, unseen, seen and favorite, edited, each event, three near expiry and a highlight reel. You can favorite and delete the mock tiles; that changes only the mocks. With no such clip loaded, it adds nothing.`,
         mockExpiryReminderLabel: `Mock expiring clips reminder`,
         mockExpiryReminderDescription: `From your next Clips visit on, shows the one-time expiring clips reminder 3 seconds after Clips opens, every time, as if it had never been shown. It is never saved as shown.`,
         mockLatencyLabel: `Mock slow network`,
@@ -456,12 +505,30 @@ var m = e(t()),
         mockPlayFailureDescription: `Every clip fails to play in the viewer.`,
         mockOfflineLabel: `Mock offline`,
         mockOfflineDescription: `Every Gallery request fails as if the network were down. Loaded clips stay; refresh to see the failure.`,
-        mockOption: { forbidden: `Forbidden (403)`, off: `Off`, unavailable: `Unavailable` },
+        mockActionsLabel: `Mock clip action failures`,
+        mockActionsDescription: `Favorite, mark as viewed, delete and save edit fail for every clip, mock clips included.`,
+        mockStickersLabel: `Mock stickers`,
+        mockStickersDescription: `The editor's sticker list comes back empty or fails to load. Custom also shows its first three stickers as the clip's own, under For this clip.`,
+        mockVideoLabel: `Mock export failure`,
+        mockVideoDescription: `Saving a clip to this computer fails for this reason.`,
+        mockOption: {
+          custom: `Custom`,
+          download: `Download`,
+          empty: `Empty`,
+          failed: `Failed`,
+          forbidden: `Forbidden (403)`,
+          off: `Off`,
+          render: `Render`,
+          unavailable: `Unavailable`,
+          unsupported: `Unsupported`,
+          write: `Write`,
+        },
         mockSeconds: `{{count}} s`,
         mockTile: {
           basic: `Basic clip`,
           broken: `Media won't load`,
           caption: `Mock: {{what}}`,
+          edited: `Edited`,
           elimination: `Elimination`,
           expiryToday: `Expires today`,
           expiryUrgent: `Expires tomorrow`,
@@ -477,10 +544,35 @@ var m = e(t()),
           unseen: `Unseen`,
           victory: `Victory Royale`,
         },
+        linkLabel: `Postparty link`,
+        linkState: { linked: `Linked`, notLinked: `Not linked`, unknown: `Unknown` },
+        linkStatus: `{{state}} · {{accountId}}`,
+        unlinkLabel: `Postparty connection`,
+        unlinkDescription: `Unlinks this account from Postparty. Clips are kept.`,
+        unlinkButton: `Unlink`,
+        unlinkTitle: `Unlink Postparty?`,
+        unlinkBody: `Your clips are kept. The launcher won't link this account again until you sign in again or restart it.`,
+        unlinkCancel: `Cancel`,
+        unlinkConfirm: `Unlink`,
+        unlinkRateLimited: `Postparty allows one unlink a minute. Try again in a minute.`,
+        unlinkFailed: `The account couldn't be unlinked. Try again.`,
+        mockBanLabel: `Mock account ban`,
+        mockBanDescription: `Shows the ban notice in place of the library, as if the account link answered banned. Nothing is signed out.`,
+        mockConsolesLabel: `Mock linked consoles`,
+        mockConsolesDescription: `The clipping available banner lists an Xbox, a PlayStation and a Nintendo account. The banner shows only with no clips.`,
       },
+      stickerLimit: `{count, plural, one {You can add up to # sticker} other {You can add up to # stickers}}`,
+      stickersAll: `Stickers`,
+      stickersCustom: `For this clip`,
+      stickersEmpty: `No stickers available`,
+      stickersFailed: `Something went wrong. Stickers couldn't be loaded.`,
       title: `Clips`,
+      trimEndLabel: `Trim end`,
+      trimRange: `{{start}} – {{end}} · {{length}}s`,
+      trimStartLabel: `Trim start`,
       unavailable: `Clips couldn't load.`,
       unavailableRefused: `Clips isn't available for this account.`,
+      unfavoriteAria: `Remove {{game}} clip from favorites`,
       unmute: `Unmute`,
       uploadStatus: {
         queued: `Queued`,
@@ -583,7 +675,7 @@ var m = e(t()),
     },
     windowMenu: { close: `Close`, maximize: `Maximize`, minimize: `Minimize`, restore: `Restore` },
   },
-  pe = {
+  fe = {
     account: {
       fallback: `Account`,
       settings: `Settings`,
@@ -627,7 +719,7 @@ var m = e(t()),
       waitingTitle: `Continue in your browser`,
     },
   },
-  me = {
+  pe = {
     actions: {
       cancel: `Cancel`,
       change: `Change`,
@@ -636,8 +728,7 @@ var m = e(t()),
       closeDialog: `Close dialog`,
       confirm: `Confirm`,
       dismissNotification: `Dismiss notification`,
-      dismissQueuedNotifications_one: `Dismiss {{count}} more notification`,
-      dismissQueuedNotifications_other: `Dismiss {{count}} more notifications`,
+      dismissQueuedNotifications: `{count, plural, one {Dismiss # more notification} other {Dismiss # more notifications}}`,
       ok: `OK`,
       open: `Open`,
       retry: `Retry`,
@@ -650,11 +741,11 @@ var m = e(t()),
       giveFeedbackHint: `Report a bug or share feedback`,
       openBuildDetails: `Open build details`,
       openSettings: `Open settings…`,
-      preview: `Preview`,
-      previewNotice: `You're using a preview version of the Epic Games Launcher. Some features may not work as expected. You can report issues using {{label}}.`,
+      previewFeedbackNotice: `You're using a preview version of the Epic Games Launcher. You can report any issues or submit suggestions using the ‘{{label}}’ button.`,
       previewReleaseNotesHint: `Click to view what's changed in each version.`,
-      previewVersion: `Preview {{version}}`,
-      previewVersionOs: `Preview {{version}} ({{os}})`,
+      previewShort: `P`,
+      previewShortVersion: `P {{version}}`,
+      previewShortVersionOs: `P {{version}} ({{os}})`,
       switchEnvironment: `Switch environment`,
       switchReleaseChannel: `Switch release channel`,
     },
@@ -678,13 +769,12 @@ var m = e(t()),
       fabEnd: `End of Fab content`,
     },
     toastSummary: {
-      moreNotifications_one: `{{count}} more notification`,
-      moreNotifications_other: `{{count}} more notifications`,
+      moreNotifications: `{count, plural, one {# more notification} other {# more notifications}}`,
     },
     toastWindow: { title: `Notifications` },
     punctuation: { colon: `:` },
   },
-  he = {
+  me = {
     actions: {
       cancel: `Cancel`,
       launch: `Launch`,
@@ -797,10 +887,8 @@ var m = e(t()),
       toolsInstallLocation: `Install location for developer tools`,
       gamesAndToolsInstallLocation: `Install location for games and developer tools`,
       queuedNeed: `Queued downloads need about {{needed}}. {{drive}} has {{free}} available.`,
-      driveFull_one: `{{drive}} is full. {{count}} download is waiting. Free up space, then resume your downloads.`,
-      driveFull_other: `{{drive}} is full. {{count}} downloads are waiting. Free up space, then resume your downloads.`,
-      dataDriveFull_one: `{{drive}} is full. {{count}} download is paused. Free up space, then resume it.`,
-      dataDriveFull_other: `{{drive}} is full. {{count}} downloads are paused. Free up space, then resume them.`,
+      driveFull: `{count, plural, one {{drive} is full. # download is waiting. Free up space, then resume your downloads.} other {{drive} is full. # downloads are waiting. Free up space, then resume your downloads.}}`,
+      dataDriveFull: `{count, plural, one {{drive} is full. # download is paused. Free up space, then resume it.} other {{drive} is full. # downloads are paused. Free up space, then resume them.}}`,
     },
     status: {
       preparing: `Preparing`,
@@ -836,12 +924,11 @@ var m = e(t()),
       collapseAria: `Return downloads to the main window`,
     },
     operation: {
-      itemCount_one: `{{count}} item`,
-      itemCount_other: `{{count}} items`,
+      itemCount: `{count, plural, one {# item} other {# items}}`,
       sizeAndPercent: `{{size}} | {{percent}}%`,
     },
   },
-  ge = {
+  he = {
     byCode: {
       ADDON_NOT_READY: `Part of this game isn't installed or up to date yet. Resume or update the game, or turn off the add-on under {{label}}, then try again.`,
       ALREADY_INSTALLING: `This is already installing or installed.`,
@@ -854,8 +941,11 @@ var m = e(t()),
       ENGINE_EDITOR_RUNNING: `An Unreal Editor is using these files. Close it and try again.`,
       EOS_ERROR: `An Epic Online Services feature isn't responding. Some social and in-game features may be unavailable.`,
       EULA_DECLINED: `You need to accept the license agreement to continue.`,
+      EULA_UNVERIFIED: `This game's license agreement couldn't be checked. Connect to the internet, then try again.`,
+      NOT_ENTITLED: `This isn't in your account yet. Try again to accept its license and add it.`,
       PRODUCT_NOT_AVAILABLE: `This product isn't available for your account.`,
       UPDATE_REQUIRED: `This game is updating. You can play when the update finishes.`,
+      FAB_ANOTHER_BUILD_OFFLINE: `You're currently offline. Your downloaded copy of this item isn't compatible with this engine version. Please reconnect to the Internet to continue.`,
       FAB_ERROR: `Fab couldn't complete that. Try again in a moment.`,
       FEEDBACK_REJECTED: `The feedback service refused this report. This isn't a sign-in problem, so signing in again won't help. Try a different network if it keeps happening.`,
       FEEDBACK_TOO_LARGE: `This report is too large to send. Try a smaller screenshot, or send it without one.`,
@@ -871,6 +961,8 @@ var m = e(t()),
       INSTALL_LOCATION_UNAVAILABLE: `The install location isn't available. Reconnect the drive, or choose a different location, and try again.`,
       INSUFFICIENT_DISK_SPACE: `Not enough disk space. Free up space, then try again.`,
       DATA_DRIVE_FULL: `The drive with the launcher's data is full. Free up space there, then try again.`,
+      LAUNCHER_DATA_ACCESS_DENIED: `The launcher can't write to its own data folder. Check that folder's permissions, then try again.`,
+      LAUNCHER_DATA_WRITE_FAILED: `The launcher couldn't save to its own data folder. Try again.`,
       INSTALL_SELECTION_MATCHED_NOTHING: `None of the selected components are in this build, so there was nothing to download. Open the install options and choose again.`,
       INVALID_INPUT: `The information provided isn't valid.`,
       INVALID_STATE: `The launcher is in an unexpected state. Please restart.`,
@@ -925,7 +1017,7 @@ var m = e(t()),
     },
     unknown: `Something went wrong. Please try again.`,
   },
-  _e = {
+  ge = {
     title: `End User License Agreement`,
     intro: `Review and accept the agreement below to continue.`,
     placeholder: `The full agreement is available on the Epic Games website. Continuing means you accept its terms.`,
@@ -934,7 +1026,7 @@ var m = e(t()),
     accepting: `Accepting…`,
     dismiss: `Dismiss`,
   },
-  ve = {
+  _e = {
     badge: { aria: `Managed by {{store}}. Updates are not managed by Epic Games.` },
     unavailable: {
       note: `Manage in {{store}}`,
@@ -950,9 +1042,7 @@ var m = e(t()),
       title: `Show {{store}} games`,
       description: `Show installed {{store}} games in your library`,
       result: {
-        found_zero: `No games found.`,
-        found_one: `Found {{count}} game.`,
-        found_other: `Found {{count}} games.`,
+        found: `{count, plural, =0 {No games found.} one {Found # game.} other {Found # games.}}`,
       },
       error: {
         recordsUnreadable: `We couldn't read {{store}}'s records, so nothing was added. Try again later.`,
@@ -963,7 +1053,7 @@ var m = e(t()),
     },
     metadata: { attribution: `Metadata provided by IGDB.com` },
   },
-  ye = {
+  ve = {
     addToProject: {
       title: `Add to project`,
       filterPlaceholder: `Filter projects`,
@@ -1050,7 +1140,7 @@ var m = e(t()),
       bulkNone: `Couldn't export to {{app}}`,
     },
   },
-  be = {
+  ye = {
     modalTitle: `Give feedback`,
     description: {
       label: `Tell us what's on your mind`,
@@ -1101,7 +1191,7 @@ var m = e(t()),
       clearFailed: `Couldn't clear your feedback history.`,
     },
   },
-  xe = {
+  be = {
     welcome: {
       title: `The Epic Games Launcher has evolved`,
       body: `Faster performance, smoother navigation, and a redesigned experience for how you play and create.`,
@@ -1128,6 +1218,7 @@ var m = e(t()),
         engines: `If you use Unreal Engine, it may no longer find your installed engine versions.`,
       },
       remove: `Uninstall`,
+      notNow: `Not now`,
       step: {
         closingV1: `Closing the old Epic Games Launcher`,
         importing: `Adding your installed games`,
@@ -1209,7 +1300,7 @@ var m = e(t()),
       },
     },
   },
-  Se = {
+  xe = {
     actions: {
       addToCollection: `Add to collection`,
       addToFavorites: `Add to favorites`,
@@ -1261,10 +1352,8 @@ var m = e(t()),
       sizeUnavailable: `Size unavailable`,
       title: `Manage add-ons: {{title}}`,
       toggle: `Toggle {{title}}`,
-      toInstall_one: `{{count}} add-on to install`,
-      toInstall_other: `{{count}} add-ons to install`,
-      toUninstall_one: `{{count}} add-on to uninstall`,
-      toUninstall_other: `{{count}} add-ons to uninstall`,
+      toInstall: `{count, plural, one {# add-on to install} other {# add-ons to install}}`,
+      toUninstall: `{count, plural, one {# add-on to uninstall} other {# add-ons to uninstall}}`,
       wantedNotOnDisk: `Selected, not installed`,
       viewTitle: `Available add-ons: {{title}}`,
       viewHint: `Install this game to add or remove its add-ons.`,
@@ -1339,6 +1428,9 @@ var m = e(t()),
       launchArgsPlaceholder: `e.g. -windowed -ResX=1920 -ResY=1080`,
       launchArgsReservedError: `Arguments starting with -eglv2 are reserved by the launcher and can't be set here. Remove it to save your launch arguments — other settings on this screen still save.`,
       launchOptions: `Launch options`,
+      rememberedLaunchChoice: `Remembered offline choices`,
+      rememberedLaunchChoiceDescription: `Starts without asking when saves can't sync or Epic's servers can't be reached`,
+      rememberedLaunchChoiceReset: `Reset`,
       priorityDownloads: `Priority downloads`,
       priorityDownloadsDescription: `Prioritize this game's downloads over other games`,
       uninstallDisabledRunning: `Close the game before uninstalling`,
@@ -1417,6 +1509,9 @@ var m = e(t()),
       messageWithSize: `This permanently deletes {{size}} of installed files from your device. You'll need to download and reinstall {{title}} to play again.`,
       message: `This permanently deletes the installed files from your device. You'll need to download and reinstall {{title}} to play again.`,
       confirmCta: `Uninstall`,
+      deleteCompatData: `Also delete compatibility data`,
+      deleteCompatDataNote: `This can include saved games that aren't backed up to the cloud.`,
+      deleteCompatDataNoteWithSize: `Frees {{size}}. This can include saved games that aren't backed up to the cloud.`,
     },
     cabinedLaunchGate: {
       title: `Ask your parent or guardian for permission`,
@@ -1444,6 +1539,8 @@ var m = e(t()),
       body: `You can't install or play Fortnite, its add-ons or Unreal Editor for Fortnite on Linux for now.`,
       learnMore: `Learn more`,
       onDisk: `You can uninstall it to free up disk space.`,
+      appTitle: `{{title}} is not available on Linux`,
+      appBody: `You can't install or play {{title}} on Linux.`,
     },
     fortniteEacWarning: {
       title: `Additional setup required`,
@@ -1462,6 +1559,7 @@ var m = e(t()),
       signedOutTitle: `Sign in again to play`,
       signedOutBody: `Your session has expired. Sign in to your Epic Games account again to start {{title}}.`,
       signIn: `Sign in`,
+      remember: `Remember my choice for this game`,
     },
     installDrivePrompt: {
       title: `Choose where to install {{title}}`,
@@ -1532,8 +1630,7 @@ var m = e(t()),
       untitledGame: `Your game`,
       updateFailed: `Failed to update {{title}}: {{message}}`,
       updating: `Updating {{title}}...`,
-      verifyRepairStarted_one: `{{title}}: found 1 corrupted file on disk, repairing it`,
-      verifyRepairStarted_other: `{{title}}: found {{count}} corrupted files on disk, repairing them`,
+      verifyRepairStarted: `{count, plural, one {{title}: found 1 corrupted file on disk, repairing it} other {{title}: found # corrupted files on disk, repairing them}}`,
       moved: `{{title}} moved to {{path}}`,
       moveFailed: `Couldn't move {{title}}. It's still in its original folder.`,
       moveFailedNotEnoughSpace: `Couldn't move {{title}}: the drive ran out of space. It's still in its original folder.`,
@@ -1554,8 +1651,11 @@ var m = e(t()),
       driveNotResponding: `The install drive stopped responding. Check that it's connected and working, then retry.`,
       diskFull: `Not enough disk space. Free up space, then try again.`,
       dataDriveFull: `The drive with the launcher's data is full. Free up space there, then resume.`,
+      launcherDataAccessDenied: `The launcher can't write to its own data folder, so it couldn't record this install. Check that folder's permissions, then try again.`,
+      launcherDataWriteFailed: `The launcher couldn't save its install records to its own data folder.`,
       componentListUnavailableAddon: `Couldn't read {{addon}}'s install options. Check your connection and try again.`,
       importedSelectionUnavailableAddon: `The previous launcher's install data for {{addon}} is missing, so this download can't continue. Uninstall {{addon}} and install it again.`,
+      notEntitled: `It isn't in your account yet. Retry to accept its license and add it.`,
       generic: `Something went wrong. Retry, and if it keeps failing, uninstall and install again.`,
     },
     tooltip: {
@@ -1619,6 +1719,7 @@ var m = e(t()),
         retry: `Try again`,
         playAnyway: `Play anyway`,
         cancel: `Cancel launch`,
+        remember: `Remember my choice for this game`,
       },
       exitConflict: {
         title: `Your cloud saves changed while you played`,
@@ -1652,8 +1753,7 @@ var m = e(t()),
       newLocation: `New location`,
       newLocationPlaceholder: `Select a folder`,
       sizeLine: `Installation size: {{size}}`,
-      includesAddons_one: `Includes {{count}} add-on, which moves with it`,
-      includesAddons_other: `Includes {{count}} add-ons, which move with them`,
+      includesAddons: `{count, plural, one {Includes # add-on, which moves with it} other {Includes # add-ons, which move with them}}`,
       checking: `Checking…`,
       confirmCta: `Move`,
       problem: {
@@ -1681,27 +1781,27 @@ var m = e(t()),
       bodyDelete: `The launcher doesn't have permission to delete this game's folder because it's read-only or protected.`,
       adminNeeded: `If its permissions can't be changed, an administrator needs to delete the folder.`,
       adminDeleteOrChange: `An administrator needs to delete or change this folder.`,
+      windowsWillAsk: `Windows will ask you to allow "icacls", a Windows tool from Microsoft, to change this folder's permissions.`,
       fix: `Fix permissions`,
       working: `Changing the folder's permissions…`,
       failed: `The folder's permissions couldn't be changed.`,
       fixedTryAgain: `The folder's permissions were fixed. Try again.`,
       details: `Details`,
       refused: {
+        driveRoot: `The launcher doesn't change permissions on a whole drive.`,
+        systemFolder: `The launcher doesn't change permissions on a Windows system folder.`,
+        networkFolder: `The launcher doesn't change permissions on a folder on another computer or a network drive.`,
         noInstallRecord: `This isn't a folder the launcher installed a game in, so its permissions weren't changed.`,
+        linkInPath: `This folder contains something the launcher can't safely change permissions on, such as a link, a file it can't inspect or a folder your account owns, so its permissions weren't changed.`,
       },
     },
   },
-  Ce = {
+  Se = {
     toast: {
-      imported_zero: `No items imported`,
-      imported_one: `{{count}} item imported`,
-      imported_other: `{{count}} items imported`,
-      failed_one: `{{count}} item failed to import.`,
-      failed_other: `{{count}} items failed to import.`,
-      fabImported_one: `{{count}} Fab item imported`,
-      fabImported_other: `{{count}} Fab items imported`,
-      fabFailed_one: `{{count}} Fab item failed to import.`,
-      fabFailed_other: `{{count}} Fab items failed to import.`,
+      imported: `{count, plural, =0 {No items imported} one {# item imported} other {# items imported}}`,
+      failed: `{count, plural, one {# item failed to import.} other {# items failed to import.}}`,
+      fabImported: `{count, plural, one {# Fab item imported} other {# Fab items imported}}`,
+      fabFailed: `{count, plural, one {# Fab item failed to import.} other {# Fab items failed to import.}}`,
       fabSourceUnusable: `Part of your previous launcher's Fab library couldn't be read, so some items weren't imported.`,
       didNotStart: `Your installed games couldn't be imported. We'll try again the next time you open the launcher.`,
     },
@@ -1722,13 +1822,11 @@ var m = e(t()),
     },
     bottomBar: {
       scanning: `Scanning for games`,
-      found_zero: `No games yet`,
-      found_one: `{{count}} game found`,
-      found_other: `{{count}} games found`,
+      found: `{count, plural, =0 {No games yet} one {# game found} other {# games found}}`,
       scanningAria: `Scanning for installed games, {{count}} found so far. Opens Settings.`,
     },
   },
-  we = {
+  Ce = {
     installRecords: {
       recovered: {
         title: `Your library has been restored`,
@@ -1756,8 +1854,7 @@ var m = e(t()),
     detail: {
       addToCollection: `Add to collection`,
       hiddenFactsCount: `+{{count}}`,
-      hiddenFacts_one: `{{count}} more detail: {{list}}`,
-      hiddenFacts_other: `{{count}} more details: {{list}}`,
+      hiddenFacts: `{count, plural, one {# more detail: {list}} other {# more details: {list}}}`,
       addFavorite: `Add {{title}} to favorites`,
       removeFavorite: `Remove {{title}} from favorites`,
       moreOptions: `{{title}} options`,
@@ -1801,8 +1898,7 @@ var m = e(t()),
       commandLineUserDisabled: `Off, so not used`,
       commandLineLaunchOptionsSource: `Launch menu presets`,
       commandLineLaunchOptionsSourceNote: `Optional, per launch`,
-      commandLineLaunchOptionsMeta_one: `{{count}} preset`,
-      commandLineLaunchOptionsMeta_other: `{{count}} presets`,
+      commandLineLaunchOptionsMeta: `{count, plural, one {# preset} other {# presets}}`,
       commandLineShowLauncherArgs: `Show standard launcher arguments`,
       commandLinePrecedenceNote: `The top line is what the game gets, built from the rows below. If two rows set the same thing, the higher row wins.`,
       commandLineShowLauncherArgsTip: `What the launcher adds every time, like your sign-in and language.`,
@@ -1879,19 +1975,15 @@ var m = e(t()),
       mediaPrevious: `Previous`,
       mediaNext: `Next`,
       mediaPosition: `{{index}} of {{count}}`,
-      mediaCount_one: `{{count}} media item`,
-      mediaCount_other: `{{count}} media items`,
+      mediaCount: `{count, plural, one {# media item} other {# media items}}`,
       heroMute: `Mute`,
       heroUnmute: `Unmute`,
     },
     count: {
       filtered: `({{filtered}} of {{total}} games)`,
-      games_one: `({{count}} game)`,
-      games_other: `({{count}} games)`,
-      itemRange_one: `{{filtered}}/{{total}} item`,
-      itemRange_other: `{{filtered}}/{{total}} items`,
-      items_one: `{{count}} item`,
-      items_other: `{{count}} items`,
+      games: `{count, plural, one {(# game)} other {(# games)}}`,
+      itemRange: `{count, plural, one {{filtered}/{total} item} other {{filtered}/{total} items}}`,
+      items: `{count, plural, one {# item} other {# items}}`,
       showing: `Showing {{filtered}} of {{total}} games`,
     },
     empty: {
@@ -1918,10 +2010,9 @@ var m = e(t()),
       title: `My content`,
       titleCollections: `Collections`,
       titleLibrary: `Library`,
-      friendsAriaCount_one: `{{count}} friend online`,
-      friendsAriaCount_other: `{{count}} friends online`,
+      friendsAriaCount: `{count, plural, one {# friend online} other {# friends online}}`,
     },
-    results: { count_one: `{{count}} result`, count_other: `{{count}} results` },
+    results: { count: `{count, plural, one {# result} other {# results}}` },
     segments: {
       allContent: `All content`,
       games: `Games`,
@@ -2002,17 +2093,13 @@ var m = e(t()),
     narrowByTag: {
       addedCount: `+{{value}}`,
       appliedLabel: `Filtered by:`,
-      applyAddsAria_one: `Add the {{tag}} filter, adds {{count}} game`,
-      applyAddsAria_other: `Add the {{tag}} filter, adds {{count}} games`,
-      applyAria_one: `Add the {{tag}} filter, {{count}} game`,
-      applyAria_other: `Add the {{tag}} filter, {{count}} games`,
+      applyAddsAria: `{count, plural, one {Add the {tag} filter, adds # game} other {Add the {tag} filter, adds # games}}`,
+      applyAria: `{count, plural, one {Add the {tag} filter, # game} other {Add the {tag} filter, # games}}`,
       clearAll: `Clear all`,
       clearAllAria: `Clear all tag filters`,
       label: `Suggested filters:`,
-      noResultsAddsLine_one: `The {{tag}} filter adds {{count}} game`,
-      noResultsAddsLine_other: `The {{tag}} filter adds {{count}} games`,
-      noResultsLine_one: `{{count}} game has the {{tag}} tag`,
-      noResultsLine_other: `{{count}} games have the {{tag}} tag`,
+      noResultsAddsLine: `{count, plural, one {The {tag} filter adds # game} other {The {tag} filter adds # games}}`,
+      noResultsLine: `{count, plural, one {# game has the {tag} tag} other {# games have the {tag} tag}}`,
       removeAria: `Remove the {{tag}} filter`,
     },
     sort: {
@@ -2030,10 +2117,8 @@ var m = e(t()),
       errorMessage: `We couldn't load your library. Please try again.`,
       errorTitle: `Something went wrong`,
       noFavorites: `No favorites yet. Click the heart on a library card to add it to Favorites.`,
-      noResultsHiddenMessage_one: `{{count}} item in this view is hidden.`,
-      noResultsHiddenMessage_other: `{{count}} items in this view are hidden.`,
-      noResultsHiddenOnlyMessage_one: `The only item in this view is hidden.`,
-      noResultsHiddenOnlyMessage_other: `All {{count}} items in this view are hidden.`,
+      noResultsHiddenMessage: `{count, plural, one {# item in this view is hidden.} other {# items in this view are hidden.}}`,
+      noResultsHiddenOnlyMessage: `{count, plural, one {The only item in this view is hidden.} other {All # items in this view are hidden.}}`,
       noResultsHiddenOnlyTitle: `Everything here is hidden`,
       noResultsMessage: `Try different search terms or clear your filters`,
       noResultsTitle: `No results found`,
@@ -2109,13 +2194,12 @@ var m = e(t()),
       },
       sort: { dateCreated: `Date Created` },
       card: {
-        itemCount_one: `{{count}} item`,
-        itemCount_other: `{{count}} items`,
+        itemCount: `{count, plural, one {# item} other {# items}}`,
         menuAria: `{{name}} options`,
       },
     },
   },
-  Te = {
+  we = {
     state: {
       waitingForClient: `Waiting for {{client}}…`,
       awaitingInstall: `Waiting for install…`,
@@ -2173,7 +2257,7 @@ var m = e(t()),
       errorBody: `Your accounts weren't linked. Head back to the Epic Games Launcher and try again.`,
     },
   },
-  Ee = {
+  Te = {
     about: {
       cachedData: {
         title: `Cached data`,
@@ -2262,7 +2346,7 @@ var m = e(t()),
       },
     },
     developer: JSON.parse(
-      `{"buildDetails":{"version":"Version","buildType":"Build type","launcherPath":"Launcher path","environment":"Environment","releaseChannel":"Release channel","selfUpdate":"Self-update","decision":"Update decision","platform":"Platform","osVersion":"OS version","tauriVersion":"Tauri version","webviewVersion":"WebView version","eosSdkVersion":"EOS SDK version","overlay":"EOS overlay","locale":"Locale","copy":"Copy details","copied":"Copied"},"buildPolling":{"label":"Update checks","description":"How often we check for new game builds","options":{"normal":"Normal (every {{min}}–{{max}} min)","fast":"Fast (every {{minutes}} min)","turbo":"Turbo (every {{minutes}} min)"}},"cliOverride":"(Set via command-line argument)","environment":"Environment","environmentOptions":{"gamedev":"Gamedev","prod":"Production","ci":"CI"},"socialOverlay":{"build":"Social overlay build","description":"Load the overlay from this URL instead of the build hosted for your environment. Epic hosts only (*.epicgames.dev, *.ol.epicgames.net) or localhost, and the launcher must be running with -debugtools. Leave it blank to use the hosted build. The launcher restarts when you apply a change.","load":"Load","error":"That URL was refused. Use an absolute https URL on an Epic host (*.epicgames.dev or *.ol.epicgames.net), or localhost."},"launchDarklyConfigs":"LaunchDarkly config","loadingFlags":"Loading flags...","noFlagsFound":"No flags found.","flagOverridden":"Overridden","flagFromSource":"From LaunchDarkly","flagFromSourceSameAsDefault":"From LaunchDarkly, same as default","flagNotInSource":"Not in LaunchDarkly","flagMatchesDefault":"Matches default","flagLdValueLabel":"LD value: {{value}}","flagLdValueAbsent":"Not set in LaunchDarkly","flagSourceLabel":"Source","flagSourceRelay":"Relay","flagSourceRelayDescription":"Polled from the flag relay we run, which holds the one connection to LaunchDarkly.","flagSourceDirect":"Direct","flagSourceDirectDescription":"Read straight from LaunchDarkly by the in-process SDK.","flagSourceDefaults":"Defaults only","flagSourceDefaultsDescription":"Nothing was fetched. These are the values compiled into this build, plus any overrides.","patch":"Patch","patchBrowse":"Browse…","patchBuildinfoFilter":"Launcher build info","patchError":{"alreadyCurrent":"You're already running that version.","failed":"Patch failed. Check your connection and the logs for details.","input":"Enter a published build version — a release build like 0.40.0+gf18ca21, or a dev build like 0.40.1-RC.393.","localFailed":"Couldn't patch from that file. Check the logs for details.","invalidBuildinfo":"That file isn't the build info of a published launcher build. Pick the platform's buildinfo JSON.","bundleMissing":"Couldn't find {{fileName}} next to the build info. Put that file in the same folder.","notFound":"Couldn't fetch that version. Check the version string and your connection, then try again.","noPlatformEntry":"That build info has no launcher update for this platform.","signatureMismatch":"The update file's signature doesn't match this launcher's update key.","unavailableThisSession":"Self-update isn't available this session. Restart the launcher and try again.","versionMismatch":"The update file is signed for a different version than the build info names."},"patchDownloading":"Downloading {{percent}}","patchLazy":"Install as a lazy update","patchLazyStaged":"Downloaded. Click {{label}} in the bottom bar to install it, or it installs the next time the launcher starts.","patchLocalPlaceholder":"No file chosen","patchLocalStaged":"Ready. Click {{label}} in the bottom bar to install it.","patchPlaceholder":"e.g. 0.40.0+gf18ca21 or 0.40.1-RC.393","patchSource":{"label":"Patch from","localFile":"Local buildinfo","version":"Cloud version"},"patchSwitchesToManual":"Switches the release channel to Manual","patchToTag":"Switch to specific build","whatsNewPopup":{"label":"Show 'What's New' popup","description":"Opens the popup people see after an update, with the newest release notes. Doesn't change what they'll see next time."},"retryCanceledUpdates":{"label":"Retry cancelled updates","description":"Retry when a different build is available"},"autoUpdateInactiveTitles":{"label":"Keep titles you haven't played up to date","description":"By default, titles you haven't played recently don't update automatically. They update the next time you launch them. Turn this on to keep every installed title up to date. Your other automatic update settings still apply."},"show":"Show","developerModeEnabled":"Show advanced tools","developerModeEnabledDescription":"Advanced tools for Epic Games staff. Turn it off to hide the build badges, overlays, and the rest of this section.","externalRescan":{"label":"Check other stores","description":"How often we look for new games from other stores","options":{"slow":"Slow (every {{minutes}} min)","normal":"Normal (every {{minutes}} min)","fast":"Fast (every {{minutes}} min)","turbo":"Turbo (every {{minutes}} min)"},"option":"Every {{minutes}} min"},"groups":{"build":"Launcher build","downloads":"Downloads","storeAndFab":"Store and Fab","social":"Social","performance":"Performance","diagnostics":"Diagnostics","tools":"Tools"},"forceRtl":"Flip the UI for RTL","forceRtlDescription":"Mirror the launcher UI right-to-left while keeping the current language, to test RTL without reading Arabic. Only the launcher UI flips. Embedded webviews like the store and Fab keep their own direction unless a true RTL locale is selected. Reloads the window.","showBuildBadges":"Show build badges","showBuildBadgesDescription":"Show build, channel, and environment","showPerformanceOverlay":"Show performance overlay","showDownloadDebugInfo":"Enable download debug info","preferredCdn":{"label":"Preferred CDN","description":"New and resumed downloads try this CDN first. For builds that need signed download links, the download service still picks the CDN.","default":"Automatic"},"showLogConsole":"Show log console","showLogConsoleDescription":"Open a separate window that shows the launcher log as it's written. Closing the window doesn't close the launcher.","fabStyleOverrides":"Fab style overrides","fabStyleOverridesDescription":"Match Fab's look to the launcher. Turn off to see Fab's own styling.","hideSocialPanel":"Hide social panel","hideSocialPanelDescription":"Hide the docked friends and chat panel","egsZeroTrust":{"label":"Use EGS Zero Trust","description":"Signs you in to Epic Zero Trust, which the store needs to show EGS v2","status":{"active":"Active for {{env}} until {{time}}","expired":"Expired. Sign in again.","none":"No token for {{env}}","audMismatch":"This token is for another environment. Sign in again for {{env}}."},"signIn":{"label":"Zero Trust sign-in","description":"Opens a sign-in window that closes itself once you're signed in","action":"Sign in with Zero Trust","cancelled":"The sign-in window was closed before sign-in finished.","timedOut":"Sign-in timed out. Try again.","error":"Couldn't sign in. Check the logs and try again."},"paste":{"label":"Paste a token instead","description":"Sign in to the Zero Trust page in your browser, then paste the page's JSON or the token here.","placeholder":"Paste the JSON or token","apply":"Apply","openInBrowser":"Open in browser","error":"That token couldn't be applied.","errors":{"empty":"Paste the Zero Trust page's JSON or its token.","notAToken":"That isn't a Zero Trust token. Paste the whole Zero Trust page or its token.","wrongIssuer":"That token wasn't issued by Epic's Zero Trust sign-in.","noExpiry":"That token has no expiry date, so it can't be used.","expired":"That token has expired. Get a new one from the Zero Trust page."}}},"view":"View","replayFirstRun":{"heading":"Start over","label":"Reset and trigger FTUE","description":"Sign out, turn off every other store and drop the games it brought in, and restart so the first-time experience (FTUE) — the previous-launcher migration and sign-in — runs again from the top.","action":"Reset and restart","error":"Couldn't reset the FTUE. Check the logs and try again."},"restart":{"label":"Restart the launcher","description":"Close and reopen the launcher","action":"Restart","error":"Couldn't restart. Check the logs and try again."},"v1Migration":{"label":"Migrate from the previous launcher","description":"Run the previous-launcher migration by hand, one step at a time","heading":"Migrate from the previous launcher","run":"Run migration","preview":"Preview changes","noConfigFound":"No previous launcher found on this machine, so nothing was changed.","nothingToCarry":"The previous launcher's settings were readable but held nothing we carry over.","saveFailed":"The previous launcher's settings were read, but saving them failed. Nothing was changed.","previewSummary_one":"{{count}} setting would come across.","previewSummary_other":"{{count}} settings would come across.","appliedSummary_one":"{{count}} setting came across.","appliedSummary_other":"{{count}} settings came across.","severalAccounts":"This machine has more than one previous-launcher account and nothing says which one signs in here, so account-specific settings were skipped.","failed":"The migration could not run: {{error}}","status":{"carried":"Carried over","noEquivalent":"No equivalent here","notSet":"Never set","unreadable":"Could not be read","accountUnknown":"Account unknown","declined":"Kept our default"},"steps":{"settings":{"label":"Settings","description":"Install location, language, notifications, download limits and auto-update"},"games":{"label":"Installed games","description":"Bring the previous launcher's installed games across without re-downloading","start":"Import games","disabledReason":"Turn on the previous-launcher content setting to import games.","scanning":"Scanning for installed games…","importedSummary_one":"{{count}} game imported.","importedSummary_other":"{{count}} games imported.","noneImported":"No previous-launcher games were found to import.","failed":"The import could not run: {{error}}"}}},"installCheck":{"title":"Check install data","description":"Checks the launcher's install records, fixes what's inconsistent, and uploads the evidence when it finds anything. Game files are never read or changed.","action":"Check","busy":"Checking…","busyAria":"Checking install data","modalTitle":"Install data check","allClearTitle":"Install data is consistent","allClearBody":"Nothing needed fixing, so nothing was uploaded.","refusedTitle":"Can't check right now","refusedBody":"A download, update, or uninstall is in progress. Finish or cancel it, then try again.","failedTitle":"The check didn't run","problemsTitle":"Problems and fixes","row":"{{problem}} → {{action}}","repairTitle":"Games to repair","repairBody":"Run Repair on each of these games so their files match the fixed records.","repairGame":"{{title}} ({{artifactId}})","repairFolder":"Folder: {{dir}}","uploadTitle":"Upload code","uploadBody":"Give this code to support. The logs, the install records before and after the fixes, and the check report were uploaded with it.","uploadFailed":"The evidence wasn't uploaded, but the fixes were kept. {{error}}","copy":"Copy","copied":"Copied","close":"Close","problem":{"fileHeaderUnreadable":"{{subject}}: header unreadable at startup ({{detail}})","fileUnparsableLines":"{{subject}}: {{detail}} lines don't parse","fileLeftover":"Leftover file {{subject}}","missingField":"Installation {{subject}} ({{artifactId}}) is missing {{detail}}","duplicateAppId":"Installation {{subject}} ({{artifactId}}) duplicates {{detail}}","folderMissing":"Installation {{subject}} ({{artifactId}}) folder is missing","manifestMissing":"Installation {{subject}} ({{artifactId}}) missing manifest","manifestUnreadable":"Installation {{subject}} ({{artifactId}}) manifest unreadable","manifestVersionMismatch":"Installation {{subject}} ({{artifactId}}) version differs from its manifest","stuckIncomplete":"Installation {{subject}} ({{artifactId}}) stuck incomplete","parentMissing":"Installation {{subject}} ({{artifactId}}) parent doesn't exist","parentInOtherFolder":"Installation {{subject}} ({{artifactId}}) parent is in another folder","parentInvalid":"Installation {{subject}} ({{artifactId}}) has an invalid parent link","missingParentLink":"Installation {{subject}} ({{artifactId}}) missing parent link","orphanAddOn":"Installation {{subject}} ({{artifactId}}) is an add-on with no base game in its folder","twoBaseGamesInFolder":"Two base games in {{subject}}: {{detail}}","addOnNotOnLatestBuild":"Installation {{subject}} ({{artifactId}}) is not on its latest build","folderSpelledDifferently":"Folder written more than one way: {{detail}}","unownedManifest":"Manifest {{subject}} in {{detail}} has no record","staleQueueEntry":"Download queue entry for {{subject}} has no record","stalePendingUninstall":"Pending uninstall {{subject}} no longer exists","staleManifestSummary":"Manifest summary {{subject}} has no record","arpEntryWithoutRecord":"Add/Remove Programs entry {{subject}} has no record","recordWithoutArpEntry":"Installation {{subject}} ({{artifactId}}) has no Add/Remove Programs entry","fabPluginWithoutEngine":"Fab plugin {{subject}} ({{artifactId}}) engine isn't installed","sdmetaFetchFailed":"Installation {{subject}} ({{artifactId}}) couldn't get the latest component list ({{detail}})","componentSelectionMissing":"Installation {{subject}} ({{artifactId}}) has no component selection","componentSelectionStale":"Installation {{subject}} ({{artifactId}}) component selection is out of date","componentsNoLongerExist":"Installation {{subject}} ({{artifactId}}) selects removed components: {{detail}}","requiredComponentsMissing":"Installation {{subject}} ({{artifactId}}) is missing required components: {{detail}}","unexplainedTags":"Installation {{subject}} ({{artifactId}}) has tags no component explains: {{detail}}","noSdmetaForTags":"Installation {{subject}} ({{artifactId}}) has tags but its build has no component list","pendingTagsDisagree":"Installation {{subject}} ({{artifactId}}) pending components differ from the current list"},"fix":{"reportOnly":"reported only","recordDeleted":"record deleted","recordAndAddOnsDeleted":"record and add-on records deleted","linkedToParent":"linked to {{detail}}","versionSet":"version set to {{detail}}","fileRewritten":"file rewritten","entryDropped":"entry dropped","cacheRemoved":"removed","arpEntryRemoved":"entry removed","arpEntryAdded":"entry added","componentsUpdated":"components updated","keptNewest":"kept {{detail}}","addedToRepair":"added to Games to repair","notChanged":"not changed"}}}`,
+      `{"buildDetails":{"version":"Version","buildType":"Build type","launcherPath":"Launcher path","environment":"Environment","releaseChannel":"Release channel","selfUpdate":"Self-update","decision":"Update decision","platform":"Platform","osVersion":"OS version","tauriVersion":"Tauri version","webviewVersion":"WebView version","eosSdkVersion":"EOS SDK version","overlay":"EOS overlay","locale":"Locale","copy":"Copy details","copied":"Copied"},"buildPolling":{"label":"Update checks","description":"How often we check for new game builds","options":{"normal":"Normal (every {{min}}–{{max}} min)","fast":"Fast (every {{minutes}} min)","turbo":"Turbo (every {{minutes}} min)"}},"cliOverride":"(Set via command-line argument)","environment":"Environment","environmentOptions":{"gamedev":"Gamedev","prod":"Production","ci":"CI"},"socialOverlay":{"build":"Social overlay build","description":"Load the overlay from this URL instead of the build hosted for your environment. Epic hosts only (*.epicgames.dev, *.ol.epicgames.net) or localhost, and the launcher must be running with -debugtools. Leave it blank to use the hosted build. The launcher restarts when you apply a change.","load":"Load","error":"That URL was refused. Use an absolute https URL on an Epic host (*.epicgames.dev or *.ol.epicgames.net), or localhost."},"launchDarklyConfigs":"LaunchDarkly config","loadingFlags":"Loading flags...","noFlagsFound":"No flags found.","flagOverridden":"Overridden","flagFromSource":"From LaunchDarkly","flagFromSourceSameAsDefault":"From LaunchDarkly, same as default","flagNotInSource":"Not in LaunchDarkly","flagMatchesDefault":"Matches default","flagLdValueLabel":"LD value: {{value}}","flagLdValueAbsent":"Not set in LaunchDarkly","flagSourceLabel":"Source","flagSourceRelay":"Relay","flagSourceRelayDescription":"Polled from the flag relay we run, which holds the one connection to LaunchDarkly.","flagSourceDirect":"Direct","flagSourceDirectDescription":"Read straight from LaunchDarkly by the in-process SDK.","flagSourceDefaults":"Defaults only","flagSourceDefaultsDescription":"Nothing was fetched. These are the values compiled into this build, plus any overrides.","patch":"Patch","patchBrowse":"Browse…","patchBuildinfoFilter":"Launcher build info","patchError":{"alreadyCurrent":"You're already running that version.","failed":"Patch failed. Check your connection and the logs for details.","input":"Enter a published build version — a release build like 0.40.0+gf18ca21, or a dev build like 0.40.1-RC.393.","localFailed":"Couldn't patch from that file. Check the logs for details.","invalidBuildinfo":"That file isn't the build info of a published launcher build. Pick the platform's buildinfo JSON.","bundleMissing":"Couldn't find {{fileName}} next to the build info. Put that file in the same folder.","notFound":"Couldn't fetch that version. Check the version string and your connection, then try again.","noPlatformEntry":"That build info has no launcher update for this platform.","signatureMismatch":"The update file's signature doesn't match this launcher's update key.","unavailableThisSession":"Self-update isn't available this session. Restart the launcher and try again.","versionMismatch":"The update file is signed for a different version than the build info names."},"patchDownloading":"Downloading {{percent}}","patchLazy":"Install as a lazy update","patchLazyStaged":"Downloaded. Click {{label}} in the bottom bar to install it, or it installs the next time the launcher starts.","patchLocalPlaceholder":"No file chosen","patchLocalStaged":"Ready. Click {{label}} in the bottom bar to install it.","patchPlaceholder":"e.g. 0.40.0+gf18ca21 or 0.40.1-RC.393","patchSource":{"label":"Patch from","localFile":"Local buildinfo","version":"Cloud version"},"patchSwitchesToManual":"Switches the release channel to Manual","patchToTag":"Switch to specific build","whatsNewPopup":{"label":"Show 'What's New' popup","description":"Opens the popup people see after an update, with the newest release notes. Doesn't change what they'll see next time."},"retryCanceledUpdates":{"label":"Retry cancelled updates","description":"Retry when a different build is available"},"autoUpdateInactiveTitles":{"label":"Keep titles you haven't played up to date","description":"By default, titles you haven't played recently don't update automatically. They update the next time you launch them. Turn this on to keep every installed title up to date. Your other automatic update settings still apply."},"show":"Show","developerModeEnabled":"Show advanced tools","developerModeEnabledDescription":"Advanced tools for Epic Games staff. Turn it off to hide the build badges, overlays, and the rest of this section.","externalRescan":{"label":"Check other stores","description":"How often we look for new games from other stores","options":{"slow":"Slow (every {{minutes}} min)","normal":"Normal (every {{minutes}} min)","fast":"Fast (every {{minutes}} min)","turbo":"Turbo (every {{minutes}} min)"},"option":"Every {{minutes}} min"},"groups":{"build":"Launcher build","downloads":"Downloads","storeAndFab":"Store and Fab","social":"Social","performance":"Performance","diagnostics":"Diagnostics","tools":"Tools"},"forceRtl":"Flip the UI for RTL","forceRtlDescription":"Mirror the launcher UI right-to-left while keeping the current language, to test RTL without reading Arabic. Only the launcher UI flips. Embedded webviews like the store and Fab keep their own direction unless a true RTL locale is selected. Reloads the window.","showBuildBadges":"Show build badges","showBuildBadgesDescription":"Show build, channel, and environment","showPerformanceOverlay":"Show performance overlay","showDownloadDebugInfo":"Enable download debug info","preferredCdn":{"label":"Preferred CDN","description":"New and resumed downloads try this CDN first. For builds that need signed download links, the download service still picks the CDN.","default":"Automatic"},"showLogConsole":"Show log console","showLogConsoleDescription":"Open a separate window that shows the launcher log as it's written. Closing the window doesn't close the launcher.","fabStyleOverrides":"Fab style overrides","fabStyleOverridesDescription":"Match Fab's look to the launcher. Turn off to see Fab's own styling.","hideSocialPanel":"Hide social panel","hideSocialPanelDescription":"Hide the docked friends and chat panel","egsZeroTrust":{"label":"Use EGS Zero Trust","description":"Signs you in to Epic Zero Trust, which the store needs to show EGS v2","status":{"active":"Active for {{env}} until {{time}}","expired":"Expired. Sign in again.","none":"No token for {{env}}","audMismatch":"This token is for another environment. Sign in again for {{env}}."},"signIn":{"label":"Zero Trust sign-in","description":"Opens a sign-in window that closes itself once you're signed in","action":"Sign in with Zero Trust","cancelled":"The sign-in window was closed before sign-in finished.","timedOut":"Sign-in timed out. Try again.","error":"Couldn't sign in. Check the logs and try again."},"paste":{"label":"Paste a token instead","description":"Sign in to the Zero Trust page in your browser, then paste the page's JSON or the token here.","placeholder":"Paste the JSON or token","apply":"Apply","openInBrowser":"Open in browser","error":"That token couldn't be applied.","errors":{"empty":"Paste the Zero Trust page's JSON or its token.","notAToken":"That isn't a Zero Trust token. Paste the whole Zero Trust page or its token.","wrongIssuer":"That token wasn't issued by Epic's Zero Trust sign-in.","noExpiry":"That token has no expiry date, so it can't be used.","expired":"That token has expired. Get a new one from the Zero Trust page."}}},"view":"View","replayFirstRun":{"heading":"Start over","label":"Reset and trigger FTUE","description":"Sign out, turn off every other store and drop the games it brought in, and restart so the first-time experience (FTUE) — the previous-launcher migration and sign-in — runs again from the top.","action":"Reset and restart","error":"Couldn't reset the FTUE. Check the logs and try again."},"restart":{"label":"Restart the launcher","description":"Close and reopen the launcher","action":"Restart","error":"Couldn't restart. Check the logs and try again."},"v1Migration":{"label":"Migrate from the previous launcher","description":"Run the previous-launcher migration by hand, one step at a time","heading":"Migrate from the previous launcher","run":"Run migration","preview":"Preview changes","noConfigFound":"No previous launcher found on this machine, so nothing was changed.","nothingToCarry":"The previous launcher's settings were readable but held nothing we carry over.","saveFailed":"The previous launcher's settings were read, but saving them failed. Nothing was changed.","previewSummary":"{count, plural, one {# setting would come across.} other {# settings would come across.}}","appliedSummary":"{count, plural, one {# setting came across.} other {# settings came across.}}","severalAccounts":"This machine has more than one previous-launcher account and nothing says which one signs in here, so account-specific settings were skipped.","failed":"The migration could not run: {{error}}","status":{"carried":"Carried over","noEquivalent":"No equivalent here","notSet":"Never set","unreadable":"Could not be read","accountUnknown":"Account unknown","declined":"Kept our default"},"steps":{"settings":{"label":"Settings","description":"Install location, language, notifications, download limits and auto-update"},"games":{"label":"Installed games","description":"Bring the previous launcher's installed games across without re-downloading","start":"Import games","disabledReason":"Turn on the previous-launcher content setting to import games.","scanning":"Scanning for installed games…","importedSummary":"{count, plural, one {# game imported.} other {# games imported.}}","noneImported":"No previous-launcher games were found to import.","failed":"The import could not run: {{error}}"}}},"installCheck":{"title":"Check install data","description":"Checks the launcher's install records, fixes what's inconsistent, and uploads the evidence when it finds anything. Game files are never read or changed.","action":"Check","busy":"Checking…","busyAria":"Checking install data","modalTitle":"Install data check","allClearTitle":"Install data is consistent","allClearBody":"Nothing needed fixing, so nothing was uploaded.","refusedTitle":"Can't check right now","refusedBody":"A download, update, or uninstall is in progress. Finish or cancel it, then try again.","failedTitle":"The check didn't run","problemsTitle":"Problems and fixes","row":"{{problem}} → {{action}}","repairTitle":"Games to repair","repairBody":"Run Repair on each of these games so their files match the fixed records.","repairGame":"{{title}} ({{artifactId}})","repairFolder":"Folder: {{dir}}","uploadTitle":"Upload code","uploadBody":"Give this code to support. The logs, the install records before and after the fixes, and the check report were uploaded with it.","uploadFailed":"The evidence wasn't uploaded, but the fixes were kept. {{error}}","copy":"Copy","copied":"Copied","close":"Close","problem":{"fileHeaderUnreadable":"{{subject}}: header unreadable at startup ({{detail}})","fileUnparsableLines":"{{subject}}: {{detail}} lines don't parse","fileLeftover":"Leftover file {{subject}}","missingField":"Installation {{subject}} ({{artifactId}}) is missing {{detail}}","duplicateAppId":"Installation {{subject}} ({{artifactId}}) duplicates {{detail}}","folderMissing":"Installation {{subject}} ({{artifactId}}) folder is missing","manifestMissing":"Installation {{subject}} ({{artifactId}}) missing manifest","manifestUnreadable":"Installation {{subject}} ({{artifactId}}) manifest unreadable","manifestVersionMismatch":"Installation {{subject}} ({{artifactId}}) version differs from its manifest","stuckIncomplete":"Installation {{subject}} ({{artifactId}}) stuck incomplete","parentMissing":"Installation {{subject}} ({{artifactId}}) parent doesn't exist","parentInOtherFolder":"Installation {{subject}} ({{artifactId}}) parent is in another folder","parentInvalid":"Installation {{subject}} ({{artifactId}}) has an invalid parent link","missingParentLink":"Installation {{subject}} ({{artifactId}}) missing parent link","orphanAddOn":"Installation {{subject}} ({{artifactId}}) is an add-on with no base game in its folder","twoBaseGamesInFolder":"Two base games in {{subject}}: {{detail}}","addOnNotOnLatestBuild":"Installation {{subject}} ({{artifactId}}) is not on its latest build","folderSpelledDifferently":"Folder written more than one way: {{detail}}","unownedManifest":"Manifest {{subject}} in {{detail}} has no record","staleQueueEntry":"Download queue entry for {{subject}} has no record","stalePendingUninstall":"Pending uninstall {{subject}} no longer exists","staleManifestSummary":"Manifest summary {{subject}} has no record","arpEntryWithoutRecord":"Add/Remove Programs entry {{subject}} has no record","recordWithoutArpEntry":"Installation {{subject}} ({{artifactId}}) has no Add/Remove Programs entry","fabPluginWithoutEngine":"Fab plugin {{subject}} ({{artifactId}}) engine isn't installed","sdmetaFetchFailed":"Installation {{subject}} ({{artifactId}}) couldn't get the latest component list ({{detail}})","componentSelectionMissing":"Installation {{subject}} ({{artifactId}}) has no component selection","componentSelectionStale":"Installation {{subject}} ({{artifactId}}) component selection is out of date","componentsNoLongerExist":"Installation {{subject}} ({{artifactId}}) selects removed components: {{detail}}","requiredComponentsMissing":"Installation {{subject}} ({{artifactId}}) is missing required components: {{detail}}","unexplainedTags":"Installation {{subject}} ({{artifactId}}) has tags no component explains: {{detail}}","noSdmetaForTags":"Installation {{subject}} ({{artifactId}}) has tags but its build has no component list","pendingTagsDisagree":"Installation {{subject}} ({{artifactId}}) pending components differ from the current list"},"fix":{"reportOnly":"reported only","recordDeleted":"record deleted","recordAndAddOnsDeleted":"record and add-on records deleted","linkedToParent":"linked to {{detail}}","versionSet":"version set to {{detail}}","fileRewritten":"file rewritten","entryDropped":"entry dropped","cacheRemoved":"removed","arpEntryRemoved":"entry removed","arpEntryAdded":"entry added","componentsUpdated":"components updated","keptNewest":"kept {{detail}}","addedToRepair":"added to Games to repair","notChanged":"not changed"}}}`,
     ),
     downloads: {
       defaultInstallDirectory: `Install location for games`,
@@ -2330,10 +2414,8 @@ var m = e(t()),
           calculating: `Calculating size…`,
           removing: `Removing…`,
           toast: {
-            removed_one: `Removed {{count}} unfinished Fab download`,
-            removed_other: `Removed {{count}} unfinished Fab downloads`,
-            removedFreed_one: `Removed {{count}} unfinished Fab download and freed {{size}}`,
-            removedFreed_other: `Removed {{count}} unfinished Fab downloads and freed {{size}}`,
+            removed: `{count, plural, one {Removed # unfinished Fab download} other {Removed # unfinished Fab downloads}}`,
+            removedFreed: `{count, plural, one {Removed # unfinished Fab download and freed {size}} other {Removed # unfinished Fab downloads and freed {size}}}`,
             failed: `Couldn't remove an unfinished Fab download: {{error}}`,
           },
           action: `Review`,
@@ -2343,8 +2425,7 @@ var m = e(t()),
             remove: `Remove`,
             removeAll: `Remove all`,
             freed: `Freed {{size}}`,
-            removed_one: `Removed {{count}} download`,
-            removed_other: `Removed {{count}} downloads`,
+            removed: `{count, plural, one {Removed # download} other {Removed # downloads}}`,
             nothingLeft: `No unfinished Fab downloads left.`,
           },
         },
@@ -2373,8 +2454,7 @@ var m = e(t()),
     },
     library: {
       manageHiddenItemsEmpty: `Manage hidden items — none hidden`,
-      manageHiddenItems_one: `Manage hidden items ({{count}})`,
-      manageHiddenItems_other: `Manage hidden items ({{count}})`,
+      manageHiddenItems: `{count, plural, one {Manage hidden items (#)} other {Manage hidden items (#)}}`,
       showHiddenItems: `Show hidden items`,
       showHiddenItemsFailed: `Couldn't save that setting. Please try again.`,
     },
@@ -2627,7 +2707,7 @@ var m = e(t()),
     },
     info: { moreInfo: `More information` },
   },
-  De = {
+  Ee = {
     gameInvites: {
       toastMessage: `Game invite from {{name}}`,
       accept: `Accept`,
@@ -2648,7 +2728,7 @@ var m = e(t()),
       },
     },
   },
-  Oe = {
+  De = {
     achievements_19847: `trophies, trophy, achievments, acheivements`,
     action_1216: `actions, aciton, actoin, hackandslash`,
     actionadventure_1336: `adventureaction, actionadventures`,
@@ -2699,7 +2779,7 @@ var m = e(t()),
     turnbasedstrategy_1088: `tbs, turnbasedstrategies, srpg`,
     vr_1179: `virtualreality, pcvr`,
   },
-  ke = {
+  Oe = {
     back: `Back to tools`,
     heading: {
       media: `Media`,
@@ -2888,7 +2968,7 @@ var m = e(t()),
       },
     },
   },
-  Ae = {
+  ke = {
     develop: {
       navAria: `Develop sections`,
       tabs: { engines: `Tools`, projects: `Projects`, fab: `Fab`, news: `News`, learn: `Learn` },
@@ -3025,8 +3105,7 @@ var m = e(t()),
       footprint: `{{size}}`,
       sectionInstalled: `Installed tools`,
       rescanLocal: `Find engines on this device`,
-      rescanFound_one: `Found {{count}} new engine`,
-      rescanFound_other: `Found {{count}} new engines`,
+      rescanFound: `{count, plural, one {Found # new engine} other {Found # new engines}}`,
       rescanNone: `No new engines found`,
       rescanFailed: `Couldn't find engines. Try again.`,
       linux: {
@@ -3073,8 +3152,7 @@ var m = e(t()),
       uninstallGuard: {
         title: `Uninstall Unreal Engine {{version}}?`,
         bodyPlain: `This removes Unreal Engine {{version}} from your machine. You can reinstall it anytime.`,
-        body_one: `{{count}} local project depends on Unreal Engine {{version}}. Uninstalling means it can't be opened until you reinstall.`,
-        body_other: `{{count}} local projects depend on Unreal Engine {{version}}. Uninstalling means they can't be opened until you reinstall.`,
+        body: `{count, plural, one {# local project depends on Unreal Engine {version}. Uninstalling means it can't be opened until you reinstall.} other {# local projects depend on Unreal Engine {version}. Uninstalling means they can't be opened until you reinstall.}}`,
         cancel: `Cancel`,
         confirm: `Uninstall`,
       },
@@ -3192,10 +3270,8 @@ var m = e(t()),
       allTitle: `All projects`,
       search: `Search projects`,
       searchClearAria: `Clear search`,
-      count_one: `{{count}} project`,
-      count_other: `{{count}} projects`,
-      footprint_one: `{{count}} project · {{size}}`,
-      footprint_other: `{{count}} projects · {{size}}`,
+      count: `{count, plural, one {# project} other {# projects}}`,
+      footprint: `{count, plural, one {# project · {size}} other {# projects · {size}}}`,
       emptyState: {
         title: `No projects yet`,
         message: `Start something new, or show the launcher where your projects live.`,
@@ -3338,8 +3414,7 @@ var m = e(t()),
         button: `Add project`,
         menuItem: `Add a project folder…`,
         hint: `Pick a project folder, or a folder that contains your projects.`,
-        added_one: `Added {{count}} project`,
-        added_other: `Added {{count}} projects`,
+        added: `{count, plural, one {Added # project} other {Added # projects}}`,
         alreadyAdded: `That folder is already in your list`,
         noProjects: `No Unreal Engine or UEFN projects found in that folder`,
         failed: `Couldn't add that folder. Try again.`,
@@ -3445,7 +3520,7 @@ var m = e(t()),
       removeAria: `Remove {{plugin}}`,
     },
   },
-  je = {
+  Ae = {
     releaseHeading: `<version>Version {{version}}</version><date>{{date}}</date>`,
     category: { update: `Update`, fix: `Bug fix` },
     doNotShowAgain: `Don't show again`,
@@ -3456,64 +3531,181 @@ var m = e(t()),
     releaseNotes: `Release notes`,
     versionRail: `Versions`,
   },
-  Me = /^(.*)_(zero|one|two|few|many|other)$/;
-function Ne(e) {
-  try {
-    return new Intl.PluralRules(e).resolvedOptions().pluralCategories;
-  } catch {
-    return [];
-  }
+  je = /\{\s*[A-Za-z_]\w*\s*,\s*plural\s*,/,
+  Me = /^\s*\{\s*([A-Za-z_]\w*)\s*,\s*plural\s*,/,
+  L = /=\d+|zero|one|two|few|many|other/y,
+  R = /\{\s*([A-Za-z_]\w*)\s*\}/y,
+  z = 1e3,
+  Ne = /^(.*)_(zero|one|two|few|many|other)$/;
+function Pe(e) {
+  return typeof e == `string` && je.test(e);
 }
-function I(e, t) {
+function B(e, t) {
+  for (; t < e.length && /\s/.test(e[t]); ) t++;
+  return t;
+}
+function Fe(e, t) {
+  let n = ``,
+    r = t;
+  for (; r < e.length; ) {
+    let t = e[r];
+    if (t === `'`) {
+      let t = e[r + 1];
+      if (t === `'`) (n += `'`), (r += 2);
+      else if (t !== void 0 && `{}#`.includes(t)) {
+        for (r++; r < e.length && (e[r] !== `'` || e[r + 1] === `'`); )
+          (n += e[r]), (r += e[r] === `'` ? 2 : 1);
+        if (r >= e.length) return null;
+        r++;
+      } else (n += `'`), r++;
+    } else if (t === `#`) (n += `{{count}}`), r++;
+    else if (t === `{`) {
+      R.lastIndex = r;
+      let t = R.exec(e);
+      if (!t) return null;
+      (n += `{{${t[1]}}}`), (r = R.lastIndex);
+    } else if (t === `}`) return { text: n, end: r + 1 };
+    else (n += t), r++;
+  }
+  return null;
+}
+function Ie(e) {
+  let t = Me.exec(e);
+  if (!t || t[1] !== `count`) return null;
   let n = {},
-    r = new Map();
-  for (let [i, a] of Object.entries(e)) {
-    if (typeof a == `object` && a && !Array.isArray(a)) {
-      n[i] = I(a, t);
+    r = t[0].length;
+  for (; (r = B(e, r)), e[r] !== `}`; ) {
+    L.lastIndex = r;
+    let t = L.exec(e);
+    if (!t || ((r = B(e, L.lastIndex)), e[r] !== `{`)) return null;
+    let i = Fe(e, r + 1);
+    if (!i) return null;
+    (n[t[0]] = i.text), (r = i.end);
+  }
+  return B(e, r + 1) !== e.length || n.other === void 0 ? null : n;
+}
+var Le = new Map();
+function Re(e) {
+  let t = Le.get(e);
+  if (t) return t;
+  let n = null;
+  try {
+    n = new Intl.PluralRules(e);
+  } catch {}
+  let r = n?.resolvedOptions().pluralCategories ?? [`other`],
+    i = new Map();
+  for (let e = 0; n && e <= z; e++) {
+    let t = n.select(e);
+    i.set(t, (i.get(t) ?? 0) + 1);
+  }
+  let a = {
+    categories: r,
+    exactCategory: (e) => {
+      if (e === 0 && !r.includes(`zero`)) return `zero`;
+      if (!n || e > z) return null;
+      let t = n.select(e);
+      return i.get(t) === 1 ? t : null;
+    },
+  };
+  return Le.set(e, a), a;
+}
+function ze(e, t, n) {
+  let r = Re(e),
+    i = [],
+    a = t === void 0 ? null : Ie(t);
+  if (a) {
+    let e = {};
+    for (let t of r.categories) e[t] = a[t] ?? a.other;
+    for (let [t, n] of Object.entries(a)) {
+      if (!t.startsWith(`=`)) continue;
+      let a = r.exactCategory(Number(t.slice(1)));
+      a ? (e[a] = n) : i.push(t);
+    }
+    return { forms: e, problems: i };
+  }
+  t !== void 0 && i.push(`unreadable`);
+  let o = { ...n };
+  if (n.other !== void 0) for (let e of r.categories) o[e] ??= n.other;
+  return { forms: o, problems: i };
+}
+function Be(e, t) {
+  let n = {},
+    r = new Map(),
+    i = (e) => {
+      let t = r.get(e);
+      if (t) return t;
+      let n = { suffixes: {} };
+      return r.set(e, n), n;
+    };
+  for (let [e, r] of t) {
+    if (Pe(r)) {
+      i(e).icu = r;
       continue;
     }
-    n[i] = a;
-    let e = typeof a == `string` ? i.match(Me) : null;
-    e && e[2] === `other` && r.set(e[1], a);
+    let t = typeof r == `string` ? Ne.exec(e) : null;
+    t ? (i(t[1]).suffixes[t[2]] = r) : (n[e] = r);
   }
-  for (let [e, i] of r)
-    for (let r of t) {
-      let t = `${e}_${r}`;
-      t in n || (n[t] = i);
-    }
-  return n;
+  let a = [];
+  for (let [t, { icu: i, suffixes: o }] of r) {
+    let r = ze(e, i, o);
+    for (let [e, i] of Object.entries(r.forms)) n[`${t}_${e}`] = i;
+    for (let e of r.problems) a.push({ base: t, problem: e });
+  }
+  return { out: n, problems: a };
 }
-function Pe(e, t) {
-  let n = Ne(e);
-  return n.length === 0 ? t : I(t, n);
+function Ve(e, t, n, r) {
+  let i = {},
+    a = [];
+  for (let [o, s] of Object.entries(e))
+    typeof s == `object` && s && !Array.isArray(s)
+      ? (i[o] = Ve(s, t, `${n}${o}.`, r))
+      : a.push([o, s]);
+  let o = Be(t, a);
+  for (let { base: e, problem: t } of o.problems)
+    r.push(t === `unreadable` ? `${n}${e}` : `${n}${e} ${t}`);
+  return { ...i, ...o.out };
 }
-var Fe = [],
-  Ie = `common`,
-  Le = {
-    en: {
-      app: fe,
-      auth: pe,
-      common: me,
-      downloads: he,
-      errors: ge,
-      eula: _e,
-      externalLibrary: ve,
-      fab: ye,
-      feedback: be,
-      ftue: xe,
-      games: Se,
-      importScan: Ce,
-      library: we,
-      partner: Te,
-      settings: Ee,
-      social: De,
-      tagSynonyms: Oe,
-      uePdp: ke,
-      unrealEngine: Ae,
-      whatsNew: je,
-    },
+function He(e, t, n) {
+  let i = [],
+    a = Ve(n, e, ``, i);
+  return (
+    i.length > 0 &&
+      r(`warn`, `I18n.PluralUnreadable`, `unusable plural strings or branches in ${e}/${t}`, {
+        count: i.length,
+        context: { locale: e, namespace: t, keys: i.join(`,`) },
+      }),
+    a
+  );
+}
+var Ue = [],
+  We = `common`,
+  Ge = {
+    en: Object.fromEntries(
+      Object.entries({
+        app: de,
+        auth: fe,
+        common: pe,
+        downloads: me,
+        errors: he,
+        eula: ge,
+        externalLibrary: _e,
+        fab: ve,
+        feedback: ye,
+        ftue: be,
+        games: xe,
+        importScan: Se,
+        library: Ce,
+        partner: we,
+        settings: Te,
+        social: Ee,
+        tagSynonyms: De,
+        uePdp: Oe,
+        unrealEngine: ke,
+        whatsNew: Ae,
+      }).map(([e, t]) => [e, He(`en`, e, t)]),
+    ),
   },
-  Re = [
+  Ke = [
     `app`,
     `auth`,
     `common`,
@@ -3535,19 +3727,19 @@ var Fe = [],
     `unrealEngine`,
     `whatsNew`,
   ],
-  L =
+  V =
     `ar.bg.cs.da.de.en.es.es-MX.fi.fil.fr.hi.hu.id.it.ja.ko.ms.nl.no.pl.pt.pt-BR.ro.ru.sv.th.tr.uk.vi.zh-CN.zh-Hant`.split(
       `.`,
     );
-function R(e) {
-  return L.includes(e);
+function qe(e) {
+  return V.includes(e);
 }
-var ze = L.filter((e) => Fe.includes(e));
-function z(e) {
-  return !ze.includes(e);
+var Je = V.filter((e) => Ue.includes(e));
+function Ye(e) {
+  return !Je.includes(e);
 }
-var Be = L.filter(z),
-  B = {
+var Xe = V.filter(Ye),
+  Ze = {
     ar: `rtl`,
     bg: `ltr`,
     cs: `ltr`,
@@ -3581,39 +3773,39 @@ var Be = L.filter(z),
     "zh-CN": `ltr`,
     "zh-Hant": `ltr`,
   };
-L.filter((e) => B[e] === `rtl`);
-function Ve(e) {
-  let t = W(e);
-  return t ? B[t] : `ltr`;
+V.filter((e) => Ze[e] === `rtl`);
+function Qe(e) {
+  let t = G(e);
+  return t ? Ze[t] : `ltr`;
 }
-function He() {
+function $e() {
   return typeof document > `u` ? null : document.documentElement.dir === `rtl` ? `rtl` : `ltr`;
 }
-var V = `debug.forceDirection`;
-function Ue() {
+var H = `debug.forceDirection`;
+function et() {
   try {
-    let e = localStorage.getItem(V);
+    let e = localStorage.getItem(H);
     return e === `rtl` || e === `ltr` ? e : null;
   } catch {
     return null;
   }
 }
-function We(e) {
+function tt(e) {
   try {
-    e === null ? localStorage.removeItem(V) : localStorage.setItem(V, e);
+    e === null ? localStorage.removeItem(H) : localStorage.setItem(H, e);
   } catch {}
 }
-function H(e) {
-  return Ue() ?? Ve(e);
-}
 function U(e) {
-  let t = H(e);
+  return et() ?? Qe(e);
+}
+function W(e) {
+  let t = U(e);
   if (typeof document > `u`) return t;
   let n = document.documentElement,
-    r = W(e) ?? `en`;
+    r = G(e) ?? `en`;
   return n.lang !== r && (n.lang = r), n.dir !== t && (n.dir = t), t;
 }
-var Ge = {
+var nt = {
     ar: `العربية`,
     bg: `Български`,
     cs: `Čeština`,
@@ -3647,8 +3839,8 @@ var Ge = {
     "zh-CN": `简体中文`,
     "zh-Hant": `繁體中文`,
   },
-  Ke = `i18n.lastApplied`,
-  qe = Object.assign({
+  rt = `i18n.lastApplied`,
+  it = Object.assign({
     "./locales/ar/app.json": () =>
       n(
         () => import(`./locale-ar.js`).then((e) => e.S).then((e) => e.default),
@@ -7060,12 +7252,12 @@ var Ge = {
         __vite__mapDeps([31, 1]),
       ),
   });
-function W(e) {
+function G(e) {
   if (!e) return null;
   let t = e.toLowerCase();
-  for (let e of L) if (e.toLowerCase() === t) return e;
+  for (let e of V) if (e.toLowerCase() === t) return e;
   let n = t.split(`-`)[0];
-  for (let e of L) if (e.toLowerCase() === n) return e;
+  for (let e of V) if (e.toLowerCase() === n) return e;
   return null;
 }
 o.isInitialized ||
@@ -7074,40 +7266,40 @@ o.isInitialized ||
       type: `backend`,
       init: () => {},
       read(e, t, n) {
-        let r = qe[`./locales/${e}/${t}.json`];
+        let r = it[`./locales/${e}/${t}.json`];
         r
           ? r()
-              .then((t) => n(null, Pe(e, t)))
+              .then((r) => n(null, He(e, t, r)))
               .catch((e) => n(e, null))
           : n(null, null);
       },
     })
-    .use(ne)
+    .use(te)
     .init({
-      resources: Le,
+      resources: Ge,
       partialBundledLanguages: !0,
       lng: `en`,
       fallbackLng: `en`,
-      supportedLngs: [...L],
-      defaultNS: Ie,
-      ns: [...Re],
+      supportedLngs: [...V],
+      defaultNS: We,
+      ns: [...Ke],
       interpolation: { escapeValue: !1 },
       returnNull: !1,
       missingKeyHandler: void 0,
     });
-async function Je() {
-  let e = W(typeof window < `u` ? window.__BOOT_LOCALE__ : null);
+async function at() {
+  let e = G(typeof window < `u` ? window.__BOOT_LOCALE__ : null);
   e && e !== `en` && (await o.changeLanguage(e));
 }
-function G(e) {
+function K(e) {
   return e ? e.toLowerCase() : null;
 }
-function Ye(e) {
-  let t = G(e),
-    n = W(t);
-  return n && !z(n) ? null : t;
+function ot(e) {
+  let t = K(e),
+    n = G(t);
+  return n && !Ye(n) ? null : t;
 }
-async function Xe() {
+async function st() {
   try {
     let { commands: e } = await n(
         async () => {
@@ -7117,12 +7309,12 @@ async function Xe() {
         __vite__mapDeps([32, 1, 33, 34]),
       ),
       t = await e.getLaunchLocale();
-    return t.status !== `ok` || !t.data ? null : R(t.data) ? G(t.data) : null;
+    return t.status !== `ok` || !t.data ? null : qe(t.data) ? K(t.data) : null;
   } catch {
     return null;
   }
 }
-async function Ze() {
+async function ct() {
   try {
     let { invoke: e } = await n(
       async () => {
@@ -7131,37 +7323,37 @@ async function Ze() {
       },
       __vite__mapDeps([35, 1, 33, 34]),
     );
-    return G((await e(`get_settings`)).locale ?? null);
+    return K((await e(`get_settings`)).locale ?? null);
   } catch {
     return null;
   }
 }
-async function Qe() {
+async function lt() {
   try {
     let { locale: e } = await n(
       async () => {
-        let { locale: e } = await import(`./dist-js-Bi_dVJDy.js`).then((e) => e.t);
+        let { locale: e } = await import(`./dist-js-BLD1JNE6.js`).then((e) => e.t);
         return { locale: e };
       },
       __vite__mapDeps([36, 1, 33, 34]),
     );
-    return Ye(await e());
+    return ot(await e());
   } catch {
     return null;
   }
 }
-function $e() {
-  return typeof navigator > `u` ? null : Ye(navigator.language);
+function ut() {
+  return typeof navigator > `u` ? null : ot(navigator.language);
 }
-async function et() {
-  return (await Xe()) ?? (await Ze()) ?? (await Qe()) ?? $e() ?? `en`;
+async function dt() {
+  return (await st()) ?? (await ct()) ?? (await lt()) ?? ut() ?? `en`;
 }
-async function tt() {
-  let e = W(await et()) ?? `en`;
+async function ft() {
+  let e = G(await dt()) ?? `en`;
   e !== o.language && (await o.changeLanguage(e));
-  let t = He();
-  if (t !== null && t !== H(e)) {
-    if ((K(e), rt() === e)) {
+  let t = $e();
+  if (t !== null && t !== U(e)) {
+    if ((q(e), mt() === e)) {
       window.location.reload();
       return;
     }
@@ -7171,9 +7363,9 @@ async function tt() {
       `locale hint did not persist; mirroring ${e} in place`,
     );
   }
-  U(e);
-  let i = rt();
-  K(e);
+  W(e);
+  let i = mt();
+  q(e);
   try {
     let { invoke: t } = await n(
       async () => {
@@ -7184,9 +7376,9 @@ async function tt() {
     );
     await t(`set_backend_locale`, { locale: e });
   } catch {}
-  i !== null && i !== e && (await nt());
+  i !== null && i !== e && (await pt());
 }
-async function nt() {
+async function pt() {
   try {
     let { refetchForLocaleChange: e } = await n(
       async () => {
@@ -7198,21 +7390,21 @@ async function nt() {
     e();
   } catch {}
 }
-function rt() {
+function mt() {
   try {
-    return localStorage.getItem(Ke);
+    return localStorage.getItem(rt);
   } catch {
     return null;
   }
 }
-function K(e) {
+function q(e) {
   try {
-    localStorage.setItem(Ke, e);
+    localStorage.setItem(rt, e);
   } catch {}
 }
-async function it(e) {
-  let t = H(o.language);
-  await o.changeLanguage(e), K(e), U(e);
+async function ht(e) {
+  let t = U(o.language);
+  await o.changeLanguage(e), q(e), W(e);
   try {
     let { invoke: t } = await n(
       async () => {
@@ -7223,20 +7415,20 @@ async function it(e) {
     );
     await t(`patch_settings`, { patch: { locale: e } });
   } catch {}
-  H(e) === t ? await nt() : window.location.reload();
+  U(e) === t ? await pt() : window.location.reload();
 }
-function at() {
-  let { i18n: e } = F();
-  return Ve(e.language);
+function gt() {
+  let { i18n: e } = I();
+  return Qe(e.language);
 }
-function ot() {
+function _t() {
   return typeof document > `u`
     ? `ltr`
     : document.documentElement.dataset.osDir === `rtl`
       ? `rtl`
       : `ltr`;
 }
-function st(e, t) {
+function vt(e, t) {
   return (
     e !== void 0 &&
     e.length === t.length &&
@@ -7246,7 +7438,7 @@ function st(e, t) {
     )
   );
 }
-var q = i((e) => ({
+var J = i((e) => ({
     rects: {},
     radii: {},
     contentHoleOpen: !1,
@@ -7260,7 +7452,7 @@ var q = i((e) => ({
             r = { ...e.radii };
           return delete n[t], delete r[t], { rects: n, radii: r };
         }
-        return e.radii[t] === r && st(e.rects[t], n)
+        return e.radii[t] === r && vt(e.rects[t], n)
           ? e
           : { rects: { ...e.rects, [t]: n }, radii: { ...e.radii, [t]: r } };
       }),
@@ -7286,8 +7478,8 @@ var q = i((e) => ({
         return n ? (r[t] = !0) : delete r[t], { windowCovers: r };
       }),
   })),
-  ct = (e) => Object.keys(e.windowCovers).length > 0;
-function lt(e) {
+  yt = (e) => Object.keys(e.windowCovers).length > 0;
+function bt(e) {
   let {
       anchor: t,
       placement: n = `bottom`,
@@ -7301,10 +7493,10 @@ function lt(e) {
     l = (0, m.useRef)(null),
     [u, d] = (0, m.useState)({ left: 0, top: 0 }),
     [f, p] = (0, m.useState)(!1),
-    h = at() === `rtl`,
+    h = gt() === `rtl`,
     g = t.type === `point`,
-    _ = q((e) => (g ? e.socialPanelSpan?.left : void 0)),
-    v = q((e) => (g ? e.socialPanelSpan?.right : void 0)),
+    _ = J((e) => (g ? e.socialPanelSpan?.left : void 0)),
+    v = J((e) => (g ? e.socialPanelSpan?.right : void 0)),
     y = t.type === `point` ? t.x : 0,
     b = t.type === `point` ? t.y : 0,
     x = t.type === `rect` ? t.rect.top : 0,
@@ -7377,29 +7569,37 @@ function lt(e) {
     { ref: l, style: { ...u, visibility: f ? void 0 : `hidden` }, isPositioned: f }
   );
 }
-var J = m.createContext(null);
-J.displayName = `DataRouter`;
-var ut = m.createContext(null);
-ut.displayName = `DataRouterState`;
-var dt = m.createContext(!1);
-function ft() {
-  return m.useContext(dt);
+var xt = m.createContext(null);
+xt.displayName = `DataRouter`;
+var St = m.createContext(null);
+St.displayName = `DataRouterState`;
+var Ct = m.createContext(null);
+Ct.displayName = `DataRouterData`;
+var wt = m.createContext(null);
+wt.displayName = `DataRouterNavigation`;
+var Tt = m.createContext(!1);
+function Et() {
+  return m.useContext(Tt);
 }
-var pt = m.createContext({ isTransitioning: !1 });
-pt.displayName = `ViewTransition`;
-var mt = m.createContext(new Map());
-mt.displayName = `Fetchers`;
-var ht = m.createContext(null);
-ht.displayName = `Await`;
-var gt = m.createContext(null);
-gt.displayName = `Navigation`;
+var Dt = m.createContext({ isTransitioning: !1 });
+Dt.displayName = `ViewTransition`;
+var Ot = m.createContext(null);
+Ot.displayName = `Fetchers`;
+var kt = m.createContext(null);
+kt.displayName = `Await`;
+var At = m.createContext(null);
+At.displayName = `Navigation`;
 var Y = m.createContext(null);
 Y.displayName = `Location`;
-var _t = m.createContext({ outlet: null, matches: [], isDataRoute: !1 });
-_t.displayName = `Route`;
-var vt = m.createContext(null);
-vt.displayName = `RouteError`;
-function yt(e) {
+var jt = m.createContext({ outlet: null, matches: [], isDataRoute: !1 });
+jt.displayName = `Route`;
+var Mt = m.createContext(!1);
+Mt.displayName = `IsDataRoute`;
+var Nt = m.createContext(void 0);
+Nt.displayName = `RouteId`;
+var Pt = m.createContext(null);
+Pt.displayName = `RouteError`;
+function Ft(e) {
   let t = (0, m.useContext)(Y)?.location.pathname,
     [n] = (0, m.useState)(t),
     [r, i] = (0, m.useState)(!1);
@@ -7413,7 +7613,7 @@ function yt(e) {
     r
   );
 }
-function bt(e, t, n) {
+function X(e, t, n) {
   let r = (0, m.useRef)({ onDismiss: t, insideRefs: n });
   (r.current = { onDismiss: t, insideRefs: n }),
     (0, m.useEffect)(() => {
@@ -7433,7 +7633,7 @@ function bt(e, t, n) {
       };
     }, [e]);
 }
-function xt(e, t) {
+function It(e, t) {
   let n = t?.openDelay ?? 120,
     r = t?.closeDelay ?? 200,
     i = (0, m.useRef)(e);
@@ -7470,8 +7670,8 @@ function xt(e, t) {
     { scheduleOpen: l, scheduleClose: u, cancelClose: d, openNow: f, clear: p }
   );
 }
-var St = s(),
-  X = {
+var Lt = s(),
+  Z = {
     trigger: `_41wjZSls`,
     menu: `k6H5QuqN`,
     menuVisible: `_1G4FjgWH`,
@@ -7483,8 +7683,8 @@ var St = s(),
     itemCheck: `GhWz6TDV`,
     divider: `kj4v1wb7`,
   },
-  Z = l();
-function Ct({
+  Q = l();
+function Rt({
   triggerRect: e,
   placement: t,
   align: n,
@@ -7501,7 +7701,7 @@ function Ct({
   triggerRef: h,
   close: g,
 }) {
-  let _ = lt({
+  let _ = bt({
     anchor: { type: `rect`, rect: e },
     placement: t,
     align: n,
@@ -7520,10 +7720,10 @@ function Ct({
         () => document.removeEventListener(`mousedown`, e, !0)
       );
     }, [g, h, _.ref]),
-    bt(!0, g, [_.ref, h]),
-    (0, Z.jsx)(`div`, {
+    X(!0, g, [_.ref, h]),
+    (0, Q.jsx)(`div`, {
       ref: _.ref,
-      className: [X.menu, X.menuVisible, i].filter(Boolean).join(` `),
+      className: [Z.menu, Z.menuVisible, i].filter(Boolean).join(` `),
       role: `menu`,
       "aria-label": a,
       style: _.style,
@@ -7536,14 +7736,14 @@ function Ct({
           a = r
             ? { role: n ? `menuitemcheckbox` : `menuitemradio`, "aria-checked": i }
             : { role: `menuitem` };
-        return (0, Z.jsxs)(
+        return (0, Q.jsxs)(
           m.Fragment,
           {
             children: [
-              e.dividerBefore && (0, Z.jsx)(`hr`, { className: X.divider }),
-              (0, Z.jsxs)(`button`, {
+              e.dividerBefore && (0, Q.jsx)(`hr`, { className: Z.divider }),
+              (0, Q.jsxs)(`button`, {
                 type: `button`,
-                className: `${X.item} ${e.disabled ? X.itemDisabled : ``} ${t === l ? X.highlighted : ``}`,
+                className: `${Z.item} ${e.disabled ? Z.itemDisabled : ``} ${t === l ? Z.highlighted : ``}`,
                 ...a,
                 "aria-label": e.ariaLabel,
                 "aria-expanded": e.expanded,
@@ -7553,14 +7753,14 @@ function Ct({
                 onMouseEnter: () => u(t),
                 "data-testid": e.testId,
                 children: [
-                  e.icon && (0, Z.jsx)(`span`, { className: X.itemIcon, children: e.icon }),
+                  e.icon && (0, Q.jsx)(`span`, { className: Z.itemIcon, children: e.icon }),
                   e.label,
                   r &&
-                    (0, Z.jsx)(`span`, {
-                      className: X.itemCheck,
+                    (0, Q.jsx)(`span`, {
+                      className: Z.itemCheck,
                       "aria-hidden": `true`,
                       "data-testid": `eds-dropdown-check`,
-                      children: i && (0, Z.jsx)(d, { width: 16, height: 16 }),
+                      children: i && (0, Q.jsx)(d, { width: 16, height: 16 }),
                     }),
                 ],
               }),
@@ -7572,8 +7772,8 @@ function Ct({
     })
   );
 }
-var wt = new Set([`ArrowDown`, `ArrowUp`, `Home`, `End`, `Enter`, ` `]);
-function Tt({
+var zt = new Set([`ArrowDown`, `ArrowUp`, `Home`, `End`, `Enter`, ` `]);
+function Bt({
   trigger: e,
   items: t,
   placement: n = `bottom`,
@@ -7629,7 +7829,7 @@ function Tt({
             (e.key === `ArrowDown` || e.key === `Enter` || e.key === ` `) &&
               (e.preventDefault(), e.stopPropagation(), S());
           else
-            switch ((wt.has(e.key) && e.stopPropagation(), e.key)) {
+            switch ((zt.has(e.key) && e.stopPropagation(), e.key)) {
               case `ArrowDown`: {
                 e.preventDefault();
                 let n = _ + 1;
@@ -7663,11 +7863,11 @@ function Tt({
       },
       [u, h, t, _, S, C, w],
     );
-  return (0, Z.jsxs)(Z.Fragment, {
+  return (0, Q.jsxs)(Q.Fragment, {
     children: [
-      (0, Z.jsx)(`div`, {
+      (0, Q.jsx)(`div`, {
         ref: x,
-        className: [X.trigger, u ? X.triggerDisabled : ``].filter(Boolean).join(` `),
+        className: [Z.trigger, u ? Z.triggerDisabled : ``].filter(Boolean).join(` `),
         onClick: () => !u && (h ? C() : S()),
         onKeyDown: T,
         role: `button`,
@@ -7685,8 +7885,8 @@ function Tt({
       }),
       h &&
         y &&
-        (0, St.createPortal)(
-          (0, Z.jsx)(Ct, {
+        (0, Lt.createPortal)(
+          (0, Q.jsx)(Rt, {
             triggerRect: y,
             placement: n,
             align: r,
@@ -7708,11 +7908,11 @@ function Tt({
     ],
   });
 }
-var Q = { pill: `kFwd4zGN`, chevron: `EK99-w44`, chevronOpen: `e8khM0jh` };
-function $(e) {
+var $ = { pill: `kFwd4zGN`, chevron: `EK99-w44`, chevronOpen: `e8khM0jh` };
+function Vt(e) {
   return e === `grid` || e === `list`;
 }
-function Et({
+function Ht({
   value: e,
   onChange: t,
   labels: n,
@@ -7721,15 +7921,15 @@ function Et({
   align: o = `end`,
   "aria-label": s,
 }) {
-  let { t: c } = F(`common`),
-    l = r?.grid ?? (0, Z.jsx)(p, { width: 20, height: 20 }),
-    d = r?.list ?? (0, Z.jsx)(f, { width: 20, height: 20 });
-  return (0, Z.jsx)(Tt, {
+  let { t: c } = I(`common`),
+    l = r?.grid ?? (0, Q.jsx)(p, { width: 20, height: 20 }),
+    d = r?.list ?? (0, Q.jsx)(f, { width: 20, height: 20 });
+  return (0, Q.jsx)(Bt, {
     "aria-label": s ?? c(`viewMode.ariaLabel`),
     align: o,
     selectedValue: e,
     onSelect: (e) => {
-      $(e) && t(e);
+      Vt(e) && t(e);
     },
     items: [
       {
@@ -7746,67 +7946,71 @@ function Et({
       },
     ],
     trigger: (t) =>
-      (0, Z.jsxs)(`span`, {
-        className: Q.pill,
+      (0, Q.jsxs)(`span`, {
+        className: $.pill,
         "data-testid": i?.trigger ?? a.viewModeSelect.trigger,
         "data-value": e,
         children: [
           e === `list` ? d : l,
-          (0, Z.jsx)(u, {
+          (0, Q.jsx)(u, {
             width: 12,
             height: 12,
-            className: `${Q.chevron} ${t ? Q.chevronOpen : ``}`,
+            className: `${$.chevron} ${t ? $.chevronOpen : ``}`,
           }),
         ],
       }),
   });
 }
 export {
-  W as A,
-  ee as B,
-  Ge as C,
-  U as D,
-  Je as E,
-  de as F,
-  h as G,
-  y as H,
-  F as I,
-  v as K,
-  re as L,
-  He as M,
-  it as N,
-  tt as O,
-  We as P,
-  te as R,
-  at as S,
-  L as T,
-  T as U,
-  E as V,
-  w as W,
-  ft as _,
-  bt as a,
-  q as b,
-  J as c,
-  Y as d,
-  gt as f,
-  pt as g,
-  vt as h,
-  xt as i,
-  Ue as j,
-  R as k,
-  ut as l,
-  _t as m,
-  $ as n,
-  yt as o,
-  dt as p,
-  Tt as r,
-  ht as s,
-  Et as t,
-  mt as u,
-  lt as v,
-  Be as w,
-  ot as x,
-  ct as y,
-  M as z,
+  at as A,
+  I as B,
+  yt as C,
+  nt as D,
+  gt as E,
+  et as F,
+  E as G,
+  F as H,
+  $e as I,
+  w as J,
+  y as K,
+  ht as L,
+  ft as M,
+  qe as N,
+  Xe as O,
+  G as P,
+  tt as R,
+  bt as S,
+  _t as T,
+  M as U,
+  ne as V,
+  ee as W,
+  v as X,
+  h as Y,
+  jt as _,
+  X as a,
+  Dt as b,
+  xt as c,
+  St as d,
+  Ot as f,
+  Tt as g,
+  At as h,
+  It as i,
+  W as j,
+  V as k,
+  Ct as l,
+  Y as m,
+  Vt as n,
+  Ft as o,
+  Mt as p,
+  T as q,
+  Bt as r,
+  kt as s,
+  Ht as t,
+  wt as u,
+  Pt as v,
+  J as w,
+  Et as x,
+  Nt as y,
+  ue as z,
 };
 //# sourceMappingURL=EdsViewModeSelect.js.map

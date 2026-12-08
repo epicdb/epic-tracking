@@ -1012,12 +1012,9 @@ var a = e({ commands: () => o }),
         return { status: `error`, error: e };
       }
     },
-    async resolveSdSelection(e, t, n) {
+    async resolveSdSelection(e, t) {
       try {
-        return {
-          status: `ok`,
-          data: await i(`resolve_sd_selection`, { appId: e, requested: t, mode: n }),
-        };
+        return { status: `ok`, data: await i(`resolve_sd_selection`, { appId: e, requested: t }) };
       } catch (e) {
         if (e instanceof Error) throw e;
         return { status: `error`, error: e };
@@ -1135,9 +1132,9 @@ var a = e({ commands: () => o }),
     async setNetworkReachable(e) {
       await i(`set_network_reachable`, { reachable: e });
     },
-    async uninstallGame(e) {
+    async uninstallGame(e, t) {
       try {
-        return { status: `ok`, data: await i(`uninstall_game`, { appId: e }) };
+        return { status: `ok`, data: await i(`uninstall_game`, { appId: e, deleteCompatData: t }) };
       } catch (e) {
         if (e instanceof Error) throw e;
         return { status: `error`, error: e };
@@ -2007,6 +2004,25 @@ var a = e({ commands: () => o }),
         return { status: `error`, error: e };
       }
     },
+    async getRememberedLaunchChoices(e) {
+      try {
+        return { status: `ok`, data: await i(`get_remembered_launch_choices`, { appId: e }) };
+      } catch (e) {
+        if (e instanceof Error) throw e;
+        return { status: `error`, error: e };
+      }
+    },
+    async setRememberedLaunchChoice(e, t, n) {
+      try {
+        return {
+          status: `ok`,
+          data: await i(`set_remembered_launch_choice`, { appId: e, choice: t, remembered: n }),
+        };
+      } catch (e) {
+        if (e instanceof Error) throw e;
+        return { status: `error`, error: e };
+      }
+    },
     async createDesktopShortcut(e, t) {
       try {
         return { status: `ok`, data: await i(`create_desktop_shortcut`, { appId: e, title: t }) };
@@ -2355,6 +2371,14 @@ var a = e({ commands: () => o }),
     async acknowledgeFortniteEacWarning() {
       try {
         return { status: `ok`, data: await i(`acknowledge_fortnite_eac_warning`) };
+      } catch (e) {
+        if (e instanceof Error) throw e;
+        return { status: `error`, error: e };
+      }
+    },
+    async getCompatPrefixSize(e) {
+      try {
+        return { status: `ok`, data: await i(`get_compat_prefix_size`, { appId: e }) };
       } catch (e) {
         if (e instanceof Error) throw e;
         return { status: `error`, error: e };
@@ -3135,6 +3159,8 @@ var a = e({ commands: () => o }),
     permissionPreAlertEvent: `permission-pre-alert-event`,
     platformAvailabilityEvent: `platform-availability-event`,
     playtimePublishedEvent: `playtime-published-event`,
+    postpartyThumbnailReady: `postparty-thumbnail-ready`,
+    postpartyVideoProgress: `postparty-video-progress`,
     preloadsChangedEvent: `preloads-changed-event`,
     prereqFailedEvent: `prereq-failed-event`,
     productStateChangedEvent: `product-state-changed-event`,

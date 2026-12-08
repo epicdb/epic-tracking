@@ -1,10 +1,10 @@
 import { r as e } from "./rolldown-runtime.js";
-import { Ur as t, sr as n } from "./main.js";
+import { Gr as t, lr as n } from "./main.js";
 import { L as r, N as i, P as a } from "./eds.js";
 import { n as o } from "./useInstallScanEntryPoint.js";
 import { F as s, Nt as c, Pt as l } from "./notificationStore.js";
 import { S as u, c as d, x as f } from "./global.js";
-import { I as p } from "./EdsViewModeSelect.js";
+import { B as p } from "./EdsViewModeSelect.js";
 import { n as m } from "./bindings.js";
 import { n as h } from "./unwrapResult.js";
 import { n as g, r as _ } from "./SettingsModal.js";

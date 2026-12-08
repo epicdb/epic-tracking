@@ -4,9 +4,9 @@ import { F as n, N as r, c as i, h as a } from "./eds.js";
 import { S as o, c as s, n as c, x as l } from "./global.js";
 import { Pt as u } from "./notificationStore.js";
 import { n as d } from "./ipc.js";
-import { I as f, r as p } from "./EdsViewModeSelect.js";
+import { B as f, r as p } from "./EdsViewModeSelect.js";
 import { i as m, n as h, r as g } from "./SettingsModal.js";
-import { Br as _, Rr as v, zr as y } from "./main.js";
+import { Br as _, Hr as v, Vr as y } from "./main.js";
 var b = e(o(), 1),
   x = { warning: `I65TJJXz` },
   S = l(),
@@ -15,7 +15,7 @@ var b = e(o(), 1),
 function T(e) {
   return w.includes(e);
 }
-var E = _.flatMap((e) => e.keys);
+var E = v.flatMap((e) => e.keys);
 function D({ profile: e }) {
   let { t } = f(`settings`),
     i = e.pendingSettings.preset === `custom`,
@@ -133,7 +133,7 @@ function k({ locked: e, children: t }) {
 }
 function A() {
   let { data: e } = t(),
-    n = v(e ?? null);
+    n = _(e ?? null);
   return n ? (0, S.jsx)(D, { profile: n }) : null;
 }
 export { A as default };

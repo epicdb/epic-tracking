@@ -2,9 +2,9 @@ import { r as e } from "./rolldown-runtime.js";
 import { L as t, N as n, b as r } from "./eds.js";
 import { S as i, c as a, n as o, x as s } from "./global.js";
 import { Nt as c, Pt as l } from "./notificationStore.js";
-import { Mn as u, Nn as d } from "./main.js";
+import { Fn as u, Pn as d } from "./main.js";
 import { n as f, r as p, t as m } from "./purify.es.js";
-import { I as h } from "./EdsViewModeSelect.js";
+import { B as h } from "./EdsViewModeSelect.js";
 import { n as g } from "./bindings.js";
 var _ = e(i(), 1),
   v = {
@@ -20,10 +20,10 @@ var _ = e(i(), 1),
   b = () => {};
 function x() {
   let { t: e } = h(`eula`),
-    i = u(),
-    s = d((e) => e.isBusy),
-    x = d((e) => e.setBusy),
-    S = d((e) => e.dropPrompt),
+    i = d(),
+    s = u((e) => e.isBusy),
+    x = u((e) => e.setBusy),
+    S = u((e) => e.dropPrompt),
     [C, w] = (0, _.useState)(!1),
     T = i?.promptId ?? null;
   (0, _.useEffect)(() => {
