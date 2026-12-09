@@ -1,0 +1,107 @@
+.OFIN1BJT {
+  margin: 0;
+}
+.mw3lQRuH {
+  gap: var(--eds-spacing-12);
+  flex-direction: column;
+  display: flex;
+}
+.dfT1ZKbx {
+  font-size: var(--eds-font-size-12);
+  color: var(--eds-color-text-secondary);
+  margin: 0;
+}
+.XAzZ-0Nr {
+  font-size: var(--eds-font-size-14);
+  color: var(--eds-color-text-secondary);
+  margin: 0;
+}
+.gxKBhR7t {
+  max-height: 320px;
+  overflow-y: auto;
+}
+.S5VjMMc6 {
+  font-size: var(--eds-font-size-12);
+  color: var(--eds-color-text-critical);
+  margin: 0;
+}
+.t5moUb-D {
+  justify-content: flex-end;
+  gap: var(--eds-spacing-8);
+  margin-top: var(--eds-spacing-4);
+  display: flex;
+}
+.ZYA-B-CB {
+  align-items: center;
+  gap: var(--eds-spacing-4);
+  max-width: 100%;
+  display: inline-flex;
+}
+.S1t20Unj {
+  overflow-wrap: anywhere;
+  min-width: 0;
+}
+.ZYA-B-CB > :last-child {
+  flex-shrink: 0;
+}
+.KvJJaJUS {
+  align-items: start;
+  gap: var(--eds-spacing-16);
+  padding-block: var(--eds-spacing-8);
+  grid-template-columns: minmax(8rem, 1fr) 3fr;
+  display: grid;
+}
+.-Q6j3-pd {
+  gap: var(--eds-spacing-4);
+  flex-direction: column;
+  min-width: 0;
+  display: flex;
+}
+.D20xC5AP {
+  align-items: flex-start;
+  gap: var(--eds-spacing-4);
+  flex-direction: column;
+  min-width: 0;
+  display: flex;
+}
+._619aqS3p {
+  text-align: start;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  -webkit-user-select: text;
+  user-select: text;
+  cursor: text;
+  font-size: var(--eds-font-size-14);
+  color: var(--eds-color-text-primary);
+  unicode-bidi: isolate;
+  line-height: 20px;
+  display: block;
+}
+.Q42-Ap-g {
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+  -webkit-box-orient: vertical;
+  display: -webkit-box;
+  overflow: hidden;
+}
+.SoZtLqUf {
+  align-items: flex-start;
+  gap: var(--eds-spacing-12);
+  display: flex;
+}
+.SoZtLqUf .dfT1ZKbx {
+  flex: 1;
+  align-self: center;
+}
+._41ZhtjWa {
+  align-items: flex-end;
+  gap: var(--eds-spacing-8);
+  text-align: end;
+  flex-direction: column;
+  margin-inline-start: auto;
+  display: flex;
+}
+.H9n-tUfK:focus,
+.pD97lCK0:focus {
+  outline: none;
+}

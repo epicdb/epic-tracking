@@ -1,0 +1,7812 @@
+const __vite__mapDeps = (
+  i,
+  m = __vite__mapDeps,
+  d = m.f ||
+    (m.f = [
+      "assets/locale-ar.js",
+      "assets/rolldown-runtime.js",
+      "assets/locale-bg.js",
+      "assets/locale-cs.js",
+      "assets/locale-da.js",
+      "assets/locale-de.js",
+      "assets/locale-es.js",
+      "assets/locale-es-MX.js",
+      "assets/locale-fi.js",
+      "assets/locale-fil.js",
+      "assets/locale-fr.js",
+      "assets/locale-hi.js",
+      "assets/locale-hu.js",
+      "assets/locale-id.js",
+      "assets/locale-it.js",
+      "assets/locale-ja.js",
+      "assets/locale-ko.js",
+      "assets/locale-ms.js",
+      "assets/locale-nl.js",
+      "assets/locale-no.js",
+      "assets/locale-pl.js",
+      "assets/locale-pt.js",
+      "assets/locale-pt-BR.js",
+      "assets/locale-ro.js",
+      "assets/locale-ru.js",
+      "assets/locale-sv.js",
+      "assets/locale-th.js",
+      "assets/locale-tr.js",
+      "assets/locale-uk.js",
+      "assets/locale-vi.js",
+      "assets/locale-zh-CN.js",
+      "assets/locale-zh-Hant.js",
+      "assets/bindings.js",
+      "assets/global.js",
+      "assets/global.css",
+      "assets/ipc.js",
+      "assets/dist-js-Bi_dVJDy.js",
+      "assets/refetchForLocaleChange.js",
+      "assets/useLaunchArgsPreview.js",
+      "assets/notificationStore.js",
+      "assets/productStateStore.js",
+      "assets/unwrapResult.js",
+    ]),
+) => i.map((i) => d[i]);
+import { r as e } from "./rolldown-runtime.js";
+import { S as t, a as n, c as r, i, n as a, o, r as s, s as c, x as l } from "./global.js";
+import { Lt as u, Rt as d, W as f, rt as p } from "./icons.js";
+var m = e(t()),
+  h = (e, t, n, r) => {
+    let i = [n, { code: t, ...(r || {}) }];
+    if (e?.services?.logger?.forward)
+      return e.services.logger.forward(i, `warn`, `react-i18next::`, !0);
+    w(i[0]) && (i[0] = `react-i18next:: ${i[0]}`),
+      e?.services?.logger?.warn
+        ? e.services.logger.warn(...i)
+        : console?.warn && console.warn(...i);
+  },
+  g = new WeakMap(),
+  _ = new Set(),
+  v = (e, t, n, r) => {
+    if (w(n)) {
+      let t = _,
+        r = e?.services?.logger || e;
+      if ((T(r) && ((t = g.get(r)), t || g.set(r, (t = new Set()))), t.has(n))) return;
+      t.add(n);
+    }
+    h(e, t, n, r);
+  },
+  y = () => {
+    try {
+      return !1;
+    } catch {
+      return !1;
+    }
+  },
+  b = (e, t) => () => {
+    e.isInitialized ? t() : e.once(`initialized`, () => t());
+  },
+  x = (e, t, n) => {
+    e.loadNamespaces(t, b(e, n));
+  },
+  S = (e, t, n, r) => {
+    if ((w(n) && (n = [n]), e.options.preload && e.options.preload.indexOf(t) > -1))
+      return x(e, n, r);
+    n.forEach((t) => {
+      e.options.ns.indexOf(t) < 0 && e.options.ns.push(t);
+    }),
+      e.loadLanguages(t, b(e, r));
+  },
+  C = (e, t, n = {}) =>
+    !t.languages || !t.languages.length
+      ? (v(t, `NO_LANGUAGES`, `i18n.languages were undefined or empty`, { languages: t.languages }),
+        !0)
+      : t.hasLoadedNamespace(e, {
+          lng: n.lng,
+          precheck: (t, r) => {
+            if (
+              n.bindI18n &&
+              n.bindI18n.indexOf(`languageChanging`) > -1 &&
+              t.services.backendConnector.backend &&
+              t.isLanguageChangingTo &&
+              !r(t.isLanguageChangingTo, e)
+            )
+              return !1;
+          },
+        }),
+  w = (e) => typeof e == `string`,
+  T = (e) => typeof e == `object` && !!e,
+  E = (e) => {
+    let t = e?.services?.i18nFormat;
+    return typeof t?.parse == `function` ? t : void 0;
+  },
+  D = { "&": `&amp;`, "<": `&lt;`, ">": `&gt;`, '"': `&quot;`, "'": `&#39;` },
+  ee = (e) => {
+    if (!e) return e;
+    let t = {};
+    return (
+      Object.keys(e).forEach((n) => {
+        let r = e[n];
+        t[n] = w(r) ? r.replace(/[&<>"']/g, (e) => D[e]) : r;
+      }),
+      t
+    );
+  },
+  O =
+    /&(?:amp|#38|lt|#60|gt|#62|apos|#39|quot|#34|nbsp|#160|copy|#169|reg|#174|hellip|#8230|#x2F|#47);/g,
+  k = {
+    "&amp;": `&`,
+    "&#38;": `&`,
+    "&lt;": `<`,
+    "&#60;": `<`,
+    "&gt;": `>`,
+    "&#62;": `>`,
+    "&apos;": `'`,
+    "&#39;": `'`,
+    "&quot;": `"`,
+    "&#34;": `"`,
+    "&nbsp;": `\xA0`,
+    "&#160;": `\xA0`,
+    "&copy;": `©`,
+    "&#169;": `©`,
+    "&reg;": `®`,
+    "&#174;": `®`,
+    "&hellip;": `…`,
+    "&#8230;": `…`,
+    "&#x2F;": `/`,
+    "&#47;": `/`,
+  },
+  A = (e) => k[e],
+  j = {
+    bindI18n: `languageChanged`,
+    bindI18nStore: ``,
+    transEmptyNodeValue: ``,
+    transSupportBasicHtmlNodes: !0,
+    transWrapTextNodes: ``,
+    transKeepBasicHtmlNodesFor: [`br`, `strong`, `i`, `p`],
+    useSuspense: !0,
+    unescape: (e) => e.replace(O, A),
+    transDefaultProps: void 0,
+  },
+  M = () => j,
+  N,
+  P = (e) => {
+    N = e;
+  },
+  te = () => N,
+  ne = {
+    type: `3rdParty`,
+    init(e) {
+      P(e);
+    },
+  },
+  re = (0, m.createContext)(),
+  ie = class {
+    constructor() {
+      this.usedNamespaces = {};
+    }
+    addUsedNamespaces(e) {
+      e.forEach((e) => {
+        this.usedNamespaces[e] || (this.usedNamespaces[e] = !0);
+      });
+    }
+    getUsedNamespaces() {
+      return Object.keys(this.usedNamespaces);
+    }
+  },
+  ae = (e, t) => {
+    if (w(t)) return t;
+    if (T(t) && w(t.defaultValue)) return t.defaultValue;
+    if (typeof e == `function`) return ``;
+    if (Array.isArray(e)) {
+      let t = e[e.length - 1];
+      return typeof t == `function` ? `` : t;
+    }
+    return e;
+  },
+  oe = (e) => `${e.language}|${e.resolvedLanguage}|${e.languages?.join(`,`)}`,
+  se = (e) => new Proxy(e, { get: (e, t) => (t === `__original` ? e : Reflect.get(e, t)) }),
+  ce = { t: ae, ready: !1 },
+  le = () => () => {},
+  ue = (e, { bindI18n: t, bindI18nStore: n }, r) => (
+    t && e.on(t, r),
+    n && e.store.on(n, r),
+    () => {
+      t && e.off(t, r), n && e.store.off(n, r);
+    }
+  ),
+  de = (e) => {
+    let { bindI18n: t, bindI18nStore: n } = { ...M(), ...e?.options?.react },
+      r = (0, m.useRef)(0),
+      i = (0, m.useCallback)(
+        (i) =>
+          e
+            ? ue(e, { bindI18n: t, bindI18nStore: n }, () => {
+                (r.current += 1), i();
+              })
+            : () => {},
+        [e, t, n],
+      ),
+      a = () => (t && e ? `${r.current}|${oe(e)}` : String(r.current));
+    (0, m.useSyncExternalStore)(i, a, a);
+  },
+  F = (e, t = {}) => {
+    let { i18n: n } = t,
+      { i18n: r, defaultNS: i } = (0, m.useContext)(re) || {},
+      a = n || r || te();
+    a && !a.reportNamespaces && (a.reportNamespaces = new ie()),
+      a ||
+        v(
+          a,
+          `NO_I18NEXT_INSTANCE`,
+          `useTranslation: You will need to pass in an i18next instance by using initReactI18next or by passing it via props or context. In monorepo setups, make sure there is only one instance of react-i18next.`,
+        );
+    let o = (0, m.useMemo)(() => ({ ...M(), ...a?.options?.react, ...t }), [a, t]),
+      { useSuspense: s, keyPrefix: l, bindI18n: u, bindI18nStore: d } = o,
+      f = e || i || a?.options?.defaultNS,
+      p = w(f) ? [f] : f || [`translation`],
+      h = JSON.stringify(p),
+      g = (0, m.useMemo)(() => p, [h]);
+    a?.reportNamespaces?.addUsedNamespaces?.(g);
+    let _ = (0, m.useRef)(0),
+      b = (0, m.useCallback)(
+        (e) =>
+          a
+            ? ue(a, { bindI18n: u, bindI18nStore: d }, () => {
+                (_.current += 1), e();
+              })
+            : le,
+        [a, u, d],
+      ),
+      T = (0, m.useRef)(),
+      E = (0, m.useCallback)(() => {
+        if (!a) return ce;
+        let e = !!(a.isInitialized || a.initializedStoreOnce) && g.every((e) => C(e, a, o)),
+          n = t.lng || a.language,
+          r = _.current,
+          i = typeof l == `function` ? c(l, { ...a.options, ns: g }) : l,
+          s = T.current;
+        if (
+          s &&
+          s.i18n === a &&
+          s.ready === e &&
+          s.lng === n &&
+          s.namespaces === g &&
+          s.keyPrefix === i &&
+          s.revision === r
+        )
+          return s;
+        let u = {
+          t: a.getFixedT(n, o.nsMode === `fallback` ? g : g[0], l, { scopeNs: g }),
+          i18n: a,
+          ready: e,
+          lng: n,
+          namespaces: g,
+          keyPrefix: i,
+          revision: r,
+        };
+        return (T.current = u), u;
+      }, [a, g, l, o, t.lng]),
+      [D, ee] = (0, m.useState)(0),
+      { t: O, ready: k } = (0, m.useSyncExternalStore)(b, E, E),
+      A;
+    a &&
+      s &&
+      !k &&
+      ((A = new Promise((e) => {
+        let n = () => e();
+        t.lng ? S(a, t.lng, g, n) : x(a, g, n);
+      })),
+      ({ t: O, ready: k } = E())),
+      (0, m.useEffect)(() => {
+        if (a && !k && !s) {
+          let e = () => ee((e) => e + 1);
+          t.lng ? S(a, t.lng, g, e) : x(a, g, e);
+        }
+      }, [a, t.lng, g, k, s, D]);
+    let j = a || {},
+      N = (0, m.useRef)(null),
+      P = (0, m.useMemo)(() => {
+        let e = j,
+          t = oe(e);
+        (N.current?.original !== e || N.current.lang !== t) &&
+          (N.current = { original: e, lang: t, wrapper: se(e) });
+        let n = N.current.wrapper,
+          r =
+            !k && !s
+              ? (...e) => (
+                  v(
+                    a,
+                    `USE_T_BEFORE_READY`,
+                    `useTranslation: t was called before ready. When using useSuspense: false, make sure to check the ready flag before using t.`,
+                  ),
+                  O(...e)
+                )
+              : O,
+          i = [r, n, k];
+        return (i.t = r), (i.i18n = n), (i.ready = k), i;
+      }, [O, j, k, j.resolvedLanguage, j.language, j.languages]);
+    if (a && s && !k)
+      throw (
+        (y() &&
+          v(
+            a,
+            `SUSPENDED_WHILE_LOADING`,
+            `useTranslation: suspended while translations are loading (useSuspense is true by default). Add a <Suspense> boundary above this component, or set react.useSuspense: false in the i18next init options. https://react.i18next.com/latest/usetranslation-hook`,
+          ),
+        A)
+      );
+    return P;
+  },
+  fe = {
+    brand: { epicGames: `EPIC GAMES`, launcher: `Epic Games Launcher` },
+    errorBoundary: {
+      copyDetails: `Copy Error Details`,
+      reload: `Reload`,
+      reloadPrompt: `An unexpected error occurred. Please try reloading.`,
+      title: `Something went wrong`,
+      unexpected: `An unexpected error occurred`,
+    },
+    storeWebview: { createFailed: `The Store couldn't be opened. Try again in a moment.` },
+    fabWebview: { createFailed: `Fab couldn't be opened. Try again in a moment.` },
+    keptContent: {
+      restoredNotice: `The games and apps you kept when you uninstalled the launcher are back in your library.`,
+    },
+    loading: `Loading...`,
+    navigation: {
+      communities: `Communities`,
+      develop: `Develop`,
+      engines: `Tools`,
+      projects: `Projects`,
+      autoAddedNotice: `{{label}} was added to your top bar`,
+      autoAddedNoticeAction: `Customize`,
+      clips: `Clips`,
+      developerNews: `Developer news`,
+      learn: `Learn`,
+      fab: `Fab`,
+      goBack: `Go back`,
+      goForward: `Go forward`,
+      library: `Library`,
+      moreAria: `More navigation`,
+      moreMenuAria: `More navigation entries`,
+      settings: `Settings`,
+      store: `Store`,
+      trimmedNotice: `Some top bar entries are past the limit and aren't shown. Editing the top bar removes them.`,
+      trimmedNoticeAction: `Edit top bar`,
+      trimmedRemovedNotice: `Some top bar entries were past the limit and were removed when you saved the top bar.`,
+      unrealEngine: `Unreal Engine`,
+    },
+    clips: {
+      clearFilters: `Clear filters`,
+      displayMode: `Change clip display mode`,
+      edited: `Edited`,
+      empty: `No clips`,
+      emptyCombined: `Filter empty`,
+      emptyCombinedDescription: `There are no clips in this filter.`,
+      emptyDescription: `Create clips in game and they'll appear here.`,
+      emptyFavorites: `No favorites`,
+      emptyFavoritesDescription: `Select the heart on a clip to add it to your favorites.`,
+      emptyFortnite: `No Fortnite clips`,
+      emptyFortniteDescription: `Create clips in Fortnite to add them to this filter.`,
+      emptyReels: `No highlight reels`,
+      emptyReelsDescription: `Select Create highlight reel to make one from your clips.`,
+      emptyRocketLeague: `No Rocket League clips`,
+      emptyRocketLeagueDescription: `Create clips in Rocket League to add them to this filter.`,
+      emptyUnseen: `Up to date`,
+      emptyUnseenDescription: `You've watched all the clips in your library. Create more clips in game!`,
+      eventElimination: `Elimination`,
+      eventGoal: `Goal`,
+      eventVictoryRoyale: `Victory Royale`,
+      expiresIn_one: `Expires in {{count}} day`,
+      expiresIn_other: `Expires in {{count}} days`,
+      expiry: {
+        title: `Expiring clips`,
+        body_one: `Attention! Your unwatched clips will expire after {{count}} day. Watch your clips to ensure they're saved!`,
+        body_other: `Attention! Your unwatched clips will expire after {{count}} days. Watch your clips to ensure they're saved!`,
+        ok: `OK`,
+      },
+      filterClear: `Clear`,
+      filterClose: `Close filters`,
+      filterFavorites: `Favorites`,
+      filterGame: `Game`,
+      filterPanel: `Clip filters`,
+      filterReels: `Highlight reels`,
+      filterShow: `Show`,
+      filterUnseen: `Unseen`,
+      filters: `Filters`,
+      forbidden: `This account can't see clips`,
+      gameFortnite: `Fortnite`,
+      gameRocketLeague: `Rocket League`,
+      island: { label: `Play the island in the clip here:` },
+      listFailed: `Couldn't load your clips`,
+      loadMoreFailed: `Couldn't load more clips`,
+      loadingMore: `Loading more clips`,
+      more: `More clip actions`,
+      mute: `Mute`,
+      newCountMany: `More than 9 new clips`,
+      newCount_one: `{{count}} new clip`,
+      newCount_other: `{{count}} new clips`,
+      newTag: `New`,
+      next: `Next clip`,
+      pause: `Pause`,
+      play: `Play`,
+      playFailed: `This clip can't be played.`,
+      previous: `Previous clip`,
+      processingBanner: {
+        title_one: `{{count}} clip processing…`,
+        title_other: `{{count}} clips processing…`,
+        description: `May take several minutes to receive clips`,
+      },
+      reel: `Highlight reel`,
+      refresh: `Refresh`,
+      refreshFailed: `Couldn't refresh your clips`,
+      replay: `Replay`,
+      retry: `Try again`,
+      seek: `Seek`,
+      staff: {
+        heading: `Clips`,
+        mockClipsLabel: `Mock clips`,
+        mockClipsDescription: `Adds mock tiles made from your newest loaded clip that can play: a basic one, one per upload status, one whose media won't load, unseen, seen and favorite, each event, three near expiry and a highlight reel. With no such clip loaded, it adds nothing.`,
+        mockExpiryReminderLabel: `Mock expiring clips reminder`,
+        mockExpiryReminderDescription: `From your next Clips visit on, shows the one-time expiring clips reminder 3 seconds after Clips opens, every time, as if it had never been shown. It is never saved as shown.`,
+        mockLatencyLabel: `Mock slow network`,
+        mockLatencyDescription: `Waits this long before every Gallery request. Takes effect on the next request; refresh to see it on the list.`,
+        mockListFailureLabel: `Mock list failure`,
+        mockListFailureDescription: `The first page of the clip list fails. Refresh to see it.`,
+        mockNextPageLabel: `Mock next page failure`,
+        mockNextPageDescription: `Every page after the first fails, so scrolling down shows the retry. Needs more than one page of clips.`,
+        mockListLoadingLabel: `Mock loading list`,
+        mockListLoadingDescription: `Holds the clip list on its loading skeleton while this is on.`,
+        mockPlayFailureLabel: `Mock playback failure`,
+        mockPlayFailureDescription: `Every clip fails to play in the viewer.`,
+        mockOfflineLabel: `Mock offline`,
+        mockOfflineDescription: `Every Gallery request fails as if the network were down. Loaded clips stay; refresh to see the failure.`,
+        mockOption: { forbidden: `Forbidden (403)`, off: `Off`, unavailable: `Unavailable` },
+        mockSeconds: `{{count}} s`,
+        mockTile: {
+          basic: `Basic clip`,
+          broken: `Media won't load`,
+          caption: `Mock: {{what}}`,
+          elimination: `Elimination`,
+          expiryToday: `Expires today`,
+          expiryUrgent: `Expires tomorrow`,
+          expiryWarning: `Expires in 4 days`,
+          favorite: `Seen and favorite`,
+          goal: `Goal`,
+          reel: `Highlight reel`,
+          statusBlocked: `Blocked`,
+          statusPendingModeration: `Pending moderation`,
+          statusProcessing: `Processing`,
+          statusQueued: `Queued`,
+          statusUnknown: `Unknown status`,
+          unseen: `Unseen`,
+          victory: `Victory Royale`,
+        },
+      },
+      title: `Clips`,
+      unavailable: `Clips couldn't load.`,
+      unavailableRefused: `Clips isn't available for this account.`,
+      unmute: `Unmute`,
+      uploadStatus: {
+        queued: `Queued`,
+        processing: `Processing`,
+        pendingModeration: `Pending moderation`,
+        blocked: `Blocked`,
+        unknown: `Unknown status`,
+      },
+    },
+    shellMenu: {
+      triggerAria: `Open shell menu`,
+      menuAria: `Shell menu`,
+      settings: `Settings`,
+      submitFeedback: `Give feedback`,
+      account: `My account`,
+      redeemCode: `Redeem code`,
+      gifts: `Gifts`,
+      epicRewards: `Epic rewards`,
+      accountBalance: `Account balance`,
+      coupons: `Coupons`,
+      rewardsBalance: `Rewards and balance`,
+      termsPolicies: `Terms and policies`,
+      termsOfService: `Terms of service`,
+      privacyPolicy: `Privacy policy`,
+      storeRefundPolicy: `Store refund policy`,
+      fabRefundPolicy: `Fab refund policy`,
+      publisherIndex: `Publisher index`,
+      changeAccount: `Switch account`,
+      signOut: `Sign out`,
+      exit: `Exit`,
+      quit: `Quit`,
+      signIn: `Sign in`,
+    },
+    quickLaunch: {
+      itemAria: `{{title}}`,
+      launchAria: `Launch {{title}}`,
+      notInstalled: `Not installed`,
+      play: `Play`,
+      resume: `Resume`,
+      resumeAria: `Resume installing {{title}}`,
+      running: `Running`,
+      title: `Quick launch`,
+    },
+    recent: {
+      emptyBody: `Games and apps you launch will appear here.`,
+      emptyTitle: `No recent launches`,
+      itemAria: `{{title}}`,
+      launchAria: `Launch {{title}}`,
+      resumeAria: `Resume installing {{title}}`,
+      status: {
+        installed: `Installed`,
+        notInstalled: `Not installed`,
+        resume: `Resume`,
+        running: `Running`,
+      },
+      title: `Recent`,
+      triggerAria: `Recently played games`,
+    },
+    update: {
+      applyingHint: `This may take a moment`,
+      applyingTitle: `Installing update`,
+      applyingVersionLine: `Version {{version}}`,
+      available: `Update available`,
+      availableTooltip: `Download it now`,
+      diskSpaceFailure: `Not enough disk space to update the launcher. Free up space, then try again.`,
+      downloadLatestLauncher: `Download the latest launcher`,
+      downloadProgress: `{{received}} of {{total}} ({{percent}})`,
+      downloadProgressUnknownTotal: `{{received}} downloaded`,
+      downloadedMessage: `We've found and downloaded an update. Would you like to restart to install it?`,
+      downloadedTitle: `Update downloaded`,
+      downloading: `Downloading update`,
+      downloadingPercent: `Downloading update <percent>{{percent}}</percent>`,
+      downloadingTitle: `Downloading update`,
+      failedTitle: `Update failed`,
+      forcedCountdownMessage: `The launcher will restart in {{seconds}} seconds to apply a required update.`,
+      forcedCountdownTitle: `Update required`,
+      forcedMessage: `An update is required to continue using Epic Games Launcher. The new version has been downloaded; restart now to install it.`,
+      forcedTitle: `Update required`,
+      genericFailureManual: `We found an update but couldn't download it automatically. Select {{action}} to update manually.`,
+      networkFailure: `We couldn't reach the update server. Check your internet connection, then retry. You can keep using the launcher in the meantime.`,
+      notPublishedFailure: `This update isn't available for your installation of the launcher yet. You can keep using the launcher, and it will try again the next time it starts.`,
+      notWritableFailure: `Epic Games Launcher needs an administrator's permission to update in the folder it's installed in. Select Retry and ask an administrator to approve, or move the launcher to the Applications folder in your home folder (~/Applications) and open it from there.`,
+      preparingTitle: `Preparing update`,
+      relaunchFailed: `Restart failed. Close and reopen the launcher to apply the update.`,
+      restartAndUpdate: `Restart and update`,
+      restartLater: `Restart later`,
+      restartNowCombined: `Restart now`,
+      restartToUpdate: `Restart to update`,
+      restarting: `Restarting…`,
+      retryDownload: `Retry update`,
+      retryDownloadBlockedTooltip: `This update couldn't install after several tries. Something on your PC may be blocking it — try again, or restart your PC.`,
+      retryDownloadTooltip: `The update download failed. Try again.`,
+      versionLine: `Your version: {{current}} -- Latest: {{latest}}`,
+    },
+    window: {
+      close: `Close window`,
+      maximize: `Maximize window`,
+      minimize: `Minimize window`,
+      restore: `Restore window`,
+    },
+    windowMenu: { close: `Close`, maximize: `Maximize`, minimize: `Minimize`, restore: `Restore` },
+  },
+  pe = {
+    account: {
+      fallback: `Account`,
+      settings: `Settings`,
+      signOut: `Sign Out`,
+      status: { away: `Away`, online: `Online` },
+      unknown: `Unknown`,
+    },
+    cabinedContentGate: {
+      title: `Content unavailable`,
+      message: `To access restricted features and parental controls, your parent or guardian needs to complete your account setup. Please ask them to check their email.`,
+      goToEnginesCta: `Go to tools`,
+      goToLibraryCta: `Go to library`,
+      requestPermissionCta: `Request permission`,
+    },
+    login: {
+      back: `Back`,
+      browserHint: `We'll open your browser.`,
+      copyLink: `Copy sign-in link`,
+      copyLinkHint: `Browser didn't open? Copy the sign-in link and paste it into your browser.`,
+      createAccount: `Create account`,
+      environmentNotice: `You're on the {{environment}} environment.`,
+      errorBody: `Sign-in didn't complete. Head back to the Epic Games Launcher and try again.`,
+      errorTitle: `Something went wrong`,
+      failed: `Sign-in failed`,
+      linkCopied: `Link copied`,
+      linkCopyFailed: `Couldn't copy the link. Try again.`,
+      loading: `Loading`,
+      signIn: `Sign in`,
+      signInPrompt: `Played on another device? {{label}} to access your existing progress and purchases.`,
+      skip: `Skip for now`,
+      subtitleError: `Sign-in didn't complete. Try again?`,
+      successBody: `You're signed in. Close this tab and go back to the Epic Games Launcher.`,
+      successTitle: `You're all set`,
+      switchToProduction: `Switch back to Production`,
+      switchToProductionFailed: `Couldn't save Production. Your environment is unchanged. Try again.`,
+      switchToProductionRestartNeeded: `Production is saved. Restart the launcher to finish.`,
+      timedOut: `Your sign-in attempt timed out. Try again when you're ready.`,
+      title: `Sign in to Epic Games`,
+      tryAgain: `Try Again`,
+      waitingBody: `Finish signing in, then come back here.`,
+      waitingTitle: `Continue in your browser`,
+    },
+  },
+  me = {
+    actions: {
+      cancel: `Cancel`,
+      change: `Change`,
+      clearSearch: `Clear search`,
+      close: `Close`,
+      closeDialog: `Close dialog`,
+      confirm: `Confirm`,
+      dismissNotification: `Dismiss notification`,
+      dismissQueuedNotifications_one: `Dismiss {{count}} more notification`,
+      dismissQueuedNotifications_other: `Dismiss {{count}} more notifications`,
+      ok: `OK`,
+      open: `Open`,
+      retry: `Retry`,
+      save: `Save`,
+      view: `View`,
+      back: `Back`,
+    },
+    badges: {
+      giveFeedback: `Give feedback`,
+      giveFeedbackHint: `Report a bug or share feedback`,
+      openBuildDetails: `Open build details`,
+      openSettings: `Open settings…`,
+      preview: `Preview`,
+      previewNotice: `You're using a preview version of the Epic Games Launcher. Some features may not work as expected. You can report issues using {{label}}.`,
+      previewReleaseNotesHint: `Click to view what's changed in each version.`,
+      previewVersion: `Preview {{version}}`,
+      previewVersionOs: `Preview {{version}} ({{os}})`,
+      switchEnvironment: `Switch environment`,
+      switchReleaseChannel: `Switch release channel`,
+    },
+    buildBranches: { local: `Local build` },
+    releaseChannels: {
+      stable: `Stable channel`,
+      stage: `Staging channel`,
+      canary: `Canary channel`,
+      manual: `Manual channel`,
+    },
+    states: {
+      error: `Something went wrong`,
+      loading: `Loading...`,
+      offlineCached: `Offline -- showing cached data`,
+    },
+    viewMode: { ariaLabel: `Select view mode`, grid: `Grid`, list: `List` },
+    webviewFocus: {
+      storeStart: `Store content`,
+      storeEnd: `End of store content`,
+      fabStart: `Fab content`,
+      fabEnd: `End of Fab content`,
+    },
+    toastSummary: {
+      moreNotifications_one: `{{count}} more notification`,
+      moreNotifications_other: `{{count}} more notifications`,
+    },
+    toastWindow: { title: `Notifications` },
+    punctuation: { colon: `:` },
+  },
+  he = {
+    actions: {
+      cancel: `Cancel`,
+      launch: `Launch`,
+      pause: `Pause`,
+      resume: `Resume`,
+      start: `Start`,
+      install: `Install`,
+      clearRecent: `Clear list`,
+      clearHistoryForever: `Delete history`,
+      viewDownloads: `View downloads`,
+    },
+    artifact: {
+      productBuildVersion: `{{product}} build {{version}}`,
+      buildVersion: `Build {{version}}`,
+      productBuild: `{{product}} build`,
+    },
+    aria: {
+      activeDownload: `Active download: {{title}}`,
+      cancelDownloadFor: `Cancel download for {{title}}`,
+      cancelVerifyFor: `Cancel verification for {{title}}`,
+      preparingFor: `Preparing {{title}}`,
+      clearCompleted: `Clear completed downloads`,
+      clearHistory: `Clear download history`,
+      expandHistory: `Expand download history`,
+      collapseHistory: `Collapse download history`,
+      changeInstallLocation: `Change default install location`,
+      downloadNowFor: `Download now — {{title}}`,
+      installProgress: `Install progress: {{percent}}%`,
+      launch: `Launch {{title}}`,
+      pauseDownload: `Pause download for {{title}}`,
+      pauseWaitingFor: `Pause {{title}}, which is waiting for a game to exit`,
+      resumeDownload: `Resume download for {{title}}`,
+      startVerify: `Start verifying {{title}}`,
+      statusProgress: `{{status}} progress: {{percent}}%`,
+      statusProgressUnknown: `{{status}}: {{title}} — total download size unknown`,
+      statusProgressIndeterminate: `{{status}}: {{title}}`,
+      uninstallProgress: `Reclaiming disk space from {{title}}`,
+      verifyProgress: `Verifying files: {{percent}}%`,
+      speedSeriesDownload: `Download speed graph`,
+      speedSeriesRead: `Read speed graph`,
+      speedSeriesWrite: `Write speed graph`,
+      install: `Install {{title}}`,
+      showActions: `Show what the {{title}} download includes`,
+      hideActions: `Hide what the {{title}} download includes`,
+      actionsList: `Items in the {{title}} download`,
+      actionProgress: `{{title}}: {{percent}}%`,
+    },
+    tooltip: {
+      cancel: `Cancel`,
+      cancelNeedsPause: `Pause to cancel`,
+      cancelVerify: `Cancel verification`,
+      pause: `Pause`,
+      resume: `Resume`,
+    },
+    empty: {
+      hint: `Downloads and updates will appear here when they’re in progress.`,
+      title: `No active downloads`,
+    },
+    eta: { calculating: `Calculating...`, complete: `Complete` },
+    indicator: {
+      ariaInProgress: `{{status}}: {{name}} {{percent}}%`,
+      ariaInProgressUnknown: `{{status}}: {{name}} — progress unknown`,
+      ariaProgressBar: `Download progress`,
+      downloading: `Downloading...`,
+    },
+    manage: { label: `Downloads` },
+    meta: {
+      downloaded: `Downloaded`,
+      sizeUnknown: `Total size unknown`,
+      written: `Written`,
+      verified: `Verified`,
+      verifyLabel: `Verifying files`,
+      verifyProgress: `{{verified}} / {{total}} verified`,
+    },
+    panels: {
+      downloadSpeed: `Download speed`,
+      verifyingNote: `Verifying installed files — no network activity.`,
+      series: { download: `Download`, read: `Read`, write: `Write` },
+    },
+    relativeTime: { justNow: `just now` },
+    pageTitle: `Downloads`,
+    rowActions: {
+      moreActions: `More actions for {{title}}`,
+      viewInLibrary: `View in library`,
+      viewInDevelop: `View in Develop`,
+      downloadNow: `Download now`,
+      moveToTop: `Move to top`,
+      moveUp: `Move up`,
+      moveDown: `Move down`,
+    },
+    sections: {
+      downloading: `Downloading`,
+      downloadHistory: `Download history`,
+      failed: `Failed`,
+      queued: `Queued`,
+      recentlyUpdated: `Recently completed`,
+      scheduled: `Scheduled`,
+    },
+    toasts: {
+      driveFull: `{{drive}} is full. Free up space, then resume your downloads.`,
+      dataDriveFull: `{{drive}} is full. The launcher needs space there for its own files, so your downloads are paused. Free up space, then resume them.`,
+    },
+    storage: {
+      title: `Storage`,
+      localDisk: `Local Disk`,
+      usage: `{{used}} / {{total}} used`,
+      free: `{{free}} free of {{total}}`,
+      barLabel: `{{name}} — {{usage}}`,
+      defaultInstallLocation: `Install location for games`,
+      toolsInstallLocation: `Install location for developer tools`,
+      gamesAndToolsInstallLocation: `Install location for games and developer tools`,
+      queuedNeed: `Queued downloads need about {{needed}}. {{drive}} has {{free}} available.`,
+      driveFull_one: `{{drive}} is full. {{count}} download is waiting. Free up space, then resume your downloads.`,
+      driveFull_other: `{{drive}} is full. {{count}} downloads are waiting. Free up space, then resume your downloads.`,
+      dataDriveFull_one: `{{drive}} is full. {{count}} download is paused. Free up space, then resume it.`,
+      dataDriveFull_other: `{{drive}} is full. {{count}} downloads are paused. Free up space, then resume them.`,
+    },
+    status: {
+      preparing: `Preparing`,
+      completed: `Completed`,
+      downloading: `Downloading`,
+      driveNotResponding: `Drive not responding`,
+      driveNotRespondingDetail: `The install drive isn't responding. Check that it's connected and working.`,
+      finalizing: `Finalizing`,
+      waitingForExit: `Waiting for the game to close`,
+      waitingForGameExit: `Waiting for {{game}} to exit`,
+      waitingForNetwork: `Waiting for network`,
+      waitingForDiskSpace: `Waiting for disk space`,
+      diskFullDetail: `{{drive}} is full`,
+      dataDriveFullDetail: `{{drive}} is full. The launcher needs space there.`,
+      needsSpaceDetail: `Needs {{need}}, {{free}} available`,
+      installingFiles: `Installing files`,
+      paused: `Paused`,
+      pausing: `Pausing…`,
+      percent: `{{percent}}%`,
+      queued: `Queued`,
+      queuedDetailBehind: `Waiting for current download`,
+      queuedDetailPaused: `Current download is paused`,
+      queuedVerify: `Queued — verify files`,
+      reclaimed: `{{reclaimed}} / {{total}} reclaimed`,
+      repairing: `Repairing`,
+      starting: `Starting…`,
+      uninstalling: `Reclaiming space`,
+      verifying: `Verifying`,
+    },
+    header: {
+      settingsAria: `Open settings`,
+      detachAria: `Open downloads in a new window`,
+      collapseAria: `Return downloads to the main window`,
+    },
+    operation: {
+      itemCount_one: `{{count}} item`,
+      itemCount_other: `{{count}} items`,
+      sizeAndPercent: `{{size}} | {{percent}}%`,
+    },
+  },
+  ge = {
+    byCode: {
+      ADDON_NOT_READY: `Part of this game isn't installed or up to date yet. Resume or update the game, or turn off the add-on under {{label}}, then try again.`,
+      ALREADY_INSTALLING: `This is already installing or installed.`,
+      ARTIFACT_NOT_RELEASED: `This title isn't available yet. Check back closer to its release date.`,
+      AUTH_ERROR: `Sign-in failed. Please sign in again.`,
+      CACHE_CORRUPTED: `Local data was corrupted and has been reset.`,
+      COMPONENT_LIST_UNAVAILABLE: `Couldn't read this game's install options. Check your connection and try again.`,
+      DOWNLOAD_ERROR: `The download could not be completed.`,
+      DOWNLOAD_NOT_PERMITTED: `This title can't be downloaded with this account right now.`,
+      ENGINE_EDITOR_RUNNING: `An Unreal Editor is using these files. Close it and try again.`,
+      EOS_ERROR: `An Epic Online Services feature isn't responding. Some social and in-game features may be unavailable.`,
+      EULA_DECLINED: `You need to accept the license agreement to continue.`,
+      PRODUCT_NOT_AVAILABLE: `This product isn't available for your account.`,
+      UPDATE_REQUIRED: `This game is updating. You can play when the update finishes.`,
+      FAB_ERROR: `Fab couldn't complete that. Try again in a moment.`,
+      FEEDBACK_REJECTED: `The feedback service refused this report. This isn't a sign-in problem, so signing in again won't help. Try a different network if it keeps happening.`,
+      FEEDBACK_TOO_LARGE: `This report is too large to send. Try a smaller screenshot, or send it without one.`,
+      FEEDBACK_CONTENT_REJECTED: `We're sorry, we can't submit this feedback because it contains inappropriate language, images, or personal information. Please re-phrase your feedback or remove the screenshot.`,
+      FILES_IN_USE: `Some files are in use, so this couldn't finish. Close the programs using them, then retry.`,
+      FILES_STAY_DAMAGED: `Some of this game's files were still damaged after being downloaded again several times. That usually means something on this computer is changing them, such as antivirus, memory or the drive. Check those, or install the game to a different drive.`,
+      INSTALLATION_NEEDS_REPAIR: `This game needs a required component installed, and its installation data is incomplete. Repair the installation, then try again.`,
+      INSTALL_DRIVE_CORRUPT: `The drive this game is installed on has errors. Check the drive for errors, or install the game to a different drive.`,
+      INSTALL_FOLDER_NOT_WRITABLE: `The launcher doesn't have permission to change files in this game's folder because it's read-only or protected.`,
+      INSTALL_FOLDER_REMOVED: `This game's install folder is gone. Install it again to play.`,
+      INSTALL_LOCATION_OCCUPIED: `Another installation is already in that folder. Choose a different location.`,
+      INSTALL_LOCATION_NOT_RESPONDING: `The install drive stopped responding. Check that it's connected and working, then try again.`,
+      INSTALL_LOCATION_UNAVAILABLE: `The install location isn't available. Reconnect the drive, or choose a different location, and try again.`,
+      INSUFFICIENT_DISK_SPACE: `Not enough disk space. Free up space, then try again.`,
+      DATA_DRIVE_FULL: `The drive with the launcher's data is full. Free up space there, then try again.`,
+      INSTALL_SELECTION_MATCHED_NOTHING: `None of the selected components are in this build, so there was nothing to download. Open the install options and choose again.`,
+      INVALID_INPUT: `The information provided isn't valid.`,
+      INVALID_STATE: `The launcher is in an unexpected state. Please restart.`,
+      IO_ERROR: `A file system error occurred.`,
+      LOOPBACK_BIND_FAILED: `Signing in needs a local port that couldn't be opened on this computer. Try again, and restart your computer if it keeps happening.`,
+      LOOPBACK_BIND_NOT_PERMITTED: `Signing in needs a local port, and security software on this computer is blocking it. Check your firewall settings and try again.`,
+      LOOPBACK_PORT_UNAVAILABLE: `This computer had no local port free to finish signing in. Try again in a moment, or restart your computer if it keeps happening.`,
+      LAUNCHER_DATA_REMOVAL_REFUSED: `Something is still running. Close it, then try again.`,
+      LAUNCHER_DATA_REMOVAL_ISOLATED_DEFAULT_ROOT: `Launcher data can't be removed while isolated credentials use your normal data folder.`,
+      LAUNCHER_DATA_REMOVAL_IN_PROGRESS: `Launcher data is already being removed.`,
+      LAUNCHER_DATA_REMOVED: `Launcher data was removed. Restart the launcher to continue.`,
+      NETWORK_ERROR: `Network error. Check your connection and try again.`,
+      NOT_FOUND: `The requested item could not be found.`,
+      PARENT_DIRECTORY_MISMATCH: `This add-on can only be installed into its game's folder. Install it from that game instead.`,
+      INSTALL_TREE_INCOMPLETE: `This game or one of its add-ons hasn't finished installing or updating. Resume it, then try again.`,
+      GAME_IN_ACTIVE_OPERATION: `This game is being installed, updated or verified. Try again when it finishes.`,
+      IMPORTED_SELECTION_UNAVAILABLE: `The previous launcher's install data for this game is missing, so its download can't be resumed. Uninstall the game and install it again.`,
+      PARENT_INSTALL_STARTING: `The game this runs inside is still starting its install. Try again in a moment.`,
+      PARENT_NOT_INSTALLED: `This runs inside a game that isn't installed. Install that game, then try again.`,
+      PLATFORM_UNAVAILABLE: `This title isn't available on your platform.`,
+      PREREQ_INSTALL_FAILED: `A component this game requires couldn't be installed, so the game can't start. Try again, or repair the installation.`,
+      PROJECT_UNAVAILABLE: `This project was moved or deleted, or its file can't be read.`,
+      PROJECT_NAME_TAKEN: `A folder with this project name already exists there. Choose another name or location.`,
+      RATE_LIMITED: `You're doing that too often. Please wait a moment and try again.`,
+      SELF_UPDATE_NOT_WRITABLE: `You don't have permission to update the launcher in its current folder. Ask an administrator to install the update, or move the launcher to a folder you own.`,
+      SELF_UPDATE_UNAVAILABLE: `No launcher update is available to install right now. Try again later.`,
+      SERIALIZATION_ERROR: `The launcher received unexpected data from a service.`,
+      SERVER_ERROR: `A service is unavailable. Please try again shortly.`,
+      SIGN_IN_ALREADY_IN_PROGRESS: `Sign-in is still finishing. Wait a moment and try again.`,
+    },
+    byCodeOnWindows: {
+      FILES_STAY_DAMAGED: `Some of this game's files were still damaged after being downloaded again several times. That usually means something on this computer is changing them. Run Windows Memory Diagnostic, check your antivirus, or install the game to a different drive.`,
+      INSTALL_DRIVE_CORRUPT: `The drive this game is installed on has errors. Fix it with the Windows Check Disk tool, or install the game to a different drive.`,
+    },
+    byCodeOnMac: {
+      INSTALL_DRIVE_CORRUPT: `The drive this game is installed on has errors. Fix it with First Aid in the macOS Disk Utility app, or install the game to a different drive.`,
+    },
+    byStage: {
+      not_authenticated: `You need to be signed in to do that.`,
+      user_cancelled: `Sign-in was cancelled.`,
+      session_expired: `Your session expired. Please sign in again.`,
+      credential_rejected: `Your sign-in was rejected. Please sign in again.`,
+      refresh_transient: `We couldn't reach your Epic account. Check your connection and try again.`,
+      session_cap_reached: `Your account has too many active sessions right now. Try again in a few minutes.`,
+      forbidden: `Your account doesn't have access to this.`,
+    },
+    navFailure: {
+      title: `We couldn't load this page`,
+      body: `Check your internet connection and reload the page.`,
+      reload: `Reload`,
+      reloading: `Reloading`,
+    },
+    unknown: `Something went wrong. Please try again.`,
+  },
+  _e = {
+    title: `End User License Agreement`,
+    intro: `Review and accept the agreement below to continue.`,
+    placeholder: `The full agreement is available on the Epic Games website. Continuing means you accept its terms.`,
+    readAndAgree: `I have read and agree with the End User License Agreement`,
+    accept: `Accept`,
+    accepting: `Accepting…`,
+    dismiss: `Dismiss`,
+  },
+  ve = {
+    badge: { aria: `Managed by {{store}}. Updates are not managed by Epic Games.` },
+    unavailable: {
+      note: `Manage in {{store}}`,
+      tooltip: `{{store}} installed this game and manages it. Open {{store}} to install, update, or repair it.`,
+    },
+    launch: {
+      failed: `We couldn't hand this game to {{store}}. Open {{store}} and launch it from there.`,
+    },
+    filters: { source: `Source` },
+    settings: {
+      storesDisclaimer: `Epic only scans supported {{stores}} game folders. Changes update automatically, and launching a game also opens its {{storesOr}} launcher.`,
+      storesDisclaimerTitle: `{{stores}} game folders`,
+      title: `Show {{store}} games`,
+      description: `Show installed {{store}} games in your library`,
+      result: {
+        found_zero: `No games found.`,
+        found_one: `Found {{count}} game.`,
+        found_other: `Found {{count}} games.`,
+      },
+      error: {
+        recordsUnreadable: `We couldn't read {{store}}'s records, so nothing was added. Try again later.`,
+        permissionDenied: `We don't have permission to read {{store}}'s records, so nothing was added.`,
+        internal: `Something went wrong looking for {{store}} games, so nothing was added.`,
+        generic: `We couldn't finish looking for {{store}} games. Try again.`,
+      },
+    },
+    metadata: { attribution: `Metadata provided by IGDB.com` },
+  },
+  ye = {
+    addToProject: {
+      title: `Add to project`,
+      filterPlaceholder: `Filter projects`,
+      filterAriaLabel: `Filter projects`,
+      sort: {
+        label: `Sort`,
+        ariaLabel: `Sort projects`,
+        version: `Version`,
+        modified: `Last modified`,
+        alphabetical: `Alphabetical`,
+      },
+      loading: `Finding compatible targets…`,
+      noProjects: `No Unreal Engine projects found`,
+      noProjectsHint: `Open a project in Unreal Engine, then try again.`,
+      notListed: `Project not listed?`,
+      noEngines: `No compatible Unreal Engine installations found`,
+      noEnginesHint: `Install a compatible Unreal Engine version, then try again.`,
+      noneCompatible: `None of your targets match this asset's engine versions. You can still add it below.`,
+      noMatches: `No targets match "{{query}}"`,
+      engineVersion: `UE {{version}}`,
+      engineUnknown: `Engine unknown`,
+      engineRow: `Unreal Engine {{version}}`,
+      engineInstall: `Installation`,
+      location: {
+        createIn: `Create new project in`,
+        change: `Change…`,
+        defaultUnknown: `Default Unreal Projects folder`,
+        pickFailed: `Couldn't open the folder picker. Try again.`,
+      },
+      incompatibleNote: `This project's engine version may not be compatible — the asset could fail to load.`,
+      cancel: `Cancel`,
+      deploy: `Add to project`,
+      deploying: `Adding…`,
+      status: {
+        compatible: `Compatible`,
+        lenient: `May work`,
+        incompatible: `Incompatible`,
+        engineNotFound: `Engine not found`,
+      },
+      plugin: {
+        title: `Install plugin`,
+        install: `Install`,
+        resume: `Resume`,
+        starting: `Starting…`,
+        engineSecondary: `Installation · {{compat}}`,
+        status: {
+          installed: `Installed`,
+          incomplete: `Resume`,
+          absent: `Install`,
+          elsewhere: `Installed in {{engine}}`,
+          elsewhereUnknown: `Installed in another engine`,
+        },
+        noTargets: `Nowhere to install this plugin`,
+        noTargetsHint: `This plugin installs into an Unreal Engine version the launcher installed. Install one from the Unreal Engine tab, then try again.`,
+        projectEngineUnknown: `Can't determine this project's engine version. This project doesn't identify which Unreal Engine version it uses, so we can't tell which build of this plugin to download. Install the plugin to an engine instead, then copy it into your project manually.`,
+        projectEngineUnsupported: `This plugin ships no build for Unreal Engine {{version}}. Pick a project on a supported engine version, or install the plugin to an engine instead.`,
+        buildsUnknown: `Can't tell which Unreal Engine versions this plugin supports. Re-open it from the Fab tab and try again.`,
+      },
+      createProject: {
+        title: `Create project`,
+        create: `Create project`,
+        creating: `Creating…`,
+        nameLabel: `Project name`,
+        nameProblem: {
+          empty: `Enter a project name.`,
+          tooLong: `Use {{max}} characters or fewer.`,
+          badFirstChar: `Start the name with a letter.`,
+          badChar: `Use only letters, numbers and underscores.`,
+        },
+      },
+      toasts: { added: `Added to {{name}}`, failed: `Couldn't add to project` },
+    },
+    reveal: { onDisk: `Reveal on disk` },
+    downloadError: {
+      expired: `This Fab download link expired. Re-open the asset from the Fab tab to download it again.`,
+      failed: `A Fab download failed. Try again from the Fab tab.`,
+    },
+    export: {
+      success: `Exported to {{app}}`,
+      warning: `Exported to {{app}} with warnings`,
+      error: `Couldn't export to {{app}}`,
+      genericTarget: `your app`,
+      bulkSummary: `Exported {{ok}} of {{total}} to {{app}}`,
+      bulkNone: `Couldn't export to {{app}}`,
+    },
+  },
+  be = {
+    modalTitle: `Give feedback`,
+    description: {
+      label: `Tell us what's on your mind`,
+      placeholder: `Report a bug, request a feature, or tell us what you’d like to see and why.`,
+      charCount: `{{current}} / {{max}}`,
+      charCountAria: `{{current}} of {{max}} characters used`,
+    },
+    personalDataNotice: `Don’t include personal information in feedback or screenshots`,
+    screenshot: {
+      attach: `Attach screenshot`,
+      change: `Replace screenshot`,
+      remove: `Remove screenshot`,
+      removeShort: `Remove`,
+      pastedName: `Pasted screenshot`,
+      dragHint: `or drag one here`,
+      dropOverlay: `Drop screenshot to attach`,
+      pasteFailed: `Couldn't read that image. Try attaching it instead.`,
+      tooLarge: `That image is too large. Try a smaller one.`,
+    },
+    uploadLogs: { label: `Include launcher logs and install records` },
+    consent: `The information you include is sent to Epic`,
+    submit: `Submit`,
+    cancel: `Cancel`,
+    submitting: `Submitting…`,
+    submittingHelp: `This may take a little while.`,
+    success: {
+      title: `Thanks for your feedback`,
+      body: `Working with Epic Games support? Give them this code. If not, you're all set.`,
+      copy: `Copy code`,
+      copied: `Copied`,
+      done: `Done`,
+    },
+    error: { title: `Couldn't submit your feedback` },
+    history: {
+      settingLabel: `Feedback history`,
+      title: `Feedback history`,
+      help: `Your recent codes are saved on this device.`,
+      emptyTitle: `No feedback yet`,
+      emptyDescription: `Your feedback will appear here after you send it`,
+      loadFailed: `Couldn't load your feedback history.`,
+      copyFailed: `Couldn't copy. Your code is {{code}}.`,
+      showMore: `Show more`,
+      showLess: `Show less`,
+      clear: `Clear history`,
+      clearConfirmTitle: `Clear feedback history?`,
+      clearConfirmBody: `You won't be able to get it back.`,
+      clearConfirmAction: `Clear`,
+      clearFailed: `Couldn't clear your feedback history.`,
+    },
+  },
+  xe = {
+    welcome: {
+      title: `The Epic Games Launcher has evolved`,
+      body: `Faster performance, smoother navigation, and a redesigned experience for how you play and create.`,
+      getStarted: `Get started`,
+      step: {
+        checking: `Checking your previous launcher`,
+        migrating: `Bringing your settings and sign-in across`,
+        importing: `Adding your installed games`,
+      },
+      stepHint: { migrating: `This may take a moment`, importing: `This may take a few minutes` },
+    },
+    removeV1: {
+      title: `Uninstall the old Epic Games Launcher`,
+      progressTitle: `Uninstalling the old Epic Games Launcher`,
+      intro: `To use the new Epic Games Launcher, you need to uninstall the old one.`,
+      pointsLead: `When you uninstall:`,
+      points: {
+        closeV1: `If the old Epic Games Launcher is open, it will be closed.`,
+        importGames: `Your installed games are brought into the new launcher first.`,
+        permission: `Windows may ask for your permission.`,
+        relaunch: `The new launcher will close and reopen during removal. A small window will show the progress.`,
+        trash: `The old Epic Games Launcher will be uninstalled.`,
+        games: `Your installed games stay on your disk.`,
+        engines: `If you use Unreal Engine, it may no longer find your installed engine versions.`,
+      },
+      remove: `Uninstall`,
+      step: {
+        closingV1: `Closing the old Epic Games Launcher`,
+        importing: `Adding your installed games`,
+        removing: `Starting the uninstall`,
+        removingTrash: `Moving the old launcher to the Trash`,
+        handedOff: `Closing the launcher`,
+      },
+      stepHint: {
+        closingV1: `This may take a moment`,
+        importing: `This may take a few minutes`,
+        removing: `This will only take a moment`,
+        handedOff: `It will reopen when the uninstall is finished`,
+      },
+      blocked: {
+        downloadInProgress: `A download or repair in the old Epic Games Launcher is still stopping. Wait a moment, then select {{label}} again.`,
+        notMovedWarning: `The old launcher’s games and engines haven’t been moved to the new launcher yet. Uninstalling it another way now will also uninstall them.`,
+        processRunning: `{{title}} is running ({{process}}). It was installed with the old Epic Games Launcher. Close it, then select {{label}} again.`,
+        v1NotClosed: `The old Epic Games Launcher couldn’t be closed. Close it manually, then select {{label}} again.`,
+      },
+      notice: {
+        dismiss: `Got it`,
+        notNow: `Not now`,
+        tryAgain: `Try again`,
+        showInFinder: `Show in Finder`,
+        windowsSettings: `You can uninstall it from Windows Settings.`,
+        removed: {
+          title: `Migration complete`,
+          body: `The old Epic Games Launcher has been removed. Your installed games are still on your device and are now available in the new launcher.`,
+          dismiss: `Continue`,
+        },
+        removedPendingRestart: {
+          title: `Restart to finish removing the old launcher`,
+          body: `The old Epic Games Launcher has been uninstalled, but Windows needs to restart to finish removing its files.`,
+        },
+        notInstalled: {
+          title: `Old launcher already removed`,
+          body: `The old Epic Games Launcher is no longer installed on your computer.`,
+        },
+        notRemoved: {
+          title: `Old launcher not removed`,
+          body: `The old Epic Games Launcher is still installed.`,
+        },
+        elevationDeclined: {
+          title: `Old launcher not removed`,
+          body: `Permission wasn’t given in the Windows prompt, so the old Epic Games Launcher is still installed.`,
+        },
+        outOfTries: {
+          title: `Old launcher still installed`,
+          body: `We couldn’t remove the old Epic Games Launcher, and we won’t ask again.`,
+        },
+        couldNotStart: {
+          title: `Couldn’t start uninstalling`,
+          body: `The old Epic Games Launcher is still installed. You can uninstall it from Windows Settings.`,
+        },
+        v1NotClosed: {
+          title: `Close the old launcher`,
+          body: `The old Epic Games Launcher couldn’t be closed. Close it manually, then try uninstalling again.`,
+        },
+        keptToProtectGames: {
+          title: `Old launcher kept to protect your games`,
+          message: `Some installed games couldn’t be moved to the new launcher, so the old Epic Games Launcher wasn’t removed.`,
+          warning: `Uninstalling it manually will also uninstall any games it still manages.`,
+        },
+        trashPermissionDenied: {
+          title: `Finish removing the old launcher`,
+          body: `Select Show in Finder, then move the old Epic Games Launcher to the Trash. macOS may ask for your password.`,
+        },
+        trashNotRemoved: {
+          title: `Couldn’t remove the old launcher`,
+          body: `The old Epic Games Launcher is still installed.`,
+          quitFirst: `If it’s open, quit it, then select {{button}}.`,
+          detail: `You can also remove it manually using Finder.`,
+        },
+        trashOutOfTries: {
+          title: `Old launcher still installed`,
+          body: `We couldn’t remove the old Epic Games Launcher, and we won’t ask again.`,
+          detail: `You can remove it yourself by moving it from Applications to the Trash.`,
+        },
+      },
+    },
+  },
+  Se = {
+    actions: {
+      addToCollection: `Add to collection`,
+      addToFavorites: `Add to favorites`,
+      createNewCollection: `Create new collection`,
+      apply: `Apply`,
+      applyChanges: `Apply changes`,
+      browse: `Browse`,
+      browseStore: `Browse store`,
+      cancelDownload: `Cancel download`,
+      cancelRepair: `Cancel repair`,
+      cancelVerify: `Cancel verify`,
+      create: `Create`,
+      exploreAddons: `Explore add-ons`,
+      gameAchievements: `Game achievements`,
+      goToStorePage: `Go to store page`,
+      hideFromLibrary: `Hide from library`,
+      install: `Install`,
+      launch: `Launch`,
+      manage: `Manage`,
+      manageAddons: `Manage add-ons`,
+      moveToTopOfQueue: `Move to top of queue`,
+      openInstallLocation: `Open install location`,
+      options: `Options`,
+      pause: `Pause`,
+      pauseWhileWaitingForNetworkAria: `Waiting for network, pause download`,
+      pauseWhileWaitingForDiskSpaceAria: `Waiting for disk space, pause download`,
+      pauseWhileDriveNotRespondingAria: `Waiting for the install drive, pause download`,
+      play: `Play`,
+      refreshBuildCatalogInfo: `Refresh info`,
+      removeFromFavorites: `Remove from favorites`,
+      repair: `Repair`,
+      resume: `Resume`,
+      seeAvailableAddons: `See available add-ons`,
+      showFortniteLogs: `Show Fortnite logs`,
+      unhide: `Unhide`,
+      uninstall: `Uninstall`,
+      update: `Update`,
+      verify: `Verify`,
+      view: `View`,
+      move: `Move`,
+      cancelMove: `Cancel move`,
+    },
+    addons: {
+      availabilityAndPresence: `{{availability}} · {{presence}}`,
+      calculating: `Calculating...`,
+      empty: `No add-ons available for this game.`,
+      notOnThisPlatform: `Not available on this platform`,
+      onDisk: `Installed`,
+      sizeUnavailable: `Size unavailable`,
+      title: `Manage add-ons: {{title}}`,
+      toggle: `Toggle {{title}}`,
+      toInstall_one: `{{count}} add-on to install`,
+      toInstall_other: `{{count}} add-ons to install`,
+      toUninstall_one: `{{count}} add-on to uninstall`,
+      toUninstall_other: `{{count}} add-ons to uninstall`,
+      wantedNotOnDisk: `Selected, not installed`,
+      viewTitle: `Available add-ons: {{title}}`,
+      viewHint: `Install this game to add or remove its add-ons.`,
+    },
+    card: {
+      addToFavoritesAria: `Add {{title}} to favorites`,
+      downloadProgressAria: `{{title}} download progress`,
+      downloadWaitingForNetworkAria: `{{title}} download waiting for network`,
+      downloadWaitingForDiskSpaceAria: `{{title}} download waiting for disk space`,
+      downloadDriveNotRespondingAria: `{{title}} download waiting for the install drive`,
+      hiddenBadge: `Hidden`,
+      hiddenLabel: `{{title}} - hidden`,
+      sandboxLabel: `{{title}} ({{sandbox}} build)`,
+      optionsAria: `{{title}} options`,
+      removeFromFavoritesAria: `Remove {{title}} from favorites`,
+    },
+    contextMenu: {
+      copyVersion: `Copy version`,
+      gameActions: `Game actions`,
+      version: `Version`,
+      versionCopied: `Version copied`,
+      viewDebugInfo: `View debug info`,
+    },
+    installDialog: {
+      addonsTitle: `Add-ons`,
+      addonsSelectAll: `Select all`,
+      addonsChooseHint: `Choose which add-ons to install with this game`,
+      addonsLoading: `Loading add-ons…`,
+      addonRequiresBase: `{{addon}} is part of {{game}}, so {{game}} is installed too. The location and totals below cover both.`,
+      alreadyInstalledOrInstalling: `This version is already installed or being installed.`,
+      calculating: `Calculating...`,
+      createShortcut: `Create desktop shortcut`,
+      downloadInfoError: `Couldn't fetch download info. Try again later.`,
+      downloadSize: `Download size`,
+      installLocation: `Install location`,
+      locationNotWritable: `You can't install in this folder because it's read-only or protected. Choose a different folder.`,
+      locationUnavailable: `This location isn't available. Reconnect the drive or choose a different folder.`,
+      locationTooLong: `This folder is too deep for some of these files. Paths of {{limit}} characters or more can make prerequisites and tools fail after install. Choose a folder with a shorter path.`,
+      notEnoughSpace: `Not enough disk space. Needs {{required}}, {{available}} available.`,
+      optionsTitle: `Install options`,
+      requiredSpace: `Required space`,
+      requiredTag: `Required`,
+      tightSpace: `Only {{available}} free — install will use most of the available space.`,
+      title: `Install {{title}}`,
+      titleWithAddon: `Install {{addon}} and {{title}}`,
+      unavailable: `Unavailable`,
+    },
+    manageDialog: {
+      additionalCommandLineArguments: `Additional command line arguments`,
+      additionalCommandLineArgumentsDescription: `Pass custom arguments when launching this game`,
+      autoUpdate: `Auto update`,
+      autoUpdateDescription: `Automatically download updates when available`,
+      changeComponentsDisabledRunning: `Close the game before changing its components`,
+      commandLineArguments: `Command line arguments`,
+      createDesktopShortcut: `Create desktop shortcut`,
+      createDesktopShortcutDescription: `Add a shortcut to your desktop for quick access`,
+      createDesktopShortcutResult: {
+        created: `Shortcut added to your desktop.`,
+        owed: `The shortcut will be added to your desktop when the install finishes.`,
+        failed: `Couldn't create the shortcut. Try again later.`,
+      },
+      enableLaunchOptions: `Enable launch options`,
+      installationDetails: `Installation details`,
+      installedComponents: `Installed components`,
+      installedComponentsChecking: `Checking for optional components…`,
+      installedComponentsDescription: `Choose which optional parts are installed`,
+      installedComponentsNone: `This game has no optional components`,
+      installedComponentsUnavailable: `Couldn't check for optional components`,
+      installedComponentsRemovalWarning: `Components you turn off are deleted from this computer when you apply.`,
+      installSize: `Install size`,
+      installSizeUpdating: `(updating…)`,
+      launchArgsPlaceholder: `e.g. -windowed -ResX=1920 -ResY=1080`,
+      launchArgsReservedError: `Arguments starting with -eglv2 are reserved by the launcher and can't be set here. Remove it to save your launch arguments — other settings on this screen still save.`,
+      launchOptions: `Launch options`,
+      priorityDownloads: `Priority downloads`,
+      priorityDownloadsDescription: `Prioritize this game's downloads over other games`,
+      uninstallDisabledRunning: `Close the game before uninstalling`,
+      verifyDisabledRunning: `Close the game before verifying files`,
+      verifyFiles: `Verify files`,
+      verifyFilesDescription: `Check game files for corruption and re-download if needed`,
+      cloudSaves: `Cloud saves`,
+      cloudSavesDescription: `Sync this game's saves with your Epic account`,
+      syncSavesNowAction: `Sync now`,
+      syncSavesBusy: `Close the game and wait for its download to finish`,
+      syncSavesResult: {
+        upToDate: `Your saves are up to date.`,
+        pulled: `Downloaded your cloud saves.`,
+        offline: `You're offline. Try again when you're back online.`,
+        failed: `Couldn't download your saves. Try again later.`,
+        unavailable: `Cloud saves are off for this game.`,
+      },
+      openSaveFolderAction: `Open folder`,
+      openSaveFolderResult: {
+        noSaves: `This game hasn't saved anything on this PC yet.`,
+        failed: `Couldn't open the save folder. Try again later.`,
+      },
+      openInstallLocationResult: {
+        notFound: `The install folder isn't on this PC yet.`,
+        failed: `Couldn't open the install folder. Try again later.`,
+      },
+      moveDisabledRunning: `Close the game before moving it`,
+    },
+    selectiveInstall: {
+      componentAria: `{{title}}`,
+      componentsAria: `Install components`,
+      baselineUnknown: `This install didn't record which components it has, so what's on disk can't be shown. The sizes below describe the install this selection will produce, and anything left off may be removed.`,
+      diskAdds: `Adds {{size}} to disk`,
+      diskFrees: `Frees {{size}} of disk space`,
+      diskNoChange: `No change to disk usage`,
+      downloadSize: `Download Size: {{size}}`,
+      groupExpandAria: `Show the options in {{title}}`,
+      groupRequiredError: `Select at least one option in {{group}}.`,
+      modifyingAria: `Modifying {{title}}`,
+      required: `(Required)`,
+      requiredAria: `{{title}} (required)`,
+      requiredStorage: `Required Storage Space: {{size}}`,
+    },
+    state: {
+      availabilityUnknown: `Availability unknown`,
+      comingSoon: `Coming soon`,
+      installed: `Installed`,
+      installing: `Installing...`,
+      installingPrereqs: `Installing prereqs`,
+      loading: `Loading...`,
+      paused: `Paused`,
+      preload: `Preload`,
+      preloaded: `Preloaded`,
+      preloading: `Preloading`,
+      queued: `Queued`,
+      repairing: `Repairing...`,
+      running: `Running`,
+      signIn: `Sign in`,
+      subscribed: `Active`,
+      unavailable: `Not compatible`,
+      updateAvailable: `Update available`,
+      updating: `Updating...`,
+      verifying: `Verifying...`,
+      waitingForGameExit: `Waiting for {{game}} to exit`,
+      waitingForNetwork: `Waiting`,
+      waitingForNetworkAria: `Waiting for network`,
+      waitingForDiskSpace: `Waiting`,
+      waitingForDiskSpaceAria: `Waiting for disk space`,
+      driveNotResponding: `Waiting`,
+      driveNotRespondingAria: `Waiting for the install drive`,
+      moving: `Moving`,
+      fixingPermissions: `Fixing permissions`,
+    },
+    uninstallConfirm: {
+      title: `Uninstall {{title}}?`,
+      messageWithSize: `This permanently deletes {{size}} of installed files from your device. You'll need to download and reinstall {{title}} to play again.`,
+      message: `This permanently deletes the installed files from your device. You'll need to download and reinstall {{title}} to play again.`,
+      confirmCta: `Uninstall`,
+    },
+    cabinedLaunchGate: {
+      title: `Ask your parent or guardian for permission`,
+      messageOne: `Due to your age, some features are unavailable until your parent or guardian gives you permission to use them.`,
+      messageTwo: `You may encounter an error when trying to launch this content.`,
+      launchCta: `Launch`,
+      requestPermissionCta: `Request permission`,
+    },
+    protonRuntimeGate: {
+      title: `One-time setup`,
+      setupMessage: `To play Windows games on Linux, we need to install a few extra components. This is a one-time setup, and every Windows game you play afterward will use it.`,
+      downloadCta: `Install and play`,
+      retryCta: `Try again`,
+      progressLabel: `Prerequisite install progress`,
+      downloading: `Downloading {{downloaded}} of {{total}}`,
+      phase: {
+        downloading: `Downloading`,
+        verifying: `Verifying the download`,
+        extracting: `Unpacking the files`,
+      },
+      installFailed: `We couldn't finish the setup. Check your connection and try again.`,
+    },
+    fortniteLinuxUnavailable: {
+      title: `Fortnite is not available on Linux yet`,
+      body: `You can't install or play Fortnite, its add-ons or Unreal Editor for Fortnite on Linux for now.`,
+      learnMore: `Learn more`,
+      onDisk: `You can uninstall it to free up disk space.`,
+    },
+    fortniteEacWarning: {
+      title: `Additional setup required`,
+      intro: `Fortnite uses Easy Anti-Cheat, which requires that your computer be configured in a particular way. Please review the <guide>Easy Anti-Cheat setup guide for Linux</guide> and apply any changes described within.`,
+      outro: `If you continue anyway, Fortnite might not launch successfully.`,
+      continueAnyway: `Continue anyway`,
+      pressAgain: `Okay. Press the button for {{title}} again to continue.`,
+    },
+    prereqFailure: { tryAgain: `Try again`, launchAnyway: `Launch anyway` },
+    launchAuthUnavailable: {
+      title: `Can't reach Epic's servers`,
+      body: `The launcher couldn't connect to Epic to sign you in to {{title}}. Check your internet connection and try again, or play offline. Some games don't work offline.`,
+      playOffline: `Play offline`,
+      tryAgain: `Try again`,
+      cancel: `Cancel launch`,
+      signedOutTitle: `Sign in again to play`,
+      signedOutBody: `Your session has expired. Sign in to your Epic Games account again to start {{title}}.`,
+      signIn: `Sign in`,
+    },
+    installDrivePrompt: {
+      title: `Choose where to install {{title}}`,
+      requiredSpace: `Required storage space: {{size}}`,
+      message: `Your {{drive}} drive needs {{required}} of free space in order to install {{title}}, but only has {{free}}. We found other drives on your device that have enough space. Choose one to continue.`,
+      noSpaceMessage: `None of your drives has the {{required}} needed to install. Please free up space, then try installing again.`,
+      driveLabel: `{{name}} ({{drive}})`,
+      driveFree: `{{size}} free`,
+      continue: `Continue`,
+      notNow: `Not now`,
+    },
+    toasts: {
+      allFilesVerified: `All files verified`,
+      launchWhenReady: `{{title}} will start when it's ready`,
+      addonsApplyFailed: `Couldn't apply your add-on changes for {{title}}. Your selections are unchanged — try again.`,
+      addonsConfigNotPersisted: `Your add-on changes for {{title}} were started, but the selection itself couldn't be saved, so it may not be remembered next time — try applying again.`,
+      addonsDispatched: `Add-on changes applied for {{title}}. New add-ons are queued on the Downloads page.`,
+      addonsDispatchFailed: `Some add-ons for {{title}} couldn't be queued. Your selections were saved — try applying again.`,
+      addonsPersistedOnly: `Your add-on selections for {{title}} were saved, but nothing could be queued. Make sure {{title}} is installed, then try again.`,
+      alreadyInstalling: `{{title}} is already installing or installed. Check the Downloads page for its status.`,
+      downloadCancelled: `Download cancelled for {{title}}`,
+      downloadFailed: `Download failed for {{title}}. Check your connection and try again.`,
+      downloadFailedLocationUnavailable: `Download failed for {{title}}. The install drive is no longer available — reconnect it or choose another location, then try again.`,
+      downloadFailedDiskFull: `Couldn't download {{title}}. Free up space, then try again.`,
+      downloadFailedDataDriveFull: `Couldn't download {{title}}. {{drive}} is full. Free up space, then resume your downloads.`,
+      downloadFailedDataDriveFullAlone: `Couldn't download {{title}}. {{drive}} is full. Free up space, then resume it.`,
+      downloadFailedWithCause: `{{title}} didn't finish. {{cause}}`,
+      downloadsFailedMany: `{{count}} downloads failed. Check your connection and try again.`,
+      installFailed: `Failed to install {{title}}: {{message}}`,
+      installFinished: `{{title}} has finished installing.`,
+      installLocationOccupied: `{{title}} can't be installed there because another installation is already in that folder. Choose a different location.`,
+      installLocationNotWritable: `Couldn't start installing {{title}}. That folder is read-only or protected. Choose a different location, then try again.`,
+      installLocationUnavailable: `Couldn't start installing {{title}}. The install location isn't available — reconnect the drive or pick a different folder, then try again.`,
+      launchAccessDenied: `{{title}} couldn't start: access to its program was denied. Your antivirus or the game folder's permissions may be blocking it.`,
+      launchBlockedByAntivirus: `Your antivirus blocked {{title}} from starting.`,
+      launchBlockedByAppControl: `Windows App Control blocked {{title}}. To allow it, open Windows Security > App & browser control, or ask your organization's administrator.`,
+      launchBlockedByPolicy: `A policy on this PC blocks {{title}}. Ask the PC's administrator to allow it.`,
+      launchCorrupted: `Unable to launch {{title}}. Game files may be corrupted. Try verifying the game files.`,
+      launchCouldNotStart: `{{title}} couldn't start.`,
+      launchCouldNotStartCode: `{{title}} couldn't start (error {{code}}).`,
+      launchFailed: `Failed to launch {{title}}: {{message}}`,
+      launchFolderRemoved: `{{title}}'s install folder is gone. Install it again to play.`,
+      launchNeedsElevation: `{{title}} needs administrator permission to start.`,
+      launchNeedsUpdate: `{{title}} is updating. It will start when the update finishes.`,
+      modifyFailed: `Couldn't change the components of {{title}}: {{message}}`,
+      optionsBusy: `Couldn't change the options of {{title}} while it's downloading or waiting in the queue. Try again once it finishes.`,
+      fortniteLogsFailed: `Couldn't open the Fortnite log folder: {{message}}`,
+      fortniteLogsMissing: `No Fortnite log folder was found on this machine.`,
+      fortniteLogsWindowsOnly: `Fortnite logs are only available on Windows.`,
+      prereqDeclined: `{{title}} needs {{name}}, and its administrator prompt was declined.`,
+      prereqDeclinedGeneric: `{{title}} needs a required component, and its administrator prompt was declined.`,
+      prereqFailed: `{{title}}: couldn't install a required component ({{name}}).`,
+      prereqFailedCode: `{{title}}: {{name}} setup didn't finish (code {{code}}).`,
+      prereqFailedGeneric: `{{title}}: couldn't install a required component.`,
+      refreshInfoBuildCheckFailed: `Couldn't check for a build update for {{title}}: {{message}} The catalog info still refreshed.`,
+      refreshInfoCatalogFailedNoUpdate: `Couldn't refresh catalog info for {{title}}: {{message}} The build check still succeeded — no update available.`,
+      refreshInfoCatalogFailedUpdateAvailable: `Couldn't refresh catalog info for {{title}}: {{message}} The build check still succeeded — an update is available.`,
+      refreshInfoCatalogFailedUpdateStarted: `Couldn't refresh catalog info for {{title}}: {{message}} The build check still succeeded — an update was found and is downloading.`,
+      refreshInfoFailed: `Failed to refresh info for {{title}}: {{message}}`,
+      refreshInfoStarted: `Refreshing info for {{title}}...`,
+      refreshInfoSuccess: `{{title}}: info refreshed — no update available.`,
+      refreshInfoUpdateAvailable: `{{title}}: info refreshed — an update is available.`,
+      refreshInfoUpdateStarted: `{{title}}: info refreshed — an update was found and is downloading.`,
+      uninstalled: `{{title}} has been uninstalled`,
+      uninstallFailed: `Failed to uninstall {{title}}: {{message}}`,
+      uninstallFilesInUse: `Couldn't uninstall {{title}}. Some files may be open in another app — close it and try again.`,
+      unknownError: `Unknown error`,
+      untitledGame: `Your game`,
+      updateFailed: `Failed to update {{title}}: {{message}}`,
+      updating: `Updating {{title}}...`,
+      verifyRepairStarted_one: `{{title}}: found 1 corrupted file on disk, repairing it`,
+      verifyRepairStarted_other: `{{title}}: found {{count}} corrupted files on disk, repairing them`,
+      moved: `{{title}} moved to {{path}}`,
+      moveFailed: `Couldn't move {{title}}. It's still in its original folder.`,
+      moveFailedNotEnoughSpace: `Couldn't move {{title}}: the drive ran out of space. It's still in its original folder.`,
+      moveFailedFilesInUse: `Couldn't move {{title}}: some files are open in another app. Close it and try again.`,
+      moveFailedOperationStarted: `Couldn't move {{title}}: an update or download started on it. It's still in its original folder.`,
+      moveFailedRestartNeeded: `Couldn't finish moving {{title}}. Restart the launcher to complete the move.`,
+      moveFailedAccessDenied: `Couldn't move {{title}}: the launcher wasn't allowed to write to that folder. On a Mac, check Privacy & Security in System Settings. It's still in its original folder.`,
+      moveFailedDriveCannotRunPrograms: `Couldn't move {{title}}: that drive can't keep its files runnable. Choose another drive. It's still in its original folder.`,
+      moveFailedLinksUnsupported: `Couldn't move {{title}}: that drive's format can't hold the links the game needs. Choose a drive formatted as APFS or Mac OS Extended. It's still in its original folder.`,
+      movedOldCopyLeft: `{{title}} moved to {{path}}. The launcher wasn't allowed to delete the old folder, {{oldPath}}, so an administrator needs to delete it.`,
+      updateHeldFolderNotWritable: `{{title}} can't update because its folder is read-only or protected.`,
+    },
+    failure: {
+      title: `Didn't finish`,
+      filesInUse: `Some files are in use. Close programs using {{title}}, then retry.`,
+      filesInUseEngine: `Close the Unreal Editor and anything else using this engine, then retry.`,
+      location: `The launcher can't write to the install location. Reconnect the drive or check the folder's permissions, then retry.`,
+      driveNotResponding: `The install drive stopped responding. Check that it's connected and working, then retry.`,
+      diskFull: `Not enough disk space. Free up space, then try again.`,
+      dataDriveFull: `The drive with the launcher's data is full. Free up space there, then resume.`,
+      componentListUnavailableAddon: `Couldn't read {{addon}}'s install options. Check your connection and try again.`,
+      importedSelectionUnavailableAddon: `The previous launcher's install data for {{addon}} is missing, so this download can't continue. Uninstall {{addon}} and install it again.`,
+      generic: `Something went wrong. Retry, and if it keeps failing, uninstall and install again.`,
+    },
+    tooltip: {
+      availabilityAccountRestricted: `We couldn't confirm this game is available to your account. Try again later.`,
+      availabilityUnknown: `We couldn't check whether this game is available. Try again later.`,
+      clickToPause: `Click to pause`,
+      clickToResumeDownload: `Click to resume download`,
+      clickToResumeInstall: `This install was interrupted — click to continue it`,
+      installTreeInProgress: `Can't launch until this game and its add-ons finish installing or updating`,
+      clickToResumePreload: `Click to resume the preload`,
+      clickToResumeRepair: `Click to resume repair`,
+      downloadBeforeRelease: `Download before release`,
+      downloadNotPermitted: `This title can't be downloaded with this account right now. Check its store page or your account for details.`,
+      downloadedAwaitingRelease: `Downloaded -- awaiting release`,
+      notAvailablePlatform: `Not compatible with this platform`,
+      notReleased: `This game hasn't been released yet`,
+      preloadSoon: `Preload will be available soon`,
+      preloadingClickToPause: `Preloading before release. Click to pause`,
+      updateAvailable: `An update is available`,
+      waitingDownloads: `Waiting for other downloads to complete`,
+      waitingForNetwork: `We detected a network problem. The download will continue on its own when the connection comes back`,
+      waitingForNetworkClickToPause: `We detected a network problem. The download will continue on its own when the connection comes back. Click to pause`,
+      waitingForDiskSpace: `Waiting for disk space`,
+      waitingForDiskSpaceClickToPause: `Waiting for disk space. Click to pause`,
+      waitingForDiskSpaceFull: `{{drive}} is full. Free up space, then resume the download`,
+      waitingForDiskSpaceFullClickToPause: `{{drive}} is full. Free up space, then resume the download. Click to pause`,
+      waitingForDiskSpaceFullAuto: `{{drive}} is full. The download continues when there is space`,
+      waitingForDiskSpaceFullAutoClickToPause: `{{drive}} is full. The download continues when there is space. Click to pause`,
+      waitingForDiskSpaceNeeds: `Needs {{need}}, {{free}} available. The download continues when there is space`,
+      waitingForDiskSpaceNeedsClickToPause: `Needs {{need}}, {{free}} available. The download continues when there is space. Click to pause`,
+      driveNotResponding: `The install drive isn't responding. Check that it's connected and working`,
+      driveNotRespondingClickToPause: `The install drive isn't responding. Check that it's connected and working. Click to pause`,
+      moving: `Moving files. You can play once the move finishes.`,
+      fixingPermissions: `Changing the game folder's permissions. You can play once it finishes.`,
+    },
+    cloudSaves: {
+      status: {
+        syncing: `Syncing saves`,
+        error: `Save sync failed`,
+        errorDetail: `Save sync failed. We'll keep trying.`,
+      },
+      conflict: {
+        title: `Cloud sync conflict`,
+        message: `The saves on this device and the saves in the cloud don't match. Choose which copy to play with.`,
+        localConsequence: `Replaces your cloud saves after you play.`,
+        cloudConsequence: `Replaces the saves on this device. Your local saves are backed up first.`,
+        local: `On this device`,
+        cloud: `In the cloud`,
+        noSaves: `No saves`,
+        newer: `Newer`,
+        older: `Older`,
+        same: `Same`,
+        unknownDate: `Last change unknown`,
+        useLocal: `Use local saves`,
+        useCloud: `Use cloud saves`,
+        cancel: `Cancel launch`,
+      },
+      pullFailed: {
+        title: `Couldn't sync your saves`,
+        message: `Your cloud saves couldn't be downloaded. Try again, or play with the saves on this device.`,
+        retry: `Try again`,
+        playAnyway: `Play anyway`,
+        cancel: `Cancel launch`,
+      },
+      exitConflict: {
+        title: `Your cloud saves changed while you played`,
+        message: `Another device saved to the cloud during this session, so your saves weren't uploaded. Choose which copy to keep.`,
+        localConsequence: `Replaces your cloud saves.`,
+        useLocal: `Keep this device's saves`,
+        useCloud: `Use cloud saves`,
+        later: `Decide later`,
+      },
+      syncConflict: {
+        title: `Your saves don't match`,
+        message: `The saves on this device and the saves in the cloud don't match. Choose which copy to keep.`,
+        localConsequence: `Keeps the saves on this device. Nothing is downloaded.`,
+        useLocal: `Keep this device's saves`,
+        cancel: `Cancel`,
+      },
+    },
+    note: {
+      preloadOpensOn: `Preload opens
+{{date}}`,
+      releasesOn: `Releases
+{{date}}`,
+      preloadOpensOnDate: `Preload opens {{date}}`,
+      updatePreloaded: `Update preloaded`,
+      updateNeedsAttention: `Folder is read-only or protected`,
+      updateNeedsAttentionAria: `Update. {{note}}`,
+    },
+    moveDialog: {
+      title: `Move {{title}}`,
+      currentLocation: `Current location`,
+      newLocation: `New location`,
+      newLocationPlaceholder: `Select a folder`,
+      sizeLine: `Installation size: {{size}}`,
+      includesAddons_one: `Includes {{count}} add-on, which moves with it`,
+      includesAddons_other: `Includes {{count}} add-ons, which move with them`,
+      checking: `Checking…`,
+      confirmCta: `Move`,
+      problem: {
+        notInstalled: `{{title}} isn't fully installed, so it can't be moved.`,
+        addOn: `Add-ons move with their game. Move the game instead.`,
+        notMovable: `This item can't be moved.`,
+        running: `Close {{title}} to move it.`,
+        busy: `Finish or cancel the download, update or verify on {{title}} first.`,
+        anotherMove: `Another game is being moved. Try again when it finishes.`,
+        restartNeeded: `A move didn't finish. Restart the launcher to complete it, then try again.`,
+        sameFolder: `{{title}} is already in this folder.`,
+        insideCurrentFolder: `This folder is inside {{title}}'s current folder.`,
+        folderNotEmpty: `This folder already has a {{folder}} folder with files in it.`,
+        insideAnotherGame: `This folder is part of another game's install. Choose another one.`,
+        invalidFolder: `Choose a full folder path.`,
+        driveUnavailable: `This drive isn't connected.`,
+        notWritable: `This folder is protected or read-only. Choose another one.`,
+        notEnoughSpace: `Not enough space in the selected folder`,
+        driveCannotRunPrograms: `This drive is set up so it can't run programs, so {{title}} wouldn't start from it. Choose another drive.`,
+      },
+    },
+    folderPermission: {
+      title: `Folder is read-only or protected`,
+      bodyChange: `The launcher doesn't have permission to change files in this game's folder because it's read-only or protected.`,
+      bodyDelete: `The launcher doesn't have permission to delete this game's folder because it's read-only or protected.`,
+      adminNeeded: `If its permissions can't be changed, an administrator needs to delete the folder.`,
+      adminDeleteOrChange: `An administrator needs to delete or change this folder.`,
+      fix: `Fix permissions`,
+      working: `Changing the folder's permissions…`,
+      failed: `The folder's permissions couldn't be changed.`,
+      fixedTryAgain: `The folder's permissions were fixed. Try again.`,
+      details: `Details`,
+      refused: {
+        noInstallRecord: `This isn't a folder the launcher installed a game in, so its permissions weren't changed.`,
+      },
+    },
+  },
+  Ce = {
+    toast: {
+      imported_zero: `No items imported`,
+      imported_one: `{{count}} item imported`,
+      imported_other: `{{count}} items imported`,
+      failed_one: `{{count}} item failed to import.`,
+      failed_other: `{{count}} items failed to import.`,
+      fabImported_one: `{{count}} Fab item imported`,
+      fabImported_other: `{{count}} Fab items imported`,
+      fabFailed_one: `{{count}} Fab item failed to import.`,
+      fabFailed_other: `{{count}} Fab items failed to import.`,
+      fabSourceUnusable: `Part of your previous launcher's Fab library couldn't be read, so some items weren't imported.`,
+      didNotStart: `Your installed games couldn't be imported. We'll try again the next time you open the launcher.`,
+    },
+    scanning: {
+      phase: {
+        readingPreviousLauncherData: `Checking your previous launcher`,
+        resolvingGameDetails: `Finding game details`,
+        checkingLibrary: `Checking your library`,
+        importingFabContent: `Importing your Fab library`,
+      },
+    },
+    settings: {
+      title: `Scan for installed games`,
+      description: `Find them on this device and add them to your library`,
+      action: `Scan`,
+      busy: `Scanning`,
+      busyAria: `Scanning for installed games`,
+    },
+    bottomBar: {
+      scanning: `Scanning for games`,
+      found_zero: `No games yet`,
+      found_one: `{{count}} game found`,
+      found_other: `{{count}} games found`,
+      scanningAria: `Scanning for installed games, {{count}} found so far. Opens Settings.`,
+    },
+  },
+  we = {
+    installRecords: {
+      recovered: {
+        title: `Your library has been restored`,
+        body: `We ran into a problem reading your list of installed games, so we've restored it as it was on {{when}}. Games you installed or removed after that may be missing or out of date.`,
+        bodyNoDate: `We ran into a problem reading your list of installed games, so we've restored as much of it as we could read. Some games may be missing or out of date.`,
+      },
+      reset: {
+        title: `We had to reset your library`,
+        body: `We ran into a problem reading your list of installed games and couldn't recover it, so your library is starting over empty.`,
+      },
+      gamesAreSafe: `Your games themselves are untouched — they're still on your disk. If one is missing, install it again to the same folder and we'll check the files you already have instead of downloading them over.`,
+      learnMore: `Learn more about this problem`,
+      referenceCode: `Reference code: {{code}}`,
+      copy: `Copy code`,
+      copied: `Copied`,
+    },
+    card: { untitledSubscription: `Subscription` },
+    focus: {
+      adding: `Adding to your library…`,
+      addingTitle: `Adding {{title}} to your library…`,
+      stillAdding: `Still adding {{title}} to your library. It will appear here shortly.`,
+      stillAddingUntitled: `Still adding your game to your library. It will appear here shortly.`,
+      untitled: `Your new game`,
+    },
+    detail: {
+      addToCollection: `Add to collection`,
+      hiddenFactsCount: `+{{count}}`,
+      hiddenFacts_one: `{{count}} more detail: {{list}}`,
+      hiddenFacts_other: `{{count}} more details: {{list}}`,
+      addFavorite: `Add {{title}} to favorites`,
+      removeFavorite: `Remove {{title}} from favorites`,
+      moreOptions: `{{title}} options`,
+      moreGameActions: `More actions for {{title}}`,
+      installOptions: `Install options for {{title}}`,
+      refreshingInfo: `Refreshing catalog and build info…`,
+      upToDate: `Game is up to date`,
+      readyToInstall: `Ready to install`,
+      updateAvailable: `Update available`,
+      notInstalled: `Not installed`,
+      install: `Install {{title}}`,
+      playNow: `Play now`,
+      play: `Play {{title}}`,
+      update: `Update {{title}}`,
+      downloading: `Downloading {{percent}}%`,
+      verifying: `Verifying {{percent}}%`,
+      preparing: `Preparing download`,
+      downloadPausedLabel: `Download paused`,
+      detailsTitle: `Details`,
+      platform: `Platform`,
+      platformWindows: `Windows`,
+      platformMac: `Mac`,
+      platformIos: `iOS`,
+      platformAndroid: `Android`,
+      platformLinux: `Linux`,
+      version: `Version`,
+      lastUpdated: `Last updated`,
+      installSize: `Install size`,
+      downloadSize: `Download size`,
+      requiredSpace: `Required space`,
+      sizeOnDisk: `Size on disk`,
+      notAvailable: `Not available`,
+      developer: `Developer`,
+      releaseDate: `Release date`,
+      additionalCommandLine: `Launch arguments`,
+      commandLineManifestSource: `Game build`,
+      commandLineCatalogSourceLink: `<pfa>Catalog item</pfa>`,
+      commandLineOpenInPfa: `Open this catalog item in PFA`,
+      commandLineUserSource: `Your custom options`,
+      commandLineUserSourceNote: `Set in <manage>Manage</manage>`,
+      commandLineUserDisabled: `Off, so not used`,
+      commandLineLaunchOptionsSource: `Launch menu presets`,
+      commandLineLaunchOptionsSourceNote: `Optional, per launch`,
+      commandLineLaunchOptionsMeta_one: `{{count}} preset`,
+      commandLineLaunchOptionsMeta_other: `{{count}} presets`,
+      commandLineShowLauncherArgs: `Show standard launcher arguments`,
+      commandLinePrecedenceNote: `The top line is what the game gets, built from the rows below. If two rows set the same thing, the higher row wins.`,
+      commandLineShowLauncherArgsTip: `What the launcher adds every time, like your sign-in and language.`,
+      commandLineLaunchOptionsTip: `Other ways to start this game, from its Launch menu. Each one adds its arguments only when you pick it.`,
+      commandLineUserTip: `Arguments you added yourself in Manage. They're used every time you press Play while the switch there is on.`,
+      commandLineCatalogTip: `Arguments set on this build in the catalog. Everyone who plays it gets them. Click to open it in PFA.`,
+      commandLineManifestTip: `Arguments built into this version of the game.`,
+      commandLineNone: `None`,
+      commandLineNotInstalled: `Not installed`,
+      deploymentTitle: `Backend MCP deployment`,
+      deploymentLoading: `Fetching build information…`,
+      deploymentUnreachable: `Couldn't reach build information right now.`,
+      deploymentNoRecord: `No deployment record was found for this build.`,
+      deploymentChangelist: `Changelist`,
+      deploymentBuildNumber: `Build number`,
+      deploymentBranch: `Branch`,
+      deploymentProductVersion: `Product version`,
+      deploymentCalendarOffset: `Calendar offset`,
+      deploymentCalendarOffsetValue: `{{minutes}} ({{days}})`,
+      deploymentCalendarTime: `Calendar time`,
+      deploymentCalendarTimeHint: `The current time plus the calendar offset. Updates as time passes.`,
+      deploymentBuildUnavailable: `Couldn't load build details right now.`,
+      deploymentNoBuildInfo: `This deployment doesn't publish build details.`,
+      deploymentControlPanel: `Admin control panel`,
+      backToList: `Back to list`,
+      heroImages: `Product images`,
+      heroPrevImage: `Previous image`,
+      heroNextImage: `Next image`,
+      heroGoToImage: `Go to image {{index}} of {{total}}`,
+      heroPlayTrailer: `Play trailer`,
+      heroPauseTrailer: `Pause trailer`,
+      heroTrailerProgress: `Trailer progress`,
+      activityTitle: `Activity`,
+      activityDownloaded: `Downloaded`,
+      activityUpdated: `Game updated`,
+      activityUpdatedApp: `App updated`,
+      activityLastPlayed: `Last played`,
+      activityLastPlayedApp: `Last launched`,
+      activityTotalPlayTime: `Total play time`,
+      activityTotalPlayTimeApp: `Total time`,
+      activityInstalled: `Installed`,
+      activityPurchased: `Purchased`,
+      activityNoInstalls: `No installs recorded`,
+      activityNoUpdates: `No updates yet`,
+      activityNeverPlayed: `Never played`,
+      activityNeverPlayedApp: `Never launched`,
+      activityEmptyTitle: `No activity yet`,
+      activityEmptyMessage: `Once you install and play this game, your play time, updates, and installs will show up here.`,
+      activityEmptyMessageApp: `Once you install and launch this app, your usage, updates, and installs will show up here.`,
+      activityUnavailableTitle: `This game is managed by {{source}}`,
+      activityUnavailableMessage: `Epic Games does not see any of the data related to this title. Game activity is only available for games acquired through the Epic Games Store.`,
+      activityUnavailableMessageApp: `Epic Games does not see any of the data related to this title. Activity is only available for apps acquired through the Epic Games Store.`,
+      shortcutBanner: `Shortcut from {{source}} library`,
+      getInStore: `Get in Store`,
+      getInStoreUnavailable: `This game doesn't have an Epic Games Store page.`,
+      addonsTitle: `Add-ons`,
+      addonLabel: `Add on`,
+      available: `Available`,
+      owned: `Owned`,
+      noOwnedAddons: `You don't own any add-ons for this game yet.`,
+      achievementsTitle: `Achievement Progress`,
+      achievementCount: `{{unlocked}} of {{total}}`,
+      achievementXp: `{{xp}} XP`,
+      achievementRarity: `{{rarity}}%`,
+      recentlyUnlocked: `Recently unlocked`,
+      viewAll: `View all`,
+      upgradesTitle: `Upgrades`,
+      baseGame: `Base game`,
+      ownedEditionNote: `You own the base edition of this game.`,
+      versionLabel: `Version {{version}}`,
+      versionNotAvailable: `Version not available`,
+      mediaGalleryTitle: `{{title}} media`,
+      mediaFrameAlt: `{{title}} screenshot {{index}} of {{count}}`,
+      mediaPrevious: `Previous`,
+      mediaNext: `Next`,
+      mediaPosition: `{{index}} of {{count}}`,
+      mediaCount_one: `{{count}} media item`,
+      mediaCount_other: `{{count}} media items`,
+      heroMute: `Mute`,
+      heroUnmute: `Unmute`,
+    },
+    count: {
+      filtered: `({{filtered}} of {{total}} games)`,
+      games_one: `({{count}} game)`,
+      games_other: `({{count}} games)`,
+      itemRange_one: `{{filtered}}/{{total}} item`,
+      itemRange_other: `{{filtered}}/{{total}} items`,
+      items_one: `{{count}} item`,
+      items_other: `{{count}} items`,
+      showing: `Showing {{filtered}} of {{total}} games`,
+    },
+    empty: {
+      cta: `Browse store`,
+      message: `Get started by browsing games, apps, and more.`,
+      title: `Nothing here yet`,
+      libraryEmptyTitle: `Your library is empty`,
+      collectionsLibraryEmptyMessage: `Add games and apps to your library before creating collections.`,
+      favoritesLibraryEmptyMessage: `Add games and apps to your library before adding favorites.`,
+    },
+    collectionDetail: {
+      backAria: `Back to collections`,
+      emptyTitle: `No items yet`,
+      emptyMessage: `Browse your library and add games or apps to this collection`,
+      emptyCta: `Browse library`,
+      notFound: `Collection not found.`,
+    },
+    favorites: {
+      emptyTitle: `No favorites yet`,
+      emptyMessage: `Select the heart on an item to add it here`,
+      emptyCta: `Browse your library`,
+    },
+    pageHeader: {
+      title: `My content`,
+      titleCollections: `Collections`,
+      titleLibrary: `Library`,
+      friendsAriaCount_one: `{{count}} friend online`,
+      friendsAriaCount_other: `{{count}} friends online`,
+    },
+    results: { count_one: `{{count}} result`, count_other: `{{count}} results` },
+    segments: {
+      allContent: `All content`,
+      games: `Games`,
+      apps: `Apps and editors`,
+      backends: `FN Backends`,
+      favorites: `Favorites`,
+    },
+    unified: {
+      categoryGroupAria: `Filter by category`,
+      category: {
+        all: `All`,
+        games: `Games`,
+        apps: `Apps and editors`,
+        backends: `FN Backends`,
+        favorites: `Favorites`,
+      },
+      installedChip: `Installed only`,
+      clearAll: `Clear all`,
+    },
+    filters: {
+      aria: `Library filters`,
+      clear: `Clear`,
+      clearAll: `Clear filters`,
+      closeAria: `Close filters`,
+      features: `Features`,
+      genre: `Genre`,
+      installed: `Installed`,
+      installedPill: `Installed only`,
+      installedScopePill: `Installed`,
+      scopeAria: `Scope filters`,
+      keyword: `Keyword`,
+      keywordAria: `Filter games by keyword`,
+      moreFiltersAria: `More filters`,
+      keywordPlaceholder: `Filter by name...`,
+      platform: `Platform`,
+      reset: `Reset`,
+      showInstalledOnly: `Show installed only`,
+      showInstalledOnlyAria: `Show only installed games`,
+      sort: `Sort`,
+      status: `Status`,
+      tagsError: `Couldn't load these filter options.`,
+      tagsPartialError: `Some options couldn't load.`,
+      tagsRetryAria: `Try loading the {{section}} filter options again`,
+      title: `Filters`,
+      titleAndSort: `Filter and sort`,
+    },
+    hidden: {
+      errors: {
+        hideFailed: `Couldn't hide {{title}}. Please try again.`,
+        unhideFailed: `Couldn't unhide {{title}}. Please try again.`,
+      },
+    },
+    lastPlayed: { justNow: `Just now` },
+    list: {
+      railAria: `Library games`,
+      cardAria: `{{title}} - {{status}}`,
+      colAchievements: `Achievements`,
+      colAddons: `Add-ons`,
+      colLastPlayed: `Last played`,
+      colSize: `Size`,
+      colStatus: `Status`,
+      colTimePlayed: `Time played`,
+      colTitle: `Title`,
+      downloadProgressAria: `{{title}} download progress`,
+      installed: `Installed`,
+      running: `Running`,
+      settingsAria: `{{title}} settings`,
+      titleHeader: `Title`,
+    },
+    search: {
+      aria: `Search library by name`,
+      clearAria: `Clear search`,
+      filterAria: `Filter library by name`,
+      filterPlaceholder: `Filter by title`,
+      headerPlaceholder: `Search library...`,
+      placeholder: `Search library`,
+    },
+    narrowByTag: {
+      addedCount: `+{{value}}`,
+      appliedLabel: `Filtered by:`,
+      applyAddsAria_one: `Add the {{tag}} filter, adds {{count}} game`,
+      applyAddsAria_other: `Add the {{tag}} filter, adds {{count}} games`,
+      applyAria_one: `Add the {{tag}} filter, {{count}} game`,
+      applyAria_other: `Add the {{tag}} filter, {{count}} games`,
+      clearAll: `Clear all`,
+      clearAllAria: `Clear all tag filters`,
+      label: `Suggested filters:`,
+      noResultsAddsLine_one: `The {{tag}} filter adds {{count}} game`,
+      noResultsAddsLine_other: `The {{tag}} filter adds {{count}} games`,
+      noResultsLine_one: `{{count}} game has the {{tag}} tag`,
+      noResultsLine_other: `{{count}} games have the {{tag}} tag`,
+      removeAria: `Remove the {{tag}} filter`,
+    },
+    sort: {
+      "alphabeticalA-Z": `Alphabetical A-Z`,
+      "alphabeticalZ-A": `Alphabetical Z-A`,
+      aria: `Sort library`,
+      fallback: `Sort`,
+      recentlyPlayed: `Recently played`,
+      recentlyPurchased: `Recently purchased`,
+      timePlayed: `Time played`,
+    },
+    states: {
+      emptyCategory: `No items in this category.`,
+      emptyUserCollection: `No items in this collection yet.`,
+      errorMessage: `We couldn't load your library. Please try again.`,
+      errorTitle: `Something went wrong`,
+      noFavorites: `No favorites yet. Click the heart on a library card to add it to Favorites.`,
+      noResultsHiddenMessage_one: `{{count}} item in this view is hidden.`,
+      noResultsHiddenMessage_other: `{{count}} items in this view are hidden.`,
+      noResultsHiddenOnlyMessage_one: `The only item in this view is hidden.`,
+      noResultsHiddenOnlyMessage_other: `All {{count}} items in this view are hidden.`,
+      noResultsHiddenOnlyTitle: `Everything here is hidden`,
+      noResultsMessage: `Try different search terms or clear your filters`,
+      noResultsTitle: `No results found`,
+      offlineMessage: `Connect to the internet to load your game library.`,
+      offlineTitle: `You're offline`,
+      resetFilters: `Clear filters`,
+      showHiddenItems: `Show hidden items`,
+    },
+    tabs: {
+      all: `All`,
+      apps: `Apps & Editors`,
+      appsAndEditors: `Apps and editors`,
+      aria: `Library tabs`,
+      backends: `FN Backends`,
+      collections: `Collections`,
+      favorites: `Favorites`,
+      filteredCount: `{{filtered}} of {{total}} match your filters`,
+      games: `Games`,
+      moreAria: `More collections`,
+      myContent: `My content`,
+      viewModeAria: `View mode`,
+    },
+    title: `Library`,
+    toolbar: {
+      filterAndSort: `Filter and sort`,
+      filters: `Filter`,
+      gridView: `Grid`,
+      installedTooltip: `Installed`,
+      listView: `Details`,
+      platformQuickFilter: `Show only {{platform}} games`,
+      refresh: `Refresh library`,
+      showInstalledOnly: `Show installed only`,
+      toggleFilterAndSort: `Toggle filter and sort`,
+      toggleFilters: `Toggle filters`,
+      viewModeMenuAria: `Select view mode`,
+    },
+    collections: {
+      newCta: `New collection`,
+      searchPlaceholder: `Search collections`,
+      searchAria: `Search collections`,
+      searchItemsPlaceholder: `Search collection`,
+      searchItemsAria: `Search collection`,
+      sortAria: `Sort collections`,
+      emptyTitle: `No collections yet`,
+      emptyMessage: `Group your games and apps into collections to keep your library organized.`,
+      emptyCta: `Create collection`,
+      createTitle: `Create collection`,
+      fieldLabel: `Collection name`,
+      fieldPlaceholder: `Multiplayer games`,
+      cancelCta: `Cancel`,
+      createCta: `Create`,
+      renameTitle: `Rename collection`,
+      renameCta: `Rename`,
+      deleteCta: `Delete`,
+      deleteConfirmation: {
+        title: `Delete collection`,
+        warning: `Delete "{{name}}"? Deleting this grouping cannot be undone. Your games remain owned and installed.`,
+      },
+      removeFromCollection: `Remove from collection`,
+      atMaximum: `Maximum of {{max}} collections reached`,
+      backToCollections: `Back to collections`,
+      searchInCollection: `Search {{name}}`,
+      railEmpty: `Nothing in this collection yet.`,
+      railNoMatches: `No games match your search.`,
+      errors: {
+        duplicateName: `A collection with this name already exists`,
+        createFailed: `Couldn't create the collection. Please try again.`,
+        renameFailed: `Couldn't rename {{name}}. Please try again.`,
+        deleteFailed: `Couldn't delete {{name}}. Please try again.`,
+        addItemFailed: `Couldn't add to {{name}}. Please try again.`,
+        removeItemFailed: `Couldn't remove from {{name}}. Please try again.`,
+        reorderFailed: `Couldn't save the new collection order. Please try again.`,
+      },
+      sort: { dateCreated: `Date Created` },
+      card: {
+        itemCount_one: `{{count}} item`,
+        itemCount_other: `{{count}} items`,
+        menuAria: `{{name}} options`,
+      },
+    },
+  },
+  Te = {
+    state: {
+      waitingForClient: `Waiting for {{client}}…`,
+      awaitingInstall: `Waiting for install…`,
+      accountLinkRequired: `{{client}} login required`,
+      redemptionRequired: `{{client}} redeem required`,
+    },
+    actions: {
+      getClient: `Get {{client}}`,
+      stopWaiting: `Stop waiting (install continues in {{client}})`,
+      stopWaitingAria: `Stop waiting (install continues in {{client}}): {{title}}`,
+      linkAccount: `Link your accounts`,
+      redeem: `Redeem`,
+    },
+    tooltip: {
+      installsThrough: `Installs and runs through {{client}}.`,
+      runsThrough: `Runs through {{client}}.`,
+      clientUnavailableHere: `{{client}} isn't available on this platform.`,
+      awaitingInstall: `Waiting for {{client}} to finish installing this game.`,
+      accountLinkRequired: `Link your Epic account to {{client}} to install or play this game.`,
+      redemptionRequired: `Redeem this game's {{client}} codes to install or play it.`,
+    },
+    activity: {
+      unavailableTitle: `Activity isn't available`,
+      unavailableMessage: `{{client}} manages this game, so play and install history isn't recorded here.`,
+    },
+    toasts: {
+      acquisitionStarted: `Finish installing {{client}} in its installer, then {{title}} starts installing automatically.`,
+      acquisitionStartedForPlay: `Finish installing {{client}} in its installer, then {{title}} starts automatically.`,
+      installStarted: `Opening {{client}} to install {{title}}.`,
+      launchStarted: `Launching {{title}} through {{client}}.`,
+      acquisitionFailed: `Couldn't run the installer for {{client}}. Check your connection and try again.`,
+      elevationDeclined: `The installer for {{client}} needs your permission to run. Try again and choose Yes when Windows asks.`,
+      elevationDeclinedUnknownClient: `Installing the app this game needs requires your permission. Try again and choose Yes when Windows asks.`,
+      signInRequired: `Sign in to your Epic account to play {{title}} through {{client}}.`,
+      handoffFailed: `Couldn't hand {{title}} to {{client}}. Make sure it's installed, then try again.`,
+      authFailed: `Couldn't verify your Epic account with {{client}}. Try again in a moment.`,
+      inviteUnsupported: `{{title}} runs through {{client}}, so game invites can't be joined from here. Start the game in {{client}} and join from there.`,
+      waitEnded: `Stopped waiting for {{title}}. Any install in {{client}} keeps going.`,
+      accountNotLinked: `Your Epic account isn't linked to {{client}}. Link it once, then try again.`,
+      accountNotLinkedUnknownClient: `Your Epic account isn't linked to the partner account this game needs. Link your accounts once, then try again.`,
+      accountLinkUndetermined: `We couldn't check whether your Epic account is linked to {{client}}. Opening it anyway — you may be asked to sign in there.`,
+      accountLinkUnresolved: `We couldn't work out which account to link this game to. Try again in a moment.`,
+      accountLinkOpenFailed: `Couldn't open the page to link your Epic and {{client}} accounts. Try again in a moment.`,
+      redemptionRequired: `This game's {{client}} codes need to be redeemed before you can install or play it. Redeem them to continue.`,
+      redeemed: `Your {{client}} codes are redeemed. You can play now.`,
+      redeemPartial: `Couldn't redeem {{client}} codes for {{items}}. Try Redeem again.`,
+      redeemUnnamedItem: `an unnamed item`,
+      redeemFailedGeneric: `Couldn't redeem your {{client}} codes. Try again.`,
+      codesHeldElsewhere: `This game's {{client}} codes aren't on your linked {{client}} account. Contact Epic Games Player Support for help.`,
+    },
+    browserPage: {
+      successTitle: `Your accounts are linked`,
+      successBody: `You can close this tab and return to the Epic Games Launcher.`,
+      errorTitle: `Something went wrong`,
+      errorBody: `Your accounts weren't linked. Head back to the Epic Games Launcher and try again.`,
+    },
+  },
+  Ee = {
+    about: {
+      cachedData: {
+        title: `Cached data`,
+        description: `Clears temporary files, then restarts`,
+        measuring: `Calculating…`,
+        action: `Clear and restart`,
+        error: `Couldn't clear the cached data. Something is still using it. Try again.`,
+      },
+      removeLauncherData: {
+        title: `Remove launcher data`,
+        description: `Signs you out and resets the launcher to a first run`,
+        action: `Remove`,
+        dialog: {
+          title: `Remove launcher data?`,
+          intro: `This signs you out and deletes the launcher's own data from this computer. The launcher stays installed.`,
+          removedHeading: `What's removed`,
+          keptHeading: `What stays`,
+          contentHeading: `Your installed games and other content`,
+          confirmExit: `Remove and exit`,
+        },
+        loading: `Checking your installed games and apps…`,
+        removeContent: `Also delete my games, apps and other content listed below`,
+        keptNote: `Your games, apps and other content listed below stay on this computer, and {{appName}} finds them again the next time it starts.`,
+        removed: {
+          dataRoot: `Settings, logs, caches and saved data`,
+          artCaches: `Cached game art`,
+          browserData: `Browser data, such as cookies and site storage`,
+          appPreferences: `App preferences and saved window state`,
+          fabLibrary: `Fab library downloads`,
+          autostartEntry: `Start-at-login entry`,
+          sessionToken: `Saved sign-in`,
+          sessionTokenEnvironment: `Saved sign-in ({{environment}})`,
+          proofOfPossessionKey: `Sign-in security key`,
+        },
+        kept: {
+          isolatedRun: `Kept because this launcher was started with isolated credentials, and an isolated run doesn't touch anything outside its own data folder.`,
+          outsideDataRoot: `It's in a folder you chose, so it stays.`,
+        },
+        content: {
+          fabLibrary: `Fab library downloads`,
+          compatPrefix: `Compatibility data for {{title}}`,
+          orphanCompatPrefix: `Compatibility data for a game that's no longer installed ({{folder}})`,
+        },
+        refusal: {
+          gameRunning: `Close {{title}} to continue.`,
+          editorRunning: `Close the editor for {{title}} to continue.`,
+          savesSyncing: `Wait for {{title}} to finish syncing its saves.`,
+          isolatedOnDefaultRoot: `The launcher was started with isolated credentials but is using your normal data folder, so removing its data would remove your normal profile's too. Start it with a separate data folder first.`,
+          sweepRunning: `An earlier removal is still finishing. Try again in a moment.`,
+        },
+        packageRemoval: {
+          deb: `To remove the launcher itself, run:`,
+          appImage: `To remove the launcher itself, delete:`,
+        },
+      },
+      checkForUpdates: `Check for updates`,
+      checkNow: `Check now`,
+      checkFailed: `Check failed`,
+      checking: `Checking…`,
+      logs: `Logs`,
+      newVersionAvailable: `New version available ({{version}})`,
+      openLogsFolder: `Open folder`,
+      retry: `Retry`,
+      showNotifications: `Show notifications`,
+      silenceWhileGaming: `Silence notifications while running games or applications`,
+      updateStatus: {
+        buildUnavailable: `Build unavailable`,
+        downloadBlocked: `Couldn't install after several tries — something on your PC may be blocking it`,
+        downloaded: `Downloaded, restart to apply`,
+        downloadFailed: `Download failed`,
+        notWritable: `Couldn't install: you don't have permission to update the launcher's folder`,
+        ready: `Ready`,
+        restartToUpdate: `New version available, restart the launcher to update`,
+      },
+      upToDate: `Up to date`,
+      version: `Version`,
+      releaseNotesDescription: `Read about changes in this version`,
+      logsDescription: `Open launcher logs for troubleshooting`,
+      feedbackHistoryDescription: `View feedback you've sent`,
+      updateAvailable: `New version available`,
+      eosSdkVersion: `EOS SDK version`,
+      attributions: {
+        label: `Third-party notices`,
+        description: `Open-source software included in the launcher`,
+        openFailed: `Could not open the third-party notices file.`,
+      },
+    },
+    developer: JSON.parse(
+      `{"buildDetails":{"version":"Version","buildType":"Build type","launcherPath":"Launcher path","environment":"Environment","releaseChannel":"Release channel","selfUpdate":"Self-update","decision":"Update decision","platform":"Platform","osVersion":"OS version","tauriVersion":"Tauri version","webviewVersion":"WebView version","eosSdkVersion":"EOS SDK version","overlay":"EOS overlay","locale":"Locale","copy":"Copy details","copied":"Copied"},"buildPolling":{"label":"Update checks","description":"How often we check for new game builds","options":{"normal":"Normal (every {{min}}–{{max}} min)","fast":"Fast (every {{minutes}} min)","turbo":"Turbo (every {{minutes}} min)"}},"cliOverride":"(Set via command-line argument)","environment":"Environment","environmentOptions":{"gamedev":"Gamedev","prod":"Production","ci":"CI"},"socialOverlay":{"build":"Social overlay build","description":"Load the overlay from this URL instead of the build hosted for your environment. Epic hosts only (*.epicgames.dev, *.ol.epicgames.net) or localhost, and the launcher must be running with -debugtools. Leave it blank to use the hosted build. The launcher restarts when you apply a change.","load":"Load","error":"That URL was refused. Use an absolute https URL on an Epic host (*.epicgames.dev or *.ol.epicgames.net), or localhost."},"launchDarklyConfigs":"LaunchDarkly config","loadingFlags":"Loading flags...","noFlagsFound":"No flags found.","flagOverridden":"Overridden","flagFromSource":"From LaunchDarkly","flagFromSourceSameAsDefault":"From LaunchDarkly, same as default","flagNotInSource":"Not in LaunchDarkly","flagMatchesDefault":"Matches default","flagLdValueLabel":"LD value: {{value}}","flagLdValueAbsent":"Not set in LaunchDarkly","flagSourceLabel":"Source","flagSourceRelay":"Relay","flagSourceRelayDescription":"Polled from the flag relay we run, which holds the one connection to LaunchDarkly.","flagSourceDirect":"Direct","flagSourceDirectDescription":"Read straight from LaunchDarkly by the in-process SDK.","flagSourceDefaults":"Defaults only","flagSourceDefaultsDescription":"Nothing was fetched. These are the values compiled into this build, plus any overrides.","patch":"Patch","patchBrowse":"Browse…","patchBuildinfoFilter":"Launcher build info","patchError":{"alreadyCurrent":"You're already running that version.","failed":"Patch failed. Check your connection and the logs for details.","input":"Enter a published build version — a release build like 0.40.0+gf18ca21, or a dev build like 0.40.1-RC.393.","localFailed":"Couldn't patch from that file. Check the logs for details.","invalidBuildinfo":"That file isn't the build info of a published launcher build. Pick the platform's buildinfo JSON.","bundleMissing":"Couldn't find {{fileName}} next to the build info. Put that file in the same folder.","notFound":"Couldn't fetch that version. Check the version string and your connection, then try again.","noPlatformEntry":"That build info has no launcher update for this platform.","signatureMismatch":"The update file's signature doesn't match this launcher's update key.","unavailableThisSession":"Self-update isn't available this session. Restart the launcher and try again.","versionMismatch":"The update file is signed for a different version than the build info names."},"patchDownloading":"Downloading {{percent}}","patchLazy":"Install as a lazy update","patchLazyStaged":"Downloaded. Click {{label}} in the bottom bar to install it, or it installs the next time the launcher starts.","patchLocalPlaceholder":"No file chosen","patchLocalStaged":"Ready. Click {{label}} in the bottom bar to install it.","patchPlaceholder":"e.g. 0.40.0+gf18ca21 or 0.40.1-RC.393","patchSource":{"label":"Patch from","localFile":"Local buildinfo","version":"Cloud version"},"patchSwitchesToManual":"Switches the release channel to Manual","patchToTag":"Switch to specific build","whatsNewPopup":{"label":"Show 'What's New' popup","description":"Opens the popup people see after an update, with the newest release notes. Doesn't change what they'll see next time."},"retryCanceledUpdates":{"label":"Retry cancelled updates","description":"Retry when a different build is available"},"autoUpdateInactiveTitles":{"label":"Keep titles you haven't played up to date","description":"By default, titles you haven't played recently don't update automatically. They update the next time you launch them. Turn this on to keep every installed title up to date. Your other automatic update settings still apply."},"show":"Show","developerModeEnabled":"Show advanced tools","developerModeEnabledDescription":"Advanced tools for Epic Games staff. Turn it off to hide the build badges, overlays, and the rest of this section.","externalRescan":{"label":"Check other stores","description":"How often we look for new games from other stores","options":{"slow":"Slow (every {{minutes}} min)","normal":"Normal (every {{minutes}} min)","fast":"Fast (every {{minutes}} min)","turbo":"Turbo (every {{minutes}} min)"},"option":"Every {{minutes}} min"},"groups":{"build":"Launcher build","downloads":"Downloads","storeAndFab":"Store and Fab","social":"Social","performance":"Performance","diagnostics":"Diagnostics","tools":"Tools"},"forceRtl":"Flip the UI for RTL","forceRtlDescription":"Mirror the launcher UI right-to-left while keeping the current language, to test RTL without reading Arabic. Only the launcher UI flips. Embedded webviews like the store and Fab keep their own direction unless a true RTL locale is selected. Reloads the window.","showBuildBadges":"Show build badges","showBuildBadgesDescription":"Show build, channel, and environment","showPerformanceOverlay":"Show performance overlay","showDownloadDebugInfo":"Enable download debug info","preferredCdn":{"label":"Preferred CDN","description":"New and resumed downloads try this CDN first. For builds that need signed download links, the download service still picks the CDN.","default":"Automatic"},"showLogConsole":"Show log console","showLogConsoleDescription":"Open a separate window that shows the launcher log as it's written. Closing the window doesn't close the launcher.","fabStyleOverrides":"Fab style overrides","fabStyleOverridesDescription":"Match Fab's look to the launcher. Turn off to see Fab's own styling.","hideSocialPanel":"Hide social panel","hideSocialPanelDescription":"Hide the docked friends and chat panel","egsZeroTrust":{"label":"Use EGS Zero Trust","description":"Signs you in to Epic Zero Trust, which the store needs to show EGS v2","status":{"active":"Active for {{env}} until {{time}}","expired":"Expired. Sign in again.","none":"No token for {{env}}","audMismatch":"This token is for another environment. Sign in again for {{env}}."},"signIn":{"label":"Zero Trust sign-in","description":"Opens a sign-in window that closes itself once you're signed in","action":"Sign in with Zero Trust","cancelled":"The sign-in window was closed before sign-in finished.","timedOut":"Sign-in timed out. Try again.","error":"Couldn't sign in. Check the logs and try again."},"paste":{"label":"Paste a token instead","description":"Sign in to the Zero Trust page in your browser, then paste the page's JSON or the token here.","placeholder":"Paste the JSON or token","apply":"Apply","openInBrowser":"Open in browser","error":"That token couldn't be applied.","errors":{"empty":"Paste the Zero Trust page's JSON or its token.","notAToken":"That isn't a Zero Trust token. Paste the whole Zero Trust page or its token.","wrongIssuer":"That token wasn't issued by Epic's Zero Trust sign-in.","noExpiry":"That token has no expiry date, so it can't be used.","expired":"That token has expired. Get a new one from the Zero Trust page."}}},"view":"View","replayFirstRun":{"heading":"Start over","label":"Reset and trigger FTUE","description":"Sign out, turn off every other store and drop the games it brought in, and restart so the first-time experience (FTUE) — the previous-launcher migration and sign-in — runs again from the top.","action":"Reset and restart","error":"Couldn't reset the FTUE. Check the logs and try again."},"restart":{"label":"Restart the launcher","description":"Close and reopen the launcher","action":"Restart","error":"Couldn't restart. Check the logs and try again."},"v1Migration":{"label":"Migrate from the previous launcher","description":"Run the previous-launcher migration by hand, one step at a time","heading":"Migrate from the previous launcher","run":"Run migration","preview":"Preview changes","noConfigFound":"No previous launcher found on this machine, so nothing was changed.","nothingToCarry":"The previous launcher's settings were readable but held nothing we carry over.","saveFailed":"The previous launcher's settings were read, but saving them failed. Nothing was changed.","previewSummary_one":"{{count}} setting would come across.","previewSummary_other":"{{count}} settings would come across.","appliedSummary_one":"{{count}} setting came across.","appliedSummary_other":"{{count}} settings came across.","severalAccounts":"This machine has more than one previous-launcher account and nothing says which one signs in here, so account-specific settings were skipped.","failed":"The migration could not run: {{error}}","status":{"carried":"Carried over","noEquivalent":"No equivalent here","notSet":"Never set","unreadable":"Could not be read","accountUnknown":"Account unknown","declined":"Kept our default"},"steps":{"settings":{"label":"Settings","description":"Install location, language, notifications, download limits and auto-update"},"games":{"label":"Installed games","description":"Bring the previous launcher's installed games across without re-downloading","start":"Import games","disabledReason":"Turn on the previous-launcher content setting to import games.","scanning":"Scanning for installed games…","importedSummary_one":"{{count}} game imported.","importedSummary_other":"{{count}} games imported.","noneImported":"No previous-launcher games were found to import.","failed":"The import could not run: {{error}}"}}},"installCheck":{"title":"Check install data","description":"Checks the launcher's install records, fixes what's inconsistent, and uploads the evidence when it finds anything. Game files are never read or changed.","action":"Check","busy":"Checking…","busyAria":"Checking install data","modalTitle":"Install data check","allClearTitle":"Install data is consistent","allClearBody":"Nothing needed fixing, so nothing was uploaded.","refusedTitle":"Can't check right now","refusedBody":"A download, update, or uninstall is in progress. Finish or cancel it, then try again.","failedTitle":"The check didn't run","problemsTitle":"Problems and fixes","row":"{{problem}} → {{action}}","repairTitle":"Games to repair","repairBody":"Run Repair on each of these games so their files match the fixed records.","repairGame":"{{title}} ({{artifactId}})","repairFolder":"Folder: {{dir}}","uploadTitle":"Upload code","uploadBody":"Give this code to support. The logs, the install records before and after the fixes, and the check report were uploaded with it.","uploadFailed":"The evidence wasn't uploaded, but the fixes were kept. {{error}}","copy":"Copy","copied":"Copied","close":"Close","problem":{"fileHeaderUnreadable":"{{subject}}: header unreadable at startup ({{detail}})","fileUnparsableLines":"{{subject}}: {{detail}} lines don't parse","fileLeftover":"Leftover file {{subject}}","missingField":"Installation {{subject}} ({{artifactId}}) is missing {{detail}}","duplicateAppId":"Installation {{subject}} ({{artifactId}}) duplicates {{detail}}","folderMissing":"Installation {{subject}} ({{artifactId}}) folder is missing","manifestMissing":"Installation {{subject}} ({{artifactId}}) missing manifest","manifestUnreadable":"Installation {{subject}} ({{artifactId}}) manifest unreadable","manifestVersionMismatch":"Installation {{subject}} ({{artifactId}}) version differs from its manifest","stuckIncomplete":"Installation {{subject}} ({{artifactId}}) stuck incomplete","parentMissing":"Installation {{subject}} ({{artifactId}}) parent doesn't exist","parentInOtherFolder":"Installation {{subject}} ({{artifactId}}) parent is in another folder","parentInvalid":"Installation {{subject}} ({{artifactId}}) has an invalid parent link","missingParentLink":"Installation {{subject}} ({{artifactId}}) missing parent link","orphanAddOn":"Installation {{subject}} ({{artifactId}}) is an add-on with no base game in its folder","twoBaseGamesInFolder":"Two base games in {{subject}}: {{detail}}","addOnNotOnLatestBuild":"Installation {{subject}} ({{artifactId}}) is not on its latest build","folderSpelledDifferently":"Folder written more than one way: {{detail}}","unownedManifest":"Manifest {{subject}} in {{detail}} has no record","staleQueueEntry":"Download queue entry for {{subject}} has no record","stalePendingUninstall":"Pending uninstall {{subject}} no longer exists","staleManifestSummary":"Manifest summary {{subject}} has no record","arpEntryWithoutRecord":"Add/Remove Programs entry {{subject}} has no record","recordWithoutArpEntry":"Installation {{subject}} ({{artifactId}}) has no Add/Remove Programs entry","fabPluginWithoutEngine":"Fab plugin {{subject}} ({{artifactId}}) engine isn't installed","sdmetaFetchFailed":"Installation {{subject}} ({{artifactId}}) couldn't get the latest component list ({{detail}})","componentSelectionMissing":"Installation {{subject}} ({{artifactId}}) has no component selection","componentSelectionStale":"Installation {{subject}} ({{artifactId}}) component selection is out of date","componentsNoLongerExist":"Installation {{subject}} ({{artifactId}}) selects removed components: {{detail}}","requiredComponentsMissing":"Installation {{subject}} ({{artifactId}}) is missing required components: {{detail}}","unexplainedTags":"Installation {{subject}} ({{artifactId}}) has tags no component explains: {{detail}}","noSdmetaForTags":"Installation {{subject}} ({{artifactId}}) has tags but its build has no component list","pendingTagsDisagree":"Installation {{subject}} ({{artifactId}}) pending components differ from the current list"},"fix":{"reportOnly":"reported only","recordDeleted":"record deleted","recordAndAddOnsDeleted":"record and add-on records deleted","linkedToParent":"linked to {{detail}}","versionSet":"version set to {{detail}}","fileRewritten":"file rewritten","entryDropped":"entry dropped","cacheRemoved":"removed","arpEntryRemoved":"entry removed","arpEntryAdded":"entry added","componentsUpdated":"components updated","keptNewest":"kept {{detail}}","addedToRepair":"added to Games to repair","notChanged":"not changed"}}}`,
+    ),
+    downloads: {
+      defaultInstallDirectory: `Install location for games`,
+      speedUnit: {
+        title: `Speed display`,
+        description: `Choose how download and disk speeds are shown`,
+        bits: `Megabits per second`,
+        bytes: `Megabytes per second`,
+      },
+      speedLimit: {
+        title: `Download speed limit`,
+        description: `Leave empty for no limit`,
+        unlimited: `Unlimited`,
+      },
+      gameplayLimit: {
+        title: `Active download speed limit`,
+        description: `Applies while games or apps are running`,
+        unlimited: `Unlimited`,
+      },
+      verifyFilesOnDrive: {
+        title: `Verify files on the drive itself`,
+        description: `Reads each written file back from the drive rather than from memory, to catch failing storage. Slower on hard drives.`,
+      },
+      verifyAllFilesOnUpdate: {
+        title: `Verify all files during updates`,
+        description: `Also checks the files an update doesn't change (this can take longer)`,
+      },
+      updateGamesWhilePlaying: {
+        title: `Download updates while a game is running`,
+        description: `Downloads at the active download speed limit and finishes when you close the game. Needs free space for a temporary copy of the changed files. You can't start the game again until the update is done`,
+      },
+      inPlaceEngineUpdates: {
+        title: `Update Unreal Engine in place`,
+        description: `Uses less disk space and should make updates quicker, but local installs can stop working until the update finishes`,
+      },
+      memoryLimit: {
+        title: `Allowed RAM during downloads`,
+        description: `How much memory downloads may use before writing to disk, from {{min}} to {{max}} MB on this computer`,
+        descriptionUnknownMax: `How much memory downloads may use before writing to disk`,
+        info: `This can impact install and update speeds: with less memory, more of a download is written to disk and read back`,
+        unit: `MB`,
+      },
+      automaticDownloads: {
+        title: `Automatically update recently active titles`,
+        description: `Titles you haven't used in a while update when you launch them`,
+      },
+      downloadSchedule: {
+        title: `Scheduled downloads`,
+        description: `Download only during scheduled hours`,
+        startTime: `Start time`,
+        endTime: `End time`,
+        equalTimesError: `Start and end times can't be the same. Pick different times.`,
+      },
+      autoLaunchOnDownloadComplete: {
+        title: `Launch games after installation`,
+        description: `Launch games and apps when installation finishes`,
+      },
+      changeInstallDirectory: `Change`,
+      toolsInstallDirectory: `Install location for developer tools`,
+      fab: {
+        heading: `Fab`,
+        leftovers: {
+          title: `Unfinished Fab downloads`,
+          description: `{{size}} used by Fab downloads that didn't finish`,
+          calculating: `Calculating size…`,
+          removing: `Removing…`,
+          toast: {
+            removed_one: `Removed {{count}} unfinished Fab download`,
+            removed_other: `Removed {{count}} unfinished Fab downloads`,
+            removedFreed_one: `Removed {{count}} unfinished Fab download and freed {{size}}`,
+            removedFreed_other: `Removed {{count}} unfinished Fab downloads and freed {{size}}`,
+            failed: `Couldn't remove an unfinished Fab download: {{error}}`,
+          },
+          action: `Review`,
+          dialog: {
+            title: `Unfinished Fab downloads`,
+            description: `Fab downloads that didn't finish. Removing them frees disk space without changing your projects.`,
+            remove: `Remove`,
+            removeAll: `Remove all`,
+            freed: `Freed {{size}}`,
+            removed_one: `Removed {{count}} download`,
+            removed_other: `Removed {{count}} downloads`,
+            nothingLeft: `No unfinished Fab downloads left.`,
+          },
+        },
+      },
+    },
+    errors: { saveFailed: `We couldn't save that setting. Check your connection and try again.` },
+    general: {
+      launchOnStartup: `Run launcher on startup`,
+      launchOnStartupDescription: `Start the launcher when you start your computer`,
+      minimizeToTray: `Keep launcher running when closed`,
+      minimizeToTrayMac: `Keep launcher running when closed`,
+      startUpLocation: `Startup tab`,
+      startUpLocationDefault: `Last used`,
+      startUpLocationDescription: `Choose which tab opens at startup`,
+      minimizeToTrayDescription: `Keep the launcher running in the system tray`,
+      minimizeToTrayDescriptionMac: `Keep the launcher running in the menu bar`,
+      cloudSaves: `Cloud saves`,
+      cloudSavesDescription: `Sync game saves with your Epic account, for games that support it`,
+      verboseLogs: `Verbose logs`,
+      verboseLogsDescription: `Records extra detail in the launcher's log files to help diagnose problems.`,
+    },
+    language: {
+      description: `Choose the language used throughout the launcher.`,
+      system: `System default`,
+      title: `Language`,
+    },
+    library: {
+      manageHiddenItemsEmpty: `Manage hidden items — none hidden`,
+      manageHiddenItems_one: `Manage hidden items ({{count}})`,
+      manageHiddenItems_other: `Manage hidden items ({{count}})`,
+      showHiddenItems: `Show hidden items`,
+      showHiddenItemsFailed: `Couldn't save that setting. Please try again.`,
+    },
+    navigation: {
+      addTabs: { description: `Select or drag items to add them`, title: `Add to your tabs` },
+      contextMenu: {
+        customize: `Customize top bar…`,
+        moveLeft: `Move left`,
+        moveRight: `Move right`,
+        remove: `Remove from top bar`,
+        unpin: `Unpin from top bar`,
+      },
+      editCue: {
+        body: `Choose what appears in your top bar and change the order. You can also right-click the top bar for more options.`,
+        dismiss: `Dismiss`,
+        edit: `Edit top bar`,
+        title: `Customize your top bar`,
+      },
+      gamePicker: {
+        empty: `No games found`,
+        searchPlaceholder: `Search your library`,
+        title: `Pin a game`,
+      },
+      hideLabels: `Hide labels`,
+      hideLabelsDescription: `Show icons only in the top bar`,
+      showClips: `Show Clips`,
+      showClipsDescription: `Add Clips to the top bar to watch and edit your Fortnite and Rocket League clips`,
+      items: { divider: `Divider`, game: `Pin a game` },
+      limitGames: `You can pin up to {{max}} games. Remove a pinned game to pin another.`,
+      limitItems: `The top bar is full. It holds up to {{max}} entries. Remove one to add another.`,
+      resetToDefault: `Restore defaults`,
+      resetConfirm: {
+        body: `Your top bar goes back to the Epic default, and your custom layout is removed.`,
+        cancel: `Cancel`,
+        confirm: `Restore defaults`,
+        title: `Restore the default top bar?`,
+      },
+      presets: {
+        both: `Player and Developer`,
+        bothDescription: `Default layout`,
+        custom: `Custom`,
+        customDescription: `Your own layout`,
+        customOverflow: `+{{count}}`,
+        developer: `Developer`,
+        developerDescription: `Every Develop section`,
+        player: `Player`,
+        playerDescription: `Store and Library`,
+      },
+      removeItem: `Remove {{item}}`,
+      setupDescription: `You can fine-tune it below`,
+      setupTitle: `Customize your top bar`,
+      yourTabs: { description: `Drag to reorder`, title: `Your tabs` },
+    },
+    pageTitle: `Settings`,
+    performanceProfile: {
+      readonlyHint: `Switch to Custom to edit individual flags.`,
+      preset: {
+        groupLabel: `Performance profile`,
+        heading: `Performance profile`,
+        default: { label: `Default`, description: `Keeps background tabs loaded` },
+        lowResources: {
+          label: `Low resources`,
+          description: `Reduces memory use by reloading background tabs and limiting background features`,
+        },
+        custom: { label: `Custom`, description: `Use individual performance settings` },
+        editHint: `Select Custom to edit the options below`,
+        lockedTooltip: `Set Performance profile to Custom to edit this option`,
+      },
+      destroyMode: {
+        heading: `Destroy backgrounded tabs`,
+        description: `Tear down the Store webview after you navigate away. Applies live — no restart needed.`,
+        never: `Never`,
+        fiveMinutes: `After 5 minutes`,
+        thirtySeconds: `After 30 seconds`,
+        immediate: `Immediately`,
+      },
+      advanced: {
+        title: `Advanced flags`,
+        warning: `Settings below may affect Store or sign-in functionality`,
+        warningTitle: `Experimental settings`,
+      },
+      advancedOptions: {
+        label: `Advanced options`,
+        description: `Override individual performance settings`,
+        button: `Open`,
+        modalTitle: `Advanced options`,
+      },
+      indicator: {
+        tooltipCustom: `Custom performance profile is active. Click to open performance settings.`,
+        tooltipLowResources: `Low resources profile is active. Click to open performance settings.`,
+      },
+      hybridGpu: {
+        title: `Hybrid graphics laptops`,
+        description: `Use Windows to choose the launcher GPU`,
+        openSettings: `Open settings`,
+        label: `Windows graphics settings`,
+      },
+      pending: {
+        restartLabel: `Restart to apply`,
+        restartingLabel: `Restarting…`,
+        tooltip: `Restart to apply your performance settings.`,
+      },
+      flags: {
+        prewarmStore: {
+          label: `Preload Store`,
+          tooltip: `Load the store in the background after sign-in so it opens instantly. Turn off to save memory.`,
+        },
+        disableGpu: {
+          label: `Disable GPU acceleration`,
+          tooltip: `Force CPU rendering. Cuts VRAM at the cost of CPU.`,
+        },
+        inProcessGpu: {
+          label: `Run GPU in process`,
+          tooltip: `Collapse the GPU process into the renderer. Fewer processes, lower baseline RAM.`,
+        },
+        aggressiveDomstorageFlushing: {
+          label: `Flush local storage aggressively`,
+          tooltip: `Persist DOM storage on every write. Slightly higher disk activity.`,
+        },
+        lowEndDeviceMode: {
+          label: `Low-end device mode`,
+          tooltip: `Tell Chromium this is a low-resource device. Reduces internal caches and prefetch.`,
+        },
+        killAudioServiceOop: {
+          label: `Disable out-of-process audio`,
+          tooltip: `Run audio in the main process. One fewer renderer at the cost of audio isolation.`,
+        },
+        killTranslate: {
+          label: `Disable page translation`,
+          tooltip: `Disable Chromium's built-in translate component.`,
+        },
+        killMediaRouter: {
+          label: `Disable media router`,
+          tooltip: `Disable Cast / media routing components.`,
+        },
+        killOptimizationHints: {
+          label: `Disable optimization hints`,
+          tooltip: `Disable Chromium's prefetch / loading hints.`,
+        },
+        killOptimizationGuide: {
+          label: `Disable optimization guide`,
+          tooltip: `Disable Chromium's optimization guide service.`,
+        },
+        killInterestCohort: {
+          label: `Disable interest cohort`,
+          tooltip: `Disable FLoC / Topics API.`,
+        },
+        killPrivacySandboxAds: {
+          label: `Disable Privacy Sandbox ads APIs`,
+          tooltip: `Disable Chromium's Privacy Sandbox advertising components.`,
+        },
+        disableBackgroundNetworking: {
+          label: `Disable background networking`,
+          tooltip: `Block Chromium's background HTTP traffic.`,
+          description: `Background updates won't run`,
+        },
+        disableComponentUpdate: {
+          label: `Disable Chromium component updates`,
+          tooltip: `Skip background updates of Chromium components.`,
+        },
+        disableDomainReliability: {
+          label: `Disable domain reliability monitoring`,
+          tooltip: `Skip Chromium's per-domain error reporting.`,
+        },
+        aggressiveCacheDiscard: {
+          label: `Discard caches aggressively`,
+          tooltip: `Drop renderer caches under memory pressure.`,
+          description: `Lowers RAM at the cost of CPU and disk: pages re-fetch and re-decode assets when memory is reclaimed.`,
+        },
+        jitless: {
+          label: `Run V8 without JIT`,
+          tooltip: `Disable just-in-time compilation in V8.`,
+          description: `Uses less memory but may reduce performance`,
+        },
+        capV8Heap128Mb: {
+          label: `Limit V8 heap to 128 MB`,
+          tooltip: `Limit each renderer's V8 heap.`,
+          description: `Complex pages may run out of memory`,
+        },
+        tightenDiskCache: {
+          label: `Tighten HTTP disk cache`,
+          tooltip: `Shrink Chromium's on-disk HTTP cache.`,
+        },
+        tightenMediaCache: {
+          label: `Tighten media cache`,
+          tooltip: `Shrink Chromium's on-disk media cache.`,
+        },
+      },
+      unloadAfter: {
+        label: `Unload Store and Fab after`,
+        options: {
+          never: `Never`,
+          thirtySeconds: `30 seconds`,
+          fiveMinutes: `5 minutes`,
+          immediate: `Immediately`,
+        },
+      },
+      preloadStore: { label: `Preload the Store` },
+      destroyBackgroundedTabs: {
+        label: `Close background tabs`,
+        description: `Close Store tab after you leave it`,
+      },
+    },
+    releaseChannel: {
+      heading: `Release channel`,
+      helperIntro: `Pick which release track you follow.`,
+      channelLines: {
+        stable: `Stable: Production releases`,
+        stage: `Staging: Pre-release builds`,
+        canary: `Canary: Latest features, may be unstable`,
+        manual: `Manual: Stay on the current build until you switch channels or patch manually`,
+      },
+      options: { stable: `Stable`, stage: `Staging`, canary: `Canary`, manual: `Manual` },
+      updating: `Updating...`,
+    },
+    sections: {
+      about: `About`,
+      developerDebug: `Debug and diagnostics`,
+      developerEnvironment: `Environment and self-updates`,
+      developerExperimental: `Experimental features`,
+      developerBuildDetails: `Build details`,
+      developerGameUpdates: `Game updates`,
+      downloads: `Downloads`,
+      languageAndStartup: `Language and startup`,
+      library: `Library`,
+      navigation: `Navigation`,
+      notificationsAndWindow: `Notifications and window`,
+      performance: `Performance`,
+      developerBuild: `Build details`,
+    },
+    title: `Settings`,
+    nav: {
+      general: `General`,
+      navigation: `Navigation`,
+      notifications: `Notifications`,
+      library: `Library`,
+      downloads: `Downloads`,
+      system: `System`,
+      about: `About`,
+      debug: `Debug`,
+    },
+    search: { placeholder: `Search`, label: `Search settings`, noResults: `No results found` },
+    system: {
+      rendering: `Rendering`,
+      cpuRendering: `Use CPU rendering`,
+      cpuRenderingDescription: `Renders the launcher on your processor instead of your graphics card. Try this if pages in the launcher show up blank, black or garbled. Takes effect after a restart.`,
+      cpuRenderingDescriptionOverridden: `Renders the launcher on your processor instead of your graphics card. This setting is not in effect: a launch option or your system's graphics setup is choosing how the launcher renders.`,
+      restartNow: `Restart now`,
+      restarting: `Restarting…`,
+    },
+    info: { moreInfo: `More information` },
+  },
+  De = {
+    gameInvites: {
+      toastMessage: `Game invite from {{name}}`,
+      accept: `Accept`,
+      decline: `Decline`,
+    },
+    micPermissionPreAlert: {
+      title: `Allow microphone access`,
+      body: `To talk in party voice chat, Epic Games Launcher needs access to your microphone. Select {{ok}}, then allow access when your system asks.`,
+    },
+    panel: {
+      keyboardEntry: `Social panel`,
+      keyboardEntryEnd: `End of social panel`,
+      loading: `Loading social panel`,
+      loadError: {
+        title: `Couldn't load the social panel`,
+        message: `Check your connection and try again.`,
+        retry: `Try again`,
+      },
+    },
+  },
+  Oe = {
+    achievements_19847: `trophies, trophy, achievments, acheivements`,
+    action_1216: `actions, aciton, actoin, hackandslash`,
+    actionadventure_1336: `adventureaction, actionadventures`,
+    adventure_1117: `adventures, advanture, adveture, adventrue`,
+    alexagamecontrol_27343: `voicecontrolled`,
+    cardgame_1181: `cards, deckbuilders, deckbuilding, ccg, tcg, solitaire, poker`,
+    casual_1296: `casaul, casul`,
+    citybuilder_1146: `city builders, city building, town builder`,
+    comedy_1116: `funny, humorous, humour, hilarious, comedic, parody`,
+    competitive_1299: `pvp, competetive`,
+    controllersupport_9549: `joypads, controler, contoller`,
+    coop_1264: `cooperative, cooperation, coopertive`,
+    dungeoncrawler_1265: `dungeons, dungen, crawlers`,
+    exploration_1381: `explorer, exploring, explorers`,
+    fantasy_1287: `fantacy, fantasies, fantsy, fanatsy`,
+    fighting_1344: `fighters, fgc`,
+    firstperson_1294: `fpp, 1stperson`,
+    horror_1218: `scary, spooky, creepy, horor, horrer, horrors, slasher`,
+    indie_1263: `indies, independent`,
+    localmultiplayer_1183: `couch, sofa, splitscreen`,
+    mmo_22775: `mmos, mmorpg`,
+    moba_1275: `mobas`,
+    multiplayer_1203: `2players, mp, mutliplayer, mulitplayer, multiplyer, multiplayers`,
+    music_1129: `musical, muisc, msuic, musicals, karaoke, dj`,
+    narration_1395: `narrative, narative, choicesmatter, visual novels, vn`,
+    onlinemultiplayer_29088: `onlineplay, netplay`,
+    openworld_1307: `openwolrd, openwrld`,
+    party_1110: `parties, minigames, social deduction`,
+    platformer_1151: `platforming, platformers, platfomer, platformr`,
+    puzzle_1298: `puzzles, puzzler, puzzel, brainteasers, puzle, riddles, match 3, hiddenobject, jigsaw, sudoku`,
+    racing_1212: `races, racers, raceing, drifting, karts, rally, motorsports`,
+    retro_1198: `oldschool, 8bit, 16bit`,
+    rhythm_1158: `rythm, rhytm, rhythmic, rythym`,
+    roguelite_1083: `roguelikes, roguelites, rougelikes, rougelites, roguevania`,
+    rpg_1367: `roleplaying, rpgs, jrpg, arpg, crpg, wrpg`,
+    rts_1120: `realtimestrategy`,
+    shooter_1210: `shooters, shooting, fps, tps, shmup, shootemup`,
+    simulation_1393: `simulator, simulations, simulators, similation, simulater, simualtion, tycoon`,
+    singleplayer_1370: `solo, soloplayer, 1player, 1p`,
+    space_1121: `spaceships, spacecraft`,
+    sports_1283: `sporting, sprots`,
+    stealth_1084: `sneaking, sneaky, stealthy, espionage`,
+    strategy_1115: `strategic, strategies, stratergy, stratagy, 4x`,
+    survival_1080: `survive, survial, surival`,
+    towerdefense_1170: `td, tower defence`,
+    trivia_1318: `quizzes, quizes, triva`,
+    turnbased_1386: `turns, turn by turn`,
+    turnbasedstrategy_1088: `tbs, turnbasedstrategies, srpg`,
+    vr_1179: `virtualreality, pcvr`,
+  },
+  ke = {
+    back: `Back to tools`,
+    heading: {
+      media: `Media`,
+      overview: `Overview`,
+      whatsNew: `What's new`,
+      details: `Details`,
+      documentation: `Documentation`,
+      resources: `Resources`,
+      social: `Follow`,
+      systemRequirements: `System requirements`,
+    },
+    link: {
+      announcement: `Announcement`,
+      community: `Community`,
+      documentation: `Documentation`,
+      fullReleaseNotes: `Full release notes`,
+      seeAllDocumentation: `View all documentation`,
+      docNewUsers: `Unreal Engine for New Users`,
+      docBasics: `Understanding the Basics`,
+      docContent: `Working with Content`,
+      docCpp: `Programming with C++`,
+      docPipeline: `Setting Up Your Production Pipeline`,
+    },
+    details: {
+      developer: `Developer`,
+      platform: `Platform`,
+      releaseDate: `Release date`,
+      version: `Version`,
+      installSize: `Install size`,
+      modulesInstalled: `Modules installed`,
+      modulesInstalledValue: `{{installed}} of {{total}}`,
+      modulesManageAria: `Manage modules, {{value}} installed`,
+      pluginsInstalled: `Plugins installed`,
+      pluginsInstalledValue: `{{installed}} of {{total}}`,
+      pluginsManageAria: `Manage plugins, {{value}} installed`,
+      downloadSize: `Download size`,
+      requiredSpace: `Required space`,
+      moreInfo: `More info`,
+      productWebsite: `Product website`,
+    },
+    state: {
+      updateAvailable: `Update available`,
+      updateInProgress: `Update in progress`,
+      installing: `Installing…`,
+      notCompatible: `Not compatible with this platform`,
+    },
+    versionPicker: {
+      label: `Choose version`,
+      latest: `Latest stable`,
+      preview: `Preview`,
+      unstable: `Unstable`,
+      internal: `Internal`,
+      aria: `Choose a version of {{name}}`,
+      groupUe5: `Unreal Engine 5`,
+      groupUe4: `Unreal Engine 4`,
+      groupOther: `Other builds`,
+    },
+    overview: {
+      ue59: `Unreal Engine 5.9 Preview comes with significant improvements to Python scripting and the Unreal MCP, as well as improvements to AI-assisted workflows and machine learning.`,
+      ue59Canvas: `This release introduces a new experimental feature called Unreal Canvas that provides a way to combine your development and iterative processes with agentic workflows and tools.`,
+      ue59More: `UE 5.9 also includes improvements in animation, rendering, world building, gameplay and much more.`,
+      ue58: `The release of Unreal Engine 5.8 brings further improvements to the UE5 toolset. This release delivers improvements in a wide variety of areas, including Rendering, Character and Animation, Worldbuilding, PCG, and more.`,
+      ue57: `The release of Unreal Engine 5.7 brings further improvements to the UE5 toolset. This release delivers improvements in a wide variety of areas, including Rendering, Character and Animation, Worldbuilding, PCG, and more.`,
+      ue56: `The release of Unreal Engine 5.6 continues to improve the UE5 toolset. This release delivers improvements in a wide variety of areas, including Rendering, World Building, Animation, MetaHuman, PCG, and more.`,
+      ue55: `The release of Unreal Engine 5.5 continues to improve the UE5 toolset. This release delivers improvements in a wide variety of areas, including Animation, Rendering, Virtual Production, Motion Design, and more.`,
+      ue54: `Unreal Engine 5.4 brings further improvement to the core UE5 toolset. This release delivers improvements in a wide variety of areas, including Rendering, Worldbuilding, Procedural Content Generation (PCG), Animation and Modeling tools, Virtual Production, Simulation, and more.`,
+      ue53: `Unreal Engine 5.3 brings further improvement to the core UE5 toolset. This release delivers improvements in a wide variety of areas, including Rendering, Worldbuilding, Procedural Content Generation (PCG), Animation and Modeling tools, Virtual Production, Simulation, and more.`,
+      ue52: `Unreal Engine 5.2 continues to build on the framework and features of 5.0 and 5.1, bringing even more new tools to users. The 5.2 release delivers further updates and improvements to facilitate the creation of next-generation, real-time 3D content and experiences. We continue to focus on making our feature set robust, workflow-friendly, and versatile, while keeping the needs of different sectors in mind.`,
+      ue51: `Unreal Engine 5.0 was a groundbreaking release, bringing a whole slate of new tools to users. 5.1 is building upon the framework of 5.0, delivering updates and improvements to facilitate the creation of next-generation, real-time 3D content and experiences even further. Our focus was on making our feature set robust, workflow-friendly, and versatile, with the needs of different sectors in mind.`,
+      ue50: `Unreal Engine 5.0 enables game developers and creators across industries to realize next-generation real-time 3D content and experiences with greater freedom, fidelity, and flexibility than ever before.`,
+      ue427: `Unreal Engine 4.27 brings features and updates for all creators offering a production ready feature set for Virtual Production and newly added functionality for AEC and manufacturing users which continues to put Unreal Engine at the forefront of technology. Unreal Engine 4.27 provides the right tools and workflows to get the job done.`,
+      ue427Features: `GPU Lightmass provides high-speed baking for same day lighting and layout changes and Multi-GPU support enables wider camera and simultaneous dual camera shooting scenarios for In Camera VFX. Production ready pixel-streaming gives our users greater creative freedom and more choice over how to deploy Unreal Engine. RAD Game Tools has joined Epic Games, and the Oodle Compression Suite and Bink Video are now included for all Unreal Engine developers.`,
+      twinmotionDocs: `Twinmotion is a real-time visualization tool powered by Unreal Engine that anyone—from architects, urban planners, and landscaping professionals, to designers working on consumer products, transportation, or even fashion, and beyond—can use to quickly and easily produce high-quality images, panoramas, standard or 360° VR videos, and interactive presentations from design data.`,
+      realityscan22: `RealityScan 2.2 brings long-awaited support for AMD GPUs.`,
+      realityscan211: `The new RealityScan 2.1.1 version brings you updates to COLMAP import and export, updates to the XMP and image list exporters, along with several bug fixes.`,
+      realityscan21: `The new RealityScan 2.1 version brings you automation improvements and interesting updates to the LiDAR import and workflow.`,
+      realityscanMobile: `Its companion app, <storeLink>RealityScan Mobile</storeLink>, puts the power of RealityScan in your pocket.`,
+      metahuman: `MetaHuman is a complete framework that gives any creator the power to create, animate and use fully rigged, photorealistic digital humans in a variety of projects powered by Unreal Engine 5.`,
+    },
+    whatsNew: { playAria: `Play the {{release}} video`, tag: { news: `News`, release: `Release` } },
+    article: {
+      title: { whatsNew: `What's new in {{release}}`, fullReleaseNotes: `Full release notes` },
+      desc: {
+        fullReleaseNotes: `Just some of what's new in {{release}}. View the release notes for the full list.`,
+        realityscan22: `RealityScan 2.2 is now ready for download, bringing one of the most-requested features—AMD GPU support—to creators across industries.`,
+      },
+    },
+    resource: {
+      title: {
+        tutorials: `Tutorials`,
+        documentation: `Documentation`,
+        samples: `Sample projects`,
+        snippets: `Snippets`,
+        roadmap: `Roadmap`,
+        forums: `Forums`,
+        plugins: `Plugins`,
+        onlineLearning: `Online learning`,
+      },
+      desc: {
+        tutorials: `The latest tutorials and courses from our experts.`,
+        documentation: `Complete resources for learning Unreal Engine.`,
+        samples: `Explore Unreal Engine through example content.`,
+        snippets: `Chunks of code or script you can use in your project.`,
+        roadmap: `For a glimpse of what features and updates are coming to Unreal Engine.`,
+        community: `Ask questions and share what you're building with other developers.`,
+        onlineLearning: `Guided courses and tutorials for getting started.`,
+        plugins: `Download plugins that connect your other tools to this one.`,
+        datasets: `Example projects and datasets to explore and learn from.`,
+      },
+    },
+    module: {
+      summary: {
+        blurb: `Modules add target platforms, sample content and engine source to this version.`,
+        installedLabel: `Modules installed`,
+        availableLabel: `Modules available`,
+        installedCount: `{{installed}} of {{total}}`,
+        installedUnknown: `Not recorded`,
+        availableCount: `{{total}}`,
+        onDiskLabel: `Size on disk`,
+        requiredLabel: `Required space`,
+        manage: `Manage modules`,
+        configure: `Configure modules`,
+        unavailable: `Module details aren't available for this install, so they can't be changed here.`,
+      },
+    },
+    plugin: {
+      remove: {
+        title: `Remove {{plugin}}?`,
+        body: `This deletes {{plugin}} from this engine version. You can install it again later, which downloads it from scratch.`,
+        bodyMarketplace: `This deletes {{plugin}} from this engine version. To get it back, install it again from Fab.`,
+        cancel: `Cancel`,
+        confirm: `Remove`,
+      },
+      toast: {
+        installFailed: `Couldn't install {{plugin}}. Try again.`,
+        removeFailed: `Couldn't remove {{plugin}}. Try again.`,
+        removeBlockedEditorRunning: `Close {{engine}} before removing {{plugin}}.`,
+      },
+    },
+    social: { followAria: `Follow {{subject}} on {{network}}` },
+    sysReq: {
+      label: {
+        os: `OS`,
+        compiler: `Compiler`,
+        processor: `Processor`,
+        memory: `Memory`,
+        vram: `Graphics memory`,
+        graphics: `Graphics`,
+        graphicsDriver: `Graphics driver`,
+        cudaCapability: `CUDA compute capability`,
+        storage: `Storage`,
+      },
+      tier: { minimum: `Minimum`, recommended: `Recommended`, highEnd: `High-end` },
+      note: {
+        ueVsNintendo: `Visual Studio 2022 is required for Nintendo development, and for AGDE below v26.1.102.`,
+        ueXcode264: `Xcode 26.4 is not compatible with this version.`,
+        ueGlibc: `Requires glibc 2.28 or newer. If the editor or an installed game is very slow to start, check that glibc is 2.35 or newer, because earlier versions have a slow implementation of dlopen.`,
+        ueAppleSilicon: `Apple silicon support is preliminary in 5.0, and experimental for the editor in 5.1. Some SDKs do not yet include ARM64 slices.`,
+        ueLumenSoftwarePc: `Lumen with software ray tracing needs a video card that supports DirectX 11 with Shader Model 5.`,
+        ueLumenSoftwareMac: `Lumen with software ray tracing needs a Mac with an Intel or AMD GPU, or Apple silicon M1 or newer.`,
+        ueLumenHardwarePc: `Lumen with hardware ray tracing needs Shader Model 6 enabled, and an NVIDIA RTX 20-series, AMD RX 6000 series, or Intel Arc A-series card, or newer.`,
+        ueLumenHardwareMac: `Lumen with hardware ray tracing is not currently supported on macOS.`,
+        ueNanitePc: `Nanite needs DirectX 12 with Shader Model 6.6 atomics, or Vulkan with VK_KHR_shader_atomic_int64, and the latest graphics drivers.`,
+        ueNaniteMac: `Nanite needs Apple M2 or newer, and is in beta on macOS.`,
+        ueVirtualShadowMapsPc: `Virtual Shadow Maps have the same requirements as Nanite: DirectX 12 with Shader Model 6.6 atomics, or Vulkan with VK_KHR_shader_atomic_int64.`,
+        ueVirtualShadowMapsMac: `Virtual Shadow Maps need Apple silicon M2 or newer, and are in beta on macOS.`,
+        ueMegaLightsPc: `MegaLights has the same requirements as Lumen with hardware ray tracing: Shader Model 6, and an NVIDIA RTX 20-series, AMD RX 6000 series, or Intel Arc A-series card, or newer.`,
+        ueMegaLightsMac: `MegaLights is not currently supported on macOS.`,
+        twinmotionProjectSize: `The minimum tier suits projects under 1 GB of geometry and data. Larger projects, such as big buildings, cities, or landscapes, need the high-end tier.`,
+        twinmotionPathTracingVram: `A minimum of 8 GB of VRAM is recommended to use the path tracer.`,
+        twinmotionDirectXRuntime: `DirectX End-User Runtimes (June 2010) is required.`,
+        twinmotionIntelArc: `Intel Arc graphics cards are not officially supported.`,
+        twinmotionStudioDriver: `On an NVIDIA RTX 5090, use the Studio Driver rather than the Game Ready Driver.`,
+        twinmotionSsd: `An SSD or a hard drive both work, even for very large projects, but projects stored on an SSD load and save faster.`,
+        twinmotionLegacyWindows: `Windows 7 and 8.1 (64-bit) can run Twinmotion, but they are not officially supported now that Microsoft has ended support for them.`,
+        twinmotionMacXcode: `From Twinmotion 2026.1 onwards, Apple requires Xcode to be installed.`,
+        twinmotionMacNoPathTracer: `The path tracer is not supported on macOS.`,
+        twinmotionMacNoVr: `VR mode is not supported on macOS, because of hardware and driver limitations on Macs.`,
+        twinmotionMacLumen: `On macOS, Lumen supports software ray tracing only, which can affect how a scene looks.`,
+        twinmotionMacLegacyOs: `Versions of macOS older than 14.6.1 can run Twinmotion, but they are not officially supported.`,
+        realityscanLinuxCli: `RealityScan runs primarily on Windows. The Linux build is recommended for command-line workflows only.`,
+        realityscanNoGpu: `Without a compatible NVIDIA card, RealityScan still runs and can register images, but cannot create models or textures.`,
+        realityscanSse42: `The processor must support SSE4.2 or newer.`,
+        realityscanWindowsN: `Windows N editions need the Media Feature Pack. Windows Server editions need the Media Foundation feature enabled.`,
+        realityscanOutOfCore: `Most processing is out of core, so memory is not a limiting factor. 16 GB handles thousands of high-resolution images.`,
+      },
+    },
+  },
+  Ae = {
+    develop: {
+      navAria: `Develop sections`,
+      tabs: { engines: `Tools`, projects: `Projects`, fab: `Fab`, news: `News`, learn: `Learn` },
+    },
+    chrome: {
+      forums: `Forums`,
+      documentation: `Documentation`,
+      tutorials: `Tutorials`,
+      roadmap: `Roadmap`,
+    },
+    status: {
+      installed: `Installed`,
+      update: `Update available`,
+      installing: `Installing`,
+      resume: `Interrupted`,
+      needsRepair: `Needs repair`,
+      failed: `Didn't finish`,
+      notInstalled: `Not installed`,
+    },
+    type: { engine: `Engine`, uefn: `UEFN`, tool: `Creator tool`, service: `Service` },
+    table: { notEnoughRoom: `Not enough room` },
+    autoUpdate: {
+      title: `Automatic updates`,
+      description: `Download updates for this version automatically when they're available`,
+      saveFailed: `Couldn't save the automatic updates setting. Try again.`,
+    },
+    card: {
+      installedSeparately: `Installed separately`,
+      installedSeparatelyHint: `The launcher didn't install this build, so it can't update, repair, or uninstall it`,
+      changelist: `CL-{{changelist}}`,
+      forgetLocal: `Remove from list`,
+      forgetLocalHint: `Your files stay where they are`,
+      forgetLocalDone: `{{name}} removed from list`,
+      forgetLocalFailed: `Couldn't remove that engine from the list. Try again.`,
+      showLocalDetails: `Show details`,
+      manage: `Manage modules`,
+      manageModulesAndPlugins: `Manage modules and plugins`,
+      installOtherVersions: `Install other versions`,
+      turnOnAutoUpdate: `Turn on automatic updates`,
+      turnOffAutoUpdate: `Turn off automatic updates`,
+      launch: `Launch`,
+      launching: `Launching…`,
+      running: `Running`,
+      notBuilt: `Editor not built`,
+      notBuiltHint: `Compile the editor to launch this build`,
+      folderMissing: `Folder not found`,
+      folderMissingHint: `Move the folder back, or remove this build from the list`,
+      localEngineName: `Unreal Engine {{version}}`,
+      internalBuildName: `Unreal Engine {{version}} {{name}}`,
+      update: `Update`,
+      get: `Get`,
+      getWithFortnite: `Get with Fortnite`,
+      open: `Open`,
+      install: `Install`,
+      configureInstallAria: `Configure install for {{name}}`,
+      moreInfo: `More info`,
+      openInBrowser: `Open in browser`,
+      getApp: `Get app`,
+      pause: `Pause`,
+      verify: `Verify and repair`,
+      uninstall: `Uninstall`,
+      cancel: `Cancel`,
+      resume: `Resume`,
+      retry: `Retry`,
+      repair: `Repair`,
+      optionsAria: `More options for {{name}}`,
+      upToDate: `Up to date · {{size}}`,
+      updateAvailable: `Update available · +{{size}}`,
+      updateAvailablePlain: `Update available`,
+      parentUpdateAvailable: `{{name}} update available`,
+      updateParent: `Update {{name}}`,
+      nameWithUpdate: `{{name}} - {{update}}`,
+      percentComplete: `{{percent}}% complete`,
+      installed: `Installed · {{type}}`,
+      installedSize: `Installed · {{size}}`,
+      interrupted: `Interrupted`,
+      missingFiles: `Missing files`,
+      notInstalled: `Not installed · {{type}}`,
+      notInstalledPlain: `Not installed`,
+      allVersions: `All versions`,
+      openInstallLocation: `Open install location`,
+      openInstallLocationNotFound: `Couldn't find the install folder. It may have been moved or deleted.`,
+      openInstallLocationFailed: `Couldn't open the install folder. Try again later.`,
+      goToProductPage: `Go to product page`,
+      setCurrent: `Set as current version`,
+      showSourceOnGitHub: `Show source on GitHub`,
+    },
+    stores: {
+      title: `Get {{name}}`,
+      subtitle: `Choose a store to get the {{name}} app.`,
+      download: `Download {{name}} on {{store}}`,
+      appleCredit: `Apple, the Apple logo, and App Store are trademarks of Apple Inc., registered in the U.S. and other countries.`,
+    },
+    install: {
+      autoLaunchLabel: `Launch when the install finishes`,
+      autoUpdateLabel: `Automatically download updates when available`,
+      goToStorePage: `Go to store page`,
+      manageTabsAria: `Modules and plugins for {{title}}`,
+      manageTitle: `{{title}} modules and plugins`,
+      modulesHint: `Choose what modules to install with this version. You can install or remove modules later.`,
+      modulesNoMatch: `No modules match “{{query}}”.`,
+      modulesSearchLabel: `Search modules`,
+      modulesSelected: `{{selected}} of {{total}} selected`,
+      moreInfo: `More info about this version`,
+      prepareFailed: `Couldn't prepare this install. Please try again.`,
+      productNotAvailable: `This product isn't available for your account.`,
+      summaryHeading: `Included with this version`,
+      summaryNoPlugins: `None included`,
+      summarySelectModules: `Select modules`,
+      summarySelectPlugins: `Select plugins`,
+      summarySelectedWithSize: `{{selected}} of {{total}} selected · {{size}}`,
+      summaryViewPlugins: `View plugins`,
+      tabModules: `Modules`,
+      tabPlugins: `Plugins`,
+      tabSettings: `Settings`,
+      tabsAria: `Install options for {{title}}`,
+      versionLabel: `Version`,
+      whatsNewLink: `Check what's new and release notes`,
+    },
+    localDetails: {
+      path: `Path`,
+      buildVersion: `Build version`,
+      branch: `Branch`,
+      size: `Size`,
+      added: `Added`,
+      addedByYou: `By you`,
+      addedFound: `Found automatically`,
+      buildType: `Build type`,
+      buildTypeSource: `Source build`,
+      buildTypeBinary: `Binary build`,
+    },
+    engines: {
+      title: `Tools`,
+      footprint: `{{size}}`,
+      sectionInstalled: `Installed tools`,
+      rescanLocal: `Find engines on this device`,
+      rescanFound_one: `Found {{count}} new engine`,
+      rescanFound_other: `Found {{count}} new engines`,
+      rescanNone: `No new engines found`,
+      rescanFailed: `Couldn't find engines. Try again.`,
+      linux: {
+        cta: `Get for Linux`,
+        ctaAria: `Get {{name}} for Linux`,
+        title: `Unreal Engine on Linux`,
+        intro: `The launcher doesn't install Unreal Engine on Linux, but it can open an engine you set up yourself and your projects with it.`,
+        quickstartHeading: `Download a Linux build`,
+        quickstartBody: `Epic's Linux quickstart explains how to download Unreal Engine for Linux and get it running.`,
+        openQuickstart: `Linux quickstart`,
+        sourceHeading: `Build from source`,
+        sourceBody: `The source code is on GitHub. You can see the repository once your Epic Games account is linked to GitHub.`,
+        openSource: `Unreal Engine on GitHub`,
+        linkAccount: `Link your account to GitHub`,
+        localHeading: `Already have it?`,
+        localBody: `The launcher finds an engine once its editor has run. You can also look for engines now or add an engine's folder yourself.`,
+      },
+      addLocal: `Add an engine folder…`,
+      addLocalDone: `{{name}} added`,
+      addLocalNotEngine: `That folder isn't an Unreal Engine build. Choose the folder that contains Engine.`,
+      addLocalDuplicate: `That engine is already in your list`,
+      addLocalFailed: `Couldn't add that engine. Try again.`,
+      moreActionsAria: `More tool actions`,
+      sectionTools: `More tools`,
+      sectionServices: `Services`,
+      sectionToolsAndServices: `More tools and services`,
+      getStarted: {
+        uefnDescription: `Every day, millions of players come to Fortnite to access an ever-growing library of games from indie developers and professional studios, spanning action, survival, social roleplay, horror, and more. Start building yours today!`,
+        ueDescription: `From design visualizations and cinematic experiences to high-quality games across PC, console, mobile, VR, and AR, Unreal Engine gives you everything you need to start, ship, grow, and stand out from the crowd.`,
+        getUefn: `Get Unreal Editor for Fortnite`,
+        installUefn: `Install Unreal Editor for Fortnite`,
+        learnUefn: `Learn about UEFN`,
+        installUe: `Install Unreal Engine`,
+        learnUe: `Learn about UE`,
+      },
+      eula: {
+        title: `End user license agreement`,
+        intro: `To install {{title}}, review and accept its end user license agreement.`,
+        placeholder: `By continuing, you accept the end user license agreement for this product.`,
+        accept: `Accept and install`,
+        refuse: `Refuse`,
+        accepting: `Preparing install…`,
+      },
+      uninstallGuard: {
+        title: `Uninstall Unreal Engine {{version}}?`,
+        bodyPlain: `This removes Unreal Engine {{version}} from your machine. You can reinstall it anytime.`,
+        body_one: `{{count}} local project depends on Unreal Engine {{version}}. Uninstalling means it can't be opened until you reinstall.`,
+        body_other: `{{count}} local projects depend on Unreal Engine {{version}}. Uninstalling means they can't be opened until you reinstall.`,
+        cancel: `Cancel`,
+        confirm: `Uninstall`,
+      },
+      search: `Search tools`,
+      searchClearAria: `Clear search`,
+      table: {
+        name: `Name`,
+        changelist: `Changelist`,
+        description: `Description`,
+        status: `Status`,
+        size: `Size`,
+        usedInProjects: `Used in projects`,
+        category: `Category`,
+        actionsAria: `Actions`,
+        columnsMenuAria: `Choose columns`,
+      },
+      filterAndSort: `Filter and sort`,
+      toggleFilterAndSortAria: `Toggle filter and sort`,
+      controlValueAria: `{{control}}: {{value}}`,
+      sort: {
+        recent: `Recently launched`,
+        nameAsc: `Name A-Z`,
+        versionNewest: `Version (newest)`,
+        versionOldest: `Version (oldest)`,
+        size: `Install size`,
+        nameDesc: `Name Z-A`,
+        sizeSmallest: `Install size (smallest)`,
+        changelistNewest: `Changelist (newest)`,
+        changelistOldest: `Changelist (oldest)`,
+        usageMost: `Most used in projects`,
+        usageLeast: `Least used in projects`,
+      },
+      categories: {
+        dropdownAria: `Category`,
+        all: `All tools`,
+        gameDevelopment: `Game development`,
+        contentCreation: `Content creation`,
+        onlineServices: `Online services`,
+        publishing: `Publishing`,
+        addedFromDisk: `Installed separately`,
+      },
+      filters: {
+        label: `Filters`,
+        toggleAria: `Toggle filters`,
+        panelAria: `Engine filters`,
+        clear: `Clear`,
+        closeAria: `Close`,
+        groupStatus: `Status`,
+        groupVersion: `Version`,
+      },
+      empty: `No tools match your filters.`,
+    },
+    tools: {
+      tagline: {
+        twinmotion: `Fast, easy real-time 3D visualization`,
+        realityscan: `A leading solution for advanced photogrammetry`,
+        uefnBuild: `Everything you need to build your next game in Fortnite`,
+      },
+      fallbackTitle: `Epic tool`,
+    },
+    news: {
+      title: `News`,
+      featuredLabel: `Featured`,
+      readMore: `Read more`,
+      empty: `No stories match your filters.`,
+      categories: {
+        all: `All`,
+        news: `News`,
+        events: `Events`,
+        community: `Community`,
+        spotlights: `Spotlights`,
+        techBlogs: `Tech blogs`,
+        interviews: `Interviews`,
+        learning: `Learning`,
+      },
+      useTags: {
+        architecture: `Architecture`,
+        automotiveTransportation: `Automotive and transportation`,
+        animation: `Animation`,
+        broadcastLiveEvents: `Broadcast and live events`,
+        filmTelevision: `Film and television`,
+        games: `Games`,
+        simulation: `Simulation`,
+        moreUses: `More uses`,
+      },
+      categorySelect: { label: `Category` },
+      tagSelect: {
+        label: `Filter by tag`,
+        searchPlaceholder: `Search tags`,
+        empty: `No tags found`,
+      },
+      pagination: { prevAria: `Previous page`, nextAria: `Next page`, pageAria: `Page {{page}}` },
+      tags: {
+        news: `News`,
+        event: `Event`,
+        community: `Community`,
+        spotlight: `Spotlight`,
+        techBlog: `Tech Blog`,
+        interview: `Interview`,
+        learning: `Learning`,
+      },
+    },
+    learn: {
+      title: `Learn`,
+      samples: {
+        eyebrow: `The perfect starting point for every developer`,
+        heading: `Find sample projects from Epic Games`,
+        description: `Explore sample games, showcases, and educator resources from Epic Games. Learn from them, reference them, or kickstart your own project.`,
+        action: `Find samples on Fab`,
+      },
+      externalAria: `{{name}} (opens in your browser)`,
+    },
+    projects: {
+      title: `Projects`,
+      allTitle: `All projects`,
+      search: `Search projects`,
+      searchClearAria: `Clear search`,
+      count_one: `{{count}} project`,
+      count_other: `{{count}} projects`,
+      footprint_one: `{{count}} project · {{size}}`,
+      footprint_other: `{{count}} projects · {{size}}`,
+      emptyState: {
+        title: `No projects yet`,
+        message: `Start something new, or show the launcher where your projects live.`,
+        createTitle: `Create a project`,
+        createDescription: `Start a new project in {{engine}}.`,
+        createInstallDescription: `Install Unreal Engine to start your first project.`,
+        createPendingDescription: `Start a new project in Unreal Engine.`,
+        createAction: `Create project`,
+        islandTitle: `Create an island`,
+        islandDescription: `Build your own game in Fortnite with Unreal Editor for Fortnite.`,
+        islandInstallDescription: `Install Unreal Editor for Fortnite to build your first island.`,
+        islandOpen: `Open UEFN`,
+        toolsTitle: `Install a tool to start creating`,
+        toolsDescription: `Get Unreal Engine to make your first project, or Unreal Editor for Fortnite to build Fortnite islands.`,
+        goToTools: `Go to Tools`,
+        addTitle: `Add an existing project`,
+      },
+      loading: `Loading projects…`,
+      version: `UE {{version}}`,
+      versionUnknown: `Unknown version`,
+      lastOpened: `Last opened {{date}}`,
+      opened: `Opened {{relative}}`,
+      opening: `Opening…`,
+      openAria: `Open {{name}}`,
+      pinnedTitle: `Pinned`,
+      creatorPortal: `Manage projects in Fortnite Creator Portal`,
+      pagination: { prevAria: `Previous page`, nextAria: `Next page`, pageAria: `Page {{page}}` },
+      sort: {
+        recent: `Last opened (newest)`,
+        nameAsc: `Name A-Z`,
+        versionNewest: `Version (newest)`,
+        versionOldest: `Version (oldest)`,
+        oldest: `Last opened (oldest)`,
+        nameDesc: `Name Z-A`,
+        sizeLargest: `Size (largest)`,
+        sizeSmallest: `Size (smallest)`,
+        visibilityAsc: `Visibility (listed first)`,
+        visibilityDesc: `Visibility (unpublished first)`,
+        statusAsc: `Status (draft first)`,
+        statusDesc: `Status (up to date first)`,
+      },
+      kind: { ue: `Unreal Engine`, uefn: `Unreal Editor for Fortnite` },
+      uefn: {
+        visibility: { listed: `Listed`, unlisted: `Unlisted`, unpublished: `Unpublished` },
+        latestState: {
+          draft: `Draft`,
+          inReview: `In review`,
+          approved: `Approved (awaiting push)`,
+          failed: `Failed`,
+          upToDate: `Up to date`,
+        },
+        notInstalled: `Install Unreal Editor for Fortnite to open this island.`,
+        incomplete: `Finish installing Unreal Editor for Fortnite to open this island.`,
+        alreadyRunning: `Unreal Editor for Fortnite is already running. Open this island from its project browser, or close the editor and try again.`,
+        busy: `Unreal Editor for Fortnite can't open islands while it or Fortnite is installing, updating or being repaired. Try again when that finishes.`,
+        updateRequired: `Update Unreal Editor for Fortnite to open this island.`,
+      },
+      filters: {
+        groupVisibility: `Visibility`,
+        groupLatestState: `Latest state`,
+        groupEnginesAndTools: `Created with`,
+        groupVersion: `Engine version`,
+      },
+      card: {
+        open: `Open`,
+        openIn: `Open in {{tool}}`,
+        pin: `Pin to top`,
+        unpin: `Unpin from top`,
+        rename: `Rename`,
+        showInFolder: `Show in folder`,
+        clone: `Clone`,
+        showDetails: `Show details`,
+        removeFromList: `Remove from list`,
+        optionsAria: `More options for {{name}}`,
+      },
+      rename: {
+        title: `Rename project`,
+        fieldLabel: `Project name`,
+        hint: `This changes the name shown in the launcher. Files on disk are not renamed.`,
+        cancel: `Cancel`,
+        confirm: `Rename`,
+      },
+      details: {
+        installLocation: `Path`,
+        lastOpened: `Last opened`,
+        kind: `Created with`,
+        visibility: `Visibility`,
+        latestState: `Latest state`,
+        version: `Engine version`,
+        fortniteVersion: `Fortnite version`,
+      },
+      table: {
+        thumbnailAria: `Thumbnail`,
+        name: `Project name`,
+        pinnedAria: `Pinned`,
+        description: `Description`,
+        createdWith: `Created with`,
+        createdWithUe: `Unreal Engine {{version}}`,
+        lastOpened: `Last opened`,
+        size: `Size`,
+        visibility: `Visibility`,
+        status: `Status`,
+        openAria: `Open project`,
+        moreAria: `More options`,
+        columnsMenuAria: `Choose columns`,
+        ariaLabel: `Projects`,
+        statusLabels: {
+          draft: `Draft`,
+          inReview: `In review`,
+          approved: `Approved`,
+          failed: `Failed`,
+          upToDate: `Up to date`,
+        },
+      },
+      launchFailed: `Could not open this project.`,
+      engineNeedsRepair: `Unreal Engine {{version}} is missing files. Repair it from Engines to open this project.`,
+      revealFailed: `Could not open this folder.`,
+      engineUnknown: `This project's Unreal Engine version is unknown. Use Open with… to pick an installed engine.`,
+      engineNotInstalled: `This project needs Unreal Engine {{version}}, which isn't installed.`,
+      notInstalled: `Not installed`,
+      installEngine: `Install UE {{version}}`,
+      installEngineAria: `Install Unreal Engine {{version}} for {{name}}`,
+      installingEngine: `Installing…`,
+      openWith: {
+        button: `Open with…`,
+        aria: `Open {{name}} with an installed engine`,
+        title: `Open {{name}} with…`,
+        body: `This project's Unreal Engine version is unknown. Choose an installed engine to open it with this time.`,
+        listLabel: `Installed engines`,
+        engine: `Unreal Engine {{version}}`,
+        custom: `Source or custom build`,
+        installHint: `You can install any other Unreal Engine version from the Tools tab.`,
+        empty: `No Unreal Engine is installed on this computer.`,
+        goToTools: `Go to Tools`,
+        loadFailed: `Couldn't list the engines installed on this computer.`,
+        open: `Open`,
+        cancel: `Cancel`,
+      },
+      add: {
+        button: `Add project`,
+        menuItem: `Add a project folder…`,
+        hint: `Pick a project folder, or a folder that contains your projects.`,
+        added_one: `Added {{count}} project`,
+        added_other: `Added {{count}} projects`,
+        alreadyAdded: `That folder is already in your list`,
+        noProjects: `No Unreal Engine or UEFN projects found in that folder`,
+        failed: `Couldn't add that folder. Try again.`,
+      },
+      folders: {
+        moreActionsAria: `More project actions`,
+        manage: `Manage project folders`,
+        title: `Project folders`,
+        description: `Besides the usual locations, the launcher looks for projects in these folders.`,
+        loading: `Loading folders…`,
+        empty: `No folders added yet.`,
+        remove: `Remove`,
+        removeAria: `Remove {{path}}`,
+        add: `Add folder`,
+        close: `Close`,
+        removeFailed: `Couldn't remove that folder. Try again.`,
+      },
+    },
+    components: {
+      core: `Core components`,
+      "starter-content": `Starter content`,
+      templates: `Templates and feature packs`,
+      "engine-source": `Engine source`,
+      "debug-symbols": `Editor symbols for debugging`,
+      metahuman: `MetaHuman Creator core data`,
+    },
+    platforms: {
+      Windows: `Windows`,
+      Android: `Android`,
+      iOS: `iOS`,
+      Linux: `Linux`,
+      LinuxArm64: `Linux Arm64`,
+      macOS: `macOS`,
+      tvOS: `tvOS`,
+      visionOS: `visionOS`,
+      Win32: `Win32`,
+      WinArm64: `Windows Arm64`,
+    },
+    pdp: {
+      mediaAria: `{{name}} media gallery`,
+      mediaThumbAria: `Show media {{index}}`,
+      modifyComponents: `Modify components`,
+      modifyComponentsApply: `Modify`,
+      channel: { stable: `Stable`, archived: `Archived` },
+      breakWarning: `Removing this may break existing projects`,
+    },
+    description: {
+      unrealEngine: `The world's most open and advanced real-time creation tool`,
+      metahuman: `A complete framework for high-fidelity digital humans`,
+      realityscanMobileOnTheGo: `Your pocket app for photogrammetry on the go`,
+      lore: `Next-generation open source version control`,
+      eos: `An open and modular set of services for game development`,
+      kws: `Tools to help developers manage young audiences at scale`,
+      publishEgs: `Self-service publishing tools for distributing PC games`,
+      epicDeveloperPortalManage: `Everything you need to manage your organization and products`,
+      easyAntiCheat: `The industry-leading anti-cheat service for multiplayer games`,
+    },
+    moduleDescriptions: {
+      __ue_core: `Required components needed for the installation.`,
+      editor_symbols: `Includes symbols to allow debugging C++ projects in the editor.`,
+      engine_source: `Install Engine source .cpp files to make browsing/debugging code easier, cannot be modified and rebuilt.`,
+      metahuman_content: `Core data needed by the MetaHuman Creator plugin.`,
+      platform_Android: `Includes Binaries for Android.`,
+      platform_IOS: `Includes binaries for iOS.`,
+      platform_TVOS: `Includes binaries for tvOS. Requires iOS target platform module.`,
+      platform_VOS: `Includes binaries for visionOS. Requires iOS target platform module.`,
+      platform_WinARM64: `Includes binaries for Windows ARM64.`,
+      starter_content: `Includes high quality assets that can be added to new projects.`,
+      templates: `Install templates and feature packs that can be used as a starting point for new projects.`,
+    },
+    module: {
+      categoryComponent: `Component`,
+      categoryTargetPlatform: `Target platform`,
+      descriptionMissing: `No description for this module yet.`,
+      filterAll: `All`,
+      filterAria: `Filter modules by install state`,
+      filterInstalled: `Installed`,
+      filterNotInstalled: `Not installed`,
+      removeWarning: `May break projects`,
+      requires: `Requires {{modules}}`,
+    },
+    plugin: {
+      categoryIncluded: `Included plugin`,
+      categoryFab: `From Fab`,
+      descriptionFab: `Find assets that work in your project and drag them straight into your scene.`,
+      descriptionQuixelBridge: `Bring Megascans assets into your project without leaving the editor.`,
+      hintInstall: `Choose what plugins to install with this version. You can install or remove plugins later.`,
+      hintManage: `Installing or removing a plugin starts right away, separately from your module changes.`,
+      installedCount: `{{installed}} of {{total}} installed`,
+      getMore: `Get more plugins`,
+      emptyInstall: `No plugins come with this engine version.`,
+      emptyManage: `No plugins are installed in this engine version.`,
+      noMatch: `No plugins match “{{query}}”.`,
+      searchLabel: `Search plugins`,
+      stateInstalled: `Installed`,
+      stateInstalling: `Installing`,
+      stateIncomplete: `Partly installed`,
+      stateNotInstalled: `Not installed`,
+      stateUpdating: `Updating`,
+      updateTooltip: `Update available. Click to update.`,
+      updateAria: `Update {{plugin}}`,
+      remove: `Remove`,
+      removeAria: `Remove {{plugin}}`,
+    },
+  },
+  je = {
+    releaseHeading: `<version>Version {{version}}</version><date>{{date}}</date>`,
+    category: { update: `Update`, fix: `Bug fix` },
+    doNotShowAgain: `Don't show again`,
+    close: `Close`,
+    feedback: { link: `Report a bug, request a feature, or share a thought` },
+    empty: `No release notes to show yet.`,
+    showOnStartup: `Show what's new after updates`,
+    releaseNotes: `Release notes`,
+    versionRail: `Versions`,
+  },
+  Me = /^(.*)_(zero|one|two|few|many|other)$/;
+function Ne(e) {
+  try {
+    return new Intl.PluralRules(e).resolvedOptions().pluralCategories;
+  } catch {
+    return [];
+  }
+}
+function I(e, t) {
+  let n = {},
+    r = new Map();
+  for (let [i, a] of Object.entries(e)) {
+    if (typeof a == `object` && a && !Array.isArray(a)) {
+      n[i] = I(a, t);
+      continue;
+    }
+    n[i] = a;
+    let e = typeof a == `string` ? i.match(Me) : null;
+    e && e[2] === `other` && r.set(e[1], a);
+  }
+  for (let [e, i] of r)
+    for (let r of t) {
+      let t = `${e}_${r}`;
+      t in n || (n[t] = i);
+    }
+  return n;
+}
+function Pe(e, t) {
+  let n = Ne(e);
+  return n.length === 0 ? t : I(t, n);
+}
+var Fe = [],
+  Ie = `common`,
+  Le = {
+    en: {
+      app: fe,
+      auth: pe,
+      common: me,
+      downloads: he,
+      errors: ge,
+      eula: _e,
+      externalLibrary: ve,
+      fab: ye,
+      feedback: be,
+      ftue: xe,
+      games: Se,
+      importScan: Ce,
+      library: we,
+      partner: Te,
+      settings: Ee,
+      social: De,
+      tagSynonyms: Oe,
+      uePdp: ke,
+      unrealEngine: Ae,
+      whatsNew: je,
+    },
+  },
+  Re = [
+    `app`,
+    `auth`,
+    `common`,
+    `downloads`,
+    `errors`,
+    `eula`,
+    `externalLibrary`,
+    `fab`,
+    `feedback`,
+    `ftue`,
+    `games`,
+    `importScan`,
+    `library`,
+    `partner`,
+    `settings`,
+    `social`,
+    `tagSynonyms`,
+    `uePdp`,
+    `unrealEngine`,
+    `whatsNew`,
+  ],
+  L =
+    `ar.bg.cs.da.de.en.es.es-MX.fi.fil.fr.hi.hu.id.it.ja.ko.ms.nl.no.pl.pt.pt-BR.ro.ru.sv.th.tr.uk.vi.zh-CN.zh-Hant`.split(
+      `.`,
+    );
+function R(e) {
+  return L.includes(e);
+}
+var ze = L.filter((e) => Fe.includes(e));
+function z(e) {
+  return !ze.includes(e);
+}
+var Be = L.filter(z),
+  B = {
+    ar: `rtl`,
+    bg: `ltr`,
+    cs: `ltr`,
+    da: `ltr`,
+    de: `ltr`,
+    en: `ltr`,
+    es: `ltr`,
+    "es-MX": `ltr`,
+    fi: `ltr`,
+    fil: `ltr`,
+    fr: `ltr`,
+    hi: `ltr`,
+    hu: `ltr`,
+    id: `ltr`,
+    it: `ltr`,
+    ja: `ltr`,
+    ko: `ltr`,
+    ms: `ltr`,
+    nl: `ltr`,
+    no: `ltr`,
+    pl: `ltr`,
+    pt: `ltr`,
+    "pt-BR": `ltr`,
+    ro: `ltr`,
+    ru: `ltr`,
+    sv: `ltr`,
+    th: `ltr`,
+    tr: `ltr`,
+    uk: `ltr`,
+    vi: `ltr`,
+    "zh-CN": `ltr`,
+    "zh-Hant": `ltr`,
+  };
+L.filter((e) => B[e] === `rtl`);
+function Ve(e) {
+  let t = W(e);
+  return t ? B[t] : `ltr`;
+}
+function He() {
+  return typeof document > `u` ? null : document.documentElement.dir === `rtl` ? `rtl` : `ltr`;
+}
+var V = `debug.forceDirection`;
+function Ue() {
+  try {
+    let e = localStorage.getItem(V);
+    return e === `rtl` || e === `ltr` ? e : null;
+  } catch {
+    return null;
+  }
+}
+function We(e) {
+  try {
+    e === null ? localStorage.removeItem(V) : localStorage.setItem(V, e);
+  } catch {}
+}
+function H(e) {
+  return Ue() ?? Ve(e);
+}
+function U(e) {
+  let t = H(e);
+  if (typeof document > `u`) return t;
+  let n = document.documentElement,
+    r = W(e) ?? `en`;
+  return n.lang !== r && (n.lang = r), n.dir !== t && (n.dir = t), t;
+}
+var Ge = {
+    ar: `العربية`,
+    bg: `Български`,
+    cs: `Čeština`,
+    da: `Dansk`,
+    de: `Deutsch`,
+    en: `English`,
+    es: `Español - España`,
+    "es-MX": `Español - Latinoamérica`,
+    fi: `Suomi`,
+    fil: `Filipino`,
+    fr: `Français`,
+    hi: `हिन्दी`,
+    hu: `Magyar`,
+    id: `Bahasa Indonesia`,
+    it: `Italiano`,
+    ja: `日本語`,
+    ko: `한국어`,
+    ms: `Bahasa Melayu`,
+    nl: `Nederlands`,
+    no: `Norsk bokmål`,
+    pl: `Polski`,
+    pt: `Português - Portugal`,
+    "pt-BR": `Português - Brasil`,
+    ro: `Română`,
+    ru: `Русский`,
+    sv: `Svenska`,
+    th: `ไทย`,
+    tr: `Türkçe`,
+    uk: `Українська`,
+    vi: `Tiếng Việt`,
+    "zh-CN": `简体中文`,
+    "zh-Hant": `繁體中文`,
+  },
+  Ke = `i18n.lastApplied`,
+  qe = Object.assign({
+    "./locales/ar/app.json": () =>
+      n(
+        () => import(`./locale-ar.js`).then((e) => e.S).then((e) => e.default),
+        __vite__mapDeps([0, 1]),
+      ),
+    "./locales/ar/auth.json": () =>
+      n(
+        () => import(`./locale-ar.js`).then((e) => e.x).then((e) => e.default),
+        __vite__mapDeps([0, 1]),
+      ),
+    "./locales/ar/common.json": () =>
+      n(
+        () => import(`./locale-ar.js`).then((e) => e.b).then((e) => e.default),
+        __vite__mapDeps([0, 1]),
+      ),
+    "./locales/ar/downloads.json": () =>
+      n(
+        () => import(`./locale-ar.js`).then((e) => e.y).then((e) => e.default),
+        __vite__mapDeps([0, 1]),
+      ),
+    "./locales/ar/errors.json": () =>
+      n(
+        () => import(`./locale-ar.js`).then((e) => e.v).then((e) => e.default),
+        __vite__mapDeps([0, 1]),
+      ),
+    "./locales/ar/eula.json": () =>
+      n(
+        () => import(`./locale-ar.js`).then((e) => e._).then((e) => e.default),
+        __vite__mapDeps([0, 1]),
+      ),
+    "./locales/ar/externalLibrary.json": () =>
+      n(
+        () => import(`./locale-ar.js`).then((e) => e.g).then((e) => e.default),
+        __vite__mapDeps([0, 1]),
+      ),
+    "./locales/ar/fab.json": () =>
+      n(
+        () => import(`./locale-ar.js`).then((e) => e.h).then((e) => e.default),
+        __vite__mapDeps([0, 1]),
+      ),
+    "./locales/ar/feedback.json": () =>
+      n(
+        () => import(`./locale-ar.js`).then((e) => e.m).then((e) => e.default),
+        __vite__mapDeps([0, 1]),
+      ),
+    "./locales/ar/ftue.json": () =>
+      n(
+        () => import(`./locale-ar.js`).then((e) => e.p).then((e) => e.default),
+        __vite__mapDeps([0, 1]),
+      ),
+    "./locales/ar/games.json": () =>
+      n(
+        () => import(`./locale-ar.js`).then((e) => e.f).then((e) => e.default),
+        __vite__mapDeps([0, 1]),
+      ),
+    "./locales/ar/importScan.json": () =>
+      n(
+        () => import(`./locale-ar.js`).then((e) => e.d).then((e) => e.default),
+        __vite__mapDeps([0, 1]),
+      ),
+    "./locales/ar/installer.json": () =>
+      n(
+        () => import(`./locale-ar.js`).then((e) => e.u).then((e) => e.default),
+        __vite__mapDeps([0, 1]),
+      ),
+    "./locales/ar/library.json": () =>
+      n(
+        () => import(`./locale-ar.js`).then((e) => e.l).then((e) => e.default),
+        __vite__mapDeps([0, 1]),
+      ),
+    "./locales/ar/macos.json": () =>
+      n(
+        () => import(`./locale-ar.js`).then((e) => e.c).then((e) => e.default),
+        __vite__mapDeps([0, 1]),
+      ),
+    "./locales/ar/partner.json": () =>
+      n(
+        () => import(`./locale-ar.js`).then((e) => e.s).then((e) => e.default),
+        __vite__mapDeps([0, 1]),
+      ),
+    "./locales/ar/settings.json": () =>
+      n(
+        () => import(`./locale-ar.js`).then((e) => e.o).then((e) => e.default),
+        __vite__mapDeps([0, 1]),
+      ),
+    "./locales/ar/social.json": () =>
+      n(
+        () => import(`./locale-ar.js`).then((e) => e.a).then((e) => e.default),
+        __vite__mapDeps([0, 1]),
+      ),
+    "./locales/ar/system.json": () =>
+      n(
+        () => import(`./locale-ar.js`).then((e) => e.i).then((e) => e.default),
+        __vite__mapDeps([0, 1]),
+      ),
+    "./locales/ar/uePdp.json": () =>
+      n(
+        () => import(`./locale-ar.js`).then((e) => e.r).then((e) => e.default),
+        __vite__mapDeps([0, 1]),
+      ),
+    "./locales/ar/unrealEngine.json": () =>
+      n(
+        () => import(`./locale-ar.js`).then((e) => e.n).then((e) => e.default),
+        __vite__mapDeps([0, 1]),
+      ),
+    "./locales/ar/whatsNew.json": () =>
+      n(
+        () => import(`./locale-ar.js`).then((e) => e.t).then((e) => e.default),
+        __vite__mapDeps([0, 1]),
+      ),
+    "./locales/bg/app.json": () =>
+      n(
+        () => import(`./locale-bg.js`).then((e) => e.S).then((e) => e.default),
+        __vite__mapDeps([2, 1]),
+      ),
+    "./locales/bg/auth.json": () =>
+      n(
+        () => import(`./locale-bg.js`).then((e) => e.x).then((e) => e.default),
+        __vite__mapDeps([2, 1]),
+      ),
+    "./locales/bg/common.json": () =>
+      n(
+        () => import(`./locale-bg.js`).then((e) => e.b).then((e) => e.default),
+        __vite__mapDeps([2, 1]),
+      ),
+    "./locales/bg/downloads.json": () =>
+      n(
+        () => import(`./locale-bg.js`).then((e) => e.y).then((e) => e.default),
+        __vite__mapDeps([2, 1]),
+      ),
+    "./locales/bg/errors.json": () =>
+      n(
+        () => import(`./locale-bg.js`).then((e) => e.v).then((e) => e.default),
+        __vite__mapDeps([2, 1]),
+      ),
+    "./locales/bg/eula.json": () =>
+      n(
+        () => import(`./locale-bg.js`).then((e) => e._).then((e) => e.default),
+        __vite__mapDeps([2, 1]),
+      ),
+    "./locales/bg/externalLibrary.json": () =>
+      n(
+        () => import(`./locale-bg.js`).then((e) => e.g).then((e) => e.default),
+        __vite__mapDeps([2, 1]),
+      ),
+    "./locales/bg/fab.json": () =>
+      n(
+        () => import(`./locale-bg.js`).then((e) => e.h).then((e) => e.default),
+        __vite__mapDeps([2, 1]),
+      ),
+    "./locales/bg/feedback.json": () =>
+      n(
+        () => import(`./locale-bg.js`).then((e) => e.m).then((e) => e.default),
+        __vite__mapDeps([2, 1]),
+      ),
+    "./locales/bg/ftue.json": () =>
+      n(
+        () => import(`./locale-bg.js`).then((e) => e.p).then((e) => e.default),
+        __vite__mapDeps([2, 1]),
+      ),
+    "./locales/bg/games.json": () =>
+      n(
+        () => import(`./locale-bg.js`).then((e) => e.f).then((e) => e.default),
+        __vite__mapDeps([2, 1]),
+      ),
+    "./locales/bg/importScan.json": () =>
+      n(
+        () => import(`./locale-bg.js`).then((e) => e.d).then((e) => e.default),
+        __vite__mapDeps([2, 1]),
+      ),
+    "./locales/bg/installer.json": () =>
+      n(
+        () => import(`./locale-bg.js`).then((e) => e.u).then((e) => e.default),
+        __vite__mapDeps([2, 1]),
+      ),
+    "./locales/bg/library.json": () =>
+      n(
+        () => import(`./locale-bg.js`).then((e) => e.l).then((e) => e.default),
+        __vite__mapDeps([2, 1]),
+      ),
+    "./locales/bg/macos.json": () =>
+      n(
+        () => import(`./locale-bg.js`).then((e) => e.c).then((e) => e.default),
+        __vite__mapDeps([2, 1]),
+      ),
+    "./locales/bg/partner.json": () =>
+      n(
+        () => import(`./locale-bg.js`).then((e) => e.s).then((e) => e.default),
+        __vite__mapDeps([2, 1]),
+      ),
+    "./locales/bg/settings.json": () =>
+      n(
+        () => import(`./locale-bg.js`).then((e) => e.o).then((e) => e.default),
+        __vite__mapDeps([2, 1]),
+      ),
+    "./locales/bg/social.json": () =>
+      n(
+        () => import(`./locale-bg.js`).then((e) => e.a).then((e) => e.default),
+        __vite__mapDeps([2, 1]),
+      ),
+    "./locales/bg/system.json": () =>
+      n(
+        () => import(`./locale-bg.js`).then((e) => e.i).then((e) => e.default),
+        __vite__mapDeps([2, 1]),
+      ),
+    "./locales/bg/uePdp.json": () =>
+      n(
+        () => import(`./locale-bg.js`).then((e) => e.r).then((e) => e.default),
+        __vite__mapDeps([2, 1]),
+      ),
+    "./locales/bg/unrealEngine.json": () =>
+      n(
+        () => import(`./locale-bg.js`).then((e) => e.n).then((e) => e.default),
+        __vite__mapDeps([2, 1]),
+      ),
+    "./locales/bg/whatsNew.json": () =>
+      n(
+        () => import(`./locale-bg.js`).then((e) => e.t).then((e) => e.default),
+        __vite__mapDeps([2, 1]),
+      ),
+    "./locales/cs/app.json": () =>
+      n(
+        () => import(`./locale-cs.js`).then((e) => e.S).then((e) => e.default),
+        __vite__mapDeps([3, 1]),
+      ),
+    "./locales/cs/auth.json": () =>
+      n(
+        () => import(`./locale-cs.js`).then((e) => e.x).then((e) => e.default),
+        __vite__mapDeps([3, 1]),
+      ),
+    "./locales/cs/common.json": () =>
+      n(
+        () => import(`./locale-cs.js`).then((e) => e.b).then((e) => e.default),
+        __vite__mapDeps([3, 1]),
+      ),
+    "./locales/cs/downloads.json": () =>
+      n(
+        () => import(`./locale-cs.js`).then((e) => e.y).then((e) => e.default),
+        __vite__mapDeps([3, 1]),
+      ),
+    "./locales/cs/errors.json": () =>
+      n(
+        () => import(`./locale-cs.js`).then((e) => e.v).then((e) => e.default),
+        __vite__mapDeps([3, 1]),
+      ),
+    "./locales/cs/eula.json": () =>
+      n(
+        () => import(`./locale-cs.js`).then((e) => e._).then((e) => e.default),
+        __vite__mapDeps([3, 1]),
+      ),
+    "./locales/cs/externalLibrary.json": () =>
+      n(
+        () => import(`./locale-cs.js`).then((e) => e.g).then((e) => e.default),
+        __vite__mapDeps([3, 1]),
+      ),
+    "./locales/cs/fab.json": () =>
+      n(
+        () => import(`./locale-cs.js`).then((e) => e.h).then((e) => e.default),
+        __vite__mapDeps([3, 1]),
+      ),
+    "./locales/cs/feedback.json": () =>
+      n(
+        () => import(`./locale-cs.js`).then((e) => e.m).then((e) => e.default),
+        __vite__mapDeps([3, 1]),
+      ),
+    "./locales/cs/ftue.json": () =>
+      n(
+        () => import(`./locale-cs.js`).then((e) => e.p).then((e) => e.default),
+        __vite__mapDeps([3, 1]),
+      ),
+    "./locales/cs/games.json": () =>
+      n(
+        () => import(`./locale-cs.js`).then((e) => e.f).then((e) => e.default),
+        __vite__mapDeps([3, 1]),
+      ),
+    "./locales/cs/importScan.json": () =>
+      n(
+        () => import(`./locale-cs.js`).then((e) => e.d).then((e) => e.default),
+        __vite__mapDeps([3, 1]),
+      ),
+    "./locales/cs/installer.json": () =>
+      n(
+        () => import(`./locale-cs.js`).then((e) => e.u).then((e) => e.default),
+        __vite__mapDeps([3, 1]),
+      ),
+    "./locales/cs/library.json": () =>
+      n(
+        () => import(`./locale-cs.js`).then((e) => e.l).then((e) => e.default),
+        __vite__mapDeps([3, 1]),
+      ),
+    "./locales/cs/macos.json": () =>
+      n(
+        () => import(`./locale-cs.js`).then((e) => e.c).then((e) => e.default),
+        __vite__mapDeps([3, 1]),
+      ),
+    "./locales/cs/partner.json": () =>
+      n(
+        () => import(`./locale-cs.js`).then((e) => e.s).then((e) => e.default),
+        __vite__mapDeps([3, 1]),
+      ),
+    "./locales/cs/settings.json": () =>
+      n(
+        () => import(`./locale-cs.js`).then((e) => e.o).then((e) => e.default),
+        __vite__mapDeps([3, 1]),
+      ),
+    "./locales/cs/social.json": () =>
+      n(
+        () => import(`./locale-cs.js`).then((e) => e.a).then((e) => e.default),
+        __vite__mapDeps([3, 1]),
+      ),
+    "./locales/cs/system.json": () =>
+      n(
+        () => import(`./locale-cs.js`).then((e) => e.i).then((e) => e.default),
+        __vite__mapDeps([3, 1]),
+      ),
+    "./locales/cs/uePdp.json": () =>
+      n(
+        () => import(`./locale-cs.js`).then((e) => e.r).then((e) => e.default),
+        __vite__mapDeps([3, 1]),
+      ),
+    "./locales/cs/unrealEngine.json": () =>
+      n(
+        () => import(`./locale-cs.js`).then((e) => e.n).then((e) => e.default),
+        __vite__mapDeps([3, 1]),
+      ),
+    "./locales/cs/whatsNew.json": () =>
+      n(
+        () => import(`./locale-cs.js`).then((e) => e.t).then((e) => e.default),
+        __vite__mapDeps([3, 1]),
+      ),
+    "./locales/da/app.json": () =>
+      n(
+        () => import(`./locale-da.js`).then((e) => e.S).then((e) => e.default),
+        __vite__mapDeps([4, 1]),
+      ),
+    "./locales/da/auth.json": () =>
+      n(
+        () => import(`./locale-da.js`).then((e) => e.x).then((e) => e.default),
+        __vite__mapDeps([4, 1]),
+      ),
+    "./locales/da/common.json": () =>
+      n(
+        () => import(`./locale-da.js`).then((e) => e.b).then((e) => e.default),
+        __vite__mapDeps([4, 1]),
+      ),
+    "./locales/da/downloads.json": () =>
+      n(
+        () => import(`./locale-da.js`).then((e) => e.y).then((e) => e.default),
+        __vite__mapDeps([4, 1]),
+      ),
+    "./locales/da/errors.json": () =>
+      n(
+        () => import(`./locale-da.js`).then((e) => e.v).then((e) => e.default),
+        __vite__mapDeps([4, 1]),
+      ),
+    "./locales/da/eula.json": () =>
+      n(
+        () => import(`./locale-da.js`).then((e) => e._).then((e) => e.default),
+        __vite__mapDeps([4, 1]),
+      ),
+    "./locales/da/externalLibrary.json": () =>
+      n(
+        () => import(`./locale-da.js`).then((e) => e.g).then((e) => e.default),
+        __vite__mapDeps([4, 1]),
+      ),
+    "./locales/da/fab.json": () =>
+      n(
+        () => import(`./locale-da.js`).then((e) => e.h).then((e) => e.default),
+        __vite__mapDeps([4, 1]),
+      ),
+    "./locales/da/feedback.json": () =>
+      n(
+        () => import(`./locale-da.js`).then((e) => e.m).then((e) => e.default),
+        __vite__mapDeps([4, 1]),
+      ),
+    "./locales/da/ftue.json": () =>
+      n(
+        () => import(`./locale-da.js`).then((e) => e.p).then((e) => e.default),
+        __vite__mapDeps([4, 1]),
+      ),
+    "./locales/da/games.json": () =>
+      n(
+        () => import(`./locale-da.js`).then((e) => e.f).then((e) => e.default),
+        __vite__mapDeps([4, 1]),
+      ),
+    "./locales/da/importScan.json": () =>
+      n(
+        () => import(`./locale-da.js`).then((e) => e.d).then((e) => e.default),
+        __vite__mapDeps([4, 1]),
+      ),
+    "./locales/da/installer.json": () =>
+      n(
+        () => import(`./locale-da.js`).then((e) => e.u).then((e) => e.default),
+        __vite__mapDeps([4, 1]),
+      ),
+    "./locales/da/library.json": () =>
+      n(
+        () => import(`./locale-da.js`).then((e) => e.l).then((e) => e.default),
+        __vite__mapDeps([4, 1]),
+      ),
+    "./locales/da/macos.json": () =>
+      n(
+        () => import(`./locale-da.js`).then((e) => e.c).then((e) => e.default),
+        __vite__mapDeps([4, 1]),
+      ),
+    "./locales/da/partner.json": () =>
+      n(
+        () => import(`./locale-da.js`).then((e) => e.s).then((e) => e.default),
+        __vite__mapDeps([4, 1]),
+      ),
+    "./locales/da/settings.json": () =>
+      n(
+        () => import(`./locale-da.js`).then((e) => e.o).then((e) => e.default),
+        __vite__mapDeps([4, 1]),
+      ),
+    "./locales/da/social.json": () =>
+      n(
+        () => import(`./locale-da.js`).then((e) => e.a).then((e) => e.default),
+        __vite__mapDeps([4, 1]),
+      ),
+    "./locales/da/system.json": () =>
+      n(
+        () => import(`./locale-da.js`).then((e) => e.i).then((e) => e.default),
+        __vite__mapDeps([4, 1]),
+      ),
+    "./locales/da/uePdp.json": () =>
+      n(
+        () => import(`./locale-da.js`).then((e) => e.r).then((e) => e.default),
+        __vite__mapDeps([4, 1]),
+      ),
+    "./locales/da/unrealEngine.json": () =>
+      n(
+        () => import(`./locale-da.js`).then((e) => e.n).then((e) => e.default),
+        __vite__mapDeps([4, 1]),
+      ),
+    "./locales/da/whatsNew.json": () =>
+      n(
+        () => import(`./locale-da.js`).then((e) => e.t).then((e) => e.default),
+        __vite__mapDeps([4, 1]),
+      ),
+    "./locales/de/app.json": () =>
+      n(
+        () => import(`./locale-de.js`).then((e) => e.S).then((e) => e.default),
+        __vite__mapDeps([5, 1]),
+      ),
+    "./locales/de/auth.json": () =>
+      n(
+        () => import(`./locale-de.js`).then((e) => e.x).then((e) => e.default),
+        __vite__mapDeps([5, 1]),
+      ),
+    "./locales/de/common.json": () =>
+      n(
+        () => import(`./locale-de.js`).then((e) => e.b).then((e) => e.default),
+        __vite__mapDeps([5, 1]),
+      ),
+    "./locales/de/downloads.json": () =>
+      n(
+        () => import(`./locale-de.js`).then((e) => e.y).then((e) => e.default),
+        __vite__mapDeps([5, 1]),
+      ),
+    "./locales/de/errors.json": () =>
+      n(
+        () => import(`./locale-de.js`).then((e) => e.v).then((e) => e.default),
+        __vite__mapDeps([5, 1]),
+      ),
+    "./locales/de/eula.json": () =>
+      n(
+        () => import(`./locale-de.js`).then((e) => e._).then((e) => e.default),
+        __vite__mapDeps([5, 1]),
+      ),
+    "./locales/de/externalLibrary.json": () =>
+      n(
+        () => import(`./locale-de.js`).then((e) => e.g).then((e) => e.default),
+        __vite__mapDeps([5, 1]),
+      ),
+    "./locales/de/fab.json": () =>
+      n(
+        () => import(`./locale-de.js`).then((e) => e.h).then((e) => e.default),
+        __vite__mapDeps([5, 1]),
+      ),
+    "./locales/de/feedback.json": () =>
+      n(
+        () => import(`./locale-de.js`).then((e) => e.m).then((e) => e.default),
+        __vite__mapDeps([5, 1]),
+      ),
+    "./locales/de/ftue.json": () =>
+      n(
+        () => import(`./locale-de.js`).then((e) => e.p).then((e) => e.default),
+        __vite__mapDeps([5, 1]),
+      ),
+    "./locales/de/games.json": () =>
+      n(
+        () => import(`./locale-de.js`).then((e) => e.f).then((e) => e.default),
+        __vite__mapDeps([5, 1]),
+      ),
+    "./locales/de/importScan.json": () =>
+      n(
+        () => import(`./locale-de.js`).then((e) => e.d).then((e) => e.default),
+        __vite__mapDeps([5, 1]),
+      ),
+    "./locales/de/installer.json": () =>
+      n(
+        () => import(`./locale-de.js`).then((e) => e.u).then((e) => e.default),
+        __vite__mapDeps([5, 1]),
+      ),
+    "./locales/de/library.json": () =>
+      n(
+        () => import(`./locale-de.js`).then((e) => e.l).then((e) => e.default),
+        __vite__mapDeps([5, 1]),
+      ),
+    "./locales/de/macos.json": () =>
+      n(
+        () => import(`./locale-de.js`).then((e) => e.c).then((e) => e.default),
+        __vite__mapDeps([5, 1]),
+      ),
+    "./locales/de/partner.json": () =>
+      n(
+        () => import(`./locale-de.js`).then((e) => e.s).then((e) => e.default),
+        __vite__mapDeps([5, 1]),
+      ),
+    "./locales/de/settings.json": () =>
+      n(
+        () => import(`./locale-de.js`).then((e) => e.o).then((e) => e.default),
+        __vite__mapDeps([5, 1]),
+      ),
+    "./locales/de/social.json": () =>
+      n(
+        () => import(`./locale-de.js`).then((e) => e.a).then((e) => e.default),
+        __vite__mapDeps([5, 1]),
+      ),
+    "./locales/de/system.json": () =>
+      n(
+        () => import(`./locale-de.js`).then((e) => e.i).then((e) => e.default),
+        __vite__mapDeps([5, 1]),
+      ),
+    "./locales/de/uePdp.json": () =>
+      n(
+        () => import(`./locale-de.js`).then((e) => e.r).then((e) => e.default),
+        __vite__mapDeps([5, 1]),
+      ),
+    "./locales/de/unrealEngine.json": () =>
+      n(
+        () => import(`./locale-de.js`).then((e) => e.n).then((e) => e.default),
+        __vite__mapDeps([5, 1]),
+      ),
+    "./locales/de/whatsNew.json": () =>
+      n(
+        () => import(`./locale-de.js`).then((e) => e.t).then((e) => e.default),
+        __vite__mapDeps([5, 1]),
+      ),
+    "./locales/es/app.json": () =>
+      n(
+        () => import(`./locale-es.js`).then((e) => e.S).then((e) => e.default),
+        __vite__mapDeps([6, 1]),
+      ),
+    "./locales/es/auth.json": () =>
+      n(
+        () => import(`./locale-es.js`).then((e) => e.x).then((e) => e.default),
+        __vite__mapDeps([6, 1]),
+      ),
+    "./locales/es/common.json": () =>
+      n(
+        () => import(`./locale-es.js`).then((e) => e.b).then((e) => e.default),
+        __vite__mapDeps([6, 1]),
+      ),
+    "./locales/es/downloads.json": () =>
+      n(
+        () => import(`./locale-es.js`).then((e) => e.y).then((e) => e.default),
+        __vite__mapDeps([6, 1]),
+      ),
+    "./locales/es/errors.json": () =>
+      n(
+        () => import(`./locale-es.js`).then((e) => e.v).then((e) => e.default),
+        __vite__mapDeps([6, 1]),
+      ),
+    "./locales/es/eula.json": () =>
+      n(
+        () => import(`./locale-es.js`).then((e) => e._).then((e) => e.default),
+        __vite__mapDeps([6, 1]),
+      ),
+    "./locales/es/externalLibrary.json": () =>
+      n(
+        () => import(`./locale-es.js`).then((e) => e.g).then((e) => e.default),
+        __vite__mapDeps([6, 1]),
+      ),
+    "./locales/es/fab.json": () =>
+      n(
+        () => import(`./locale-es.js`).then((e) => e.h).then((e) => e.default),
+        __vite__mapDeps([6, 1]),
+      ),
+    "./locales/es/feedback.json": () =>
+      n(
+        () => import(`./locale-es.js`).then((e) => e.m).then((e) => e.default),
+        __vite__mapDeps([6, 1]),
+      ),
+    "./locales/es/ftue.json": () =>
+      n(
+        () => import(`./locale-es.js`).then((e) => e.p).then((e) => e.default),
+        __vite__mapDeps([6, 1]),
+      ),
+    "./locales/es/games.json": () =>
+      n(
+        () => import(`./locale-es.js`).then((e) => e.f).then((e) => e.default),
+        __vite__mapDeps([6, 1]),
+      ),
+    "./locales/es/importScan.json": () =>
+      n(
+        () => import(`./locale-es.js`).then((e) => e.d).then((e) => e.default),
+        __vite__mapDeps([6, 1]),
+      ),
+    "./locales/es/installer.json": () =>
+      n(
+        () => import(`./locale-es.js`).then((e) => e.u).then((e) => e.default),
+        __vite__mapDeps([6, 1]),
+      ),
+    "./locales/es/library.json": () =>
+      n(
+        () => import(`./locale-es.js`).then((e) => e.l).then((e) => e.default),
+        __vite__mapDeps([6, 1]),
+      ),
+    "./locales/es/macos.json": () =>
+      n(
+        () => import(`./locale-es.js`).then((e) => e.c).then((e) => e.default),
+        __vite__mapDeps([6, 1]),
+      ),
+    "./locales/es/partner.json": () =>
+      n(
+        () => import(`./locale-es.js`).then((e) => e.s).then((e) => e.default),
+        __vite__mapDeps([6, 1]),
+      ),
+    "./locales/es/settings.json": () =>
+      n(
+        () => import(`./locale-es.js`).then((e) => e.o).then((e) => e.default),
+        __vite__mapDeps([6, 1]),
+      ),
+    "./locales/es/social.json": () =>
+      n(
+        () => import(`./locale-es.js`).then((e) => e.a).then((e) => e.default),
+        __vite__mapDeps([6, 1]),
+      ),
+    "./locales/es/system.json": () =>
+      n(
+        () => import(`./locale-es.js`).then((e) => e.i).then((e) => e.default),
+        __vite__mapDeps([6, 1]),
+      ),
+    "./locales/es/uePdp.json": () =>
+      n(
+        () => import(`./locale-es.js`).then((e) => e.r).then((e) => e.default),
+        __vite__mapDeps([6, 1]),
+      ),
+    "./locales/es/unrealEngine.json": () =>
+      n(
+        () => import(`./locale-es.js`).then((e) => e.n).then((e) => e.default),
+        __vite__mapDeps([6, 1]),
+      ),
+    "./locales/es/whatsNew.json": () =>
+      n(
+        () => import(`./locale-es.js`).then((e) => e.t).then((e) => e.default),
+        __vite__mapDeps([6, 1]),
+      ),
+    "./locales/es-MX/app.json": () =>
+      n(
+        () => import(`./locale-es-MX.js`).then((e) => e.S).then((e) => e.default),
+        __vite__mapDeps([7, 1]),
+      ),
+    "./locales/es-MX/auth.json": () =>
+      n(
+        () => import(`./locale-es-MX.js`).then((e) => e.x).then((e) => e.default),
+        __vite__mapDeps([7, 1]),
+      ),
+    "./locales/es-MX/common.json": () =>
+      n(
+        () => import(`./locale-es-MX.js`).then((e) => e.b).then((e) => e.default),
+        __vite__mapDeps([7, 1]),
+      ),
+    "./locales/es-MX/downloads.json": () =>
+      n(
+        () => import(`./locale-es-MX.js`).then((e) => e.y).then((e) => e.default),
+        __vite__mapDeps([7, 1]),
+      ),
+    "./locales/es-MX/errors.json": () =>
+      n(
+        () => import(`./locale-es-MX.js`).then((e) => e.v).then((e) => e.default),
+        __vite__mapDeps([7, 1]),
+      ),
+    "./locales/es-MX/eula.json": () =>
+      n(
+        () => import(`./locale-es-MX.js`).then((e) => e._).then((e) => e.default),
+        __vite__mapDeps([7, 1]),
+      ),
+    "./locales/es-MX/externalLibrary.json": () =>
+      n(
+        () => import(`./locale-es-MX.js`).then((e) => e.g).then((e) => e.default),
+        __vite__mapDeps([7, 1]),
+      ),
+    "./locales/es-MX/fab.json": () =>
+      n(
+        () => import(`./locale-es-MX.js`).then((e) => e.h).then((e) => e.default),
+        __vite__mapDeps([7, 1]),
+      ),
+    "./locales/es-MX/feedback.json": () =>
+      n(
+        () => import(`./locale-es-MX.js`).then((e) => e.m).then((e) => e.default),
+        __vite__mapDeps([7, 1]),
+      ),
+    "./locales/es-MX/ftue.json": () =>
+      n(
+        () => import(`./locale-es-MX.js`).then((e) => e.p).then((e) => e.default),
+        __vite__mapDeps([7, 1]),
+      ),
+    "./locales/es-MX/games.json": () =>
+      n(
+        () => import(`./locale-es-MX.js`).then((e) => e.f).then((e) => e.default),
+        __vite__mapDeps([7, 1]),
+      ),
+    "./locales/es-MX/importScan.json": () =>
+      n(
+        () => import(`./locale-es-MX.js`).then((e) => e.d).then((e) => e.default),
+        __vite__mapDeps([7, 1]),
+      ),
+    "./locales/es-MX/installer.json": () =>
+      n(
+        () => import(`./locale-es-MX.js`).then((e) => e.u).then((e) => e.default),
+        __vite__mapDeps([7, 1]),
+      ),
+    "./locales/es-MX/library.json": () =>
+      n(
+        () => import(`./locale-es-MX.js`).then((e) => e.l).then((e) => e.default),
+        __vite__mapDeps([7, 1]),
+      ),
+    "./locales/es-MX/macos.json": () =>
+      n(
+        () => import(`./locale-es-MX.js`).then((e) => e.c).then((e) => e.default),
+        __vite__mapDeps([7, 1]),
+      ),
+    "./locales/es-MX/partner.json": () =>
+      n(
+        () => import(`./locale-es-MX.js`).then((e) => e.s).then((e) => e.default),
+        __vite__mapDeps([7, 1]),
+      ),
+    "./locales/es-MX/settings.json": () =>
+      n(
+        () => import(`./locale-es-MX.js`).then((e) => e.o).then((e) => e.default),
+        __vite__mapDeps([7, 1]),
+      ),
+    "./locales/es-MX/social.json": () =>
+      n(
+        () => import(`./locale-es-MX.js`).then((e) => e.a).then((e) => e.default),
+        __vite__mapDeps([7, 1]),
+      ),
+    "./locales/es-MX/system.json": () =>
+      n(
+        () => import(`./locale-es-MX.js`).then((e) => e.i).then((e) => e.default),
+        __vite__mapDeps([7, 1]),
+      ),
+    "./locales/es-MX/uePdp.json": () =>
+      n(
+        () => import(`./locale-es-MX.js`).then((e) => e.r).then((e) => e.default),
+        __vite__mapDeps([7, 1]),
+      ),
+    "./locales/es-MX/unrealEngine.json": () =>
+      n(
+        () => import(`./locale-es-MX.js`).then((e) => e.n).then((e) => e.default),
+        __vite__mapDeps([7, 1]),
+      ),
+    "./locales/es-MX/whatsNew.json": () =>
+      n(
+        () => import(`./locale-es-MX.js`).then((e) => e.t).then((e) => e.default),
+        __vite__mapDeps([7, 1]),
+      ),
+    "./locales/fi/app.json": () =>
+      n(
+        () => import(`./locale-fi.js`).then((e) => e.S).then((e) => e.default),
+        __vite__mapDeps([8, 1]),
+      ),
+    "./locales/fi/auth.json": () =>
+      n(
+        () => import(`./locale-fi.js`).then((e) => e.x).then((e) => e.default),
+        __vite__mapDeps([8, 1]),
+      ),
+    "./locales/fi/common.json": () =>
+      n(
+        () => import(`./locale-fi.js`).then((e) => e.b).then((e) => e.default),
+        __vite__mapDeps([8, 1]),
+      ),
+    "./locales/fi/downloads.json": () =>
+      n(
+        () => import(`./locale-fi.js`).then((e) => e.y).then((e) => e.default),
+        __vite__mapDeps([8, 1]),
+      ),
+    "./locales/fi/errors.json": () =>
+      n(
+        () => import(`./locale-fi.js`).then((e) => e.v).then((e) => e.default),
+        __vite__mapDeps([8, 1]),
+      ),
+    "./locales/fi/eula.json": () =>
+      n(
+        () => import(`./locale-fi.js`).then((e) => e._).then((e) => e.default),
+        __vite__mapDeps([8, 1]),
+      ),
+    "./locales/fi/externalLibrary.json": () =>
+      n(
+        () => import(`./locale-fi.js`).then((e) => e.g).then((e) => e.default),
+        __vite__mapDeps([8, 1]),
+      ),
+    "./locales/fi/fab.json": () =>
+      n(
+        () => import(`./locale-fi.js`).then((e) => e.h).then((e) => e.default),
+        __vite__mapDeps([8, 1]),
+      ),
+    "./locales/fi/feedback.json": () =>
+      n(
+        () => import(`./locale-fi.js`).then((e) => e.m).then((e) => e.default),
+        __vite__mapDeps([8, 1]),
+      ),
+    "./locales/fi/ftue.json": () =>
+      n(
+        () => import(`./locale-fi.js`).then((e) => e.p).then((e) => e.default),
+        __vite__mapDeps([8, 1]),
+      ),
+    "./locales/fi/games.json": () =>
+      n(
+        () => import(`./locale-fi.js`).then((e) => e.f).then((e) => e.default),
+        __vite__mapDeps([8, 1]),
+      ),
+    "./locales/fi/importScan.json": () =>
+      n(
+        () => import(`./locale-fi.js`).then((e) => e.d).then((e) => e.default),
+        __vite__mapDeps([8, 1]),
+      ),
+    "./locales/fi/installer.json": () =>
+      n(
+        () => import(`./locale-fi.js`).then((e) => e.u).then((e) => e.default),
+        __vite__mapDeps([8, 1]),
+      ),
+    "./locales/fi/library.json": () =>
+      n(
+        () => import(`./locale-fi.js`).then((e) => e.l).then((e) => e.default),
+        __vite__mapDeps([8, 1]),
+      ),
+    "./locales/fi/macos.json": () =>
+      n(
+        () => import(`./locale-fi.js`).then((e) => e.c).then((e) => e.default),
+        __vite__mapDeps([8, 1]),
+      ),
+    "./locales/fi/partner.json": () =>
+      n(
+        () => import(`./locale-fi.js`).then((e) => e.s).then((e) => e.default),
+        __vite__mapDeps([8, 1]),
+      ),
+    "./locales/fi/settings.json": () =>
+      n(
+        () => import(`./locale-fi.js`).then((e) => e.o).then((e) => e.default),
+        __vite__mapDeps([8, 1]),
+      ),
+    "./locales/fi/social.json": () =>
+      n(
+        () => import(`./locale-fi.js`).then((e) => e.a).then((e) => e.default),
+        __vite__mapDeps([8, 1]),
+      ),
+    "./locales/fi/system.json": () =>
+      n(
+        () => import(`./locale-fi.js`).then((e) => e.i).then((e) => e.default),
+        __vite__mapDeps([8, 1]),
+      ),
+    "./locales/fi/uePdp.json": () =>
+      n(
+        () => import(`./locale-fi.js`).then((e) => e.r).then((e) => e.default),
+        __vite__mapDeps([8, 1]),
+      ),
+    "./locales/fi/unrealEngine.json": () =>
+      n(
+        () => import(`./locale-fi.js`).then((e) => e.n).then((e) => e.default),
+        __vite__mapDeps([8, 1]),
+      ),
+    "./locales/fi/whatsNew.json": () =>
+      n(
+        () => import(`./locale-fi.js`).then((e) => e.t).then((e) => e.default),
+        __vite__mapDeps([8, 1]),
+      ),
+    "./locales/fil/app.json": () =>
+      n(
+        () => import(`./locale-fil.js`).then((e) => e.S).then((e) => e.default),
+        __vite__mapDeps([9, 1]),
+      ),
+    "./locales/fil/auth.json": () =>
+      n(
+        () => import(`./locale-fil.js`).then((e) => e.x).then((e) => e.default),
+        __vite__mapDeps([9, 1]),
+      ),
+    "./locales/fil/common.json": () =>
+      n(
+        () => import(`./locale-fil.js`).then((e) => e.b).then((e) => e.default),
+        __vite__mapDeps([9, 1]),
+      ),
+    "./locales/fil/downloads.json": () =>
+      n(
+        () => import(`./locale-fil.js`).then((e) => e.y).then((e) => e.default),
+        __vite__mapDeps([9, 1]),
+      ),
+    "./locales/fil/errors.json": () =>
+      n(
+        () => import(`./locale-fil.js`).then((e) => e.v).then((e) => e.default),
+        __vite__mapDeps([9, 1]),
+      ),
+    "./locales/fil/eula.json": () =>
+      n(
+        () => import(`./locale-fil.js`).then((e) => e._).then((e) => e.default),
+        __vite__mapDeps([9, 1]),
+      ),
+    "./locales/fil/externalLibrary.json": () =>
+      n(
+        () => import(`./locale-fil.js`).then((e) => e.g).then((e) => e.default),
+        __vite__mapDeps([9, 1]),
+      ),
+    "./locales/fil/fab.json": () =>
+      n(
+        () => import(`./locale-fil.js`).then((e) => e.h).then((e) => e.default),
+        __vite__mapDeps([9, 1]),
+      ),
+    "./locales/fil/feedback.json": () =>
+      n(
+        () => import(`./locale-fil.js`).then((e) => e.m).then((e) => e.default),
+        __vite__mapDeps([9, 1]),
+      ),
+    "./locales/fil/ftue.json": () =>
+      n(
+        () => import(`./locale-fil.js`).then((e) => e.p).then((e) => e.default),
+        __vite__mapDeps([9, 1]),
+      ),
+    "./locales/fil/games.json": () =>
+      n(
+        () => import(`./locale-fil.js`).then((e) => e.f).then((e) => e.default),
+        __vite__mapDeps([9, 1]),
+      ),
+    "./locales/fil/importScan.json": () =>
+      n(
+        () => import(`./locale-fil.js`).then((e) => e.d).then((e) => e.default),
+        __vite__mapDeps([9, 1]),
+      ),
+    "./locales/fil/installer.json": () =>
+      n(
+        () => import(`./locale-fil.js`).then((e) => e.u).then((e) => e.default),
+        __vite__mapDeps([9, 1]),
+      ),
+    "./locales/fil/library.json": () =>
+      n(
+        () => import(`./locale-fil.js`).then((e) => e.l).then((e) => e.default),
+        __vite__mapDeps([9, 1]),
+      ),
+    "./locales/fil/macos.json": () =>
+      n(
+        () => import(`./locale-fil.js`).then((e) => e.c).then((e) => e.default),
+        __vite__mapDeps([9, 1]),
+      ),
+    "./locales/fil/partner.json": () =>
+      n(
+        () => import(`./locale-fil.js`).then((e) => e.s).then((e) => e.default),
+        __vite__mapDeps([9, 1]),
+      ),
+    "./locales/fil/settings.json": () =>
+      n(
+        () => import(`./locale-fil.js`).then((e) => e.o).then((e) => e.default),
+        __vite__mapDeps([9, 1]),
+      ),
+    "./locales/fil/social.json": () =>
+      n(
+        () => import(`./locale-fil.js`).then((e) => e.a).then((e) => e.default),
+        __vite__mapDeps([9, 1]),
+      ),
+    "./locales/fil/system.json": () =>
+      n(
+        () => import(`./locale-fil.js`).then((e) => e.i).then((e) => e.default),
+        __vite__mapDeps([9, 1]),
+      ),
+    "./locales/fil/uePdp.json": () =>
+      n(
+        () => import(`./locale-fil.js`).then((e) => e.r).then((e) => e.default),
+        __vite__mapDeps([9, 1]),
+      ),
+    "./locales/fil/unrealEngine.json": () =>
+      n(
+        () => import(`./locale-fil.js`).then((e) => e.n).then((e) => e.default),
+        __vite__mapDeps([9, 1]),
+      ),
+    "./locales/fil/whatsNew.json": () =>
+      n(
+        () => import(`./locale-fil.js`).then((e) => e.t).then((e) => e.default),
+        __vite__mapDeps([9, 1]),
+      ),
+    "./locales/fr/app.json": () =>
+      n(
+        () => import(`./locale-fr.js`).then((e) => e.S).then((e) => e.default),
+        __vite__mapDeps([10, 1]),
+      ),
+    "./locales/fr/auth.json": () =>
+      n(
+        () => import(`./locale-fr.js`).then((e) => e.x).then((e) => e.default),
+        __vite__mapDeps([10, 1]),
+      ),
+    "./locales/fr/common.json": () =>
+      n(
+        () => import(`./locale-fr.js`).then((e) => e.b).then((e) => e.default),
+        __vite__mapDeps([10, 1]),
+      ),
+    "./locales/fr/downloads.json": () =>
+      n(
+        () => import(`./locale-fr.js`).then((e) => e.y).then((e) => e.default),
+        __vite__mapDeps([10, 1]),
+      ),
+    "./locales/fr/errors.json": () =>
+      n(
+        () => import(`./locale-fr.js`).then((e) => e.v).then((e) => e.default),
+        __vite__mapDeps([10, 1]),
+      ),
+    "./locales/fr/eula.json": () =>
+      n(
+        () => import(`./locale-fr.js`).then((e) => e._).then((e) => e.default),
+        __vite__mapDeps([10, 1]),
+      ),
+    "./locales/fr/externalLibrary.json": () =>
+      n(
+        () => import(`./locale-fr.js`).then((e) => e.g).then((e) => e.default),
+        __vite__mapDeps([10, 1]),
+      ),
+    "./locales/fr/fab.json": () =>
+      n(
+        () => import(`./locale-fr.js`).then((e) => e.h).then((e) => e.default),
+        __vite__mapDeps([10, 1]),
+      ),
+    "./locales/fr/feedback.json": () =>
+      n(
+        () => import(`./locale-fr.js`).then((e) => e.m).then((e) => e.default),
+        __vite__mapDeps([10, 1]),
+      ),
+    "./locales/fr/ftue.json": () =>
+      n(
+        () => import(`./locale-fr.js`).then((e) => e.p).then((e) => e.default),
+        __vite__mapDeps([10, 1]),
+      ),
+    "./locales/fr/games.json": () =>
+      n(
+        () => import(`./locale-fr.js`).then((e) => e.f).then((e) => e.default),
+        __vite__mapDeps([10, 1]),
+      ),
+    "./locales/fr/importScan.json": () =>
+      n(
+        () => import(`./locale-fr.js`).then((e) => e.d).then((e) => e.default),
+        __vite__mapDeps([10, 1]),
+      ),
+    "./locales/fr/installer.json": () =>
+      n(
+        () => import(`./locale-fr.js`).then((e) => e.u).then((e) => e.default),
+        __vite__mapDeps([10, 1]),
+      ),
+    "./locales/fr/library.json": () =>
+      n(
+        () => import(`./locale-fr.js`).then((e) => e.l).then((e) => e.default),
+        __vite__mapDeps([10, 1]),
+      ),
+    "./locales/fr/macos.json": () =>
+      n(
+        () => import(`./locale-fr.js`).then((e) => e.c).then((e) => e.default),
+        __vite__mapDeps([10, 1]),
+      ),
+    "./locales/fr/partner.json": () =>
+      n(
+        () => import(`./locale-fr.js`).then((e) => e.s).then((e) => e.default),
+        __vite__mapDeps([10, 1]),
+      ),
+    "./locales/fr/settings.json": () =>
+      n(
+        () => import(`./locale-fr.js`).then((e) => e.o).then((e) => e.default),
+        __vite__mapDeps([10, 1]),
+      ),
+    "./locales/fr/social.json": () =>
+      n(
+        () => import(`./locale-fr.js`).then((e) => e.a).then((e) => e.default),
+        __vite__mapDeps([10, 1]),
+      ),
+    "./locales/fr/system.json": () =>
+      n(
+        () => import(`./locale-fr.js`).then((e) => e.i).then((e) => e.default),
+        __vite__mapDeps([10, 1]),
+      ),
+    "./locales/fr/uePdp.json": () =>
+      n(
+        () => import(`./locale-fr.js`).then((e) => e.r).then((e) => e.default),
+        __vite__mapDeps([10, 1]),
+      ),
+    "./locales/fr/unrealEngine.json": () =>
+      n(
+        () => import(`./locale-fr.js`).then((e) => e.n).then((e) => e.default),
+        __vite__mapDeps([10, 1]),
+      ),
+    "./locales/fr/whatsNew.json": () =>
+      n(
+        () => import(`./locale-fr.js`).then((e) => e.t).then((e) => e.default),
+        __vite__mapDeps([10, 1]),
+      ),
+    "./locales/hi/app.json": () =>
+      n(
+        () => import(`./locale-hi.js`).then((e) => e.S).then((e) => e.default),
+        __vite__mapDeps([11, 1]),
+      ),
+    "./locales/hi/auth.json": () =>
+      n(
+        () => import(`./locale-hi.js`).then((e) => e.x).then((e) => e.default),
+        __vite__mapDeps([11, 1]),
+      ),
+    "./locales/hi/common.json": () =>
+      n(
+        () => import(`./locale-hi.js`).then((e) => e.b).then((e) => e.default),
+        __vite__mapDeps([11, 1]),
+      ),
+    "./locales/hi/downloads.json": () =>
+      n(
+        () => import(`./locale-hi.js`).then((e) => e.y).then((e) => e.default),
+        __vite__mapDeps([11, 1]),
+      ),
+    "./locales/hi/errors.json": () =>
+      n(
+        () => import(`./locale-hi.js`).then((e) => e.v).then((e) => e.default),
+        __vite__mapDeps([11, 1]),
+      ),
+    "./locales/hi/eula.json": () =>
+      n(
+        () => import(`./locale-hi.js`).then((e) => e._).then((e) => e.default),
+        __vite__mapDeps([11, 1]),
+      ),
+    "./locales/hi/externalLibrary.json": () =>
+      n(
+        () => import(`./locale-hi.js`).then((e) => e.g).then((e) => e.default),
+        __vite__mapDeps([11, 1]),
+      ),
+    "./locales/hi/fab.json": () =>
+      n(
+        () => import(`./locale-hi.js`).then((e) => e.h).then((e) => e.default),
+        __vite__mapDeps([11, 1]),
+      ),
+    "./locales/hi/feedback.json": () =>
+      n(
+        () => import(`./locale-hi.js`).then((e) => e.m).then((e) => e.default),
+        __vite__mapDeps([11, 1]),
+      ),
+    "./locales/hi/ftue.json": () =>
+      n(
+        () => import(`./locale-hi.js`).then((e) => e.p).then((e) => e.default),
+        __vite__mapDeps([11, 1]),
+      ),
+    "./locales/hi/games.json": () =>
+      n(
+        () => import(`./locale-hi.js`).then((e) => e.f).then((e) => e.default),
+        __vite__mapDeps([11, 1]),
+      ),
+    "./locales/hi/importScan.json": () =>
+      n(
+        () => import(`./locale-hi.js`).then((e) => e.d).then((e) => e.default),
+        __vite__mapDeps([11, 1]),
+      ),
+    "./locales/hi/installer.json": () =>
+      n(
+        () => import(`./locale-hi.js`).then((e) => e.u).then((e) => e.default),
+        __vite__mapDeps([11, 1]),
+      ),
+    "./locales/hi/library.json": () =>
+      n(
+        () => import(`./locale-hi.js`).then((e) => e.l).then((e) => e.default),
+        __vite__mapDeps([11, 1]),
+      ),
+    "./locales/hi/macos.json": () =>
+      n(
+        () => import(`./locale-hi.js`).then((e) => e.c).then((e) => e.default),
+        __vite__mapDeps([11, 1]),
+      ),
+    "./locales/hi/partner.json": () =>
+      n(
+        () => import(`./locale-hi.js`).then((e) => e.s).then((e) => e.default),
+        __vite__mapDeps([11, 1]),
+      ),
+    "./locales/hi/settings.json": () =>
+      n(
+        () => import(`./locale-hi.js`).then((e) => e.o).then((e) => e.default),
+        __vite__mapDeps([11, 1]),
+      ),
+    "./locales/hi/social.json": () =>
+      n(
+        () => import(`./locale-hi.js`).then((e) => e.a).then((e) => e.default),
+        __vite__mapDeps([11, 1]),
+      ),
+    "./locales/hi/system.json": () =>
+      n(
+        () => import(`./locale-hi.js`).then((e) => e.i).then((e) => e.default),
+        __vite__mapDeps([11, 1]),
+      ),
+    "./locales/hi/uePdp.json": () =>
+      n(
+        () => import(`./locale-hi.js`).then((e) => e.r).then((e) => e.default),
+        __vite__mapDeps([11, 1]),
+      ),
+    "./locales/hi/unrealEngine.json": () =>
+      n(
+        () => import(`./locale-hi.js`).then((e) => e.n).then((e) => e.default),
+        __vite__mapDeps([11, 1]),
+      ),
+    "./locales/hi/whatsNew.json": () =>
+      n(
+        () => import(`./locale-hi.js`).then((e) => e.t).then((e) => e.default),
+        __vite__mapDeps([11, 1]),
+      ),
+    "./locales/hu/app.json": () =>
+      n(
+        () => import(`./locale-hu.js`).then((e) => e.S).then((e) => e.default),
+        __vite__mapDeps([12, 1]),
+      ),
+    "./locales/hu/auth.json": () =>
+      n(
+        () => import(`./locale-hu.js`).then((e) => e.x).then((e) => e.default),
+        __vite__mapDeps([12, 1]),
+      ),
+    "./locales/hu/common.json": () =>
+      n(
+        () => import(`./locale-hu.js`).then((e) => e.b).then((e) => e.default),
+        __vite__mapDeps([12, 1]),
+      ),
+    "./locales/hu/downloads.json": () =>
+      n(
+        () => import(`./locale-hu.js`).then((e) => e.y).then((e) => e.default),
+        __vite__mapDeps([12, 1]),
+      ),
+    "./locales/hu/errors.json": () =>
+      n(
+        () => import(`./locale-hu.js`).then((e) => e.v).then((e) => e.default),
+        __vite__mapDeps([12, 1]),
+      ),
+    "./locales/hu/eula.json": () =>
+      n(
+        () => import(`./locale-hu.js`).then((e) => e._).then((e) => e.default),
+        __vite__mapDeps([12, 1]),
+      ),
+    "./locales/hu/externalLibrary.json": () =>
+      n(
+        () => import(`./locale-hu.js`).then((e) => e.g).then((e) => e.default),
+        __vite__mapDeps([12, 1]),
+      ),
+    "./locales/hu/fab.json": () =>
+      n(
+        () => import(`./locale-hu.js`).then((e) => e.h).then((e) => e.default),
+        __vite__mapDeps([12, 1]),
+      ),
+    "./locales/hu/feedback.json": () =>
+      n(
+        () => import(`./locale-hu.js`).then((e) => e.m).then((e) => e.default),
+        __vite__mapDeps([12, 1]),
+      ),
+    "./locales/hu/ftue.json": () =>
+      n(
+        () => import(`./locale-hu.js`).then((e) => e.p).then((e) => e.default),
+        __vite__mapDeps([12, 1]),
+      ),
+    "./locales/hu/games.json": () =>
+      n(
+        () => import(`./locale-hu.js`).then((e) => e.f).then((e) => e.default),
+        __vite__mapDeps([12, 1]),
+      ),
+    "./locales/hu/importScan.json": () =>
+      n(
+        () => import(`./locale-hu.js`).then((e) => e.d).then((e) => e.default),
+        __vite__mapDeps([12, 1]),
+      ),
+    "./locales/hu/installer.json": () =>
+      n(
+        () => import(`./locale-hu.js`).then((e) => e.u).then((e) => e.default),
+        __vite__mapDeps([12, 1]),
+      ),
+    "./locales/hu/library.json": () =>
+      n(
+        () => import(`./locale-hu.js`).then((e) => e.l).then((e) => e.default),
+        __vite__mapDeps([12, 1]),
+      ),
+    "./locales/hu/macos.json": () =>
+      n(
+        () => import(`./locale-hu.js`).then((e) => e.c).then((e) => e.default),
+        __vite__mapDeps([12, 1]),
+      ),
+    "./locales/hu/partner.json": () =>
+      n(
+        () => import(`./locale-hu.js`).then((e) => e.s).then((e) => e.default),
+        __vite__mapDeps([12, 1]),
+      ),
+    "./locales/hu/settings.json": () =>
+      n(
+        () => import(`./locale-hu.js`).then((e) => e.o).then((e) => e.default),
+        __vite__mapDeps([12, 1]),
+      ),
+    "./locales/hu/social.json": () =>
+      n(
+        () => import(`./locale-hu.js`).then((e) => e.a).then((e) => e.default),
+        __vite__mapDeps([12, 1]),
+      ),
+    "./locales/hu/system.json": () =>
+      n(
+        () => import(`./locale-hu.js`).then((e) => e.i).then((e) => e.default),
+        __vite__mapDeps([12, 1]),
+      ),
+    "./locales/hu/uePdp.json": () =>
+      n(
+        () => import(`./locale-hu.js`).then((e) => e.r).then((e) => e.default),
+        __vite__mapDeps([12, 1]),
+      ),
+    "./locales/hu/unrealEngine.json": () =>
+      n(
+        () => import(`./locale-hu.js`).then((e) => e.n).then((e) => e.default),
+        __vite__mapDeps([12, 1]),
+      ),
+    "./locales/hu/whatsNew.json": () =>
+      n(
+        () => import(`./locale-hu.js`).then((e) => e.t).then((e) => e.default),
+        __vite__mapDeps([12, 1]),
+      ),
+    "./locales/id/app.json": () =>
+      n(
+        () => import(`./locale-id.js`).then((e) => e.S).then((e) => e.default),
+        __vite__mapDeps([13, 1]),
+      ),
+    "./locales/id/auth.json": () =>
+      n(
+        () => import(`./locale-id.js`).then((e) => e.x).then((e) => e.default),
+        __vite__mapDeps([13, 1]),
+      ),
+    "./locales/id/common.json": () =>
+      n(
+        () => import(`./locale-id.js`).then((e) => e.b).then((e) => e.default),
+        __vite__mapDeps([13, 1]),
+      ),
+    "./locales/id/downloads.json": () =>
+      n(
+        () => import(`./locale-id.js`).then((e) => e.y).then((e) => e.default),
+        __vite__mapDeps([13, 1]),
+      ),
+    "./locales/id/errors.json": () =>
+      n(
+        () => import(`./locale-id.js`).then((e) => e.v).then((e) => e.default),
+        __vite__mapDeps([13, 1]),
+      ),
+    "./locales/id/eula.json": () =>
+      n(
+        () => import(`./locale-id.js`).then((e) => e._).then((e) => e.default),
+        __vite__mapDeps([13, 1]),
+      ),
+    "./locales/id/externalLibrary.json": () =>
+      n(
+        () => import(`./locale-id.js`).then((e) => e.g).then((e) => e.default),
+        __vite__mapDeps([13, 1]),
+      ),
+    "./locales/id/fab.json": () =>
+      n(
+        () => import(`./locale-id.js`).then((e) => e.h).then((e) => e.default),
+        __vite__mapDeps([13, 1]),
+      ),
+    "./locales/id/feedback.json": () =>
+      n(
+        () => import(`./locale-id.js`).then((e) => e.m).then((e) => e.default),
+        __vite__mapDeps([13, 1]),
+      ),
+    "./locales/id/ftue.json": () =>
+      n(
+        () => import(`./locale-id.js`).then((e) => e.p).then((e) => e.default),
+        __vite__mapDeps([13, 1]),
+      ),
+    "./locales/id/games.json": () =>
+      n(
+        () => import(`./locale-id.js`).then((e) => e.f).then((e) => e.default),
+        __vite__mapDeps([13, 1]),
+      ),
+    "./locales/id/importScan.json": () =>
+      n(
+        () => import(`./locale-id.js`).then((e) => e.d).then((e) => e.default),
+        __vite__mapDeps([13, 1]),
+      ),
+    "./locales/id/installer.json": () =>
+      n(
+        () => import(`./locale-id.js`).then((e) => e.u).then((e) => e.default),
+        __vite__mapDeps([13, 1]),
+      ),
+    "./locales/id/library.json": () =>
+      n(
+        () => import(`./locale-id.js`).then((e) => e.l).then((e) => e.default),
+        __vite__mapDeps([13, 1]),
+      ),
+    "./locales/id/macos.json": () =>
+      n(
+        () => import(`./locale-id.js`).then((e) => e.c).then((e) => e.default),
+        __vite__mapDeps([13, 1]),
+      ),
+    "./locales/id/partner.json": () =>
+      n(
+        () => import(`./locale-id.js`).then((e) => e.s).then((e) => e.default),
+        __vite__mapDeps([13, 1]),
+      ),
+    "./locales/id/settings.json": () =>
+      n(
+        () => import(`./locale-id.js`).then((e) => e.o).then((e) => e.default),
+        __vite__mapDeps([13, 1]),
+      ),
+    "./locales/id/social.json": () =>
+      n(
+        () => import(`./locale-id.js`).then((e) => e.a).then((e) => e.default),
+        __vite__mapDeps([13, 1]),
+      ),
+    "./locales/id/system.json": () =>
+      n(
+        () => import(`./locale-id.js`).then((e) => e.i).then((e) => e.default),
+        __vite__mapDeps([13, 1]),
+      ),
+    "./locales/id/uePdp.json": () =>
+      n(
+        () => import(`./locale-id.js`).then((e) => e.r).then((e) => e.default),
+        __vite__mapDeps([13, 1]),
+      ),
+    "./locales/id/unrealEngine.json": () =>
+      n(
+        () => import(`./locale-id.js`).then((e) => e.n).then((e) => e.default),
+        __vite__mapDeps([13, 1]),
+      ),
+    "./locales/id/whatsNew.json": () =>
+      n(
+        () => import(`./locale-id.js`).then((e) => e.t).then((e) => e.default),
+        __vite__mapDeps([13, 1]),
+      ),
+    "./locales/it/app.json": () =>
+      n(
+        () => import(`./locale-it.js`).then((e) => e.S).then((e) => e.default),
+        __vite__mapDeps([14, 1]),
+      ),
+    "./locales/it/auth.json": () =>
+      n(
+        () => import(`./locale-it.js`).then((e) => e.x).then((e) => e.default),
+        __vite__mapDeps([14, 1]),
+      ),
+    "./locales/it/common.json": () =>
+      n(
+        () => import(`./locale-it.js`).then((e) => e.b).then((e) => e.default),
+        __vite__mapDeps([14, 1]),
+      ),
+    "./locales/it/downloads.json": () =>
+      n(
+        () => import(`./locale-it.js`).then((e) => e.y).then((e) => e.default),
+        __vite__mapDeps([14, 1]),
+      ),
+    "./locales/it/errors.json": () =>
+      n(
+        () => import(`./locale-it.js`).then((e) => e.v).then((e) => e.default),
+        __vite__mapDeps([14, 1]),
+      ),
+    "./locales/it/eula.json": () =>
+      n(
+        () => import(`./locale-it.js`).then((e) => e._).then((e) => e.default),
+        __vite__mapDeps([14, 1]),
+      ),
+    "./locales/it/externalLibrary.json": () =>
+      n(
+        () => import(`./locale-it.js`).then((e) => e.g).then((e) => e.default),
+        __vite__mapDeps([14, 1]),
+      ),
+    "./locales/it/fab.json": () =>
+      n(
+        () => import(`./locale-it.js`).then((e) => e.h).then((e) => e.default),
+        __vite__mapDeps([14, 1]),
+      ),
+    "./locales/it/feedback.json": () =>
+      n(
+        () => import(`./locale-it.js`).then((e) => e.m).then((e) => e.default),
+        __vite__mapDeps([14, 1]),
+      ),
+    "./locales/it/ftue.json": () =>
+      n(
+        () => import(`./locale-it.js`).then((e) => e.p).then((e) => e.default),
+        __vite__mapDeps([14, 1]),
+      ),
+    "./locales/it/games.json": () =>
+      n(
+        () => import(`./locale-it.js`).then((e) => e.f).then((e) => e.default),
+        __vite__mapDeps([14, 1]),
+      ),
+    "./locales/it/importScan.json": () =>
+      n(
+        () => import(`./locale-it.js`).then((e) => e.d).then((e) => e.default),
+        __vite__mapDeps([14, 1]),
+      ),
+    "./locales/it/installer.json": () =>
+      n(
+        () => import(`./locale-it.js`).then((e) => e.u).then((e) => e.default),
+        __vite__mapDeps([14, 1]),
+      ),
+    "./locales/it/library.json": () =>
+      n(
+        () => import(`./locale-it.js`).then((e) => e.l).then((e) => e.default),
+        __vite__mapDeps([14, 1]),
+      ),
+    "./locales/it/macos.json": () =>
+      n(
+        () => import(`./locale-it.js`).then((e) => e.c).then((e) => e.default),
+        __vite__mapDeps([14, 1]),
+      ),
+    "./locales/it/partner.json": () =>
+      n(
+        () => import(`./locale-it.js`).then((e) => e.s).then((e) => e.default),
+        __vite__mapDeps([14, 1]),
+      ),
+    "./locales/it/settings.json": () =>
+      n(
+        () => import(`./locale-it.js`).then((e) => e.o).then((e) => e.default),
+        __vite__mapDeps([14, 1]),
+      ),
+    "./locales/it/social.json": () =>
+      n(
+        () => import(`./locale-it.js`).then((e) => e.a).then((e) => e.default),
+        __vite__mapDeps([14, 1]),
+      ),
+    "./locales/it/system.json": () =>
+      n(
+        () => import(`./locale-it.js`).then((e) => e.i).then((e) => e.default),
+        __vite__mapDeps([14, 1]),
+      ),
+    "./locales/it/uePdp.json": () =>
+      n(
+        () => import(`./locale-it.js`).then((e) => e.r).then((e) => e.default),
+        __vite__mapDeps([14, 1]),
+      ),
+    "./locales/it/unrealEngine.json": () =>
+      n(
+        () => import(`./locale-it.js`).then((e) => e.n).then((e) => e.default),
+        __vite__mapDeps([14, 1]),
+      ),
+    "./locales/it/whatsNew.json": () =>
+      n(
+        () => import(`./locale-it.js`).then((e) => e.t).then((e) => e.default),
+        __vite__mapDeps([14, 1]),
+      ),
+    "./locales/ja/app.json": () =>
+      n(
+        () => import(`./locale-ja.js`).then((e) => e.S).then((e) => e.default),
+        __vite__mapDeps([15, 1]),
+      ),
+    "./locales/ja/auth.json": () =>
+      n(
+        () => import(`./locale-ja.js`).then((e) => e.x).then((e) => e.default),
+        __vite__mapDeps([15, 1]),
+      ),
+    "./locales/ja/common.json": () =>
+      n(
+        () => import(`./locale-ja.js`).then((e) => e.b).then((e) => e.default),
+        __vite__mapDeps([15, 1]),
+      ),
+    "./locales/ja/downloads.json": () =>
+      n(
+        () => import(`./locale-ja.js`).then((e) => e.y).then((e) => e.default),
+        __vite__mapDeps([15, 1]),
+      ),
+    "./locales/ja/errors.json": () =>
+      n(
+        () => import(`./locale-ja.js`).then((e) => e.v).then((e) => e.default),
+        __vite__mapDeps([15, 1]),
+      ),
+    "./locales/ja/eula.json": () =>
+      n(
+        () => import(`./locale-ja.js`).then((e) => e._).then((e) => e.default),
+        __vite__mapDeps([15, 1]),
+      ),
+    "./locales/ja/externalLibrary.json": () =>
+      n(
+        () => import(`./locale-ja.js`).then((e) => e.g).then((e) => e.default),
+        __vite__mapDeps([15, 1]),
+      ),
+    "./locales/ja/fab.json": () =>
+      n(
+        () => import(`./locale-ja.js`).then((e) => e.h).then((e) => e.default),
+        __vite__mapDeps([15, 1]),
+      ),
+    "./locales/ja/feedback.json": () =>
+      n(
+        () => import(`./locale-ja.js`).then((e) => e.m).then((e) => e.default),
+        __vite__mapDeps([15, 1]),
+      ),
+    "./locales/ja/ftue.json": () =>
+      n(
+        () => import(`./locale-ja.js`).then((e) => e.p).then((e) => e.default),
+        __vite__mapDeps([15, 1]),
+      ),
+    "./locales/ja/games.json": () =>
+      n(
+        () => import(`./locale-ja.js`).then((e) => e.f).then((e) => e.default),
+        __vite__mapDeps([15, 1]),
+      ),
+    "./locales/ja/importScan.json": () =>
+      n(
+        () => import(`./locale-ja.js`).then((e) => e.d).then((e) => e.default),
+        __vite__mapDeps([15, 1]),
+      ),
+    "./locales/ja/installer.json": () =>
+      n(
+        () => import(`./locale-ja.js`).then((e) => e.u).then((e) => e.default),
+        __vite__mapDeps([15, 1]),
+      ),
+    "./locales/ja/library.json": () =>
+      n(
+        () => import(`./locale-ja.js`).then((e) => e.l).then((e) => e.default),
+        __vite__mapDeps([15, 1]),
+      ),
+    "./locales/ja/macos.json": () =>
+      n(
+        () => import(`./locale-ja.js`).then((e) => e.c).then((e) => e.default),
+        __vite__mapDeps([15, 1]),
+      ),
+    "./locales/ja/partner.json": () =>
+      n(
+        () => import(`./locale-ja.js`).then((e) => e.s).then((e) => e.default),
+        __vite__mapDeps([15, 1]),
+      ),
+    "./locales/ja/settings.json": () =>
+      n(
+        () => import(`./locale-ja.js`).then((e) => e.o).then((e) => e.default),
+        __vite__mapDeps([15, 1]),
+      ),
+    "./locales/ja/social.json": () =>
+      n(
+        () => import(`./locale-ja.js`).then((e) => e.a).then((e) => e.default),
+        __vite__mapDeps([15, 1]),
+      ),
+    "./locales/ja/system.json": () =>
+      n(
+        () => import(`./locale-ja.js`).then((e) => e.i).then((e) => e.default),
+        __vite__mapDeps([15, 1]),
+      ),
+    "./locales/ja/uePdp.json": () =>
+      n(
+        () => import(`./locale-ja.js`).then((e) => e.r).then((e) => e.default),
+        __vite__mapDeps([15, 1]),
+      ),
+    "./locales/ja/unrealEngine.json": () =>
+      n(
+        () => import(`./locale-ja.js`).then((e) => e.n).then((e) => e.default),
+        __vite__mapDeps([15, 1]),
+      ),
+    "./locales/ja/whatsNew.json": () =>
+      n(
+        () => import(`./locale-ja.js`).then((e) => e.t).then((e) => e.default),
+        __vite__mapDeps([15, 1]),
+      ),
+    "./locales/ko/app.json": () =>
+      n(
+        () => import(`./locale-ko.js`).then((e) => e.S).then((e) => e.default),
+        __vite__mapDeps([16, 1]),
+      ),
+    "./locales/ko/auth.json": () =>
+      n(
+        () => import(`./locale-ko.js`).then((e) => e.x).then((e) => e.default),
+        __vite__mapDeps([16, 1]),
+      ),
+    "./locales/ko/common.json": () =>
+      n(
+        () => import(`./locale-ko.js`).then((e) => e.b).then((e) => e.default),
+        __vite__mapDeps([16, 1]),
+      ),
+    "./locales/ko/downloads.json": () =>
+      n(
+        () => import(`./locale-ko.js`).then((e) => e.y).then((e) => e.default),
+        __vite__mapDeps([16, 1]),
+      ),
+    "./locales/ko/errors.json": () =>
+      n(
+        () => import(`./locale-ko.js`).then((e) => e.v).then((e) => e.default),
+        __vite__mapDeps([16, 1]),
+      ),
+    "./locales/ko/eula.json": () =>
+      n(
+        () => import(`./locale-ko.js`).then((e) => e._).then((e) => e.default),
+        __vite__mapDeps([16, 1]),
+      ),
+    "./locales/ko/externalLibrary.json": () =>
+      n(
+        () => import(`./locale-ko.js`).then((e) => e.g).then((e) => e.default),
+        __vite__mapDeps([16, 1]),
+      ),
+    "./locales/ko/fab.json": () =>
+      n(
+        () => import(`./locale-ko.js`).then((e) => e.h).then((e) => e.default),
+        __vite__mapDeps([16, 1]),
+      ),
+    "./locales/ko/feedback.json": () =>
+      n(
+        () => import(`./locale-ko.js`).then((e) => e.m).then((e) => e.default),
+        __vite__mapDeps([16, 1]),
+      ),
+    "./locales/ko/ftue.json": () =>
+      n(
+        () => import(`./locale-ko.js`).then((e) => e.p).then((e) => e.default),
+        __vite__mapDeps([16, 1]),
+      ),
+    "./locales/ko/games.json": () =>
+      n(
+        () => import(`./locale-ko.js`).then((e) => e.f).then((e) => e.default),
+        __vite__mapDeps([16, 1]),
+      ),
+    "./locales/ko/importScan.json": () =>
+      n(
+        () => import(`./locale-ko.js`).then((e) => e.d).then((e) => e.default),
+        __vite__mapDeps([16, 1]),
+      ),
+    "./locales/ko/installer.json": () =>
+      n(
+        () => import(`./locale-ko.js`).then((e) => e.u).then((e) => e.default),
+        __vite__mapDeps([16, 1]),
+      ),
+    "./locales/ko/library.json": () =>
+      n(
+        () => import(`./locale-ko.js`).then((e) => e.l).then((e) => e.default),
+        __vite__mapDeps([16, 1]),
+      ),
+    "./locales/ko/macos.json": () =>
+      n(
+        () => import(`./locale-ko.js`).then((e) => e.c).then((e) => e.default),
+        __vite__mapDeps([16, 1]),
+      ),
+    "./locales/ko/partner.json": () =>
+      n(
+        () => import(`./locale-ko.js`).then((e) => e.s).then((e) => e.default),
+        __vite__mapDeps([16, 1]),
+      ),
+    "./locales/ko/settings.json": () =>
+      n(
+        () => import(`./locale-ko.js`).then((e) => e.o).then((e) => e.default),
+        __vite__mapDeps([16, 1]),
+      ),
+    "./locales/ko/social.json": () =>
+      n(
+        () => import(`./locale-ko.js`).then((e) => e.a).then((e) => e.default),
+        __vite__mapDeps([16, 1]),
+      ),
+    "./locales/ko/system.json": () =>
+      n(
+        () => import(`./locale-ko.js`).then((e) => e.i).then((e) => e.default),
+        __vite__mapDeps([16, 1]),
+      ),
+    "./locales/ko/uePdp.json": () =>
+      n(
+        () => import(`./locale-ko.js`).then((e) => e.r).then((e) => e.default),
+        __vite__mapDeps([16, 1]),
+      ),
+    "./locales/ko/unrealEngine.json": () =>
+      n(
+        () => import(`./locale-ko.js`).then((e) => e.n).then((e) => e.default),
+        __vite__mapDeps([16, 1]),
+      ),
+    "./locales/ko/whatsNew.json": () =>
+      n(
+        () => import(`./locale-ko.js`).then((e) => e.t).then((e) => e.default),
+        __vite__mapDeps([16, 1]),
+      ),
+    "./locales/ms/app.json": () =>
+      n(
+        () => import(`./locale-ms.js`).then((e) => e.S).then((e) => e.default),
+        __vite__mapDeps([17, 1]),
+      ),
+    "./locales/ms/auth.json": () =>
+      n(
+        () => import(`./locale-ms.js`).then((e) => e.x).then((e) => e.default),
+        __vite__mapDeps([17, 1]),
+      ),
+    "./locales/ms/common.json": () =>
+      n(
+        () => import(`./locale-ms.js`).then((e) => e.b).then((e) => e.default),
+        __vite__mapDeps([17, 1]),
+      ),
+    "./locales/ms/downloads.json": () =>
+      n(
+        () => import(`./locale-ms.js`).then((e) => e.y).then((e) => e.default),
+        __vite__mapDeps([17, 1]),
+      ),
+    "./locales/ms/errors.json": () =>
+      n(
+        () => import(`./locale-ms.js`).then((e) => e.v).then((e) => e.default),
+        __vite__mapDeps([17, 1]),
+      ),
+    "./locales/ms/eula.json": () =>
+      n(
+        () => import(`./locale-ms.js`).then((e) => e._).then((e) => e.default),
+        __vite__mapDeps([17, 1]),
+      ),
+    "./locales/ms/externalLibrary.json": () =>
+      n(
+        () => import(`./locale-ms.js`).then((e) => e.g).then((e) => e.default),
+        __vite__mapDeps([17, 1]),
+      ),
+    "./locales/ms/fab.json": () =>
+      n(
+        () => import(`./locale-ms.js`).then((e) => e.h).then((e) => e.default),
+        __vite__mapDeps([17, 1]),
+      ),
+    "./locales/ms/feedback.json": () =>
+      n(
+        () => import(`./locale-ms.js`).then((e) => e.m).then((e) => e.default),
+        __vite__mapDeps([17, 1]),
+      ),
+    "./locales/ms/ftue.json": () =>
+      n(
+        () => import(`./locale-ms.js`).then((e) => e.p).then((e) => e.default),
+        __vite__mapDeps([17, 1]),
+      ),
+    "./locales/ms/games.json": () =>
+      n(
+        () => import(`./locale-ms.js`).then((e) => e.f).then((e) => e.default),
+        __vite__mapDeps([17, 1]),
+      ),
+    "./locales/ms/importScan.json": () =>
+      n(
+        () => import(`./locale-ms.js`).then((e) => e.d).then((e) => e.default),
+        __vite__mapDeps([17, 1]),
+      ),
+    "./locales/ms/installer.json": () =>
+      n(
+        () => import(`./locale-ms.js`).then((e) => e.u).then((e) => e.default),
+        __vite__mapDeps([17, 1]),
+      ),
+    "./locales/ms/library.json": () =>
+      n(
+        () => import(`./locale-ms.js`).then((e) => e.l).then((e) => e.default),
+        __vite__mapDeps([17, 1]),
+      ),
+    "./locales/ms/macos.json": () =>
+      n(
+        () => import(`./locale-ms.js`).then((e) => e.c).then((e) => e.default),
+        __vite__mapDeps([17, 1]),
+      ),
+    "./locales/ms/partner.json": () =>
+      n(
+        () => import(`./locale-ms.js`).then((e) => e.s).then((e) => e.default),
+        __vite__mapDeps([17, 1]),
+      ),
+    "./locales/ms/settings.json": () =>
+      n(
+        () => import(`./locale-ms.js`).then((e) => e.o).then((e) => e.default),
+        __vite__mapDeps([17, 1]),
+      ),
+    "./locales/ms/social.json": () =>
+      n(
+        () => import(`./locale-ms.js`).then((e) => e.a).then((e) => e.default),
+        __vite__mapDeps([17, 1]),
+      ),
+    "./locales/ms/system.json": () =>
+      n(
+        () => import(`./locale-ms.js`).then((e) => e.i).then((e) => e.default),
+        __vite__mapDeps([17, 1]),
+      ),
+    "./locales/ms/uePdp.json": () =>
+      n(
+        () => import(`./locale-ms.js`).then((e) => e.r).then((e) => e.default),
+        __vite__mapDeps([17, 1]),
+      ),
+    "./locales/ms/unrealEngine.json": () =>
+      n(
+        () => import(`./locale-ms.js`).then((e) => e.n).then((e) => e.default),
+        __vite__mapDeps([17, 1]),
+      ),
+    "./locales/ms/whatsNew.json": () =>
+      n(
+        () => import(`./locale-ms.js`).then((e) => e.t).then((e) => e.default),
+        __vite__mapDeps([17, 1]),
+      ),
+    "./locales/nl/app.json": () =>
+      n(
+        () => import(`./locale-nl.js`).then((e) => e.S).then((e) => e.default),
+        __vite__mapDeps([18, 1]),
+      ),
+    "./locales/nl/auth.json": () =>
+      n(
+        () => import(`./locale-nl.js`).then((e) => e.x).then((e) => e.default),
+        __vite__mapDeps([18, 1]),
+      ),
+    "./locales/nl/common.json": () =>
+      n(
+        () => import(`./locale-nl.js`).then((e) => e.b).then((e) => e.default),
+        __vite__mapDeps([18, 1]),
+      ),
+    "./locales/nl/downloads.json": () =>
+      n(
+        () => import(`./locale-nl.js`).then((e) => e.y).then((e) => e.default),
+        __vite__mapDeps([18, 1]),
+      ),
+    "./locales/nl/errors.json": () =>
+      n(
+        () => import(`./locale-nl.js`).then((e) => e.v).then((e) => e.default),
+        __vite__mapDeps([18, 1]),
+      ),
+    "./locales/nl/eula.json": () =>
+      n(
+        () => import(`./locale-nl.js`).then((e) => e._).then((e) => e.default),
+        __vite__mapDeps([18, 1]),
+      ),
+    "./locales/nl/externalLibrary.json": () =>
+      n(
+        () => import(`./locale-nl.js`).then((e) => e.g).then((e) => e.default),
+        __vite__mapDeps([18, 1]),
+      ),
+    "./locales/nl/fab.json": () =>
+      n(
+        () => import(`./locale-nl.js`).then((e) => e.h).then((e) => e.default),
+        __vite__mapDeps([18, 1]),
+      ),
+    "./locales/nl/feedback.json": () =>
+      n(
+        () => import(`./locale-nl.js`).then((e) => e.m).then((e) => e.default),
+        __vite__mapDeps([18, 1]),
+      ),
+    "./locales/nl/ftue.json": () =>
+      n(
+        () => import(`./locale-nl.js`).then((e) => e.p).then((e) => e.default),
+        __vite__mapDeps([18, 1]),
+      ),
+    "./locales/nl/games.json": () =>
+      n(
+        () => import(`./locale-nl.js`).then((e) => e.f).then((e) => e.default),
+        __vite__mapDeps([18, 1]),
+      ),
+    "./locales/nl/importScan.json": () =>
+      n(
+        () => import(`./locale-nl.js`).then((e) => e.d).then((e) => e.default),
+        __vite__mapDeps([18, 1]),
+      ),
+    "./locales/nl/installer.json": () =>
+      n(
+        () => import(`./locale-nl.js`).then((e) => e.u).then((e) => e.default),
+        __vite__mapDeps([18, 1]),
+      ),
+    "./locales/nl/library.json": () =>
+      n(
+        () => import(`./locale-nl.js`).then((e) => e.l).then((e) => e.default),
+        __vite__mapDeps([18, 1]),
+      ),
+    "./locales/nl/macos.json": () =>
+      n(
+        () => import(`./locale-nl.js`).then((e) => e.c).then((e) => e.default),
+        __vite__mapDeps([18, 1]),
+      ),
+    "./locales/nl/partner.json": () =>
+      n(
+        () => import(`./locale-nl.js`).then((e) => e.s).then((e) => e.default),
+        __vite__mapDeps([18, 1]),
+      ),
+    "./locales/nl/settings.json": () =>
+      n(
+        () => import(`./locale-nl.js`).then((e) => e.o).then((e) => e.default),
+        __vite__mapDeps([18, 1]),
+      ),
+    "./locales/nl/social.json": () =>
+      n(
+        () => import(`./locale-nl.js`).then((e) => e.a).then((e) => e.default),
+        __vite__mapDeps([18, 1]),
+      ),
+    "./locales/nl/system.json": () =>
+      n(
+        () => import(`./locale-nl.js`).then((e) => e.i).then((e) => e.default),
+        __vite__mapDeps([18, 1]),
+      ),
+    "./locales/nl/uePdp.json": () =>
+      n(
+        () => import(`./locale-nl.js`).then((e) => e.r).then((e) => e.default),
+        __vite__mapDeps([18, 1]),
+      ),
+    "./locales/nl/unrealEngine.json": () =>
+      n(
+        () => import(`./locale-nl.js`).then((e) => e.n).then((e) => e.default),
+        __vite__mapDeps([18, 1]),
+      ),
+    "./locales/nl/whatsNew.json": () =>
+      n(
+        () => import(`./locale-nl.js`).then((e) => e.t).then((e) => e.default),
+        __vite__mapDeps([18, 1]),
+      ),
+    "./locales/no/app.json": () =>
+      n(
+        () => import(`./locale-no.js`).then((e) => e.S).then((e) => e.default),
+        __vite__mapDeps([19, 1]),
+      ),
+    "./locales/no/auth.json": () =>
+      n(
+        () => import(`./locale-no.js`).then((e) => e.x).then((e) => e.default),
+        __vite__mapDeps([19, 1]),
+      ),
+    "./locales/no/common.json": () =>
+      n(
+        () => import(`./locale-no.js`).then((e) => e.b).then((e) => e.default),
+        __vite__mapDeps([19, 1]),
+      ),
+    "./locales/no/downloads.json": () =>
+      n(
+        () => import(`./locale-no.js`).then((e) => e.y).then((e) => e.default),
+        __vite__mapDeps([19, 1]),
+      ),
+    "./locales/no/errors.json": () =>
+      n(
+        () => import(`./locale-no.js`).then((e) => e.v).then((e) => e.default),
+        __vite__mapDeps([19, 1]),
+      ),
+    "./locales/no/eula.json": () =>
+      n(
+        () => import(`./locale-no.js`).then((e) => e._).then((e) => e.default),
+        __vite__mapDeps([19, 1]),
+      ),
+    "./locales/no/externalLibrary.json": () =>
+      n(
+        () => import(`./locale-no.js`).then((e) => e.g).then((e) => e.default),
+        __vite__mapDeps([19, 1]),
+      ),
+    "./locales/no/fab.json": () =>
+      n(
+        () => import(`./locale-no.js`).then((e) => e.h).then((e) => e.default),
+        __vite__mapDeps([19, 1]),
+      ),
+    "./locales/no/feedback.json": () =>
+      n(
+        () => import(`./locale-no.js`).then((e) => e.m).then((e) => e.default),
+        __vite__mapDeps([19, 1]),
+      ),
+    "./locales/no/ftue.json": () =>
+      n(
+        () => import(`./locale-no.js`).then((e) => e.p).then((e) => e.default),
+        __vite__mapDeps([19, 1]),
+      ),
+    "./locales/no/games.json": () =>
+      n(
+        () => import(`./locale-no.js`).then((e) => e.f).then((e) => e.default),
+        __vite__mapDeps([19, 1]),
+      ),
+    "./locales/no/importScan.json": () =>
+      n(
+        () => import(`./locale-no.js`).then((e) => e.d).then((e) => e.default),
+        __vite__mapDeps([19, 1]),
+      ),
+    "./locales/no/installer.json": () =>
+      n(
+        () => import(`./locale-no.js`).then((e) => e.u).then((e) => e.default),
+        __vite__mapDeps([19, 1]),
+      ),
+    "./locales/no/library.json": () =>
+      n(
+        () => import(`./locale-no.js`).then((e) => e.l).then((e) => e.default),
+        __vite__mapDeps([19, 1]),
+      ),
+    "./locales/no/macos.json": () =>
+      n(
+        () => import(`./locale-no.js`).then((e) => e.c).then((e) => e.default),
+        __vite__mapDeps([19, 1]),
+      ),
+    "./locales/no/partner.json": () =>
+      n(
+        () => import(`./locale-no.js`).then((e) => e.s).then((e) => e.default),
+        __vite__mapDeps([19, 1]),
+      ),
+    "./locales/no/settings.json": () =>
+      n(
+        () => import(`./locale-no.js`).then((e) => e.o).then((e) => e.default),
+        __vite__mapDeps([19, 1]),
+      ),
+    "./locales/no/social.json": () =>
+      n(
+        () => import(`./locale-no.js`).then((e) => e.a).then((e) => e.default),
+        __vite__mapDeps([19, 1]),
+      ),
+    "./locales/no/system.json": () =>
+      n(
+        () => import(`./locale-no.js`).then((e) => e.i).then((e) => e.default),
+        __vite__mapDeps([19, 1]),
+      ),
+    "./locales/no/uePdp.json": () =>
+      n(
+        () => import(`./locale-no.js`).then((e) => e.r).then((e) => e.default),
+        __vite__mapDeps([19, 1]),
+      ),
+    "./locales/no/unrealEngine.json": () =>
+      n(
+        () => import(`./locale-no.js`).then((e) => e.n).then((e) => e.default),
+        __vite__mapDeps([19, 1]),
+      ),
+    "./locales/no/whatsNew.json": () =>
+      n(
+        () => import(`./locale-no.js`).then((e) => e.t).then((e) => e.default),
+        __vite__mapDeps([19, 1]),
+      ),
+    "./locales/pl/app.json": () =>
+      n(
+        () => import(`./locale-pl.js`).then((e) => e.S).then((e) => e.default),
+        __vite__mapDeps([20, 1]),
+      ),
+    "./locales/pl/auth.json": () =>
+      n(
+        () => import(`./locale-pl.js`).then((e) => e.x).then((e) => e.default),
+        __vite__mapDeps([20, 1]),
+      ),
+    "./locales/pl/common.json": () =>
+      n(
+        () => import(`./locale-pl.js`).then((e) => e.b).then((e) => e.default),
+        __vite__mapDeps([20, 1]),
+      ),
+    "./locales/pl/downloads.json": () =>
+      n(
+        () => import(`./locale-pl.js`).then((e) => e.y).then((e) => e.default),
+        __vite__mapDeps([20, 1]),
+      ),
+    "./locales/pl/errors.json": () =>
+      n(
+        () => import(`./locale-pl.js`).then((e) => e.v).then((e) => e.default),
+        __vite__mapDeps([20, 1]),
+      ),
+    "./locales/pl/eula.json": () =>
+      n(
+        () => import(`./locale-pl.js`).then((e) => e._).then((e) => e.default),
+        __vite__mapDeps([20, 1]),
+      ),
+    "./locales/pl/externalLibrary.json": () =>
+      n(
+        () => import(`./locale-pl.js`).then((e) => e.g).then((e) => e.default),
+        __vite__mapDeps([20, 1]),
+      ),
+    "./locales/pl/fab.json": () =>
+      n(
+        () => import(`./locale-pl.js`).then((e) => e.h).then((e) => e.default),
+        __vite__mapDeps([20, 1]),
+      ),
+    "./locales/pl/feedback.json": () =>
+      n(
+        () => import(`./locale-pl.js`).then((e) => e.m).then((e) => e.default),
+        __vite__mapDeps([20, 1]),
+      ),
+    "./locales/pl/ftue.json": () =>
+      n(
+        () => import(`./locale-pl.js`).then((e) => e.p).then((e) => e.default),
+        __vite__mapDeps([20, 1]),
+      ),
+    "./locales/pl/games.json": () =>
+      n(
+        () => import(`./locale-pl.js`).then((e) => e.f).then((e) => e.default),
+        __vite__mapDeps([20, 1]),
+      ),
+    "./locales/pl/importScan.json": () =>
+      n(
+        () => import(`./locale-pl.js`).then((e) => e.d).then((e) => e.default),
+        __vite__mapDeps([20, 1]),
+      ),
+    "./locales/pl/installer.json": () =>
+      n(
+        () => import(`./locale-pl.js`).then((e) => e.u).then((e) => e.default),
+        __vite__mapDeps([20, 1]),
+      ),
+    "./locales/pl/library.json": () =>
+      n(
+        () => import(`./locale-pl.js`).then((e) => e.l).then((e) => e.default),
+        __vite__mapDeps([20, 1]),
+      ),
+    "./locales/pl/macos.json": () =>
+      n(
+        () => import(`./locale-pl.js`).then((e) => e.c).then((e) => e.default),
+        __vite__mapDeps([20, 1]),
+      ),
+    "./locales/pl/partner.json": () =>
+      n(
+        () => import(`./locale-pl.js`).then((e) => e.s).then((e) => e.default),
+        __vite__mapDeps([20, 1]),
+      ),
+    "./locales/pl/settings.json": () =>
+      n(
+        () => import(`./locale-pl.js`).then((e) => e.o).then((e) => e.default),
+        __vite__mapDeps([20, 1]),
+      ),
+    "./locales/pl/social.json": () =>
+      n(
+        () => import(`./locale-pl.js`).then((e) => e.a).then((e) => e.default),
+        __vite__mapDeps([20, 1]),
+      ),
+    "./locales/pl/system.json": () =>
+      n(
+        () => import(`./locale-pl.js`).then((e) => e.i).then((e) => e.default),
+        __vite__mapDeps([20, 1]),
+      ),
+    "./locales/pl/uePdp.json": () =>
+      n(
+        () => import(`./locale-pl.js`).then((e) => e.r).then((e) => e.default),
+        __vite__mapDeps([20, 1]),
+      ),
+    "./locales/pl/unrealEngine.json": () =>
+      n(
+        () => import(`./locale-pl.js`).then((e) => e.n).then((e) => e.default),
+        __vite__mapDeps([20, 1]),
+      ),
+    "./locales/pl/whatsNew.json": () =>
+      n(
+        () => import(`./locale-pl.js`).then((e) => e.t).then((e) => e.default),
+        __vite__mapDeps([20, 1]),
+      ),
+    "./locales/pt/app.json": () =>
+      n(
+        () => import(`./locale-pt.js`).then((e) => e.S).then((e) => e.default),
+        __vite__mapDeps([21, 1]),
+      ),
+    "./locales/pt/auth.json": () =>
+      n(
+        () => import(`./locale-pt.js`).then((e) => e.x).then((e) => e.default),
+        __vite__mapDeps([21, 1]),
+      ),
+    "./locales/pt/common.json": () =>
+      n(
+        () => import(`./locale-pt.js`).then((e) => e.b).then((e) => e.default),
+        __vite__mapDeps([21, 1]),
+      ),
+    "./locales/pt/downloads.json": () =>
+      n(
+        () => import(`./locale-pt.js`).then((e) => e.y).then((e) => e.default),
+        __vite__mapDeps([21, 1]),
+      ),
+    "./locales/pt/errors.json": () =>
+      n(
+        () => import(`./locale-pt.js`).then((e) => e.v).then((e) => e.default),
+        __vite__mapDeps([21, 1]),
+      ),
+    "./locales/pt/eula.json": () =>
+      n(
+        () => import(`./locale-pt.js`).then((e) => e._).then((e) => e.default),
+        __vite__mapDeps([21, 1]),
+      ),
+    "./locales/pt/externalLibrary.json": () =>
+      n(
+        () => import(`./locale-pt.js`).then((e) => e.g).then((e) => e.default),
+        __vite__mapDeps([21, 1]),
+      ),
+    "./locales/pt/fab.json": () =>
+      n(
+        () => import(`./locale-pt.js`).then((e) => e.h).then((e) => e.default),
+        __vite__mapDeps([21, 1]),
+      ),
+    "./locales/pt/feedback.json": () =>
+      n(
+        () => import(`./locale-pt.js`).then((e) => e.m).then((e) => e.default),
+        __vite__mapDeps([21, 1]),
+      ),
+    "./locales/pt/ftue.json": () =>
+      n(
+        () => import(`./locale-pt.js`).then((e) => e.p).then((e) => e.default),
+        __vite__mapDeps([21, 1]),
+      ),
+    "./locales/pt/games.json": () =>
+      n(
+        () => import(`./locale-pt.js`).then((e) => e.f).then((e) => e.default),
+        __vite__mapDeps([21, 1]),
+      ),
+    "./locales/pt/importScan.json": () =>
+      n(
+        () => import(`./locale-pt.js`).then((e) => e.d).then((e) => e.default),
+        __vite__mapDeps([21, 1]),
+      ),
+    "./locales/pt/installer.json": () =>
+      n(
+        () => import(`./locale-pt.js`).then((e) => e.u).then((e) => e.default),
+        __vite__mapDeps([21, 1]),
+      ),
+    "./locales/pt/library.json": () =>
+      n(
+        () => import(`./locale-pt.js`).then((e) => e.l).then((e) => e.default),
+        __vite__mapDeps([21, 1]),
+      ),
+    "./locales/pt/macos.json": () =>
+      n(
+        () => import(`./locale-pt.js`).then((e) => e.c).then((e) => e.default),
+        __vite__mapDeps([21, 1]),
+      ),
+    "./locales/pt/partner.json": () =>
+      n(
+        () => import(`./locale-pt.js`).then((e) => e.s).then((e) => e.default),
+        __vite__mapDeps([21, 1]),
+      ),
+    "./locales/pt/settings.json": () =>
+      n(
+        () => import(`./locale-pt.js`).then((e) => e.o).then((e) => e.default),
+        __vite__mapDeps([21, 1]),
+      ),
+    "./locales/pt/social.json": () =>
+      n(
+        () => import(`./locale-pt.js`).then((e) => e.a).then((e) => e.default),
+        __vite__mapDeps([21, 1]),
+      ),
+    "./locales/pt/system.json": () =>
+      n(
+        () => import(`./locale-pt.js`).then((e) => e.i).then((e) => e.default),
+        __vite__mapDeps([21, 1]),
+      ),
+    "./locales/pt/uePdp.json": () =>
+      n(
+        () => import(`./locale-pt.js`).then((e) => e.r).then((e) => e.default),
+        __vite__mapDeps([21, 1]),
+      ),
+    "./locales/pt/unrealEngine.json": () =>
+      n(
+        () => import(`./locale-pt.js`).then((e) => e.n).then((e) => e.default),
+        __vite__mapDeps([21, 1]),
+      ),
+    "./locales/pt/whatsNew.json": () =>
+      n(
+        () => import(`./locale-pt.js`).then((e) => e.t).then((e) => e.default),
+        __vite__mapDeps([21, 1]),
+      ),
+    "./locales/pt-BR/app.json": () =>
+      n(
+        () => import(`./locale-pt-BR.js`).then((e) => e.S).then((e) => e.default),
+        __vite__mapDeps([22, 1]),
+      ),
+    "./locales/pt-BR/auth.json": () =>
+      n(
+        () => import(`./locale-pt-BR.js`).then((e) => e.x).then((e) => e.default),
+        __vite__mapDeps([22, 1]),
+      ),
+    "./locales/pt-BR/common.json": () =>
+      n(
+        () => import(`./locale-pt-BR.js`).then((e) => e.b).then((e) => e.default),
+        __vite__mapDeps([22, 1]),
+      ),
+    "./locales/pt-BR/downloads.json": () =>
+      n(
+        () => import(`./locale-pt-BR.js`).then((e) => e.y).then((e) => e.default),
+        __vite__mapDeps([22, 1]),
+      ),
+    "./locales/pt-BR/errors.json": () =>
+      n(
+        () => import(`./locale-pt-BR.js`).then((e) => e.v).then((e) => e.default),
+        __vite__mapDeps([22, 1]),
+      ),
+    "./locales/pt-BR/eula.json": () =>
+      n(
+        () => import(`./locale-pt-BR.js`).then((e) => e._).then((e) => e.default),
+        __vite__mapDeps([22, 1]),
+      ),
+    "./locales/pt-BR/externalLibrary.json": () =>
+      n(
+        () => import(`./locale-pt-BR.js`).then((e) => e.g).then((e) => e.default),
+        __vite__mapDeps([22, 1]),
+      ),
+    "./locales/pt-BR/fab.json": () =>
+      n(
+        () => import(`./locale-pt-BR.js`).then((e) => e.h).then((e) => e.default),
+        __vite__mapDeps([22, 1]),
+      ),
+    "./locales/pt-BR/feedback.json": () =>
+      n(
+        () => import(`./locale-pt-BR.js`).then((e) => e.m).then((e) => e.default),
+        __vite__mapDeps([22, 1]),
+      ),
+    "./locales/pt-BR/ftue.json": () =>
+      n(
+        () => import(`./locale-pt-BR.js`).then((e) => e.p).then((e) => e.default),
+        __vite__mapDeps([22, 1]),
+      ),
+    "./locales/pt-BR/games.json": () =>
+      n(
+        () => import(`./locale-pt-BR.js`).then((e) => e.f).then((e) => e.default),
+        __vite__mapDeps([22, 1]),
+      ),
+    "./locales/pt-BR/importScan.json": () =>
+      n(
+        () => import(`./locale-pt-BR.js`).then((e) => e.d).then((e) => e.default),
+        __vite__mapDeps([22, 1]),
+      ),
+    "./locales/pt-BR/installer.json": () =>
+      n(
+        () => import(`./locale-pt-BR.js`).then((e) => e.u).then((e) => e.default),
+        __vite__mapDeps([22, 1]),
+      ),
+    "./locales/pt-BR/library.json": () =>
+      n(
+        () => import(`./locale-pt-BR.js`).then((e) => e.l).then((e) => e.default),
+        __vite__mapDeps([22, 1]),
+      ),
+    "./locales/pt-BR/macos.json": () =>
+      n(
+        () => import(`./locale-pt-BR.js`).then((e) => e.c).then((e) => e.default),
+        __vite__mapDeps([22, 1]),
+      ),
+    "./locales/pt-BR/partner.json": () =>
+      n(
+        () => import(`./locale-pt-BR.js`).then((e) => e.s).then((e) => e.default),
+        __vite__mapDeps([22, 1]),
+      ),
+    "./locales/pt-BR/settings.json": () =>
+      n(
+        () => import(`./locale-pt-BR.js`).then((e) => e.o).then((e) => e.default),
+        __vite__mapDeps([22, 1]),
+      ),
+    "./locales/pt-BR/social.json": () =>
+      n(
+        () => import(`./locale-pt-BR.js`).then((e) => e.a).then((e) => e.default),
+        __vite__mapDeps([22, 1]),
+      ),
+    "./locales/pt-BR/system.json": () =>
+      n(
+        () => import(`./locale-pt-BR.js`).then((e) => e.i).then((e) => e.default),
+        __vite__mapDeps([22, 1]),
+      ),
+    "./locales/pt-BR/uePdp.json": () =>
+      n(
+        () => import(`./locale-pt-BR.js`).then((e) => e.r).then((e) => e.default),
+        __vite__mapDeps([22, 1]),
+      ),
+    "./locales/pt-BR/unrealEngine.json": () =>
+      n(
+        () => import(`./locale-pt-BR.js`).then((e) => e.n).then((e) => e.default),
+        __vite__mapDeps([22, 1]),
+      ),
+    "./locales/pt-BR/whatsNew.json": () =>
+      n(
+        () => import(`./locale-pt-BR.js`).then((e) => e.t).then((e) => e.default),
+        __vite__mapDeps([22, 1]),
+      ),
+    "./locales/ro/app.json": () =>
+      n(
+        () => import(`./locale-ro.js`).then((e) => e.S).then((e) => e.default),
+        __vite__mapDeps([23, 1]),
+      ),
+    "./locales/ro/auth.json": () =>
+      n(
+        () => import(`./locale-ro.js`).then((e) => e.x).then((e) => e.default),
+        __vite__mapDeps([23, 1]),
+      ),
+    "./locales/ro/common.json": () =>
+      n(
+        () => import(`./locale-ro.js`).then((e) => e.b).then((e) => e.default),
+        __vite__mapDeps([23, 1]),
+      ),
+    "./locales/ro/downloads.json": () =>
+      n(
+        () => import(`./locale-ro.js`).then((e) => e.y).then((e) => e.default),
+        __vite__mapDeps([23, 1]),
+      ),
+    "./locales/ro/errors.json": () =>
+      n(
+        () => import(`./locale-ro.js`).then((e) => e.v).then((e) => e.default),
+        __vite__mapDeps([23, 1]),
+      ),
+    "./locales/ro/eula.json": () =>
+      n(
+        () => import(`./locale-ro.js`).then((e) => e._).then((e) => e.default),
+        __vite__mapDeps([23, 1]),
+      ),
+    "./locales/ro/externalLibrary.json": () =>
+      n(
+        () => import(`./locale-ro.js`).then((e) => e.g).then((e) => e.default),
+        __vite__mapDeps([23, 1]),
+      ),
+    "./locales/ro/fab.json": () =>
+      n(
+        () => import(`./locale-ro.js`).then((e) => e.h).then((e) => e.default),
+        __vite__mapDeps([23, 1]),
+      ),
+    "./locales/ro/feedback.json": () =>
+      n(
+        () => import(`./locale-ro.js`).then((e) => e.m).then((e) => e.default),
+        __vite__mapDeps([23, 1]),
+      ),
+    "./locales/ro/ftue.json": () =>
+      n(
+        () => import(`./locale-ro.js`).then((e) => e.p).then((e) => e.default),
+        __vite__mapDeps([23, 1]),
+      ),
+    "./locales/ro/games.json": () =>
+      n(
+        () => import(`./locale-ro.js`).then((e) => e.f).then((e) => e.default),
+        __vite__mapDeps([23, 1]),
+      ),
+    "./locales/ro/importScan.json": () =>
+      n(
+        () => import(`./locale-ro.js`).then((e) => e.d).then((e) => e.default),
+        __vite__mapDeps([23, 1]),
+      ),
+    "./locales/ro/installer.json": () =>
+      n(
+        () => import(`./locale-ro.js`).then((e) => e.u).then((e) => e.default),
+        __vite__mapDeps([23, 1]),
+      ),
+    "./locales/ro/library.json": () =>
+      n(
+        () => import(`./locale-ro.js`).then((e) => e.l).then((e) => e.default),
+        __vite__mapDeps([23, 1]),
+      ),
+    "./locales/ro/macos.json": () =>
+      n(
+        () => import(`./locale-ro.js`).then((e) => e.c).then((e) => e.default),
+        __vite__mapDeps([23, 1]),
+      ),
+    "./locales/ro/partner.json": () =>
+      n(
+        () => import(`./locale-ro.js`).then((e) => e.s).then((e) => e.default),
+        __vite__mapDeps([23, 1]),
+      ),
+    "./locales/ro/settings.json": () =>
+      n(
+        () => import(`./locale-ro.js`).then((e) => e.o).then((e) => e.default),
+        __vite__mapDeps([23, 1]),
+      ),
+    "./locales/ro/social.json": () =>
+      n(
+        () => import(`./locale-ro.js`).then((e) => e.a).then((e) => e.default),
+        __vite__mapDeps([23, 1]),
+      ),
+    "./locales/ro/system.json": () =>
+      n(
+        () => import(`./locale-ro.js`).then((e) => e.i).then((e) => e.default),
+        __vite__mapDeps([23, 1]),
+      ),
+    "./locales/ro/uePdp.json": () =>
+      n(
+        () => import(`./locale-ro.js`).then((e) => e.r).then((e) => e.default),
+        __vite__mapDeps([23, 1]),
+      ),
+    "./locales/ro/unrealEngine.json": () =>
+      n(
+        () => import(`./locale-ro.js`).then((e) => e.n).then((e) => e.default),
+        __vite__mapDeps([23, 1]),
+      ),
+    "./locales/ro/whatsNew.json": () =>
+      n(
+        () => import(`./locale-ro.js`).then((e) => e.t).then((e) => e.default),
+        __vite__mapDeps([23, 1]),
+      ),
+    "./locales/ru/app.json": () =>
+      n(
+        () => import(`./locale-ru.js`).then((e) => e.S).then((e) => e.default),
+        __vite__mapDeps([24, 1]),
+      ),
+    "./locales/ru/auth.json": () =>
+      n(
+        () => import(`./locale-ru.js`).then((e) => e.x).then((e) => e.default),
+        __vite__mapDeps([24, 1]),
+      ),
+    "./locales/ru/common.json": () =>
+      n(
+        () => import(`./locale-ru.js`).then((e) => e.b).then((e) => e.default),
+        __vite__mapDeps([24, 1]),
+      ),
+    "./locales/ru/downloads.json": () =>
+      n(
+        () => import(`./locale-ru.js`).then((e) => e.y).then((e) => e.default),
+        __vite__mapDeps([24, 1]),
+      ),
+    "./locales/ru/errors.json": () =>
+      n(
+        () => import(`./locale-ru.js`).then((e) => e.v).then((e) => e.default),
+        __vite__mapDeps([24, 1]),
+      ),
+    "./locales/ru/eula.json": () =>
+      n(
+        () => import(`./locale-ru.js`).then((e) => e._).then((e) => e.default),
+        __vite__mapDeps([24, 1]),
+      ),
+    "./locales/ru/externalLibrary.json": () =>
+      n(
+        () => import(`./locale-ru.js`).then((e) => e.g).then((e) => e.default),
+        __vite__mapDeps([24, 1]),
+      ),
+    "./locales/ru/fab.json": () =>
+      n(
+        () => import(`./locale-ru.js`).then((e) => e.h).then((e) => e.default),
+        __vite__mapDeps([24, 1]),
+      ),
+    "./locales/ru/feedback.json": () =>
+      n(
+        () => import(`./locale-ru.js`).then((e) => e.m).then((e) => e.default),
+        __vite__mapDeps([24, 1]),
+      ),
+    "./locales/ru/ftue.json": () =>
+      n(
+        () => import(`./locale-ru.js`).then((e) => e.p).then((e) => e.default),
+        __vite__mapDeps([24, 1]),
+      ),
+    "./locales/ru/games.json": () =>
+      n(
+        () => import(`./locale-ru.js`).then((e) => e.f).then((e) => e.default),
+        __vite__mapDeps([24, 1]),
+      ),
+    "./locales/ru/importScan.json": () =>
+      n(
+        () => import(`./locale-ru.js`).then((e) => e.d).then((e) => e.default),
+        __vite__mapDeps([24, 1]),
+      ),
+    "./locales/ru/installer.json": () =>
+      n(
+        () => import(`./locale-ru.js`).then((e) => e.u).then((e) => e.default),
+        __vite__mapDeps([24, 1]),
+      ),
+    "./locales/ru/library.json": () =>
+      n(
+        () => import(`./locale-ru.js`).then((e) => e.l).then((e) => e.default),
+        __vite__mapDeps([24, 1]),
+      ),
+    "./locales/ru/macos.json": () =>
+      n(
+        () => import(`./locale-ru.js`).then((e) => e.c).then((e) => e.default),
+        __vite__mapDeps([24, 1]),
+      ),
+    "./locales/ru/partner.json": () =>
+      n(
+        () => import(`./locale-ru.js`).then((e) => e.s).then((e) => e.default),
+        __vite__mapDeps([24, 1]),
+      ),
+    "./locales/ru/settings.json": () =>
+      n(
+        () => import(`./locale-ru.js`).then((e) => e.o).then((e) => e.default),
+        __vite__mapDeps([24, 1]),
+      ),
+    "./locales/ru/social.json": () =>
+      n(
+        () => import(`./locale-ru.js`).then((e) => e.a).then((e) => e.default),
+        __vite__mapDeps([24, 1]),
+      ),
+    "./locales/ru/system.json": () =>
+      n(
+        () => import(`./locale-ru.js`).then((e) => e.i).then((e) => e.default),
+        __vite__mapDeps([24, 1]),
+      ),
+    "./locales/ru/uePdp.json": () =>
+      n(
+        () => import(`./locale-ru.js`).then((e) => e.r).then((e) => e.default),
+        __vite__mapDeps([24, 1]),
+      ),
+    "./locales/ru/unrealEngine.json": () =>
+      n(
+        () => import(`./locale-ru.js`).then((e) => e.n).then((e) => e.default),
+        __vite__mapDeps([24, 1]),
+      ),
+    "./locales/ru/whatsNew.json": () =>
+      n(
+        () => import(`./locale-ru.js`).then((e) => e.t).then((e) => e.default),
+        __vite__mapDeps([24, 1]),
+      ),
+    "./locales/sv/app.json": () =>
+      n(
+        () => import(`./locale-sv.js`).then((e) => e.S).then((e) => e.default),
+        __vite__mapDeps([25, 1]),
+      ),
+    "./locales/sv/auth.json": () =>
+      n(
+        () => import(`./locale-sv.js`).then((e) => e.x).then((e) => e.default),
+        __vite__mapDeps([25, 1]),
+      ),
+    "./locales/sv/common.json": () =>
+      n(
+        () => import(`./locale-sv.js`).then((e) => e.b).then((e) => e.default),
+        __vite__mapDeps([25, 1]),
+      ),
+    "./locales/sv/downloads.json": () =>
+      n(
+        () => import(`./locale-sv.js`).then((e) => e.y).then((e) => e.default),
+        __vite__mapDeps([25, 1]),
+      ),
+    "./locales/sv/errors.json": () =>
+      n(
+        () => import(`./locale-sv.js`).then((e) => e.v).then((e) => e.default),
+        __vite__mapDeps([25, 1]),
+      ),
+    "./locales/sv/eula.json": () =>
+      n(
+        () => import(`./locale-sv.js`).then((e) => e._).then((e) => e.default),
+        __vite__mapDeps([25, 1]),
+      ),
+    "./locales/sv/externalLibrary.json": () =>
+      n(
+        () => import(`./locale-sv.js`).then((e) => e.g).then((e) => e.default),
+        __vite__mapDeps([25, 1]),
+      ),
+    "./locales/sv/fab.json": () =>
+      n(
+        () => import(`./locale-sv.js`).then((e) => e.h).then((e) => e.default),
+        __vite__mapDeps([25, 1]),
+      ),
+    "./locales/sv/feedback.json": () =>
+      n(
+        () => import(`./locale-sv.js`).then((e) => e.m).then((e) => e.default),
+        __vite__mapDeps([25, 1]),
+      ),
+    "./locales/sv/ftue.json": () =>
+      n(
+        () => import(`./locale-sv.js`).then((e) => e.p).then((e) => e.default),
+        __vite__mapDeps([25, 1]),
+      ),
+    "./locales/sv/games.json": () =>
+      n(
+        () => import(`./locale-sv.js`).then((e) => e.f).then((e) => e.default),
+        __vite__mapDeps([25, 1]),
+      ),
+    "./locales/sv/importScan.json": () =>
+      n(
+        () => import(`./locale-sv.js`).then((e) => e.d).then((e) => e.default),
+        __vite__mapDeps([25, 1]),
+      ),
+    "./locales/sv/installer.json": () =>
+      n(
+        () => import(`./locale-sv.js`).then((e) => e.u).then((e) => e.default),
+        __vite__mapDeps([25, 1]),
+      ),
+    "./locales/sv/library.json": () =>
+      n(
+        () => import(`./locale-sv.js`).then((e) => e.l).then((e) => e.default),
+        __vite__mapDeps([25, 1]),
+      ),
+    "./locales/sv/macos.json": () =>
+      n(
+        () => import(`./locale-sv.js`).then((e) => e.c).then((e) => e.default),
+        __vite__mapDeps([25, 1]),
+      ),
+    "./locales/sv/partner.json": () =>
+      n(
+        () => import(`./locale-sv.js`).then((e) => e.s).then((e) => e.default),
+        __vite__mapDeps([25, 1]),
+      ),
+    "./locales/sv/settings.json": () =>
+      n(
+        () => import(`./locale-sv.js`).then((e) => e.o).then((e) => e.default),
+        __vite__mapDeps([25, 1]),
+      ),
+    "./locales/sv/social.json": () =>
+      n(
+        () => import(`./locale-sv.js`).then((e) => e.a).then((e) => e.default),
+        __vite__mapDeps([25, 1]),
+      ),
+    "./locales/sv/system.json": () =>
+      n(
+        () => import(`./locale-sv.js`).then((e) => e.i).then((e) => e.default),
+        __vite__mapDeps([25, 1]),
+      ),
+    "./locales/sv/uePdp.json": () =>
+      n(
+        () => import(`./locale-sv.js`).then((e) => e.r).then((e) => e.default),
+        __vite__mapDeps([25, 1]),
+      ),
+    "./locales/sv/unrealEngine.json": () =>
+      n(
+        () => import(`./locale-sv.js`).then((e) => e.n).then((e) => e.default),
+        __vite__mapDeps([25, 1]),
+      ),
+    "./locales/sv/whatsNew.json": () =>
+      n(
+        () => import(`./locale-sv.js`).then((e) => e.t).then((e) => e.default),
+        __vite__mapDeps([25, 1]),
+      ),
+    "./locales/th/app.json": () =>
+      n(
+        () => import(`./locale-th.js`).then((e) => e.S).then((e) => e.default),
+        __vite__mapDeps([26, 1]),
+      ),
+    "./locales/th/auth.json": () =>
+      n(
+        () => import(`./locale-th.js`).then((e) => e.x).then((e) => e.default),
+        __vite__mapDeps([26, 1]),
+      ),
+    "./locales/th/common.json": () =>
+      n(
+        () => import(`./locale-th.js`).then((e) => e.b).then((e) => e.default),
+        __vite__mapDeps([26, 1]),
+      ),
+    "./locales/th/downloads.json": () =>
+      n(
+        () => import(`./locale-th.js`).then((e) => e.y).then((e) => e.default),
+        __vite__mapDeps([26, 1]),
+      ),
+    "./locales/th/errors.json": () =>
+      n(
+        () => import(`./locale-th.js`).then((e) => e.v).then((e) => e.default),
+        __vite__mapDeps([26, 1]),
+      ),
+    "./locales/th/eula.json": () =>
+      n(
+        () => import(`./locale-th.js`).then((e) => e._).then((e) => e.default),
+        __vite__mapDeps([26, 1]),
+      ),
+    "./locales/th/externalLibrary.json": () =>
+      n(
+        () => import(`./locale-th.js`).then((e) => e.g).then((e) => e.default),
+        __vite__mapDeps([26, 1]),
+      ),
+    "./locales/th/fab.json": () =>
+      n(
+        () => import(`./locale-th.js`).then((e) => e.h).then((e) => e.default),
+        __vite__mapDeps([26, 1]),
+      ),
+    "./locales/th/feedback.json": () =>
+      n(
+        () => import(`./locale-th.js`).then((e) => e.m).then((e) => e.default),
+        __vite__mapDeps([26, 1]),
+      ),
+    "./locales/th/ftue.json": () =>
+      n(
+        () => import(`./locale-th.js`).then((e) => e.p).then((e) => e.default),
+        __vite__mapDeps([26, 1]),
+      ),
+    "./locales/th/games.json": () =>
+      n(
+        () => import(`./locale-th.js`).then((e) => e.f).then((e) => e.default),
+        __vite__mapDeps([26, 1]),
+      ),
+    "./locales/th/importScan.json": () =>
+      n(
+        () => import(`./locale-th.js`).then((e) => e.d).then((e) => e.default),
+        __vite__mapDeps([26, 1]),
+      ),
+    "./locales/th/installer.json": () =>
+      n(
+        () => import(`./locale-th.js`).then((e) => e.u).then((e) => e.default),
+        __vite__mapDeps([26, 1]),
+      ),
+    "./locales/th/library.json": () =>
+      n(
+        () => import(`./locale-th.js`).then((e) => e.l).then((e) => e.default),
+        __vite__mapDeps([26, 1]),
+      ),
+    "./locales/th/macos.json": () =>
+      n(
+        () => import(`./locale-th.js`).then((e) => e.c).then((e) => e.default),
+        __vite__mapDeps([26, 1]),
+      ),
+    "./locales/th/partner.json": () =>
+      n(
+        () => import(`./locale-th.js`).then((e) => e.s).then((e) => e.default),
+        __vite__mapDeps([26, 1]),
+      ),
+    "./locales/th/settings.json": () =>
+      n(
+        () => import(`./locale-th.js`).then((e) => e.o).then((e) => e.default),
+        __vite__mapDeps([26, 1]),
+      ),
+    "./locales/th/social.json": () =>
+      n(
+        () => import(`./locale-th.js`).then((e) => e.a).then((e) => e.default),
+        __vite__mapDeps([26, 1]),
+      ),
+    "./locales/th/system.json": () =>
+      n(
+        () => import(`./locale-th.js`).then((e) => e.i).then((e) => e.default),
+        __vite__mapDeps([26, 1]),
+      ),
+    "./locales/th/uePdp.json": () =>
+      n(
+        () => import(`./locale-th.js`).then((e) => e.r).then((e) => e.default),
+        __vite__mapDeps([26, 1]),
+      ),
+    "./locales/th/unrealEngine.json": () =>
+      n(
+        () => import(`./locale-th.js`).then((e) => e.n).then((e) => e.default),
+        __vite__mapDeps([26, 1]),
+      ),
+    "./locales/th/whatsNew.json": () =>
+      n(
+        () => import(`./locale-th.js`).then((e) => e.t).then((e) => e.default),
+        __vite__mapDeps([26, 1]),
+      ),
+    "./locales/tr/app.json": () =>
+      n(
+        () => import(`./locale-tr.js`).then((e) => e.S).then((e) => e.default),
+        __vite__mapDeps([27, 1]),
+      ),
+    "./locales/tr/auth.json": () =>
+      n(
+        () => import(`./locale-tr.js`).then((e) => e.x).then((e) => e.default),
+        __vite__mapDeps([27, 1]),
+      ),
+    "./locales/tr/common.json": () =>
+      n(
+        () => import(`./locale-tr.js`).then((e) => e.b).then((e) => e.default),
+        __vite__mapDeps([27, 1]),
+      ),
+    "./locales/tr/downloads.json": () =>
+      n(
+        () => import(`./locale-tr.js`).then((e) => e.y).then((e) => e.default),
+        __vite__mapDeps([27, 1]),
+      ),
+    "./locales/tr/errors.json": () =>
+      n(
+        () => import(`./locale-tr.js`).then((e) => e.v).then((e) => e.default),
+        __vite__mapDeps([27, 1]),
+      ),
+    "./locales/tr/eula.json": () =>
+      n(
+        () => import(`./locale-tr.js`).then((e) => e._).then((e) => e.default),
+        __vite__mapDeps([27, 1]),
+      ),
+    "./locales/tr/externalLibrary.json": () =>
+      n(
+        () => import(`./locale-tr.js`).then((e) => e.g).then((e) => e.default),
+        __vite__mapDeps([27, 1]),
+      ),
+    "./locales/tr/fab.json": () =>
+      n(
+        () => import(`./locale-tr.js`).then((e) => e.h).then((e) => e.default),
+        __vite__mapDeps([27, 1]),
+      ),
+    "./locales/tr/feedback.json": () =>
+      n(
+        () => import(`./locale-tr.js`).then((e) => e.m).then((e) => e.default),
+        __vite__mapDeps([27, 1]),
+      ),
+    "./locales/tr/ftue.json": () =>
+      n(
+        () => import(`./locale-tr.js`).then((e) => e.p).then((e) => e.default),
+        __vite__mapDeps([27, 1]),
+      ),
+    "./locales/tr/games.json": () =>
+      n(
+        () => import(`./locale-tr.js`).then((e) => e.f).then((e) => e.default),
+        __vite__mapDeps([27, 1]),
+      ),
+    "./locales/tr/importScan.json": () =>
+      n(
+        () => import(`./locale-tr.js`).then((e) => e.d).then((e) => e.default),
+        __vite__mapDeps([27, 1]),
+      ),
+    "./locales/tr/installer.json": () =>
+      n(
+        () => import(`./locale-tr.js`).then((e) => e.u).then((e) => e.default),
+        __vite__mapDeps([27, 1]),
+      ),
+    "./locales/tr/library.json": () =>
+      n(
+        () => import(`./locale-tr.js`).then((e) => e.l).then((e) => e.default),
+        __vite__mapDeps([27, 1]),
+      ),
+    "./locales/tr/macos.json": () =>
+      n(
+        () => import(`./locale-tr.js`).then((e) => e.c).then((e) => e.default),
+        __vite__mapDeps([27, 1]),
+      ),
+    "./locales/tr/partner.json": () =>
+      n(
+        () => import(`./locale-tr.js`).then((e) => e.s).then((e) => e.default),
+        __vite__mapDeps([27, 1]),
+      ),
+    "./locales/tr/settings.json": () =>
+      n(
+        () => import(`./locale-tr.js`).then((e) => e.o).then((e) => e.default),
+        __vite__mapDeps([27, 1]),
+      ),
+    "./locales/tr/social.json": () =>
+      n(
+        () => import(`./locale-tr.js`).then((e) => e.a).then((e) => e.default),
+        __vite__mapDeps([27, 1]),
+      ),
+    "./locales/tr/system.json": () =>
+      n(
+        () => import(`./locale-tr.js`).then((e) => e.i).then((e) => e.default),
+        __vite__mapDeps([27, 1]),
+      ),
+    "./locales/tr/uePdp.json": () =>
+      n(
+        () => import(`./locale-tr.js`).then((e) => e.r).then((e) => e.default),
+        __vite__mapDeps([27, 1]),
+      ),
+    "./locales/tr/unrealEngine.json": () =>
+      n(
+        () => import(`./locale-tr.js`).then((e) => e.n).then((e) => e.default),
+        __vite__mapDeps([27, 1]),
+      ),
+    "./locales/tr/whatsNew.json": () =>
+      n(
+        () => import(`./locale-tr.js`).then((e) => e.t).then((e) => e.default),
+        __vite__mapDeps([27, 1]),
+      ),
+    "./locales/uk/app.json": () =>
+      n(
+        () => import(`./locale-uk.js`).then((e) => e.S).then((e) => e.default),
+        __vite__mapDeps([28, 1]),
+      ),
+    "./locales/uk/auth.json": () =>
+      n(
+        () => import(`./locale-uk.js`).then((e) => e.x).then((e) => e.default),
+        __vite__mapDeps([28, 1]),
+      ),
+    "./locales/uk/common.json": () =>
+      n(
+        () => import(`./locale-uk.js`).then((e) => e.b).then((e) => e.default),
+        __vite__mapDeps([28, 1]),
+      ),
+    "./locales/uk/downloads.json": () =>
+      n(
+        () => import(`./locale-uk.js`).then((e) => e.y).then((e) => e.default),
+        __vite__mapDeps([28, 1]),
+      ),
+    "./locales/uk/errors.json": () =>
+      n(
+        () => import(`./locale-uk.js`).then((e) => e.v).then((e) => e.default),
+        __vite__mapDeps([28, 1]),
+      ),
+    "./locales/uk/eula.json": () =>
+      n(
+        () => import(`./locale-uk.js`).then((e) => e._).then((e) => e.default),
+        __vite__mapDeps([28, 1]),
+      ),
+    "./locales/uk/externalLibrary.json": () =>
+      n(
+        () => import(`./locale-uk.js`).then((e) => e.g).then((e) => e.default),
+        __vite__mapDeps([28, 1]),
+      ),
+    "./locales/uk/fab.json": () =>
+      n(
+        () => import(`./locale-uk.js`).then((e) => e.h).then((e) => e.default),
+        __vite__mapDeps([28, 1]),
+      ),
+    "./locales/uk/feedback.json": () =>
+      n(
+        () => import(`./locale-uk.js`).then((e) => e.m).then((e) => e.default),
+        __vite__mapDeps([28, 1]),
+      ),
+    "./locales/uk/ftue.json": () =>
+      n(
+        () => import(`./locale-uk.js`).then((e) => e.p).then((e) => e.default),
+        __vite__mapDeps([28, 1]),
+      ),
+    "./locales/uk/games.json": () =>
+      n(
+        () => import(`./locale-uk.js`).then((e) => e.f).then((e) => e.default),
+        __vite__mapDeps([28, 1]),
+      ),
+    "./locales/uk/importScan.json": () =>
+      n(
+        () => import(`./locale-uk.js`).then((e) => e.d).then((e) => e.default),
+        __vite__mapDeps([28, 1]),
+      ),
+    "./locales/uk/installer.json": () =>
+      n(
+        () => import(`./locale-uk.js`).then((e) => e.u).then((e) => e.default),
+        __vite__mapDeps([28, 1]),
+      ),
+    "./locales/uk/library.json": () =>
+      n(
+        () => import(`./locale-uk.js`).then((e) => e.l).then((e) => e.default),
+        __vite__mapDeps([28, 1]),
+      ),
+    "./locales/uk/macos.json": () =>
+      n(
+        () => import(`./locale-uk.js`).then((e) => e.c).then((e) => e.default),
+        __vite__mapDeps([28, 1]),
+      ),
+    "./locales/uk/partner.json": () =>
+      n(
+        () => import(`./locale-uk.js`).then((e) => e.s).then((e) => e.default),
+        __vite__mapDeps([28, 1]),
+      ),
+    "./locales/uk/settings.json": () =>
+      n(
+        () => import(`./locale-uk.js`).then((e) => e.o).then((e) => e.default),
+        __vite__mapDeps([28, 1]),
+      ),
+    "./locales/uk/social.json": () =>
+      n(
+        () => import(`./locale-uk.js`).then((e) => e.a).then((e) => e.default),
+        __vite__mapDeps([28, 1]),
+      ),
+    "./locales/uk/system.json": () =>
+      n(
+        () => import(`./locale-uk.js`).then((e) => e.i).then((e) => e.default),
+        __vite__mapDeps([28, 1]),
+      ),
+    "./locales/uk/uePdp.json": () =>
+      n(
+        () => import(`./locale-uk.js`).then((e) => e.r).then((e) => e.default),
+        __vite__mapDeps([28, 1]),
+      ),
+    "./locales/uk/unrealEngine.json": () =>
+      n(
+        () => import(`./locale-uk.js`).then((e) => e.n).then((e) => e.default),
+        __vite__mapDeps([28, 1]),
+      ),
+    "./locales/uk/whatsNew.json": () =>
+      n(
+        () => import(`./locale-uk.js`).then((e) => e.t).then((e) => e.default),
+        __vite__mapDeps([28, 1]),
+      ),
+    "./locales/vi/app.json": () =>
+      n(
+        () => import(`./locale-vi.js`).then((e) => e.S).then((e) => e.default),
+        __vite__mapDeps([29, 1]),
+      ),
+    "./locales/vi/auth.json": () =>
+      n(
+        () => import(`./locale-vi.js`).then((e) => e.x).then((e) => e.default),
+        __vite__mapDeps([29, 1]),
+      ),
+    "./locales/vi/common.json": () =>
+      n(
+        () => import(`./locale-vi.js`).then((e) => e.b).then((e) => e.default),
+        __vite__mapDeps([29, 1]),
+      ),
+    "./locales/vi/downloads.json": () =>
+      n(
+        () => import(`./locale-vi.js`).then((e) => e.y).then((e) => e.default),
+        __vite__mapDeps([29, 1]),
+      ),
+    "./locales/vi/errors.json": () =>
+      n(
+        () => import(`./locale-vi.js`).then((e) => e.v).then((e) => e.default),
+        __vite__mapDeps([29, 1]),
+      ),
+    "./locales/vi/eula.json": () =>
+      n(
+        () => import(`./locale-vi.js`).then((e) => e._).then((e) => e.default),
+        __vite__mapDeps([29, 1]),
+      ),
+    "./locales/vi/externalLibrary.json": () =>
+      n(
+        () => import(`./locale-vi.js`).then((e) => e.g).then((e) => e.default),
+        __vite__mapDeps([29, 1]),
+      ),
+    "./locales/vi/fab.json": () =>
+      n(
+        () => import(`./locale-vi.js`).then((e) => e.h).then((e) => e.default),
+        __vite__mapDeps([29, 1]),
+      ),
+    "./locales/vi/feedback.json": () =>
+      n(
+        () => import(`./locale-vi.js`).then((e) => e.m).then((e) => e.default),
+        __vite__mapDeps([29, 1]),
+      ),
+    "./locales/vi/ftue.json": () =>
+      n(
+        () => import(`./locale-vi.js`).then((e) => e.p).then((e) => e.default),
+        __vite__mapDeps([29, 1]),
+      ),
+    "./locales/vi/games.json": () =>
+      n(
+        () => import(`./locale-vi.js`).then((e) => e.f).then((e) => e.default),
+        __vite__mapDeps([29, 1]),
+      ),
+    "./locales/vi/importScan.json": () =>
+      n(
+        () => import(`./locale-vi.js`).then((e) => e.d).then((e) => e.default),
+        __vite__mapDeps([29, 1]),
+      ),
+    "./locales/vi/installer.json": () =>
+      n(
+        () => import(`./locale-vi.js`).then((e) => e.u).then((e) => e.default),
+        __vite__mapDeps([29, 1]),
+      ),
+    "./locales/vi/library.json": () =>
+      n(
+        () => import(`./locale-vi.js`).then((e) => e.l).then((e) => e.default),
+        __vite__mapDeps([29, 1]),
+      ),
+    "./locales/vi/macos.json": () =>
+      n(
+        () => import(`./locale-vi.js`).then((e) => e.c).then((e) => e.default),
+        __vite__mapDeps([29, 1]),
+      ),
+    "./locales/vi/partner.json": () =>
+      n(
+        () => import(`./locale-vi.js`).then((e) => e.s).then((e) => e.default),
+        __vite__mapDeps([29, 1]),
+      ),
+    "./locales/vi/settings.json": () =>
+      n(
+        () => import(`./locale-vi.js`).then((e) => e.o).then((e) => e.default),
+        __vite__mapDeps([29, 1]),
+      ),
+    "./locales/vi/social.json": () =>
+      n(
+        () => import(`./locale-vi.js`).then((e) => e.a).then((e) => e.default),
+        __vite__mapDeps([29, 1]),
+      ),
+    "./locales/vi/system.json": () =>
+      n(
+        () => import(`./locale-vi.js`).then((e) => e.i).then((e) => e.default),
+        __vite__mapDeps([29, 1]),
+      ),
+    "./locales/vi/uePdp.json": () =>
+      n(
+        () => import(`./locale-vi.js`).then((e) => e.r).then((e) => e.default),
+        __vite__mapDeps([29, 1]),
+      ),
+    "./locales/vi/unrealEngine.json": () =>
+      n(
+        () => import(`./locale-vi.js`).then((e) => e.n).then((e) => e.default),
+        __vite__mapDeps([29, 1]),
+      ),
+    "./locales/vi/whatsNew.json": () =>
+      n(
+        () => import(`./locale-vi.js`).then((e) => e.t).then((e) => e.default),
+        __vite__mapDeps([29, 1]),
+      ),
+    "./locales/zh-CN/app.json": () =>
+      n(
+        () => import(`./locale-zh-CN.js`).then((e) => e.S).then((e) => e.default),
+        __vite__mapDeps([30, 1]),
+      ),
+    "./locales/zh-CN/auth.json": () =>
+      n(
+        () => import(`./locale-zh-CN.js`).then((e) => e.x).then((e) => e.default),
+        __vite__mapDeps([30, 1]),
+      ),
+    "./locales/zh-CN/common.json": () =>
+      n(
+        () => import(`./locale-zh-CN.js`).then((e) => e.b).then((e) => e.default),
+        __vite__mapDeps([30, 1]),
+      ),
+    "./locales/zh-CN/downloads.json": () =>
+      n(
+        () => import(`./locale-zh-CN.js`).then((e) => e.y).then((e) => e.default),
+        __vite__mapDeps([30, 1]),
+      ),
+    "./locales/zh-CN/errors.json": () =>
+      n(
+        () => import(`./locale-zh-CN.js`).then((e) => e.v).then((e) => e.default),
+        __vite__mapDeps([30, 1]),
+      ),
+    "./locales/zh-CN/eula.json": () =>
+      n(
+        () => import(`./locale-zh-CN.js`).then((e) => e._).then((e) => e.default),
+        __vite__mapDeps([30, 1]),
+      ),
+    "./locales/zh-CN/externalLibrary.json": () =>
+      n(
+        () => import(`./locale-zh-CN.js`).then((e) => e.g).then((e) => e.default),
+        __vite__mapDeps([30, 1]),
+      ),
+    "./locales/zh-CN/fab.json": () =>
+      n(
+        () => import(`./locale-zh-CN.js`).then((e) => e.h).then((e) => e.default),
+        __vite__mapDeps([30, 1]),
+      ),
+    "./locales/zh-CN/feedback.json": () =>
+      n(
+        () => import(`./locale-zh-CN.js`).then((e) => e.m).then((e) => e.default),
+        __vite__mapDeps([30, 1]),
+      ),
+    "./locales/zh-CN/ftue.json": () =>
+      n(
+        () => import(`./locale-zh-CN.js`).then((e) => e.p).then((e) => e.default),
+        __vite__mapDeps([30, 1]),
+      ),
+    "./locales/zh-CN/games.json": () =>
+      n(
+        () => import(`./locale-zh-CN.js`).then((e) => e.f).then((e) => e.default),
+        __vite__mapDeps([30, 1]),
+      ),
+    "./locales/zh-CN/importScan.json": () =>
+      n(
+        () => import(`./locale-zh-CN.js`).then((e) => e.d).then((e) => e.default),
+        __vite__mapDeps([30, 1]),
+      ),
+    "./locales/zh-CN/installer.json": () =>
+      n(
+        () => import(`./locale-zh-CN.js`).then((e) => e.u).then((e) => e.default),
+        __vite__mapDeps([30, 1]),
+      ),
+    "./locales/zh-CN/library.json": () =>
+      n(
+        () => import(`./locale-zh-CN.js`).then((e) => e.l).then((e) => e.default),
+        __vite__mapDeps([30, 1]),
+      ),
+    "./locales/zh-CN/macos.json": () =>
+      n(
+        () => import(`./locale-zh-CN.js`).then((e) => e.c).then((e) => e.default),
+        __vite__mapDeps([30, 1]),
+      ),
+    "./locales/zh-CN/partner.json": () =>
+      n(
+        () => import(`./locale-zh-CN.js`).then((e) => e.s).then((e) => e.default),
+        __vite__mapDeps([30, 1]),
+      ),
+    "./locales/zh-CN/settings.json": () =>
+      n(
+        () => import(`./locale-zh-CN.js`).then((e) => e.o).then((e) => e.default),
+        __vite__mapDeps([30, 1]),
+      ),
+    "./locales/zh-CN/social.json": () =>
+      n(
+        () => import(`./locale-zh-CN.js`).then((e) => e.a).then((e) => e.default),
+        __vite__mapDeps([30, 1]),
+      ),
+    "./locales/zh-CN/system.json": () =>
+      n(
+        () => import(`./locale-zh-CN.js`).then((e) => e.i).then((e) => e.default),
+        __vite__mapDeps([30, 1]),
+      ),
+    "./locales/zh-CN/uePdp.json": () =>
+      n(
+        () => import(`./locale-zh-CN.js`).then((e) => e.r).then((e) => e.default),
+        __vite__mapDeps([30, 1]),
+      ),
+    "./locales/zh-CN/unrealEngine.json": () =>
+      n(
+        () => import(`./locale-zh-CN.js`).then((e) => e.n).then((e) => e.default),
+        __vite__mapDeps([30, 1]),
+      ),
+    "./locales/zh-CN/whatsNew.json": () =>
+      n(
+        () => import(`./locale-zh-CN.js`).then((e) => e.t).then((e) => e.default),
+        __vite__mapDeps([30, 1]),
+      ),
+    "./locales/zh-Hant/app.json": () =>
+      n(
+        () => import(`./locale-zh-Hant.js`).then((e) => e.S).then((e) => e.default),
+        __vite__mapDeps([31, 1]),
+      ),
+    "./locales/zh-Hant/auth.json": () =>
+      n(
+        () => import(`./locale-zh-Hant.js`).then((e) => e.x).then((e) => e.default),
+        __vite__mapDeps([31, 1]),
+      ),
+    "./locales/zh-Hant/common.json": () =>
+      n(
+        () => import(`./locale-zh-Hant.js`).then((e) => e.b).then((e) => e.default),
+        __vite__mapDeps([31, 1]),
+      ),
+    "./locales/zh-Hant/downloads.json": () =>
+      n(
+        () => import(`./locale-zh-Hant.js`).then((e) => e.y).then((e) => e.default),
+        __vite__mapDeps([31, 1]),
+      ),
+    "./locales/zh-Hant/errors.json": () =>
+      n(
+        () => import(`./locale-zh-Hant.js`).then((e) => e.v).then((e) => e.default),
+        __vite__mapDeps([31, 1]),
+      ),
+    "./locales/zh-Hant/eula.json": () =>
+      n(
+        () => import(`./locale-zh-Hant.js`).then((e) => e._).then((e) => e.default),
+        __vite__mapDeps([31, 1]),
+      ),
+    "./locales/zh-Hant/externalLibrary.json": () =>
+      n(
+        () => import(`./locale-zh-Hant.js`).then((e) => e.g).then((e) => e.default),
+        __vite__mapDeps([31, 1]),
+      ),
+    "./locales/zh-Hant/fab.json": () =>
+      n(
+        () => import(`./locale-zh-Hant.js`).then((e) => e.h).then((e) => e.default),
+        __vite__mapDeps([31, 1]),
+      ),
+    "./locales/zh-Hant/feedback.json": () =>
+      n(
+        () => import(`./locale-zh-Hant.js`).then((e) => e.m).then((e) => e.default),
+        __vite__mapDeps([31, 1]),
+      ),
+    "./locales/zh-Hant/ftue.json": () =>
+      n(
+        () => import(`./locale-zh-Hant.js`).then((e) => e.p).then((e) => e.default),
+        __vite__mapDeps([31, 1]),
+      ),
+    "./locales/zh-Hant/games.json": () =>
+      n(
+        () => import(`./locale-zh-Hant.js`).then((e) => e.f).then((e) => e.default),
+        __vite__mapDeps([31, 1]),
+      ),
+    "./locales/zh-Hant/importScan.json": () =>
+      n(
+        () => import(`./locale-zh-Hant.js`).then((e) => e.d).then((e) => e.default),
+        __vite__mapDeps([31, 1]),
+      ),
+    "./locales/zh-Hant/installer.json": () =>
+      n(
+        () => import(`./locale-zh-Hant.js`).then((e) => e.u).then((e) => e.default),
+        __vite__mapDeps([31, 1]),
+      ),
+    "./locales/zh-Hant/library.json": () =>
+      n(
+        () => import(`./locale-zh-Hant.js`).then((e) => e.l).then((e) => e.default),
+        __vite__mapDeps([31, 1]),
+      ),
+    "./locales/zh-Hant/macos.json": () =>
+      n(
+        () => import(`./locale-zh-Hant.js`).then((e) => e.c).then((e) => e.default),
+        __vite__mapDeps([31, 1]),
+      ),
+    "./locales/zh-Hant/partner.json": () =>
+      n(
+        () => import(`./locale-zh-Hant.js`).then((e) => e.s).then((e) => e.default),
+        __vite__mapDeps([31, 1]),
+      ),
+    "./locales/zh-Hant/settings.json": () =>
+      n(
+        () => import(`./locale-zh-Hant.js`).then((e) => e.o).then((e) => e.default),
+        __vite__mapDeps([31, 1]),
+      ),
+    "./locales/zh-Hant/social.json": () =>
+      n(
+        () => import(`./locale-zh-Hant.js`).then((e) => e.a).then((e) => e.default),
+        __vite__mapDeps([31, 1]),
+      ),
+    "./locales/zh-Hant/system.json": () =>
+      n(
+        () => import(`./locale-zh-Hant.js`).then((e) => e.i).then((e) => e.default),
+        __vite__mapDeps([31, 1]),
+      ),
+    "./locales/zh-Hant/uePdp.json": () =>
+      n(
+        () => import(`./locale-zh-Hant.js`).then((e) => e.r).then((e) => e.default),
+        __vite__mapDeps([31, 1]),
+      ),
+    "./locales/zh-Hant/unrealEngine.json": () =>
+      n(
+        () => import(`./locale-zh-Hant.js`).then((e) => e.n).then((e) => e.default),
+        __vite__mapDeps([31, 1]),
+      ),
+    "./locales/zh-Hant/whatsNew.json": () =>
+      n(
+        () => import(`./locale-zh-Hant.js`).then((e) => e.t).then((e) => e.default),
+        __vite__mapDeps([31, 1]),
+      ),
+  });
+function W(e) {
+  if (!e) return null;
+  let t = e.toLowerCase();
+  for (let e of L) if (e.toLowerCase() === t) return e;
+  let n = t.split(`-`)[0];
+  for (let e of L) if (e.toLowerCase() === n) return e;
+  return null;
+}
+o.isInitialized ||
+  o
+    .use({
+      type: `backend`,
+      init: () => {},
+      read(e, t, n) {
+        let r = qe[`./locales/${e}/${t}.json`];
+        r
+          ? r()
+              .then((t) => n(null, Pe(e, t)))
+              .catch((e) => n(e, null))
+          : n(null, null);
+      },
+    })
+    .use(ne)
+    .init({
+      resources: Le,
+      partialBundledLanguages: !0,
+      lng: `en`,
+      fallbackLng: `en`,
+      supportedLngs: [...L],
+      defaultNS: Ie,
+      ns: [...Re],
+      interpolation: { escapeValue: !1 },
+      returnNull: !1,
+      missingKeyHandler: void 0,
+    });
+async function Je() {
+  let e = W(typeof window < `u` ? window.__BOOT_LOCALE__ : null);
+  e && e !== `en` && (await o.changeLanguage(e));
+}
+function G(e) {
+  return e ? e.toLowerCase() : null;
+}
+function Ye(e) {
+  let t = G(e),
+    n = W(t);
+  return n && !z(n) ? null : t;
+}
+async function Xe() {
+  try {
+    let { commands: e } = await n(
+        async () => {
+          let { commands: e } = await import(`./bindings.js`).then((e) => e.t);
+          return { commands: e };
+        },
+        __vite__mapDeps([32, 1, 33, 34]),
+      ),
+      t = await e.getLaunchLocale();
+    return t.status !== `ok` || !t.data ? null : R(t.data) ? G(t.data) : null;
+  } catch {
+    return null;
+  }
+}
+async function Ze() {
+  try {
+    let { invoke: e } = await n(
+      async () => {
+        let { invoke: e } = await import(`./ipc.js`).then((e) => e.r);
+        return { invoke: e };
+      },
+      __vite__mapDeps([35, 1, 33, 34]),
+    );
+    return G((await e(`get_settings`)).locale ?? null);
+  } catch {
+    return null;
+  }
+}
+async function Qe() {
+  try {
+    let { locale: e } = await n(
+      async () => {
+        let { locale: e } = await import(`./dist-js-Bi_dVJDy.js`).then((e) => e.t);
+        return { locale: e };
+      },
+      __vite__mapDeps([36, 1, 33, 34]),
+    );
+    return Ye(await e());
+  } catch {
+    return null;
+  }
+}
+function $e() {
+  return typeof navigator > `u` ? null : Ye(navigator.language);
+}
+async function et() {
+  return (await Xe()) ?? (await Ze()) ?? (await Qe()) ?? $e() ?? `en`;
+}
+async function tt() {
+  let e = W(await et()) ?? `en`;
+  e !== o.language && (await o.changeLanguage(e));
+  let t = He();
+  if (t !== null && t !== H(e)) {
+    if ((K(e), rt() === e)) {
+      window.location.reload();
+      return;
+    }
+    r(
+      `warn`,
+      `I18n.DirectionReloadSkipped`,
+      `locale hint did not persist; mirroring ${e} in place`,
+    );
+  }
+  U(e);
+  let i = rt();
+  K(e);
+  try {
+    let { invoke: t } = await n(
+      async () => {
+        let { invoke: e } = await import(`./ipc.js`).then((e) => e.r);
+        return { invoke: e };
+      },
+      __vite__mapDeps([35, 1, 33, 34]),
+    );
+    await t(`set_backend_locale`, { locale: e });
+  } catch {}
+  i !== null && i !== e && (await nt());
+}
+async function nt() {
+  try {
+    let { refetchForLocaleChange: e } = await n(
+      async () => {
+        let { refetchForLocaleChange: e } = await import(`./refetchForLocaleChange.js`);
+        return { refetchForLocaleChange: e };
+      },
+      __vite__mapDeps([37, 38, 1, 33, 34, 39, 35, 40, 32, 41]),
+    );
+    e();
+  } catch {}
+}
+function rt() {
+  try {
+    return localStorage.getItem(Ke);
+  } catch {
+    return null;
+  }
+}
+function K(e) {
+  try {
+    localStorage.setItem(Ke, e);
+  } catch {}
+}
+async function it(e) {
+  let t = H(o.language);
+  await o.changeLanguage(e), K(e), U(e);
+  try {
+    let { invoke: t } = await n(
+      async () => {
+        let { invoke: e } = await import(`./ipc.js`).then((e) => e.r);
+        return { invoke: e };
+      },
+      __vite__mapDeps([35, 1, 33, 34]),
+    );
+    await t(`patch_settings`, { patch: { locale: e } });
+  } catch {}
+  H(e) === t ? await nt() : window.location.reload();
+}
+function at() {
+  let { i18n: e } = F();
+  return Ve(e.language);
+}
+function ot() {
+  return typeof document > `u`
+    ? `ltr`
+    : document.documentElement.dataset.osDir === `rtl`
+      ? `rtl`
+      : `ltr`;
+}
+function st(e, t) {
+  return (
+    e !== void 0 &&
+    e.length === t.length &&
+    e.every(
+      (e, n) =>
+        e.x === t[n].x && e.y === t[n].y && e.width === t[n].width && e.height === t[n].height,
+    )
+  );
+}
+var q = i((e) => ({
+    rects: {},
+    radii: {},
+    contentHoleOpen: !1,
+    socialPanelSpan: null,
+    windowCovers: {},
+    setOverlayRects: (t, n, r = 8) =>
+      e((e) => {
+        if (n.length === 0) {
+          if (!(t in e.rects)) return e;
+          let n = { ...e.rects },
+            r = { ...e.radii };
+          return delete n[t], delete r[t], { rects: n, radii: r };
+        }
+        return e.radii[t] === r && st(e.rects[t], n)
+          ? e
+          : { rects: { ...e.rects, [t]: n }, radii: { ...e.radii, [t]: r } };
+      }),
+    clearOverlayRects: (t) =>
+      e((e) => {
+        if (!(t in e.rects)) return e;
+        let n = { ...e.rects },
+          r = { ...e.radii };
+        return delete n[t], delete r[t], { rects: n, radii: r };
+      }),
+    setHoleOpen: (t) => e((e) => (e.contentHoleOpen === t ? e : { contentHoleOpen: t })),
+    setSocialPanelSpan: (t) =>
+      e((e) => {
+        let n = e.socialPanelSpan;
+        return n === t || (n && t && n.left === t.left && n.right === t.right)
+          ? e
+          : { socialPanelSpan: t };
+      }),
+    setWindowCover: (t, n) =>
+      e((e) => {
+        if (t in e.windowCovers === n) return e;
+        let r = { ...e.windowCovers };
+        return n ? (r[t] = !0) : delete r[t], { windowCovers: r };
+      }),
+  })),
+  ct = (e) => Object.keys(e.windowCovers).length > 0;
+function lt(e) {
+  let {
+      anchor: t,
+      placement: n = `bottom`,
+      align: r = `start`,
+      gap: i = 4,
+      padding: a = 8,
+      matchAnchorWidth: o = !1,
+      capHeightToViewport: s = !1,
+      crossAxisLift: c = 0,
+    } = e,
+    l = (0, m.useRef)(null),
+    [u, d] = (0, m.useState)({ left: 0, top: 0 }),
+    [f, p] = (0, m.useState)(!1),
+    h = at() === `rtl`,
+    g = t.type === `point`,
+    _ = q((e) => (g ? e.socialPanelSpan?.left : void 0)),
+    v = q((e) => (g ? e.socialPanelSpan?.right : void 0)),
+    y = t.type === `point` ? t.x : 0,
+    b = t.type === `point` ? t.y : 0,
+    x = t.type === `rect` ? t.rect.top : 0,
+    S = t.type === `rect` ? t.rect.left : 0,
+    C = t.type === `rect` ? t.rect.right : 0,
+    w = t.type === `rect` ? t.rect.bottom : 0,
+    T = t.type === `rect` ? t.rect.width : 0;
+  return (
+    (0, m.useLayoutEffect)(() => {
+      let e = () => {
+        let e = l.current;
+        if (!e) {
+          p(!0);
+          return;
+        }
+        let t = e.getBoundingClientRect(),
+          u = t.width,
+          f = t.height,
+          { innerWidth: m, innerHeight: E } = window,
+          D;
+        if (g) {
+          let e = (r !== `end`) !== h,
+            t = e ? y : y - u;
+          if (_ !== void 0 && v !== void 0) {
+            let n = (e) => e < v + a && e + u > _ - a,
+              r = e ? y - u : y;
+            n(t) && !n(r) && ((e) => e >= a && e + u <= m - a)(r) && (t = r);
+          }
+          let n = b;
+          t + u > m - a && (t = m - u - a),
+            t < a && (t = a),
+            n + f > E && (n = E - f - a),
+            (D = { left: Math.max(0, t), top: Math.max(0, n) });
+        } else if (n === `right` || n === `left`) {
+          let e = (n === `right`) !== h,
+            t = C + i,
+            r = S - u - i,
+            s;
+          e ? ((s = t), s + u > m - a && (s = r)) : ((s = r), s < a && (s = t)),
+            (s = Math.max(a, s));
+          let l = x - c;
+          (l = Math.min(l, E - f - a)),
+            (l = Math.max(a, l)),
+            (D = { left: s, top: l }),
+            o && (D.width = T);
+        } else {
+          let e = E - w - i - a,
+            t = x - i - a,
+            c = n === `bottom`,
+            l = (c ? e : t) >= f ? c : e >= t,
+            d = Math.max(0, l ? e : t),
+            p = Math.min(f, d),
+            g,
+            _;
+          g = l ? w + i : x - p - i;
+          let v = o ? T : u;
+          (_ = r === `center` ? S + T / 2 - v / 2 : (r === `start`) === h ? C - v : S),
+            (_ = Math.max(a, Math.min(_, m - v - a))),
+            (g = Math.max(a, Math.min(g, E - p - a))),
+            (D = { left: _, top: g }),
+            s && (D.maxHeight = d),
+            o && (D.width = T);
+        }
+        d(D), p(!0);
+      };
+      return (
+        e(), window.addEventListener(`resize`, e), () => window.removeEventListener(`resize`, e)
+      );
+    }, [g, y, b, x, S, C, w, T, n, r, i, a, o, s, c, h, _, v]),
+    { ref: l, style: { ...u, visibility: f ? void 0 : `hidden` }, isPositioned: f }
+  );
+}
+var J = m.createContext(null);
+J.displayName = `DataRouter`;
+var ut = m.createContext(null);
+ut.displayName = `DataRouterState`;
+var dt = m.createContext(!1);
+function ft() {
+  return m.useContext(dt);
+}
+var pt = m.createContext({ isTransitioning: !1 });
+pt.displayName = `ViewTransition`;
+var mt = m.createContext(new Map());
+mt.displayName = `Fetchers`;
+var ht = m.createContext(null);
+ht.displayName = `Await`;
+var gt = m.createContext(null);
+gt.displayName = `Navigation`;
+var Y = m.createContext(null);
+Y.displayName = `Location`;
+var _t = m.createContext({ outlet: null, matches: [], isDataRoute: !1 });
+_t.displayName = `Route`;
+var vt = m.createContext(null);
+vt.displayName = `RouteError`;
+function yt(e) {
+  let t = (0, m.useContext)(Y)?.location.pathname,
+    [n] = (0, m.useState)(t),
+    [r, i] = (0, m.useState)(!1);
+  !r && t !== n && i(!0);
+  let a = (0, m.useRef)(e);
+  return (
+    (a.current = e),
+    (0, m.useLayoutEffect)(() => {
+      r && a.current();
+    }, [r]),
+    r
+  );
+}
+function bt(e, t, n) {
+  let r = (0, m.useRef)({ onDismiss: t, insideRefs: n });
+  (r.current = { onDismiss: t, insideRefs: n }),
+    (0, m.useEffect)(() => {
+      if (!e) return;
+      let t = (e) => {
+          let t = e.target;
+          if (t instanceof Node) {
+            for (let e of r.current.insideRefs) if (e.current?.contains(t)) return;
+          }
+          r.current.onDismiss();
+        },
+        n = requestAnimationFrame(() => {
+          window.addEventListener(`scroll`, t, { capture: !0, passive: !0 });
+        });
+      return () => {
+        cancelAnimationFrame(n), window.removeEventListener(`scroll`, t, { capture: !0 });
+      };
+    }, [e]);
+}
+function xt(e, t) {
+  let n = t?.openDelay ?? 120,
+    r = t?.closeDelay ?? 200,
+    i = (0, m.useRef)(e);
+  i.current = e;
+  let a = (0, m.useRef)(null),
+    o = (0, m.useRef)(null),
+    s = (0, m.useCallback)(() => {
+      a.current &&= (clearTimeout(a.current), null);
+    }, []),
+    c = (0, m.useCallback)(() => {
+      o.current &&= (clearTimeout(o.current), null);
+    }, []),
+    l = (0, m.useCallback)(
+      (e) => {
+        s(), c(), (a.current = setTimeout(() => i.current.onOpen(e), n));
+      },
+      [s, c, n],
+    ),
+    u = (0, m.useCallback)(() => {
+      s(), c(), (o.current = setTimeout(() => i.current.onClose(), r));
+    }, [s, c, r]),
+    d = (0, m.useCallback)(() => c(), [c]),
+    f = (0, m.useCallback)(
+      (e) => {
+        s(), c(), i.current.onOpen(e);
+      },
+      [s, c],
+    ),
+    p = (0, m.useCallback)(() => {
+      s(), c();
+    }, [s, c]);
+  return (
+    (0, m.useEffect)(() => p, [p]),
+    { scheduleOpen: l, scheduleClose: u, cancelClose: d, openNow: f, clear: p }
+  );
+}
+var St = s(),
+  X = {
+    trigger: `_41wjZSls`,
+    menu: `k6H5QuqN`,
+    menuVisible: `_1G4FjgWH`,
+    item: `zSca1-QY`,
+    highlighted: `WlU0P4fR`,
+    triggerDisabled: `WZrVq7F8`,
+    itemDisabled: `_3fOeo5Pr`,
+    itemIcon: `YQs31-RY`,
+    itemCheck: `GhWz6TDV`,
+    divider: `kj4v1wb7`,
+  },
+  Z = l();
+function Ct({
+  triggerRect: e,
+  placement: t,
+  align: n,
+  matchTriggerWidth: r,
+  menuClassName: i,
+  ariaLabel: a,
+  items: o,
+  selectedValue: s,
+  checkedValues: c,
+  highlightedIndex: l,
+  setHighlightedIndex: u,
+  selectItem: f,
+  onKeyDown: p,
+  triggerRef: h,
+  close: g,
+}) {
+  let _ = lt({
+    anchor: { type: `rect`, rect: e },
+    placement: t,
+    align: n,
+    gap: 8,
+    padding: 8,
+    matchAnchorWidth: r,
+    capHeightToViewport: !0,
+  });
+  return (
+    (0, m.useEffect)(() => {
+      let e = (e) => {
+        h.current?.contains(e.target) || _.ref.current?.contains(e.target) || g();
+      };
+      return (
+        document.addEventListener(`mousedown`, e, !0),
+        () => document.removeEventListener(`mousedown`, e, !0)
+      );
+    }, [g, h, _.ref]),
+    bt(!0, g, [_.ref, h]),
+    (0, Z.jsx)(`div`, {
+      ref: _.ref,
+      className: [X.menu, X.menuVisible, i].filter(Boolean).join(` `),
+      role: `menu`,
+      "aria-label": a,
+      style: _.style,
+      onKeyDown: p,
+      "data-testid": `eds-dropdown-menu`,
+      children: o.map((e, t) => {
+        let n = c !== void 0 && !e.keepOpenOnClick,
+          r = n || (s !== void 0 && !e.keepOpenOnClick),
+          i = n ? c.includes(e.value) : r && e.value === s,
+          a = r
+            ? { role: n ? `menuitemcheckbox` : `menuitemradio`, "aria-checked": i }
+            : { role: `menuitem` };
+        return (0, Z.jsxs)(
+          m.Fragment,
+          {
+            children: [
+              e.dividerBefore && (0, Z.jsx)(`hr`, { className: X.divider }),
+              (0, Z.jsxs)(`button`, {
+                type: `button`,
+                className: `${X.item} ${e.disabled ? X.itemDisabled : ``} ${t === l ? X.highlighted : ``}`,
+                ...a,
+                "aria-label": e.ariaLabel,
+                "aria-expanded": e.expanded,
+                onClick: () => f(e),
+                disabled: e.disabled,
+                tabIndex: -1,
+                onMouseEnter: () => u(t),
+                "data-testid": e.testId,
+                children: [
+                  e.icon && (0, Z.jsx)(`span`, { className: X.itemIcon, children: e.icon }),
+                  e.label,
+                  r &&
+                    (0, Z.jsx)(`span`, {
+                      className: X.itemCheck,
+                      "aria-hidden": `true`,
+                      "data-testid": `eds-dropdown-check`,
+                      children: i && (0, Z.jsx)(d, { width: 16, height: 16 }),
+                    }),
+                ],
+              }),
+            ],
+          },
+          e.value,
+        );
+      }),
+    })
+  );
+}
+var wt = new Set([`ArrowDown`, `ArrowUp`, `Home`, `End`, `Enter`, ` `]);
+function Tt({
+  trigger: e,
+  items: t,
+  placement: n = `bottom`,
+  align: r = `start`,
+  onSelect: i,
+  selectedValue: a,
+  checkedValues: o,
+  "aria-label": s,
+  "aria-labelledby": c,
+  "aria-describedby": l,
+  disabled: u = !1,
+  matchTriggerWidth: d = !1,
+  menuClassName: f,
+  triggerDataValue: p,
+}) {
+  let [h, g] = (0, m.useState)(!1),
+    [_, v] = (0, m.useState)(-1),
+    [y, b] = (0, m.useState)(null),
+    x = (0, m.useRef)(null),
+    S = (0, m.useCallback)(() => {
+      let e = x.current;
+      if (e) {
+        let t = e.getBoundingClientRect();
+        b({
+          top: t.top,
+          left: t.left,
+          right: t.right,
+          bottom: t.bottom,
+          width: t.width,
+          height: t.height,
+        });
+      }
+      g(!0), v(-1);
+    }, []),
+    C = (0, m.useCallback)(() => {
+      g(!1), v(-1);
+    }, []),
+    w = (0, m.useCallback)(
+      (e) => {
+        e.disabled ||
+          (e.keepOpenOnClick
+            ? e.onClick?.()
+            : o === void 0
+              ? (e.onClick?.(), x.current?.focus(), i?.(e.value), C())
+              : (e.onClick?.(), i?.(e.value)));
+      },
+      [i, C, o],
+    ),
+    T = (0, m.useCallback)(
+      (e) => {
+        if (!u) {
+          if (!h)
+            (e.key === `ArrowDown` || e.key === `Enter` || e.key === ` `) &&
+              (e.preventDefault(), e.stopPropagation(), S());
+          else
+            switch ((wt.has(e.key) && e.stopPropagation(), e.key)) {
+              case `ArrowDown`: {
+                e.preventDefault();
+                let n = _ + 1;
+                v(n >= t.length ? 0 : n);
+                break;
+              }
+              case `ArrowUp`: {
+                e.preventDefault();
+                let n = _ - 1;
+                v(n < 0 ? t.length - 1 : n);
+                break;
+              }
+              case `Home`:
+                e.preventDefault(), v(0);
+                break;
+              case `End`:
+                e.preventDefault(), v(t.length - 1);
+                break;
+              case `Enter`:
+              case ` `: {
+                e.preventDefault();
+                let n = t[_];
+                n && !n.disabled && w(n);
+                break;
+              }
+              case `Escape`:
+              case `Tab`:
+                e.preventDefault(), e.stopPropagation(), C(), x.current?.focus();
+            }
+        }
+      },
+      [u, h, t, _, S, C, w],
+    );
+  return (0, Z.jsxs)(Z.Fragment, {
+    children: [
+      (0, Z.jsx)(`div`, {
+        ref: x,
+        className: [X.trigger, u ? X.triggerDisabled : ``].filter(Boolean).join(` `),
+        onClick: () => !u && (h ? C() : S()),
+        onKeyDown: T,
+        role: `button`,
+        "aria-expanded": h,
+        "aria-haspopup": `menu`,
+        "aria-label": s,
+        "aria-labelledby": c,
+        "aria-describedby": l,
+        "aria-disabled": u,
+        tabIndex: u ? -1 : 0,
+        "data-component": `EdsDropdown`,
+        "data-testid": `eds-dropdown-trigger`,
+        "data-value": p,
+        children: typeof e == `function` ? e(h) : e,
+      }),
+      h &&
+        y &&
+        (0, St.createPortal)(
+          (0, Z.jsx)(Ct, {
+            triggerRect: y,
+            placement: n,
+            align: r,
+            matchTriggerWidth: d,
+            menuClassName: f,
+            ariaLabel: s,
+            items: t,
+            selectedValue: a,
+            checkedValues: o,
+            highlightedIndex: _,
+            setHighlightedIndex: v,
+            selectItem: w,
+            onKeyDown: T,
+            triggerRef: x,
+            close: C,
+          }),
+          document.body,
+        ),
+    ],
+  });
+}
+var Q = { pill: `kFwd4zGN`, chevron: `EK99-w44`, chevronOpen: `e8khM0jh` };
+function $(e) {
+  return e === `grid` || e === `list`;
+}
+function Et({
+  value: e,
+  onChange: t,
+  labels: n,
+  icons: r,
+  testIds: i,
+  align: o = `end`,
+  "aria-label": s,
+}) {
+  let { t: c } = F(`common`),
+    l = r?.grid ?? (0, Z.jsx)(p, { width: 20, height: 20 }),
+    d = r?.list ?? (0, Z.jsx)(f, { width: 20, height: 20 });
+  return (0, Z.jsx)(Tt, {
+    "aria-label": s ?? c(`viewMode.ariaLabel`),
+    align: o,
+    selectedValue: e,
+    onSelect: (e) => {
+      $(e) && t(e);
+    },
+    items: [
+      {
+        label: n?.grid ?? c(`viewMode.grid`),
+        value: `grid`,
+        icon: l,
+        testId: i?.grid ?? a.viewModeSelect.optionGrid,
+      },
+      {
+        label: n?.list ?? c(`viewMode.list`),
+        value: `list`,
+        icon: d,
+        testId: i?.list ?? a.viewModeSelect.optionList,
+      },
+    ],
+    trigger: (t) =>
+      (0, Z.jsxs)(`span`, {
+        className: Q.pill,
+        "data-testid": i?.trigger ?? a.viewModeSelect.trigger,
+        "data-value": e,
+        children: [
+          e === `list` ? d : l,
+          (0, Z.jsx)(u, {
+            width: 12,
+            height: 12,
+            className: `${Q.chevron} ${t ? Q.chevronOpen : ``}`,
+          }),
+        ],
+      }),
+  });
+}
+export {
+  W as A,
+  ee as B,
+  Ge as C,
+  U as D,
+  Je as E,
+  de as F,
+  h as G,
+  y as H,
+  F as I,
+  v as K,
+  re as L,
+  He as M,
+  it as N,
+  tt as O,
+  We as P,
+  te as R,
+  at as S,
+  L as T,
+  T as U,
+  E as V,
+  w as W,
+  ft as _,
+  bt as a,
+  q as b,
+  J as c,
+  Y as d,
+  gt as f,
+  pt as g,
+  vt as h,
+  xt as i,
+  Ue as j,
+  R as k,
+  ut as l,
+  _t as m,
+  $ as n,
+  yt as o,
+  dt as p,
+  Tt as r,
+  ht as s,
+  Et as t,
+  mt as u,
+  lt as v,
+  Be as w,
+  ot as x,
+  ct as y,
+  M as z,
+};
+//# sourceMappingURL=EdsViewModeSelect.js.map

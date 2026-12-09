@@ -1,0 +1,36 @@
+<!DOCTYPE html><html lang="en" class="theme-dark"><head>
+    <meta charset="UTF-8">
+    <!-- No favicon ships: without this the WebView requests /favicon.ico on
+         every load and the SPA fallback answers with all of index.html. -->
+    <link rel="icon" href="data:,">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Epic Games Launcher</title>
+    <!--
+      Inline the dark background + base text color directly on <html>
+      and <body> so there's no white flash between HTML parse and
+      external CSS load. Mirrors the pattern in /index.html.
+    -->
+    <style nonce="__TAURI_STYLE_NONCE__">
+      html, body { margin: 0; background-color: #101014; color: #ffffff; }
+      html, body, #root { min-height: 100vh; }
+    </style>
+    <script type="module" crossorigin="" src="/assets/error.js"></script>
+    <link rel="modulepreload" crossorigin="" href="/assets/rolldown-runtime.js">
+    <link rel="modulepreload" crossorigin="" href="/assets/modulepreload-polyfill.js">
+    <link rel="modulepreload" crossorigin="" href="/assets/global.js">
+    <link rel="modulepreload" crossorigin="" href="/assets/icons.js">
+    <link rel="modulepreload" crossorigin="" href="/assets/EdsViewModeSelect.js">
+    <link rel="modulepreload" crossorigin="" href="/assets/useOverlayRegion.js">
+    <link rel="modulepreload" crossorigin="" href="/assets/eds.js">
+    <link rel="modulepreload" crossorigin="" href="/assets/ErrorState.js">
+    <link rel="stylesheet" crossorigin="" href="/assets/global.css">
+    <link rel="stylesheet" crossorigin="" href="/assets/EdsViewModeSelect.css">
+    <link rel="stylesheet" crossorigin="" href="/assets/eds.css">
+    <link rel="stylesheet" crossorigin="" href="/assets/ErrorState.css">
+    <link rel="stylesheet" crossorigin="" href="/assets/error.css">
+  </head>
+  <body>
+    <div id="root"></div>
+  
+
+</body></html>

@@ -1,0 +1,96 @@
+name: Track Epic Games Launcher v2
+
+on:
+  schedule:
+    # Poll stable-target.json every hour
+    - cron: "15 * * * *"
+  workflow_dispatch:
+    inputs:
+      version:
+        description: "Optional specific version to fetch (e.g. 0.132.0+g6db2b82). Leave empty for latest stable."
+        required: false
+        type: string
+      force:
+        description: "Force re-extraction even if version matches metadata.json"
+        required: false
+        default: false
+        type: boolean
+
+permissions:
+  contents: write
+
+concurrency:
+  group: track-egl-v2
+  cancel-in-progress: false
+
+jobs:
+  track:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+
+      - name: Install Python dependencies
+        run: pip install -r requirements.txt
+
+      - name: Check for new launcher version
+        id: check
+        if: ${{ !inputs.force }}
+        run: |
+          args=(--check-only)
+          if [ -n "${{ inputs.version }}" ]; then
+            args+=(--version "${{ inputs.version }}")
+          fi
+          python scripts/extract.py "${args[@]}"
+
+      - name: Set up Biome formatter
+        if: ${{ inputs.force || steps.check.outputs.updated == 'true' }}
+        uses: biomejs/setup-biome@v2
+        with:
+          version: "1.9.4"
+
+      - name: Download, extract, and format web assets
+        id: extract
+        if: ${{ inputs.force || steps.check.outputs.updated == 'true' }}
+        run: |
+          args=()
+          if [ -n "${{ inputs.version }}" ]; then
+            args+=(--version "${{ inputs.version }}")
+          fi
+          if [ "${{ inputs.force }}" = "true" ]; then
+            args+=(--force)
+          fi
+          python scripts/extract.py "${args[@]}"
+
+      - name: Commit and tag update
+        if: ${{ steps.extract.outputs.updated == 'true' }}
+        env:
+          VERSION: ${{ steps.extract.outputs.version }}
+          PUB_DATE: ${{ steps.extract.outputs.pub_date }}
+        run: |
+          git config user.name "EpicDB Tracker Bot"
+          git config user.email "bot@epicdb.org"
+
+          git add -A web manifest.json metadata.json
+          if git diff --cached --quiet; then
+            echo "No tracked file changes detected."
+            exit 0
+          fi
+
+          if [ -n "$PUB_DATE" ]; then
+            GIT_AUTHOR_DATE="$PUB_DATE" git commit -m "Update to ${VERSION}"
+          else
+            git commit -m "Update to ${VERSION}"
+          fi
+
+          TAG="v${VERSION}"
+          if ! git rev-parse "$TAG" >/dev/null 2>&1; then
+            git tag -a "$TAG" -m "Epic Games Launcher v2 ${VERSION}"
+          fi
+
+          git push origin HEAD --follow-tags

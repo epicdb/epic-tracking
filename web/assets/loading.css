@@ -1,0 +1,41 @@
+html,
+body {
+  background-color: var(--eds-color-background-default);
+  height: 100%;
+  color: var(--eds-color-text-primary);
+  margin: 0;
+  padding: 0;
+}
+body {
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  display: flex;
+}
+.spinner {
+  width: 32px;
+  height: 32px;
+  color: var(--eds-color-palette-accent-blue200);
+  animation: .75s linear infinite spin;
+}
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .spinner {
+    animation-duration: 2s;
+  }
+}
+.sr-only {
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  position: absolute;
+  overflow: hidden;
+}

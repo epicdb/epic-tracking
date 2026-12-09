@@ -1,0 +1,17 @@
+.I65TJJXz {
+  width: 100%;
+  margin-block: var(--eds-spacing-24);
+}
+[data-component="SettingsSection"]:has(
+    > :last-child > [data-component="SettingsRow"]:not([data-has-description])
+  )
+  + .I65TJJXz {
+  margin-block-start: var(--eds-spacing-14);
+}
+.I65TJJXz:has(
+    + [data-component="SettingsSection"]
+      > :first-child
+      > [data-component="SettingsRow"]:not([data-has-description])
+  ) {
+  margin-block-end: var(--eds-spacing-14);
+}

@@ -1,0 +1,951 @@
+const __vite__mapDeps = (
+  i,
+  m = __vite__mapDeps,
+  d = m.f || (m.f = ["assets/global.js", "assets/rolldown-runtime.js", "assets/global.css"]),
+) => i.map((i) => d[i]);
+import { r as e } from "./rolldown-runtime.js";
+import { S as t, a as n, c as r } from "./global.js";
+import {
+  A as i,
+  F as a,
+  N as o,
+  Nt as s,
+  Pt as c,
+  Q as l,
+  Z as u,
+  g as d,
+  lt as f,
+} from "./notificationStore.js";
+import { n as p } from "./ipc.js";
+import { a as m, l as h, u as g, x as _ } from "./downloadStore.js";
+import { n as v, o as y } from "./productStateStore.js";
+import {
+  C as b,
+  P as x,
+  Tt as S,
+  q as C,
+  rt as w,
+  tt as T,
+  w as E,
+} from "./useLaunchArgsPreview.js";
+import { n as ee, r as D } from "./bindings.js";
+var O = 5e3,
+  k = 6e4;
+function A(e) {
+  let { activeKey: t, queued: n } = e.queueTopology,
+    r = t !== null || n.length > 0;
+  if (!r) {
+    for (let t of e.activeDownloads.values())
+      if (j.has(t.status)) {
+        r = !0;
+        break;
+      }
+  }
+  return r ? O : k;
+}
+var j = new Set([
+  `preparing`,
+  `downloading`,
+  `waitingForNetwork`,
+  `installing`,
+  `finalizing`,
+  `verifying`,
+  `repairing`,
+  `uninstalling`,
+]);
+function te({ rows: e, snapshotKeys: t, topology: n, previousRows: r }) {
+  let i = new Set([
+      ...(n.activeKey ? [n.activeKey] : []),
+      ...n.queued.map((e) => e.key),
+      ...n.awaitingResume.map((e) => e.key),
+    ]),
+    a = [];
+  for (let [n, o] of e)
+    t.has(n) || i.has(n) || o.status === `uninstalling` || (r.get(n) === o && a.push(n));
+  return a;
+}
+var ne = new Set([
+  `installing`,
+  `finalizing`,
+  `waitingForExit`,
+  `waitingForDiskSpace`,
+  `verifying`,
+  `repairing`,
+]);
+function re(e, t, n) {
+  return t === void 0 ? !0 : n ? !(e.status === `downloading` && ne.has(t.status)) : !1;
+}
+function ie(e, t, n) {
+  return e === void 0 && t !== void 0 && n - t < 1e4;
+}
+function ae(e, t) {
+  let n = new Set([...Object.keys(e), ...Object.keys(t)]);
+  for (let r of n)
+    if (!Object.is(e[r], t[r]) && JSON.stringify(e[r]) !== JSON.stringify(t[r])) return !1;
+  return !0;
+}
+var M = new Set();
+function oe() {
+  for (let e of M) e();
+}
+function se(e) {
+  return (
+    M.add(e),
+    () => {
+      M.delete(e);
+    }
+  );
+}
+function ce(e) {
+  let t = 0;
+  for (let n of e) {
+    let e = _.getState(),
+      r = h(n, e);
+    g(e).includes(r) && (e.updateProgress(n), (t += 1));
+  }
+  return t;
+}
+function le(e = () => !1) {
+  let t = null,
+    n = null,
+    i = !1,
+    a = !1,
+    o = async (n) => {
+      let i;
+      try {
+        i = await p(`get_downloads`, { paused: !0 });
+      } catch (e) {
+        a ||
+          ((a = !0),
+          r(`warn`, `Download.PausedHydrateFailed`, `failed to hydrate paused downloads`, {
+            ...c(e),
+            context: { error: s(e) },
+          }));
+        return;
+      }
+      if (e()) return;
+      (a = !1), (t = n);
+      let o = ce(i);
+      r(`debug`, `Download.PausedRowsHydrated`, `pulled rows for restored paused downloads`, {
+        count: o,
+        context: { missing: n, returned: i.length },
+      });
+    },
+    l = () => {
+      if (e()) return Promise.resolve();
+      if (n) return (i = !0), n;
+      let r = g(_.getState()).join(`,`);
+      return r === ``
+        ? ((t = null), Promise.resolve())
+        : r === t
+          ? Promise.resolve()
+          : ((n = o(r).finally(() => {
+              (n = null), i && ((i = !1), e() || l());
+            })),
+            n);
+    };
+  return l;
+}
+var ue = new Set([`downloading`, `paused`, `waitingForNetwork`, `repairing`]);
+function N(e, t) {
+  return !(t > 0) || !Number.isFinite(e)
+    ? 0
+    : Math.max(0, Math.min(100, Math.floor((e * 100) / t)));
+}
+function P(e) {
+  let { status: t, bytesDownloaded: n, totalDownloadBytes: r } = e;
+  if (t === `uninstalling`) {
+    let e = r > 0;
+    return { kind: `fileCount`, total: r, counted: e, percent: e ? N(n, r) : 0 };
+  }
+  return t === `preparing`
+    ? { kind: `unknownTotal` }
+    : r > 0
+      ? { kind: `bytes`, total: r }
+      : ue.has(t)
+        ? { kind: `unknownTotal` }
+        : { kind: `emptyTransfer` };
+}
+function F(e) {
+  if (e.status !== `preparing`) return null;
+  let t = e.totalCheckBytes ?? 0;
+  return t > 0 ? { done: e.bytesChecked ?? 0, total: t } : null;
+}
+function I(e) {
+  return e.status === `verifying` && P(e).kind === `emptyTransfer`;
+}
+function de(e) {
+  return P(e).kind === `unknownTotal`;
+}
+var L = { fraction: null, percent: null };
+function R(e, t, n) {
+  return !(n > 0) || !Number.isFinite(t)
+    ? { phase: e, fraction: 0, percent: 0 }
+    : { phase: e, fraction: Math.max(0, Math.min(1, t / n)), percent: N(t, n) };
+}
+var fe = { phase: `complete`, fraction: 1, percent: 100 };
+function z(e) {
+  let t = P(e);
+  if (t.kind === `fileCount`)
+    return t.counted ? R(`uninstall`, e.bytesDownloaded, t.total) : { phase: `uninstall`, ...L };
+  if (e.status === `preparing`) {
+    let t = F(e);
+    return t ? R(`check`, t.done, t.total) : { phase: `check`, ...L };
+  }
+  if (t.kind === `unknownTotal`) return { phase: `transfer`, ...L };
+  let n = e.totalAssembleBytes ?? 0,
+    r = e.totalVerifyBytes ?? 0;
+  switch (e.status) {
+    case `installing`:
+      return n > 0 ? R(`assemble`, e.bytesAssembled ?? 0, n) : { phase: `assemble`, ...L };
+    case `verifying`:
+      return r > 0 ? R(`verify`, e.bytesVerified ?? 0, r) : { phase: `verify`, ...L };
+    case `finalizing`:
+    case `completed`:
+      return fe;
+    case `waitingForExit`:
+    case `waitingForDiskSpace`:
+      return { phase: `transfer`, ...L };
+    case `paused`:
+      return e.totalDownloadBytes > 0 && e.bytesDownloaded >= e.totalDownloadBytes && n > 0
+        ? R(`assemble`, e.bytesAssembled ?? 0, n)
+        : R(`transfer`, e.bytesDownloaded, e.totalDownloadBytes);
+    default:
+      return e.totalDownloadBytes > 0
+        ? R(`transfer`, e.bytesDownloaded, e.totalDownloadBytes)
+        : { phase: `transfer`, ...L };
+  }
+}
+function pe(e) {
+  return e.status === `queued`
+    ? !0
+    : e.status !== `preparing` && !I(e)
+      ? !1
+      : z(e).percent === null;
+}
+function me(e, t) {
+  return t !== void 0 && t.status !== `queued` && pe(e);
+}
+function he(e, t) {
+  return t
+    ? {
+        ...e,
+        networkBps: e.networkBps || t.networkBps,
+        diskReadBps: e.diskReadBps || t.diskReadBps,
+        diskWriteBps: e.diskWriteBps || t.diskWriteBps,
+        etaSeconds: e.etaSeconds ?? t.etaSeconds,
+      }
+    : e;
+}
+function B(e, t, n) {
+  return ie(t, n, Date.now())
+    ? (r(
+        `debug`,
+        `Download.EndedRowSkipped`,
+        `skipped a snapshot row for a download that just ended`,
+        { app_id: i(e.appId), context: { status: e.status } },
+      ),
+      null)
+    : me(e, t)
+      ? null
+      : he(e, t);
+}
+async function V() {
+  let e = await H();
+  if (e !== null)
+    for (let t of e) {
+      let e = _.getState(),
+        n = h(t, e),
+        r = B(t, e.activeDownloads.get(n), e.endedAt[i(t.appId)]);
+      r !== null && e.updateProgress(r);
+    }
+}
+async function H() {
+  try {
+    let e = await p(`get_downloads`, { paused: !1 });
+    return _e(), e;
+  } catch (e) {
+    return ge(e), null;
+  }
+}
+var U = 0;
+function ge(e) {
+  (U += 1),
+    U > 1 ||
+      r(
+        a(e) ? `warn` : `error`,
+        `Download.ActiveRefreshFailed`,
+        `failed to refresh active downloads`,
+        { ...c(e), context: { error: s(e) } },
+      );
+}
+function _e() {
+  if (U === 0) return;
+  let e = U;
+  (U = 0),
+    r(`debug`, `Download.ActiveRefreshRecovered`, `active downloads refresh recovered`, {
+      failure_count: e,
+    });
+}
+var W = e(t(), 1),
+  G = null;
+function K() {
+  return (
+    G ||
+    ((G = (async () => {
+      try {
+        let e = await p(`get_all_product_states`);
+        y.getState().setAllProductStates(e);
+      } catch (e) {
+        r(`debug`, `Library.ProductStateReconcileFailed`, `reconcile failed`, {
+          ...c(e),
+          context: { error: e },
+        });
+      } finally {
+        G = null;
+      }
+    })()),
+    G)
+  );
+}
+function ve() {
+  (0, W.useEffect)(() => {
+    v(K);
+    let e,
+      t = () => {
+        clearTimeout(e), (e = setTimeout(() => void K(), 400));
+      },
+      n = () => t(),
+      r = () => {
+        document.visibilityState === `visible` && t();
+      };
+    return (
+      window.addEventListener(`focus`, n),
+      document.addEventListener(`visibilitychange`, r),
+      () => {
+        clearTimeout(e),
+          window.removeEventListener(`focus`, n),
+          document.removeEventListener(`visibilitychange`, r),
+          v(null);
+      }
+    );
+  }, []);
+}
+var q = { all: [`playtime`], artifact: (e) => [`playtime`, `artifact`, e] };
+function J() {
+  return new Promise((e) => {
+    requestAnimationFrame(() => {
+      requestAnimationFrame(() => e());
+    });
+  });
+}
+function ye() {
+  return l({
+    queryKey: q.all,
+    queryFn: async () => (await J(), p(`get_playtime`)),
+    staleTime: 3e5,
+    gcTime: 36e5,
+  });
+}
+function be(e) {
+  return l({
+    queryKey: q.all,
+    queryFn: async () => (await J(), p(`get_playtime`)),
+    staleTime: 3e5,
+    gcTime: 36e5,
+    select: (t) => t.find((t) => t.artifactId === e),
+  });
+}
+var Y = new Map(),
+  X = null;
+function Z() {
+  let e = o.getState().accountId;
+  return e !== X && (Y.clear(), Q.clear(), (X = e)), e;
+}
+var Q = new Map();
+function xe(e) {
+  Z(), Y.set(i(e), performance.now());
+}
+function Se(e, t) {
+  Z();
+  let n = i(t),
+    r = Y.get(n);
+  if ((Y.delete(n), r === void 0)) return;
+  let a = Math.floor((performance.now() - r) / 1e3);
+  if (a <= 0) return;
+  let o = t.appName,
+    s = Ee(e, o);
+  Te(o, Math.max(s ?? 0, we(o) ?? 0) + a), De(e);
+}
+async function Ce(e) {
+  Z(), await e.invalidateQueries({ queryKey: q.all }), De(e);
+}
+function we(e) {
+  return Q.get(e);
+}
+function Te(e, t) {
+  t > (Q.get(e) ?? 0) && Q.set(e, t);
+}
+function Ee(e, t) {
+  return e.getQueryData(q.all)?.find((e) => e.artifactId === t)?.totalTime;
+}
+function De(e) {
+  Q.size !== 0 &&
+    e.setQueryData(q.all, (e) => {
+      if (!e) return e;
+      let t = !1,
+        n = e.map((e) => {
+          let n = Q.get(e.artifactId);
+          return n === void 0 || e.totalTime >= n ? e : ((t = !0), { ...e, totalTime: n });
+        }),
+        r = new Set(e.map((e) => e.artifactId)),
+        i = X ?? e[0]?.accountId ?? ``;
+      for (let [e, a] of Q)
+        r.has(e) || (n.push({ accountId: i, artifactId: e, totalTime: a }), (t = !0));
+      return t ? n : e;
+    });
+}
+function Oe({ enabled: e = !0 } = {}) {
+  return l({ queryKey: w.installed, queryFn: b, staleTime: 3e5, enabled: e });
+}
+function ke() {
+  return l({ queryKey: w.recentlyPlayed, queryFn: () => p(`get_recently_played`), staleTime: 3e5 });
+}
+function Ae() {
+  return l({
+    queryKey: w.diskSizes,
+    queryFn: async () => {
+      let e = await p(`get_install_disk_sizes`);
+      return new Map(e.map((e) => [i(e.appId), e.bytes]));
+    },
+    staleTime: 3e5,
+  });
+}
+function je() {
+  let e = f();
+  return u({
+    mutationFn: (e) => p(`refresh_install_disk_size`, { appId: e.appId }),
+    onSuccess: () => {
+      e.invalidateQueries({ queryKey: w.diskSizes });
+    },
+  });
+}
+function Me() {
+  let e = f();
+  return u({
+    mutationFn: (e) => p(`refresh_partner_install_disk_size`, { appId: e.appId }),
+    onSuccess: () => {
+      e.invalidateQueries({ queryKey: w.diskSizes });
+    },
+  });
+}
+function Ne(e, t) {
+  let n = new Set();
+  for (let r of e) {
+    let e = _.getState(),
+      a = h(r, e);
+    n.add(a);
+    let o = e.activeDownloads.get(a);
+    if (!re(r, o, o !== void 0 && t.get(a) === o)) continue;
+    let s = B(r, o, e.endedAt[i(r.appId)]);
+    s === null || (o && ae(s, o)) || e.updateProgress(s);
+  }
+  return n;
+}
+function Pe(e, t) {
+  let n = _.getState(),
+    i = te({
+      rows: n.activeDownloads,
+      snapshotKeys: e,
+      topology: n.queueTopology,
+      previousRows: t,
+    });
+  i.length !== 0 &&
+    (r(`warn`, `Download.StaleRowsDropped`, `dropped progress rows the backend no longer reports`, {
+      count: i.length,
+      context: { keys: i.join(`,`) },
+    }),
+    n.pruneActiveDownloads(i),
+    K());
+}
+function Fe() {
+  let e = _((e) => e.updateProgress),
+    t = _((e) => e.setQueueTopology),
+    a = f(),
+    o = (0, W.useRef)(a);
+  (o.current = a),
+    (0, W.useEffect)(() => {
+      let a = !1,
+        l = null,
+        u = null,
+        d = null,
+        f = null,
+        p = null;
+      _.getState().countProgressListener(1);
+      let h = 0,
+        g = le(() => a),
+        v = async () => {
+          let e = h,
+            n = await ee.getDownloadQueueState();
+          return n.status === `ok` && (a || (h === e && t(n.data), g()), !0);
+        },
+        b = new Map(),
+        x = 0,
+        C = async () => {
+          let [e, t] = await Promise.all([
+            H(),
+            v().catch(
+              (e) => (
+                r(`debug`, `Download.QueueStatePullFailed`, `queue topology pull failed`, {
+                  ...c(e),
+                  context: { error: s(e) },
+                }),
+                !1
+              ),
+            ),
+          ]);
+          if (a || e === null) return;
+          let n = Date.now(),
+            i = n - x >= 2e3 ? b : new Map(),
+            o = Ne(e, i);
+          t && Pe(o, i), (b = new Map(_.getState().activeDownloads)), (x = n);
+        },
+        T = null,
+        E = !1,
+        D = () => (
+          (T ??= C()
+            .then(() => {
+              E = !1;
+            })
+            .catch((e) => {
+              E ||
+                ((E = !0),
+                r(`error`, `Download.ReconcileFailed`, `download reconcile pass threw`, {
+                  context: { error: s(e) },
+                }));
+            })
+            .finally(() => {
+              T = null;
+            })),
+          T
+        ),
+        O = 0,
+        k = () => {
+          a ||
+            ((O = A(_.getState())),
+            (p = setTimeout(() => {
+              (p = null), D().finally(k);
+            }, O)));
+        },
+        j = (e) => {
+          p === null || A(e) >= O || (clearTimeout(p), k());
+        };
+      return (
+        (async () => {
+          try {
+            let { listen: r } = await n(
+              async () => {
+                let { listen: e } = await import(`./global.js`).then((e) => e.p);
+                return { listen: e };
+              },
+              __vite__mapDeps([0, 1, 2]),
+            );
+            (u = await r(`download-queue-state-event`, (e) => {
+              (h += 1), t(e.payload), g();
+            })),
+              (l = await r(`download-progress-event`, (t) => {
+                let n = i(t.payload.appId),
+                  r = m(_.getState().activeDownloads, n)?.status === `uninstalling`;
+                if ((e(t.payload), t.payload.status === `completed` && !r)) {
+                  let e = y.getState();
+                  e.setProductState(n, `canLaunch`),
+                    e.clearOptimistic(n),
+                    o.current.invalidateQueries({ queryKey: w.installed });
+                }
+              }));
+          } catch {
+            r(
+              `debug`,
+              `Download.ProgressListenerUnavailable`,
+              `Download progress listener not available (browser mode)`,
+            );
+            return;
+          }
+          if (a) S(l), S(u);
+          else {
+            k(), (d = se(() => void D())), (f = _.subscribe(j));
+            try {
+              await V();
+            } catch {}
+            try {
+              await v();
+            } catch {}
+          }
+        })(),
+        () => {
+          (a = !0),
+            S(l),
+            S(u),
+            d?.(),
+            f?.(),
+            p && clearTimeout(p),
+            _.getState().countProgressListener(-1);
+        }
+      );
+    }, [e, t]);
+}
+function Ie() {
+  let e = d((e) => e.setRunning),
+    t = d((e) => e.setStopped),
+    i = f();
+  (0, W.useEffect)(() => {
+    let a = !1,
+      o = null;
+    return (
+      (async () => {
+        try {
+          let { listen: r } = await n(
+              async () => {
+                let { listen: e } = await import(`./global.js`).then((e) => e.p);
+                return { listen: e };
+              },
+              __vite__mapDeps([0, 1, 2]),
+            ),
+            s = await r(`game-state-changed-event`, (n) => {
+              let { appId: r, state: a } = n.payload;
+              a === `running`
+                ? (e(r),
+                  i.invalidateQueries({ queryKey: w.recentlyPlayed }),
+                  i.invalidateQueries({ queryKey: T.all }),
+                  xe(r))
+                : (t(r), Se(i, r));
+            });
+          a ? S(s) : (o = s);
+        } catch {
+          r(
+            `debug`,
+            `Library.GameStateListenerUnavailable`,
+            `Game state listener not available (browser mode)`,
+          );
+        }
+      })(),
+      () => {
+        (a = !0), S(o);
+      }
+    );
+  }, [e, t, i]);
+}
+function Le() {
+  let e = f();
+  (0, W.useEffect)(() => {
+    let t = !1,
+      r = null;
+    return (
+      (async () => {
+        try {
+          let { listen: i } = await n(
+              async () => {
+                let { listen: e } = await import(`./global.js`).then((e) => e.p);
+                return { listen: e };
+              },
+              __vite__mapDeps([0, 1, 2]),
+            ),
+            a = await i(`last-played-rekeyed-event`, () => {
+              e.invalidateQueries({ queryKey: T.all }),
+                e.invalidateQueries({ queryKey: E, exact: !0 });
+            });
+          t ? S(a) : (r = a);
+        } catch {}
+      })(),
+      () => {
+        (t = !0), S(r);
+      }
+    );
+  }, [e]);
+}
+function Re() {
+  let e = f();
+  (0, W.useEffect)(() => {
+    let t = !1,
+      n = null;
+    return (
+      (async () => {
+        try {
+          let r = await D.playtimePublishedEvent.listen(() => {
+            Ce(e);
+          });
+          t ? S(r) : (n = r);
+        } catch {
+          r(
+            `debug`,
+            `Library.PlaytimeListenerUnavailable`,
+            `Playtime published listener not available (browser mode)`,
+          );
+        }
+      })(),
+      () => {
+        (t = !0), S(n);
+      }
+    );
+  }, [e]);
+}
+function ze() {
+  let e = f();
+  (0, W.useEffect)(() => {
+    let t = !1,
+      n = null;
+    return (
+      (async () => {
+        try {
+          let r = await D.installDiskSizesUpdatedEvent.listen(() => {
+            e.invalidateQueries({ queryKey: w.diskSizes });
+          });
+          t ? S(r) : (n = r);
+        } catch {
+          r(
+            `debug`,
+            `Install.DiskSizesListenerUnavailable`,
+            `Install disk sizes listener not available (browser mode)`,
+          );
+        }
+      })(),
+      () => {
+        (t = !0), S(n);
+      }
+    );
+  }, [e]);
+}
+function Be(e) {
+  let t = i(e.appId),
+    n = _.getState(),
+    r = m(n.activeDownloads, t);
+  if (r) {
+    if (e.state === `canLaunch`)
+      r.status === `installing` ||
+      r.status === `repairing` ||
+      r.totalInstallBytes > 0 ||
+      (r.totalDownloadBytes > 0 && r.bytesDownloaded >= r.totalDownloadBytes)
+        ? n.markCompleted(e.appId)
+        : n.removeActiveDownload(e.appId);
+    else if (e.state === `canInstall` || e.state === `update` || e.state === `canResumeInstall`) {
+      if (r.status === `uninstalling`) return;
+      n.removeActiveDownload(e.appId);
+    }
+  }
+}
+function Ve(e, t) {
+  if (t.state !== `canInstall`) return !1;
+  let n = i(t.appId);
+  return e.getQueryData(w.installed)?.some((e) => i(e.appId) === n) ?? !1;
+}
+function He() {
+  let e = f();
+  (0, W.useEffect)(() => {
+    let t = !1,
+      a = null;
+    return (
+      (async () => {
+        try {
+          let { listen: r } = await n(
+              async () => {
+                let { listen: e } = await import(`./global.js`).then((e) => e.p);
+                return { listen: e };
+              },
+              __vite__mapDeps([0, 1, 2]),
+            ),
+            o = await r(`product-state-changed-event`, (t) => {
+              let n = i(t.payload.appId),
+                r = y.getState();
+              r.setProductState(n, t.payload.state),
+                r.setUpdatePending(n, t.payload.updatePending),
+                r.setUpdateNeedsAttention(n, t.payload.updateNeedsAttention),
+                r.clearOptimistic(n),
+                Be(t.payload),
+                Ve(e, t.payload) && e.invalidateQueries({ queryKey: w.installed });
+            });
+          t ? S(o) : (a = o);
+        } catch {
+          r(
+            `debug`,
+            `Library.ProductStateListenerUnavailable`,
+            `Product state listener not available (browser mode)`,
+          );
+        }
+      })(),
+      () => {
+        (t = !0), S(a);
+      }
+    );
+  }, [e]);
+}
+function Ue() {
+  (0, W.useEffect)(() => {
+    let e = !1,
+      t = null;
+    return (
+      (async () => {
+        try {
+          let { listen: r } = await n(
+              async () => {
+                let { listen: e } = await import(`./global.js`).then((e) => e.p);
+                return { listen: e };
+              },
+              __vite__mapDeps([0, 1, 2]),
+            ),
+            i = await r(`platform-availability-event`, (e) => {
+              x.getState().mergeEntries(e.payload.resolved);
+            });
+          if (e) {
+            S(i);
+            return;
+          }
+          t = i;
+          try {
+            let e = await p(`get_platform_availability`);
+            x.getState().mergeEntries(Object.values(e.statuses));
+          } catch {}
+        } catch {
+          r(
+            `debug`,
+            `Library.PlatformListenerUnavailable`,
+            `Platform availability listener not available (browser mode)`,
+          );
+        }
+      })(),
+      () => {
+        (e = !0), S(t);
+      }
+    );
+  }, []);
+}
+var We = 0,
+  Ge = 0;
+async function $() {
+  let e = ++We;
+  try {
+    let t = await p(`get_partner_titles`);
+    if (e < Ge) return;
+    (Ge = e), C.getState().setTitles(t);
+  } catch (e) {
+    r(
+      `warn`,
+      `Library.Partner.TitleSweepFailed`,
+      `title sweep read failed; resolution left stale`,
+      { ...c(e), context: { err: String(e) } },
+    );
+  }
+}
+function Ke(e) {
+  return e
+    .map((e) => e.relationshipId)
+    .sort()
+    .join(`\0`);
+}
+function qe() {
+  let e = f();
+  (0, W.useEffect)(() => {
+    let e = null,
+      t = null,
+      i = null,
+      a = !1;
+    return (
+      (async () => {
+        let o;
+        try {
+          o = await n(() => import(`./global.js`).then((e) => e.p), __vite__mapDeps([0, 1, 2]));
+        } catch {
+          r(
+            `debug`,
+            `Library.Partner.EventModuleLoadFailed`,
+            `Partner title listener: event module failed to load`,
+          );
+          return;
+        }
+        let { listen: s } = o;
+        try {
+          let t = await s(`partner-title-state-changed-event`, (e) => {
+            C.getState().upsertTitle(e.payload.appId, e.payload.state);
+          });
+          a ? S(t) : (e = t);
+        } catch {
+          r(
+            `debug`,
+            `Library.Partner.PresenceListenerUnavailable`,
+            `Partner presence listener did not subscribe (browser mode, or the event plugin refused)`,
+          );
+        }
+        try {
+          let e = await s(`partner-titles-stale-event`, () => {
+            $();
+          });
+          a ? S(e) : (t = e);
+        } catch {
+          r(
+            `debug`,
+            `Library.Partner.StaleListenerUnavailable`,
+            `Partner stale listener did not subscribe (browser mode, or the event plugin refused)`,
+          );
+        }
+        try {
+          let e = await D.partnerInstallDispatchedEvent.listen((e) => {
+            C.getState().beginAwaiting(e.payload.appId);
+          });
+          a ? S(e) : (i = e);
+        } catch {
+          r(
+            `debug`,
+            `Library.Partner.DispatchListenerUnavailable`,
+            `Partner install-dispatched listener did not subscribe (browser mode, or the event plugin refused)`,
+          );
+        }
+        a || (await $());
+      })(),
+      () => {
+        (a = !0), S(e), S(t), S(i);
+      }
+    );
+  }, []),
+    (0, W.useEffect)(() => {
+      let t = null,
+        n = null,
+        r = e.getQueryData(E)?.library.items;
+      return (
+        r && ((t = r), (n = Ke(r))),
+        e.getQueryCache().subscribe((r) => {
+          if (r.query.queryKey[0] !== E[0]) return;
+          let i = e.getQueryData(E)?.library.items ?? null;
+          if (i === t || ((t = i), !i)) return;
+          let a = Ke(i);
+          a !== n && ((n = a), $());
+        })
+      );
+    }, [e]);
+}
+export {
+  P as C,
+  F as S,
+  oe as T,
+  ve as _,
+  ze as a,
+  I as b,
+  qe as c,
+  He as d,
+  ke as f,
+  ye as g,
+  be as h,
+  Ae as i,
+  Ue as l,
+  Me as m,
+  Fe as n,
+  Oe as o,
+  je as p,
+  Ie as r,
+  Le as s,
+  $ as t,
+  Re as u,
+  V as v,
+  N as w,
+  de as x,
+  z as y,
+};
+//# sourceMappingURL=useBridge.js.map

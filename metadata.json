@@ -1,0 +1,17 @@
+{
+  "version": "0.129.0+gd00e274",
+  "source": "local:EpicGamesLauncher.exe",
+  "asset_count": 344,
+  "total_size": 14970945,
+  "total_compressed_size": 7768326,
+  "extensions": {
+    "css": 29,
+    "html": 3,
+    "jpg": 15,
+    "js": 121,
+    "png": 2,
+    "svg": 71,
+    "webp": 94,
+    "woff2": 9
+  }
+}

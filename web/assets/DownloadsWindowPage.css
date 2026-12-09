@@ -1,0 +1,29 @@
+.mIM-XO90 {
+  background: #18181c;
+  flex-direction: column;
+  display: flex;
+  position: fixed;
+  inset: 0;
+}
+.wzOCu-4h {
+  -webkit-user-select: none;
+  user-select: none;
+  background: #18181c;
+  flex-shrink: 0;
+  align-items: center;
+  height: 32px;
+  display: flex;
+}
+._8k-kiPE- {
+  -webkit-app-region: drag;
+  flex: 1;
+  align-self: stretch;
+}
+.bPVDiRmB {
+  background: var(--eds-color-background-default);
+  flex-direction: column;
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  overflow: hidden;
+}

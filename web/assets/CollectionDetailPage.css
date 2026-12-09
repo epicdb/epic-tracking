@@ -1,0 +1,84 @@
+.MElDGyMm::-webkit-scrollbar {
+  width: 12px;
+  height: 12px;
+}
+.MElDGyMm::-webkit-scrollbar-track {
+  background: 0 0;
+}
+.MElDGyMm::-webkit-scrollbar-thumb {
+  background-color: var(--eds-color-palette-transparent-light-035, #ffffff59);
+  border-radius: var(--eds-border-radius-full, 9999px);
+  background-clip: padding-box;
+  border: 3px solid #0000;
+}
+.MElDGyMm::-webkit-scrollbar-thumb:hover {
+  background-color: var(--eds-color-palette-transparent-light-065, #ffffffa6);
+  background-clip: padding-box;
+}
+.MElDGyMm::-webkit-scrollbar-thumb:active {
+  background-color: var(--eds-color-palette-transparent-light-065, #ffffffa6);
+  background-clip: padding-box;
+}
+.BDLuQZWJ {
+  margin-inline: var(--content-edge-inset);
+  scrollbar-gutter: stable;
+  padding-inline-start: var(--content-scrollbar-lane);
+}
+.ZTxQNQTI::-webkit-scrollbar-track {
+  margin-block: 8px;
+}
+.EXDWutt4::-webkit-scrollbar-thumb {
+  background-color: #0000;
+  background-clip: padding-box;
+}
+.EXDWutt4:hover::-webkit-scrollbar-thumb {
+  background-color: var(--eds-color-palette-transparent-light-035, #ffffff59);
+  background-clip: padding-box;
+}
+.EXDWutt4:focus-within::-webkit-scrollbar-thumb {
+  background-color: var(--eds-color-palette-transparent-light-035, #ffffff59);
+  background-clip: padding-box;
+}
+.EXDWutt4:hover::-webkit-scrollbar-thumb:hover {
+  background-color: var(--eds-color-palette-transparent-light-065, #ffffffa6);
+  background-clip: padding-box;
+}
+.EXDWutt4:hover::-webkit-scrollbar-thumb:active {
+  background-color: var(--eds-color-palette-transparent-light-065, #ffffffa6);
+  background-clip: padding-box;
+}
+.ah9-MzJu {
+  -webkit-user-select: none;
+  user-select: none;
+  flex-direction: column;
+  height: 100%;
+  display: flex;
+  position: relative;
+}
+.ah9-MzJu input,
+.ah9-MzJu textarea {
+  -webkit-user-select: text;
+  user-select: text;
+}
+.Nbxs6E65 {
+  flex-direction: column;
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  overflow: hidden auto;
+}
+.xRiNgTgG {
+  padding: 40px var(--content-pad);
+}
+.qCMQAXlc {
+  pointer-events: none;
+  z-index: 1;
+  justify-content: center;
+  align-items: center;
+  display: flex;
+  position: fixed;
+  inset: 0;
+}
+.qCMQAXlc > * {
+  pointer-events: auto;
+}

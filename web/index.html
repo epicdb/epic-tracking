@@ -1,0 +1,318 @@
+<!DOCTYPE html><html lang="en" class="theme-dark"><head>
+    <meta charset="UTF-8">
+    <!-- No favicon ships: without this the WebView requests /favicon.ico on
+         every load and the SPA fallback answers with all of index.html. -->
+    <link rel="icon" href="data:,">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Epic Games Launcher</title>
+    <!--
+      Preload the two fonts that paint on the first frame. Without this,
+      the WebView only fetches them once `styles/fonts.css` is parsed
+      and the @font-face rules are matched against rendered elements —
+      late enough to cause a visible swap from system-serif fallback to
+      Inter / Inter Tight, most noticeably on Black 900 headlines.
+
+      Only these two weights are preloaded:
+        - Inter Regular (400)    — every body / UI surface
+        - Inter Tight Bold (700) — display family used by page headings
+
+      Other weights (Inter Medium 500, Inter Bold 700, Inter Tight Black
+      900) also paint on first frame but reach the WebView promptly
+      enough via @font-face that preloading more would steal too much
+      from the bundle fetch for marginal additional smoothing.
+
+      Noto Sans Arabic is deliberately NOT here, and not conditionally
+      either. Its @font-face carries a unicode-range, so the WebView
+      skips the fetch entirely unless Arabic text is on the page — a
+      preload would undo exactly that and cost every English session
+      166 KB. An Arabic session takes one swap on first paint, which is
+      the same deal the 500 / 700 / 900 Latin weights already take.
+
+      `crossorigin` is mandatory: browsers fetch @font-face URLs in
+      anonymous-CORS mode by default, and a preload must match that
+      mode to be reused — without it, the WebView fetches each font
+      twice (once as the preload, then again to satisfy @font-face).
+
+      Paths are relative to this index.html; Vite rewrites them to the
+      fingerprinted URLs in `dist/` at build time.
+    -->
+    <link rel="preload" href="/assets/Inter-Regular.woff2" as="font" type="font/woff2" crossorigin="">
+    <link rel="preload" href="/assets/InterTight-Bold.woff2" as="font" type="font/woff2" crossorigin="">
+    <!--
+      Inline the launcher's dark background + base text color directly
+      on <html> and <body> so there's no white flash between HTML parse
+      and external CSS load. The same tokens are re-declared by
+      `styles/global.css` once the bundle mounts; these just keep the
+      view dark in the interim.
+    -->
+    <style nonce="__TAURI_STYLE_NONCE__">
+      html, body { margin: 0; background-color: #101014; color: #ffffff; }
+    </style>
+    <!--
+      Cold-start instrumentation. Fires as soon as HTML parsing reaches
+      <head> — the earliest point at which the WebView's JS context is
+      live. Read by the perf-monitor window's startup waterfall to split
+      "WebView spawn + HTML load" from "Bundle fetch + V8 parse".
+
+      Synchronous locale hint runs in the same inline script so the
+      module bundle can read `window.__BOOT_LOCALE__` immediately. Lookup
+      order: localStorage cache (last-applied locale) → navigator.language
+      (mirrors OS on Tauri webviews) → "en". The cache is the source of
+      truth at boot time; the async resolver in i18n/index.ts reconciles
+      against the backend's persisted locale after first paint.
+
+      `dir` is published here because this is the last point that runs BEFORE
+      the first style resolution. Setting it from the bundle instead
+      (applyBootLocale) means the document has already been laid out
+      left-to-right once, and an RTL user sees the whole app snap sideways on
+      every cold start.
+
+      `lang` is deliberately NOT set here. It affects screen-reader
+      pronunciation and hyphenation rather than layout, so it can wait the few
+      ms for the bundle — and only the bundle knows SUPPORTED_LOCALES, so only
+      it can tell that a hint of `sr-RS` renders as English and must be
+      labelled `en`. Guessing here would mislabel the first paint. Direction is
+      the layout-critical half; language is not.
+
+      `data-os-dir` is the OPERATING SYSTEM's direction, and it is a separate
+      fact from `dir`. Window controls belong to the platform's window frame,
+      so they follow the OS while everything else follows the app — a launcher
+      running in Arabic on an English Mac must keep its traffic lights where
+      every other window on that desktop has them (CONST-RTL-041). It is
+      derived from `navigator.language` ONLY, never from the persisted app
+      locale, which is exactly what makes the two independent.
+
+      PREVIEW_LOCALES are recognized but never auto-selected, so the OS-locale
+      guess must skip them exactly as `resolveInitialLocale` does — otherwise a
+      desktop in that language paints it here and the resolver reloads it away on
+      every cold start. The localStorage hint is honoured either way: it only
+      holds a preview code once something actually applied one.
+
+      RTL_LOCALES and PREVIEW_LOCALES duplicate tables in i18n/index.ts, which
+      the bundle owns — unavoidable, since that module has not loaded yet.
+      `boot-direction-parity.test.ts` reads these literals and fails if they
+      disagree, so the copies cannot rot. Keep them plain arrays of codes.
+
+      DIRECTION_OVERRIDE_KEY is the EG Staff "force RTL" switch, which pins the
+      layout direction without touching the locale so a developer who cannot
+      read Arabic can still read the UI they are testing. It overrides the
+      locale's direction and only the app's — `data-os-dir` stays on the OS,
+      because the window frame is not ours to flip.
+    -->
+    <script>
+      performance.mark("startup:html-loaded");
+      (function () {
+        var RTL_LOCALES = ["ar"];
+        var PREVIEW_LOCALES = [];
+        var DIRECTION_OVERRIDE_KEY = "debug.forceDirection";
+        function matches(list, tag) {
+          var t = String(tag || "").toLowerCase();
+          var base = t.split("-")[0];
+          return list.some(function (code) {
+            var c = code.toLowerCase();
+            return c === t || c === base;
+          });
+        }
+        function isRtl(tag) {
+          return matches(RTL_LOCALES, tag);
+        }
+        var osLang = (navigator && navigator.language) || "en";
+        var lang;
+        var forced;
+        try {
+          lang = localStorage.getItem("i18n.lastApplied");
+          forced = localStorage.getItem(DIRECTION_OVERRIDE_KEY);
+        } catch (_) {}
+        if (forced !== "ltr" && forced !== "rtl") forced = null;
+        if (!lang) lang = matches(PREVIEW_LOCALES, osLang) ? "en" : osLang;
+        window.__BOOT_LOCALE__ = lang;
+        document.documentElement.dir = forced || (isRtl(lang) ? "rtl" : "ltr");
+        document.documentElement.dataset.osDir = isRtl(osLang) ? "rtl" : "ltr";
+      })();
+    </script>
+    <!--
+      Early IPC dispatch: fire `get_library_with_catalog` at HTML-parse
+      time, before the main bundle downloads or React mounts. Tauri
+      injects `window.__TAURI_INTERNALS__` into every webview before any
+      page scripts run, so `.invoke()` is available immediately.
+
+      The Promise lives on `window.__BOOTSTRAP_PROMISE__`; `fetchLibraryBundle`
+      checks it first and awaits the in-flight call instead of dispatching
+      its own. Saves ~170 ms cold-start: the IPC overlaps with bundle
+      download + V8 parse + React init instead of running serially after
+      them. Falls back cleanly if internals aren't injected (browser
+      dev mode, error pages without index.html, etc.).
+    -->
+    <script>
+      (function () {
+        try {
+          var t = window.__TAURI_INTERNALS__;
+          if (t && typeof t.invoke === "function") {
+            performance.mark("startup:bootstrap-ipc-start");
+            window.__BOOTSTRAP_PROMISE__ = t
+              .invoke("get_library_boot_bundle")
+              .then(function (r) {
+                performance.mark("startup:bootstrap-ipc-end");
+                return r;
+              });
+            // Cached-session hint for AuthGuard's optimistic bypass.
+            // Pure file-existence check on the backend (<1 ms). Writes
+            // the result to a synchronous flag so AuthGuard can read it
+            // on first render without awaiting a promise. If the IPC
+            // hasn't resolved by then (rare — React typically mounts at
+            // ~50–80 ms while this resolves in ~5–10 ms), AuthGuard
+            // falls back to the LoginScreen path and the in-flight
+            // listener picks up the real auth state shortly after.
+            performance.mark("startup:auth-hint-start");
+            window.__HAS_CACHED_SESSION__ = null;
+            window.__HAS_CACHED_SESSION_PROMISE__ = t
+              .invoke("auth_has_cached_session")
+              .then(function (has) {
+                performance.mark("startup:auth-hint-end");
+                window.__HAS_CACHED_SESSION__ = has === true;
+                return window.__HAS_CACHED_SESSION__;
+              })
+              .catch(function () {
+                window.__HAS_CACHED_SESSION__ = false;
+                return false;
+              });
+            // Where the social panel lives and the signed-in account's
+            // remembered docked width (#6718). main.tsx seeds the social
+            // store from it before the first full render, so a panel the
+            // user left collapsed is laid out collapsed from the first
+            // frame instead of jumping there from the default width.
+            // Every window loads this file and only the main window consumes
+            // the answer, so a rejection is handled here: null, and the
+            // mount-time read in useSocialDockStateSync covers it.
+            window.__SOCIAL_DOCK_PROMISE__ = t.invoke("social_dock_state").catch(function () {
+              return null;
+            });
+            // Machine-wide settings (defaultMainTab, lastVisitedTab,
+            // language, etc.) — NOT account-scoped, so not auth-gated.
+            // The library bundle includes these too via
+            // `get_library_full_bundle.global_app_settings`, but that
+            // bundle is gated on session_restore completing (subscribes
+            // to the LoggedIn broadcast and waits up to 5 s). On cold
+            // boot that wait dominates (~480 ms on the user's machine),
+            // and StartUpLocationRedirect mounts long before the
+            // bundle seeds the cache — flashing its centered spinner.
+            //
+            // Firing `get_settings` directly here resolves in ~5-20 ms
+            // regardless of auth state, so the TanStack cache is hot
+            // before React mounts. main.tsx seeds the cache from this
+            // promise; idempotent with the bundle's later seeding.
+            performance.mark("startup:settings-start");
+            window.__SETTINGS_PROMISE__ = t
+              .invoke("get_settings")
+              .then(function (s) {
+                performance.mark("startup:settings-end");
+                // Enter the start-up tab directly. Landing on `/` renders
+                // StartUpLocationRedirect, whose <Navigate> only mounts the
+                // real page in a second, transition-priority render after
+                // the first commit's effects: ~100 ms later on a cold start.
+                // Same resolution as that component (it stays the fallback),
+                // and only before the router exists: it reads the URL once,
+                // at creation, and must never be moved under it. Not for the
+                // secondary windows, which share `/` with a `surface` param.
+                if (
+                  s &&
+                  location.pathname === "/" &&
+                  !window.__EGL_ROUTER_CREATED__ &&
+                  !/[?&]surface=/.test(location.search)
+                ) {
+                  var tab = s.defaultMainTab || s.lastVisitedTab || "library";
+                  if (tab === "unreal-engine") tab = "develop";
+                  history.replaceState(history.state, "", "/" + tab + location.search + location.hash);
+                }
+                return s;
+              });
+          }
+        } catch (_) {
+          // Best-effort. Frontend falls back to normal invoke path.
+        }
+      })();
+    </script>
+    <script type="module" crossorigin="" src="/assets/main.js"></script>
+    <link rel="modulepreload" crossorigin="" href="/assets/rolldown-runtime.js">
+    <link rel="modulepreload" crossorigin="" href="/assets/modulepreload-polyfill.js">
+    <link rel="modulepreload" crossorigin="" href="/assets/global.js">
+    <link rel="modulepreload" crossorigin="" href="/assets/icons.js">
+    <link rel="modulepreload" crossorigin="" href="/assets/EdsViewModeSelect.js">
+    <link rel="modulepreload" crossorigin="" href="/assets/useOverlayRegion.js">
+    <link rel="modulepreload" crossorigin="" href="/assets/eds.js">
+    <link rel="modulepreload" crossorigin="" href="/assets/ipc.js">
+    <link rel="modulepreload" crossorigin="" href="/assets/notificationStore.js">
+    <link rel="modulepreload" crossorigin="" href="/assets/useBuildBranch.js">
+    <link rel="modulepreload" crossorigin="" href="/assets/ErrorState.js">
+    <link rel="modulepreload" crossorigin="" href="/assets/productStateStore.js">
+    <link rel="modulepreload" crossorigin="" href="/assets/bindings.js">
+    <link rel="modulepreload" crossorigin="" href="/assets/unwrapResult.js">
+    <link rel="modulepreload" crossorigin="" href="/assets/useLaunchArgsPreview.js">
+    <link rel="modulepreload" crossorigin="" href="/assets/authApi.js">
+    <link rel="modulepreload" crossorigin="" href="/assets/clipsQueryKeys.js">
+    <link rel="modulepreload" crossorigin="" href="/assets/useEngines.js">
+    <link rel="modulepreload" crossorigin="" href="/assets/destroyFabWebview.js">
+    <link rel="modulepreload" crossorigin="" href="/assets/useFeedbackHistory.js">
+    <link rel="modulepreload" crossorigin="" href="/assets/downloadStore.js">
+    <link rel="modulepreload" crossorigin="" href="/assets/useBridge.js">
+    <link rel="modulepreload" crossorigin="" href="/assets/curtainTiming.js">
+    <link rel="modulepreload" crossorigin="" href="/assets/toolGateStore.js">
+    <link rel="modulepreload" crossorigin="" href="/assets/useFeatureFlag.js">
+    <link rel="modulepreload" crossorigin="" href="/assets/uiStore.js">
+    <link rel="modulepreload" crossorigin="" href="/assets/useGameLaunch.js">
+    <link rel="modulepreload" crossorigin="" href="/assets/useLibrary.js">
+    <link rel="modulepreload" crossorigin="" href="/assets/useByteFormatters.js">
+    <link rel="modulepreload" crossorigin="" href="/assets/engineInstallRoot.js">
+    <link rel="modulepreload" crossorigin="" href="/assets/useEnginePlugins.js">
+    <link rel="modulepreload" crossorigin="" href="/assets/useOpenInstallLocation.js">
+    <link rel="modulepreload" crossorigin="" href="/assets/dist-js-Bi_dVJDy.js">
+    <link rel="modulepreload" crossorigin="" href="/assets/hooks.js">
+    <link rel="modulepreload" crossorigin="" href="/assets/components.js">
+    <link rel="modulepreload" crossorigin="" href="/assets/useNonCabinedAccess.js">
+    <link rel="modulepreload" crossorigin="" href="/assets/image.js">
+    <link rel="modulepreload" crossorigin="" href="/assets/window.js">
+    <link rel="modulepreload" crossorigin="" href="/assets/webview.js">
+    <link rel="modulepreload" crossorigin="" href="/assets/Trans.js">
+    <link rel="modulepreload" crossorigin="" href="/assets/contentGutter.js">
+    <link rel="stylesheet" crossorigin="" href="/assets/global.css">
+    <link rel="stylesheet" crossorigin="" href="/assets/EdsViewModeSelect.css">
+    <link rel="stylesheet" crossorigin="" href="/assets/eds.css">
+    <link rel="stylesheet" crossorigin="" href="/assets/ErrorState.css">
+    <link rel="stylesheet" crossorigin="" href="/assets/useOpenInstallLocation.css">
+    <link rel="stylesheet" crossorigin="" href="/assets/main.css">
+  </head>
+  <body>
+    <div id="root"><div data-static-shell="true" style="display:flex;flex-direction:column;width:100%;min-height:100vh;background:#18181c;color:#ffffff"><div style="height:72px;flex-shrink:0;background:#18181c" data-component="StaticShellNavBar"></div><div style="flex:1;margin:0 8px;min-height:0;overflow:hidden;border-radius:8px;border:1px solid rgba(255, 255, 255, 0.15);background:#101014" data-component="StaticShellContentPanel"></div><div style="height:56px;flex-shrink:0;background:#18181c" data-component="StaticShellBottomBar"></div></div></div>
+    <!--
+      Early reveal. Sends `main-window:ready` once the frame holding the
+      prerendered static shell is out, ~150 ms before React and the logo are
+      ready (`signalReady` in main.tsx). The backend reveals on the first
+      `main-window:ready` and ignores the later one. `__EGL_EARLY_REVEAL__` is
+      injected into the shell webview only (not macOS), so the other surfaces
+      that load this file never reveal the window.
+    -->
+    <script>
+      (function () {
+        var t = window.__TAURI_INTERNALS__;
+        if (!window.__EGL_EARLY_REVEAL__ || !t) return;
+        requestAnimationFrame(function () {
+          var paintAt = performance.timeOrigin + performance.now();
+          // rAF runs before the frame is produced; the task after it runs
+          // once it has been.
+          setTimeout(function () {
+            performance.mark("startup:early-reveal-emit");
+            t.invoke("plugin:event|emit", {
+              event: "main-window:ready",
+              payload: {
+                early: true,
+                emitAt: performance.timeOrigin + performance.now(),
+                paintAt: paintAt,
+              },
+            });
+          }, 0);
+        });
+      })();
+    </script>
+  
+
+</body></html>
