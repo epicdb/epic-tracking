@@ -4,7 +4,7 @@ import { B as r } from "./EdsViewModeSelect.js";
 import { S as i, c as a, n as o, x as s } from "./global.js";
 import { a as c, n as l, r as u, t as d } from "./SettingsModal.js";
 import { Pt as f, V as p } from "./notificationStore.js";
-import { ni as m } from "./main.js";
+import { ri as m } from "./main.js";
 var h = e(i(), 1);
 function g() {
   let e = c(`cpuRendering`),

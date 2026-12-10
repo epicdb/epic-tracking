@@ -1,5 +1,5 @@
 import { r as e } from "./rolldown-runtime.js";
-import { Q as t, cr as n, ei as r, lr as i } from "./main.js";
+import { Q as t, cr as n, sr as r, ti as i } from "./main.js";
 import { D as a, L as o, N as s, b as c, c as l, j as u, k as d } from "./eds.js";
 import { Et as f, I as p, Rt as m } from "./icons.js";
 import { n as h } from "./SettingsModal.js";
@@ -134,11 +134,11 @@ function P(e, n) {
   return t(e, n) ?? e;
 }
 function F({ onClose: e, embedded: t = !1 }) {
-  let n = r(),
-    i = (0, E.useRef)(n);
+  let n = i(),
+    r = (0, E.useRef)(n);
   return (
     (0, E.useEffect)(() => {
-      i.current && !n && e(), (i.current = n);
+      r.current && !n && e(), (r.current = n);
     }, [n, e]),
     n ? (0, O.jsx)(I, { onClose: e, embedded: t }) : null
   );
@@ -244,7 +244,7 @@ function I({ onClose: e, embedded: t = !1 }) {
     ],
   });
 }
-function L({ entry: e, copied: t, onCopy: r }) {
+function L({ entry: e, copied: t, onCopy: i }) {
   let { t: s, i18n: c } = y(`feedback`),
     u = (0, E.useId)(),
     d = s(t ? `success.copied` : `success.copy`);
@@ -264,7 +264,7 @@ function L({ entry: e, copied: t, onCopy: r }) {
                 color: `primary`,
                 id: u,
                 className: A.code,
-                children: (0, O.jsx)(i, { dir: `ltr`, children: n(e.code) }),
+                children: (0, O.jsx)(n, { dir: `ltr`, children: r(e.code) }),
               }),
               (0, O.jsx)(l, {
                 content: d,
@@ -274,7 +274,7 @@ function L({ entry: e, copied: t, onCopy: r }) {
                   icon: t
                     ? (0, O.jsx)(m, { width: 14, height: 14 })
                     : (0, O.jsx)(f, { width: 14, height: 14 }),
-                  onClick: () => r(e.code),
+                  onClick: () => i(e.code),
                   "aria-label": d,
                   "aria-describedby": u,
                   "data-testid": _.feedbackHistory.copy,

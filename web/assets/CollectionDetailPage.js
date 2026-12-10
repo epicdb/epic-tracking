@@ -10,21 +10,21 @@ import {
   T as c,
   _ as l,
   b as u,
-  br as d,
-  c as f,
-  ci as p,
-  d as m,
+  c as d,
+  ci as f,
+  d as p,
   i as ee,
-  j as h,
-  k as g,
-  o as te,
-  oi as ne,
-  s as re,
-  si as _,
-  v as ie,
-  w as ae,
-  x as oe,
-  y as se,
+  j as m,
+  k as h,
+  li as g,
+  o as _,
+  s as te,
+  si as ne,
+  v as re,
+  w as ie,
+  x as ae,
+  y as oe,
+  yr as se,
 } from "./main.js";
 import { t as ce } from "./PageHeader.js";
 import {
@@ -129,16 +129,16 @@ function Xe({
   currentCollection: l,
   collectionsAtMaximum: u,
   isHidden: d,
-  isFnBackendItem: f,
+  isFnBackendItem: p,
 }) {
   Ke(`library`);
-  let p = O(e.appId.itemId),
+  let ee = O(e.appId.itemId),
     m = T(v(e.appId)),
-    ee = E(v(e.appId)),
-    h = s(e, p, { partnerManaged: m }),
+    g = E(v(e.appId)),
+    _ = s(e, ee, { partnerManaged: m }),
     te = Le(Ae, e),
     ne = x(e),
-    re = h === `CanLaunch` || h === `Update`,
+    re = _ === `CanLaunch` || _ === `Update`,
     { data: ie } = b(e.appId, { enabled: re }),
     ae = i(e.appId),
     oe = r(e.appId),
@@ -151,20 +151,20 @@ function Xe({
       collections: c.map((e) => ({ ...e, containsItem: ne.has(e.id) })),
       collectionsAtMaximum: u,
       isHidden: d,
-      isFnBackend: f,
+      isFnBackend: p,
       installedVersion: ae,
       filesOnDisk: oe,
       tailVerify: se,
       inCurrentCollection: l != null,
     },
-    y = g({
+    y = h({
       variant: `full`,
-      state: h,
+      state: _,
       options: ce,
       partnerManaged: m != null,
-      awaitingProvider: ee ? (m?.provider ?? null) : null,
+      awaitingProvider: g ? (m?.provider ?? null) : null,
     });
-  return (0, N.jsx)(_, { items: y, position: t, onAction: n, onClose: a });
+  return (0, N.jsx)(f, { items: y, position: t, onAction: n, onClose: a });
 }
 var Ze = () => {},
   Qe = () => {};
@@ -172,14 +172,14 @@ function P() {
   let { t: e } = Ke(`library`),
     r = qe(),
     i = pe(),
-    s = te(),
-    g = le((e) => e.accountId) ?? ``,
-    { id: _ } = Je(),
+    s = _(),
+    f = le((e) => e.accountId) ?? ``,
+    { id: h } = Je(),
     b = S((e) => e.setActiveCollection),
     { isSuccess: Le } = Ne(),
     x = De(),
-    C = Me(x, _),
-    w = C?.collectionId ?? _,
+    C = Me(x, h),
+    w = C?.collectionId ?? h,
     { data: T } = Pe(w),
     { data: E } = Pe(Ae),
     D = (0, j.useMemo)(() => {
@@ -207,7 +207,7 @@ function P() {
     ot = S((e) => e.resetFilters),
     st = (0, j.useCallback)(() => ot(), [ot]),
     L = Oe(),
-    R = re(),
+    R = te(),
     ct = S((e) => e.hiddenItems),
     lt = S(Re),
     ut = (0, j.useMemo)(() => new Set(ct), [ct]),
@@ -237,7 +237,7 @@ function P() {
       prioritizeDownload: bt,
     } = ye(),
     { refreshBuildCatalogInfo: xt, showFortniteLogs: St } = a(),
-    { game: Ct, open: K, close: wt } = ae(),
+    { game: Ct, open: K, close: wt } = ie(),
     [q, Tt] = (0, j.useState)(null),
     [Et, Dt] = (0, j.useState)(!1),
     { data: Ot } = Ee(),
@@ -245,26 +245,26 @@ function P() {
     [kt, X] = (0, j.useState)(!1),
     [At, jt] = (0, j.useState)(!1),
     {
-      openManage: Z,
-      requestUninstall: Mt,
-      requestMove: Nt,
-      cancelMove: Pt,
-      manageDialog: Ft,
-    } = oe(),
-    { menuState: Q, openMenu: It, closeMenu: Lt, getOpener: Rt } = ne(),
-    zt = Fe((e) => e.states),
-    $ = (0, j.useMemo)(() => be(P ?? [], F, zt), [P, F, zt]),
-    [Bt, Vt] = (0, j.useState)(!1),
-    Ht = u(P, A),
-    { capture: Ut } = Ht,
-    Wt = (0, j.useRef)(null),
-    Gt = (0, j.useCallback)(() => {
+      openManage: Mt,
+      requestUninstall: Nt,
+      requestMove: Pt,
+      cancelMove: Ft,
+      manageDialog: It,
+    } = ae(),
+    { menuState: Z, openMenu: Lt, closeMenu: Rt, getOpener: zt } = ne(),
+    Bt = Fe((e) => e.states),
+    Q = (0, j.useMemo)(() => be(P ?? [], F, Bt), [P, F, Bt]),
+    [Vt, Ht] = (0, j.useState)(!1),
+    Ut = u(P, A),
+    { capture: Wt } = Ut,
+    Gt = (0, j.useRef)(null),
+    Kt = (0, j.useCallback)(() => {
       b(`collections`), r(`/library?view=collections`);
     }, [r, b]),
-    Kt = C && C.collectionId !== C.name ? C.collectionId : null;
+    $ = C && C.collectionId !== C.name ? C.collectionId : null;
   (0, j.useEffect)(() => {
-    at === `list` && Kt && r(d(Kt), { replace: !0 });
-  }, [at, Kt, r]);
+    at === `list` && $ && r(se($), { replace: !0 });
+  }, [at, $, r]);
   let qt = (0, j.useCallback)(() => {
       b(`games`), r(`/library`);
     }, [r, b]),
@@ -305,7 +305,7 @@ function P() {
           case `Update`:
             H(i, r);
             break;
-          case p:
+          case g:
             V(e, r);
         }
       },
@@ -313,15 +313,15 @@ function P() {
     ),
     Yt = (0, j.useCallback)(
       (e, t) => {
-        It(e, v(t.appId));
+        Lt(e, v(t.appId));
       },
-      [It],
+      [Lt],
     ),
     Xt = (0, j.useCallback)(
       (t) => {
-        let n = Q.targetAppId;
+        let n = Z.targetAppId;
         if (!n) return;
-        Lt(), Rt()?.focus({ preventScroll: !0 });
+        Rt(), zt()?.focus({ preventScroll: !0 });
         let r = P?.find((e) => v(e.appId) === n),
           a = r ? F[r.appId.itemId] : void 0,
           o = r ? y(r, a) : (n.split(`:`).pop() ?? n);
@@ -344,7 +344,7 @@ function P() {
                 K(r);
               }
               break;
-            case p:
+            case g:
               r && V(r, o);
               break;
             case `resume-install`:
@@ -373,13 +373,13 @@ function P() {
                 });
               break;
             case `uninstall`:
-              r && Mt(r);
-              break;
-            case `move`:
               r && Nt(r);
               break;
-            case `cancel-move`:
+            case `move`:
               r && Pt(r);
+              break;
+            case `cancel-move`:
+              r && Ft(r);
               break;
             case `debug-info`:
               r && (Tt(r), Dt(!0));
@@ -391,7 +391,7 @@ function P() {
               r && St(r, F);
               break;
             case `manage`:
-              r && Z(r);
+              r && Mt(r);
               break;
             case `go-to-store-page`:
               r && s(r, a);
@@ -417,7 +417,7 @@ function P() {
               r && bt(r.appId);
               break;
             case `create-collection`:
-              Ut(r, n), Vt(!0);
+              Wt(r, n), Ht(!0);
               break;
             case `remove-from-current-collection`:
               r &&
@@ -436,7 +436,7 @@ function P() {
                 let n = t.slice(18);
                 if (r) {
                   let t = x.find((e) => e.collectionId === n);
-                  je(i, g, n, r)
+                  je(i, f, n, r)
                     ? k(
                         { collectionId: n, item: r },
                         {
@@ -464,8 +464,8 @@ function P() {
           }
       },
       [
-        Q.targetAppId,
-        Lt,
+        Z.targetAppId,
+        Rt,
         P,
         z,
         B,
@@ -476,21 +476,21 @@ function P() {
         G,
         yt,
         bt,
-        Mt,
         Nt,
         Pt,
+        Ft,
         F,
         i,
         H,
         L,
         dt,
-        Z,
-        g,
+        Mt,
+        f,
         O,
         k,
         w,
-        Ut,
-        Rt,
+        Wt,
+        zt,
         A,
         C,
         x,
@@ -508,7 +508,7 @@ function P() {
         children: [
           (0, N.jsx)(ce, {
             title: ``,
-            backButton: { onClick: Gt, ariaLabel: e(`collectionDetail.backAria`) },
+            backButton: { onClick: Kt, ariaLabel: e(`collectionDetail.backAria`) },
           }),
           Le &&
             (0, N.jsx)(`div`, {
@@ -524,13 +524,13 @@ function P() {
     "data-component": `CollectionDetailPage`,
     children: [
       (0, N.jsxs)(`div`, {
-        ref: Wt,
+        ref: Gt,
         className: M.scrollArea,
         children: [
           (0, N.jsx)(t, {
             controlsOnly: !0,
             title: C?.name ?? ``,
-            backButton: { onClick: Gt, ariaLabel: e(`collectionDetail.backAria`) },
+            backButton: { onClick: Kt, ariaLabel: e(`collectionDetail.backAria`) },
             searchPlaceholder: e(`collections.searchItemsPlaceholder`),
             searchAria: e(`collections.searchItemsAria`),
           }),
@@ -538,12 +538,12 @@ function P() {
             !nt &&
             (0, N.jsx)(`div`, {
               className: M.emptyStateViewport,
-              children: (0, N.jsx)(ie, { onBrowseLibrary: qt }),
+              children: (0, N.jsx)(re, { onBrowseLibrary: qt }),
             }),
           Zt &&
             (0, N.jsx)(`div`, {
               className: M.emptyStateViewport,
-              children: (0, N.jsx)(se, {
+              children: (0, N.jsx)(oe, {
                 onResetFilters: st,
                 hiddenCount: lt ? 0 : rt,
                 hiddenIsOnlyExclusion: it,
@@ -551,7 +551,7 @@ function P() {
               }),
             }),
           tt > 0 &&
-            (0, N.jsx)(m, {
+            (0, N.jsx)(p, {
               items: gt.map(o),
               viewMode: `grid`,
               onAction: Jt,
@@ -559,11 +559,11 @@ function P() {
               onOpenDetails: R.open,
               onLaunchExternal: Ze,
               onContextMenuExternal: Qe,
-              scrollContainerRef: Wt,
+              scrollContainerRef: Gt,
               onLoadMore: vt,
               hasMore: _t,
-              dlcIndex: $,
-              menuOpenForId: Q.isOpen ? Q.targetAppId : null,
+              dlcIndex: Q,
+              menuOpenForId: Z.isOpen ? Z.targetAppId : null,
               favoriteKeys: D,
               onToggleFavorite: L,
               hiddenKeys: ut,
@@ -571,21 +571,21 @@ function P() {
             }),
         ],
       }),
-      (0, N.jsx)(h, {}),
-      Q.isOpen &&
-        Q.targetAppId &&
+      (0, N.jsx)(m, {}),
+      Z.isOpen &&
+        Z.targetAppId &&
         P &&
         (0, N.jsx)(Ye, {
-          targetAppId: Q.targetAppId,
+          targetAppId: Z.targetAppId,
           items: P,
-          position: Q.position,
+          position: Z.position,
           onAction: Xt,
-          onClose: Lt,
-          dlcIndex: $,
+          onClose: Rt,
+          dlcIndex: Q,
           collections: x.map((e) => ({ id: e.collectionId, name: e.name })),
           currentCollection: C ? { id: C.collectionId, name: C.name } : null,
           collectionsAtMaximum: Xe,
-          isHidden: ut.has(Q.targetAppId),
+          isHidden: ut.has(Z.targetAppId),
         }),
       Ct && (0, N.jsx)(xe, { game: Ct, isOpen: !0, onClose: wt, surface: `collection` }),
       J &&
@@ -596,9 +596,9 @@ function P() {
           },
           parentGame: J,
           readOnly: At,
-          dlcItems: F[J.appId.itemId]?.id ? ($.get(F[J.appId.itemId].id) ?? []) : [],
+          dlcItems: F[J.appId.itemId]?.id ? (Q.get(F[J.appId.itemId].id) ?? []) : [],
         }),
-      Ft,
+      It,
       q &&
         (0, N.jsx)(c, {
           libraryItem: q,
@@ -608,7 +608,7 @@ function P() {
             Dt(!1), Tt(null);
           },
         }),
-      (0, N.jsx)(f, {
+      (0, N.jsx)(d, {
         entry: R.entry,
         onClose: R.close,
         catalog: F,
@@ -616,15 +616,15 @@ function P() {
         onAction: Jt,
         onToggleFavorite: L,
         onContextMenu: Yt,
-        onOpenManage: Z,
-        dlcIndex: $,
+        onOpenManage: Mt,
+        dlcIndex: Q,
       }),
       (0, N.jsx)(l, {
-        isOpen: Bt,
+        isOpen: Vt,
         onClose: () => {
-          Vt(!1), Ht.clear();
+          Ht(!1), Ut.clear();
         },
-        onConfirm: Ht.confirm,
+        onConfirm: Ut.confirm,
       }),
     ],
   });

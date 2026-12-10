@@ -45,7 +45,7 @@ const __vite__mapDeps = (
       "assets/engineInstallRoot.js",
       "assets/useEnginePlugins.js",
       "assets/useOpenInstallLocation.css",
-      "assets/dist-js-BLD1JNE6.js",
+      "assets/dist-js-Ded2bBkL.js",
       "assets/components.js",
       "assets/hooks.js",
       "assets/ContentCurtain.js",
@@ -63,28 +63,28 @@ import { n as e, r as t } from "./rolldown-runtime.js";
 import { L as n, N as r, h as i } from "./eds.js";
 import {
   Ci as a,
-  Di as o,
-  Ei as s,
-  Si as c,
+  Cr as o,
+  Di as s,
+  Oi as c,
   _i as l,
-  bi as u,
+  ar as u,
   dr as d,
-  fi as f,
-  fr as p,
-  gi as m,
-  hi as h,
-  mi as g,
-  mr as _,
-  or as v,
-  sr as y,
-  vi as b,
-  wr as x,
+  gi as f,
+  hi as p,
+  or as m,
+  pi as h,
+  pr as g,
+  ur as _,
+  vi as v,
+  wi as y,
+  xi as b,
+  yi as x,
 } from "./main.js";
 import { n as S } from "./useNonCabinedAccess.js";
 import { r as C } from "./uiStore.js";
-import { S as w, a as T, n as E, x as ee } from "./global.js";
-import { B as D } from "./EdsViewModeSelect.js";
-import { n as O, r as k } from "./SettingsModal.js";
+import { S as w, a as T, n as E, x as D } from "./global.js";
+import { B as O } from "./EdsViewModeSelect.js";
+import { n as ee, r as k } from "./SettingsModal.js";
 import {
   Bt as A,
   R as j,
@@ -148,7 +148,7 @@ var V = t(w(), 1),
   },
   W = { communities: R };
 function G(e) {
-  return a(e) ? U[e] : c(e) ? W[e] : e === `game` ? P : null;
+  return y(e) ? U[e] : a(e) ? W[e] : e === `game` ? P : null;
 }
 var K = {
     store: `app:navigation.store`,
@@ -164,8 +164,8 @@ var K = {
     game: `settings:navigation.items.game`,
     divider: `settings:navigation.items.divider`,
   },
-  q = [...l, ...m, ...h, g],
-  J = ee(),
+  q = [...v, ...l, ...f, p],
+  J = D(),
   Y = (0, V.lazy)(() =>
     T(
       () => import(`./TopBarEditor.js`).then((e) => ({ default: e.TopBarEditor })),
@@ -193,11 +193,11 @@ var K = {
     },
   };
 function te({ name: e }) {
-  let { t } = D([`settings`]),
+  let { t } = O([`settings`]),
     r = s((e) => e.preset),
     i = s((e) => e.applyPreset),
     a = r === e,
-    { allowed: c } = d();
+    { allowed: o } = _();
   return (0, J.jsxs)(`button`, {
     type: `button`,
     className: a ? `${H.presetCard} ${H.presetCardSelected}` : H.presetCard,
@@ -216,7 +216,7 @@ function te({ name: e }) {
       (0, J.jsx)(`span`, {
         className: H.presetIcons,
         "aria-hidden": `true`,
-        children: _(o[e], c)
+        children: g(c[e], o)
           .filter((e) => G(e) !== null)
           .map((e) => {
             let t = G(e);
@@ -227,12 +227,12 @@ function te({ name: e }) {
   });
 }
 function ne() {
-  let { t: e } = D([`settings`]),
+  let { t: e } = O([`settings`]),
     t = s((e) => e.preset),
     r = s((e) => e.selectCustom),
     i = s((e) => e.items),
-    { allowed: a } = d(),
-    o = i.filter((e) => G(e.id) !== null && p(e.id, a)),
+    { allowed: a } = _(),
+    o = i.filter((e) => G(e.id) !== null && d(e.id, a)),
     c = o.slice(0, Z),
     l = o.length - c.length,
     u = t === `custom`;
@@ -273,15 +273,15 @@ function ne() {
   });
 }
 function re() {
-  let { t: e } = D([`settings`]),
+  let { t: e } = O([`settings`]),
     t = s((e) => e.preset),
     i = s((e) => e.resetToDefault),
-    a = s(b),
-    c = s(u),
-    [l, d] = (0, V.useState)(!1),
-    f = S(),
-    p = f === `allowed`,
-    m = (0, V.useMemo)(() => (p ? X : X.filter((e) => x(o[e]))), [p]);
+    a = s(x),
+    l = s(b),
+    [d, f] = (0, V.useState)(!1),
+    p = S(),
+    m = p === `allowed`,
+    h = (0, V.useMemo)(() => (m ? X : X.filter((e) => o(c[e]))), [m]);
   return (0, J.jsxs)(`div`, {
     className: H.presetsBlock,
     children: [
@@ -310,39 +310,39 @@ function re() {
             variant: `secondary`,
             size: `md`,
             className: H.resetButton,
-            disabled: c,
-            onClick: a ? () => d(!0) : i,
+            disabled: l,
+            onClick: a ? () => f(!0) : i,
             "data-testid": E.settingsPage.navResetToDefault,
             children: e(`settings:navigation.resetToDefault`),
           }),
         ],
       }),
-      f !== `unknown` &&
+      p !== `unknown` &&
         (0, J.jsxs)(`div`, {
           className: H.presetGrid,
-          children: [m.map((e) => (0, J.jsx)(te, { name: e }, e)), (0, J.jsx)(ne, {})],
+          children: [h.map((e) => (0, J.jsx)(te, { name: e }, e)), (0, J.jsx)(ne, {})],
         }),
       t === `custom` && (0, J.jsx)(V.Suspense, { fallback: null, children: (0, J.jsx)(Y, {}) }),
-      (0, J.jsx)(v, {
-        isOpen: l,
-        onCancel: () => d(!1),
+      (0, J.jsx)(u, {
+        isOpen: d,
+        onCancel: () => f(!1),
         onConfirm: () => {
-          d(!1), i();
+          f(!1), i();
         },
       }),
     ],
   });
 }
 function $() {
-  let { t: e } = D([`settings`]),
-    { markSeen: t } = y();
+  let { t: e } = O([`settings`]),
+    { markSeen: t } = m();
   (0, V.useEffect)(t, [t]);
   let n = s((e) => e.hideLabels),
     r = s((e) => e.setHideLabels),
-    a = f(),
+    a = h(),
     o = C((e) => e.clipsShown),
     c = C((e) => e.setClipsShown);
-  return (0, J.jsxs)(O, {
+  return (0, J.jsxs)(ee, {
     heading: e(`settings:sections.navigation`),
     "data-testid": E.settingsPage.navigationSection,
     children: [

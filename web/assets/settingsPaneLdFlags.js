@@ -51,6 +51,15 @@ var g = [
       owner: `backend/src/download/temp_gate.rs (parallel_giants_enabled)`,
     },
     {
+      key: `v1-demolition-enabled`,
+      type: `boolean`,
+      defaultValue: !1,
+      description:
+        "Gate for the EGLv1 demolition (#8182, ADR-0160): on, a `missing` pre-check verdict removes EGLv1 by hand when its installer is gone; off, it falls through to the ordinary `msiexec /x` path byte for byte. Off by default and when LaunchDarkly is silent: the removal is destructive, so it runs only where the flag is served on.",
+      owner:
+        "backend/src/import_scan/v1_uninstall.rs (routes a `missing` verdict to the demolition)",
+    },
+    {
       key: `install-disk-profile-enabled`,
       type: `boolean`,
       defaultValue: !0,
@@ -343,6 +352,13 @@ var g = [
       defaultValue: [],
       description: `The CDN mirrors the EG Staff "Preferred CDN" picker offers, as an array of {"label": "...", "origin": "https://host"}. A picked mirror is asked first by new and resumed game downloads, ahead of the CDN order the service returns; a saved pick no longer in this list is ignored. Entries that are not an http(s) origin with no path are dropped. Staff only; builds that use signed chunk URLs ignore the pick. Empty offers none. Every launcher receives this value: the flag relay sends no identity, so it cannot be targeted to staff. List public CDN hosts only, never the internal patcher caches. #8250.`,
       owner: `backend/src/download/preferred_cdn.rs (backend-evaluated)`,
+    },
+    {
+      key: `preauth-free-claim-offers`,
+      type: `json`,
+      defaultValue: {},
+      description: `The free offer a tagged install claims for its game, as an object keyed by "<namespace>:<itemId>", each value {"offerId": "<32 hex>", "namespace": "<the same namespace as the game>"}. The claim reads the title agreements from its catalog item. Signed in, the claim runs before the install is queued; signed out, at the next sign-in. A game not listed, or an entry that is not well formed, is not claimed. Only read while preauth-install-enabled is on. #8518.`,
+      owner: `backend/src/preauth_install.rs (backend-evaluated)`,
     },
   ],
   _ = e(c(), 1),

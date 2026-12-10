@@ -31,30 +31,30 @@ import {
 import { t as b } from "./PageHeader.js";
 import {
   $n as x,
-  Ei as S,
-  Jn as C,
-  Kr as w,
-  Ln as T,
-  Or as E,
-  Qn as D,
-  Ur as O,
-  Wr as k,
-  Xn as ee,
-  Yn as A,
-  Zn as te,
-  er as j,
-  ki as ne,
-  li as M,
-  lr as re,
-  nr as ie,
-  p as ae,
-  qr as oe,
-  si as se,
-  w as ce,
-  wi as le,
-  wn as ue,
-  x as de,
-  xr as fe,
+  Ai as S,
+  Di as C,
+  Dr as w,
+  Gr as T,
+  Hr as E,
+  Jn as D,
+  Kr as O,
+  Ln as k,
+  Qn as A,
+  Ti as ee,
+  Ur as te,
+  Xn as j,
+  Yn as ne,
+  Zn as re,
+  br as M,
+  ci as ie,
+  cr as ae,
+  p as oe,
+  qn as se,
+  tr as ce,
+  ui as le,
+  w as ue,
+  wn as de,
+  x as fe,
 } from "./main.js";
 import { Y as N, dt as pe, ft as P, mt as me } from "./useLaunchArgsPreview.js";
 import { S as he, a as ge, c as F, i as _e, l as I, n as L, x as ve } from "./global.js";
@@ -118,7 +118,7 @@ import { l as jt, s as Mt } from "./hooks.js";
 function Nt() {
   let { data: e } = N(),
     t = e?.performanceProfile;
-  return !t || !O(t.preset ?? `default`, k(t.customOverrides)).disableGpu;
+  return !t || !E(t.preset ?? `default`, te(t.customOverrides)).disableGpu;
 }
 var K = e(he(), 1),
   q = {
@@ -240,9 +240,9 @@ function Ht({
   subtle: r = !1,
   animateIn: i = !1,
 }) {
-  let [a, o, s] = A(e ?? [], Pt).map(te),
+  let [a, o, s] = D(e ?? [], Pt).map(j),
     c = !Nt();
-  return ne()
+  return S()
     ? (0, J.jsx)(Vt, { c1: a, c2: o, c3: s, variant: t, paused: n, subtle: r })
     : (0, J.jsxs)(`div`, {
         "aria-hidden": `true`,
@@ -385,7 +385,7 @@ function tn(e) {
   return e >= 56320 && e <= 57343;
 }
 function nn() {
-  let { active: e } = M(),
+  let { active: e } = le(),
     { data: t } = N();
   return e && (t?.showDownloadDebugInfo ?? !1);
 }
@@ -728,7 +728,7 @@ function Sn({ installDir: e, onChange: t, label: r, testId: i, changeTestId: a }
           (0, J.jsx)(`span`, {
             className: X.installPath,
             title: s,
-            children: (0, J.jsx)(re, { children: s }),
+            children: (0, J.jsx)(ae, { children: s }),
           }),
           (0, J.jsx)(n, {
             variant: `secondary`,
@@ -793,7 +793,7 @@ function Tn() {
     i = ct(),
     a = Te(),
     o = ft({ defaultInstallDir: r, toolsInstallDir: n?.toolsInstallDir }, i ?? [], a),
-    s = S((e) => le(e.items)),
+    s = C((e) => ee(e.items)),
     c = n !== void 0 && o.length > 0 && !dt(o, r),
     l = s === `developer` ? n !== void 0 && o.length > 0 : s === `both` && c,
     u = s !== `developer` && r.length > 0,
@@ -893,7 +893,7 @@ var jn = 48,
       c = (0, K.useCallback)(() => {
         let n = i.current;
         if (!n) return;
-        let { buffer: r, pending: a } = j(e),
+        let { buffer: r, pending: a } = x(e),
           c = window.devicePixelRatio || 1,
           l = o.current,
           u = jn,
@@ -908,7 +908,7 @@ var jn = 48,
           (h.setTransform(c, 0, 0, c, 0, 0), h.clearRect(0, 0, f, u), r.count === 0 && a === 0)
         )
           return;
-        let g = x(r.samples, r.head, r.count),
+        let g = A(r.samples, r.head, r.count),
           _ = kn([...g, a]),
           v = (120 - r.count) * d,
           y = v + r.count * d,
@@ -977,7 +977,7 @@ var jn = 48,
           let t = o.current / 119;
           (e.style.transition = `none`), (e.style.transform = `translateX(${-t}px)`);
         }
-        return ie.subscribe((e, t) => {
+        return ce.subscribe((e, t) => {
           if (e.tick === t.tick) return;
           c();
           let n = i.current;
@@ -1043,7 +1043,7 @@ var jn = 48,
 function Un({ networkBps: e, diskWriteBps: t, status: n, standaloneVerify: r = !1 }) {
   let { t: i } = G(`downloads`),
     a = En(),
-    o = ie((e) => e.frozen);
+    o = ce((e) => e.frozen);
   return n === `verifying` && r
     ? (0, J.jsx)(`div`, {
         className: Z.seriesList,
@@ -1514,7 +1514,7 @@ function nr({
       }),
       g &&
         v &&
-        (0, J.jsx)(se, { id: h, items: b, position: v, align: `end`, onAction: T, onClose: E }),
+        (0, J.jsx)(ie, { id: h, items: b, position: v, align: `end`, onAction: T, onClose: E }),
     ],
   });
 }
@@ -1662,36 +1662,36 @@ function pr({
     x = y || b,
     S = e.operation?.driveNotResponding === !0,
     C = x || S,
-    T = e.status === `verifying`,
+    w = e.status === `verifying`,
     E = vt(e),
-    D = T && E.kind === `emptyTransfer`,
-    O = T && !D,
-    k = E.kind === `unknownTotal`,
+    D = w && E.kind === `emptyTransfer`,
+    k = w && !D,
+    A = E.kind === `unknownTotal`,
     ee = e.status === `repairing`,
-    A = e.status === `preparing`,
-    te = e.status === `finalizing`,
-    j = e.status === `installing`,
-    ne = j && !((e.totalAssembleBytes ?? 0) > 0),
+    te = e.status === `preparing`,
+    j = e.status === `finalizing`,
+    ne = e.status === `installing`,
+    re = ne && !((e.totalAssembleBytes ?? 0) > 0),
     M = e.status === `uninstalling`,
-    re = i === `fabUe` || i === `fabBlob`,
-    ie = E.kind === `fileCount` && E.counted,
-    ae = E.kind === `fileCount` ? E.percent : 0,
+    ie = i === `fabUe` || i === `fabBlob`,
+    ae = E.kind === `fileCount` && E.counted,
+    oe = E.kind === `fileCount` ? E.percent : 0,
     se = M && e.totalInstallBytes > 0,
-    ce = oe(y && e.pauseDraining === !0),
+    ce = O(y && e.pauseDraining === !0),
     le = e.status === `queued`,
     ue = le || e.status === `waitingForExit` || e.status === `waitingForDiskSpace` || b,
     de = e.bytesVerified != null && e.totalDownloadBytes <= 0,
     fe = M
       ? `downloads:status.uninstalling`
-      : A
+      : te
         ? `downloads:status.preparing`
-        : T
+        : w
           ? `downloads:status.verifying`
           : ee
             ? `downloads:status.repairing`
-            : te
+            : j
               ? `downloads:status.finalizing`
-              : j
+              : ne
                 ? `downloads:status.installingFiles`
                 : y
                   ? ce
@@ -1704,8 +1704,8 @@ function pr({
     pe = d(N),
     P = St(e),
     me = P.fraction ?? 0,
-    he = `${R(e.appId)}:${u}:${k ? `unknown` : `known`}:${P.phase}`,
-    { barRef: ge, ariaPercentage: _e } = w(me, e.status === `completed` || te, C, he),
+    he = `${R(e.appId)}:${u}:${A ? `unknown` : `known`}:${P.phase}`,
+    { barRef: ge, ariaPercentage: _e } = T(me, e.status === `completed` || j, C, he),
     [I, ve] = (0, K.useState)(!1),
     ye = (0, K.useRef)(u);
   (0, K.useLayoutEffect)(() => {
@@ -1717,19 +1717,19 @@ function pr({
       return () => cancelAnimationFrame(e);
     }, [I]);
   let be =
-      or.has(e.status) && !y && !S && !k
+      or.has(e.status) && !y && !S && !A
         ? at(e.etaSeconds, f.language, {
             calculating: d(`downloads:eta.calculating`),
             complete: d(`downloads:eta.complete`),
           })
         : null,
-    xe = T && P.percent !== null,
+    xe = w && P.percent !== null,
     Ce = xe ? (P.percent ?? 0) : 0,
     we = P.percent,
-    Te = A ? we === null : k || ne || T,
+    Te = te ? we === null : A || re || w,
     B = sr.has(e.status) ? we : null,
     V = () => {
-      T
+      w
         ? ht(`cancel_verify`, { appId: e.appId }).catch((t) => {
             F(`warn`, `Download.VerifyCancelFailed`, `cancel_verify failed`, {
               ...z(t),
@@ -1739,12 +1739,12 @@ function pr({
           })
         : v(e.appId, e.operation?.operationId, `downloads_page`);
     },
-    Ee = (!T || O) && !M,
-    De = !M && (x || le || D || O),
-    Oe = O,
-    ke = te || Oe,
+    Ee = (!w || k) && !M,
+    De = !M && (x || le || D || k),
+    Oe = k,
+    ke = j || Oe,
     Ae = d(y ? `downloads:aria.resumeDownload` : `downloads:aria.pauseDownload`, { title: t }),
-    je = d(T ? `downloads:aria.cancelVerifyFor` : `downloads:aria.cancelDownloadFor`, { title: t });
+    je = d(w ? `downloads:aria.cancelVerifyFor` : `downloads:aria.cancelDownloadFor`, { title: t });
   return (0, J.jsxs)(`section`, {
     className: `${Q.activeRow}${C ? ` ${Q.activeRowPaused}` : ``}${M ? ` ${Q.activeRowUninstalling}` : ``}`,
     "data-testid": L.downloadsList.item,
@@ -1780,8 +1780,8 @@ function pr({
                         "data-testid": L.downloadsList.progressBar,
                         children: M
                           ? (0, J.jsx)(a, {
-                              indeterminate: !ie,
-                              value: ae,
+                              indeterminate: !ae,
+                              value: oe,
                               instant: I,
                               "aria-label": d(`downloads:aria.uninstallProgress`, { title: t }),
                             })
@@ -1802,10 +1802,10 @@ function pr({
                               ? (0, J.jsx)(a, {
                                   indeterminate: !0,
                                   paused: C,
-                                  "aria-label": A
+                                  "aria-label": te
                                     ? d(`downloads:aria.preparingFor`, { title: t })
                                     : d(
-                                        k
+                                        A
                                           ? `downloads:aria.statusProgressUnknown`
                                           : `downloads:aria.statusProgressIndeterminate`,
                                         { status: pe, title: t },
@@ -1882,14 +1882,14 @@ function pr({
                     (0, J.jsx)(cr, {
                       variant: `solid`,
                       label: je,
-                      tooltip: d(T ? `downloads:tooltip.cancelVerify` : `downloads:tooltip.cancel`),
+                      tooltip: d(w ? `downloads:tooltip.cancelVerify` : `downloads:tooltip.cancel`),
                       disabled: !De,
                       disabledReason: d(`downloads:tooltip.cancelNeedsPause`),
                       onClick: V,
                       testId: L.downloadsList.cancelButton,
                       children: (0, J.jsx)(g, { width: 16, height: 16 }),
                     }),
-                  !re &&
+                  !ie &&
                     (0, J.jsx)(nr, {
                       title: t,
                       showManage: !1,
@@ -1905,7 +1905,7 @@ function pr({
           !M &&
             (0, J.jsxs)(J.Fragment, {
               children: [
-                !A &&
+                !te &&
                   (0, J.jsxs)(J.Fragment, {
                     children: [
                       (0, J.jsx)(`hr`, { className: Q.activeDivider }),
@@ -1961,8 +1961,8 @@ function hr({
         });
     }, [e]),
     k = e.bytesVerified != null && e.totalDownloadBytes <= 0,
-    ee = S(k ? `downloads:aria.startVerify` : `downloads:aria.downloadNowFor`, { title: t }),
-    A = S(`downloads:aria.cancelDownloadFor`, { title: t }),
+    A = S(k ? `downloads:aria.startVerify` : `downloads:aria.downloadNowFor`, { title: t }),
+    ee = S(`downloads:aria.cancelDownloadFor`, { title: t }),
     te =
       E && v
         ? S(`downloads:status.waitingForGameExit`, { game: v })
@@ -2042,12 +2042,12 @@ function hr({
                 className: Q.queueButton,
                 onClick: O,
                 leftIcon: (0, J.jsx)(p, { width: 16, height: 16 }),
-                "aria-label": ee,
+                "aria-label": A,
                 "data-testid": `downloads-start-queued`,
                 children: S(k ? `downloads:actions.start` : `downloads:rowActions.downloadNow`),
               }),
           (0, J.jsx)(cr, {
-            label: A,
+            label: ee,
             tooltip: S(`downloads:tooltip.cancel`),
             onClick: () => void w(e.appId, e.operation?.operationId, `queue_remove`),
             children: (0, J.jsx)(g, { width: 16, height: 16 }),
@@ -2098,7 +2098,7 @@ function gr({
     S = y !== `unknown`,
     C = V((t) => e != null && t.runningGames.has(R(e))) || y === `running`,
     w = S && !b && f && !Oe(),
-    T = a == null ? null : ae(a, void 0, v.language, _(`downloads:relativeTime.justNow`));
+    T = a == null ? null : oe(a, void 0, v.language, _(`downloads:relativeTime.justNow`));
   return (0, J.jsxs)(`div`, {
     className: Q.row,
     "data-testid": `downloads-completed-item`,
@@ -2212,18 +2212,18 @@ function _r({
             v ??
             e.key.split(`:`).pop() ??
             e.key),
-        b = m ? De(h) : (e.imageUrlCache ?? (g ? u(g, `installed`) : null) ?? (P(_) ? ue() : null)),
+        b = m ? De(h) : (e.imageUrlCache ?? (g ? u(g, `installed`) : null) ?? (P(_) ? de() : null)),
         x = !p && Xe(y) ? Me(e.key) : null,
         S = x ? Qe(x, { libraryItems: t, catalog: n, installedGames: l }) : null,
         C = (S && ze(S, c)) ?? y,
         w = S && Ue(S, c),
-        E = b ?? S?.imageUrl ?? null,
-        D = p || m ? null : Pe(e.key),
-        O = m?.appId ?? D,
-        k = !h || !be(h) || Ee(h),
-        ee = h != null && !be(h),
-        A =
-          e.source === `fabUe` && e.listingUid ? () => T.getState().openModal(e.listingUid) : null,
+        T = b ?? S?.imageUrl ?? null,
+        E = p || m ? null : Pe(e.key),
+        D = m?.appId ?? E,
+        O = !h || !be(h) || Ee(h),
+        A = h != null && !be(h),
+        ee =
+          e.source === `fabUe` && e.listingUid ? () => k.getState().openModal(e.listingUid) : null,
         te =
           p && e.listingUid
             ? () => {
@@ -2237,19 +2237,19 @@ function _r({
           children: [
             f > 0 && (0, J.jsx)(`hr`, { className: Q.rowDivider }),
             (0, J.jsx)(gr, {
-              appId: O,
+              appId: D,
               title: C,
               titleHint: w,
-              imageUrl: E,
+              imageUrl: T,
               completedAt: e.completedAt,
-              launchAllowed: k,
-              onLaunch: O ? () => void r(O, C) : null,
-              onInstall: O && !D ? () => i(O) : null,
-              onViewInLibrary: O ? () => a(O) : null,
-              onOpenManage: O && !D ? () => o(O) : null,
-              onUninstall: O && !D ? () => s(O) : null,
-              uninstallKindAllowed: ee,
-              onAddToProject: A,
+              launchAllowed: O,
+              onLaunch: D ? () => void r(D, C) : null,
+              onInstall: D && !E ? () => i(D) : null,
+              onViewInLibrary: D ? () => a(D) : null,
+              onOpenManage: D && !E ? () => o(D) : null,
+              onUninstall: D && !E ? () => s(D) : null,
+              uninstallKindAllowed: A,
+              onAddToProject: ee,
               onReveal: te,
             }),
             j &&
@@ -2508,7 +2508,7 @@ function Er({ visibilityToken: e = 0 } = {}) {
     { launchGame: d } = Ct(),
     p = Oe(),
     m = (0, K.useCallback)(() => {
-      p || (i.key === "default" ? r(fe(), { replace: !0 }) : r(-1));
+      p || (i.key === "default" ? r(M(), { replace: !0 }) : r(-1));
     }, [r, i.key, p]);
   (0, K.useEffect)(() => {
     if (p) return;
@@ -2531,26 +2531,26 @@ function Er({ visibilityToken: e = 0 } = {}) {
       completedAt: v,
       queueTopology: x,
       fabDisplay: S,
-      completedDisplay: w,
+      completedDisplay: C,
     } = Tt(),
     T = (0, K.useMemo)(() => {
       let e = new Set(g);
       return h.filter((t) => !e.has(R(t.appId)));
     }, [h, g]),
-    { data: O } = wt(),
-    { data: k } = bt(),
-    A = pe((e) => e.catalog),
-    te = ot(T.some((e) => e.appId.namespaceId === `ue`)),
-    { openManage: j, requestUninstall: ne, manageDialog: M } = de(),
-    { game: re, open: ie, close: ae } = ce(),
+    { data: E } = wt(),
+    { data: D } = bt(),
+    O = pe((e) => e.catalog),
+    k = ot(T.some((e) => e.appId.namespaceId === `ue`)),
+    { openManage: A, requestUninstall: ee, manageDialog: te } = fe(),
+    { game: j, open: ie, close: ae } = ue(),
     oe = (0, K.useCallback)(
       (e) => {
         let t = R(e);
-        return O?.find((e) => R(e.appId) === t);
+        return E?.find((e) => R(e.appId) === t);
       },
-      [O],
+      [E],
     ),
-    se = (0, K.useCallback)(
+    ce = (0, K.useCallback)(
       (e) => {
         let t = R(e);
         if ($e(e)) {
@@ -2587,23 +2587,23 @@ function Er({ visibilityToken: e = 0 } = {}) {
           })();
           return;
         }
-        let n = Ge(t, O, A);
+        let n = Ge(t, E, O);
         r(Ae(n, { trigger: `downloads` }));
       },
-      [r, O, A, p],
+      [r, E, O, p],
     ),
     le = (0, K.useCallback)(
       (e) => {
         let t = oe(e);
-        t && j(t);
+        t && A(t);
       },
-      [oe, j],
+      [oe, A],
     ),
     N = (0, K.useCallback)(
       (e) => {
         let t = oe(e);
         t
-          ? ne(t)
+          ? ee(t)
           : F(
               `debug`,
               `Download.UninstallItemUnresolved`,
@@ -2611,7 +2611,7 @@ function Er({ visibilityToken: e = 0 } = {}) {
               { app_id: R(e) },
             );
       },
-      [oe, ne],
+      [oe, ee],
     ),
     he = (0, K.useCallback)(
       (e) => {
@@ -2628,17 +2628,17 @@ function Er({ visibilityToken: e = 0 } = {}) {
           r = R(e),
           i = S[r];
         if (i?.title) return t(i.title);
-        let a = O?.find((e) => R(e.appId) === r);
+        let a = E?.find((e) => R(e.appId) === r);
         if (!a) {
-          if (e.namespaceId === `ue`) return t(te(e.appName) ?? st(e.appName));
+          if (e.namespaceId === `ue`) return t(k(e.appName) ?? st(e.appName));
           if (P(e.namespaceId)) return t(me(e.namespaceId) ?? e.appName);
         }
-        let o = a ? ye(a, A[a.appId.itemId]) : e.appName;
+        let o = a ? ye(a, O[a.appId.itemId]) : e.appName;
         if (!Xe(o)) return t(o);
-        let s = Qe(e, { libraryItems: O, catalog: A, installedGames: k, liveVersion: _e.get(r) });
+        let s = Qe(e, { libraryItems: E, catalog: O, installedGames: D, liveVersion: _e.get(r) });
         return s ? { title: ze(s, n) ?? o, titleHint: Ue(s, n) } : t(o);
       },
-      [O, A, S, k, _e, n, te],
+      [E, O, S, D, _e, n, k],
     ),
     ve = We((e) => e.byApp),
     be = lt(),
@@ -2649,19 +2649,19 @@ function Er({ visibilityToken: e = 0 } = {}) {
         if (n) return n;
         let r = S[t];
         if (r?.imageUrl) return r.imageUrl;
-        let i = O?.find((e) => R(e.appId) === t);
+        let i = E?.find((e) => R(e.appId) === t);
         if (!i) {
           if (e.namespaceId === `ue`) return be(e.appName);
-          if (P(e.namespaceId)) return ue();
+          if (P(e.namespaceId)) return de();
         }
-        let a = i ? De(A[i.appId.itemId]) : null;
+        let a = i ? De(O[i.appId.itemId]) : null;
         if (a) return a;
-        let o = r?.title || (i ? ye(i, A[i.appId.itemId]) : e.appName);
+        let o = r?.title || (i ? ye(i, O[i.appId.itemId]) : e.appName);
         return Xe(o)
-          ? (Qe(e, { libraryItems: O, catalog: A, installedGames: k })?.imageUrl ?? null)
+          ? (Qe(e, { libraryItems: E, catalog: O, installedGames: D })?.imageUrl ?? null)
           : null;
       },
-      [ve, O, A, S, k, be],
+      [ve, E, O, S, D, be],
     ),
     Se = T.filter((e) => e.status === `uninstalling`),
     Ce = T.filter((e) => e.status !== `uninstalling`),
@@ -2711,17 +2711,17 @@ function Er({ visibilityToken: e = 0 } = {}) {
     W = it ? ve[it] : void 0,
     at = V ? xe(V.appId) : null,
     ct = W?.localUrl ?? at,
-    ut = C(W ? null : ct),
+    ut = se(W ? null : ct),
     dt = W && W.palette.length > 0 ? W.palette : ut;
   (0, K.useEffect)(() => {
-    for (let e of T) qe(e.appId, A[e.appId.itemId]);
-  }, [T, A]);
-  let [ft, pt] = ee(dt),
+    for (let e of T) qe(e.appId, O[e.appId.itemId]);
+  }, [T, O]);
+  let [ft, pt] = ne(dt),
     ht = { "--art-c1": ft, "--art-c2": pt },
     gt = (0, K.useMemo)(
       () =>
         g.map((e) => {
-          let t = w[e];
+          let t = C[e];
           return {
             key: e,
             completedAt: v[e],
@@ -2731,7 +2731,7 @@ function Er({ visibilityToken: e = 0 } = {}) {
             listingUid: t?.listingUid,
           };
         }),
-      [g, v, w],
+      [g, v, C],
     ),
     vt = (0, K.useMemo)(
       () =>
@@ -2747,9 +2747,9 @@ function Er({ visibilityToken: e = 0 } = {}) {
     ),
     yt = (0, K.useCallback)(() => {
       let e = g.map((e) => {
-        let t = w[e],
-          n = O?.find((t) => R(t.appId) === e),
-          r = n ? A[n.appId.itemId] : void 0;
+        let t = C[e],
+          n = E?.find((t) => R(t.appId) === e),
+          r = n ? O[n.appId.itemId] : void 0;
         return {
           key: e,
           completedAt: v[e] ?? Date.now(),
@@ -2760,7 +2760,7 @@ function Er({ visibilityToken: e = 0 } = {}) {
         };
       });
       o(e), a(), Ie({ kind: `archived`, entries: e });
-    }, [g, v, w, O, A, o, a]),
+    }, [g, v, C, E, O, o, a]),
     xt = V != null || U.length > 0 || Se.length > 0;
   (0, K.useEffect)(() => {
     _t(`downloads`), mt(`downloads`);
@@ -2789,7 +2789,7 @@ function Er({ visibilityToken: e = 0 } = {}) {
               );
             }
           })()
-        : E({ pane: `downloads` });
+        : w({ pane: `downloads` });
     }, [p]),
     q = nn()
       ? JSON.stringify([
@@ -2865,7 +2865,7 @@ function Er({ visibilityToken: e = 0 } = {}) {
         (0, J.jsx)(`div`, {
           className: Q.sectionCard,
           children: (0, J.jsx)(Un, {
-            networkBps: V ? D(V) : 0,
+            networkBps: V ? re(V) : 0,
             diskReadBps: V?.diskReadBps ?? 0,
             diskWriteBps: V?.diskWriteBps ?? 0,
             status: V?.status ?? `queued`,
@@ -2909,7 +2909,7 @@ function Er({ visibilityToken: e = 0 } = {}) {
                           download: t,
                           ...I(t.appId),
                           imageUrl: xe(t.appId),
-                          onViewInLibrary: se,
+                          onViewInLibrary: ce,
                           onOpenManage: le,
                           resolveActionTitle: et,
                           visibilityToken: e,
@@ -2958,7 +2958,7 @@ function Er({ visibilityToken: e = 0 } = {}) {
                                 ...I(V.appId),
                                 imageUrl: ct,
                                 source: S[R(V.appId)]?.source,
-                                onViewInLibrary: se,
+                                onViewInLibrary: ce,
                                 onOpenManage: le,
                                 resolveActionTitle: et,
                                 visibilityToken: e,
@@ -3036,7 +3036,7 @@ function Er({ visibilityToken: e = 0 } = {}) {
                                               canDownloadNow: o,
                                               onMoveTo: (e, t) => H.moveTo(n, t),
                                               onForceToTop: () => H.promoteToTop(n),
-                                              onViewInLibrary: se,
+                                              onViewInLibrary: ce,
                                               onOpenManage: le,
                                               waitingOn: Ee,
                                               waitingForTitle: e.operation?.waitingFor
@@ -3073,11 +3073,11 @@ function Er({ visibilityToken: e = 0 } = {}) {
                   gt.length > 0 &&
                     (0, J.jsx)(vr, {
                       items: gt,
-                      libraryItems: O,
-                      catalog: A,
+                      libraryItems: E,
+                      catalog: O,
                       onLaunch: d,
                       onInstall: he,
-                      onViewInLibrary: se,
+                      onViewInLibrary: ce,
                       onOpenManage: le,
                       onUninstall: N,
                       onClear: yt,
@@ -3085,11 +3085,11 @@ function Er({ visibilityToken: e = 0 } = {}) {
                   vt.length > 0 &&
                     (0, J.jsx)(yr, {
                       items: vt,
-                      libraryItems: O,
-                      catalog: A,
+                      libraryItems: E,
+                      catalog: O,
                       onLaunch: d,
                       onInstall: he,
-                      onViewInLibrary: se,
+                      onViewInLibrary: ce,
                       onOpenManage: le,
                       onUninstall: N,
                       onClear: c,
@@ -3101,8 +3101,8 @@ function Er({ visibilityToken: e = 0 } = {}) {
           }),
         ],
       }),
-      M,
-      re && (0, J.jsx)(Be, { game: re, isOpen: !0, onClose: ae, surface: `downloads` }),
+      te,
+      j && (0, J.jsx)(Be, { game: j, isOpen: !0, onClose: ae, surface: `downloads` }),
     ],
   });
 }

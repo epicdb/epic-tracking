@@ -1,5 +1,5 @@
 import { r as e } from "./rolldown-runtime.js";
-import { Gr as t, lr as n } from "./main.js";
+import { Wr as t, cr as n } from "./main.js";
 import { L as r, N as i, P as a } from "./eds.js";
 import { n as o } from "./useInstallScanEntryPoint.js";
 import { F as s, Nt as c, Pt as l } from "./notificationStore.js";

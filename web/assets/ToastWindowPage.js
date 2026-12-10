@@ -599,6 +599,7 @@ function be({
     className: `${z.toast} ${z[e.type]} ${a ? z.toastOnHole : ``}`,
     role: ce[e.type],
     "data-testid": h.toast.root,
+    "data-type": e.type,
     "data-clickable": s ? `true` : `false`,
     "data-message-count": e.messageCount ?? 1,
     tabIndex: s ? 0 : void 0,

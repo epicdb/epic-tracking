@@ -122,6 +122,23 @@
   flex-direction: column;
   display: flex;
 }
+._9YFyl2AQ {
+  flex: 1;
+  justify-content: flex-end;
+  align-self: center;
+  min-width: 0;
+  display: flex;
+}
+.ZnbIU0xi {
+  flex: 1;
+  max-width: 160px;
+}
+.LlhULVX2 {
+  align-items: center;
+  gap: var(--eds-spacing-8);
+  flex-wrap: wrap;
+  display: flex;
+}
 .S9R19us6 {
   align-items: center;
   gap: var(--eds-spacing-8);

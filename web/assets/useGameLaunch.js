@@ -300,6 +300,15 @@ function $(e, n, o, s, c) {
     });
     return;
   }
+  if (l === `OWNERSHIP_TOKEN_UNWRITABLE`) {
+    e(p.t(`games:toasts.launchOwnershipTokenUnwritable`, { title: s }), `error`, 1e4, {
+      gameName: s,
+      imageUrl: u,
+      quietTimeCategory: `FORCE_SEND`,
+      userInitiated: !0,
+    });
+    return;
+  }
   if (l === `UPDATE_REQUIRED`) {
     e(p.t(`games:toasts.launchNeedsUpdate`, { title: s }), `info`, 8e3, {
       gameName: s,

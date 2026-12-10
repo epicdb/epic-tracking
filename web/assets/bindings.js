@@ -3090,6 +3090,14 @@ var a = e({ commands: () => o }),
         return { status: `error`, error: e };
       }
     },
+    async getExperimentAssignments() {
+      try {
+        return { status: `ok`, data: await i(`get_experiment_assignments`) };
+      } catch (e) {
+        if (e instanceof Error) throw e;
+        return { status: `error`, error: e };
+      }
+    },
     async acceptEula(e) {
       try {
         return { status: `ok`, data: await i(`accept_eula`, { promptId: e }) };
@@ -3128,6 +3136,7 @@ var a = e({ commands: () => o }),
     enginesUpdatedEvent: `engines-updated-event`,
     eulaPromptClosedEvent: `eula-prompt-closed-event`,
     eulaPromptEvent: `eula-prompt-event`,
+    experimentAssignmentsChangedEvent: `experiment-assignments-changed-event`,
     externalLibraryUpdatedEvent: `external-library-updated-event`,
     flagChangedEvent: `flag-changed-event`,
     folderUpdateHeldEvent: `folder-update-held-event`,

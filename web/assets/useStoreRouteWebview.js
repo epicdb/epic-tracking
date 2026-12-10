@@ -1,5 +1,5 @@
 import { r as e } from "./rolldown-runtime.js";
-import { I as t, ir as n, jn as r } from "./main.js";
+import { I as t, jn as n, rr as r } from "./main.js";
 import { h as i, v as a } from "./ipc.js";
 import { S as o } from "./global.js";
 import { s } from "./hooks.js";
@@ -10,8 +10,8 @@ function u() {
   t({ label: `store`, markRevealed: e });
 }
 function d(e, t) {
-  let { isReady: o } = n(),
-    { createWebview: c, showWebview: d, navigateTo: f } = r(),
+  let { isReady: o } = r(),
+    { createWebview: c, showWebview: d, navigateTo: f } = n(),
     { key: p } = s();
   u(),
     (0, l.useEffect)(() => {

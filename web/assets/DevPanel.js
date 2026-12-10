@@ -8,13 +8,13 @@ const __vite__mapDeps = (
       "assets/global.js",
       "assets/global.css",
       "assets/image.js",
-      "assets/dist-js-BLD1JNE6.js",
+      "assets/dist-js-Ded2bBkL.js",
     ]),
 ) => i.map((i) => d[i]);
 import { r as e } from "./rolldown-runtime.js";
 import { t } from "./useEnginePlugins.js";
 import { dt as n, ht as r, w as i } from "./useLaunchArgsPreview.js";
-import { Gn as a, Mn as o, ji as s, ur as c } from "./main.js";
+import { Gn as a, Mi as o, Mn as s, lr as c } from "./main.js";
 import { B as l, L as u, P as d, k as f } from "./EdsViewModeSelect.js";
 import { S as p, a as m, c as h, o as g, x as _ } from "./global.js";
 import { A as v, Pt as y, T as b, d as x } from "./notificationStore.js";
@@ -106,7 +106,7 @@ function I() {
             e(`${P} (${t + 1} of ${M})`, `info`, 0, {
               gameName: `${N} (${t + 1})`,
               titleLayout: `above`,
-              avatar: { layout: `single`, discs: [{ gradient: o[t % o.length] }] },
+              avatar: { layout: `single`, discs: [{ gradient: s[t % s.length] }] },
               actionLabel: g.t(`social:gameInvites.accept`),
               actionHandler: () => {},
               secondaryActionLabel: g.t(`social:gameInvites.decline`),
@@ -290,7 +290,7 @@ function U() {
       try {
         let { locale: e } = await m(
           async () => {
-            let { locale: e } = await import(`./dist-js-BLD1JNE6.js`).then((e) => e.t);
+            let { locale: e } = await import(`./dist-js-Ded2bBkL.js`).then((e) => e.t);
             return { locale: e };
           },
           __vite__mapDeps([5, 1, 2, 3]),
@@ -465,8 +465,8 @@ function q() {
   });
 }
 function J() {
-  let e = s((e) => e.socialPanelOpen),
-    t = s((e) => e.toggleSocialPanel);
+  let e = o((e) => e.socialPanelOpen),
+    t = o((e) => e.toggleSocialPanel);
   return (0, D.jsxs)(`div`, {
     className: E.section,
     children: [

@@ -3,7 +3,7 @@ const __vite__mapDeps = (
   m = __vite__mapDeps,
   d = m.f ||
     (m.f = [
-      "assets/dist-js-BLD1JNE6.js",
+      "assets/dist-js-Ded2bBkL.js",
       "assets/rolldown-runtime.js",
       "assets/global.js",
       "assets/global.css",
@@ -14,7 +14,7 @@ const __vite__mapDeps = (
     ]),
 ) => i.map((i) => d[i]);
 import { r as e } from "./rolldown-runtime.js";
-import { In as t, Tr as n, tr as r } from "./main.js";
+import { In as t, er as n, wr as r } from "./main.js";
 import { S as i, a, c as o, x as s } from "./global.js";
 import { n as c } from "./authApi.js";
 import { N as l, Nt as u, Pt as d } from "./notificationStore.js";
@@ -34,14 +34,14 @@ var C = e(i(), 1),
   },
   T = s();
 function E({ onClose: e, children: t }) {
-  let [r, i] = (0, C.useState)(!1);
+  let [n, i] = (0, C.useState)(!1);
   return (
     (0, C.useEffect)(() => {
       let e = !1;
       return (
         a(
           () =>
-            import(`./dist-js-BLD1JNE6.js`)
+            import(`./dist-js-Ded2bBkL.js`)
               .then((e) => e.t)
               .then((t) => {
                 e || i(t.platform() === `windows`);
@@ -56,23 +56,23 @@ function E({ onClose: e, children: t }) {
     (0, C.useEffect)(() => {
       let e = document.documentElement.style;
       return (
-        e.setProperty(`--overlay-drag-strip-height`, r ? `32px` : `0px`),
+        e.setProperty(`--overlay-drag-strip-height`, n ? `32px` : `0px`),
         () => {
           e.removeProperty(`--overlay-drag-strip-height`);
         }
       );
-    }, [r]),
+    }, [n]),
     (0, T.jsxs)(`div`, {
       className: w.windowRoot,
       children: [
-        r &&
+        n &&
           (0, T.jsxs)(`header`, {
             className: w.titleBar,
             "data-component": `DetachedWindowTitleBar`,
             "data-tauri-drag-region": !0,
             children: [
               (0, T.jsx)(`div`, { className: w.spacer, "data-tauri-drag-region": !0 }),
-              (0, T.jsx)(n, { target: `current`, onClose: e }),
+              (0, T.jsx)(r, { target: `current`, onClose: e }),
             ],
           }),
         (0, T.jsx)(`div`, { className: w.windowSurface, children: t }),
@@ -127,7 +127,7 @@ function D() {
     f();
 }
 function O() {
-  y(), r(), D(), b();
+  y(), n(), D(), b();
   let { t: e } = x(`downloads`);
   return (
     (0, C.useEffect)(() => {

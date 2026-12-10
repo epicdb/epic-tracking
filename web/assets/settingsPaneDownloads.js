@@ -21,7 +21,7 @@ import {
   lt as C,
 } from "./notificationStore.js";
 import { B as w, r as he } from "./EdsViewModeSelect.js";
-import { lr as T } from "./main.js";
+import { cr as T } from "./main.js";
 import { n as E } from "./bindings.js";
 import { r as D } from "./unwrapResult.js";
 var O = e(se(), 1),

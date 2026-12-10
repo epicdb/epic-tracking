@@ -1,7 +1,7 @@
 import { r as e } from "./rolldown-runtime.js";
 import { L as t, _ as n, b as r, f as i, g as a } from "./eds.js";
 import { n as o } from "./icons.js";
-import { Cr as s, Ei as c, Oi as l, Ti as u, dr as d, fr as f, xi as p, yi as m } from "./main.js";
+import { Di as s, Ei as c, Si as l, Sr as u, bi as d, dr as f, ki as p, ur as m } from "./main.js";
 import { n as h } from "./useNonCabinedAccess.js";
 import { dt as g } from "./useLaunchArgsPreview.js";
 import { S as _, n as v, x as y } from "./global.js";
@@ -13,17 +13,17 @@ var A = e(_(), 1),
   j = y();
 function M({ isOpen: e, onClose: t }) {
   let { t: i } = b([`settings`]),
-    [o, s] = (0, A.useState)(``),
-    { data: u } = T(),
-    d = g((e) => e.catalog),
-    f = c((e) => e.items),
-    p = c((e) => e.addGame),
-    m = (0, A.useMemo)(() => new Set(f.flatMap((e) => (e.game ? [x(e.game)] : []))), [f]),
+    [o, c] = (0, A.useState)(``),
+    { data: l } = T(),
+    u = g((e) => e.catalog),
+    d = s((e) => e.items),
+    f = s((e) => e.addGame),
+    m = (0, A.useMemo)(() => new Set(d.flatMap((e) => (e.game ? [x(e.game)] : []))), [d]),
     h = (0, A.useMemo)(() => {
-      let e = (u ?? [])
-          .filter((e) => C(d[e.appId.itemId]))
+      let e = (l ?? [])
+          .filter((e) => C(u[e.appId.itemId]))
           .map((e) => {
-            let t = d[e.appId.itemId];
+            let t = u[e.appId.itemId];
             return {
               key: x(e.appId),
               game: {
@@ -35,16 +35,16 @@ function M({ isOpen: e, onClose: t }) {
               imageUrl: w(t),
             };
           })
-          .filter((e) => l(e.game))
+          .filter((e) => p(e.game))
           .sort((e, t) => e.title.localeCompare(t.title)),
         t = o.trim().toLowerCase();
       return t ? e.filter((e) => e.title.toLowerCase().includes(t)) : e;
-    }, [u, d, o]),
+    }, [l, u, o]),
     _ = () => {
-      s(``), t();
+      c(``), t();
     },
     y = (e) => {
-      p(e.game), _();
+      f(e.game), _();
     };
   return (0, j.jsx)(r, {
     isOpen: e,
@@ -58,7 +58,7 @@ function M({ isOpen: e, onClose: t }) {
       children: [
         (0, j.jsx)(n, {
           value: o,
-          onChange: s,
+          onChange: c,
           size: `sm`,
           placeholder: i(`settings:navigation.gamePicker.searchPlaceholder`),
           "aria-label": i(`settings:navigation.gamePicker.searchPlaceholder`),
@@ -107,17 +107,17 @@ function M({ isOpen: e, onClose: t }) {
   });
 }
 function N() {
-  let e = c((e) => e.addItem),
-    t = c((e) => e.moveItem),
+  let e = s((e) => e.addItem),
+    t = s((e) => e.moveItem),
     n = (0, A.useRef)(null),
     [r, i] = (0, A.useState)(null),
     [a, o] = (0, A.useState)(null),
-    s = () => {
+    c = () => {
       (n.current = null), i(null), o(null);
     },
     l = (r) => {
       let i = n.current;
-      s(), i && (i.type === `pool` ? e(i.id, r) : t(i.index, r));
+      c(), i && (i.type === `pool` ? e(i.id, r) : t(i.index, r));
     };
   return {
     draggingKey: r,
@@ -158,7 +158,7 @@ function N() {
       onDrop: (t) => {
         t.preventDefault(), t.stopPropagation(), l(a ?? e);
       },
-      onDragEnd: s,
+      onDragEnd: c,
     }),
     poolPillDragProps: (e, t, r) => ({
       draggable: !t && !r,
@@ -169,12 +169,12 @@ function N() {
           (i.dataTransfer.effectAllowed = `copy`),
           i.dataTransfer.setData(`text/plain`, e));
       },
-      onDragEnd: s,
+      onDragEnd: c,
     }),
   };
 }
 function P(e, t, n) {
-  return p(n) ? `${n}-${e.slice(0, t).filter((e) => e.id === n).length}` : n;
+  return l(n) ? `${n}-${e.slice(0, t).filter((e) => e.id === n).length}` : n;
 }
 function F({ id: e }) {
   return e === `divider`
@@ -183,25 +183,25 @@ function F({ id: e }) {
 }
 function I({ onPickGame: e, poolPillDragProps: t, limit: n, limitId: r }) {
   let { t: a } = b([`settings`, `app`]),
-    o = c((e) => e.items),
-    l = c((e) => e.addItem),
-    u = h(),
-    m = u === `allowed`,
-    { allowed: g } = d(),
-    _ = (0, A.useMemo)(() => O.filter((e) => (m || s(e)) && f(e, g)), [m, g]);
-  if (u === `unknown`) return (0, j.jsx)(`div`, { className: E.pool });
+    o = s((e) => e.items),
+    c = s((e) => e.addItem),
+    d = h(),
+    p = d === `allowed`,
+    { allowed: g } = m(),
+    _ = (0, A.useMemo)(() => O.filter((e) => (p || u(e)) && f(e, g)), [p, g]);
+  if (d === `unknown`) return (0, j.jsx)(`div`, { className: E.pool });
   let y = n === `items`;
   return (0, j.jsx)(`div`, {
     className: E.pool,
     children: _.map((s) => {
-      let c = D(s);
+      let u = D(s);
       if (s === `game`) {
         let t = n !== null;
         return (0, j.jsx)(
           i,
           {
             label: a(k[s]),
-            icon: c ? (0, j.jsx)(c, { width: 16, height: 16 }) : (0, j.jsx)(F, { id: s }),
+            icon: u ? (0, j.jsx)(u, { width: 16, height: 16 }) : (0, j.jsx)(F, { id: s }),
             onClick: () => {
               t || e();
             },
@@ -213,21 +213,21 @@ function I({ onPickGame: e, poolPillDragProps: t, limit: n, limitId: r }) {
           s,
         );
       }
-      let u = !p(s) && o.some((e) => e.id === s),
-        d = y && !u;
+      let d = !l(s) && o.some((e) => e.id === s),
+        f = y && !d;
       return (0, j.jsx)(
         i,
         {
           label: a(k[s]),
-          icon: c ? (0, j.jsx)(c, { width: 16, height: 16 }) : void 0,
+          icon: u ? (0, j.jsx)(u, { width: 16, height: 16 }) : void 0,
           onClick: () => {
-            !u && !d && l(s);
+            !d && !f && c(s);
           },
-          "aria-disabled": u || d || void 0,
-          "aria-describedby": d ? r : void 0,
-          className: u || d ? E.poolItemUsed : void 0,
+          "aria-disabled": d || f || void 0,
+          "aria-describedby": f ? r : void 0,
+          className: d || f ? E.poolItemUsed : void 0,
           "data-testid": v.settingsPage.navPoolItem(s),
-          ...t(s, u, d),
+          ...t(s, d, f),
         },
         s,
       );
@@ -236,19 +236,19 @@ function I({ onPickGame: e, poolPillDragProps: t, limit: n, limitId: r }) {
 }
 function L({ draggingKey: e, dropIndex: t, barProps: n, barItemProps: r, labelledBy: i }) {
   let { t: a } = b([`settings`, `app`]),
-    s = c((e) => e.items),
-    l = c((e) => e.removeItem),
+    c = s((e) => e.items),
+    l = s((e) => e.removeItem),
     u = g((e) => e.catalog),
-    d = s.filter((e) => m(e.id)).length;
+    f = c.filter((e) => d(e.id)).length;
   return (0, j.jsx)(`ul`, {
     "aria-labelledby": i,
     className: t === null ? E.editorBar : `${E.editorBar} ${E.editorBarActive}`,
     "data-testid": v.settingsPage.navEditorBar,
-    ...n(s.length),
-    children: s.map((n, i) => {
-      let c = n.game ? S({ appId: n.game }, u[n.game.itemId]) : a(k[n.id]),
-        f = m(n.id),
-        p = n.id === `divider`,
+    ...n(c.length),
+    children: c.map((n, i) => {
+      let s = n.game ? S({ appId: n.game }, u[n.game.itemId]) : a(k[n.id]),
+        p = d(n.id),
+        m = n.id === `divider`,
         h = D(n.id),
         g = n.game ? w(u[n.game.itemId]) : null,
         _ = [
@@ -256,7 +256,7 @@ function L({ draggingKey: e, dropIndex: t, barProps: n, barItemProps: r, labelle
           h ? `` : E.editorItemLayout,
           e === n.key ? E.editorItemDragging : ``,
           t === i ? E.editorItemDropBefore : ``,
-          t === s.length && i === s.length - 1 ? E.editorItemDropAfter : ``,
+          t === c.length && i === c.length - 1 ? E.editorItemDropAfter : ``,
         ]
           .filter(Boolean)
           .join(` `);
@@ -269,17 +269,17 @@ function L({ draggingKey: e, dropIndex: t, barProps: n, barItemProps: r, labelle
           children: [
             g
               ? (0, j.jsx)(`img`, { className: E.editorGameArt, src: g, alt: ``, draggable: !1 })
-              : p
+              : m
                 ? (0, j.jsx)(F, { id: n.id })
                 : h && (0, j.jsx)(h, { width: 16, height: 16, "aria-hidden": `true` }),
-            !p && (0, j.jsx)(`span`, { children: c }),
+            !m && (0, j.jsx)(`span`, { children: s }),
             (0, j.jsx)(`button`, {
               type: `button`,
               className: E.removeButton,
               onClick: () => l(n.key),
-              disabled: f && d <= 1,
-              "aria-label": a(`settings:navigation.removeItem`, { item: c }),
-              "data-testid": v.settingsPage.navEditorRemove(P(s, i, n.id)),
+              disabled: p && f <= 1,
+              "aria-label": a(`settings:navigation.removeItem`, { item: s }),
+              "data-testid": v.settingsPage.navEditorRemove(P(c, i, n.id)),
               children: (0, j.jsx)(o, { width: 10, height: 10, "aria-hidden": `true` }),
             }),
           ],
@@ -293,10 +293,10 @@ function R() {
   let { t: e } = b([`settings`, `app`]),
     [n, r] = (0, A.useState)(!1),
     i = N(),
-    a = c((e) => u(e.items, `game`)),
+    a = s((e) => c(e.items, `game`)),
     o = (0, A.useId)(),
-    s = (0, A.useId)(),
     l = (0, A.useId)(),
+    u = (0, A.useId)(),
     d =
       a === `items`
         ? e(`settings:navigation.limitItems`, { max: 24 })
@@ -306,31 +306,6 @@ function R() {
   return (0, j.jsxs)(`div`, {
     className: E.editor,
     children: [
-      (0, j.jsxs)(`section`, {
-        className: E.editorSection,
-        "aria-labelledby": s,
-        children: [
-          (0, j.jsxs)(`div`, {
-            className: E.editorSectionHeader,
-            children: [
-              (0, j.jsx)(t, {
-                as: `h4`,
-                variant: `ui-md`,
-                color: `primary`,
-                id: s,
-                children: e(`settings:navigation.yourTabs.title`),
-              }),
-              (0, j.jsx)(t, {
-                as: `p`,
-                variant: `ui-sm`,
-                color: `secondary`,
-                children: e(`settings:navigation.yourTabs.description`),
-              }),
-            ],
-          }),
-          (0, j.jsx)(L, { ...i, labelledBy: s }),
-        ],
-      }),
       (0, j.jsxs)(`section`, {
         className: E.editorSection,
         "aria-labelledby": l,
@@ -343,6 +318,31 @@ function R() {
                 variant: `ui-md`,
                 color: `primary`,
                 id: l,
+                children: e(`settings:navigation.yourTabs.title`),
+              }),
+              (0, j.jsx)(t, {
+                as: `p`,
+                variant: `ui-sm`,
+                color: `secondary`,
+                children: e(`settings:navigation.yourTabs.description`),
+              }),
+            ],
+          }),
+          (0, j.jsx)(L, { ...i, labelledBy: l }),
+        ],
+      }),
+      (0, j.jsxs)(`section`, {
+        className: E.editorSection,
+        "aria-labelledby": u,
+        children: [
+          (0, j.jsxs)(`div`, {
+            className: E.editorSectionHeader,
+            children: [
+              (0, j.jsx)(t, {
+                as: `h4`,
+                variant: `ui-md`,
+                color: `primary`,
+                id: u,
                 children: e(`settings:navigation.addTabs.title`),
               }),
               (0, j.jsx)(t, {

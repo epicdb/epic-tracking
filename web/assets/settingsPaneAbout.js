@@ -1,46 +1,46 @@
 import { r as e } from "./rolldown-runtime.js";
 import {
-  $r as t,
-  Er as n,
-  Ir as r,
-  Lr as i,
-  Mr as a,
-  Nr as o,
-  Rr as s,
-  Zr as c,
+  Fr as t,
+  Ir as n,
+  Lr as r,
+  Mr as i,
+  Qr as a,
+  Rr as o,
+  Tr as s,
+  cr as c,
   ei as l,
-  lr as u,
-  ni as d,
+  jr as ee,
+  ri as u,
+  ti as d,
   tt as f,
-  zr as p,
 } from "./main.js";
-import { L as m, M as h, N as g, b as _, j as v } from "./eds.js";
-import { Gt as ee } from "./icons.js";
-import { t as te } from "./useByteFormatters.js";
-import { t as ne } from "./useFeatureFlag.js";
-import { S as re, c as y, n as b, x as ie } from "./global.js";
-import { F as x, L as S, Nt as C, Pt as w, Q as T, Z as ae, lt as E } from "./notificationStore.js";
-import { n as D } from "./ipc.js";
-import { B as O } from "./EdsViewModeSelect.js";
-import { n as k } from "./bindings.js";
-import { n as oe, r as A } from "./SettingsModal.js";
-import { r as j } from "./unwrapResult.js";
-var M = e(re(), 1),
-  N = {
+import { L as p, M as m, N as h, b as g, j as _ } from "./eds.js";
+import { Gt as te } from "./icons.js";
+import { t as ne } from "./useByteFormatters.js";
+import { t as re } from "./useFeatureFlag.js";
+import { S as ie, c as v, n as y, x as b } from "./global.js";
+import { F as x, L as S, Nt as C, Pt as w, Q as T, Z as E, lt as D } from "./notificationStore.js";
+import { n as O } from "./ipc.js";
+import { B as k } from "./EdsViewModeSelect.js";
+import { n as A } from "./bindings.js";
+import { n as ae, r as j } from "./SettingsModal.js";
+import { r as M } from "./unwrapResult.js";
+var N = e(ie(), 1),
+  P = {
     versionLine: `_5kYS1ZeC`,
     updateAvailable: `DHw5w61b`,
     cacheControl: `iFyl7s-U`,
     cacheSize: `Qt1TKOdW`,
     copyable: `k2K35gTl`,
   };
-function P(e) {
+function F(e) {
   return `\u2068${e}\u2069`;
 }
-var F = `prod`;
+var oe = `prod`;
 function se(e, t) {
   switch (t.kind) {
     case `sessionToken`:
-      return t.environment === F
+      return t.environment === oe
         ? e(`about.removeLauncherData.removed.sessionToken`)
         : e(`about.removeLauncherData.removed.sessionTokenEnvironment`, {
             environment: `\u2066${t.environment}\u2069`,
@@ -80,9 +80,9 @@ function L(e, t) {
     case `fabLibrary`:
       return e(`about.removeLauncherData.content.fabLibrary`);
     case `compatPrefix`:
-      return e(`about.removeLauncherData.content.compatPrefix`, { title: P(t.title) });
+      return e(`about.removeLauncherData.content.compatPrefix`, { title: F(t.title) });
     case `orphanCompatPrefix`:
-      return e(`about.removeLauncherData.content.orphanCompatPrefix`, { folder: P(t.title) });
+      return e(`about.removeLauncherData.content.orphanCompatPrefix`, { folder: F(t.title) });
     case `game`:
     case `engine`:
     case `app`:
@@ -92,11 +92,11 @@ function L(e, t) {
 function R(e, t) {
   switch (t.kind) {
     case `gameRunning`:
-      return e(`about.removeLauncherData.refusal.gameRunning`, { title: P(t.title) });
+      return e(`about.removeLauncherData.refusal.gameRunning`, { title: F(t.title) });
     case `editorRunning`:
-      return e(`about.removeLauncherData.refusal.editorRunning`, { title: P(t.title) });
+      return e(`about.removeLauncherData.refusal.editorRunning`, { title: F(t.title) });
     case `savesSyncing`:
-      return e(`about.removeLauncherData.refusal.savesSyncing`, { title: P(t.title) });
+      return e(`about.removeLauncherData.refusal.savesSyncing`, { title: F(t.title) });
     case `isolatedOnDefaultRoot`:
       return e(`about.removeLauncherData.refusal.isolatedOnDefaultRoot`);
     case `sweepRunning`:
@@ -120,18 +120,18 @@ var z = {
     itemSize: `VsdZwVAZ`,
     machineText: `-Zy4VER4`,
   },
-  B = ie();
+  B = b();
 function V({ children: e }) {
-  return (0, B.jsx)(u, { dir: `ltr`, className: z.machineText, children: e });
+  return (0, B.jsx)(c, { dir: `ltr`, className: z.machineText, children: e });
 }
 function H({ packageRemoval: e, testId: t }) {
-  let { t: n } = O(`settings`);
+  let { t: n } = k(`settings`);
   return (0, B.jsxs)(`div`, {
     className: z.block,
     "data-testid": t,
     "data-kind": e.kind,
     children: [
-      (0, B.jsx)(m, {
+      (0, B.jsx)(p, {
         as: `p`,
         variant: `body-md`,
         color: `secondary`,
@@ -141,7 +141,7 @@ function H({ packageRemoval: e, testId: t }) {
             ? n(`about.removeLauncherData.packageRemoval.deb`)
             : n(`about.removeLauncherData.packageRemoval.appImage`),
       }),
-      (0, B.jsx)(m, {
+      (0, B.jsx)(p, {
         as: `p`,
         variant: `code`,
         className: z.text,
@@ -150,10 +150,10 @@ function H({ packageRemoval: e, testId: t }) {
     ],
   });
 }
-var U = b.settingsPage;
+var U = y.settingsPage;
 function W({ error: e }) {
-  let { t } = O(`errors`);
-  return (0, B.jsx)(m, {
+  let { t } = k(`errors`);
+  return (0, B.jsx)(p, {
     as: `p`,
     variant: `body-md`,
     color: `critical`,
@@ -165,13 +165,13 @@ function W({ error: e }) {
   });
 }
 function G({ item: e }) {
-  let { t } = O(`settings`),
+  let { t } = k(`settings`),
     n = e.path ?? e.entryName;
   return (0, B.jsxs)(B.Fragment, {
     children: [
-      (0, B.jsx)(m, { as: `span`, variant: `body-md`, children: I(t, e.kind) }),
+      (0, B.jsx)(p, { as: `span`, variant: `body-md`, children: I(t, e.kind) }),
       n !== null &&
-        (0, B.jsx)(m, {
+        (0, B.jsx)(p, {
           as: `span`,
           variant: `body-sm`,
           color: `secondary`,
@@ -181,22 +181,22 @@ function G({ item: e }) {
   });
 }
 function ue({ state: e }) {
-  let { t } = O([`settings`, `app`, `common`]),
-    { t: n } = O(`settings`),
-    r = te(),
-    i = (0, M.useId)(),
-    a = (0, M.useId)(),
+  let { t } = k([`settings`, `app`, `common`]),
+    { t: n } = k(`settings`),
+    r = ne(),
+    i = (0, N.useId)(),
+    a = (0, N.useId)(),
     { isOpen: o, pending: s, preview: c } = e;
-  (0, M.useEffect)(() => {
+  (0, N.useEffect)(() => {
     if (!o) return;
     let e = setTimeout(() => document.getElementById(a)?.focus(), 0);
     return () => clearTimeout(e);
   }, [o, a]),
-    (0, M.useEffect)(() => {
+    (0, N.useEffect)(() => {
       s && document.getElementById(i)?.closest(`[role="dialog"]`)?.focus();
     }, [s, i]);
   let l = c?.content ?? [];
-  return (0, B.jsx)(_, {
+  return (0, B.jsx)(g, {
     isOpen: o,
     onClose: e.cancel,
     title: t(`settings:about.removeLauncherData.dialog.title`),
@@ -207,9 +207,9 @@ function ue({ state: e }) {
     variant: `v2`,
     titleGap: `sm`,
     size: `md`,
-    footer: (0, B.jsxs)(v, {
+    footer: (0, B.jsxs)(_, {
       children: [
-        (0, B.jsx)(g, {
+        (0, B.jsx)(h, {
           type: `button`,
           variant: `secondary`,
           id: a,
@@ -218,7 +218,7 @@ function ue({ state: e }) {
           "data-testid": U.removeLauncherDataCancel,
           children: t(`common:actions.cancel`),
         }),
-        (0, B.jsx)(g, {
+        (0, B.jsx)(h, {
           type: `button`,
           variant: `danger`,
           loading: s,
@@ -232,7 +232,7 @@ function ue({ state: e }) {
     children: (0, B.jsxs)(`div`, {
       className: z.body,
       children: [
-        (0, B.jsx)(m, {
+        (0, B.jsx)(p, {
           as: `p`,
           variant: `body-md`,
           color: `secondary`,
@@ -241,7 +241,7 @@ function ue({ state: e }) {
           children: t(`settings:about.removeLauncherData.dialog.intro`),
         }),
         e.previewLoading &&
-          (0, B.jsx)(m, {
+          (0, B.jsx)(p, {
             as: `p`,
             variant: `body-md`,
             color: `secondary`,
@@ -262,7 +262,7 @@ function ue({ state: e }) {
                 {
                   "data-testid": U.removeLauncherDataRefusal,
                   "data-refusal": e.kind,
-                  children: (0, B.jsx)(m, {
+                  children: (0, B.jsx)(p, {
                     as: `span`,
                     variant: `body-md`,
                     color: `warning`,
@@ -278,7 +278,7 @@ function ue({ state: e }) {
             className: z.block,
             "aria-labelledby": `${i}-removed`,
             children: [
-              (0, B.jsx)(m, {
+              (0, B.jsx)(p, {
                 as: `h3`,
                 variant: `ui-md`,
                 weight: `bold`,
@@ -309,7 +309,7 @@ function ue({ state: e }) {
             className: z.block,
             "aria-labelledby": `${i}-kept`,
             children: [
-              (0, B.jsx)(m, {
+              (0, B.jsx)(p, {
                 as: `h3`,
                 variant: `ui-md`,
                 weight: `bold`,
@@ -329,7 +329,7 @@ function ue({ state: e }) {
                       "data-reason": e.reason,
                       children: [
                         (0, B.jsx)(G, { item: e.item }),
-                        (0, B.jsx)(m, {
+                        (0, B.jsx)(p, {
                           as: `span`,
                           variant: `body-sm`,
                           color: `secondary`,
@@ -348,7 +348,7 @@ function ue({ state: e }) {
             className: z.block,
             "aria-labelledby": `${i}-content`,
             children: [
-              (0, B.jsx)(m, {
+              (0, B.jsx)(p, {
                 as: `h3`,
                 variant: `ui-md`,
                 weight: `bold`,
@@ -356,7 +356,7 @@ function ue({ state: e }) {
                 className: z.text,
                 children: t(`settings:about.removeLauncherData.dialog.contentHeading`),
               }),
-              (0, B.jsx)(h, {
+              (0, B.jsx)(m, {
                 checked: e.deleteContent,
                 onClick: () => e.setDeleteContent(!e.deleteContent),
                 label: t(`settings:about.removeLauncherData.removeContent`),
@@ -364,7 +364,7 @@ function ue({ state: e }) {
                 "data-testid": U.removeLauncherDataContentCheckbox,
               }),
               !e.deleteContent &&
-                (0, B.jsx)(m, {
+                (0, B.jsx)(p, {
                   as: `p`,
                   variant: `body-md`,
                   color: `secondary`,
@@ -388,14 +388,14 @@ function ue({ state: e }) {
                         (0, B.jsxs)(`span`, {
                           className: z.itemHeader,
                           children: [
-                            (0, B.jsx)(m, {
+                            (0, B.jsx)(p, {
                               as: `span`,
                               variant: `body-md`,
                               className: z.itemTitle,
                               children: L(n, e),
                             }),
                             e.sizeBytes !== null &&
-                              (0, B.jsx)(m, {
+                              (0, B.jsx)(p, {
                                 as: `span`,
                                 variant: `body-sm`,
                                 color: `secondary`,
@@ -404,7 +404,7 @@ function ue({ state: e }) {
                               }),
                           ],
                         }),
-                        (0, B.jsx)(m, {
+                        (0, B.jsx)(p, {
                           as: `span`,
                           variant: `body-sm`,
                           color: `secondary`,
@@ -434,16 +434,16 @@ function q(e) {
   return x(e) ? e.code : void 0;
 }
 function fe() {
-  let e = E(),
-    [t, n] = (0, M.useState)(!1),
-    [r, i] = (0, M.useState)(!1),
+  let e = D(),
+    [t, n] = (0, N.useState)(!1),
+    [r, i] = (0, N.useState)(!1),
     a = T({
       queryKey: K,
       queryFn: async () => {
         try {
-          let e = await j(k.getLauncherDataRemovalPreview());
+          let e = await M(A.getLauncherDataRemovalPreview());
           return (
-            y(`debug`, `Settings.LauncherDataPreviewRead`, `remove launcher data preview read`, {
+            v(`debug`, `Settings.LauncherDataPreviewRead`, `remove launcher data preview read`, {
               context: {
                 refusals: e.refusals.map((e) => e.kind).join(`,`),
                 removed: e.removed.length,
@@ -454,7 +454,7 @@ function fe() {
           );
         } catch (e) {
           throw (
-            (y(
+            (v(
               `warn`,
               `Settings.LauncherDataPreviewFailed`,
               `remove launcher data preview failed`,
@@ -472,11 +472,11 @@ function fe() {
       refetchInterval: (e) => (t && (e.state.data?.refusals.length ?? 0) > 0 ? de : !1),
       meta: { errorReported: !0 },
     }),
-    o = ae({
-      mutationFn: (e) => j(k.removeLauncherData(e, `remove_launcher_data`)),
+    o = E({
+      mutationFn: (e) => M(A.removeLauncherData(e, `remove_launcher_data`)),
       meta: { errorReported: !0 },
       onError: (t, n) => {
-        y(`warn`, `Settings.LauncherDataRemovalFailed`, `remove launcher data failed`, {
+        v(`warn`, `Settings.LauncherDataRemovalFailed`, `remove launcher data failed`, {
           ...w(t),
           context: { error: C(t), deleteContent: n },
         }),
@@ -485,55 +485,55 @@ function fe() {
     }),
     { reset: s, mutate: c } = o,
     l = o.isPending || o.isSuccess,
-    u = (0, M.useCallback)(() => {
+    ee = (0, N.useCallback)(() => {
       e.removeQueries({ queryKey: K }), s(), i(!1), n(!0);
     }, [e, s]),
-    d = (0, M.useCallback)(() => {
+    u = (0, N.useCallback)(() => {
       l || n(!1);
     }, [l]),
-    f = a.data,
-    p = f !== void 0 && f.refusals.length === 0 && !l,
-    m = r && (f?.content.length ?? 0) > 0,
-    h = (0, M.useCallback)(() => {
-      p && c(m);
-    }, [p, c, m]),
-    g = o.error !== null && q(o.error) !== `LAUNCHER_DATA_REMOVAL_REFUSED` ? o.error : null;
+    d = a.data,
+    f = d !== void 0 && d.refusals.length === 0 && !l,
+    p = r && (d?.content.length ?? 0) > 0,
+    m = (0, N.useCallback)(() => {
+      f && c(p);
+    }, [f, c, p]),
+    h = o.error !== null && q(o.error) !== `LAUNCHER_DATA_REMOVAL_REFUSED` ? o.error : null;
   return {
     isOpen: t,
     phase: o.isSuccess
       ? `ending`
       : o.isPending
         ? `running`
-        : f === void 0
+        : d === void 0
           ? `loading`
-          : f.refusals.length > 0
+          : d.refusals.length > 0
             ? `refused`
             : `ready`,
-    open: u,
-    cancel: d,
-    preview: f,
-    previewLoading: t && f === void 0 && a.isFetching,
+    open: ee,
+    cancel: u,
+    preview: d,
+    previewLoading: t && d === void 0 && a.isFetching,
     previewError: a.error,
-    deleteContent: m,
+    deleteContent: p,
     setDeleteContent: i,
-    canConfirm: p,
-    confirm: h,
+    canConfirm: f,
+    confirm: m,
     pending: l,
-    removalError: g,
+    removalError: h,
   };
 }
 function pe() {
-  let { t: e } = O(`settings`),
+  let { t: e } = k(`settings`),
     t = fe();
   return (0, B.jsxs)(B.Fragment, {
     children: [
-      (0, B.jsx)(A, {
+      (0, B.jsx)(j, {
         id: `remove-launcher-data`,
         label: e(`about.removeLauncherData.title`),
         description: e(`about.removeLauncherData.description`),
         children: ({ labelId: n, descriptionId: r }) => {
           let i = `${n}-action`;
-          return (0, B.jsx)(g, {
+          return (0, B.jsx)(h, {
             variant: `secondary`,
             size: `md`,
             id: i,
@@ -541,7 +541,7 @@ function pe() {
             "aria-describedby": r,
             "aria-haspopup": `dialog`,
             onClick: t.open,
-            "data-testid": b.settingsPage.removeLauncherDataButton,
+            "data-testid": y.settingsPage.removeLauncherDataButton,
             children: e(`about.removeLauncherData.action`),
           });
         },
@@ -552,22 +552,22 @@ function pe() {
 }
 var J = [`cache-size`];
 function me() {
-  let e = E(),
+  let e = D(),
     t = T({
       queryKey: J,
-      queryFn: () => D(`get_cache_size`),
+      queryFn: () => O(`get_cache_size`),
       staleTime: 0,
       gcTime: 0,
       refetchOnWindowFocus: !1,
       retry: !1,
     }),
-    [n, r] = (0, M.useState)(`idle`),
-    i = (0, M.useCallback)(async () => {
+    [n, r] = (0, N.useState)(`idle`),
+    i = (0, N.useCallback)(async () => {
       r(`clearing`);
       try {
-        await D(`clear_caches`);
+        await O(`clear_caches`);
       } catch (t) {
-        y(`warn`, `Settings.CacheClearFailed`, `Clearing the caches failed`, {
+        v(`warn`, `Settings.CacheClearFailed`, `Clearing the caches failed`, {
           ...w(t),
           context: { error: t },
         }),
@@ -576,9 +576,9 @@ function me() {
         return;
       }
       try {
-        await d();
+        await u();
       } catch (t) {
-        y(
+        v(
           `warn`,
           `Settings.CacheClearRelaunchFailed`,
           `Failed to relaunch after clearing the caches`,
@@ -597,8 +597,8 @@ function me() {
   };
 }
 function he() {
-  D(`open_logs_folder`).catch((e) => {
-    y(`warn`, `Settings.LogsFolderOpenFailed`, `open_logs_folder failed`, {
+  O(`open_logs_folder`).catch((e) => {
+    v(`warn`, `Settings.LogsFolderOpenFailed`, `open_logs_folder failed`, {
       ...w(e),
       context: { error: C(e) },
     });
@@ -608,40 +608,40 @@ function Y({ labelId: e, descriptionId: t }) {
   let n = `${e}-action`;
   return { id: n, "aria-labelledby": `${e} ${n}`, "aria-describedby": t };
 }
-function X({ onViewReleaseNotes: e, onViewFeedbackHistory: d }) {
-  let { t: h } = O([`settings`, `whatsNew`, `feedback`, `app`, `common`]),
-    _ = r((e) => e.decision),
-    v = r((e) => e.targetVersion),
-    re = r((e) => e.lazyDownloadStatus),
-    y = r(i),
-    ie = r(s),
-    x = r((e) => e.forcedDownloadStatus),
-    S = r((e) => e.forcedFailReason),
-    C = r((e) => e.lazyProgress),
-    w = r((e) => e.forcedProgress),
-    ae = r((e) => e.forcedPhase),
-    E = r((e) => e.ldReady),
-    j = r((e) => e.flagsLive),
-    P = r((e) => e.retryLazyDownload),
-    F = r((e) => e.retryForcedDownload),
-    se = r((e) => e.updateNow),
-    I = r((e) => e.installRequested),
-    ce = r((e) => e.lazyInstallInProgress),
-    L = r((e) => e.selfUpdateDeferred),
-    R = r((e) => e.manualCheckRunning),
-    le = r((e) => e.checkForUpdateNow),
+function X({ onViewReleaseNotes: e, onViewFeedbackHistory: u }) {
+  let { t: m } = k([`settings`, `whatsNew`, `feedback`, `app`, `common`]),
+    g = t((e) => e.decision),
+    _ = t((e) => e.targetVersion),
+    ie = t((e) => e.lazyDownloadStatus),
+    v = t(n),
+    b = t(r),
+    x = t((e) => e.forcedDownloadStatus),
+    S = t((e) => e.forcedFailReason),
+    C = t((e) => e.lazyProgress),
+    w = t((e) => e.forcedProgress),
+    E = t((e) => e.forcedPhase),
+    D = t((e) => e.ldReady),
+    M = t((e) => e.flagsLive),
+    F = t((e) => e.retryLazyDownload),
+    oe = t((e) => e.retryForcedDownload),
+    se = t((e) => e.updateNow),
+    I = t((e) => e.installRequested),
+    ce = t((e) => e.lazyInstallInProgress),
+    L = t((e) => e.selfUpdateDeferred),
+    R = t((e) => e.manualCheckRunning),
+    le = t((e) => e.checkForUpdateNow),
     z = me(),
-    V = te(),
-    H = ne(t, !1),
-    U = l(),
+    V = ne(),
+    H = re(l, !1),
+    U = d(),
     W = H && U,
-    [G, ue] = (0, M.useState)(!1),
+    [G, ue] = (0, N.useState)(!1),
     K = async () => {
-      let e = await k.openThirdPartyNotices();
+      let e = await A.openThirdPartyNotices();
       ue(e.status === `error`);
     },
-    [de, q] = (0, M.useState)(`0.0.0`);
-  (0, M.useEffect)(() => {
+    [de, q] = (0, N.useState)(`0.0.0`);
+  (0, N.useEffect)(() => {
     let e = !1;
     return (
       (async () => {
@@ -657,92 +657,92 @@ function X({ onViewReleaseNotes: e, onViewFeedbackHistory: d }) {
   }, []);
   let { data: fe } = T({
       queryKey: [`eos-sdk-version`],
-      queryFn: () => D(`get_eos_sdk_version`),
+      queryFn: () => O(`get_eos_sdk_version`),
       staleTime: 1 / 0,
       gcTime: 1 / 0,
     }),
-    J = _ !== `none` && v !== ``,
-    X = n(v),
+    J = g !== `none` && _ !== ``,
+    X = s(_),
     Z = /^\d+\.\d+\.\d+$/.test(X) ? X : null,
-    Q = _ === `forced` ? x : _ === `lazy` ? re : null,
-    ge = _ === `forced` && Q === `dismissed` && p(S),
+    Q = g === `forced` ? x : g === `lazy` ? ie : null,
+    ge = g === `forced` && Q === `dismissed` && o(S),
     $ = J && (Q === `failed` || ge),
-    _e = ie || (_ === `forced` && S === `write`),
+    _e = b || (g === `forced` && S === `write`),
     ve = J && !L && !$ && Q !== `dismissed`,
-    ye = (I || (_ === `forced` ? ae === `downloading` : Q === `checking`)) && Q !== `downloaded`,
-    be = c((_ === `forced` ? w : _ === `lazy` ? C : null) ?? null),
-    xe = !L && _ === `none`;
-  return (0, B.jsxs)(oe, {
-    heading: h(`settings:nav.about`),
+    ye = (I || (g === `forced` ? E === `downloading` : Q === `checking`)) && Q !== `downloaded`,
+    be = a((g === `forced` ? w : g === `lazy` ? C : null) ?? null),
+    xe = !L && g === `none`;
+  return (0, B.jsxs)(ae, {
+    heading: m(`settings:nav.about`),
     "data-testid": `settings-about-section`,
     children: [
-      (0, B.jsx)(A, {
+      (0, B.jsx)(j, {
         id: `version`,
-        label: h(`settings:about.version`),
+        label: m(`settings:about.version`),
         descriptionNode: (0, B.jsxs)(`span`, {
-          className: N.versionLine,
+          className: P.versionLine,
           children: [
-            (0, B.jsx)(m, {
+            (0, B.jsx)(p, {
               as: `span`,
               variant: `ui-sm`,
               color: `secondary`,
-              className: N.copyable,
-              "data-testid": b.settingsPage.versionLabel,
-              children: (0, B.jsx)(u, { dir: `ltr`, children: n(de) }),
+              className: P.copyable,
+              "data-testid": y.settingsPage.versionLabel,
+              children: (0, B.jsx)(c, { dir: `ltr`, children: s(de) }),
             }),
             $
-              ? (0, B.jsx)(m, {
+              ? (0, B.jsx)(p, {
                   as: `span`,
                   variant: `ui-sm`,
                   color: `secondary`,
-                  "data-testid": b.settingsPage.updateStatus,
+                  "data-testid": y.settingsPage.updateStatus,
                   "data-state": _e ? `notWritable` : `downloadFailed`,
-                  children: h(
+                  children: m(
                     _e
                       ? `settings:about.updateStatus.notWritable`
-                      : y
+                      : v
                         ? `settings:about.updateStatus.downloadBlocked`
                         : `settings:about.updateStatus.downloadFailed`,
                   ),
                 })
               : J && L
-                ? (0, B.jsx)(m, {
+                ? (0, B.jsx)(p, {
                     as: `span`,
                     variant: `ui-sm`,
                     color: `secondary`,
-                    "data-testid": b.settingsPage.updateStatus,
+                    "data-testid": y.settingsPage.updateStatus,
                     "data-state": `deferred`,
-                    children: h(`settings:about.updateStatus.restartToUpdate`),
+                    children: m(`settings:about.updateStatus.restartToUpdate`),
                   })
                 : R
-                  ? (0, B.jsx)(m, {
+                  ? (0, B.jsx)(p, {
                       as: `span`,
                       variant: `ui-sm`,
                       color: `secondary`,
-                      "data-testid": b.settingsPage.updateStatus,
+                      "data-testid": y.settingsPage.updateStatus,
                       "data-state": `checking`,
-                      children: h(`settings:about.checking`),
+                      children: m(`settings:about.checking`),
                     })
                   : J
-                    ? (0, B.jsx)(m, {
+                    ? (0, B.jsx)(p, {
                         as: `span`,
                         variant: `ui-sm`,
-                        className: N.updateAvailable,
-                        "data-testid": b.settingsPage.updateStatus,
+                        className: P.updateAvailable,
+                        "data-testid": y.settingsPage.updateStatus,
                         "data-state": `updateAvailable`,
                         children: Z
-                          ? h(`settings:about.newVersionAvailable`, { version: `\u2066${Z}\u2069` })
-                          : h(`settings:about.updateAvailable`),
+                          ? m(`settings:about.newVersionAvailable`, { version: `\u2066${Z}\u2069` })
+                          : m(`settings:about.updateAvailable`),
                       })
-                    : E &&
-                      j &&
-                      (0, B.jsx)(m, {
+                    : D &&
+                      M &&
+                      (0, B.jsx)(p, {
                         as: `span`,
                         variant: `ui-sm`,
                         color: `secondary`,
-                        "data-testid": b.settingsPage.updateStatus,
+                        "data-testid": y.settingsPage.updateStatus,
                         "data-state": `upToDate`,
-                        children: h(`settings:about.upToDate`),
+                        children: m(`settings:about.upToDate`),
                       }),
           ],
         }),
@@ -751,180 +751,180 @@ function X({ onViewReleaseNotes: e, onViewFeedbackHistory: d }) {
             children: [
               ve &&
                 ye &&
-                (0, B.jsx)(g, {
+                (0, B.jsx)(h, {
                   variant: `primary`,
                   size: `md`,
                   disabled: !0,
-                  leftIcon: (0, B.jsx)(a, { size: 20 }),
-                  "data-testid": b.settingsPage.updateDownloading,
+                  leftIcon: (0, B.jsx)(ee, { size: 20 }),
+                  "data-testid": y.settingsPage.updateDownloading,
                   ...Y(e),
-                  children: (0, B.jsx)(o, { percent: be }),
+                  children: (0, B.jsx)(i, { percent: be }),
                 }),
               ve &&
                 !ye &&
-                (0, B.jsx)(g, {
+                (0, B.jsx)(h, {
                   variant: `primary`,
                   size: `md`,
                   onClick: () => void se(),
                   loading: I || ce,
-                  leftIcon: (0, B.jsx)(ee, { width: 20, height: 20 }),
-                  "data-testid": b.settingsPage.updateRestart,
+                  leftIcon: (0, B.jsx)(te, { width: 20, height: 20 }),
+                  "data-testid": y.settingsPage.updateRestart,
                   ...Y(e),
-                  children: h(`app:update.restartToUpdate`),
+                  children: m(`app:update.restartToUpdate`),
                 }),
               $ &&
-                (0, B.jsx)(g, {
+                (0, B.jsx)(h, {
                   variant: `secondary`,
                   size: `md`,
-                  onClick: () => void (_ === `forced` ? F() : P()),
-                  "data-testid": b.settingsPage.updateRetry,
+                  onClick: () => void (g === `forced` ? oe() : F()),
+                  "data-testid": y.settingsPage.updateRetry,
                   ...Y(e),
-                  children: h(`settings:about.retry`),
+                  children: m(`settings:about.retry`),
                 }),
               xe &&
-                (0, B.jsx)(g, {
+                (0, B.jsx)(h, {
                   variant: `secondary`,
                   size: `md`,
                   onClick: () => void le(),
                   loading: R,
-                  "data-testid": b.settingsPage.checkNowButton,
+                  "data-testid": y.settingsPage.checkNowButton,
                   ...Y(e),
-                  children: h(`settings:about.checkNow`),
+                  children: m(`settings:about.checkNow`),
                 }),
             ],
           }),
       }),
-      (0, B.jsx)(A, {
+      (0, B.jsx)(j, {
         id: `eos-sdk-version`,
-        label: h(`settings:about.eosSdkVersion`),
-        descriptionNode: (0, B.jsx)(m, {
+        label: m(`settings:about.eosSdkVersion`),
+        descriptionNode: (0, B.jsx)(p, {
           as: `span`,
           variant: `ui-sm`,
           color: `secondary`,
-          className: N.copyable,
-          "data-testid": b.settingsPage.eosSdkVersionLabel,
-          children: (0, B.jsx)(u, { dir: `ltr`, children: fe ?? `—` }),
+          className: P.copyable,
+          "data-testid": y.settingsPage.eosSdkVersionLabel,
+          children: (0, B.jsx)(c, { dir: `ltr`, children: fe ?? `—` }),
         }),
       }),
-      (0, B.jsx)(A, {
+      (0, B.jsx)(j, {
         id: `release-notes`,
-        label: h(`whatsNew:releaseNotes`),
-        description: h(`settings:about.releaseNotesDescription`),
+        label: m(`whatsNew:releaseNotes`),
+        description: m(`settings:about.releaseNotesDescription`),
         children: (t) =>
-          (0, B.jsx)(g, {
+          (0, B.jsx)(h, {
             variant: `secondary`,
             size: `md`,
             onClick: e,
-            "data-testid": b.settingsPage.releaseNotesButton,
+            "data-testid": y.settingsPage.releaseNotesButton,
             ...Y(t),
-            children: h(`common:actions.view`),
+            children: m(`common:actions.view`),
           }),
       }),
-      (0, B.jsx)(A, {
+      (0, B.jsx)(j, {
         id: `attributions`,
-        label: h(`settings:about.attributions.label`),
-        description: h(`settings:about.attributions.description`),
+        label: m(`settings:about.attributions.label`),
+        description: m(`settings:about.attributions.description`),
         descriptionNode: G
           ? (0, B.jsxs)(`span`, {
-              className: N.versionLine,
+              className: P.versionLine,
               children: [
-                (0, B.jsx)(m, {
+                (0, B.jsx)(p, {
                   as: `span`,
                   variant: `ui-sm`,
                   color: `secondary`,
-                  children: h(`settings:about.attributions.description`),
+                  children: m(`settings:about.attributions.description`),
                 }),
-                (0, B.jsx)(m, {
+                (0, B.jsx)(p, {
                   as: `span`,
                   variant: `ui-sm`,
                   color: `secondary`,
-                  children: h(`settings:about.attributions.openFailed`),
+                  children: m(`settings:about.attributions.openFailed`),
                 }),
               ],
             })
           : void 0,
         children: (e) =>
-          (0, B.jsx)(g, {
+          (0, B.jsx)(h, {
             variant: `secondary`,
             size: `md`,
             onClick: () => void K(),
-            "data-testid": b.settingsPage.thirdPartyNoticesButton,
+            "data-testid": y.settingsPage.thirdPartyNoticesButton,
             ...Y(e),
-            children: h(`common:actions.open`),
+            children: m(`common:actions.open`),
           }),
       }),
-      (0, B.jsx)(A, {
+      (0, B.jsx)(j, {
         id: `logs`,
-        label: h(`settings:about.logs`),
-        description: h(`settings:about.logsDescription`),
+        label: m(`settings:about.logs`),
+        description: m(`settings:about.logsDescription`),
         children: (e) =>
-          (0, B.jsx)(g, {
+          (0, B.jsx)(h, {
             variant: `secondary`,
             size: `md`,
             onClick: he,
-            "data-testid": b.settingsPage.openLogsFolderButton,
+            "data-testid": y.settingsPage.openLogsFolderButton,
             ...Y(e),
-            children: h(`settings:about.openLogsFolder`),
+            children: m(`settings:about.openLogsFolder`),
           }),
       }),
-      (0, B.jsx)(A, {
+      (0, B.jsx)(j, {
         id: `clear-caches`,
-        label: h(`settings:about.cachedData.title`),
-        description: z.status === `error` ? void 0 : h(`settings:about.cachedData.description`),
+        label: m(`settings:about.cachedData.title`),
+        description: z.status === `error` ? void 0 : m(`settings:about.cachedData.description`),
         descriptionNode:
           z.status === `error`
-            ? (0, B.jsx)(m, {
+            ? (0, B.jsx)(p, {
                 as: `span`,
                 variant: `ui-sm`,
                 color: `critical`,
                 role: `alert`,
-                children: h(`settings:about.cachedData.error`),
+                children: m(`settings:about.cachedData.error`),
               })
             : void 0,
         children: ({ labelId: e, descriptionId: t }) =>
           (0, B.jsxs)(`div`, {
-            className: N.cacheControl,
+            className: P.cacheControl,
             children: [
-              (0, B.jsx)(m, {
+              (0, B.jsx)(p, {
                 as: `span`,
                 variant: `ui-md`,
                 color: `secondary`,
-                className: N.cacheSize,
-                "data-testid": b.settingsPage.cacheSize,
+                className: P.cacheSize,
+                "data-testid": y.settingsPage.cacheSize,
                 children:
                   z.bytes === void 0
                     ? z.measuring
-                      ? h(`settings:about.cachedData.measuring`)
+                      ? m(`settings:about.cachedData.measuring`)
                       : null
                     : V(z.bytes),
               }),
-              (0, B.jsx)(g, {
+              (0, B.jsx)(h, {
                 variant: `secondary`,
                 size: `md`,
                 onClick: () => void z.clear(),
-                "data-testid": b.settingsPage.clearCachesButton,
+                "data-testid": y.settingsPage.clearCachesButton,
                 disabled: z.disabled,
                 loading: z.status === `clearing`,
                 "aria-describedby": [e, t].filter(Boolean).join(` `),
-                children: h(`settings:about.cachedData.action`),
+                children: m(`settings:about.cachedData.action`),
               }),
             ],
           }),
       }),
       (0, B.jsx)(pe, {}),
       W &&
-        (0, B.jsx)(A, {
+        (0, B.jsx)(j, {
           id: `feedback-history`,
-          label: h(`feedback:history.settingLabel`),
-          description: h(`settings:about.feedbackHistoryDescription`),
+          label: m(`feedback:history.settingLabel`),
+          description: m(`settings:about.feedbackHistoryDescription`),
           children: (e) =>
-            (0, B.jsx)(g, {
+            (0, B.jsx)(h, {
               variant: `secondary`,
               size: `md`,
-              onClick: d,
-              "data-testid": b.settingsPage.feedbackHistoryButton,
+              onClick: u,
+              "data-testid": y.settingsPage.feedbackHistoryButton,
               ...Y(e),
-              children: h(`common:actions.view`),
+              children: m(`common:actions.view`),
             }),
         }),
     ],
