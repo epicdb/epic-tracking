@@ -1,5 +1,5 @@
 import { c as e, i as t } from "./global.js";
-import { Pt as n } from "./notificationStore.js";
+import { Ft as n } from "./notificationStore.js";
 import { j as r } from "./ipc.js";
 import { n as i } from "./bindings.js";
 import { n as a, t as o } from "./unwrapResult.js";

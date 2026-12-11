@@ -1,21 +1,25 @@
 import { n as e } from "./rolldown-runtime.js";
-var t = e({ default: () => m }),
+var t = e({ default: () => h }),
   n = { epicGames: `에픽게임즈`, launcher: `에픽게임즈 런처` },
-  r = {
+  r = JSON.parse(
+    `{"accountBanned":"Clips isn't available for this account","accountBannedBody":"This Epic account can't save or watch clips right now. If you think this is a mistake, contact Player Support.","accountBannedSupport":"지원센터로 문의","addSticker":"스티커 추가","banner":{"connectedAccount":"연결된 계정","crossPlatform":"Your clips go wherever you play: clips you record on your phone or console show up here too.","hint":"Create a clip to dismiss this message","nintendo":"Nintendo","noLinks":"Clipping is now available in Fortnite. Clip on PC with this Epic account, or link your PlayStation, Xbox or Nintendo account to it to clip on console too.","pc":"PC","playStation":"PlayStation","title":"Clipping available","xbox":"Xbox"},"bringToFront":"레이어를 맨 앞으로 끌어옵니다.","clearFilters":"필터 지우기","composeCancel":"Cancel highlight reel","delete":"클립 삭제","deleteAccept":"삭제","deleteBody":"이 클립을 삭제할까요? 삭제하면 실행 취소할 수 없습니다.","deleteCancel":"취소","deleteFailed":"클립을 삭제할 수 없습니다. 다시 시도하세요.","deleteManyBody":"Are you sure you want to delete these clips? Deleting them can't be undone.","deleteManyFailed":"Couldn't delete the clips. Try again.","deleteManyTitle":"{count, plural, one {Delete # clip?} other {Delete # clips?}}","deleteManyWithReelsBody":"Are you sure you want to delete these clips? Highlight reels that use them are deleted with them. Deleting can't be undone.","deleteManyWithReelsTitle":"{count, plural, one {Delete # clip and highlight reels?} other {Delete # clips and highlight reels?}}","deleteSelected":"삭제","deleteTitle":"클립을 삭제할까요?","deleteWithReelsBody":"이 클립을 삭제할까요? 이를 사용하는 하이라이트 릴도 함께 삭제됩니다. 삭제하면 실행 취소할 수 없습니다.","deleteWithReelsCount":"{count, plural, one {This also deletes # highlight reel.} other {This also deletes # highlight reels.}}","deleteWithReelsTitle":"클립 및 하이라이트 릴을 삭제하시겠습니까?","displayMode":"클립 표시 모드 변경","edit":"편집","edited":"편집됨","editorCancel":"취소","editorDiscard":"삭제","editorDiscardBody":"이 클립의 편집 사항이 손실됩니다.","editorDiscardTitle":"변경사항을 버리시겠습니까?","editorKeep":"계속 편집","editorSave":"저장","editorSaveFailed":"편집을 저장할 수 없습니다. 다시 시도하세요.","empty":"클립 없음","emptyCombined":"빈 필터","emptyCombinedDescription":"이 필터에는 클립이 없습니다.","emptyDescription":"게임에서 클립을 생성하면 여기에 표시됩니다.","emptyFavorites":"즐겨찾기 없음","emptyFavoritesDescription":"클립에 표시된 하트를 선택하면 즐겨찾기에 추가됩니다.","emptyFortnite":"포트나이트 클립 없음","emptyFortniteDescription":"포트나이트에서 클립을 제작하여 이 필터에 추가하세요","emptyReels":"하이라이트 릴 없음","emptyReelsDescription":"하이라이트 릴 생성을 선택하여 클립으로 하이라이트 릴을 만드세요.","emptyRocketLeague":"Rocket League 클립 없음","emptyRocketLeagueDescription":"Rocket League에서 클립을 생성해 이 필터에 추가하세요","emptyUnseen":"최신","emptyUnseenDescription":"라이브러리의 모든 클립을 시청하셨습니다. 게임에서 더 많은 클립을 생성해 보세요!","eventElimination":"처치","eventGoal":"목표","eventVictoryRoyale":"빅토리 로얄","expiresIn":"{count, plural, one {Expires in # day} other {Expires in # days}}","expiry":{"body":"{count, plural, one {Attention! Your unwatched clips will expire after # day. Watch your clips to ensure they're saved!} other {Attention! Your unwatched clips will expire after # days. Watch your clips to ensure they're saved!}}","ok":"확인","title":"만료 예정 클립"},"export":"내보내기","exportCancel":"Cancel export","exportFailed":"이 클립을 익스포트할 수 없습니다.","exported":"익스포트됨","favoriteAria":"{{game}} 클립을 즐겨찾기에 추가","favoriteFailed":"즐겨찾기를 업데이트할 수 없습니다. 다시 시도하세요.","filterClear":"지우기","filterClose":"필터 닫기","filterFavorites":"즐겨찾기","filterGame":"게임","filterPanel":"클립 필터","filterReels":"하이라이트 릴","filterShow":"표시","filterUnseen":"Unseen","filters":"필터","forbidden":"이 계정은 클립을 볼 수 없습니다","gameFortnite":"포트나이트","gameRocketLeague":"Rocket League","island":{"label":"클립 속 섬을 여기에서 플레이하세요:"},"listFailed":"클립을 불러오지 못했습니다","loadMoreFailed":"더 이상 클립을 불러올 수 없습니다","loadingMore":"클립을 더 불러오는 중입니다","more":"더 많은 클립 액션","mute":"음소거","newCount":"{count, plural, one {# new clip} other {# new clips}}","newCountMany":"9개 이상의 새로운 클립","newTag":"신규","next":"다음 클립","pause":"일시 중지","play":"플레이","playFailed":"이 클립은 재생할 수 없습니다.","previous":"이전 클립","processingBanner":{"description":"클립을 수신하는 데 몇 분 정도 걸릴 수 있습니다","title":"{count, plural, one {# clip processing…} other {# clips processing…}}"},"progressCompose":"Creating highlight reel","progressExport":"Exporting clip","progressMore":"+{{more}}","recordHint":"On PC, hold Esc in game to save a clip. You can change the key in the game's settings, under Controls.","reel":"하이라이트 릴","reelBuild":"Create highlight reel","reelCreate":"Create highlight reel","reelCreateAction":"만들기","reelCreateFailed":"Couldn't create the highlight reel.","reelFailed":"Couldn't create this highlight reel.","reelHint":"Pick {{min}} to {{max}} clips","reelMoveDown":"아래로 이동","reelMoveUp":"위로 이동","reelOrder":"Highlight reel order","reelPickedClip":"{{clip}}, number {{position}} in the reel","reelPreviewClip":"Play clip {{index}} of {{count}}","reelPreviewEmpty":"Pick clips to preview your highlight reel","reelRemove":"제거","reelSummary":"{{picked}} of {{max}} clips · {{duration}}","refresh":"새로 고침","refreshFailed":"클립을 새로 고침하지 못했습니다","removeSticker":"스티커 제거","replay":"다시 보기","retry":"다시 시도","seek":"탐색","select":"선택","selectCancel":"취소","selectedCount":"{count, plural, one {# selected} other {# selected}}","showInFolder":"폴더 보기","staff":{"heading":"클립","linkLabel":"Postparty link","linkState":{"linked":"연결됨","notLinked":"Not linked","unknown":"알 수 없음"},"linkStatus":"{{state}} · {{accountId}}","mockActionsDescription":"Favorite, mark as viewed, delete, save edit and create highlight reel fail for every clip, mock clips included.","mockActionsLabel":"모의 클립 액션 실패","mockBanDescription":"Shows the ban notice in place of the library, as if the account link answered banned. Nothing is signed out.","mockBanLabel":"Mock account ban","mockClipsDescription":"Adds mock tiles made from your newest loaded clip that can play: a basic one, one per upload status, one whose media won't load, unseen, seen and favorite, edited, each event, three near expiry and three highlight reels (not composed, composed, compose fails). You can favorite and delete the mock tiles; that changes only the mocks. They can't be put in a highlight reel. With no such clip loaded, it adds nothing.","mockClipsLabel":"모의 클립","mockConsolesDescription":"The clipping available banner lists an Xbox, a PlayStation and a Nintendo account. The banner shows only with no clips.","mockConsolesLabel":"Mock linked consoles","mockExpiryReminderDescription":"이후 클립에 방문할 때부터, 클립이 열리고 3초 후에 한 번만 만료되는 클립 알림을 마치 한 번도 표시되지 않았던 것처럼 매번 표시합니다. 표시된 대로 절대 저장되지 않습니다.","mockExpiryReminderLabel":"만료 예정 클립 알림 테스트","mockLatencyDescription":"갤러리 요청 전에 대기하는 시간입니다. 다음 요청부터 적용됩니다. 목록에서 확인하려면 새로 고침하세요.","mockLatencyLabel":"모의 느린 네트워크","mockListFailureDescription":"클립 목록의 첫 번째 페이지를 불러오는 데 실패했습니다. 새로 고침하여 확인하세요.","mockListFailureLabel":"목록 불러오기 실패 테스트","mockListLoadingDescription":"이 옵션이 활성화되어 있는 동안 클립 목록을 불러오기 스켈레톤 상태로 유지합니다.","mockListLoadingLabel":"모의 불러오기 목록","mockNextPageDescription":"첫 번째 페이지 이후의 모든 페이지는 실패하므로 스크롤을 내리면 재시도가 표시됩니다. 둘 이상의 클립 페이지가 필요합니다.","mockNextPageLabel":"다음 페이지 불러오기 실패 테스트","mockOfflineDescription":"마치 네트워크가 다운된 것처럼 모든 갤러리 요청이 실패합니다. 불러온 클립은 유지됩니다. 새로 고침하여 실패를 확인하세요.","mockOfflineLabel":"모의 오프라인","mockOption":{"custom":"사용자 지정","download":"다운로드","empty":"공백","failed":"실패","forbidden":"접근 금지(403)","off":"사용 안 함","render":"Render","unavailable":"이용 불가","unsupported":"미지원","write":"쓰기"},"mockPlayFailureDescription":"뷰어에서 모든 클립을 재생하는 데 실패했습니다.","mockPlayFailureLabel":"모의 재생 실패","mockSeconds":"{{count}}초","mockStickersDescription":"에디터의 스티커 목록이 비어 있거나 로드하지 못했습니다. 사용자 지정은 이 클립용 아래에 클립 자체의 처음 세 스티커를 보여줍니다.","mockStickersLabel":"모의 스티커","mockTile":{"basic":"기본 클립","broken":"미디어를 불러올 수 없습니다","caption":"모의: {{what}}","edited":"편집됨","elimination":"처치","expiryToday":"오늘 만료","expiryUrgent":"내일 만료","expiryWarning":"4일 후에 만료","favorite":"조회 및 즐겨찾기 추가","goal":"목표","reelFails":"Highlight reel, compose fails","reelNew":"Highlight reel, not composed","reelReady":"Highlight reel, composed","statusBlocked":"차단됨","statusPendingModeration":"검토 대기 중","statusProcessing":"처리 중","statusQueued":"대기열에 추가됨","statusUnknown":"알 수 없는 상태","unseen":"Unseen","victory":"빅토리 로얄"},"mockVideoDescription":"Saving a clip to this computer and composing a highlight reel fail for this reason.","mockVideoLabel":"모의 익스포트 실패","unlinkBody":"Your clips are kept. The launcher won't link this account again until you sign in again or restart it.","unlinkButton":"연결 해제","unlinkCancel":"취소","unlinkConfirm":"연결 해제","unlinkDescription":"Unlinks this account from Postparty. Clips are kept.","unlinkFailed":"The account couldn't be unlinked. Try again.","unlinkLabel":"Postparty connection","unlinkRateLimited":"Postparty allows one unlink a minute. Try again in a minute.","unlinkTitle":"Unlink Postparty?"},"stickersAll":"스티커","stickersCustom":"이 클립의 경우","stickersEmpty":"사용 가능한 스티커 없음","stickersFailed":"문제가 발생했습니다. 스티커를 로드할 수 없습니다.","title":"클립","trimEndLabel":"Trim End","trimRange":"{{start}} – {{end}} · {{length}}초","trimStartLabel":"Trim Start","unavailable":"클립을 불러오지 못했습니다.","unavailableRefused":"이 계정에서는 클립을 이용할 수 없습니다.","unfavoriteAria":"즐겨찾기에서 {{game}} 클립 제거","unmute":"음소거 해제","uploadStatus":{"blocked":"차단됨","pendingModeration":"검토 대기 중","processing":"처리 중","queued":"대기열에 추가됨","unknown":"알 수 없는 상태"}}`,
+  ),
+  i = {
     copyDetails: `오류 세부 정보 복사`,
     reload: `다시 불러오기`,
     reloadPrompt: `예기치 못한 오류가 발생했습니다. 다시 불러와 주세요.`,
     title: `문제가 발생했습니다`,
     unexpected: `예기치 못한 오류가 발생했습니다`,
   },
-  i = { createFailed: `팹을 열지 못했습니다. 잠시 후 다시 시도하세요.` },
-  a = {
+  a = { createFailed: `팹을 열지 못했습니다. 잠시 후 다시 시도하세요.` },
+  o = {
     restoredNotice: `런처를 제거할 때 남겨두었던 게임과 앱이 다시 라이브러리에 추가되었습니다.`,
   },
-  o = `불러오는 중...`,
-  s = {
+  s = `불러오는 중...`,
+  c = {
     autoAddedNotice: `{{label}}이(가) 상단 바에 추가되었습니다`,
     autoAddedNoticeAction: `커스터마이징`,
+    clips: `클립`,
     communities: `커뮤니티`,
     develop: `개발`,
     developerNews: `개발자 뉴스`,
@@ -35,7 +39,7 @@ var t = e({ default: () => m }),
     trimmedRemovedNotice: `일부 상단 바 항목이 제한을 초과하여 상단 바 저장 시 제거되었습니다.`,
     unrealEngine: `언리얼 엔진`,
   },
-  c = {
+  l = {
     itemAria: `{{title}}`,
     launchAria: `{{title}} 실행`,
     notInstalled: `설치되지 않음`,
@@ -45,7 +49,7 @@ var t = e({ default: () => m }),
     running: `실행 중`,
     title: `빠른 실행`,
   },
-  l = {
+  u = {
     emptyBody: `실행한 게임 및 앱이 여기에 표시됩니다.`,
     emptyTitle: `최근 실행 항목 없음`,
     itemAria: `{{title}}`,
@@ -60,13 +64,14 @@ var t = e({ default: () => m }),
     title: `최근`,
     triggerAria: `최근 플레이한 게임`,
   },
-  u = {
+  d = {
     account: `내 계정`,
     accountBalance: `계정 잔액`,
     changeAccount: `계정 전환`,
     coupons: `상품권`,
     epicRewards: `에픽 리워드`,
     exit: `종료`,
+    fabRefundPolicy: `팹 환불 정책`,
     gifts: `선물`,
     menuAria: `계정 메뉴`,
     privacyPolicy: `개인정보처리방침`,
@@ -83,8 +88,8 @@ var t = e({ default: () => m }),
     termsPolicies: `이용약관 및 정책`,
     triggerAria: `계정 메뉴 열기`,
   },
-  d = { createFailed: `상점을 열지 못했습니다. 잠시 후 다시 시도하세요.` },
-  f = {
+  f = { createFailed: `상점을 열지 못했습니다. 잠시 후 다시 시도하세요.` },
+  p = {
     applyingHint: `이 과정은 다소 시간이 걸릴 수 있습니다`,
     applyingTitle: `업데이트 설치 중`,
     applyingVersionLine: `버전 {{version}}`,
@@ -120,24 +125,25 @@ var t = e({ default: () => m }),
     retryDownloadTooltip: `업데이트 다운로드에 실패했습니다. 다시 시도하세요.`,
     versionLine: `현재 버전: {{current}} -- 최신 버전: {{latest}}`,
   },
-  p = { close: `창 닫기`, maximize: `창 최대화`, minimize: `창 최소화`, restore: `창 복원` },
-  m = {
+  m = { close: `창 닫기`, maximize: `창 최대화`, minimize: `창 최소화`, restore: `창 복원` },
+  h = {
     brand: n,
-    errorBoundary: r,
-    fabWebview: i,
-    keptContent: a,
-    loading: o,
-    navigation: s,
-    quickLaunch: c,
-    recent: l,
-    shellMenu: u,
-    storeWebview: d,
-    update: f,
-    window: p,
+    clips: r,
+    errorBoundary: i,
+    fabWebview: a,
+    keptContent: o,
+    loading: s,
+    navigation: c,
+    quickLaunch: l,
+    recent: u,
+    shellMenu: d,
+    storeWebview: f,
+    update: p,
+    window: m,
     windowMenu: { close: `닫기`, maximize: `최대화`, minimize: `최소화`, restore: `복원` },
   },
-  h = e({ default: () => g }),
-  g = {
+  g = e({ default: () => _ }),
+  _ = {
     account: {
       fallback: `계정`,
       settings: `설정`,
@@ -181,8 +187,8 @@ var t = e({ default: () => m }),
       waitingTitle: `브라우저에서 계속`,
     },
   },
-  _ = e({ default: () => v }),
-  v = {
+  v = e({ default: () => y }),
+  y = {
     actions: {
       back: `뒤로`,
       cancel: `취소`,
@@ -239,8 +245,8 @@ var t = e({ default: () => m }),
       storeStart: `스토어 콘텐츠`,
     },
   },
-  y = e({ default: () => b }),
-  b = {
+  b = e({ default: () => x }),
+  x = {
     actions: {
       cancel: `취소`,
       clearHistoryForever: `기록 삭제`,
@@ -396,8 +402,8 @@ var t = e({ default: () => m }),
       resume: `재개`,
     },
   },
-  x = e({ default: () => S }),
-  S = {
+  S = e({ default: () => C }),
+  C = {
     byCode: {
       ADDON_NOT_READY: `이 게임의 일부가 아직 설치되지 않았거나 최신 버전이 아닙니다. 게임 또는 관련 애드온을 업데이트하거나 다운로드를 재개하세요. 혹은 {{label}}에서 애드온을 비활성화한 후 다시 시도해 보세요.`,
       ALREADY_INSTALLING: `이미 설치 중이거나 설치가 끝난 항목입니다.`,
@@ -405,14 +411,14 @@ var t = e({ default: () => m }),
       AUTH_ERROR: `로그인하지 못했습니다. 다시 로그인해 주세요.`,
       CACHE_CORRUPTED: `로컬 데이터가 손상되어 초기화되었습니다.`,
       COMPONENT_LIST_UNAVAILABLE: `이 게임의 설치 옵션을 읽지 못했습니다. 연결을 확인한 다음 다시 시도하세요.`,
-      DATA_DRIVE_FULL: `The drive with the launcher's data is full. Free up space there, then try again.`,
+      DATA_DRIVE_FULL: `런처 데이터가 있는 드라이브가 가득 찼습니다. 공간을 확보한 후 다시 시도하세요.`,
       DOWNLOAD_ERROR: `다운로드를 완료하지 못했습니다.`,
       DOWNLOAD_NOT_PERMITTED: `이 계정으로는 현재 이 타이틀을 다운로드할 수 없습니다.`,
       ENGINE_EDITOR_RUNNING: `언리얼 에디터에서 이 파일들을 사용 중입니다. 종료하고 다시 시도하세요.`,
       EOS_ERROR: `에픽 온라인 서비스 기능이 응답하지 않습니다. 일부 소셜 및 게임 내 기능을 이용할 수 없습니다.`,
       EULA_DECLINED: `계속하려면 라이선스 계약에 동의해야 합니다.`,
-      EULA_UNVERIFIED: `This game's license agreement couldn't be checked. Connect to the internet, then try again.`,
-      FAB_ANOTHER_BUILD_OFFLINE: `You're currently offline. Your downloaded copy of this item isn't compatible with this engine version. Please reconnect to the Internet to continue.`,
+      EULA_UNVERIFIED: `이 게임의 라이선스 계약을 확인할 수 없습니다. 인터넷에 연결한 후 다시 시도해 주세요.`,
+      FAB_ANOTHER_BUILD_OFFLINE: `현재 오프라인 상태입니다. 다운로드한 이 아이템은 현재 사용 중인 엔진 버전과 호환되지 않습니다. 계속하려면 인터넷에 다시 연결해 주세요.`,
       FAB_ERROR: `팹이 요청을 완료하지 못했습니다. 잠시 후 다시 시도하세요.`,
       FEEDBACK_CONTENT_REJECTED: `죄송합니다. 부적절한 언어, 이미지 또는 개인 정보가 포함되어 있어 이 피드백을 제출할 수 없습니다. 피드백을 다시 작성하거나 스크린샷을 제거해 주세요.`,
       FEEDBACK_REJECTED: `피드백 서비스에서 이 보고서를 거부했습니다. 로그인 문제가 아니므로, 다시 로그인해도 해결되지 않습니다. 문제가 계속 발생하면 다른 네트워크를 사용해 보세요.`,
@@ -444,6 +450,7 @@ var t = e({ default: () => m }),
       LOOPBACK_BIND_NOT_PERMITTED: `로그인에는 로컬 포트가 필요하지만, 이 컴퓨터의 보안 소프트웨어가 이를 차단하고 있습니다. 방화벽 설정을 확인하고 다시 시도해 주세요.`,
       LOOPBACK_PORT_UNAVAILABLE: `컴퓨터에 로그인을 완료하는 데 필요한 로컬 포트가 남아 있지 않았습니다. 잠시 후 다시 시도하거나, 문제가 계속되면 컴퓨터를 다시 시작하세요.`,
       NETWORK_ERROR: `네트워크 오류입니다. 연결 상태를 확인한 다음 다시 시도해 보세요`,
+      NOT_ENTITLED: `This isn't in your account yet. Try again to accept its license and add it.`,
       NOT_FOUND: `요청한 아이템을 찾지 못했습니다.`,
       PARENT_DIRECTORY_MISMATCH: `이 애드온은 해당 게임의 폴더에만 설치할 수 있습니다. 해당 게임에서 설치하세요.`,
       PARENT_INSTALL_STARTING: `이 런처로 실행하려는 게임이 아직 설치 시작 중입니다. 잠시 후 다시 시도하세요.`,
@@ -485,8 +492,8 @@ var t = e({ default: () => m }),
     },
     unknown: `문제가 발생했습니다. 다시 시도해 주세요.`,
   },
-  C = e({ default: () => w }),
-  w = {
+  w = e({ default: () => T }),
+  T = {
     accept: `수락`,
     accepting: `수락 중…`,
     dismiss: `거절`,
@@ -495,8 +502,8 @@ var t = e({ default: () => m }),
     readAndAgree: `최종 사용자 라이선스 계약서(EULA)를 읽었고 동의합니다.`,
     title: `최종 사용자 라이선스 계약`,
   },
-  T = e({ default: () => E }),
-  E = {
+  E = e({ default: () => D }),
+  D = {
     badge: { aria: `{{store}}에서 관리합니다. 업데이트는 에픽게임즈에서 관리하지 않습니다.` },
     filters: { source: `출처` },
     launch: {
@@ -525,8 +532,8 @@ var t = e({ default: () => m }),
       tooltip: `이 게임은 {{store}}에서 설치하고 관리합니다. 설치, 업데이트, 복구는 {{store}}을(를) 열어 진행해 주세요.`,
     },
   },
-  D = e({ default: () => ee }),
-  ee = {
+  ee = e({ default: () => O }),
+  O = {
     addToProject: {
       cancel: `취소`,
       createProject: { create: `프로젝트 생성`, creating: `생성 중...`, title: `프로젝트 생성` },
@@ -602,8 +609,8 @@ var t = e({ default: () => m }),
     },
     reveal: { onDisk: `디스크에서 보기` },
   },
-  O = e({ default: () => k }),
-  k = {
+  k = e({ default: () => A }),
+  A = {
     cancel: `취소`,
     consent: `The information you include is sent to Epic`,
     description: {
@@ -647,8 +654,8 @@ var t = e({ default: () => m }),
     },
     uploadLogs: { label: `로그 업로드` },
   },
-  A = e({ default: () => j }),
-  j = {
+  j = e({ default: () => M }),
+  M = {
     removeV1: {
       blocked: {
         downloadInProgress: `구 에픽게임즈 런처에서 다운로드 또는 복구 작업이 여전히 중단됩니다. 잠시 기다린 후 다시 {{label}} 선택을 하세요.`,
@@ -758,8 +765,8 @@ var t = e({ default: () => m }),
       title: `에픽게임즈 런처가 새롭게 발전했습니다`,
     },
   },
-  M = e({ default: () => N }),
-  N = {
+  N = e({ default: () => P }),
+  P = {
     actions: {
       addToCollection: `컬렉션에 추가`,
       addToFavorites: `즐겨찾기에 추가`,
@@ -1247,8 +1254,8 @@ var t = e({ default: () => m }),
       title: `{{title}}을(를) 제거하시겠습니까?`,
     },
   },
-  P = e({ default: () => F }),
-  F = {
+  F = e({ default: () => I }),
+  I = {
     bottomBar: {
       found_one: `게임 {{count}}개 발견`,
       found_other: `게임 {{count}}개 발견`,
@@ -1285,8 +1292,8 @@ var t = e({ default: () => m }),
       imported_zero: `가져온 항목 없음`,
     },
   },
-  I = e({ default: () => L }),
-  L = {
+  L = e({ default: () => R }),
+  R = {
     error: {
       cancelled: `설치가 취소되었습니다`,
       close: `닫기`,
@@ -1361,8 +1368,8 @@ var t = e({ default: () => m }),
       title: `{{appName}}을(를) 제거하시겠습니까?`,
     },
   },
-  R = e({ default: () => z }),
-  z = {
+  z = e({ default: () => B }),
+  B = {
     card: { untitledSubscription: `구독` },
     collectionDetail: {
       backAria: `컬렉션으로 돌아가기`,
@@ -1661,7 +1668,6 @@ var t = e({ default: () => m }),
     segments: {
       allContent: `모든 콘텐츠`,
       apps: `앱 및 에디터`,
-      backends: `FN 백엔드`,
       favorites: `즐겨찾기`,
       games: `게임`,
     },
@@ -1697,7 +1703,6 @@ var t = e({ default: () => m }),
       apps: `앱 및 에디터`,
       appsAndEditors: `앱 및 에디터`,
       aria: `라이브러리 탭`,
-      backends: `FN 백엔드`,
       collections: `컬렉션`,
       favorites: `즐겨찾기`,
       filteredCount: `{{filtered}}/{{total}}개가 필터와 일치합니다`,
@@ -1721,20 +1726,14 @@ var t = e({ default: () => m }),
       viewModeMenuAria: `뷰 모드 선택`,
     },
     unified: {
-      category: {
-        all: `전체`,
-        apps: `앱 및 에디터`,
-        backends: `FN 백엔드`,
-        favorites: `즐겨찾기`,
-        games: `게임`,
-      },
+      category: { all: `전체`, apps: `앱 및 에디터`, favorites: `즐겨찾기`, games: `게임` },
       categoryGroupAria: `카테고리로 필터링`,
       clearAll: `모두 지우기`,
       installedChip: `설치된 항목만`,
     },
   },
-  B = e({ default: () => V }),
-  V = {
+  V = e({ default: () => H }),
+  H = {
     infoPlist: {
       NSBluetoothAlwaysUsageDescription: `에픽게임즈 런처가 결제 서비스를 지원하기 위해 블루투스 접근 권한을 요청합니다.`,
       NSInputMonitoringUsageDescription: `에픽게임즈 런처는 눌러 말하기 기능을 켤 때만 키보드 입력 모니터링을 사용합니다. 백그라운드에서는 전혀 사용되지 않습니다.`,
@@ -1742,8 +1741,8 @@ var t = e({ default: () => m }),
       NSSpeechRecognitionUsageDescription: `에픽게임즈 런처는 음성 텍스트 변환 기능을 사용할 때만 음성 인식을 통해 말하는 내용을 채팅 텍스트로 변환합니다. 백그라운드에서는 전혀 사용되지 않습니다.`,
     },
   },
-  H = e({ default: () => U }),
-  U = {
+  U = e({ default: () => W }),
+  W = {
     actions: {
       getClient: `{{client}} 받기`,
       linkAccount: `계정을 연결하세요`,
@@ -1801,8 +1800,8 @@ var t = e({ default: () => m }),
       runsThrough: `{{client}}에서 실행됩니다.`,
     },
   },
-  W = e({ default: () => G }),
-  G = {
+  G = e({ default: () => K }),
+  K = {
     about: {
       attributions: {
         description: `런처에 포함된 오픈소스 소프트웨어`,
@@ -2261,8 +2260,8 @@ var t = e({ default: () => m }),
     },
     title: `설정`,
   },
-  K = e({ default: () => q }),
-  q = {
+  q = e({ default: () => J }),
+  J = {
     gameInvites: {
       accept: `수락`,
       decline: `거절`,
@@ -2283,8 +2282,8 @@ var t = e({ default: () => m }),
       loading: `소셜 패널 로딩 중`,
     },
   },
-  J = e({ default: () => Y }),
-  Y = {
+  Y = e({ default: () => X }),
+  X = {
     app: { menu: { go: `이동`, settings: `설정…` } },
     product: { name: `에픽게임즈 런처` },
     social: {
@@ -2365,8 +2364,8 @@ var t = e({ default: () => m }),
 Windows에서 설치 또는 업데이트 중인 경우, 잠시 기다린 후 다시 시도를 선택해 주세요. 그렇지 않다면, https://developer.microsoft.com/microsoft-edge/webview2/에서 설치한 뒤 다시 시도를 선택하세요.`,
     },
   },
-  X = e({ default: () => Z }),
-  Z = {
+  Z = e({ default: () => Q }),
+  Q = {
     article: {
       desc: {
         fullReleaseNotes: `{{release}}의 새로운 기능 중 일부일 뿐입니다. 전체 목록을 보려면 출시 노트를 확인하세요.`,
@@ -2552,8 +2551,8 @@ Windows에서 설치 또는 업데이트 중인 경우, 잠시 기다린 후 다
     },
     whatsNew: { playAria: `{{release}} 동영상 재생`, tag: { news: `뉴스`, release: `릴리즈` } },
   },
-  Q = e({ default: () => $ }),
-  $ = {
+  $ = e({ default: () => te }),
+  te = {
     autoUpdate: {
       description: `이 버전에 대한 업데이트가 준비되면 자동으로 다운로드`,
       saveFailed: `자동 업데이트 설정을 저장하지 못했습니다. 다시 시도하세요.`,
@@ -3105,8 +3104,8 @@ Windows에서 설치 또는 업데이트 중인 경우, 잠시 기다린 후 다
     },
     type: { engine: `엔진`, service: `서비스`, tool: `크리에이터 툴`, uefn: `UEFN` },
   },
-  te = e({ default: () => ne }),
-  ne = {
+  ne = e({ default: () => re }),
+  re = {
     category: { fix: `버그 수정`, update: `업데이트` },
     close: `닫기`,
     doNotShowAgain: `다시 보지 않기`,
@@ -3119,26 +3118,26 @@ Windows에서 설치 또는 업데이트 중인 경우, 잠시 기다린 후 다
   };
 export {
   t as S,
-  C as _,
-  K as a,
-  _ as b,
-  B as c,
-  P as d,
-  M as f,
-  T as g,
-  D as h,
-  J as i,
-  R as l,
-  O as m,
-  Q as n,
-  W as o,
-  A as p,
-  X as r,
-  H as s,
-  te as t,
-  I as u,
-  x as v,
-  h as x,
-  y,
+  w as _,
+  q as a,
+  v as b,
+  V as c,
+  F as d,
+  N as f,
+  E as g,
+  ee as h,
+  Y as i,
+  z as l,
+  k as m,
+  $ as n,
+  G as o,
+  j as p,
+  Z as r,
+  U as s,
+  ne as t,
+  L as u,
+  S as v,
+  g as x,
+  b as y,
 };
 //# sourceMappingURL=locale-ko.js.map

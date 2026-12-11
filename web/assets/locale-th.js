@@ -1,19 +1,23 @@
 import { n as e } from "./rolldown-runtime.js";
-var t = e({ default: () => m }),
+var t = e({ default: () => h }),
   n = { epicGames: `EPIC GAMES`, launcher: `Epic Games Launcher` },
-  r = {
+  r = JSON.parse(
+    `{"accountBanned":"Clips isn't available for this account","accountBannedBody":"This Epic account can't save or watch clips right now. If you think this is a mistake, contact Player Support.","accountBannedSupport":"ติดต่อศูนย์บริการผู้เล่น","addSticker":"เพิ่มสติกเกอร์","banner":{"connectedAccount":"บัญชีที่เชื่อมโยง","crossPlatform":"Your clips go wherever you play: clips you record on your phone or console show up here too.","hint":"Create a clip to dismiss this message","nintendo":"Nintendo","noLinks":"Clipping is now available in Fortnite. Clip on PC with this Epic account, or link your PlayStation, Xbox or Nintendo account to it to clip on console too.","pc":"PC","playStation":"PlayStation","title":"Clipping available","xbox":"Xbox"},"bringToFront":"นำไปไว้ข้างหน้า","clearFilters":"ล้างตัวกรอง","composeCancel":"Cancel highlight reel","delete":"ลบคลิป","deleteAccept":"ลบ","deleteBody":"คุณแน่ใจไหมว่าต้องการลบวิดีโอคลิปนี้? หากลบแล้วจะไม่สามารถกู้คืนได้","deleteCancel":"ยกเลิก","deleteFailed":"ไม่สามารถลบคลิปได้ ลองอีกครั้ง","deleteManyBody":"Are you sure you want to delete these clips? Deleting them can't be undone.","deleteManyFailed":"Couldn't delete the clips. Try again.","deleteManyTitle":"{count, plural, one {Delete # clip?} other {Delete # clips?}}","deleteManyWithReelsBody":"Are you sure you want to delete these clips? Highlight reels that use them are deleted with them. Deleting can't be undone.","deleteManyWithReelsTitle":"{count, plural, one {Delete # clip and highlight reels?} other {Delete # clips and highlight reels?}}","deleteSelected":"ลบ","deleteTitle":"ลบคลิปหรือไม่?","deleteWithReelsBody":"คุณแน่ใจหรือไม่ว่าต้องการลบคลิปนี้? ไฮไลต์รีลที่ใช้รายการนี้จะถูกลบไปด้วย เมื่อลบแล้วจะไม่สามารถย้อนคืนได้","deleteWithReelsCount":"{count, plural, one {This also deletes # highlight reel.} other {This also deletes # highlight reels.}}","deleteWithReelsTitle":"ต้องการลบคลิปและไฮไลต์รีลหรือไม่?","displayMode":"เปลี่ยนโหมดการแสดงผลคลิป","edit":"แก้ไข","edited":"แก้ไขแล้ว","editorCancel":"ยกเลิก","editorDiscard":"ละทิ้ง","editorDiscardBody":"สิ่งที่คุณแก้ไขในคลิปนี้จะหายไป","editorDiscardTitle":"ยกเลิกการเปลี่ยนแปลงหรือไม่","editorKeep":"แก้ไขต่อไป","editorSave":"บันทึก","editorSaveFailed":"ไม่สามารถบันทึกการแก้ไขของคุณได้ ลองอีกครั้ง","empty":"ไม่มีคลิป","emptyCombined":"ไม่มีตัวกรอง","emptyCombinedDescription":"ไม่มีคลิปในฟิลเตอร์นี้","emptyDescription":"สร้างคลิปในเกม แล้วคลิปจะปรากฏที่นี่","emptyFavorites":"ไม่มีรายการโปรด","emptyFavoritesDescription":"เลือกไอคอนรูปหัวใจบนคลิปเพื่อเพิ่มไปยังรายการโปรดของคุณ","emptyFortnite":"ไม่มีคลิป Fortnite","emptyFortniteDescription":"สร้างคลิปใน Fortnite เพื่อเพิ่มไปยังตัวกรองนี้","emptyReels":"ไม่มีไฮไลต์รีล","emptyReelsDescription":"เลือกสร้างไฮไลต์รีล เพื่อรวบรวมคลิปของคุณมาสร้างเป็นวิดีโอ","emptyRocketLeague":"ไม่มีคลิป Rocket League","emptyRocketLeagueDescription":"สร้างคลิปใน Rocket League เพื่อเพิ่มลงในตัวกรองนี้","emptyUnseen":"อัปเดตล่าสุดแล้ว","emptyUnseenDescription":"คุณรับชมคลิปทั้งหมดในไลบารี่ของคุณแล้ว สร้างคลิปเพิ่มในเกมเลย!","eventElimination":"การกำจัด","eventGoal":"เป้าหมาย","eventVictoryRoyale":"วิกตอรี่รอยัล","expiresIn":"{count, plural, one {Expires in # day} other {Expires in # days}}","expiry":{"body":"{count, plural, one {Attention! Your unwatched clips will expire after # day. Watch your clips to ensure they're saved!} other {Attention! Your unwatched clips will expire after # days. Watch your clips to ensure they're saved!}}","ok":"ตกลง","title":"คลิปที่กำลังจะหมดอายุ"},"export":"ส่งออก","exportCancel":"Cancel export","exportFailed":"ไม่สามารถส่งออกคลิปนี้ได้","exported":"ส่งออกแล้ว","favoriteAria":"เพิ่มคลิป {{game}} ไปยังรายการโปรด","favoriteFailed":"ไม่สามารถอัปเดตรายการโปรดได้ ลองอีกครั้ง","filterClear":"ล้าง","filterClose":"ปิดตัวกรอง","filterFavorites":"รายการโปรด","filterGame":"เกม","filterPanel":"ตัวกรองคลิป","filterReels":"ไฮไลต์รีล","filterShow":"แสดง","filterUnseen":"ยังไม่ได้ดู","filters":"ตัวกรอง","forbidden":"บัญชีนี้ไม่สามารถดูคลิปได้","gameFortnite":"Fortnite","gameRocketLeague":"Rocket League","island":{"label":"เล่นเกาะในคลิปนี้เลย:"},"listFailed":"ไม่สามารถโหลดคลิปของคุณได้","loadMoreFailed":"ไม่สามารถโหลดคลิปเพิ่มเติมได้","loadingMore":"กำลังโหลดคลิปเพิ่มเติม","more":"การดำเนินการเพิ่มเติมเกี่ยวกับคลิป","mute":"ปิดเสียง","newCount":"{count, plural, one {# new clip} other {# new clips}}","newCountMany":"มีคลิปใหม่มากกว่า 9 คลิป","newTag":"ใหม่","next":"คลิปถัดไป","pause":"หยุดชั่วคราว","play":"เล่น","playFailed":"ไม่สามารถเล่นคลิปนี้ได้","previous":"คลิปก่อนหน้า","processingBanner":{"description":"อาจใช้เวลาหลายนาทีในการรับคลิป","title":"{count, plural, one {# clip processing…} other {# clips processing…}}"},"progressCompose":"Creating highlight reel","progressExport":"Exporting clip","progressMore":"+{{more}}","recordHint":"On PC, hold Esc in game to save a clip. You can change the key in the game's settings, under Controls.","reel":"วิดีโอไฮไลต์","reelBuild":"Create highlight reel","reelCreate":"Create highlight reel","reelCreateAction":"สร้าง","reelCreateFailed":"Couldn't create the highlight reel.","reelFailed":"Couldn't create this highlight reel.","reelHint":"Pick {{min}} to {{max}} clips","reelMoveDown":"ย้ายลง","reelMoveUp":"ย้ายขึ้น","reelOrder":"Highlight reel order","reelPickedClip":"{{clip}}, number {{position}} in the reel","reelPreviewClip":"Play clip {{index}} of {{count}}","reelPreviewEmpty":"Pick clips to preview your highlight reel","reelRemove":"ลบออก","reelSummary":"{{picked}} of {{max}} clips · {{duration}}","refresh":"รีเฟรช","refreshFailed":"ไม่สามารถรีเฟรชคลิปของคุณได้","removeSticker":"ลบสติกเกอร์","replay":"เล่นซ้ำ","retry":"ลองอีกครั้ง","seek":"ค้นหา","select":"เลือก","selectCancel":"ยกเลิก","selectedCount":"{count, plural, one {# selected} other {# selected}}","showInFolder":"แสดงในโฟลเดอร์","staff":{"heading":"คลิป","linkLabel":"Postparty link","linkState":{"linked":"ลิงก์แล้ว","notLinked":"Not linked","unknown":"ไม่ทราบ"},"linkStatus":"{{state}} · {{accountId}}","mockActionsDescription":"Favorite, mark as viewed, delete, save edit and create highlight reel fail for every clip, mock clips included.","mockActionsLabel":"จำลองข้อผิดพลาดของการตัดคลิป","mockBanDescription":"Shows the ban notice in place of the library, as if the account link answered banned. Nothing is signed out.","mockBanLabel":"Mock account ban","mockClipsDescription":"Adds mock tiles made from your newest loaded clip that can play: a basic one, one per upload status, one whose media won't load, unseen, seen and favorite, edited, each event, three near expiry and three highlight reels (not composed, composed, compose fails). You can favorite and delete the mock tiles; that changes only the mocks. They can't be put in a highlight reel. With no such clip loaded, it adds nothing.","mockClipsLabel":"คลิปจำลอง","mockConsolesDescription":"The clipping available banner lists an Xbox, a PlayStation and a Nintendo account. The banner shows only with no clips.","mockConsolesLabel":"Mock linked consoles","mockExpiryReminderDescription":"ตั้งแต่ครั้งถัดไปที่เปิดคลิประบบจะแสดงการแจ้งเตือนคลิปที่กำลังจะหมดอายุหลังจาก 3 วินาที โดยจะแสดงหลังจากเปิดคลิป ไปแล้ว 3 วินาที และจะแสดงทุกครั้งเสมือนว่ายังไม่เคยแสดงการแจ้งเตือนนี้มาก่อน ระบบจะไม่บันทึกสถานะว่าแสดงการแจ้งเตือนแล้ว","mockExpiryReminderLabel":"จำลองการแจ้งเตือนคลิปที่กำลังจะหมดอายุ","mockLatencyDescription":"รอตามระยะเวลาที่กำหนดก่อนส่งคำขอไปยังแกลเลอรีทุกครั้ง มีผลตั้งแต่คำขอครั้งถัดไป รีเฟรชเพื่อดูการเปลี่ยนแปลงในรายการ","mockLatencyLabel":"จำลองเครือข่ายช้า","mockListFailureDescription":"หน้าแรกของรายการคลิปล้มเหลว รีเฟรชเพื่อดู","mockListFailureLabel":"รายการจำลองล้มเหลว","mockListLoadingDescription":"ระบบจะค้างหน้าจอโหลดรายการคลิปไว้ โดยไม่โหลดเนื้อหาจริง","mockListLoadingLabel":"จำลองการโหลดรายการ","mockNextPageDescription":"ทุกหน้าหลังจากหน้าแรกจะโหลดไม่สำเร็จ ดังนั้นให้เลื่อนลงเพื่อแสดงปุ่มลองใหม่อีกครั้ง ต้องมีคลิปมากกว่าหนึ่งหน้า","mockNextPageLabel":"จำลองข้อผิดพลาดของหน้าถัดไป","mockOfflineDescription":"คำขอไปยังแกลเลอรีทุกครั้งล้มเหลวเสมือนว่าไม่มีการเชื่อมต่อเครือข่าย คลิปที่โหลดแล้วจะยังคงอยู่ รีเฟรชเพื่อดูข้อผิดพลาด","mockOfflineLabel":"จำลองแบบออฟไลน์","mockOption":{"custom":"กำหนดเอง","download":"ดาวน์โหลด","empty":"ว่าง","failed":"ไม่สำเร็จ","forbidden":"ต้องห้าม (403)","off":"ปิด","render":"Render","unavailable":"ไม่พร้อมใช้งาน","unsupported":"ไม่รองรับ","write":"เขียน"},"mockPlayFailureDescription":"ทุกคลิปไม่สามารถเล่นได้ในโปรแกรมเล่นไฟล์","mockPlayFailureLabel":"จำลองการเล่นล้มเหลว","mockSeconds":"{{count}} s","mockStickersDescription":"รายการสติกเกอร์ของเครื่องมือแก้ไขว่างเปล่าหรือไม่สามารถโหลดได้ กำหนดเอง จะแสดงสติกเกอร์สามรายการแรกเป็นของคลิปนั้นๆ ภายใต้ สำหรับคลิปนี้","mockStickersLabel":"สติกเกอร์จำลอง","mockTile":{"basic":"คลิปพื้นฐาน","broken":"ไม่สามารถโหลดสื่อได้","caption":"จำลอง: {{what}}","edited":"แก้ไขแล้ว","elimination":"การกำจัด","expiryToday":"หมดอายุวันนี้","expiryUrgent":"หมดอายุพรุ่งนี้","expiryWarning":"หมดอายุใน 4 วัน","favorite":"ดูแล้วและรายการโปรด","goal":"เป้าหมาย","reelFails":"Highlight reel, compose fails","reelNew":"Highlight reel, not composed","reelReady":"Highlight reel, composed","statusBlocked":"ถูกบล็อก","statusPendingModeration":"กำลังรอดำเนินการตรวจสอบ","statusProcessing":"กำลังดำเนินการ","statusQueued":"อยู่ในคิว","statusUnknown":"สถานะไม่ทราบ","unseen":"ยังไม่ได้ดู","victory":"วิกตอรี่รอยัล"},"mockVideoDescription":"Saving a clip to this computer and composing a highlight reel fail for this reason.","mockVideoLabel":"ส่งออกการจำลองความล้มเหลว","unlinkBody":"Your clips are kept. The launcher won't link this account again until you sign in again or restart it.","unlinkButton":"ยกเลิกการเชื่อมโยง","unlinkCancel":"ยกเลิก","unlinkConfirm":"ยกเลิกการเชื่อมโยง","unlinkDescription":"Unlinks this account from Postparty. Clips are kept.","unlinkFailed":"The account couldn't be unlinked. Try again.","unlinkLabel":"Postparty connection","unlinkRateLimited":"Postparty allows one unlink a minute. Try again in a minute.","unlinkTitle":"Unlink Postparty?"},"stickerLimit":"{count, plural, one {You can add up to # sticker} other {คุณสามารถเพิ่มสติกเกอร์ได้สูงสุด # รายการ}}","stickersAll":"สติกเกอร์","stickersCustom":"สำหรับคลิปนี้","stickersEmpty":"ไม่มีสติกเกอร์ที่ใช้งานได้","stickersFailed":"เกิดข้อผิดพลาดบางอย่างขึ้น ไม่สามารถโหลดสติกเกอร์ได้","title":"คลิป","trimEndLabel":"เล็มส่วนท้าย","trimRange":"{{start}} – {{end}} · {{length}} วินาที","trimStartLabel":"เล็มจุดเริ่มต้น","unavailable":"โหลดคลิปไม่ได้","unavailableRefused":"คลิปยังไม่พร้อมใช้งานสำหรับบัญชีนี้","unfavoriteAria":"ลบคลิป {{game}} ออกจากรายการโปรด","unmute":"ปิดเสียง","uploadStatus":{"blocked":"ถูกบล็อก","pendingModeration":"รอดำเนินการตรวจสอบ","processing":"กำลังดำเนินการ","queued":"อยู่ในคิว","unknown":"ไม่ทราบสถานะ"}}`,
+  ),
+  i = {
     copyDetails: `คัดลอกรายละเอียดข้อผิดพลาด`,
     reload: `โหลดใหม่`,
     reloadPrompt: `เกิดข้อผิดพลาดที่ไม่คาดคิด โปรดลองโหลดใหม่`,
     title: `เกิดข้อผิดพลาดขึ้น`,
     unexpected: `เกิดข้อผิดพลาดที่ไม่คาดคิด`,
   },
-  i = { createFailed: `ไม่สามารถเปิด Fab ได้ โปรดลองอีกครั้งในภายหลัง` },
-  a = { restoredNotice: `เกมและแอปที่คุณเก็บไว้ตอนถอนการติดตั้ง Launcher กลับมาอยู่ในคลังของคุณแล้ว` },
-  o = `กำลังโหลด...`,
-  s = {
+  a = { createFailed: `ไม่สามารถเปิด Fab ได้ โปรดลองอีกครั้งในภายหลัง` },
+  o = { restoredNotice: `เกมและแอปที่คุณเก็บไว้ตอนถอนการติดตั้ง Launcher กลับมาอยู่ในคลังของคุณแล้ว` },
+  s = `กำลังโหลด...`,
+  c = {
     autoAddedNotice: `เพิ่ม {{label}} ไปยังแถบด้านบนของคุณแล้ว`,
     autoAddedNoticeAction: `ปรับแต่ง`,
+    clips: `คลิป`,
     communities: `ชุมชน`,
     develop: `พัฒนา`,
     developerNews: `ข่าวสารผู้พัฒนา`,
@@ -33,7 +37,7 @@ var t = e({ default: () => m }),
     trimmedRemovedNotice: `รายการในแถบด้านบนบางรายการเกินขีดจำกัดและถูกลบออกเมื่อคุณบันทึกแถบด้านบน`,
     unrealEngine: `Unreal Engine`,
   },
-  c = {
+  l = {
     itemAria: `{{title}}`,
     launchAria: `เปิด {{title}}`,
     notInstalled: `ยังไม่ได้ติดตั้ง`,
@@ -43,7 +47,7 @@ var t = e({ default: () => m }),
     running: `กำลังทำงาน`,
     title: `เปิดใช้งานด่วน`,
   },
-  l = {
+  u = {
     emptyBody: `เกมและแอปที่คุณเปิดจะปรากฏที่นี่`,
     emptyTitle: `ไม่มีรายการที่เปิดล่าสุด`,
     itemAria: `{{title}}`,
@@ -58,13 +62,14 @@ var t = e({ default: () => m }),
     title: `ล่าสุด`,
     triggerAria: `เกมที่เล่นล่าสุด`,
   },
-  u = {
+  d = {
     account: `บัญชีของฉัน`,
     accountBalance: `ยอดคงเหลือในบัญชี`,
     changeAccount: `สลับบัญชี`,
     coupons: `คูปอง`,
     epicRewards: `รางวัล Epic`,
     exit: `ออก`,
+    fabRefundPolicy: `นโยบายการคืนเงินของ Fab`,
     gifts: `ของขวัญ`,
     menuAria: `เมนูเชลล์`,
     privacyPolicy: `นโยบายความเป็นส่วนตัว`,
@@ -81,8 +86,8 @@ var t = e({ default: () => m }),
     termsPolicies: `ข้อกำหนดและนโยบาย`,
     triggerAria: `เปิดเมนูเชลล์`,
   },
-  d = { createFailed: `ไม่สามารถเปิดร้านค้าได้ โปรดลองอีกครั้งในภายหลัง` },
-  f = {
+  f = { createFailed: `ไม่สามารถเปิดร้านค้าได้ โปรดลองอีกครั้งในภายหลัง` },
+  p = {
     applyingHint: `อาจใช้เวลาสักครู่`,
     applyingTitle: `กำลังติดตั้งอัปเดต`,
     applyingVersionLine: `เวอร์ชัน {{version}}`,
@@ -118,24 +123,25 @@ var t = e({ default: () => m }),
     retryDownloadTooltip: `ดาวน์โหลดอัปเดตไม่สำเร็จ ลองใหม่`,
     versionLine: `เวอร์ชันของคุณ: {{current}} -- ล่าสุด: {{latest}}`,
   },
-  p = { close: `ปิดหน้าต่าง`, maximize: `ขยายหน้าต่าง`, minimize: `ย่อหน้าต่าง`, restore: `กู้คืนหน้าต่าง` },
-  m = {
+  m = { close: `ปิดหน้าต่าง`, maximize: `ขยายหน้าต่าง`, minimize: `ย่อหน้าต่าง`, restore: `กู้คืนหน้าต่าง` },
+  h = {
     brand: n,
-    errorBoundary: r,
-    fabWebview: i,
-    keptContent: a,
-    loading: o,
-    navigation: s,
-    quickLaunch: c,
-    recent: l,
-    shellMenu: u,
-    storeWebview: d,
-    update: f,
-    window: p,
+    clips: r,
+    errorBoundary: i,
+    fabWebview: a,
+    keptContent: o,
+    loading: s,
+    navigation: c,
+    quickLaunch: l,
+    recent: u,
+    shellMenu: d,
+    storeWebview: f,
+    update: p,
+    window: m,
     windowMenu: { close: `ปิด`, maximize: `ขยาย`, minimize: `ย่อ`, restore: `กู้คืน` },
   },
-  h = e({ default: () => g }),
-  g = {
+  g = e({ default: () => _ }),
+  _ = {
     account: {
       fallback: `บัญชี`,
       settings: `การตั้งค่า`,
@@ -179,8 +185,8 @@ var t = e({ default: () => m }),
       waitingTitle: `ดำเนินการต่อในเบราว์เซอร์`,
     },
   },
-  _ = e({ default: () => v }),
-  v = {
+  v = e({ default: () => y }),
+  y = {
     actions: {
       back: `ย้อนกลับ`,
       cancel: `ยกเลิก`,
@@ -237,8 +243,8 @@ var t = e({ default: () => m }),
       storeStart: `เนื้อหาในร้านค้า`,
     },
   },
-  y = e({ default: () => b }),
-  b = {
+  b = e({ default: () => x }),
+  x = {
     actions: {
       cancel: `ยกเลิก`,
       clearHistoryForever: `ลบประวัติ`,
@@ -394,10 +400,10 @@ var t = e({ default: () => m }),
       resume: `ทำต่อ`,
     },
   },
-  x = e({ default: () => S }),
-  S = {
+  S = e({ default: () => C }),
+  C = {
     byCode: JSON.parse(
-      `{"ADDON_NOT_READY":"บางส่วนของเกมนี้ยังไม่ได้ติดตั้งหรือยังไม่ได้รับการอัปเดตเป็นเวอร์ชันล่าสุด ดำเนินการต่อหรืออัปเดตเกม หรือปิดส่วนเสริมภายใต้ {{label}} จากนั้นลองอีกครั้ง","ALREADY_INSTALLING":"รายการนี้กำลังติดตั้งหรือติดตั้งแล้ว","ARTIFACT_NOT_RELEASED":"เกมนี้ยังไม่พร้อมใช้งาน กลับมาดูอีกครั้งใกล้ถึงวันวางจำหน่าย","AUTH_ERROR":"ลงชื่อเข้าใช้ไม่สำเร็จ โปรดลงชื่อเข้าใช้อีกครั้ง","CACHE_CORRUPTED":"ข้อมูลภายในเครื่องเสียหายและถูกรีเซ็ตแล้ว","COMPONENT_LIST_UNAVAILABLE":"ไม่สามารถอ่านตัวเลือกการติดตั้งของเกมนี้ได้ ตรวจสอบการเชื่อมต่อของคุณและลองใหม่อีกครั้ง","DATA_DRIVE_FULL":"The drive with the launcher's data is full. Free up space there, then try again.","DOWNLOAD_ERROR":"ไม่สามารถดาวน์โหลดให้เสร็จสมบูรณ์ได้","DOWNLOAD_NOT_PERMITTED":"ไม่สามารถดาวน์โหลดเกมนี้ด้วยบัญชีนี้ได้ในขณะนี้","ENGINE_EDITOR_RUNNING":"มี Unreal Editor ที่กำลังใช้งานไฟล์เหล่านี้อยู่ โปรดปิดแล้วลองอีกครั้ง","EOS_ERROR":"ฟีเจอร์ Epic Online Services ไม่ตอบสนอง ฟีเจอร์โซเชียลและในเกมบางส่วนอาจใช้งานไม่ได้","EULA_DECLINED":"คุณต้องยอมรับข้อตกลงสิทธิ์การใช้งานเพื่อดำเนินการต่อ","EULA_UNVERIFIED":"This game's license agreement couldn't be checked. Connect to the internet, then try again.","FAB_ANOTHER_BUILD_OFFLINE":"You're currently offline. Your downloaded copy of this item isn't compatible with this engine version. Please reconnect to the Internet to continue.","FAB_ERROR":"Fab ไม่สามารถดำเนินการดังกล่าวให้เสร็จได้ โปรดลองอีกครั้งในภายหลัง","FEEDBACK_CONTENT_REJECTED":"ขออภัย เราไม่สามารถส่งความคิดเห็นนี้ได้ เนื่องจากมีภาษา รูปภาพ หรือข้อมูลส่วนบุคคลที่ไม่เหมาะสม โปรดแก้ไขความคิดเห็นของคุณใหม่ หรือลบภาพหน้าจอออก","FEEDBACK_REJECTED":"บริการรับข้อเสนอแนะปฏิเสธรายงานนี้ นี่ไม่ใช่ปัญหาเกี่ยวกับการลงชื่อเข้าใช้ ดังนั้นการลงชื่อเข้าใช้อีกครั้งจะไม่ช่วยแก้ปัญหา หากปัญหายังคงเกิดขึ้น โปรดลองใช้เครือข่ายอื่น","FEEDBACK_TOO_LARGE":"รายงานนี้มีขนาดใหญ่เกินกว่าจะส่งได้ ลองใช้ภาพหน้าจอที่มีขนาดเล็กลง หรือส่งข้อความโดยไม่แนบภาพหน้าจอ","FILES_IN_USE":"มีบางไฟล์กำลังถูกใช้งานอยู่ จึงไม่สามารถดำเนินการให้เสร็จสิ้นได้ ปิดโปรแกรมที่กำลังใช้งานอยู่ จากนั้นลองอีกครั้ง","FILES_STAY_DAMAGED":"ไฟล์บางส่วนของเกมนี้ยังคงเสียหายหลังจากดาวน์โหลดซ้ำหลายครั้ง โดยปกติหมายความว่ามีบางอย่างในคอมพิวเตอร์เครื่องนี้กำลังเปลี่ยนแปลงไฟล์เหล่านั้น เช่น โปรแกรมป้องกันไวรัส หน่วยความจำ หรือไดรฟ์ โปรดตรวจสอบสิ่งเหล่านั้น หรือติดตั้งเกมในไดรฟ์อื่น","GAME_IN_ACTIVE_OPERATION":"เกมนี้กำลังติดตั้ง อัปเดต หรือตรวจสอบ ลองอีกครั้งเมื่อเสร็จสิ้นแล้ว","IMPORTED_SELECTION_UNAVAILABLE":"ข้อมูลการติดตั้งของ Launcher ก่อนหน้าสำหรับเกมนี้หายไป จึงไม่สามารถดาวน์โหลดต่อได้ ถอนการติดตั้งเกม แล้วติดตั้งใหม่อีกครั้ง","INSTALLATION_NEEDS_REPAIR":"เกมนี้จำเป็นต้องติดตั้งส่วนประกอบที่จำเป็น แต่ข้อมูลการติดตั้งของส่วนประกอบดังกล่าวไม่สมบูรณ์ ซ่อมแซมการติดตั้ง แล้วลองใหม่อีกครั้ง","INSTALL_DRIVE_CORRUPT":"ไดรฟ์ที่ติดตั้งเกมนี้มีข้อผิดพลาด ตรวจสอบไดรฟ์เพื่อหาข้อผิดพลาด หรือติดตั้งเกมในไดรฟ์อื่น","INSTALL_FOLDER_NOT_WRITABLE":"Launcher ไม่มีสิทธิ์ในการเปลี่ยนแปลงไฟล์ในโฟลเดอร์ของเกมนี้ เนื่องจากเป็นแบบอ่านอย่างเดียวหรือได้รับการป้องกัน","INSTALL_FOLDER_REMOVED":"โฟลเดอร์ติดตั้งของเกมนี้หายไป ติดตั้งอีกครั้งเพื่อเล่น","INSTALL_LOCATION_NOT_RESPONDING":"ไดรฟ์ที่ติดตั้งไม่ตอบสนอง โปรดตรวจสอบว่าได้เชื่อมต่อและใช้งานได้ปกติแล้ว จากนั้นจึงลองใหม่อีกครั้ง","INSTALL_LOCATION_OCCUPIED":"มีการติดตั้งอื่นอยู่ในโฟลเดอร์นั้นแล้ว เลือกตำแหน่งอื่น","INSTALL_LOCATION_UNAVAILABLE":"ตำแหน่งการติดตั้งไม่พร้อมใช้งาน เชื่อมต่อไดรฟ์อีกครั้ง หรือเลือกตำแหน่งอื่น แล้วลองใหม่อีกครั้ง","INSTALL_SELECTION_MATCHED_NOTHING":"ไม่มีส่วนประกอบที่คุณเลือกอยู่ในบิลด์นี้ จึงไม่มีสิ่งใดให้ดาวน์โหลด เปิดตัวเลือกการติดตั้งแล้วเลือกอีกครั้ง","INSTALL_TREE_INCOMPLETE":"เกมนี้หรือส่วนเสริมของเกมยังติดตั้งหรืออัปเดตไม่เสร็จสมบูรณ์ ดำเนินการต่อ แล้วลองอีกครั้ง","INSUFFICIENT_DISK_SPACE":"พื้นที่ดิสก์ไม่เพียงพอ เคลียร์พื้นที่ว่าง แล้วลองอีกครั้ง","INVALID_INPUT":"ข้อมูลที่ระบุไม่ถูกต้อง","INVALID_STATE":"Launcher อยู่ในสถานะที่ไม่คาดคิด โปรดรีสตาร์ต","IO_ERROR":"เกิดข้อผิดพลาดของระบบไฟล์","LAUNCHER_DATA_ACCESS_DENIED":"The launcher can't write to its own data folder. Check that folder's permissions, then try again.","LAUNCHER_DATA_REMOVAL_IN_PROGRESS":"กำลังดำเนินการลบข้อมูล Launcher อยู่","LAUNCHER_DATA_REMOVAL_ISOLATED_DEFAULT_ROOT":"ไม่สามารถลบข้อมูล Launcher ได้ในขณะที่ข้อมูลรับรองที่แยกตัวออกมาใช้โฟลเดอร์ข้อมูลปกติของคุณ","LAUNCHER_DATA_REMOVAL_REFUSED":"มีบางอย่างกำลังทำงานอยู่ ให้ปิดการทำงาน แล้วจึงลองอีกครั้ง","LAUNCHER_DATA_REMOVED":"ลบข้อมูล Launcher แล้ว รีสตาร์ต Launcher เพื่อดำเนินการต่อ","LAUNCHER_DATA_WRITE_FAILED":"The launcher couldn't save to its own data folder. Try again.","LOOPBACK_BIND_FAILED":"การลงชื่อเข้าใช้จำเป็นต้องใช้พอร์ตภายในเครื่องที่ไม่สามารถเปิดได้บนคอมพิวเตอร์เครื่องนี้ โปรดลองอีกครั้ง และรีสตาร์ตคอมพิวเตอร์หากปัญหายังคงเกิดขึ้น","LOOPBACK_BIND_NOT_PERMITTED":"การลงชื่อเข้าใช้จำเป็นต้องใช้พอร์ตภายในเครื่อง แต่ซอฟต์แวร์รักษาความปลอดภัยบนคอมพิวเตอร์เครื่องนี้กำลังบล็อกพอร์ตดังกล่าว ตรวจสอบการตั้งค่าไฟร์วอลล์แล้วลองอีกครั้ง","LOOPBACK_PORT_UNAVAILABLE":"คอมพิวเตอร์เครื่องนี้ไม่มีพอร์ตภายในเครื่องว่างสำหรับลงชื่อเข้าใช้ ลองอีกครั้ง หรือรีสตาร์ตคอมพิวเตอร์ของคุณหากยังคงพบปัญหา","NETWORK_ERROR":"เกิดข้อผิดพลาดของเครือข่าย ตรวจสอบการเชื่อมต่อของคุณและลองใหม่อีกครั้ง","NOT_FOUND":"ไม่พบรายการที่ร้องขอ","PARENT_DIRECTORY_MISMATCH":"ส่วนเสริมนี้สามารถติดตั้งได้เฉพาะในโฟลเดอร์ของเกมเท่านั้น ติดตั้งจากเกมนั้นแทน","PARENT_INSTALL_STARTING":"เกมที่สิ่งนี้ทำงานอยู่ภายในอยู่ระหว่างการติดตั้ง โปรดลองอีกครั้งในภายหลัง","PARENT_NOT_INSTALLED":"ฟีเจอร์นี้ทํางานภายในเกมที่ไม่ได้ติดตั้งไว้ ติดตั้งเกมดังกล่าว แล้วลองใหม่อีกครั้ง","PLATFORM_UNAVAILABLE":"เกมนี้ไม่พร้อมใช้งานบนแพลตฟอร์มของคุณ","PREREQ_INSTALL_FAILED":"ไม่สามารถติดตั้งส่วนประกอบที่เกมนี้จำเป็นต้องใช้ได้ เกมจึงไม่สามารถเปิดได้ ลองอีกครั้ง หรือซ่อมแซมการติดตั้ง","PRODUCT_NOT_AVAILABLE":"ผลิตภัณฑ์นี้ไม่พร้อมใช้งานสำหรับบัญชีของคุณ","PROJECT_NAME_TAKEN":"มีโฟลเดอร์ที่ใช้ชื่อโปรเจกต์นี้อยู่แล้วในตำแหน่งดังกล่าว เลือกชื่อหรือตำแหน่งอื่น","PROJECT_UNAVAILABLE":"โปรเจกต์นี้ถูกย้าย หรือลบ หรือไม่สามารถอ่านไฟล์ได้","RATE_LIMITED":"คุณดำเนินการดังกล่าวบ่อยเกินไป โปรดรอสักครู่ แล้วลองอีกครั้ง","SELF_UPDATE_NOT_WRITABLE":"คุณไม่ได้รับอนุญาตให้อัปเดต Launcher ในโฟลเดอร์ปัจจุบันนี้ โปรดขอให้ผู้ดูแลระบบติดตั้งอัปเดตหรือย้าย Launcher ไปยังโฟลเดอร์ที่คุณเป็นเจ้าของ","SELF_UPDATE_UNAVAILABLE":"ไม่มีการอัปเดต Launcher ให้ติดตั้งในตอนนี้ โปรดลองอีกครั้งในภายหลัง","SERIALIZATION_ERROR":"Launcher ได้รับข้อมูลที่ไม่คาดคิดจากบริการ","SERVER_ERROR":"บริการไม่พร้อมใช้งาน โปรดลองอีกครั้งในอีกสักครู่","SIGN_IN_ALREADY_IN_PROGRESS":"การลงชื่อเข้าใช้ยังอยู่ระหว่างดำเนินการ โปรดรอสักครู่แล้วลองอีกครั้ง","UPDATE_REQUIRED":"เกมนี้กำลังอัปเดตอยู่ คุณสามารถเล่นได้เมื่อการอัปเดตเสร็จสิ้น"}`,
+      `{"ADDON_NOT_READY":"บางส่วนของเกมนี้ยังไม่ได้ติดตั้งหรือยังไม่ได้รับการอัปเดตเป็นเวอร์ชันล่าสุด ดำเนินการต่อหรืออัปเดตเกม หรือปิดส่วนเสริมภายใต้ {{label}} จากนั้นลองอีกครั้ง","ALREADY_INSTALLING":"รายการนี้กำลังติดตั้งหรือติดตั้งแล้ว","ARTIFACT_NOT_RELEASED":"เกมนี้ยังไม่พร้อมใช้งาน กลับมาดูอีกครั้งใกล้ถึงวันวางจำหน่าย","AUTH_ERROR":"ลงชื่อเข้าใช้ไม่สำเร็จ โปรดลงชื่อเข้าใช้อีกครั้ง","CACHE_CORRUPTED":"ข้อมูลภายในเครื่องเสียหายและถูกรีเซ็ตแล้ว","COMPONENT_LIST_UNAVAILABLE":"ไม่สามารถอ่านตัวเลือกการติดตั้งของเกมนี้ได้ ตรวจสอบการเชื่อมต่อของคุณและลองใหม่อีกครั้ง","DATA_DRIVE_FULL":"ไดรฟ์ที่มีข้อมูลของ Launcher เต็มแล้ว เพิ่มพื้นที่ว่างในดิสก์ แล้วลองอีกครั้ง","DOWNLOAD_ERROR":"ไม่สามารถดาวน์โหลดให้เสร็จสมบูรณ์ได้","DOWNLOAD_NOT_PERMITTED":"ไม่สามารถดาวน์โหลดเกมนี้ด้วยบัญชีนี้ได้ในขณะนี้","ENGINE_EDITOR_RUNNING":"มี Unreal Editor ที่กำลังใช้งานไฟล์เหล่านี้อยู่ โปรดปิดแล้วลองอีกครั้ง","EOS_ERROR":"ฟีเจอร์ Epic Online Services ไม่ตอบสนอง ฟีเจอร์โซเชียลและในเกมบางส่วนอาจใช้งานไม่ได้","EULA_DECLINED":"คุณต้องยอมรับข้อตกลงสิทธิ์การใช้งานเพื่อดำเนินการต่อ","EULA_UNVERIFIED":"ไม่สามารถตรวจสอบข้อตกลงอนุญาตของเกมนี้ได้ เชื่อมต่ออินเทอร์เน็ต แล้วลองอีกครั้ง","FAB_ANOTHER_BUILD_OFFLINE":"ขณะนี้คุณกำลังออฟไลน์อยู่ ไฟล์ดาวน์โหลดของไอเทมนี้ไม่สามารถใช้งานร่วมกับเวอร์ชันเอนจินนี้ได้ โปรดเชื่อมต่ออินเทอร์เน็ตอีกครั้งเพื่อดำเนินการต่อ","FAB_ERROR":"Fab ไม่สามารถดำเนินการดังกล่าวให้เสร็จได้ โปรดลองอีกครั้งในภายหลัง","FEEDBACK_CONTENT_REJECTED":"ขออภัย เราไม่สามารถส่งความคิดเห็นนี้ได้ เนื่องจากมีภาษา รูปภาพ หรือข้อมูลส่วนบุคคลที่ไม่เหมาะสม โปรดแก้ไขความคิดเห็นของคุณใหม่ หรือลบภาพหน้าจอออก","FEEDBACK_REJECTED":"บริการรับข้อเสนอแนะปฏิเสธรายงานนี้ นี่ไม่ใช่ปัญหาเกี่ยวกับการลงชื่อเข้าใช้ ดังนั้นการลงชื่อเข้าใช้อีกครั้งจะไม่ช่วยแก้ปัญหา หากปัญหายังคงเกิดขึ้น โปรดลองใช้เครือข่ายอื่น","FEEDBACK_TOO_LARGE":"รายงานนี้มีขนาดใหญ่เกินกว่าจะส่งได้ ลองใช้ภาพหน้าจอที่มีขนาดเล็กลง หรือส่งข้อความโดยไม่แนบภาพหน้าจอ","FILES_IN_USE":"มีบางไฟล์กำลังถูกใช้งานอยู่ จึงไม่สามารถดำเนินการให้เสร็จสิ้นได้ ปิดโปรแกรมที่กำลังใช้งานอยู่ จากนั้นลองอีกครั้ง","FILES_STAY_DAMAGED":"ไฟล์บางส่วนของเกมนี้ยังคงเสียหายหลังจากดาวน์โหลดซ้ำหลายครั้ง โดยปกติหมายความว่ามีบางอย่างในคอมพิวเตอร์เครื่องนี้กำลังเปลี่ยนแปลงไฟล์เหล่านั้น เช่น โปรแกรมป้องกันไวรัส หน่วยความจำ หรือไดรฟ์ โปรดตรวจสอบสิ่งเหล่านั้น หรือติดตั้งเกมในไดรฟ์อื่น","GAME_IN_ACTIVE_OPERATION":"เกมนี้กำลังติดตั้ง อัปเดต หรือตรวจสอบ ลองอีกครั้งเมื่อเสร็จสิ้นแล้ว","IMPORTED_SELECTION_UNAVAILABLE":"ข้อมูลการติดตั้งของ Launcher ก่อนหน้าสำหรับเกมนี้หายไป จึงไม่สามารถดาวน์โหลดต่อได้ ถอนการติดตั้งเกม แล้วติดตั้งใหม่อีกครั้ง","INSTALLATION_NEEDS_REPAIR":"เกมนี้จำเป็นต้องติดตั้งส่วนประกอบที่จำเป็น แต่ข้อมูลการติดตั้งของส่วนประกอบดังกล่าวไม่สมบูรณ์ ซ่อมแซมการติดตั้ง แล้วลองใหม่อีกครั้ง","INSTALL_DRIVE_CORRUPT":"ไดรฟ์ที่ติดตั้งเกมนี้มีข้อผิดพลาด ตรวจสอบไดรฟ์เพื่อหาข้อผิดพลาด หรือติดตั้งเกมในไดรฟ์อื่น","INSTALL_FOLDER_NOT_WRITABLE":"Launcher ไม่มีสิทธิ์ในการเปลี่ยนแปลงไฟล์ในโฟลเดอร์ของเกมนี้ เนื่องจากเป็นแบบอ่านอย่างเดียวหรือได้รับการป้องกัน","INSTALL_FOLDER_REMOVED":"โฟลเดอร์ติดตั้งของเกมนี้หายไป ติดตั้งอีกครั้งเพื่อเล่น","INSTALL_LOCATION_NOT_RESPONDING":"ไดรฟ์ที่ติดตั้งไม่ตอบสนอง โปรดตรวจสอบว่าได้เชื่อมต่อและใช้งานได้ปกติแล้ว จากนั้นจึงลองใหม่อีกครั้ง","INSTALL_LOCATION_OCCUPIED":"มีการติดตั้งอื่นอยู่ในโฟลเดอร์นั้นแล้ว เลือกตำแหน่งอื่น","INSTALL_LOCATION_UNAVAILABLE":"ตำแหน่งการติดตั้งไม่พร้อมใช้งาน เชื่อมต่อไดรฟ์อีกครั้ง หรือเลือกตำแหน่งอื่น แล้วลองใหม่อีกครั้ง","INSTALL_SELECTION_MATCHED_NOTHING":"ไม่มีส่วนประกอบที่คุณเลือกอยู่ในบิลด์นี้ จึงไม่มีสิ่งใดให้ดาวน์โหลด เปิดตัวเลือกการติดตั้งแล้วเลือกอีกครั้ง","INSTALL_TREE_INCOMPLETE":"เกมนี้หรือส่วนเสริมของเกมยังติดตั้งหรืออัปเดตไม่เสร็จสมบูรณ์ ดำเนินการต่อ แล้วลองอีกครั้ง","INSUFFICIENT_DISK_SPACE":"พื้นที่ดิสก์ไม่เพียงพอ เคลียร์พื้นที่ว่าง แล้วลองอีกครั้ง","INVALID_INPUT":"ข้อมูลที่ระบุไม่ถูกต้อง","INVALID_STATE":"Launcher อยู่ในสถานะที่ไม่คาดคิด โปรดรีสตาร์ต","IO_ERROR":"เกิดข้อผิดพลาดของระบบไฟล์","LAUNCHER_DATA_ACCESS_DENIED":"The launcher can't write to its own data folder. Check that folder's permissions, then try again.","LAUNCHER_DATA_REMOVAL_IN_PROGRESS":"กำลังดำเนินการลบข้อมูล Launcher อยู่","LAUNCHER_DATA_REMOVAL_ISOLATED_DEFAULT_ROOT":"ไม่สามารถลบข้อมูล Launcher ได้ในขณะที่ข้อมูลรับรองที่แยกตัวออกมาใช้โฟลเดอร์ข้อมูลปกติของคุณ","LAUNCHER_DATA_REMOVAL_REFUSED":"มีบางอย่างกำลังทำงานอยู่ ให้ปิดการทำงาน แล้วจึงลองอีกครั้ง","LAUNCHER_DATA_REMOVED":"ลบข้อมูล Launcher แล้ว รีสตาร์ต Launcher เพื่อดำเนินการต่อ","LAUNCHER_DATA_WRITE_FAILED":"The launcher couldn't save to its own data folder. Try again.","LOOPBACK_BIND_FAILED":"การลงชื่อเข้าใช้จำเป็นต้องใช้พอร์ตภายในเครื่องที่ไม่สามารถเปิดได้บนคอมพิวเตอร์เครื่องนี้ โปรดลองอีกครั้ง และรีสตาร์ตคอมพิวเตอร์หากปัญหายังคงเกิดขึ้น","LOOPBACK_BIND_NOT_PERMITTED":"การลงชื่อเข้าใช้จำเป็นต้องใช้พอร์ตภายในเครื่อง แต่ซอฟต์แวร์รักษาความปลอดภัยบนคอมพิวเตอร์เครื่องนี้กำลังบล็อกพอร์ตดังกล่าว ตรวจสอบการตั้งค่าไฟร์วอลล์แล้วลองอีกครั้ง","LOOPBACK_PORT_UNAVAILABLE":"คอมพิวเตอร์เครื่องนี้ไม่มีพอร์ตภายในเครื่องว่างสำหรับลงชื่อเข้าใช้ ลองอีกครั้ง หรือรีสตาร์ตคอมพิวเตอร์ของคุณหากยังคงพบปัญหา","NETWORK_ERROR":"เกิดข้อผิดพลาดของเครือข่าย ตรวจสอบการเชื่อมต่อของคุณและลองใหม่อีกครั้ง","NOT_ENTITLED":"This isn't in your account yet. Try again to accept its license and add it.","NOT_FOUND":"ไม่พบรายการที่ร้องขอ","PARENT_DIRECTORY_MISMATCH":"ส่วนเสริมนี้สามารถติดตั้งได้เฉพาะในโฟลเดอร์ของเกมเท่านั้น ติดตั้งจากเกมนั้นแทน","PARENT_INSTALL_STARTING":"เกมที่สิ่งนี้ทำงานอยู่ภายในอยู่ระหว่างการติดตั้ง โปรดลองอีกครั้งในภายหลัง","PARENT_NOT_INSTALLED":"ฟีเจอร์นี้ทํางานภายในเกมที่ไม่ได้ติดตั้งไว้ ติดตั้งเกมดังกล่าว แล้วลองใหม่อีกครั้ง","PLATFORM_UNAVAILABLE":"เกมนี้ไม่พร้อมใช้งานบนแพลตฟอร์มของคุณ","PREREQ_INSTALL_FAILED":"ไม่สามารถติดตั้งส่วนประกอบที่เกมนี้จำเป็นต้องใช้ได้ เกมจึงไม่สามารถเปิดได้ ลองอีกครั้ง หรือซ่อมแซมการติดตั้ง","PRODUCT_NOT_AVAILABLE":"ผลิตภัณฑ์นี้ไม่พร้อมใช้งานสำหรับบัญชีของคุณ","PROJECT_NAME_TAKEN":"มีโฟลเดอร์ที่ใช้ชื่อโปรเจกต์นี้อยู่แล้วในตำแหน่งดังกล่าว เลือกชื่อหรือตำแหน่งอื่น","PROJECT_UNAVAILABLE":"โปรเจกต์นี้ถูกย้าย หรือลบ หรือไม่สามารถอ่านไฟล์ได้","RATE_LIMITED":"คุณดำเนินการดังกล่าวบ่อยเกินไป โปรดรอสักครู่ แล้วลองอีกครั้ง","SELF_UPDATE_NOT_WRITABLE":"คุณไม่ได้รับอนุญาตให้อัปเดต Launcher ในโฟลเดอร์ปัจจุบันนี้ โปรดขอให้ผู้ดูแลระบบติดตั้งอัปเดตหรือย้าย Launcher ไปยังโฟลเดอร์ที่คุณเป็นเจ้าของ","SELF_UPDATE_UNAVAILABLE":"ไม่มีการอัปเดต Launcher ให้ติดตั้งในตอนนี้ โปรดลองอีกครั้งในภายหลัง","SERIALIZATION_ERROR":"Launcher ได้รับข้อมูลที่ไม่คาดคิดจากบริการ","SERVER_ERROR":"บริการไม่พร้อมใช้งาน โปรดลองอีกครั้งในอีกสักครู่","SIGN_IN_ALREADY_IN_PROGRESS":"การลงชื่อเข้าใช้ยังอยู่ระหว่างดำเนินการ โปรดรอสักครู่แล้วลองอีกครั้ง","UPDATE_REQUIRED":"เกมนี้กำลังอัปเดตอยู่ คุณสามารถเล่นได้เมื่อการอัปเดตเสร็จสิ้น"}`,
     ),
     byCodeOnMac: {
       INSTALL_DRIVE_CORRUPT: `ไดร์ฟที่ติดตั้งเกมนี้มีข้อผิดพลาด แก้ไขด้วยฟังก์ชันปฐมพยาบาล (First Aid) ในแอปยูทิลิตี้ดิสก์ (Disk Utility) ของ macOS หรือติดตั้งเกมไปยังไดรฟ์อื่นแทน`,
@@ -423,8 +429,8 @@ var t = e({ default: () => m }),
     },
     unknown: `เกิดข้อผิดพลาดขึ้น โปรดลองอีกครั้ง`,
   },
-  C = e({ default: () => w }),
-  w = {
+  w = e({ default: () => T }),
+  T = {
     accept: `ยอมรับ`,
     accepting: `กำลังยอมรับ…`,
     dismiss: `ปิด`,
@@ -433,8 +439,8 @@ var t = e({ default: () => m }),
     readAndAgree: `ฉันได้อ่านและยอมรับข้อตกลงอนุญาตให้ใช้สิทธิแก่ผู้ใช้ปลายทางแล้ว`,
     title: `ข้อตกลงอนุญาตให้สิทธิแก่ผู้ใช้ปลายทาง`,
   },
-  T = e({ default: () => E }),
-  E = {
+  E = e({ default: () => D }),
+  D = {
     badge: { aria: `จัดการโดย {{store}} การอัปเดตไม่ได้จัดการโดย Epic Games` },
     filters: { source: `แหล่งที่มา` },
     launch: { failed: `เราไม่สามารถส่งต่อเกมนี้ให้ {{store}} ได้ เปิด {{store}} แล้วเปิดเกมจากที่นั่น` },
@@ -461,8 +467,8 @@ var t = e({ default: () => m }),
       tooltip: `{{store}} เป็นผู้ติดตั้งและจัดการเกมนี้ เปิด {{store}} เพื่อติดตั้ง อัปเดต หรือซ่อมแซมเกม`,
     },
   },
-  D = e({ default: () => ee }),
-  ee = {
+  ee = e({ default: () => O }),
+  O = {
     addToProject: {
       cancel: `ยกเลิก`,
       createProject: { create: `สร้างโปรเจกต์`, creating: `กำลังสร้าง…`, title: `สร้างโปรเจกต์` },
@@ -538,8 +544,8 @@ var t = e({ default: () => m }),
     },
     reveal: { onDisk: `แสดงตำแหน่งบนดิสก์` },
   },
-  O = e({ default: () => k }),
-  k = {
+  k = e({ default: () => A }),
+  A = {
     cancel: `ยกเลิก`,
     consent: `The information you include is sent to Epic`,
     description: {
@@ -583,8 +589,8 @@ var t = e({ default: () => m }),
     },
     uploadLogs: { label: `อัปโหลดบันทึก` },
   },
-  A = e({ default: () => j }),
-  j = {
+  j = e({ default: () => M }),
+  M = {
     removeV1: {
       blocked: {
         downloadInProgress: `การดาวน์โหลดหรือการซ่อมแซมใน Epic Games Launcher เวอร์ชันเก่ายังคงหยุดทำงานอยู่ รอสักครู่ แล้วเลือก {{label}} อีกครั้ง`,
@@ -691,8 +697,8 @@ var t = e({ default: () => m }),
       title: `Epic Games Launcher ได้พัฒนาไปอีกขั้น`,
     },
   },
-  M = e({ default: () => N }),
-  N = {
+  N = e({ default: () => P }),
+  P = {
     actions: {
       addToCollection: `เพิ่มไปยังคอลเลกชัน`,
       addToFavorites: `เพิ่มในรายการโปรด`,
@@ -1112,8 +1118,8 @@ var t = e({ default: () => m }),
       title: `ถอนการติดตั้ง {{title}} หรือไม่?`,
     },
   },
-  P = e({ default: () => F }),
-  F = {
+  F = e({ default: () => I }),
+  I = {
     bottomBar: {
       found_one: `พบเกม {{count}} เกม`,
       found_other: `พบเกม {{count}} เกม`,
@@ -1150,8 +1156,8 @@ var t = e({ default: () => m }),
       imported_zero: `ไม่มีรายการที่นำเข้า`,
     },
   },
-  I = e({ default: () => L }),
-  L = {
+  L = e({ default: () => R }),
+  R = {
     error: {
       cancelled: `ยกเลิกการติดตั้งแล้ว`,
       close: `ปิด`,
@@ -1222,8 +1228,8 @@ var t = e({ default: () => m }),
       title: `ถอนการติดตั้ง {{appName}} หรือไม่?`,
     },
   },
-  R = e({ default: () => z }),
-  z = {
+  z = e({ default: () => B }),
+  B = {
     card: { untitledSubscription: `การสมัครสมาชิก` },
     collectionDetail: {
       backAria: `กลับไปที่คอลเลกชัน`,
@@ -1394,7 +1400,6 @@ var t = e({ default: () => m }),
     segments: {
       allContent: `เนื้อหาทั้งหมด`,
       apps: `แอปและเครื่องมือแก้ไข`,
-      backends: `FN Backends`,
       favorites: `รายการโปรด`,
       games: `เกม`,
     },
@@ -1430,7 +1435,6 @@ var t = e({ default: () => m }),
       apps: `แอปและเครื่องมือแก้ไข`,
       appsAndEditors: `แอปและเครื่องมือแก้ไข`,
       aria: `แท็บไลบรารี`,
-      backends: `FN Backends`,
       collections: `คอลเลกชัน`,
       favorites: `รายการโปรด`,
       filteredCount: `{{filtered}} จาก {{total}} รายการตรงกับตัวกรองของคุณ`,
@@ -1454,20 +1458,14 @@ var t = e({ default: () => m }),
       viewModeMenuAria: `เลือกโหมดมุมมอง`,
     },
     unified: {
-      category: {
-        all: `ทั้งหมด`,
-        apps: `แอปและเครื่องมือแก้ไข`,
-        backends: `FN Backends`,
-        favorites: `รายการโปรด`,
-        games: `เกม`,
-      },
+      category: { all: `ทั้งหมด`, apps: `แอปและเครื่องมือแก้ไข`, favorites: `รายการโปรด`, games: `เกม` },
       categoryGroupAria: `กรองตามหมวดหมู่`,
       clearAll: `ล้างทั้งหมด`,
       installedChip: `เฉพาะที่ติดตั้งแล้ว`,
     },
   },
-  B = e({ default: () => V }),
-  V = {
+  V = e({ default: () => H }),
+  H = {
     infoPlist: {
       NSBluetoothAlwaysUsageDescription: `Epic Games Launcher จำเป็นต้องมีการเข้าถึงบลูทูธเพื่อรองรับบริการชำระเงิน`,
       NSInputMonitoringUsageDescription: `Epic Games Launcher จะใช้การตรวจสอบอินพุตคีย์บอร์ดเฉพาะเมื่อคุณเปิดใช้งานการกดเพื่อพูดเท่านั้น จะไม่มีการใช้งานในเบื้องหลัง`,
@@ -1475,8 +1473,8 @@ var t = e({ default: () => m }),
       NSSpeechRecognitionUsageDescription: `Epic Games Launcher จะใช้การรู้จำเสียงพูดเฉพาะเมื่อคุณเริ่มการป้อนตามคำบอกแบบแปลงเสียงเป็นข้อความ เพื่อเปลี่ยนสิ่งที่คุณพูดเป็นข้อความแชทเท่านั้น จะไม่มีการใช้งานในเบื้องหลัง`,
     },
   },
-  H = e({ default: () => U }),
-  U = {
+  U = e({ default: () => W }),
+  W = {
     actions: {
       getClient: `รับ {{client}}`,
       linkAccount: `เชื่อมโยงบัญชีของคุณ`,
@@ -1534,8 +1532,8 @@ var t = e({ default: () => m }),
       runsThrough: `เรียกใช้งานผ่าน {{client}}`,
     },
   },
-  W = e({ default: () => G }),
-  G = {
+  G = e({ default: () => K }),
+  K = {
     about: {
       attributions: {
         description: `ซอฟต์แวร์โอเพนซอร์สที่รวมอยู่ใน Launcher`,
@@ -1975,8 +1973,8 @@ var t = e({ default: () => m }),
     },
     title: `การตั้งค่า`,
   },
-  K = e({ default: () => q }),
-  q = {
+  q = e({ default: () => J }),
+  J = {
     gameInvites: { accept: `ยอมรับ`, decline: `ปฏิเสธ`, toastMessage: `คำเชิญเข้าร่วมเกมจาก {{name}}` },
     micPermissionPreAlert: {
       body: `หากต้องการคุยในแชทเสียงของปาร์ตี้ Epic Games Launcher จำเป็นต้องเข้าถึงไมโครโฟนของคุณ เลือก {{ok}} จากนั้นอนุญาตการเข้าถึงเมื่อระบบของคุณร้องขอ`,
@@ -1993,8 +1991,8 @@ var t = e({ default: () => m }),
       loading: `กำลังโหลดแผงฟีเจอร์โซเชียล`,
     },
   },
-  J = e({ default: () => Y }),
-  Y = {
+  Y = e({ default: () => X }),
+  X = {
     app: { menu: { go: `ไป`, settings: `การตั้งค่า` } },
     product: { name: `Epic Games Launcher` },
     social: {
@@ -2075,8 +2073,8 @@ var t = e({ default: () => m }),
 หาก Windows กำลังติดตั้งหรืออัปเดตโปรแกรมนี้อยู่ ให้รอสักครู่แล้วคลิก ลองอีกครั้ง มิฉะนั้น ให้ติดตั้งจาก https://developer.microsoft.com/microsoft-edge/webview2/ และเลือก ลองอีกครั้ง`,
     },
   },
-  X = e({ default: () => Z }),
-  Z = {
+  Z = e({ default: () => Q }),
+  Q = {
     article: {
       desc: {
         fullReleaseNotes: `นี่เป็นเพียงส่วนหนึ่งของสิ่งใหม่ใน {{release}} ดูบันทึกประจำรุ่นสำหรับรายการทั้งหมด`,
@@ -2246,8 +2244,8 @@ var t = e({ default: () => m }),
     },
     whatsNew: { playAria: `เล่นวิดีโอ {{release}}`, tag: { news: `ข่าวสาร`, release: `การเผยแพร่` } },
   },
-  Q = e({ default: () => $ }),
-  $ = {
+  $ = e({ default: () => te }),
+  te = {
     autoUpdate: {
       description: `ดาวน์โหลดอัปเดตสำหรับเวอร์ชันนี้โดยอัตโนมัติเมื่อพร้อมใช้งาน`,
       saveFailed: `ไม่สามารถบันทึกการตั้งค่าการอัปเดตอัตโนมัติได้ ลองใหม่`,
@@ -2632,8 +2630,8 @@ var t = e({ default: () => m }),
     },
     type: { engine: `เอนจิ้น`, service: `บริการ`, tool: `เครื่องมือสำหรับครีเอเตอร์`, uefn: `UEFN` },
   },
-  te = e({ default: () => ne }),
-  ne = {
+  ne = e({ default: () => re }),
+  re = {
     category: { fix: `แก้ไขบั๊ก`, update: `อัปเดต` },
     close: `ปิด`,
     doNotShowAgain: `ไม่ต้องแสดงอีก`,
@@ -2646,26 +2644,26 @@ var t = e({ default: () => m }),
   };
 export {
   t as S,
-  C as _,
-  K as a,
-  _ as b,
-  B as c,
-  P as d,
-  M as f,
-  T as g,
-  D as h,
-  J as i,
-  R as l,
-  O as m,
-  Q as n,
-  W as o,
-  A as p,
-  X as r,
-  H as s,
-  te as t,
-  I as u,
-  x as v,
-  h as x,
-  y,
+  w as _,
+  q as a,
+  v as b,
+  V as c,
+  F as d,
+  N as f,
+  E as g,
+  ee as h,
+  Y as i,
+  z as l,
+  k as m,
+  $ as n,
+  G as o,
+  j as p,
+  Z as r,
+  U as s,
+  ne as t,
+  L as u,
+  S as v,
+  g as x,
+  b as y,
 };
 //# sourceMappingURL=locale-th.js.map

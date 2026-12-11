@@ -39,4 +39,4 @@ async function d() {
   return await t(`plugin:os|hostname`);
 }
 export { i as n, n as t };
-//# sourceMappingURL=dist-js-Ded2bBkL.js.map
+//# sourceMappingURL=dist-js-DPbj9lVv.js.map

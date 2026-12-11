@@ -1,21 +1,25 @@
 import { n as e } from "./rolldown-runtime.js";
-var t = e({ default: () => m }),
+var t = e({ default: () => h }),
   n = { epicGames: `EPIC GAMES`, launcher: `Epic Games लॉन्चर` },
-  r = {
+  r = JSON.parse(
+    `{"accountBanned":"Clips isn't available for this account","accountBannedBody":"This Epic account can't save or watch clips right now. If you think this is a mistake, contact Player Support.","accountBannedSupport":"खिलाड़ी समर्थन से संपर्क करें","addSticker":"स्टिकर जोड़ें","banner":{"connectedAccount":"Connected account","crossPlatform":"Your clips go wherever you play: clips you record on your phone or console show up here too.","hint":"Create a clip to dismiss this message","nintendo":"Nintendo","noLinks":"Clipping is now available in Fortnite. Clip on PC with this Epic account, or link your PlayStation, Xbox or Nintendo account to it to clip on console too.","pc":"PC","playStation":"प्ले स्टेशन","title":"Clipping available","xbox":"Xbox"},"bringToFront":"सामने लाएँ","clearFilters":"फ़िल्टर हटाएँ","composeCancel":"Cancel highlight reel","delete":"क्लिप डिलीट करें","deleteAccept":"डिलीट करें","deleteBody":"क्या आप वाकई इस क्लिप को डिलीट करना चाहते हैं? इसे डिलीट करने के बाद वापस नहीं पाया जा सकता।","deleteCancel":"रद्द करें","deleteFailed":"क्लिप डिलीट नहीं की जा सकी। फिर से कोशिश करें।","deleteManyBody":"Are you sure you want to delete these clips? Deleting them can't be undone.","deleteManyFailed":"Couldn't delete the clips. Try again.","deleteManyTitle":"{count, plural, one {Delete # clip?} other {Delete # clips?}}","deleteManyWithReelsBody":"Are you sure you want to delete these clips? Highlight reels that use them are deleted with them. Deleting can't be undone.","deleteManyWithReelsTitle":"{count, plural, one {Delete # clip and highlight reels?} other {Delete # clips and highlight reels?}}","deleteSelected":"डिलीट करें","deleteTitle":"क्लिप हटाएं?","deleteWithReelsBody":"क्या आप वाकई इस क्लिप को डिलीट करना चाहते हैं? इसे इस्तेमाल करने वाली हाइलाइट रील्स भी इसके साथ ही डिलीट हो जाती हैं। डिलीट करने के बाद इसे वापस नहीं लाया जा सकता।","deleteWithReelsCount":"{count, plural, one {This also deletes # highlight reel.} other {This also deletes # highlight reels.}}","deleteWithReelsTitle":"क्लिप और हाईलाइट रील्स हटाएं?","displayMode":"क्लिप डिस्प्ले मोड बदलें","edit":"संपादित करें","edited":"संपादित किया गया","editorCancel":"रद्द करें","editorDiscard":"खारिज करें","editorDiscardBody":"इस क्लिप में किए गए आपके बदलाव सेव नहीं होंगे।","editorDiscardTitle":"बदलावों को खारिज करें?","editorKeep":"संपादन जारी रखें","editorSave":"सेव करें","editorSaveFailed":"आपका संपादन सेव नहीं हो पाए। फिर से कोशिश करें","empty":"कोई क्लिप नहीं","emptyCombined":"फ़िल्टर खाली है","emptyCombinedDescription":"इस फ़िल्टर में कोई क्लिप नहीं हैं।","emptyDescription":"गेम में क्लिप्स बनाएं और वे यहाँ दिखाई देंगी।","emptyFavorites":"कोई पसंदीदा नहीं","emptyFavoritesDescription":"इसे अपने पसंदीदा में जोड़ने के लिए क्लिप पर बने दिल को चुनें।","emptyFortnite":"कोई Fortnite क्लिप नहीं","emptyFortniteDescription":"इस फ़िल्टर में जोड़ने के लिए Fortnite में क्लिप बनाएँ।","emptyReels":"कोई हाईलाइट रील्स नहीं","emptyReelsDescription":"अपने क्लिप्स से एक हाइलाइट रील बनाने के लिए 'हाइलाइट रील बनाएं' चुनें।","emptyRocketLeague":"कोई Rocket League क्लिप नहीं","emptyRocketLeagueDescription":"इस फ़िल्टर में जोड़ने के लिए Rocket League में क्लिप बनाएं।","emptyUnseen":"अप टू डेट","emptyUnseenDescription":"आपने अपनी लाइब्रेरी के सभी क्लिप्स देख लिए हैं। गेम में और भी क्लिप्स बनाएं!","eventElimination":"एलिमिनेशन","eventGoal":"लक्ष्य","eventVictoryRoyale":"Victory Royale","expiresIn":"{count, plural, one {Expires in # day} other {Expires in # days}}","expiry":{"body":"{count, plural, one {Attention! Your unwatched clips will expire after # day. Watch your clips to ensure they're saved!} other {Attention! Your unwatched clips will expire after # days. Watch your clips to ensure they're saved!}}","ok":"ठीक है","title":"समाप्त होने वाले क्लिप्स"},"export":"एक्सपोर्ट करें","exportCancel":"Cancel export","exportFailed":"इस क्लिप को एक्सपोर्ट नहीं किया जा सका।","exported":"एक्सपोर्ट किया गया","favoriteAria":"{{game}} क्लिप को पसंदीदा में जोड़ें","favoriteFailed":"पसंदीदा को अपडेट नहीं किया जा सका। फिर से कोशिश करें।","filterClear":"हटाएं","filterClose":"फिल्टर बंद करें","filterFavorites":"पसंदीदा","filterGame":"गेम","filterPanel":"क्लिप फ़िल्टर्स","filterReels":"हाइलाइट रील्स","filterShow":"दिखाएँ","filterUnseen":"न देखा गया","filters":"फ़िल्टर्स","forbidden":"यह अकाउंट क्लिप्स नहीं देख सकता","gameFortnite":"Fortnite","gameRocketLeague":"Rocket League","island":{"label":"क्लिप में दिख रहे आइलैंड को यहाँ खेलें:"},"listFailed":"आपकी क्लिप्स लोड नहीं हो सकीं","loadMoreFailed":"और क्लिप लोड नहीं की जा सकीं","loadingMore":"और क्लिप लोड हो रही हैं","more":"और क्लिप एक्शन्स","mute":"म्यूट करें","newCount":"{count, plural, one {# new clip} other {# new clips}}","newCountMany":"9 से अधिक नई क्लिप्स","newTag":"नया","next":"अगली क्लिप","pause":"रोकें","play":"खेलें","playFailed":"यह क्लिप नहीं चलाई जा सकती।","previous":"पिछली क्लिप","processingBanner":{"description":"क्लिप्स प्राप्त होने में कई मिनट लग सकते हैं","title":"{count, plural, one {# clip processing…} other {# clips processing…}}"},"progressCompose":"Creating highlight reel","progressExport":"Exporting clip","progressMore":"+{{more}}","recordHint":"On PC, hold Esc in game to save a clip. You can change the key in the game's settings, under Controls.","reel":"हाईलाइट रील","reelBuild":"Create highlight reel","reelCreate":"Create highlight reel","reelCreateAction":"बनाएँ","reelCreateFailed":"Couldn't create the highlight reel.","reelFailed":"Couldn't create this highlight reel.","reelHint":"Pick {{min}} to {{max}} clips","reelMoveDown":"नीचे ले जाएं","reelMoveUp":"आगे बढ़ें","reelOrder":"Highlight reel order","reelPickedClip":"{{clip}}, number {{position}} in the reel","reelPreviewClip":"Play clip {{index}} of {{count}}","reelPreviewEmpty":"Pick clips to preview your highlight reel","reelRemove":"हटाएं","reelSummary":"{{picked}} of {{max}} clips · {{duration}}","refresh":"रिफ़्रेश करें","refreshFailed":"आपकी क्लिप्स रीफ़्रेश नहीं की जा सकीं","removeSticker":"स्टिकर हटाएं","replay":"रीप्ले","retry":"फिर से कोशिश करें","seek":"खोजें","select":"Select","selectCancel":"रद्द करें","selectedCount":"{count, plural, one {# selected} other {# selected}}","showInFolder":"फ़ोल्डर में दिखाएँ","staff":{"heading":"क्लिप्स","linkLabel":"Postparty link","linkState":{"linked":"लिंक्ड","notLinked":"Not linked","unknown":"अज्ञात"},"linkStatus":"{{state}} · {{accountId}}","mockActionsDescription":"Favorite, mark as viewed, delete, save edit and create highlight reel fail for every clip, mock clips included.","mockActionsLabel":"मॉक क्लिप ऐक्शन विफलताएं","mockBanDescription":"Shows the ban notice in place of the library, as if the account link answered banned. Nothing is signed out.","mockBanLabel":"Mock account ban","mockClipsDescription":"Adds mock tiles made from your newest loaded clip that can play: a basic one, one per upload status, one whose media won't load, unseen, seen and favorite, edited, each event, three near expiry and three highlight reels (not composed, composed, compose fails). You can favorite and delete the mock tiles; that changes only the mocks. They can't be put in a highlight reel. With no such clip loaded, it adds nothing.","mockClipsLabel":"मॉक क्लिप्स","mockConsolesDescription":"The clipping available banner lists an Xbox, a PlayStation and a Nintendo account. The banner shows only with no clips.","mockConsolesLabel":"Mock linked consoles","mockExpiryReminderDescription":"अगली बार जब आप क्लिप्स सेक्शन में जाएंगे, तब क्लिप्स खुलने के ठीक 3 सेकंड बाद एक बार समाप्त होने वाले क्लिप्स का रिमाइंडर हमेशा दिखाई देगा, ठीक वैसे ही जैसे यह पहले कभी नहीं दिखाया गया हो। इसे कभी भी दिखाए गए अनुसार सेव नहीं किया जाता है।","mockExpiryReminderLabel":"क्लिप्स की समय-सीमा समाप्त होने का मॉक रिमाइंडर","mockLatencyDescription":"हर गैलेरी अनुरोध से पहले इतने समय तक प्रतीक्षा करता है। अगले अनुरोध पर लागू होगा; इसे सूची में देखने के लिए रीफ़्रेश करें।","mockLatencyLabel":"धीमे नेटवर्क को मॉक करें","mockListFailureDescription":"क्लिप लिस्ट का पहला पेज लोड होने में विफल रहा। इसे देखने के लिए रीफ़्रेश करें।","mockListFailureLabel":"मॉक लिस्ट विफल","mockListLoadingDescription":"जब यह चालू होता है, तो यह अपने लोडिंग स्केलेटन पर क्लिप लिस्ट को रखता है।","mockListLoadingLabel":"मॉक लोडिंग लिस्ट","mockNextPageDescription":"पहले पेज के बाद के सभी पेज विफल हो जाते हैं, इसलिए नीचे स्क्रॉल करने पर फिर से कोशिश करने का विकल्प दिखाई देता है। क्लिप्स के एक से अधिक पेजों की आवश्यकता है।","mockNextPageLabel":"अगले पेज की विफलता को मॉक करें","mockOfflineDescription":"हर गैलेरी अनुरोध इस तरह विफल हो जाता है जैसे कि नेटवर्क डाउन हो। लोडेड क्लिप्स बनी रहेंगी; विफलता देखने के लिए रीफ़्रेश करें।","mockOfflineLabel":"मॉक ऑफ़लाइन","mockOption":{"custom":"कस्टम","download":"डाउनलोड करें","empty":"खाली","failed":"असफल हुआ","forbidden":"प्रतिबंधित (403)","off":"बंद","render":"Render","unavailable":"अनुपलब्ध","unsupported":"असमर्थित","write":"लिखें"},"mockPlayFailureDescription":"व्यूअर में कोई भी क्लिप प्ले नहीं हो पा रही है।","mockPlayFailureLabel":"मॉक प्लेबैक विफलता","mockSeconds":"{{count}} सेकंड","mockStickersDescription":"एडिटर की स्टिकर लिस्ट खाली आती है या लोड होने में विफल रहती है। कस्टम भी 'इस क्लिप के लिए' सेक्शन के अंतर्गत पहले तीन स्टिकर को क्लिप के अपने स्टिकर के रूप में दिखाता है।","mockStickersLabel":"मॉक स्टिकर्स","mockTile":{"basic":"बेसिक क्लिप","broken":"मीडिया लोड नहीं होगा","caption":"मॉक: {{what}}","edited":"संपादित","elimination":"एलिमिनेशन","expiryToday":"आज समाप्त हो रहा है","expiryUrgent":"कल समाप्त हो रहा है","expiryWarning":"4 दिनों में समाप्त हो जाएगा","favorite":"देखा गया और पसंदीदा","goal":"लक्ष्य","reelFails":"Highlight reel, compose fails","reelNew":"Highlight reel, not composed","reelReady":"Highlight reel, composed","statusBlocked":"ब्लॉक किया गया","statusPendingModeration":"मॉडरेशन लंबित है","statusProcessing":"प्रोसेसिंग","statusQueued":"कतारबद्ध","statusUnknown":"अज्ञात स्थिति","unseen":"न देखा गया","victory":"Victory Royale"},"mockVideoDescription":"Saving a clip to this computer and composing a highlight reel fail for this reason.","mockVideoLabel":"मॉक निर्यात विफल","unlinkBody":"Your clips are kept. The launcher won't link this account again until you sign in again or restart it.","unlinkButton":"अनलिंक करें","unlinkCancel":"रद्द करें","unlinkConfirm":"अनलिंक करें","unlinkDescription":"Unlinks this account from Postparty. Clips are kept.","unlinkFailed":"The account couldn't be unlinked. Try again.","unlinkLabel":"Postparty connection","unlinkRateLimited":"Postparty allows one unlink a minute. Try again in a minute.","unlinkTitle":"Unlink Postparty?"},"stickerLimit":"{count, plural, one {You can add up to # sticker} other {आप अधिकतम # स्टिकर जोड़ सकते हैं}}","stickersAll":"स्टिकर्स","stickersCustom":"इस क्लिप के लिए","stickersEmpty":"कोई स्टिकर उपलब्ध नहीं हैं","stickersFailed":"कुछ गलत हो गया है। स्टिकर्स लोड नहीं किए जा सके।","title":"क्लिप्स","trimEndLabel":"अंत से ट्रिम करें","trimRange":"{{start}} – {{end}} · {{length}}s","trimStartLabel":"शुरुआत से ट्रिम करें","unavailable":"क्लिप्स लोड नहीं हो सकीं।","unavailableRefused":"इस अकाउंट के लिए क्लिप्स उपलब्ध नहीं है।","unfavoriteAria":"पसंदीदा में से {{game}} क्लिप हटाएं","unmute":"अनम्यूट करें","uploadStatus":{"blocked":"ब्लॉक किया गया","pendingModeration":"मॉडरेशन लंबित है","processing":"प्रोसेसिंग","queued":"कतारबद्ध","unknown":"अज्ञात स्थिति"}}`,
+  ),
+  i = {
     copyDetails: `त्रुटि विवरण कॉपी करें`,
     reload: `रीलोड करें`,
     reloadPrompt: `कोई अनपेक्षित गड़बड़ी हो गई। कृपया फिर से लोड करें।`,
     title: `कुछ गलत हुआ`,
     unexpected: `कोई अनपेक्षित त्रुटि हुई है`,
   },
-  i = { createFailed: `Fab नहीं खोला जा सका। कुछ देर में फिर से कोशिश करें।` },
-  a = {
+  a = { createFailed: `Fab नहीं खोला जा सका। कुछ देर में फिर से कोशिश करें।` },
+  o = {
     restoredNotice: `लॉन्चर अनइंस्टॉल करते समय आपने जो गेम्स और ऐप्स रखे थे, वे आपकी लाइब्रेरी में वापस आ गए हैं।`,
   },
-  o = `लोड हो रहा है…`,
-  s = {
+  s = `लोड हो रहा है…`,
+  c = {
     autoAddedNotice: `{{label}} को आपकी टॉप बार में जोड़ा गया है`,
     autoAddedNoticeAction: `कस्टमाइज़ करें`,
+    clips: `क्लिप्स`,
     communities: `समुदाय`,
     develop: `डेवलप करें`,
     developerNews: `डेवलपर समाचार`,
@@ -35,7 +39,7 @@ var t = e({ default: () => m }),
     trimmedRemovedNotice: `कुछ टॉप बार एंट्री सीमा से ज़्यादा थीं और टॉप बार सहेजने पर हटा दी गईं।`,
     unrealEngine: `Unreal Engine`,
   },
-  c = {
+  l = {
     itemAria: `{{title}}`,
     launchAria: `{{title}} लॉन्च करें`,
     notInstalled: `इंस्टॉल नहीं है`,
@@ -45,7 +49,7 @@ var t = e({ default: () => m }),
     running: `चल रहा है`,
     title: `क्विक लॉन्च`,
   },
-  l = {
+  u = {
     emptyBody: `आपके द्वारा लॉन्च किए गए गेम और ऐप यहाँ दिखाई देंगे।`,
     emptyTitle: `कोई हालिया लॉन्च नहीं`,
     itemAria: `{{title}}`,
@@ -60,13 +64,14 @@ var t = e({ default: () => m }),
     title: `हालिया`,
     triggerAria: `हाल ही में खेले गए गेम्स`,
   },
-  u = {
+  d = {
     account: `मेरा अकाउंट`,
     accountBalance: `अकाउंट बैलेंस`,
     changeAccount: `अकाउंट स्विच करें`,
     coupons: `कूपन्स`,
     epicRewards: `Epic पुरस्कार`,
     exit: `बाहर निकलें`,
+    fabRefundPolicy: `Fab रिफंड नीति`,
     gifts: `गिफ़्ट`,
     menuAria: `शैल मेनू`,
     privacyPolicy: `गोपनीयता नीति`,
@@ -83,8 +88,8 @@ var t = e({ default: () => m }),
     termsPolicies: `शर्तें और नीतियां`,
     triggerAria: `शैल मेन्यू खोलें`,
   },
-  d = { createFailed: `स्टोर नहीं खोला जा सका। कुछ देर में फिर से कोशिश करें।` },
-  f = {
+  f = { createFailed: `स्टोर नहीं खोला जा सका। कुछ देर में फिर से कोशिश करें।` },
+  p = {
     applyingHint: `इसमें थोड़ा समय लग सकता है।`,
     applyingTitle: `अपडेट इंस्टॉल किया जा रहा है`,
     applyingVersionLine: `वर्शन {{version}}`,
@@ -120,29 +125,30 @@ var t = e({ default: () => m }),
     retryDownloadTooltip: `अपडेट डाउनलोड असफल हुआ। दोबारा कोशिश करें।`,
     versionLine: `आपका वर्ज़न: {{current}} -- नवीनतम: {{latest}}`,
   },
-  p = {
+  m = {
     close: `विंडो बंद करें`,
     maximize: `विंडो को बड़ा करें`,
     minimize: `विंडो को छोटा करें`,
     restore: `विंडो रीस्टोर करें`,
   },
-  m = {
+  h = {
     brand: n,
-    errorBoundary: r,
-    fabWebview: i,
-    keptContent: a,
-    loading: o,
-    navigation: s,
-    quickLaunch: c,
-    recent: l,
-    shellMenu: u,
-    storeWebview: d,
-    update: f,
-    window: p,
+    clips: r,
+    errorBoundary: i,
+    fabWebview: a,
+    keptContent: o,
+    loading: s,
+    navigation: c,
+    quickLaunch: l,
+    recent: u,
+    shellMenu: d,
+    storeWebview: f,
+    update: p,
+    window: m,
     windowMenu: { close: `बंद करें`, maximize: `बड़ा करें`, minimize: `छोटा करें`, restore: `रीस्टोर करें` },
   },
-  h = e({ default: () => g }),
-  g = {
+  g = e({ default: () => _ }),
+  _ = {
     account: {
       fallback: `अकाउंट`,
       settings: `सेटिंग्स`,
@@ -186,8 +192,8 @@ var t = e({ default: () => m }),
       waitingTitle: `अपने ब्राउज़र में जारी रखें`,
     },
   },
-  _ = e({ default: () => v }),
-  v = {
+  v = e({ default: () => y }),
+  y = {
     actions: {
       back: `पीछे जाएं`,
       cancel: `रद्द करें`,
@@ -244,8 +250,8 @@ var t = e({ default: () => m }),
       storeStart: `स्टोर सामग्री`,
     },
   },
-  y = e({ default: () => b }),
-  b = {
+  b = e({ default: () => x }),
+  x = {
     actions: {
       cancel: `रद्द करें`,
       clearHistoryForever: `इतिहास मिटाएँ`,
@@ -398,10 +404,10 @@ var t = e({ default: () => m }),
       resume: `दोबारा शुरू करें`,
     },
   },
-  x = e({ default: () => S }),
-  S = {
+  S = e({ default: () => C }),
+  C = {
     byCode: JSON.parse(
-      `{"ADDON_NOT_READY":"इस गेम का एक हिस्सा अभी तक इंस्टॉल या अपडेट नहीं हुआ है। गेम को रीज़्यूम या अपडेट करें या {{label}} के तहत ऐड-ऑन को बंद करें, फिर दोबारा कोशिश करें।","ALREADY_INSTALLING":"यह पहले से इंस्टॉल हो रहा है या इंस्टॉल है।","ARTIFACT_NOT_RELEASED":"यह टाइटल अभी उपलब्ध नहीं है। इसकी रिलीज़ की तारीख करीब आने पर दोबारा देखें।","AUTH_ERROR":"साइन इन असफल हुआ कृपया फिर से साइन इन करें।","CACHE_CORRUPTED":"स्थानीय डेटा दूषित हो गया और रीसेट कर दिया गया है।","COMPONENT_LIST_UNAVAILABLE":"इस गेम के इंस्टॉल विकल्प पढ़े नहीं जा सके। अपना कनेक्शन जाँचें और दोबारा कोशिश करें।","DATA_DRIVE_FULL":"The drive with the launcher's data is full. Free up space there, then try again.","DOWNLOAD_ERROR":"डाउनलोड पूरा नहीं किया जा सका।","DOWNLOAD_NOT_PERMITTED":"यह शीर्षक अभी इस अकाउंट से डाउनलोड नहीं किया जा सकता।","ENGINE_EDITOR_RUNNING":"एक Unreal Editor इन फ़ाइलों का उपयोग कर रहा है। इसे बंद करें और पुनः प्रयास करें।","EOS_ERROR":"Epic Online Services की एक सुविधा काम नहीं कर रही है। कुछ सोशल और इन-गेम सुविधाएं अनुपलब्ध हो सकती हैं।","EULA_DECLINED":"जारी रखने के लिए आपको लाइसेंस समझौता स्वीकार करना होगा।","EULA_UNVERIFIED":"This game's license agreement couldn't be checked. Connect to the internet, then try again.","FAB_ANOTHER_BUILD_OFFLINE":"You're currently offline. Your downloaded copy of this item isn't compatible with this engine version. Please reconnect to the Internet to continue.","FAB_ERROR":"Fab वह पूरा नहीं कर सका। कुछ देर में फिर से कोशिश करें।","FEEDBACK_CONTENT_REJECTED":"माफ़ करें, हम यह फ़ीडबैक सबमिट नहीं कर सकते क्योंकि इसमें अनुचित भाषा, तस्वीरें या व्यक्तिगत जानकारी है। अपना फ़ीडबैक दोबारा लिखें या स्क्रीनशॉट हटाएँ।","FEEDBACK_REJECTED":"फीडबैक सेवा ने इस रिपोर्ट को अस्वीकार कर दिया। यह साइन-इन की समस्या नहीं है, इसलिए दोबारा साइन इन करने से मदद नहीं मिलेगी। अगर ऐसा होता रहता है, तो कोई दूसरा नेटवर्क आज़माएँ।","FEEDBACK_TOO_LARGE":"यह रिपोर्ट बहुत बड़ी है, इसलिए भेजी नहीं जा सकती। छोटा स्क्रीनशॉट उपयोग करें, या इसे बिना स्क्रीनशॉट के भेजें।","FILES_IN_USE":"कुछ फ़ाइलें उपयोग में हैं, इसलिए यह पूरा नहीं हो सका। उनका उपयोग कर रहे प्रोग्राम बंद करें, फिर फिर से कोशिश करें।","FILES_STAY_DAMAGED":"बार-बार डाउनलोड किए जाने के बाद भी इस गेम की कुछ फ़ाइलें अभी भी क्षतिग्रस्त थीं। इसका आमतौर पर मतलब यह है कि इस कंप्यूटर में कोई चीज़ उन्हें बदल रही है, जैसे कि एंटीवायरस, मेमोरी या ड्राइव। उन्हें चेक करें, या गेम को किसी दूसरी ड्राइव में इंस्टॉल करें।","GAME_IN_ACTIVE_OPERATION":"यह गेम इंस्टॉल, अपडेट या सत्यापित किया जा रहा है। उसके पूरा होने के बाद फिर से कोशिश करें।","IMPORTED_SELECTION_UNAVAILABLE":"इस गेम के लिए पिछले लॉन्चर का इंस्टॉल डेटा मौजूद नहीं है, इसलिए इसका डाउनलोड फिर से शुरू नहीं किया जा सकता। गेम को अनइंस्टॉल करें और इसे फिर से इंस्टॉल करें।","INSTALLATION_NEEDS_REPAIR":"इस गेम के लिए एक आवश्यक कंपोनेंट इंस्टॉल होना चाहिए और इसका इंस्टॉलेशन डेटा अधूरा है। इंस्टॉलेशन को रिपेयर करें, फिर से कोशिश करें।","INSTALL_DRIVE_CORRUPT":"जिस ड्राइव पर यह गेम इंस्टॉल है, उसमें गड़बड़ियां हैं। ड्राइव में गड़बड़ियों की जांच करें या गेम को किसी दूसरी ड्राइव में इंस्टॉल करें।","INSTALL_FOLDER_NOT_WRITABLE":"लॉन्चर के पास इस गेम के फ़ोल्डर में फ़ाइलें बदलने की अनुमति नहीं है, क्योंकि यह केवल पढ़ने योग्य या सुरक्षित है।","INSTALL_FOLDER_REMOVED":"इस गेम का इंस्टॉल फ़ोल्डर गायब है। खेलने के लिए इसे फिर से इंस्टॉल करें।","INSTALL_LOCATION_NOT_RESPONDING":"इंस्टॉलेशन वाली ड्राइव ने काम करना बंद कर दिया है। जाँच लें कि वह कनेक्ट है और ठीक से काम कर रही है। फिर दोबारा कोशिश करें।","INSTALL_LOCATION_OCCUPIED":"उस फ़ोल्डर में पहले से ही कोई और इंस्टॉलेशन मौजूद है। कोई और स्थान चुनें।","INSTALL_LOCATION_UNAVAILABLE":"इंस्टॉल स्थान उपलब्ध नहीं है। ड्राइव को फिर से कनेक्ट करें, या कोई और जगह चुनें, और फिर से कोशिश करें।","INSTALL_SELECTION_MATCHED_NOTHING":"चुने गए घटकों में से कोई भी इस बिल्ड में शामिल नहीं है, इसलिए डाउनलोड करने के लिए कुछ भी नहीं था। इंस्टॉल विकल्प खोलें और फिर से चुनें।","INSTALL_TREE_INCOMPLETE":"इस गेम या इसके किसी ऐड-ऑन का इंस्टॉल या अपडेट होना अभी पूरा नहीं हुआ है। इसे रीज़्यूम करें और फिर से कोशिश करें।","INSUFFICIENT_DISK_SPACE":"डिस्क पर पर्याप्त स्पेस नहीं है। स्पेस खाली करें, फिर दोबारा कोशिश करें।","INVALID_INPUT":"दी गई जानकारी मान्य नहीं है।","INVALID_STATE":"लॉन्चर अनपेक्षित स्थिति में है। कृपया रीस्टार्ट करें।","IO_ERROR":"फ़ाइल सिस्टम में त्रुटि हुई है।","LAUNCHER_DATA_ACCESS_DENIED":"The launcher can't write to its own data folder. Check that folder's permissions, then try again.","LAUNCHER_DATA_REMOVAL_IN_PROGRESS":"लॉन्चर डेटा पहले ही हटाया जा रहा है।","LAUNCHER_DATA_REMOVAL_ISOLATED_DEFAULT_ROOT":"जब आइसोलेटेड क्रेडेंशियल आपके सामान्य डेटा फ़ोल्डर का उपयोग करते हैं, तो लॉन्चर डेटा को हटाया नहीं जा सकता है।","LAUNCHER_DATA_REMOVAL_REFUSED":"कुछ अभी भी चल रहा है। इसे बंद करें, फिर फिर से कोशिश करें।","LAUNCHER_DATA_REMOVED":"लॉन्चर डेटा हटा दिया गया था। जारी रखने के लिए लॉन्चर को रीस्टार्ट करें।","LAUNCHER_DATA_WRITE_FAILED":"The launcher couldn't save to its own data folder. Try again.","LOOPBACK_BIND_FAILED":"इस कंप्यूटर पर साइन इन करने के लिए ज़रूरी लोकल पोर्ट को खोला नहीं जा सका। फिर से कोशिश करें और अगर यह होता रहता है, तो अपना कंप्यूटर रीस्टार्ट करें।","LOOPBACK_BIND_NOT_PERMITTED":"साइन इन करने के लिए एक स्थानीय पोर्ट की आवश्यकता है और इस कंप्यूटर पर सुरक्षा सॉफ़्टवेयर इसे ब्लॉक कर रहा है। अपनी फ़ायरवॉल सेटिंग्स जांचें और फिर से कोशिश करें।","LOOPBACK_PORT_UNAVAILABLE":"इस कंप्यूटर पर साइन इन पूरा करने के लिए कोई स्थानीय पोर्ट खाली नहीं था। थोड़ी देर में फिर से कोशिश करें, या अगर ऐसा होता रहता है, तो अपना कंप्यूटर रीस्टार्ट करें।","NETWORK_ERROR":"नेटवर्क त्रुटि। अपना कनेक्शन जाँचें और दोबारा कोशिश करें।","NOT_FOUND":"अनुरोधित आइटम नहीं मिला।","PARENT_DIRECTORY_MISMATCH":"यह ऐड-ऑन केवल अपने गेम के फ़ोल्डर में ही इंस्टॉल किया जा सकता है। इसके बजाय, उसे उस गेम से इंस्टॉल करें।","PARENT_INSTALL_STARTING":"जिस गेम के अंदर ये चलता है, वह इंस्टॉल होना अभी शुरू ही हुआ है। कुछ देर में फिर से कोशिश करें।","PARENT_NOT_INSTALLED":"यह ऐसे गेम में चलता है, जो इंस्टॉल नहीं है। उस गेम को इंस्टॉल करें, फिर से कोशिश करें।","PLATFORM_UNAVAILABLE":"यह शीर्षक आपके प्लेटफॉर्म पर उपलब्ध नहीं है।","PREREQ_INSTALL_FAILED":"इस गेम के लिए ज़रूरी एक कंपोनेंट इंस्टॉल नहीं हो सका, इसलिए गेम शुरू नहीं हो सकता। दोबारा कोशिश करें या इंस्टॉलेशन सुधारें।","PRODUCT_NOT_AVAILABLE":"यह प्रोडक्ट आपके अकाउंट के लिए उपलब्ध नहीं है।","PROJECT_NAME_TAKEN":"वहाँ इस प्रोजेक्ट नाम का एक फ़ोल्डर पहले से मौजूद है। कोई अन्य नाम या स्थान चुनें।","PROJECT_UNAVAILABLE":"यह प्रोजेक्ट हटा दिया गया है या कहीं और ले जाया गया है, या इसकी फ़ाइल पढ़ी नहीं जा सकती।","RATE_LIMITED":"आप यह बहुत बार कर रहे हैं। कृपया कुछ क्षण प्रतीक्षा करें और फिर से प्रयास करें।","SELF_UPDATE_NOT_WRITABLE":"आपके पास लॉन्चर को उसके वर्तमान फ़ोल्डर में अपडेट करने की अनुमति नहीं है। अपडेट इंस्टॉल करने के लिए किसी एडमिनिस्ट्रेटर से कहें या लॉन्चर को अपने स्वामित्व वाले फ़ोल्डर में ले जाएं।","SELF_UPDATE_UNAVAILABLE":"अभी इंस्टॉल करने के लिए कोई लॉन्चर अपडेट उपलब्ध नहीं है। बाद में दोबारा कोशिश करें।","SERIALIZATION_ERROR":"लॉन्चर को एक सेवा से अप्रत्याशित डेटा प्राप्त हुआ।","SERVER_ERROR":"एक सेवा अनुपलब्ध है। कृपया कुछ देर बाद दोबारा कोशिश करें।","SIGN_IN_ALREADY_IN_PROGRESS":"साइन-इन अभी पूरा हो रहा है। कुछ क्षण प्रतीक्षा करें और फिर से कोशिश करें।","UPDATE_REQUIRED":"यह गेम अपडेट हो रहा है। अपडेट पूरा होने के बाद आप खेल सकते हैं।"}`,
+      `{"ADDON_NOT_READY":"इस गेम का एक हिस्सा अभी तक इंस्टॉल या अपडेट नहीं हुआ है। गेम को रीज़्यूम या अपडेट करें या {{label}} के तहत ऐड-ऑन को बंद करें, फिर दोबारा कोशिश करें।","ALREADY_INSTALLING":"यह पहले से इंस्टॉल हो रहा है या इंस्टॉल है।","ARTIFACT_NOT_RELEASED":"यह टाइटल अभी उपलब्ध नहीं है। इसकी रिलीज़ की तारीख करीब आने पर दोबारा देखें।","AUTH_ERROR":"साइन इन असफल हुआ कृपया फिर से साइन इन करें।","CACHE_CORRUPTED":"स्थानीय डेटा दूषित हो गया और रीसेट कर दिया गया है।","COMPONENT_LIST_UNAVAILABLE":"इस गेम के इंस्टॉल विकल्प पढ़े नहीं जा सके। अपना कनेक्शन जाँचें और दोबारा कोशिश करें।","DATA_DRIVE_FULL":"लॉन्चर का डेटा रखने वाला ड्राइव पूरा भर गया है। वहाँ स्पेस खाली करें, फिर दोबारा कोशिश करें।","DOWNLOAD_ERROR":"डाउनलोड पूरा नहीं किया जा सका।","DOWNLOAD_NOT_PERMITTED":"यह शीर्षक अभी इस अकाउंट से डाउनलोड नहीं किया जा सकता।","ENGINE_EDITOR_RUNNING":"एक Unreal Editor इन फ़ाइलों का उपयोग कर रहा है। इसे बंद करें और पुनः प्रयास करें।","EOS_ERROR":"Epic Online Services की एक सुविधा काम नहीं कर रही है। कुछ सोशल और इन-गेम सुविधाएं अनुपलब्ध हो सकती हैं।","EULA_DECLINED":"जारी रखने के लिए आपको लाइसेंस समझौता स्वीकार करना होगा।","EULA_UNVERIFIED":"इस गेम के लाइसेंस समझौते की जाँच नहीं की जा सकी। इंटरनेट से कनेक्ट करें, फिर दोबारा प्रयास करें।","FAB_ANOTHER_BUILD_OFFLINE":"आप अभी ऑफ़लाइन हैं। इस आइटम की आपकी डाउनलोड की गई कॉपी इस इंजन संस्करण के साथ संगत नहीं है। जारी रखने के लिए कृपया इंटरनेट से दोबारा कनेक्ट करें।","FAB_ERROR":"Fab वह पूरा नहीं कर सका। कुछ देर में फिर से कोशिश करें।","FEEDBACK_CONTENT_REJECTED":"माफ़ करें, हम यह फ़ीडबैक सबमिट नहीं कर सकते क्योंकि इसमें अनुचित भाषा, तस्वीरें या व्यक्तिगत जानकारी है। अपना फ़ीडबैक दोबारा लिखें या स्क्रीनशॉट हटाएँ।","FEEDBACK_REJECTED":"फीडबैक सेवा ने इस रिपोर्ट को अस्वीकार कर दिया। यह साइन-इन की समस्या नहीं है, इसलिए दोबारा साइन इन करने से मदद नहीं मिलेगी। अगर ऐसा होता रहता है, तो कोई दूसरा नेटवर्क आज़माएँ।","FEEDBACK_TOO_LARGE":"यह रिपोर्ट बहुत बड़ी है, इसलिए भेजी नहीं जा सकती। छोटा स्क्रीनशॉट उपयोग करें, या इसे बिना स्क्रीनशॉट के भेजें।","FILES_IN_USE":"कुछ फ़ाइलें उपयोग में हैं, इसलिए यह पूरा नहीं हो सका। उनका उपयोग कर रहे प्रोग्राम बंद करें, फिर फिर से कोशिश करें।","FILES_STAY_DAMAGED":"बार-बार डाउनलोड किए जाने के बाद भी इस गेम की कुछ फ़ाइलें अभी भी क्षतिग्रस्त थीं। इसका आमतौर पर मतलब यह है कि इस कंप्यूटर में कोई चीज़ उन्हें बदल रही है, जैसे कि एंटीवायरस, मेमोरी या ड्राइव। उन्हें चेक करें, या गेम को किसी दूसरी ड्राइव में इंस्टॉल करें।","GAME_IN_ACTIVE_OPERATION":"यह गेम इंस्टॉल, अपडेट या सत्यापित किया जा रहा है। उसके पूरा होने के बाद फिर से कोशिश करें।","IMPORTED_SELECTION_UNAVAILABLE":"इस गेम के लिए पिछले लॉन्चर का इंस्टॉल डेटा मौजूद नहीं है, इसलिए इसका डाउनलोड फिर से शुरू नहीं किया जा सकता। गेम को अनइंस्टॉल करें और इसे फिर से इंस्टॉल करें।","INSTALLATION_NEEDS_REPAIR":"इस गेम के लिए एक आवश्यक कंपोनेंट इंस्टॉल होना चाहिए और इसका इंस्टॉलेशन डेटा अधूरा है। इंस्टॉलेशन को रिपेयर करें, फिर से कोशिश करें।","INSTALL_DRIVE_CORRUPT":"जिस ड्राइव पर यह गेम इंस्टॉल है, उसमें गड़बड़ियां हैं। ड्राइव में गड़बड़ियों की जांच करें या गेम को किसी दूसरी ड्राइव में इंस्टॉल करें।","INSTALL_FOLDER_NOT_WRITABLE":"लॉन्चर के पास इस गेम के फ़ोल्डर में फ़ाइलें बदलने की अनुमति नहीं है, क्योंकि यह केवल पढ़ने योग्य या सुरक्षित है।","INSTALL_FOLDER_REMOVED":"इस गेम का इंस्टॉल फ़ोल्डर गायब है। खेलने के लिए इसे फिर से इंस्टॉल करें।","INSTALL_LOCATION_NOT_RESPONDING":"इंस्टॉलेशन वाली ड्राइव ने काम करना बंद कर दिया है। जाँच लें कि वह कनेक्ट है और ठीक से काम कर रही है। फिर दोबारा कोशिश करें।","INSTALL_LOCATION_OCCUPIED":"उस फ़ोल्डर में पहले से ही कोई और इंस्टॉलेशन मौजूद है। कोई और स्थान चुनें।","INSTALL_LOCATION_UNAVAILABLE":"इंस्टॉल स्थान उपलब्ध नहीं है। ड्राइव को फिर से कनेक्ट करें, या कोई और जगह चुनें, और फिर से कोशिश करें।","INSTALL_SELECTION_MATCHED_NOTHING":"चुने गए घटकों में से कोई भी इस बिल्ड में शामिल नहीं है, इसलिए डाउनलोड करने के लिए कुछ भी नहीं था। इंस्टॉल विकल्प खोलें और फिर से चुनें।","INSTALL_TREE_INCOMPLETE":"इस गेम या इसके किसी ऐड-ऑन का इंस्टॉल या अपडेट होना अभी पूरा नहीं हुआ है। इसे रीज़्यूम करें और फिर से कोशिश करें।","INSUFFICIENT_DISK_SPACE":"डिस्क पर पर्याप्त स्पेस नहीं है। स्पेस खाली करें, फिर दोबारा कोशिश करें।","INVALID_INPUT":"दी गई जानकारी मान्य नहीं है।","INVALID_STATE":"लॉन्चर अनपेक्षित स्थिति में है। कृपया रीस्टार्ट करें।","IO_ERROR":"फ़ाइल सिस्टम में त्रुटि हुई है।","LAUNCHER_DATA_ACCESS_DENIED":"The launcher can't write to its own data folder. Check that folder's permissions, then try again.","LAUNCHER_DATA_REMOVAL_IN_PROGRESS":"लॉन्चर डेटा पहले ही हटाया जा रहा है।","LAUNCHER_DATA_REMOVAL_ISOLATED_DEFAULT_ROOT":"जब आइसोलेटेड क्रेडेंशियल आपके सामान्य डेटा फ़ोल्डर का उपयोग करते हैं, तो लॉन्चर डेटा को हटाया नहीं जा सकता है।","LAUNCHER_DATA_REMOVAL_REFUSED":"कुछ अभी भी चल रहा है। इसे बंद करें, फिर फिर से कोशिश करें।","LAUNCHER_DATA_REMOVED":"लॉन्चर डेटा हटा दिया गया था। जारी रखने के लिए लॉन्चर को रीस्टार्ट करें।","LAUNCHER_DATA_WRITE_FAILED":"The launcher couldn't save to its own data folder. Try again.","LOOPBACK_BIND_FAILED":"इस कंप्यूटर पर साइन इन करने के लिए ज़रूरी लोकल पोर्ट को खोला नहीं जा सका। फिर से कोशिश करें और अगर यह होता रहता है, तो अपना कंप्यूटर रीस्टार्ट करें।","LOOPBACK_BIND_NOT_PERMITTED":"साइन इन करने के लिए एक स्थानीय पोर्ट की आवश्यकता है और इस कंप्यूटर पर सुरक्षा सॉफ़्टवेयर इसे ब्लॉक कर रहा है। अपनी फ़ायरवॉल सेटिंग्स जांचें और फिर से कोशिश करें।","LOOPBACK_PORT_UNAVAILABLE":"इस कंप्यूटर पर साइन इन पूरा करने के लिए कोई स्थानीय पोर्ट खाली नहीं था। थोड़ी देर में फिर से कोशिश करें, या अगर ऐसा होता रहता है, तो अपना कंप्यूटर रीस्टार्ट करें।","NETWORK_ERROR":"नेटवर्क त्रुटि। अपना कनेक्शन जाँचें और दोबारा कोशिश करें।","NOT_ENTITLED":"This isn't in your account yet. Try again to accept its license and add it.","NOT_FOUND":"अनुरोधित आइटम नहीं मिला।","PARENT_DIRECTORY_MISMATCH":"यह ऐड-ऑन केवल अपने गेम के फ़ोल्डर में ही इंस्टॉल किया जा सकता है। इसके बजाय, उसे उस गेम से इंस्टॉल करें।","PARENT_INSTALL_STARTING":"जिस गेम के अंदर ये चलता है, वह इंस्टॉल होना अभी शुरू ही हुआ है। कुछ देर में फिर से कोशिश करें।","PARENT_NOT_INSTALLED":"यह ऐसे गेम में चलता है, जो इंस्टॉल नहीं है। उस गेम को इंस्टॉल करें, फिर से कोशिश करें।","PLATFORM_UNAVAILABLE":"यह शीर्षक आपके प्लेटफॉर्म पर उपलब्ध नहीं है।","PREREQ_INSTALL_FAILED":"इस गेम के लिए ज़रूरी एक कंपोनेंट इंस्टॉल नहीं हो सका, इसलिए गेम शुरू नहीं हो सकता। दोबारा कोशिश करें या इंस्टॉलेशन सुधारें।","PRODUCT_NOT_AVAILABLE":"यह प्रोडक्ट आपके अकाउंट के लिए उपलब्ध नहीं है।","PROJECT_NAME_TAKEN":"वहाँ इस प्रोजेक्ट नाम का एक फ़ोल्डर पहले से मौजूद है। कोई अन्य नाम या स्थान चुनें।","PROJECT_UNAVAILABLE":"यह प्रोजेक्ट हटा दिया गया है या कहीं और ले जाया गया है, या इसकी फ़ाइल पढ़ी नहीं जा सकती।","RATE_LIMITED":"आप यह बहुत बार कर रहे हैं। कृपया कुछ क्षण प्रतीक्षा करें और फिर से प्रयास करें।","SELF_UPDATE_NOT_WRITABLE":"आपके पास लॉन्चर को उसके वर्तमान फ़ोल्डर में अपडेट करने की अनुमति नहीं है। अपडेट इंस्टॉल करने के लिए किसी एडमिनिस्ट्रेटर से कहें या लॉन्चर को अपने स्वामित्व वाले फ़ोल्डर में ले जाएं।","SELF_UPDATE_UNAVAILABLE":"अभी इंस्टॉल करने के लिए कोई लॉन्चर अपडेट उपलब्ध नहीं है। बाद में दोबारा कोशिश करें।","SERIALIZATION_ERROR":"लॉन्चर को एक सेवा से अप्रत्याशित डेटा प्राप्त हुआ।","SERVER_ERROR":"एक सेवा अनुपलब्ध है। कृपया कुछ देर बाद दोबारा कोशिश करें।","SIGN_IN_ALREADY_IN_PROGRESS":"साइन-इन अभी पूरा हो रहा है। कुछ क्षण प्रतीक्षा करें और फिर से कोशिश करें।","UPDATE_REQUIRED":"यह गेम अपडेट हो रहा है। अपडेट पूरा होने के बाद आप खेल सकते हैं।"}`,
     ),
     byCodeOnMac: {
       INSTALL_DRIVE_CORRUPT: `जिस ड्राइव पर यह गेम इंस्टॉल है, उसमें गड़बड़ियां हैं। इसे macOS Disk Utility ऐप में First Aid से ठीक करें या गेम को किसी दूसरी ड्राइव में इंस्टॉल करें।`,
@@ -427,8 +433,8 @@ var t = e({ default: () => m }),
     },
     unknown: `कुछ गलत हुआ। कृपया दोबारा कोशिश करें।`,
   },
-  C = e({ default: () => w }),
-  w = {
+  w = e({ default: () => T }),
+  T = {
     accept: `स्वीकार करें`,
     accepting: `स्वीकार किया जा रहा है...`,
     dismiss: `खारिज करें`,
@@ -437,8 +443,8 @@ var t = e({ default: () => m }),
     readAndAgree: `मैंने अंतिम उपयोगकर्ता लाइसेंस समझौता पढ़ लिया है और उससे सहमत हूँ`,
     title: `एंड यूज़र लाइसेंस एग्रीमेंट`,
   },
-  T = e({ default: () => E }),
-  E = {
+  E = e({ default: () => D }),
+  D = {
     badge: { aria: `{{store}} द्वारा प्रबंधित। अपडेट Epic Games द्वारा प्रबंधित नहीं किए जाते हैं।` },
     filters: { source: `स्रोत` },
     launch: { failed: `यह गेम {{store}} को नहीं दिया जा सका। {{store}} खोलें और वहां से लॉन्च करें।` },
@@ -465,8 +471,8 @@ var t = e({ default: () => m }),
       tooltip: `{{store}} ने इस गेम को इंस्टॉल किया है और इसका प्रबंधन करते हैं। {{store}} को इंस्टॉल, अपडेट या ठीक करने के लिए खोलें।`,
     },
   },
-  D = e({ default: () => ee }),
-  ee = {
+  ee = e({ default: () => O }),
+  O = {
     addToProject: {
       cancel: `रद्द करें`,
       createProject: { create: `प्रोजेक्ट बनाएँ`, creating: `बनाया जा रहा है…`, title: `प्रोजेक्ट बनाएँ` },
@@ -542,8 +548,8 @@ var t = e({ default: () => m }),
     },
     reveal: { onDisk: `डिस्क पर दिखाएँ` },
   },
-  O = e({ default: () => k }),
-  k = {
+  k = e({ default: () => A }),
+  A = {
     cancel: `रद्द करें`,
     consent: `The information you include is sent to Epic`,
     description: {
@@ -587,8 +593,8 @@ var t = e({ default: () => m }),
     },
     uploadLogs: { label: `अपलोड के लॉग` },
   },
-  A = e({ default: () => j }),
-  j = {
+  j = e({ default: () => M }),
+  M = {
     removeV1: {
       blocked: {
         downloadInProgress: `पुराने Epic Games Launcher में डाउनलोड या रिपेयर की प्रक्रिया अभी भी रुकी हुई है। कुछ समय प्रतीक्षा करें, फिर दोबारा {{label}} चुनें।`,
@@ -695,8 +701,8 @@ var t = e({ default: () => m }),
       title: `Epic Games Launcher विकसित हुआ है`,
     },
   },
-  M = e({ default: () => N }),
-  N = {
+  N = e({ default: () => P }),
+  P = {
     actions: {
       addToCollection: `संग्रह में जोड़ें`,
       addToFavorites: `पसंदीदा में जोड़ें`,
@@ -1117,8 +1123,8 @@ var t = e({ default: () => m }),
       title: `{{title}} अनइंस्टॉल करें?`,
     },
   },
-  P = e({ default: () => F }),
-  F = {
+  F = e({ default: () => I }),
+  I = {
     bottomBar: {
       found_one: `{{count}} गेम मिला`,
       found_other: `{{count}} गेम्स मिले`,
@@ -1155,8 +1161,8 @@ var t = e({ default: () => m }),
       imported_zero: `कोई आइटम आयात नहीं किए गए`,
     },
   },
-  I = e({ default: () => L }),
-  L = {
+  L = e({ default: () => R }),
+  R = {
     error: {
       cancelled: `इंस्टॉलेशन रद्द किया गया`,
       close: `बंद करें`,
@@ -1231,8 +1237,8 @@ var t = e({ default: () => m }),
       title: `{{appName}} अनइंस्टॉल करें?`,
     },
   },
-  R = e({ default: () => z }),
-  z = {
+  z = e({ default: () => B }),
+  B = {
     card: { untitledSubscription: `सब्सक्रिप्शन` },
     collectionDetail: {
       backAria: `संग्रह पर वापस जाएँ`,
@@ -1400,13 +1406,7 @@ var t = e({ default: () => m }),
       headerPlaceholder: `लाइब्रेरी सर्च करें...`,
       placeholder: `लाइब्रेरी खोजें`,
     },
-    segments: {
-      allContent: `सभी कंटेंट`,
-      apps: `ऐप्स और एडिटर`,
-      backends: `FN बैकएंड`,
-      favorites: `पसंदीदा`,
-      games: `गेम्स`,
-    },
+    segments: { allContent: `सभी कंटेंट`, apps: `ऐप्स और एडिटर`, favorites: `पसंदीदा`, games: `गेम्स` },
     sort: {
       "alphabeticalA-Z": `एल्फ़ाबेटिकल A-Z`,
       "alphabeticalZ-A": `एल्फ़ाबेटिकल Z-A`,
@@ -1439,7 +1439,6 @@ var t = e({ default: () => m }),
       apps: `ऐप्स और एडिटर्स`,
       appsAndEditors: `ऐप्स और एडिटर`,
       aria: `लाइब्रेरी टैब`,
-      backends: `FN बैकएंड`,
       collections: `संग्रह`,
       favorites: `पसंदीदा`,
       filteredCount: `{{total}} में से {{filtered}} आपके फ़िल्टर से मेल खाते हैं`,
@@ -1463,20 +1462,14 @@ var t = e({ default: () => m }),
       viewModeMenuAria: `व्यू मोड चुनें`,
     },
     unified: {
-      category: {
-        all: `सभी`,
-        apps: `ऐप्स और एडिटर`,
-        backends: `FN बैकएंड`,
-        favorites: `पसंदीदा`,
-        games: `गेम्स`,
-      },
+      category: { all: `सभी`, apps: `ऐप्स और एडिटर`, favorites: `पसंदीदा`, games: `गेम्स` },
       categoryGroupAria: `कैटेगरी के अनुसार फ़िल्टर करें`,
       clearAll: `सभी हटाएँ`,
       installedChip: `केवल इंस्टॉल किया गया`,
     },
   },
-  B = e({ default: () => V }),
-  V = {
+  V = e({ default: () => H }),
+  H = {
     infoPlist: {
       NSBluetoothAlwaysUsageDescription: `Epic Games लॉन्चर को भुगतान सेवाओं का समर्थन करने के लिए ब्लूटूथ एक्सेस की आवश्यकता है।`,
       NSInputMonitoringUsageDescription: `Epic Games लॉन्चर केवल तभी कीबोर्ड इनपुट मॉनिटरिंग का उपयोग करता है जब आप पुश-टू-टॉक चालू करते हैं। इसे बैकग्राउंड में कभी इस्तेमाल नहीं किया जाता है।`,
@@ -1484,8 +1477,8 @@ var t = e({ default: () => m }),
       NSSpeechRecognitionUsageDescription: `Epic Games लॉन्चर केवल तभी स्पीच रिकग्निशन का उपयोग करता है जब आप स्पीच-टू-टेक्स्ट डिक्टेशन शुरू करते हैं, ताकि आप जो कहते हैं उसे चैट टेक्स्ट में बदला जा सके। इसे बैकग्राउंड में कभी इस्तेमाल नहीं किया जाता है।`,
     },
   },
-  H = e({ default: () => U }),
-  U = {
+  U = e({ default: () => W }),
+  W = {
     actions: {
       getClient: `{{client}} पाएँ`,
       linkAccount: `अपने अकाउंट लिंक करें`,
@@ -1543,8 +1536,8 @@ var t = e({ default: () => m }),
       runsThrough: `{{client}} तक चलेगा।`,
     },
   },
-  W = e({ default: () => G }),
-  G = {
+  G = e({ default: () => K }),
+  K = {
     about: {
       attributions: {
         description: `लॉन्चर में शामिल ओपन-सोर्स सॉफ़्टवेयर`,
@@ -1995,8 +1988,8 @@ var t = e({ default: () => m }),
     },
     title: `सेटिंग्स`,
   },
-  K = e({ default: () => q }),
-  q = {
+  q = e({ default: () => J }),
+  J = {
     gameInvites: {
       accept: `स्वीकार करें`,
       decline: `अस्वीकार करें`,
@@ -2017,8 +2010,8 @@ var t = e({ default: () => m }),
       loading: `सोशल पैनल लोड हो रहा है`,
     },
   },
-  J = e({ default: () => Y }),
-  Y = {
+  Y = e({ default: () => X }),
+  X = {
     app: { menu: { go: `जाएँ`, settings: `सेटिंग्स…` } },
     product: { name: `Epic Games लॉन्चर` },
     social: {
@@ -2099,8 +2092,8 @@ var t = e({ default: () => m }),
 अगर Windows इसे इंस्टॉल या अपडेट कर रहा है, तो थोड़ी देर इंतज़ार करें और 'फिर से कोशिश करें' चुनें। अन्यथा, इसे https://developer.microsoft.com/microsoft-edge/webview2/ से इंस्टॉल करें और 'फिर से कोशिश करें' चुनें।`,
     },
   },
-  X = e({ default: () => Z }),
-  Z = {
+  Z = e({ default: () => Q }),
+  Q = {
     article: {
       desc: {
         fullReleaseNotes: `यह {{release}} में कुछ नया है। पूरी सूची के लिए रिलीज़ नोट्स देखें।`,
@@ -2270,8 +2263,8 @@ var t = e({ default: () => m }),
     },
     whatsNew: { playAria: `{{release}} वीडियो चलाएं`, tag: { news: `खबरें`, release: `रिलीज़` } },
   },
-  Q = e({ default: () => $ }),
-  $ = {
+  $ = e({ default: () => te }),
+  te = {
     autoUpdate: {
       description: `उपलब्ध होने पर इस वर्शन के अपडेट अपने आप डाउनलोड करें`,
       saveFailed: `ऑटोमैटिक अपडेट्स सेटिंग सेव नहीं की जा सकी। दोबारा कोशिश करें।`,
@@ -2660,8 +2653,8 @@ var t = e({ default: () => m }),
     },
     type: { engine: `इंजन`, service: `सेवा`, tool: `क्रिएटर टूल`, uefn: `UEFN` },
   },
-  te = e({ default: () => ne }),
-  ne = {
+  ne = e({ default: () => re }),
+  re = {
     category: { fix: `बग सुधार`, update: `अपडेट करें` },
     close: `बंद करें`,
     doNotShowAgain: `फिर से न दिखाएँ`,
@@ -2674,26 +2667,26 @@ var t = e({ default: () => m }),
   };
 export {
   t as S,
-  C as _,
-  K as a,
-  _ as b,
-  B as c,
-  P as d,
-  M as f,
-  T as g,
-  D as h,
-  J as i,
-  R as l,
-  O as m,
-  Q as n,
-  W as o,
-  A as p,
-  X as r,
-  H as s,
-  te as t,
-  I as u,
-  x as v,
-  h as x,
-  y,
+  w as _,
+  q as a,
+  v as b,
+  V as c,
+  F as d,
+  N as f,
+  E as g,
+  ee as h,
+  Y as i,
+  z as l,
+  k as m,
+  $ as n,
+  G as o,
+  j as p,
+  Z as r,
+  U as s,
+  ne as t,
+  L as u,
+  S as v,
+  g as x,
+  b as y,
 };
 //# sourceMappingURL=locale-hi.js.map

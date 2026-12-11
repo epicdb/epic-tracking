@@ -1,4 +1,4 @@
-import { Q as e } from "./notificationStore.js";
+import { $ as e } from "./notificationStore.js";
 import { n as t } from "./bindings.js";
 import { r as n } from "./unwrapResult.js";
 import { c as r, i } from "./global.js";
@@ -140,12 +140,12 @@ function g(e) {
     }
     case `deleteClip`:
       return s(e.originId)
-        ? (S([e.originId, ...e.editIds, ...e.reelIds]),
+        ? (C([e.originId, ...e.editIds, ...e.reelIds]),
           { kind: `delete`, result: { kind: `deleted`, editsFailed: 0, failedReelIds: [] } })
         : null;
     case `deleteClips`:
       return e.groups.every((e) => s(e.originId))
-        ? (S(e.groups.flatMap(x)), { kind: `deleteMany`, result: { kind: `deleted` } })
+        ? (C(e.groups.flatMap(S)), { kind: `deleteMany`, result: { kind: `deleted` } })
         : null;
     case `getClip`:
     case `saveEdit`:
@@ -172,9 +172,12 @@ function v(e) {
   });
 }
 function y(e) {
+  return e.kind !== `reportViewed` || !s(e.originId) ? null : Promise.resolve({ kind: `reported` });
+}
+function b(e) {
   if (e.kind === `reelFile` && s(e.reelId))
     return e.reelId === `mock-reel-ready`
-      ? b().then((e) => ({ kind: `reelFile`, url: e }))
+      ? x().then((e) => ({ kind: `reelFile`, url: e }))
       : Promise.resolve({ kind: `reelFile`, url: null });
   if (e.kind === `cancelVideoJob`) {
     let t = _.get(e.jobId);
@@ -182,7 +185,7 @@ function y(e) {
   }
   return null;
 }
-function b() {
+function x() {
   let e = l.getState().reelVideoUrl;
   return e
     ? Promise.resolve(e)
@@ -195,39 +198,39 @@ function b() {
         });
       });
 }
-var x = (e) => [e.originId, ...e.editIds, ...e.reelIds];
-function S(e) {
+var S = (e) => [e.originId, ...e.editIds, ...e.reelIds];
+function C(e) {
   let { patchMockClip: t } = l.getState();
   for (let n of e) t(n, { deleted: !0 });
 }
-async function C(e, t) {
+async function w(e, t) {
   let n = [...e.editIds, ...e.reelIds].filter(s);
   if (n.length === 0) return t(e);
   let r = (e) => e.filter((e) => !s(e)),
     i = await t({ ...e, editIds: r(e.editIds), reelIds: r(e.reelIds) });
-  return i.kind === `delete` && i.result.kind === `deleted` && S(n), i;
+  return i.kind === `delete` && i.result.kind === `deleted` && C(n), i;
 }
-async function w(e, t) {
-  let n = e.groups.flatMap(x).filter(s);
+async function T(e, t) {
+  let n = e.groups.flatMap(S).filter(s);
   if (n.length === 0) return t(e);
   let r = (e) => e.filter((e) => !s(e)),
     i = e.groups
       .filter((e) => !s(e.originId))
       .map((e) => ({ ...e, editIds: r(e.editIds), reelIds: r(e.reelIds) })),
     a = await t({ ...e, groups: i });
-  return a.kind === `deleteMany` && a.result.kind === `deleted` && S(n), a;
+  return a.kind === `deleteMany` && a.result.kind === `deleted` && C(n), a;
 }
-var T = 3;
-function E(e) {
+var E = 3;
+function D(e) {
   if (e.kind !== `stickers` || e.result.kind !== `loaded`) return e;
   let { stickers: t } = e.result,
     n = t
       .filter((e) => e.source !== `otherGame` && e.source !== `custom`)
-      .slice(0, T)
+      .slice(0, E)
       .map((e) => ({ ...e, source: `custom` }));
   return { ...e, result: { ...e.result, stickers: [...n, ...t] } };
 }
-async function D(e, t) {
+async function O(e, t) {
   let n = l.getState().stickers;
   if (n === `empty`)
     return (
@@ -237,19 +240,19 @@ async function D(e, t) {
       { kind: `stickers`, result: { kind: `loaded`, stickers: [] } }
     );
   let i = await t(e);
-  return n === `custom` ? E(i) : i;
+  return n === `custom` ? D(i) : i;
 }
-function O(e, t) {
+function k(e, t) {
   return e.kind === `deleteClip`
-    ? C(e, t)
+    ? w(e, t)
     : e.kind === `deleteClips`
-      ? w(e, t)
+      ? T(e, t)
       : e.kind === `listStickers`
-        ? D(e, t)
+        ? O(e, t)
         : t(e);
 }
-async function k(e, t) {
-  let n = y(e);
+async function A(e, t) {
+  let n = b(e) ?? y(e);
   if (n) return n;
   if (!u.has(e.kind)) return t(e);
   let i = v(e),
@@ -270,18 +273,18 @@ async function k(e, t) {
         context: { action: e.kind, mock: `clip` },
       }),
       s)
-    : O(e, t);
+    : k(e, t);
 }
-function A(e) {
-  return k(e, (e) => n(t.postparty(e)));
+function j(e) {
+  return A(e, (e) => n(t.postparty(e)));
 }
-async function j(e) {
-  let t = await A(e);
+async function M(e) {
+  let t = await j(e);
   if (t.kind !== `auth`) throw Error(`postparty ${e.kind} answered ${t.kind}`);
   return t.state;
 }
-function M() {
-  return { status: e({ queryKey: a, queryFn: () => j({ kind: `status` }) }) };
+function N() {
+  return { status: e({ queryKey: a, queryFn: () => M({ kind: `status` }) }) };
 }
-export { l as a, s as i, M as n, o as r, A as t };
+export { l as a, s as i, N as n, o as r, j as t };
 //# sourceMappingURL=usePostpartyAuth.js.map

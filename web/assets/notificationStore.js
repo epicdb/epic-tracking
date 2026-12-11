@@ -125,32 +125,32 @@ var v = class {
       this.#e.clearInterval(e);
     }
   })();
-function ee(e) {
+function S(e) {
   setTimeout(e, 0);
 }
-var te = typeof window > `u` || `Deno` in globalThis;
-function S() {}
-function ne(e, t) {
+var ee = typeof window > `u` || `Deno` in globalThis;
+function C() {}
+function te(e, t) {
   return typeof e == `function` ? e(t) : e;
 }
-function re(e) {
+function ne(e) {
   return typeof e == `number` && e >= 0 && e !== 1 / 0;
 }
-function ie(e, t) {
+function re(e, t) {
   return Math.max(e + (t || 0) - Date.now(), 0);
-}
-function C(e, t) {
-  return typeof e == `function` ? e(t) : e;
 }
 function w(e, t) {
   return typeof e == `function` ? e(t) : e;
 }
-function ae(e, t) {
+function T(e, t) {
+  return typeof e == `function` ? e(t) : e;
+}
+function ie(e, t) {
   let { type: n = `all`, exact: r, fetchStatus: i, predicate: a, queryKey: o, stale: s } = e;
   if (o) {
     if (r) {
-      if (t.queryHash !== se(o, t.options)) return !1;
-    } else if (!E(t.queryKey, o)) return !1;
+      if (t.queryHash !== oe(o, t.options)) return !1;
+    } else if (!D(t.queryKey, o)) return !1;
   }
   if (n !== `all`) {
     let e = t.isActive();
@@ -162,41 +162,41 @@ function ae(e, t) {
     (a && !a(t))
   );
 }
-function oe(e, t) {
+function ae(e, t) {
   let { exact: n, status: r, predicate: i, mutationKey: a } = e;
   if (a) {
     if (!t.options.mutationKey) return !1;
     if (n) {
-      if (T(t.options.mutationKey) !== T(a)) return !1;
-    } else if (!E(t.options.mutationKey, a)) return !1;
+      if (E(t.options.mutationKey) !== E(a)) return !1;
+    } else if (!D(t.options.mutationKey, a)) return !1;
   }
   return !((r && t.state.status !== r) || (i && !i(t)));
 }
-function se(e, t) {
-  return (t?.queryKeyHashFn || T)(e);
+function oe(e, t) {
+  return (t?.queryKeyHashFn || E)(e);
 }
-function T(e) {
+function E(e) {
   return JSON.stringify(e, (e, t) =>
-    O(t)
+    ue(t)
       ? Object.keys(t)
           .sort()
           .reduce((e, n) => ((e[n] = t[n]), e), {})
       : t,
   );
 }
-function E(e, t) {
+function D(e, t) {
   return e === t
     ? !0
     : typeof e == typeof t && e && t && typeof e == `object` && typeof t == `object`
-      ? Object.keys(t).every((n) => E(e[n], t[n]))
+      ? Object.keys(t).every((n) => D(e[n], t[n]))
       : !1;
 }
-var ce = Object.prototype.hasOwnProperty;
-function le(e, t, n = 0) {
+var se = Object.prototype.hasOwnProperty;
+function ce(e, t, n = 0) {
   if (e === t) return e;
   if (n > 500) return t;
-  let r = ue(e) && ue(t);
-  if (!r && !(O(e) && O(t))) return t;
+  let r = le(e) && le(t);
+  if (!r && !(ue(e) && ue(t))) return t;
   let i = (r ? e : Object.keys(e)).length,
     a = r ? t : Object.keys(t),
     o = a.length,
@@ -207,27 +207,27 @@ function le(e, t, n = 0) {
       u = e[o],
       d = t[o];
     if (u === d) {
-      (s[o] = u), (r ? l < i : ce.call(e, o)) && c++;
+      (s[o] = u), (r ? l < i : se.call(e, o)) && c++;
       continue;
     }
     if (u === null || d === null || typeof u != `object` || typeof d != `object`) {
       s[o] = d;
       continue;
     }
-    let f = le(u, d, n + 1);
+    let f = ce(u, d, n + 1);
     (s[o] = f), f === u && c++;
   }
   return i === o && c === i ? e : s;
 }
-function D(e, t) {
+function O(e, t) {
   if (!t || Object.keys(e).length !== Object.keys(t).length) return !1;
   for (let n in e) if (e[n] !== t[n]) return !1;
   return !0;
 }
-function ue(e) {
+function le(e) {
   return Array.isArray(e) && e.length === Object.keys(e).length;
 }
-function O(e) {
+function ue(e) {
   if (!de(e)) return !1;
   let t = e.constructor;
   if (t === void 0) return !0;
@@ -246,33 +246,33 @@ function fe(e) {
     x.setTimeout(t, e);
   });
 }
-function k(e, t, n) {
+function pe(e, t, n) {
   return typeof n.structuralSharing == `function`
     ? n.structuralSharing(e, t)
     : n.structuralSharing === !1
       ? t
-      : le(e, t);
+      : ce(e, t);
 }
-function pe(e) {
+function me(e) {
   return e;
 }
-function me(e, t, n = 0) {
+function he(e, t, n = 0) {
   let r = [...e, t];
   return n && r.length > n ? r.slice(1) : r;
 }
-function he(e, t, n = 0) {
+function ge(e, t, n = 0) {
   let r = [t, ...e];
   return n && r.length > n ? r.slice(0, -1) : r;
 }
-var A = Symbol();
-function ge(e, t) {
+var k = Symbol();
+function _e(e, t) {
   return !e.queryFn && t?.initialPromise
     ? () => t.initialPromise
-    : !e.queryFn || e.queryFn === A
+    : !e.queryFn || e.queryFn === k
       ? () => Promise.reject(Error(`Missing queryFn: '${e.queryHash}'`))
       : e.queryFn;
 }
-function _e(e, t) {
+function A(e, t) {
   return typeof e == `function` ? e(...t) : !!e;
 }
 function ve(e, t, n) {
@@ -291,7 +291,7 @@ function ve(e, t, n) {
   );
 }
 var j = (() => {
-  let e = () => te;
+  let e = () => ee;
   return {
     isServer() {
       return e();
@@ -301,7 +301,7 @@ var j = (() => {
     },
   };
 })();
-function ye() {
+function M() {
   let e,
     t,
     n = new Promise((n, r) => {
@@ -321,8 +321,8 @@ function ye() {
     n
   );
 }
-var be = ee;
-function xe() {
+var ye = S;
+function be() {
   let e = [],
     t = 0,
     n = (e) => {
@@ -331,7 +331,7 @@ function xe() {
     r = (e) => {
       e();
     },
-    i = be,
+    i = ye,
     a = (r) => {
       t
         ? e.push(r)
@@ -381,8 +381,8 @@ function xe() {
     },
   };
 }
-var M = xe(),
-  Se = new (class extends v {
+var N = be(),
+  P = new (class extends v {
     #e = !0;
     #t;
     #n;
@@ -422,26 +422,26 @@ var M = xe(),
       return this.#e;
     }
   })();
-function Ce(e) {
+function xe(e) {
   return Math.min(1e3 * 2 ** e, 3e4);
 }
-function we(e) {
-  return (e ?? `online`) !== `online` || Se.isOnline();
+function Se(e) {
+  return (e ?? `online`) !== `online` || P.isOnline();
 }
-var Te = class extends Error {
+var F = class extends Error {
   constructor(e) {
     super(`CancelledError`), (this.revert = e?.revert), (this.silent = e?.silent);
   }
 };
-function Ee(e) {
+function Ce(e) {
   let t = !1,
     n = 0,
     r,
-    i = ye(),
+    i = M(),
     a = () => i.status !== `pending`,
     o = (t) => {
       if (!a()) {
-        let n = new Te(t);
+        let n = new F(t);
         f(n), e.onCancel?.(n);
       }
     },
@@ -451,8 +451,8 @@ function Ee(e) {
     c = () => {
       t = !1;
     },
-    l = () => y.isFocused() && (e.networkMode === `always` || Se.isOnline()) && e.canRun(),
-    u = () => we(e.networkMode) && e.canRun(),
+    l = () => y.isFocused() && (e.networkMode === `always` || P.isOnline()) && e.canRun(),
+    u = () => Se(e.networkMode) && e.canRun(),
     d = (e) => {
       a() || (r?.(), i.resolve(e));
     },
@@ -482,7 +482,7 @@ function Ee(e) {
         .catch((r) => {
           if (a()) return;
           let i = e.retry ?? (j.isServer() ? 0 : 3),
-            o = e.retryDelay ?? Ce,
+            o = e.retryDelay ?? xe,
             s = typeof o == `function` ? o(n, r) : o,
             c = i === !0 || (typeof i == `number` && n < i) || (typeof i == `function` && i(n, r));
           t || !c
@@ -507,14 +507,14 @@ function Ee(e) {
     start: () => (u() ? m() : p().then(m), i),
   };
 }
-var De = class {
+var we = class {
     #e;
     destroy() {
       this.clearGcTimeout();
     }
     scheduleGc() {
       this.clearGcTimeout(),
-        re(this.gcTime) &&
+        ne(this.gcTime) &&
           (this.#e = x.setTimeout(() => {
             this.optionalRemove();
           }, this.gcTime));
@@ -526,7 +526,7 @@ var De = class {
       this.#e !== void 0 && (x.clearTimeout(this.#e), (this.#e = void 0));
     }
   },
-  Oe = class extends De {
+  Te = class extends we {
     #e;
     #t;
     #n;
@@ -544,7 +544,7 @@ var De = class {
         (this.#n = this.#r.getQueryCache()),
         (this.queryKey = e.queryKey),
         (this.queryHash = e.queryHash),
-        (this.#e = je(this.options)),
+        (this.#e = Oe(this.options)),
         (this.state = e.state ?? this.#e),
         this.scheduleGc();
     }
@@ -560,15 +560,15 @@ var De = class {
         this.updateGcTime(this.options.gcTime),
         this.state && this.state.data === void 0)
       ) {
-        let e = je(this.options);
-        e.data !== void 0 && (this.setState(Ae(e.data, e.dataUpdatedAt)), (this.#e = e));
+        let e = Oe(this.options);
+        e.data !== void 0 && (this.setState(De(e.data, e.dataUpdatedAt)), (this.#e = e));
       }
     }
     optionalRemove() {
       !this.observers.length && this.state.fetchStatus === `idle` && this.#n.remove(this);
     }
     setData(e, t) {
-      let n = k(this.state.data, e, this.options);
+      let n = pe(this.state.data, e, this.options);
       return (
         this.#c({ data: n, type: `success`, dataUpdatedAt: t?.updatedAt, manual: t?.manual }), n
       );
@@ -578,7 +578,7 @@ var De = class {
     }
     cancel(e) {
       let t = this.#i?.promise;
-      return this.#i?.cancel(e), t ? t.then(S).catch(S) : Promise.resolve();
+      return this.#i?.cancel(e), t ? t.then(C).catch(C) : Promise.resolve();
     }
     destroy() {
       super.destroy(), this.cancel({ silent: !0 });
@@ -590,12 +590,12 @@ var De = class {
       this.destroy(), this.setState(this.resetState);
     }
     isActive() {
-      return this.observers.some((e) => w(e.options.enabled, this) !== !1);
+      return this.observers.some((e) => T(e.options.enabled, this) !== !1);
     }
     isDisabled() {
       return this.getObserversCount() > 0
         ? !this.isActive()
-        : this.options.queryFn === A || !this.isFetched();
+        : this.options.queryFn === k || !this.isFetched();
     }
     isFetched() {
       return this.state.dataUpdateCount + this.state.errorUpdateCount > 0;
@@ -603,7 +603,7 @@ var De = class {
     isStatic() {
       return (
         this.getObserversCount() > 0 &&
-        this.observers.some((e) => C(e.options.staleTime, this) === `static`)
+        this.observers.some((e) => w(e.options.staleTime, this) === `static`)
       );
     }
     isStale() {
@@ -618,7 +618,7 @@ var De = class {
           ? !1
           : this.state.isInvalidated
             ? !0
-            : !ie(this.state.dataUpdatedAt, e);
+            : !re(this.state.dataUpdatedAt, e);
     }
     onFocus() {
       this.observers.find((e) => e.shouldFetchOnWindowFocus())?.refetch({ cancelRefetch: !1 }),
@@ -669,7 +669,7 @@ var De = class {
           });
         },
         i = () => {
-          let e = ge(this.options, t),
+          let e = _e(this.options, t),
             n = (() => {
               let e = { client: this.#r, queryKey: this.queryKey, meta: this.meta };
               return r(e), e;
@@ -691,11 +691,11 @@ var De = class {
         (this.#t = this.state),
         (this.state.fetchStatus === `idle` || this.state.fetchMeta !== a.fetchOptions?.meta) &&
           this.#c({ type: `fetch`, meta: a.fetchOptions?.meta }),
-        (this.#i = Ee({
+        (this.#i = Ce({
           initialPromise: t?.initialPromise,
           fn: a.fetchFn,
           onCancel: (e) => {
-            e instanceof Te && e.revert && this.setState({ ...this.#t, fetchStatus: `idle` }),
+            e instanceof F && e.revert && this.setState({ ...this.#t, fetchStatus: `idle` }),
               n.abort();
           },
           onFail: (e, t) => {
@@ -722,7 +722,7 @@ var De = class {
           e
         );
       } catch (e) {
-        if (e instanceof Te) {
+        if (e instanceof F) {
           if (e.silent) return this.#i.promise;
           if (e.revert) {
             if (this.state.data === void 0) throw e;
@@ -749,11 +749,11 @@ var De = class {
           case `continue`:
             return { ...t, fetchStatus: `fetching` };
           case `fetch`:
-            return { ...t, ...ke(t.data, this.options), fetchMeta: e.meta ?? null };
+            return { ...t, ...Ee(t.data, this.options), fetchMeta: e.meta ?? null };
           case `success`:
             let n = {
               ...t,
-              ...Ae(e.data, e.dataUpdatedAt),
+              ...De(e.data, e.dataUpdatedAt),
               dataUpdateCount: t.dataUpdateCount + 1,
               ...(!e.manual && {
                 fetchStatus: `idle`,
@@ -782,7 +782,7 @@ var De = class {
         }
       };
       (this.state = t(this.state)),
-        M.batch(() => {
+        N.batch(() => {
           this.observers.forEach((e) => {
             e.onQueryUpdate();
           }),
@@ -790,15 +790,15 @@ var De = class {
         });
     }
   };
-function ke(e, t) {
+function Ee(e, t) {
   return {
     fetchFailureCount: 0,
     fetchFailureReason: null,
-    fetchStatus: we(t.networkMode) ? `fetching` : `paused`,
+    fetchStatus: Se(t.networkMode) ? `fetching` : `paused`,
     ...(e === void 0 && { error: null, status: `pending` }),
   };
 }
-function Ae(e, t) {
+function De(e, t) {
   return {
     data: e,
     dataUpdatedAt: t ?? Date.now(),
@@ -807,7 +807,7 @@ function Ae(e, t) {
     status: `success`,
   };
 }
-function je(e) {
+function Oe(e) {
   let t = typeof e.initialData == `function` ? e.initialData() : e.initialData,
     n = t !== void 0,
     r = n
@@ -830,13 +830,13 @@ function je(e) {
     fetchStatus: `idle`,
   };
 }
-var Me = class extends v {
+var ke = class extends v {
   constructor(e, t) {
     super(),
       (this.options = t),
       (this.#e = e),
       (this.#s = null),
-      (this.#o = ye()),
+      (this.#o = M()),
       this.bindMethods(),
       this.setOptions(t);
   }
@@ -861,17 +861,17 @@ var Me = class extends v {
   onSubscribe() {
     this.listeners.size === 1 &&
       (this.#t.addObserver(this),
-      Pe(this.#t, this.options) ? this.#h() : this.updateResult(),
+      je(this.#t, this.options) ? this.#h() : this.updateResult(),
       this.#y());
   }
   onUnsubscribe() {
     this.hasListeners() || this.destroy();
   }
   shouldFetchOnReconnect() {
-    return N(this.#t, this.options, this.options.refetchOnReconnect);
+    return I(this.#t, this.options, this.options.refetchOnReconnect);
   }
   shouldFetchOnWindowFocus() {
-    return N(this.#t, this.options, this.options.refetchOnWindowFocus);
+    return I(this.#t, this.options, this.options.refetchOnWindowFocus);
   }
   destroy() {
     (this.listeners = new Set()), this.#b(), this.#x(), this.#t.removeObserver(this);
@@ -884,35 +884,35 @@ var Me = class extends v {
       this.options.enabled !== void 0 &&
         typeof this.options.enabled != `boolean` &&
         typeof this.options.enabled != `function` &&
-        typeof w(this.options.enabled, this.#t) != `boolean`)
+        typeof T(this.options.enabled, this.#t) != `boolean`)
     )
       throw Error(`Expected enabled to be a boolean or a callback that returns a boolean`);
     this.#S(),
       this.#t.setOptions(this.options),
       t._defaulted &&
-        !D(this.options, t) &&
+        !O(this.options, t) &&
         this.#e
           .getQueryCache()
           .notify({ type: `observerOptionsUpdated`, query: this.#t, observer: this });
     let r = this.hasListeners();
-    r && Fe(this.#t, n, this.options, t) && this.#h(),
+    r && Me(this.#t, n, this.options, t) && this.#h(),
       this.updateResult(),
       r &&
         (this.#t !== n ||
-          w(this.options.enabled, this.#t) !== w(t.enabled, this.#t) ||
-          C(this.options.staleTime, this.#t) !== C(t.staleTime, this.#t)) &&
+          T(this.options.enabled, this.#t) !== T(t.enabled, this.#t) ||
+          w(this.options.staleTime, this.#t) !== w(t.staleTime, this.#t)) &&
         this.#g();
     let i = this.#_();
     r &&
       (this.#t !== n ||
-        w(this.options.enabled, this.#t) !== w(t.enabled, this.#t) ||
+        T(this.options.enabled, this.#t) !== T(t.enabled, this.#t) ||
         i !== this.#p) &&
       this.#v(i);
   }
   getOptimisticResult(e) {
     let t = this.#e.getQueryCache().build(this.#e, e),
       n = this.createResult(t, e);
-    return Ie(this, n) && ((this.#r = n), (this.#a = this.options), (this.#i = this.#t.state)), n;
+    return Ne(this, n) && ((this.#r = n), (this.#a = this.options), (this.#i = this.#t.state)), n;
   }
   getCurrentResult() {
     return this.#r;
@@ -953,13 +953,13 @@ var Me = class extends v {
   #h(e) {
     this.#S();
     let t = this.#t.fetch(this.options, e);
-    return e?.throwOnError || (t = t.catch(S)), t;
+    return e?.throwOnError || (t = t.catch(C)), t;
   }
   #g() {
     this.#b();
-    let e = C(this.options.staleTime, this.#t);
-    if (j.isServer() || this.#r.isStale || !re(e)) return;
-    let t = ie(this.#r.dataUpdatedAt, e) + 1;
+    let e = w(this.options.staleTime, this.#t);
+    if (j.isServer() || this.#r.isStale || !ne(e)) return;
+    let t = re(this.#r.dataUpdatedAt, e) + 1;
     this.#d = x.setTimeout(() => {
       this.#r.isStale || this.updateResult();
     }, t);
@@ -975,8 +975,8 @@ var Me = class extends v {
     this.#x(),
       (this.#p = e),
       !j.isServer() &&
-        w(this.options.enabled, this.#t) !== !1 &&
-        re(this.#p) &&
+        T(this.options.enabled, this.#t) !== !1 &&
+        ne(this.#p) &&
         this.#p !== 0 &&
         (this.#f = x.setInterval(() => {
           (this.options.refetchIntervalInBackground || y.isFocused()) && this.#h();
@@ -1004,9 +1004,9 @@ var Me = class extends v {
       d;
     if (t._optimisticResults) {
       let i = this.hasListeners(),
-        a = !i && Pe(e, t),
-        o = i && Fe(e, n, t, r);
-      (a || o) && (l = { ...l, ...ke(c.data, e.options) }),
+        a = !i && je(e, t),
+        o = i && Me(e, n, t, r);
+      (a || o) && (l = { ...l, ...Ee(c.data, e.options) }),
         t._optimisticResults === `isRestoring` && (l.fetchStatus = `idle`);
     }
     let { error: f, errorUpdatedAt: p, status: m } = l;
@@ -1020,7 +1020,7 @@ var Me = class extends v {
             typeof t.placeholderData == `function`
               ? t.placeholderData(this.#u?.state.data, this.#u)
               : t.placeholderData),
-        e !== void 0 && ((m = `success`), (d = k(i?.data, e, t)), (u = !0));
+        e !== void 0 && ((m = `success`), (d = pe(i?.data, e, t)), (u = !0));
     }
     if (t.select && d !== void 0 && !h) {
       if (i && d === a?.data && t.select === this.#c) d = this.#l;
@@ -1028,7 +1028,7 @@ var Me = class extends v {
         try {
           (this.#c = t.select),
             (d = t.select(d)),
-            (d = k(i?.data, d, t)),
+            (d = pe(i?.data, d, t)),
             (this.#l = d),
             (this.#s = null);
         } catch (e) {
@@ -1065,10 +1065,10 @@ var Me = class extends v {
         isPaused: l.fetchStatus === `paused`,
         isPlaceholderData: u,
         isRefetchError: v && b,
-        isStale: P(e, t),
+        isStale: L(e, t),
         refetch: this.refetch,
         promise: this.#o,
-        isEnabled: w(t.enabled, e) !== !1,
+        isEnabled: T(t.enabled, e) !== !1,
       };
     if (this.options.experimental_prefetchInRender) {
       let t = x.data !== void 0,
@@ -1077,7 +1077,7 @@ var Me = class extends v {
           r ? e.reject(x.error) : t && e.resolve(x.data);
         },
         a = () => {
-          let e = (this.#o = x.promise = ye());
+          let e = (this.#o = x.promise = M());
           i(e);
         },
         o = this.#o;
@@ -1100,7 +1100,7 @@ var Me = class extends v {
     (this.#i = this.#t.state),
       (this.#a = this.options),
       this.#i.data !== void 0 && (this.#u = this.#t),
-      D(t, e) ||
+      O(t, e) ||
         ((this.#r = t),
         this.#C({
           listeners: (() => {
@@ -1131,7 +1131,7 @@ var Me = class extends v {
     this.updateResult(), this.hasListeners() && this.#y();
   }
   #C(e) {
-    M.batch(() => {
+    N.batch(() => {
       e.listeners &&
         this.listeners.forEach((e) => {
           e(this.#r);
@@ -1140,35 +1140,35 @@ var Me = class extends v {
     });
   }
 };
-function Ne(e, t) {
+function Ae(e, t) {
   return (
-    w(t.enabled, e) !== !1 &&
+    T(t.enabled, e) !== !1 &&
     e.state.data === void 0 &&
     (e.state.status !== `error` || t.retryOnMount !== !1)
   );
 }
-function Pe(e, t) {
-  return Ne(e, t) || (e.state.data !== void 0 && N(e, t, t.refetchOnMount));
+function je(e, t) {
+  return Ae(e, t) || (e.state.data !== void 0 && I(e, t, t.refetchOnMount));
 }
-function N(e, t, n) {
-  if (w(t.enabled, e) !== !1 && C(t.staleTime, e) !== `static`) {
+function I(e, t, n) {
+  if (T(t.enabled, e) !== !1 && w(t.staleTime, e) !== `static`) {
     let r = typeof n == `function` ? n(e) : n;
-    return r === `always` || (r !== !1 && P(e, t));
+    return r === `always` || (r !== !1 && L(e, t));
   }
   return !1;
 }
-function Fe(e, t, n, r) {
+function Me(e, t, n, r) {
   return (
-    (e !== t || w(r.enabled, e) === !1) && (!n.suspense || e.state.status !== `error`) && P(e, n)
+    (e !== t || T(r.enabled, e) === !1) && (!n.suspense || e.state.status !== `error`) && L(e, n)
   );
 }
-function P(e, t) {
-  return w(t.enabled, e) !== !1 && e.isStaleByTime(C(t.staleTime, e));
+function L(e, t) {
+  return T(t.enabled, e) !== !1 && e.isStaleByTime(w(t.staleTime, e));
 }
-function Ie(e, t) {
-  return !D(e.getCurrentResult(), t);
+function Ne(e, t) {
+  return !O(e.getCurrentResult(), t);
 }
-var Le = class extends De {
+var Pe = class extends we {
   #e;
   #t;
   #n;
@@ -1179,7 +1179,7 @@ var Le = class extends De {
       (this.mutationId = e.mutationId),
       (this.#n = e.mutationCache),
       (this.#t = []),
-      (this.state = e.state || Re()),
+      (this.state = e.state || Fe()),
       this.setOptions(e.options),
       this.scheduleGc();
   }
@@ -1211,7 +1211,7 @@ var Le = class extends De {
         this.#i({ type: `continue` });
       },
       n = { client: this.#e, meta: this.options.meta, mutationKey: this.options.mutationKey };
-    this.#r = Ee({
+    this.#r = Ce({
       fn: () =>
         this.options.mutationFn
           ? this.options.mutationFn(e, n)
@@ -1333,7 +1333,7 @@ var Le = class extends De {
       }
     };
     (this.state = t(this.state)),
-      M.batch(() => {
+      N.batch(() => {
         this.#t.forEach((t) => {
           t.onMutationUpdate(e);
         }),
@@ -1341,7 +1341,7 @@ var Le = class extends De {
       });
   }
 };
-function Re() {
+function Fe() {
   return {
     context: void 0,
     data: void 0,
@@ -1354,7 +1354,7 @@ function Re() {
     submittedAt: 0,
   };
 }
-var ze = class extends v {
+var Ie = class extends v {
     #e;
     #t = void 0;
     #n;
@@ -1368,13 +1368,13 @@ var ze = class extends v {
     setOptions(e) {
       let t = this.options;
       (this.options = this.#e.defaultMutationOptions(e)),
-        D(this.options, t) ||
+        O(this.options, t) ||
           this.#e
             .getMutationCache()
             .notify({ type: `observerOptionsUpdated`, mutation: this.#n, observer: this }),
         t?.mutationKey &&
         this.options.mutationKey &&
-        T(t.mutationKey) !== T(this.options.mutationKey)
+        E(t.mutationKey) !== E(this.options.mutationKey)
           ? this.reset()
           : this.#n?.state.status === `pending` && this.#n.setOptions(this.options);
     }
@@ -1400,7 +1400,7 @@ var ze = class extends v {
       );
     }
     #i() {
-      let e = this.#n?.state ?? Re();
+      let e = this.#n?.state ?? Fe();
       this.#t = {
         ...e,
         isPending: e.status === `pending`,
@@ -1412,7 +1412,7 @@ var ze = class extends v {
       };
     }
     #a(e) {
-      M.batch(() => {
+      N.batch(() => {
         if (this.#r && this.hasListeners()) {
           let t = this.#t.variables,
             n = this.#t.context,
@@ -1447,14 +1447,14 @@ var ze = class extends v {
       });
     }
   },
-  Be = f.createContext(void 0),
-  F = (e) => {
-    let t = f.useContext(Be);
+  Le = f.createContext(void 0),
+  R = (e) => {
+    let t = f.useContext(Le);
     if (e) return e;
     if (!t) throw Error(`No QueryClient set, use QueryClientProvider to set one`);
     return t;
   },
-  Ve = ({ client: e, children: t }) => (
+  Re = ({ client: e, children: t }) => (
     f.useEffect(
       () => (
         e.mount(),
@@ -1464,12 +1464,12 @@ var ze = class extends v {
       ),
       [e],
     ),
-    (0, p.jsx)(Be.Provider, { value: e, children: t })
+    (0, p.jsx)(Le.Provider, { value: e, children: t })
   ),
-  He = f.createContext(!1),
-  Ue = () => f.useContext(He);
-He.Provider;
-function We() {
+  ze = f.createContext(!1),
+  Be = () => f.useContext(ze);
+ze.Provider;
+function Ve() {
   let e = !1;
   return {
     clearReset: () => {
@@ -1481,27 +1481,27 @@ function We() {
     isReset: () => e,
   };
 }
-var Ge = f.createContext(We()),
-  Ke = () => f.useContext(Ge),
-  qe = (e, t, n) => {
+var He = f.createContext(Ve()),
+  Ue = () => f.useContext(He),
+  We = (e, t, n) => {
     let r =
       n?.state.error && typeof e.throwOnError == `function`
-        ? _e(e.throwOnError, [n.state.error, n])
+        ? A(e.throwOnError, [n.state.error, n])
         : e.throwOnError;
     (e.suspense || e.experimental_prefetchInRender || r) && (t.isReset() || (e.retryOnMount = !1));
   },
-  Je = (e) => {
+  Ge = (e) => {
     f.useEffect(() => {
       e.clearReset();
     }, [e]);
   },
-  Ye = ({ result: e, errorResetBoundary: t, throwOnError: n, query: r, suspense: i }) =>
+  Ke = ({ result: e, errorResetBoundary: t, throwOnError: n, query: r, suspense: i }) =>
     e.isError &&
     !t.isReset() &&
     !e.isFetching &&
     r &&
-    ((i && e.data === void 0) || _e(n, [e.error, r])),
-  Xe = (e) => {
+    ((i && e.data === void 0) || A(n, [e.error, r])),
+  qe = (e) => {
     if (e.suspense) {
       let t = 1e3,
         n = (e) => (e === `static` ? e : Math.max(e ?? t, t)),
@@ -1510,20 +1510,20 @@ var Ge = f.createContext(We()),
         typeof e.gcTime == `number` && (e.gcTime = Math.max(e.gcTime, t));
     }
   },
-  Ze = (e, t) => e.isLoading && e.isFetching && !t,
-  Qe = (e, t) => e?.suspense && t.isPending,
-  I = (e, t, n) =>
+  Je = (e, t) => e.isLoading && e.isFetching && !t,
+  Ye = (e, t) => e?.suspense && t.isPending,
+  z = (e, t, n) =>
     t.fetchOptimistic(e).catch(() => {
       n.clearReset();
     });
-function $e(e, t, n) {
-  let r = Ue(),
-    i = Ke(),
-    a = F(n),
+function Xe(e, t, n) {
+  let r = Be(),
+    i = Ue(),
+    a = R(n),
     o = a.defaultQueryOptions(e);
   a.getDefaultOptions().queries?._experimental_beforeQuery?.(o);
   let s = a.getQueryCache().get(o.queryHash);
-  (o._optimisticResults = r ? `isRestoring` : `optimistic`), Xe(o), qe(o, i, s), Je(i);
+  (o._optimisticResults = r ? `isRestoring` : `optimistic`), qe(o), We(o, i, s), Ge(i);
   let c = !a.getQueryCache().get(o.queryHash),
     [l] = f.useState(() => new t(a, o)),
     u = l.getOptimisticResult(o),
@@ -1532,7 +1532,7 @@ function $e(e, t, n) {
     (f.useSyncExternalStore(
       f.useCallback(
         (e) => {
-          let t = d ? l.subscribe(M.batchCalls(e)) : S;
+          let t = d ? l.subscribe(N.batchCalls(e)) : C;
           return l.updateResult(), t;
         },
         [l, d],
@@ -1543,11 +1543,11 @@ function $e(e, t, n) {
     f.useEffect(() => {
       l.setOptions(o);
     }, [o, l]),
-    Qe(o, u))
+    Ye(o, u))
   )
-    throw I(o, l, i);
+    throw z(o, l, i);
   if (
-    Ye({
+    Ke({
       result: u,
       errorResetBoundary: i,
       throwOnError: o.throwOnError,
@@ -1560,37 +1560,37 @@ function $e(e, t, n) {
     a.getDefaultOptions().queries?._experimental_afterQuery?.(o, u),
     o.experimental_prefetchInRender &&
       !j.isServer() &&
-      Ze(u, r) &&
-      (c ? I(o, l, i) : s?.promise)?.catch(S).finally(() => {
+      Je(u, r) &&
+      (c ? z(o, l, i) : s?.promise)?.catch(C).finally(() => {
         l.updateResult();
       }),
     o.notifyOnChangeProps ? u : l.trackResult(u)
   );
 }
-function et(e, t) {
-  return $e(e, Me, t);
+function Ze(e, t) {
+  return Xe(e, ke, t);
 }
-function tt(e, t) {
-  let n = F(t),
-    [r] = f.useState(() => new ze(n, e));
+function Qe(e, t) {
+  let n = R(t),
+    [r] = f.useState(() => new Ie(n, e));
   f.useEffect(() => {
     r.setOptions(e);
   }, [r, e]);
   let i = f.useSyncExternalStore(
-      f.useCallback((e) => r.subscribe(M.batchCalls(e)), [r]),
+      f.useCallback((e) => r.subscribe(N.batchCalls(e)), [r]),
       () => r.getCurrentResult(),
       () => r.getCurrentResult(),
     ),
     a = f.useCallback(
       (e, t) => {
-        r.mutate(e, t).catch(S);
+        r.mutate(e, t).catch(C);
       },
       [r],
     );
-  if (i.error && _e(r.options.throwOnError, [i.error])) throw i.error;
+  if (i.error && A(r.options.throwOnError, [i.error])) throw i.error;
   return { ...i, mutate: a, mutateAsync: i.mutate };
 }
-var L = i(() => ({
+var B = i(() => ({
   hostPlatform: null,
   supportsPerfMonitor: !0,
   supportsLogConsole: !1,
@@ -1602,44 +1602,44 @@ var L = i(() => ({
   totalMemoryMb: null,
   installDirDefaults: null,
 }));
-function nt(e) {
+function $e(e) {
   return e === `Windows` || e === `Mac` || e === `Linux` ? e : null;
 }
+function et() {
+  return B((e) => e.hostPlatform);
+}
+function tt() {
+  return B((e) => e.supportsPerfMonitor);
+}
+function nt() {
+  return B((e) => e.supportsLogConsole);
+}
 function rt() {
-  return L((e) => e.hostPlatform);
+  return B((e) => e.supportsDesktopShortcut);
 }
 function it() {
-  return L((e) => e.supportsPerfMonitor);
+  return B((e) => e.buildPlatforms);
 }
 function at() {
-  return L((e) => e.supportsLogConsole);
+  return B((e) => e.osLabel);
 }
 function ot() {
-  return L((e) => e.supportsDesktopShortcut);
+  return B((e) => e.cpuRenderingAtStart);
 }
 function st() {
-  return L((e) => e.buildPlatforms);
+  return B((e) => e.trayAvailable);
 }
 function ct() {
-  return L((e) => e.osLabel);
+  return B((e) => e.totalMemoryMb);
 }
 function lt() {
-  return L((e) => e.cpuRenderingAtStart);
+  return B((e) => e.installDirDefaults);
 }
-function ut() {
-  return L((e) => e.trayAvailable);
-}
-function dt() {
-  return L((e) => e.totalMemoryMb);
-}
-function ft() {
-  return L((e) => e.installDirDefaults);
-}
-async function pt() {
+async function ut() {
   try {
     let e = await c(`get_platform_capabilities`);
-    L.setState({
-      hostPlatform: nt(e.platform),
+    B.setState({
+      hostPlatform: $e(e.platform),
       supportsPerfMonitor: e.supportsPerfMonitor,
       supportsLogConsole: e.supportsLogConsole ?? !1,
       supportsDesktopShortcut: e.supportsDesktopShortcut ?? !1,
@@ -1655,45 +1655,45 @@ async function pt() {
     });
   } catch {}
 }
-async function mt() {
+async function dt() {
   try {
     let e = (await c(`get_platform_capabilities`))?.trayAvailable ?? null;
-    e !== null && L.setState({ trayAvailable: e });
+    e !== null && B.setState({ trayAvailable: e });
   } catch (e) {
     r(`warn`, `App.Tray.AvailabilityReadFailed`, `could not read whether the tray registered`, {
       context: { error: h(e) },
     });
   }
 }
-function R(e) {
+function ft(e) {
   return typeof e == `object` && !!e && `code` in e && typeof e.code == `string`;
 }
-function ht(e) {
+function pt(e) {
   let { stage: t } = e;
   return typeof t == `string` && t.length > 0 ? t : void 0;
 }
-function gt(e, t) {
-  if (R(e)) {
+function mt(e, t) {
+  if (ft(e)) {
     let n = t,
-      r = ht(e);
+      r = pt(e);
     if (r) {
       let e = `byStage.${r}`,
         t = n(e);
       if (t !== e) return t;
     }
-    let i = vt();
+    let i = gt();
     if (i) {
       let t = `${i}.${e.code}`,
         r = n(t);
       if (r !== t) return r;
     }
     let a = `byCode.${e.code}`,
-      o = n(a, _t(e.code, n));
+      o = n(a, ht(e.code, n));
     if (o !== a) return o;
   }
   return t(`unknown`);
 }
-function _t(e, t) {
+function ht(e, t) {
   switch (e) {
     case `ADDON_NOT_READY`:
       return { label: t(`games:actions.manageAddons`) };
@@ -1701,8 +1701,8 @@ function _t(e, t) {
       return;
   }
 }
-function vt() {
-  switch (L.getState().hostPlatform) {
+function gt() {
+  switch (B.getState().hostPlatform) {
     case `Windows`:
       return `byCodeOnWindows`;
     case `Mac`:
@@ -1711,17 +1711,17 @@ function vt() {
       return null;
   }
 }
-function yt(e, t) {
+function _t(e, t) {
   return e === `NETWORK_ERROR` || e === `SERVER_ERROR` || t === `refresh_transient`;
 }
-function bt(e) {
-  return R(e) ? { errorCode: e.code, errorStage: ht(e) } : {};
+function vt(e) {
+  return ft(e) ? { errorCode: e.code, errorStage: pt(e) } : {};
 }
-var xt = { phase: `initializing`, accountId: null, displayName: null },
-  St = i()(
+var yt = { phase: `initializing`, accountId: null, displayName: null },
+  bt = i()(
     s(
       (e) => ({
-        ...xt,
+        ...yt,
         setAuthenticated: (t, n) =>
           e({ phase: `authenticated`, accountId: t, displayName: n }, !1, `auth/setAuthenticated`),
         setUnauthenticated: () =>
@@ -1732,78 +1732,82 @@ var xt = { phase: `initializing`, accountId: null, displayName: null },
           ),
         setSigningIn: () => e({ phase: `signing-in` }, !1, `auth/setSigningIn`),
         setSigningOut: () => e({ phase: `signing-out` }, !1, `auth/setSigningOut`),
-        reset: () => e(xt, !1, `auth/reset`),
+        reset: () => e(yt, !1, `auth/reset`),
       }),
       { name: `auth-store` },
     ),
   ),
-  Ct = new Map();
-function z(e, t, n) {
+  xt = new Map();
+function V(e, t, n) {
   let r = `${n}|${t}`,
-    i = Ct.get(r);
+    i = xt.get(r);
   return (
     i ||
       ((i = new Intl.NumberFormat(n, { style: `unit`, unit: t, unitDisplay: `narrow` })),
-      Ct.set(r, i)),
+      xt.set(r, i)),
     i.format(e)
   );
 }
-function wt(e, t) {
+function St(e, t) {
   let n = Math.floor(e / 60),
     r = Math.floor(n / 60),
     i = n % 60;
   return r === 0
-    ? z(i, i > 0 ? `minute` : `hour`, t)
+    ? V(i, i > 0 ? `minute` : `hour`, t)
     : i === 0
-      ? z(r, `hour`, t)
-      : `${z(r, `hour`, t)} ${z(i, `minute`, t)}`;
+      ? V(r, `hour`, t)
+      : `${V(r, `hour`, t)} ${V(i, `minute`, t)}`;
 }
-function Tt(e, t) {
-  return e < 300 ? null : wt(e, t);
+function Ct(e, t) {
+  return e < 300 ? null : St(e, t);
 }
-function B(e) {
+function H(e) {
   return `${e.namespaceId}:${e.itemId}:${e.appName}`;
 }
-function Et(e) {
+function wt(e) {
   return { namespace_id: e.namespaceId, item_id: e.itemId, app_name: e.appName };
 }
-function Dt(e, t, n) {
+function Tt(e, t, n) {
   return t?.title || e.title || e.appId.appName || n || ``;
 }
-function Ot(e, t) {
-  return e ? Dt({ appId: e }, t[e.itemId]) : null;
+function Et(e, t) {
+  return e ? Tt({ appId: e }, t[e.itemId]) : null;
 }
-function kt(e) {
+function Dt(e) {
   let t = e?.categories;
   return !t || t.length === 0 ? !1 : t.some((e) => e.path === `addons/launchable`);
 }
-function At(e) {
+function Ot(e) {
   let t = e?.categories;
   return t ? t.some((e) => e.path === `hidden` || e.path === `deprecated`) : !1;
 }
-function jt(e) {
-  return !Mt(e) && !At(e);
+function kt(e) {
+  return !At(e) && !Ot(e);
 }
-function Mt(e) {
-  if (kt(e)) return !1;
+function At(e) {
+  if (Dt(e)) return !1;
   if (e?.mainGameItem != null) return !0;
   let t = e?.categories;
   return !t || t.length === 0 ? !1 : t.some((e) => e.path.startsWith(`addons`));
 }
-function Nt(e) {
-  let t = e?.customAttributes;
-  if (!t) return null;
-  let n = t.AdditionalCommandLine;
-  if (n === void 0) {
-    for (let [e, r] of Object.entries(t))
-      if (e.toLowerCase() === `additionalcommandline`) {
-        n = r;
+function jt(e, t) {
+  let n = e?.customAttributes;
+  if (!n) return null;
+  let r = n[t];
+  if (r === void 0) {
+    let e = t.toLowerCase();
+    for (let [t, i] of Object.entries(n))
+      if (t.toLowerCase() === e) {
+        r = i;
         break;
       }
   }
-  return n?.value?.trim() || null;
+  return r?.value?.trim() || null;
 }
-function Pt(e) {
+function Mt(e) {
+  return jt(e, `AdditionalCommandLine`);
+}
+function Nt(e) {
   let t = e?.keyImages;
   if (!t || t.length === 0) return null;
   for (let e of [`DieselGameBoxTall`, `DieselGameBox`, `DieselGameBoxWide`, `Thumbnail`]) {
@@ -1813,7 +1817,7 @@ function Pt(e) {
   let n = t[0];
   return n ? (n.localUrl ?? n.url) : null;
 }
-function Ft(e, t) {
+function Pt(e, t) {
   let n = e?.keyImages;
   if (!n || n.length === 0) return null;
   let r = t?.preferLocalUrl ? (e) => e.localUrl ?? e.url : (e) => e.url;
@@ -1824,7 +1828,7 @@ function Ft(e, t) {
   let i = n[0];
   return i ? r(i) : null;
 }
-function It(e) {
+function Ft(e) {
   let t = e?.keyImages ?? [];
   return (
     t.find((e) => e.type === `DieselGameBoxWide`) ??
@@ -1832,10 +1836,10 @@ function It(e) {
     null
   );
 }
-function Lt(e) {
-  return Ft(e, { preferLocalUrl: !0 });
+function It(e) {
+  return Pt(e, { preferLocalUrl: !0 });
 }
-var Rt = i()(
+var Lt = i()(
     s(
       (e, t) => ({
         runningGames: new Set(),
@@ -1843,14 +1847,14 @@ var Rt = i()(
         setRunning: (t) =>
           e((e) => {
             let n = new Set(e.runningGames);
-            return n.add(B(t)), { runningGames: n };
+            return n.add(H(t)), { runningGames: n };
           }),
         setStopped: (t) =>
           e((e) => {
             let n = new Set(e.runningGames);
-            return n.delete(B(t)), { runningGames: n };
+            return n.delete(H(t)), { runningGames: n };
           }),
-        isRunning: (e) => t().runningGames.has(B(e)),
+        isRunning: (e) => t().runningGames.has(H(e)),
         setUpdating: (t) =>
           e((e) => {
             let n = new Set(e.updatingGames);
@@ -1865,7 +1869,7 @@ var Rt = i()(
       { name: `game-state-store` },
     ),
   ),
-  V = i((e) => ({
+  U = i((e) => ({
     enabled: !0,
     suppressWhileGaming: !0,
     hydrated: !1,
@@ -1874,18 +1878,18 @@ var Rt = i()(
     hydrate: ({ enabled: t, suppressWhileGaming: n }) =>
       e({ enabled: t, suppressWhileGaming: n, hydrated: !0 }),
   })),
-  zt = i(() => ({ active: !1 }));
-function Bt(e = new Date()) {
+  Rt = i(() => ({ active: !1 }));
+function zt(e = new Date()) {
   let t = e.getHours();
   return t >= 22 || t < 6;
 }
-var H = i(() => ({ applies: !0 })),
+var Bt = i(() => ({ applies: !0 })),
   Vt = e({ runToastAction: () => sn });
 function Ht(e) {
   return !!e?.userInitiated || e?.quietTimeCategory === `FORCE_SEND`;
 }
-function U(e, t, n) {
-  H.getState().applies &&
+function Ut(e, t, n) {
+  Bt.getState().applies &&
     (Ht(t) ||
       (t && fn(t)) ||
       a(`Notification.QuietTimeToastResolved`, {
@@ -1895,93 +1899,93 @@ function U(e, t, n) {
         type: e,
       }));
 }
-var Ut = 5e3,
-  Wt = 1e4,
-  Gt = 3;
-function Kt(e) {
+var Wt = 5e3,
+  Gt = 1e4,
+  Kt = 3;
+function qt(e) {
   return e.icon !== `none`;
 }
-var qt = 2e3,
-  Jt = 2e3,
-  Yt = 0;
-function Xt() {
-  return (Yt += 1), `toast-${Yt}-${Date.now()}`;
+var Jt = 2e3,
+  Yt = 2e3,
+  Xt = 0;
+function Zt() {
+  return (Xt += 1), `toast-${Xt}-${Date.now()}`;
 }
 var W = new Map(),
   G = new Map(),
   K = !1,
   q = new Set(),
-  J = Gt,
+  J = Kt,
   Y = new Set();
-function Zt(e) {
+function Qt(e) {
   Y.add(e);
 }
-function Qt(e, t) {
+function $t(e, t) {
   e.handle &&
     (clearTimeout(e.handle),
     (e.handle = null),
     (e.remaining = Math.max(0, e.remaining - (t - e.startedAt))));
 }
-function $t(e, t) {
+function en(e, t) {
   (t.startedAt = Date.now()),
     (t.handle = setTimeout(() => {
-      W.delete(e), Q.getState().removeToast(e, `expired`);
+      W.delete(e), $.getState().removeToast(e, `expired`);
     }, t.remaining));
-}
-function en(e) {
-  let t = W.get(e);
-  t?.handle && clearTimeout(t.handle), W.delete(e), G.delete(e);
 }
 function tn(e) {
   let t = W.get(e);
-  t && (Qt(t, Date.now()), W.delete(e), G.set(e, t.remaining));
+  t?.handle && clearTimeout(t.handle), W.delete(e), G.delete(e);
 }
 function nn(e) {
-  let t = G.get(e);
-  G.delete(e), t !== void 0 && rn(e, Math.max(t, qt));
+  let t = W.get(e);
+  t && ($t(t, Date.now()), W.delete(e), G.set(e, t.remaining));
 }
-function rn(e, t) {
+function rn(e) {
+  let t = G.get(e);
+  G.delete(e), t !== void 0 && X(e, Math.max(t, Jt));
+}
+function X(e, t) {
   if (t <= 0) return;
-  en(e);
+  tn(e);
   let n = { handle: null, remaining: t, startedAt: Date.now() };
-  W.set(e, n), K || $t(e, n);
+  W.set(e, n), K || en(e, n);
 }
 function an() {
   for (let e of W.values()) e.handle && clearTimeout(e.handle);
-  W.clear(), G.clear(), (K = !1), (J = Gt);
+  W.clear(), G.clear(), (K = !1), (J = Kt);
 }
 function on(e, t) {
   for (; e.length < J && t.length > 0; ) {
     let n = t.pop();
     if (!n) break;
     e.unshift(n),
-      nn(n.id),
+      rn(n.id),
       r(`debug`, `Toast.Unfolded`, `newest folded toast back on the stack`, {
         count: t.length,
         context: { type: n.type },
       });
   }
 }
-var X = new Map();
+var Z = new Map();
 async function sn(e, t = `primary`) {
-  let n = X.get(e),
+  let n = Z.get(e),
     r = t === `secondary` ? n?.secondary : n?.primary;
-  Z(e, t), r && (await r());
+  Q(e, t), r && (await r());
 }
 function cn(e) {
-  return !!X.get(e)?.onBodyClick;
+  return !!Z.get(e)?.onBodyClick;
 }
 async function ln(e) {
-  let t = X.get(e)?.onBodyClick;
-  return t ? (await Z(e, `click`), await t(), !0) : !1;
+  let t = Z.get(e)?.onBodyClick;
+  return t ? (await Q(e, `click`), await t(), !0) : !1;
 }
-function Z(e, t) {
-  let n = X.get(e),
+function Q(e, t) {
+  let n = Z.get(e),
     r = n?.onExit;
   if (!n || !r) return;
   let i = n.joinedExits ?? [];
   (n.onExit = void 0), (n.joinedExits = void 0);
-  let a = Q.getState().queue.some((t) => t.id === e),
+  let a = $.getState().queue.some((t) => t.id === e),
     o = { kind: t, drawn: q.has(e), folded: a },
     s = r(o);
   if (i.length === 0) return s;
@@ -1998,11 +2002,11 @@ function un(e, t, n) {
       !e.actionLabel &&
       !e.secondaryActionLabel &&
       !Y.has(e.id) &&
-      !!X.get(e.id)?.onExit === i;
+      !!Z.get(e.id)?.onExit === i;
   return e.toasts.find(a) ?? e.queue.find(a);
 }
 function dn(e) {
-  let { toasts: t, queue: n } = Q.getState();
+  let { toasts: t, queue: n } = $.getState();
   for (let r of e) (t.some((e) => e.id === r) || n.some((e) => e.id === r)) && q.add(r);
 }
 function fn(e) {
@@ -2016,7 +2020,7 @@ function mn(e) {
 }
 function hn(e) {
   if (e.length === 0) return null;
-  let t = e.filter(Kt).slice(0, 3);
+  let t = e.filter(qt).slice(0, 3);
   return { count: e.length, ids: e.map((e) => e.id), toasts: t.map(pn) };
 }
 function gn(e) {
@@ -2036,7 +2040,7 @@ function vn(e, t) {
           : null
     : `disabled`;
 }
-var Q = i()(
+var $ = i()(
   s(
     (e, t) => ({
       toasts: [],
@@ -2044,37 +2048,37 @@ var Q = i()(
       isOfflineSuppressed: !1,
       addToast: (n, i = `info`, a, o) => {
         let s = Ht(o),
-          c = V.getState(),
-          l = !o?.userInitiated && Rt.getState().runningGames.size > 0,
-          u = !o?.userInitiated && zt.getState().active,
+          c = U.getState(),
+          l = !o?.userInitiated && Lt.getState().runningGames.size > 0,
+          u = !o?.userInitiated && Rt.getState().active,
           d = vn(c, {
             anyGameRunning: l,
-            quietHours: !s && H.getState().applies && Bt(),
+            quietHours: !s && Bt.getState().applies && zt(),
             doNotDisturb: u,
           }),
           f = t(),
-          p = f.isOfflineSuppressed && i === `error` && yt(o?.errorCode, o?.errorStage),
+          p = f.isOfflineSuppressed && i === `error` && _t(o?.errorCode, o?.errorStage),
           m = Date.now(),
           h =
             !o?.onExit &&
-            f.toasts.some((e) => e.message === n && e.type === i && m - e.createdAt < Jt);
+            f.toasts.some((e) => e.message === n && e.type === i && m - e.createdAt < Yt);
         if (d) {
           r(`debug`, `Toast.Suppressed`, `toast not shown: ${d}`, {
             context: { reason: d, type: i },
           });
           let e = (c.suppressWhileGaming && l) || u || p || h;
-          return d === `quiet-hours` && !e && U(i, o, `suppressed`), o?.onNotShown?.(d), ``;
+          return d === `quiet-hours` && !e && Ut(i, o, `suppressed`), o?.onNotShown?.(d), ``;
         }
         if (p) return o?.onNotShown?.(`offline`), ``;
         if (h) return o?.onNotShown?.(`duplicate`), ``;
-        let g = a ?? (i === `error` ? Wt : Ut),
+        let g = a ?? (i === `error` ? Gt : Wt),
           _ = un(f, i, o);
         if (_)
           return (
-            bn(f, _, { message: n, duration: g, now: m, options: o }), U(i, o, `delivered`), _.id
+            bn(f, _, { message: n, duration: g, now: m, options: o }), Ut(i, o, `delivered`), _.id
           );
-        let v = Xt(),
-          y = () => (U(i, o, `delivered`), v),
+        let v = Zt(),
+          y = () => (Ut(i, o, `delivered`), v),
           b = {
             id: v,
             message: n,
@@ -2099,41 +2103,41 @@ var Q = i()(
           };
         if (
           ((o?.actionHandler || o?.secondaryActionHandler || o?.onExit || o?.onBodyClick) &&
-            X.set(v, {
+            Z.set(v, {
               primary: o.actionHandler,
               secondary: o.secondaryActionHandler,
               onExit: o.onExit,
               onBodyClick: o.onBodyClick,
             }),
-          f.toasts.length === 0 && (J = Gt),
+          f.toasts.length === 0 && (J = Kt),
           o?.onExit && f.toasts.length >= J && f.queue.length >= 10)
         )
-          return X.delete(v), o.onNotShown?.(`queue-full`), ``;
+          return Z.delete(v), o.onNotShown?.(`queue-full`), ``;
         let x = [...f.toasts, b],
-          ee = yn(x, f.queue.length);
+          S = yn(x, f.queue.length);
         return (
           e(
-            { toasts: x, queue: ee.length > 0 ? [...f.queue, ...ee] : f.queue },
+            { toasts: x, queue: S.length > 0 ? [...f.queue, ...S] : f.queue },
             !1,
             `notification/addToast`,
           ),
-          rn(v, g),
+          X(v, g),
           y()
         );
       },
       removeToast: (n, r = `closed`) => {
         let i = t();
         if (
-          ((i.toasts.some((e) => e.id === n) || i.queue.some((e) => e.id === n)) && Z(n, r),
-          X.delete(n),
-          en(n),
+          ((i.toasts.some((e) => e.id === n) || i.queue.some((e) => e.id === n)) && Q(n, r),
+          Z.delete(n),
+          tn(n),
           q.delete(n),
           Y.delete(n),
-          !V.getState().enabled)
+          !U.getState().enabled)
         ) {
-          for (let e of i.toasts) Z(e.id, `disabled`);
-          for (let e of i.queue) Z(e.id, `disabled`);
-          X.clear(),
+          for (let e of i.toasts) Q(e.id, `disabled`);
+          for (let e of i.queue) Q(e.id, `disabled`);
+          Z.clear(),
             q.clear(),
             Y.clear(),
             an(),
@@ -2158,25 +2162,25 @@ var Q = i()(
       },
       removeToastsByConversationId: (e) => {
         e &&
-          $((t) => t.conversationId === e, `cleared`, `notification/removeToastsByConversationId`);
+          xn((t) => t.conversationId === e, `cleared`, `notification/removeToastsByConversationId`);
       },
       clearQueuedSocialToasts: () => {
-        $(fn, `cleared`, `notification/clearQueuedSocialToasts`);
+        xn(fn, `cleared`, `notification/clearQueuedSocialToasts`);
       },
       dismissQueuedToasts: (e) => {
         let n = new Set(e),
           i = t().queue.filter((e) => n.has(e.id)).length;
         i !== 0 &&
           (r(`debug`, `Toast.SummaryDismissed`, `queue summary closed`, { count: i }),
-          $((e) => n.has(e.id), `closed`, `notification/dismissQueuedToasts`));
+          xn((e) => n.has(e.id), `closed`, `notification/dismissQueuedToasts`));
       },
       clearAll: (n) => {
         if (n?.reason === `disabled`) {
           let e = t();
-          for (let t of e.toasts) Z(t.id, `disabled`);
-          for (let t of e.queue) Z(t.id, `disabled`);
+          for (let t of e.toasts) Q(t.id, `disabled`);
+          for (let t of e.queue) Q(t.id, `disabled`);
         }
-        X.clear(),
+        Z.clear(),
           q.clear(),
           Y.clear(),
           an(),
@@ -2198,7 +2202,7 @@ var Q = i()(
           c = s.splice(0, Math.max(0, s.length - J));
         if (c.length !== 0) {
           for (let e of c)
-            tn(e.id),
+            nn(e.id),
               r(`debug`, `Toast.Folded`, `card folded: the stack is taller than the work area`, {
                 count: a.queue.length + c.length,
                 context: { type: e.type, cards: J },
@@ -2212,12 +2216,12 @@ var Q = i()(
         if (K) return;
         K = !0;
         let e = Date.now();
-        for (let t of W.values()) Qt(t, e);
+        for (let t of W.values()) $t(t, e);
       },
       resumeToastTimers: () => {
         if (K) {
           K = !1;
-          for (let [e, t] of W) t.handle || $t(e, t);
+          for (let [e, t] of W) t.handle || en(e, t);
         }
       },
     }),
@@ -2227,7 +2231,7 @@ var Q = i()(
 function yn(e, t) {
   let n = e.splice(0, Math.max(0, e.length - J));
   for (let e of n)
-    tn(e.id),
+    nn(e.id),
       r(`debug`, `Toast.Folded`, `oldest toast folded into the queue summary`, {
         count: t + n.length,
         context: { type: e.type },
@@ -2244,11 +2248,11 @@ function bn(e, t, { message: n, duration: i, now: a, options: o }) {
       socialActionQuery: o?.socialActionQuery ?? t.socialActionQuery,
       avatar: t.avatar ?? o?.avatar,
     },
-    c = X.get(t.id);
+    c = Z.get(t.id);
   c && o?.onExit && (c.joinedExits = [...(c.joinedExits ?? []), o.onExit]);
   let l = !e.toasts.some((e) => e.id === t.id);
   if (!l)
-    Q.setState(
+    $.setState(
       { toasts: e.toasts.map((e) => (e.id === t.id ? s : e)) },
       !1,
       `notification/joinToast`,
@@ -2258,113 +2262,114 @@ function bn(e, t, { message: n, duration: i, now: a, options: o }) {
     let n = e.queue.filter((e) => e.id !== t.id),
       r = [...e.toasts, s],
       i = yn(r, n.length);
-    Q.setState({ toasts: r, queue: [...n, ...i] }, !1, `notification/joinToast`);
+    $.setState({ toasts: r, queue: [...n, ...i] }, !1, `notification/joinToast`);
   }
-  rn(t.id, i),
+  X(t.id, i),
     r(`debug`, `Toast.Joined`, `message added to its sender's card`, {
       count: s.messageCount,
       context: { folded: l },
     });
 }
-function $(e, t, n) {
-  let { queue: r } = Q.getState(),
+function xn(e, t, n) {
+  let { queue: r } = $.getState(),
     i = r.filter(e);
   if (i.length !== 0) {
-    for (let e of i) Z(e.id, t), X.delete(e.id), en(e.id), q.delete(e.id), Y.delete(e.id);
-    Q.setState({ queue: r.filter((t) => !e(t)) }, !1, n);
+    for (let e of i) Q(e.id, t), Z.delete(e.id), tn(e.id), q.delete(e.id), Y.delete(e.id);
+    $.setState({ queue: r.filter((t) => !e(t)) }, !1, n);
   }
 }
-V.subscribe((e, t) => {
-  t.enabled && !e.enabled && Q.getState().clearAll({ reason: `disabled` });
+U.subscribe((e, t) => {
+  t.enabled && !e.enabled && $.getState().clearAll({ reason: `disabled` });
 });
 export {
-  $e as $,
-  B as A,
-  A as At,
-  st as B,
-  Dt as C,
-  oe as Ct,
-  Mt as D,
-  le as Dt,
-  jt as E,
-  E as Et,
-  R as F,
-  L as G,
-  rt as H,
-  yt as I,
-  it as J,
-  ot as K,
-  gt as L,
-  wt as M,
-  v as Mt,
+  Ze as $,
+  Dt as A,
+  O as At,
+  dt as B,
+  Nt as C,
+  me as Ct,
+  kt as D,
+  D as Dt,
+  It as E,
+  C as Et,
+  vt as F,
+  d as Ft,
+  at as G,
+  ot as H,
+  ft as I,
+  nt as J,
+  B as K,
+  _t as L,
+  V as M,
+  y as Mt,
   St as N,
-  h as Nt,
+  v as Nt,
   At as O,
-  C as Ot,
+  ce as Ot,
   bt as P,
-  d as Pt,
-  et as Q,
-  pt as R,
-  Pt as S,
-  pe as St,
-  Lt as T,
-  S as Tt,
-  ft as U,
-  lt as V,
-  ct as W,
-  ut as X,
-  dt as Y,
-  tt as Z,
-  Ot as _,
+  h as Pt,
+  Qe as Q,
+  mt as R,
+  jt as S,
+  oe as St,
+  Pt as T,
+  ie as Tt,
+  et as U,
+  it as V,
+  lt as W,
+  ct as X,
+  tt as Y,
+  st as Z,
+  Et as _,
   he as _t,
   dn as a,
-  Je as at,
-  Et as b,
-  T as bt,
+  Ke as at,
+  wt as b,
+  te as bt,
   sn as c,
-  Ve as ct,
-  Q as d,
-  Me as dt,
+  Be as ct,
+  $ as d,
+  Pe as dt,
   Xe as et,
-  Bt as f,
-  Oe as ft,
-  Rt as g,
-  me as gt,
-  V as h,
-  ve as ht,
-  Zt as i,
-  Ye as it,
-  z as j,
-  y as jt,
-  kt as k,
-  D as kt,
+  zt as f,
+  ke as ft,
+  Lt as g,
+  ve as gt,
+  U as h,
+  N as ht,
+  Qt as i,
+  We as it,
+  H as j,
+  k as jt,
+  Ot as k,
+  w as kt,
   ln as l,
-  F as lt,
-  zt as m,
-  M as mt,
+  Re as lt,
+  Rt as m,
+  P as mt,
   gn as n,
-  Qe as nt,
+  z as nt,
   Vt as o,
-  Ke as ot,
-  H as p,
-  Se as pt,
-  at as q,
+  Ge as ot,
+  Bt as p,
+  Te as pt,
+  rt as q,
   cn as r,
-  qe as rt,
+  Ye as rt,
   hn as s,
   Ue as st,
-  Kt as t,
-  I as tt,
+  qt as t,
+  qe as tt,
   _n as u,
-  Le as ut,
-  It as v,
+  R as ut,
+  Ft as v,
   ge as vt,
-  Ft as w,
+  Tt as w,
   ae as wt,
-  Nt as x,
-  se as xt,
-  Tt as y,
-  ne as yt,
-  mt as z,
+  Mt as x,
+  E as xt,
+  Ct as y,
+  _e as yt,
+  ut as z,
 };
 //# sourceMappingURL=notificationStore.js.map

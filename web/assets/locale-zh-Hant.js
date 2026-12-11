@@ -1,19 +1,23 @@
 import { n as e } from "./rolldown-runtime.js";
-var t = e({ default: () => m }),
+var t = e({ default: () => h }),
   n = { epicGames: `Epic Games`, launcher: `Epic Games 啟動器` },
-  r = {
+  r = JSON.parse(
+    `{"accountBanned":"Clips isn't available for this account","accountBannedBody":"This Epic account can't save or watch clips right now. If you think this is a mistake, contact Player Support.","accountBannedSupport":"聯絡玩家支援","addSticker":"新增貼紙","banner":{"connectedAccount":"Connected account","crossPlatform":"Your clips go wherever you play: clips you record on your phone or console show up here too.","hint":"Create a clip to dismiss this message","nintendo":"Nintendo","noLinks":"Clipping is now available in Fortnite. Clip on PC with this Epic account, or link your PlayStation, Xbox or Nintendo account to it to clip on console too.","pc":"PC","playStation":"PlayStation","title":"Clipping available","xbox":"Xbox"},"bringToFront":"移至最前","clearFilters":"清除篩選條件","composeCancel":"Cancel highlight reel","delete":"刪除片段","deleteAccept":"刪除","deleteBody":"確定要刪除此片段嗎？刪除後將無法復原。","deleteCancel":"取消","deleteFailed":"無法刪除片段。再試一次。","deleteManyBody":"Are you sure you want to delete these clips? Deleting them can't be undone.","deleteManyFailed":"Couldn't delete the clips. Try again.","deleteManyTitle":"{count, plural, one {Delete # clip?} other {Delete # clips?}}","deleteManyWithReelsBody":"Are you sure you want to delete these clips? Highlight reels that use them are deleted with them. Deleting can't be undone.","deleteManyWithReelsTitle":"{count, plural, one {Delete # clip and highlight reels?} other {Delete # clips and highlight reels?}}","deleteSelected":"刪除","deleteTitle":"刪除片段？","deleteWithReelsBody":"確定要刪除此片段嗎？使用它的精彩回顧將會與其一同刪除。刪除後將無法復原。","deleteWithReelsCount":"{count, plural, one {This also deletes # highlight reel.} other {This also deletes # highlight reels.}}","deleteWithReelsTitle":"要刪除片段和精彩回顧嗎？","displayMode":"變更片段顯示模式","edit":"編輯","edited":"已編輯","editorCancel":"取消","editorDiscard":"捨棄","editorDiscardBody":"此片段的編輯內容將會遺失。","editorDiscardTitle":"捨棄變更？","editorKeep":"繼續編輯","editorSave":"儲存","editorSaveFailed":"無法儲存編輯內容。再試一次。","empty":"沒有片段","emptyCombined":"篩選空白","emptyCombinedDescription":"此篩選條件中沒有片段。","emptyDescription":"在遊戲中建立片段，它們就會顯示在這裡。","emptyFavorites":"無最愛","emptyFavoritesDescription":"點選片段上的愛心圖示即可新增至最愛。","emptyFortnite":"沒有 Fortnite 片段","emptyFortniteDescription":"在 Fortnite 中建立片段以將其加入此篩選條件。","emptyReels":"無精彩回顧","emptyReelsDescription":"選擇「建立精彩回顧」，即可利用你的剪輯片段製作一段影片。","emptyRocketLeague":"沒有 Rocket League 片段","emptyRocketLeagueDescription":"在 Rocket League 中建立片段以將其加入此篩選條件。","emptyUnseen":"已是最新","emptyUnseenDescription":"你已看完收藏庫中的所有片段。在遊戲中建立更多片段！","eventElimination":"淘汰","eventGoal":"目標","eventVictoryRoyale":"輝煌勝利","expiresIn":"{count, plural, one {Expires in # day} other {Expires in # days}}","expiry":{"body":"{count, plural, one {Attention! Your unwatched clips will expire after # day. Watch your clips to ensure they're saved!} other {Attention! Your unwatched clips will expire after # days. Watch your clips to ensure they're saved!}}","ok":"確認","title":"即將失效的片段"},"export":"匯出","exportCancel":"Cancel export","exportFailed":"無法匯出此片段。","exported":"匯出","favoriteAria":"將 {{game}} 片段加入最愛","favoriteFailed":"無法更新最愛。再試一次。","filterClear":"清除","filterClose":"關閉篩選器","filterFavorites":"最愛","filterGame":"遊戲","filterPanel":"片段篩選條件","filterReels":"精彩回顧","filterShow":"顯示","filterUnseen":"未見","filters":"篩選功能","forbidden":"此帳號無法觀看片段","gameFortnite":"《Fortnite》","gameRocketLeague":"《Rocket League》","island":{"label":"在以下影片中遊玩該島嶼："},"listFailed":"無法載入你的片段","loadMoreFailed":"無法載入更多片段","loadingMore":"正在加載更多片段","more":"更多片段動作","mute":"靜音","newCount":"{count, plural, one {# new clip} other {# new clips}}","newCountMany":"超過 9 個新片段","newTag":"最新內容","next":"下一個片段","pause":"暫停","play":"播放","playFailed":"此片段無法播放。","previous":"上一個片段","processingBanner":{"description":"可能需要幾分鐘的時間才能收到片段","title":"{count, plural, one {# clip processing…} other {# clips processing…}}"},"progressCompose":"Creating highlight reel","progressExport":"Exporting clip","progressMore":"+{{more}}","recordHint":"On PC, hold Esc in game to save a clip. You can change the key in the game's settings, under Controls.","reel":"精彩回顧","reelBuild":"Create highlight reel","reelCreate":"Create highlight reel","reelCreateAction":"建立","reelCreateFailed":"Couldn't create the highlight reel.","reelFailed":"Couldn't create this highlight reel.","reelHint":"Pick {{min}} to {{max}} clips","reelMoveDown":"下移","reelMoveUp":"上移","reelOrder":"Highlight reel order","reelPickedClip":"{{clip}}, number {{position}} in the reel","reelPreviewClip":"Play clip {{index}} of {{count}}","reelPreviewEmpty":"Pick clips to preview your highlight reel","reelRemove":"移除","reelSummary":"{{picked}} of {{max}} clips · {{duration}}","refresh":"刷新","refreshFailed":"無法重新整理你的片段","removeSticker":"移除貼紙","replay":"重播","retry":"再試一次","seek":"跳轉","select":"請選擇","selectCancel":"取消","selectedCount":"{count, plural, one {# selected} other {# selected}}","showInFolder":"在資料夾中顯示","staff":{"heading":"片段","linkLabel":"Postparty link","linkState":{"linked":"已連結","notLinked":"Not linked","unknown":"未知"},"linkStatus":"{{state}} · {{accountId}}","mockActionsDescription":"Favorite, mark as viewed, delete, save edit and create highlight reel fail for every clip, mock clips included.","mockActionsLabel":"模擬剪輯動作失敗","mockBanDescription":"Shows the ban notice in place of the library, as if the account link answered banned. Nothing is signed out.","mockBanLabel":"Mock account ban","mockClipsDescription":"Adds mock tiles made from your newest loaded clip that can play: a basic one, one per upload status, one whose media won't load, unseen, seen and favorite, edited, each event, three near expiry and three highlight reels (not composed, composed, compose fails). You can favorite and delete the mock tiles; that changes only the mocks. They can't be put in a highlight reel. With no such clip loaded, it adds nothing.","mockClipsLabel":"模擬片段","mockConsolesDescription":"The clipping available banner lists an Xbox, a PlayStation and a Nintendo account. The banner shows only with no clips.","mockConsolesLabel":"Mock linked consoles","mockExpiryReminderDescription":"自你下次造訪片段起，每次在片段開啟 3 秒後，皆會顯示單次過期剪輯片段提醒，就像從未顯示過一樣。儲存後的結果絕不會與顯示的內容相同。","mockExpiryReminderLabel":"模擬即將失效片段提醒","mockLatencyDescription":"每次進行展示庫請求前要等候多久。將於下一次請求時生效，重新整理即可在清單中看到。","mockLatencyLabel":"模擬慢速網路","mockListFailureDescription":"片段清單的第一頁失敗。刷新查看。","mockListFailureLabel":"模擬清單失敗","mockListLoadingDescription":"在啟用此項時，將片段列表保留在載入骨架上。","mockListLoadingLabel":"模擬載入列表","mockNextPageDescription":"第一頁之後的所有頁面均載入失敗，因此向下捲動會顯示重試按鈕。需要不只一個片段。","mockNextPageLabel":"模擬下一頁失敗","mockOfflineDescription":"所有藝廊請求皆失敗，看起來就像網路斷線一樣。留下已加載片段；刷新查看失敗文件。","mockOfflineLabel":"模擬離線","mockOption":{"custom":"自訂","download":"下載","empty":"空白","failed":"失敗","forbidden":"Forbidden (403)","off":"關閉","render":"Render","unavailable":"無法使用","unsupported":"不支援","write":"寫入"},"mockPlayFailureDescription":"在檢視器中無法播放任何片段。","mockPlayFailureLabel":"模擬播放失敗","mockSeconds":"{{count}} 測試","mockStickersDescription":"編輯器的貼紙清單呈現空白或載入失敗。自訂也會在「針對此剪輯」下方將前三張貼紙顯示為該片段專屬貼紙。","mockStickersLabel":"模擬貼紙","mockTile":{"basic":"基礎剪輯","broken":"媒體無法載入","caption":"Mock：{{what}}","edited":"已編輯","elimination":"淘汰","expiryToday":"今日到期","expiryUrgent":"明天過期","expiryWarning":"在 4 天後過期","favorite":"已查看並加入最愛","goal":"目標","reelFails":"Highlight reel, compose fails","reelNew":"Highlight reel, not composed","reelReady":"Highlight reel, composed","statusBlocked":"封鎖中","statusPendingModeration":"尚待審核","statusProcessing":"處理中","statusQueued":"已排入佇列","statusUnknown":"狀態未知","unseen":"隱匿","victory":"輝煌勝利"},"mockVideoDescription":"Saving a clip to this computer and composing a highlight reel fail for this reason.","mockVideoLabel":"模擬匯出失敗","unlinkBody":"Your clips are kept. The launcher won't link this account again until you sign in again or restart it.","unlinkButton":"解除連結","unlinkCancel":"取消","unlinkConfirm":"解除連結","unlinkDescription":"Unlinks this account from Postparty. Clips are kept.","unlinkFailed":"The account couldn't be unlinked. Try again.","unlinkLabel":"Postparty connection","unlinkRateLimited":"Postparty allows one unlink a minute. Try again in a minute.","unlinkTitle":"Unlink Postparty?"},"stickerLimit":"{count, plural, one {You can add up to # sticker} other {您最多可以新增 # 張貼紙}}","stickersAll":"貼紙","stickersCustom":"針對此剪輯","stickersEmpty":"無可用貼紙","stickersFailed":"發生錯誤。無法載入貼紙。","title":"片段","trimEndLabel":"邊飾終點","trimRange":"{{start}} – {{end}} · {{length}} 秒","trimStartLabel":"邊飾起點","unavailable":"片段無法載入。","unavailableRefused":"片段不適用於此帳號。","unfavoriteAria":"將 {{game}} 片段從我的最愛中移除","unmute":"解除靜音","uploadStatus":{"blocked":"封鎖中","pendingModeration":"尚待審核","processing":"處理中","queued":"已排入佇列","unknown":"狀態未知"}}`,
+  ),
+  i = {
     copyDetails: `複製錯誤詳情`,
     reload: `重新載入`,
     reloadPrompt: `發生未預期的錯誤。請重新載入。`,
     title: `發生錯誤`,
     unexpected: `發生未預期的錯誤`,
   },
-  i = { createFailed: `無法開啟 Fab。請稍後再試。` },
-  a = { restoredNotice: `你解除安裝啟動器時保留的遊戲與應用程式，現已回到你的收藏庫。` },
-  o = `載入中……`,
-  s = {
+  a = { createFailed: `無法開啟 Fab。請稍後再試。` },
+  o = { restoredNotice: `你解除安裝啟動器時保留的遊戲與應用程式，現已回到你的收藏庫。` },
+  s = `載入中……`,
+  c = {
     autoAddedNotice: `{{label}} 已新增至頂端列`,
     autoAddedNoticeAction: `自訂`,
+    clips: `片段`,
     communities: `社群`,
     develop: `開發`,
     developerNews: `開發者最新消息`,
@@ -33,7 +37,7 @@ var t = e({ default: () => m }),
     trimmedRemovedNotice: `部分頂端列項目超出上限，已於儲存時移除。`,
     unrealEngine: `Unreal Engine`,
   },
-  c = {
+  l = {
     itemAria: `{{title}}`,
     launchAria: `啟動 {{title}}`,
     notInstalled: `未安裝`,
@@ -43,7 +47,7 @@ var t = e({ default: () => m }),
     running: `正在執行`,
     title: `快速啟動`,
   },
-  l = {
+  u = {
     emptyBody: `你啟動的遊戲和應用程式會出現在這裡。`,
     emptyTitle: `最近沒有啟動項目`,
     itemAria: `{{title}}`,
@@ -53,13 +57,14 @@ var t = e({ default: () => m }),
     title: `最近`,
     triggerAria: `最近遊玩過的遊戲`,
   },
-  u = {
+  d = {
     account: `我的帳號`,
     accountBalance: `帳戶餘額`,
     changeAccount: `切換帳號`,
     coupons: `優惠券`,
     epicRewards: `Epic 獎勵`,
     exit: `離開`,
+    fabRefundPolicy: `Fab 退款政策`,
     gifts: `禮物`,
     menuAria: `號選單`,
     privacyPolicy: `隱私權政策`,
@@ -76,8 +81,8 @@ var t = e({ default: () => m }),
     termsPolicies: `條款與政策`,
     triggerAria: `開啟帳號選單`,
   },
-  d = { createFailed: `無法開啟商店。請稍後再試。` },
-  f = {
+  f = { createFailed: `無法開啟商店。請稍後再試。` },
+  p = {
     applyingHint: `可能需要一點時間`,
     applyingTitle: `正在安裝更新內容`,
     applyingVersionLine: `版本 {{version}}`,
@@ -113,24 +118,25 @@ var t = e({ default: () => m }),
     retryDownloadTooltip: `下載更新失敗。請再試一次。`,
     versionLine: `你的版本：{{current}} -- 最新版本：{{latest}}`,
   },
-  p = { close: `關閉視窗`, maximize: `最大化視窗`, minimize: `最小化視窗`, restore: `還原視窗` },
-  m = {
+  m = { close: `關閉視窗`, maximize: `最大化視窗`, minimize: `最小化視窗`, restore: `還原視窗` },
+  h = {
     brand: n,
-    errorBoundary: r,
-    fabWebview: i,
-    keptContent: a,
-    loading: o,
-    navigation: s,
-    quickLaunch: c,
-    recent: l,
-    shellMenu: u,
-    storeWebview: d,
-    update: f,
-    window: p,
+    clips: r,
+    errorBoundary: i,
+    fabWebview: a,
+    keptContent: o,
+    loading: s,
+    navigation: c,
+    quickLaunch: l,
+    recent: u,
+    shellMenu: d,
+    storeWebview: f,
+    update: p,
+    window: m,
     windowMenu: { close: `關閉`, maximize: `最大化`, minimize: `最小化`, restore: `還原` },
   },
-  h = e({ default: () => g }),
-  g = {
+  g = e({ default: () => _ }),
+  _ = {
     account: {
       fallback: `帳號`,
       settings: `設定`,
@@ -174,8 +180,8 @@ var t = e({ default: () => m }),
       waitingTitle: `在你的瀏覽器中繼續。`,
     },
   },
-  _ = e({ default: () => v }),
-  v = {
+  v = e({ default: () => y }),
+  y = {
     actions: {
       back: `返回`,
       cancel: `取消`,
@@ -228,8 +234,8 @@ var t = e({ default: () => m }),
       storeStart: `商店內容`,
     },
   },
-  y = e({ default: () => b }),
-  b = {
+  b = e({ default: () => x }),
+  x = {
     actions: {
       cancel: `取消`,
       clearHistoryForever: `刪除紀錄`,
@@ -382,8 +388,8 @@ var t = e({ default: () => m }),
       resume: `繼續`,
     },
   },
-  x = e({ default: () => S }),
-  S = {
+  S = e({ default: () => C }),
+  C = {
     byCode: {
       ADDON_NOT_READY: `此遊戲的部分內容尚未安裝或更新。恢復執行或更新遊戲，或在 {{label}} 下關閉附加內容，然後重試一次。`,
       ALREADY_INSTALLING: `正在安裝或已安裝。`,
@@ -391,14 +397,14 @@ var t = e({ default: () => m }),
       AUTH_ERROR: `登入失敗請重新登入。`,
       CACHE_CORRUPTED: `本機資料已毀損，並已重設。`,
       COMPONENT_LIST_UNAVAILABLE: `無法讀取此遊戲的安裝選項。請檢查連線並重試。`,
-      DATA_DRIVE_FULL: `The drive with the launcher's data is full. Free up space there, then try again.`,
+      DATA_DRIVE_FULL: `裝有啟動器資料的磁碟機已滿。請在該處釋出空間，然後再試一次。`,
       DOWNLOAD_ERROR: `下載無法完成。`,
       DOWNLOAD_NOT_PERMITTED: `此遊戲目前無法使用此帳號下載。`,
       ENGINE_EDITOR_RUNNING: `Unreal Editor 正在使用這些檔案。關閉並再試一次。`,
       EOS_ERROR: `某項 Epic Online Services 功能沒有回應。部分社交和遊戲內功能可能無法使用。`,
       EULA_DECLINED: `你需要接受授權合約才能繼續。`,
-      EULA_UNVERIFIED: `This game's license agreement couldn't be checked. Connect to the internet, then try again.`,
-      FAB_ANOTHER_BUILD_OFFLINE: `You're currently offline. Your downloaded copy of this item isn't compatible with this engine version. Please reconnect to the Internet to continue.`,
+      EULA_UNVERIFIED: `此遊戲的授權協議無法進行檢查。請連線至網路，然後再試一次。`,
+      FAB_ANOTHER_BUILD_OFFLINE: `你目前處於離線狀態。你下載的此物品複本與此引擎版本不相容。請重新連線至網際網路以繼續。`,
       FAB_ERROR: `Fab 無法完成該動作。請稍後再試。`,
       FEEDBACK_CONTENT_REJECTED: `很抱歉，由於內容包含不當言論、圖像或個人資訊，無法送出此回饋。請重新編輯回饋內容或移除螢幕截圖。`,
       FEEDBACK_REJECTED: `意見回饋服務拒絕了此報告。這不是登入問題，所以再次登入並不會改變情況。如果狀況持續發生，請嘗試其他網路。`,
@@ -430,6 +436,7 @@ var t = e({ default: () => m }),
       LOOPBACK_BIND_NOT_PERMITTED: `登入需開啟本機連接埠，但遭到此電腦的安全性軟體阻擋。請檢查你的防火牆設定後重試。`,
       LOOPBACK_PORT_UNAVAILABLE: `這台電腦沒有可用的本機連接埠，無法完成登入。稍後再試，如果問題持續發生，請重新啟動你的電腦。`,
       NETWORK_ERROR: `網路錯誤請檢查連線並重試。`,
+      NOT_ENTITLED: `This isn't in your account yet. Try again to accept its license and add it.`,
       NOT_FOUND: `找不到要求的項目。`,
       PARENT_DIRECTORY_MISMATCH: `此附加內容只能安裝到所屬遊戲的資料夾。請改從該遊戲安裝。`,
       PARENT_INSTALL_STARTING: `相關遊戲仍在安裝中。請稍後再試。`,
@@ -471,8 +478,8 @@ var t = e({ default: () => m }),
     },
     unknown: `發生錯誤。請再試一次。`,
   },
-  C = e({ default: () => w }),
-  w = {
+  w = e({ default: () => T }),
+  T = {
     accept: `接受`,
     accepting: `接受中……`,
     dismiss: `關閉`,
@@ -481,8 +488,8 @@ var t = e({ default: () => m }),
     readAndAgree: `我已閱讀並同意終端使用者授權協定`,
     title: `終端使用者授權協定 (EULA)`,
   },
-  T = e({ default: () => E }),
-  E = {
+  E = e({ default: () => D }),
+  D = {
     badge: { aria: `由 {{store}} 管理。更新並非由 Epic Games 管理。` },
     filters: { source: `來源` },
     launch: { failed: `我們無法將此遊戲交給 {{store}}。開啟 {{store}} 並從那裡啟動。` },
@@ -509,8 +516,8 @@ var t = e({ default: () => m }),
       tooltip: `這款遊戲由 {{store}} 安裝及管理。開啟 {{store}} 以安裝、更新或修復它。`,
     },
   },
-  D = e({ default: () => ee }),
-  ee = {
+  ee = e({ default: () => O }),
+  O = {
     addToProject: {
       cancel: `取消`,
       createProject: { create: `建立專案`, creating: `正在建立……`, title: `建立專案` },
@@ -586,8 +593,8 @@ var t = e({ default: () => m }),
     },
     reveal: { onDisk: `開啟檔案所在位置` },
   },
-  O = e({ default: () => k }),
-  k = {
+  k = e({ default: () => A }),
+  A = {
     cancel: `取消`,
     consent: `The information you include is sent to Epic`,
     description: {
@@ -631,8 +638,8 @@ var t = e({ default: () => m }),
     },
     uploadLogs: { label: `上傳記錄檔` },
   },
-  A = e({ default: () => j }),
-  j = {
+  j = e({ default: () => M }),
+  M = {
     removeV1: {
       blocked: {
         downloadInProgress: `在舊版 Epic Games 啟動器中的下載或修復仍會停止。稍等片刻，然後再次選擇 {{label}}。`,
@@ -736,8 +743,8 @@ var t = e({ default: () => m }),
       title: `Epic Games 啟動器全新進化`,
     },
   },
-  M = e({ default: () => N }),
-  N = {
+  N = e({ default: () => P }),
+  P = {
     actions: {
       addToCollection: `新增到收藏`,
       addToFavorites: `新增至最愛`,
@@ -1221,8 +1228,8 @@ var t = e({ default: () => m }),
       title: `是否解除安裝 {{title}}？`,
     },
   },
-  P = e({ default: () => F }),
-  F = {
+  F = e({ default: () => I }),
+  I = {
     bottomBar: {
       found_one: `找到 {{count}} 款遊戲`,
       found_other: `找到 {{count}} 款遊戲`,
@@ -1259,8 +1266,8 @@ var t = e({ default: () => m }),
       imported_zero: `未匯入任何項目`,
     },
   },
-  I = e({ default: () => L }),
-  L = {
+  L = e({ default: () => R }),
+  R = {
     error: {
       cancelled: `安裝已取消`,
       close: `關閉`,
@@ -1331,8 +1338,8 @@ var t = e({ default: () => m }),
       title: `是否解除安裝 {{appName}}？`,
     },
   },
-  R = e({ default: () => z }),
-  z = {
+  z = e({ default: () => B }),
+  B = {
     card: { untitledSubscription: `訂閱` },
     collectionDetail: {
       backAria: `返回收藏`,
@@ -1631,7 +1638,6 @@ var t = e({ default: () => m }),
     segments: {
       allContent: `所有內容`,
       apps: `應用程式與編輯器`,
-      backends: `FN 後端`,
       favorites: `最愛`,
       games: `遊戲`,
     },
@@ -1667,7 +1673,6 @@ var t = e({ default: () => m }),
       apps: `應用程式與編輯器`,
       appsAndEditors: `應用程式與編輯器`,
       aria: `收藏庫分頁`,
-      backends: `FN 後端`,
       collections: `收藏`,
       favorites: `最愛`,
       filteredCount: `{{filtered}} / {{total}} 符合你的篩選條件`,
@@ -1691,20 +1696,14 @@ var t = e({ default: () => m }),
       viewModeMenuAria: `選擇檢視模式`,
     },
     unified: {
-      category: {
-        all: `全部`,
-        apps: `應用程式與編輯器`,
-        backends: `FN 後端`,
-        favorites: `最愛`,
-        games: `遊戲`,
-      },
+      category: { all: `全部`, apps: `應用程式與編輯器`, favorites: `最愛`, games: `遊戲` },
       categoryGroupAria: `依類別篩選`,
       clearAll: `清除全部`,
       installedChip: `僅限已安裝`,
     },
   },
-  B = e({ default: () => V }),
-  V = {
+  V = e({ default: () => H }),
+  H = {
     infoPlist: {
       NSBluetoothAlwaysUsageDescription: `Epic Games 啟動器需要藍牙存取權限以支援付款服務。`,
       NSInputMonitoringUsageDescription: `Epic Games 啟動器僅在你開啟隨按即說時，才會使用鍵盤輸入監控。絕不會在背景中使用。`,
@@ -1712,8 +1711,8 @@ var t = e({ default: () => m }),
       NSSpeechRecognitionUsageDescription: `Epic Games 啟動器僅在你開始語音轉文字聽寫時，才會使用語音辨識功能，藉此將你說的話轉換為聊天文字。絕不會在背景中使用。`,
     },
   },
-  H = e({ default: () => U }),
-  U = {
+  U = e({ default: () => W }),
+  W = {
     actions: {
       getClient: `取得 {{client}}`,
       linkAccount: `連結你的帳號`,
@@ -1771,8 +1770,8 @@ var t = e({ default: () => m }),
       runsThrough: `透過 {{client}} 執行。`,
     },
   },
-  W = e({ default: () => G }),
-  G = {
+  G = e({ default: () => K }),
+  K = {
     about: {
       attributions: {
         description: `啟動器中包含的開源軟體`,
@@ -2199,8 +2198,8 @@ var t = e({ default: () => m }),
     },
     title: `設定`,
   },
-  K = e({ default: () => q }),
-  q = {
+  q = e({ default: () => J }),
+  J = {
     gameInvites: { accept: `接受`, decline: `拒絕`, toastMessage: `來自 {{name}} 的遊戲邀請` },
     micPermissionPreAlert: {
       body: `若要在組隊語音聊天中通話，Epic Games 啟動器需要存取你的麥克風。選取 {{ok}}，然後在系統詢問時允許存取。`,
@@ -2213,8 +2212,8 @@ var t = e({ default: () => m }),
       loading: `社交面板載入中`,
     },
   },
-  J = e({ default: () => Y }),
-  Y = {
+  Y = e({ default: () => X }),
+  X = {
     app: { menu: { go: `前往`, settings: `設定` } },
     product: { name: `Epic Games 啟動器` },
     social: {
@@ -2295,8 +2294,8 @@ var t = e({ default: () => m }),
 如果 Windows 正在進行安裝或更新，請稍等一下，然後選擇重試。否則，請從 https://developer.microsoft.com/microsoft-edge/webview2/ 安裝，然後選擇重試。`,
     },
   },
-  X = e({ default: () => Z }),
-  Z = {
+  Z = e({ default: () => Q }),
+  Q = {
     article: {
       desc: {
         fullReleaseNotes: `{{release}} 的部分新內容查看版本說明以了解完整清單`,
@@ -2482,8 +2481,8 @@ var t = e({ default: () => m }),
     },
     whatsNew: { playAria: `播放 {{release}} 影片`, tag: { news: `最新消息`, release: `發行` } },
   },
-  Q = e({ default: () => $ }),
-  $ = {
+  $ = e({ default: () => te }),
+  te = {
     autoUpdate: {
       description: `有可用更新時自動下載此版本的更新`,
       saveFailed: `無法儲存自動更新設定。再來一次。`,
@@ -3016,8 +3015,8 @@ var t = e({ default: () => m }),
     },
     type: { engine: `引擎`, service: `服務`, tool: `創作者工具`, uefn: `UEFN` },
   },
-  te = e({ default: () => ne }),
-  ne = {
+  ne = e({ default: () => re }),
+  re = {
     category: { fix: `修復錯誤`, update: `更新` },
     close: `關閉`,
     doNotShowAgain: `不再顯示`,
@@ -3030,26 +3029,26 @@ var t = e({ default: () => m }),
   };
 export {
   t as S,
-  C as _,
-  K as a,
-  _ as b,
-  B as c,
-  P as d,
-  M as f,
-  T as g,
-  D as h,
-  J as i,
-  R as l,
-  O as m,
-  Q as n,
-  W as o,
-  A as p,
-  X as r,
-  H as s,
-  te as t,
-  I as u,
-  x as v,
-  h as x,
-  y,
+  w as _,
+  q as a,
+  v as b,
+  V as c,
+  F as d,
+  N as f,
+  E as g,
+  ee as h,
+  Y as i,
+  z as l,
+  k as m,
+  $ as n,
+  G as o,
+  j as p,
+  Z as r,
+  U as s,
+  ne as t,
+  L as u,
+  S as v,
+  g as x,
+  b as y,
 };
 //# sourceMappingURL=locale-zh-Hant.js.map

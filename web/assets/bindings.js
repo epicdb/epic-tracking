@@ -160,6 +160,22 @@ var a = e({ commands: () => o }),
         return { status: `error`, error: e };
       }
     },
+    async addManualApplication(e) {
+      try {
+        return { status: `ok`, data: await i(`add_manual_application`, { path: e }) };
+      } catch (e) {
+        if (e instanceof Error) throw e;
+        return { status: `error`, error: e };
+      }
+    },
+    async removeManualApplication(e) {
+      try {
+        return { status: `ok`, data: await i(`remove_manual_application`, { id: e }) };
+      } catch (e) {
+        if (e instanceof Error) throw e;
+        return { status: `error`, error: e };
+      }
+    },
     async getPartnerTitles() {
       try {
         return { status: `ok`, data: await i(`get_partner_titles`) };
@@ -1092,6 +1108,14 @@ var a = e({ commands: () => o }),
     async cloudSaveSyncNow(e) {
       try {
         return { status: `ok`, data: await i(`cloud_save_sync_now`, { appId: e }) };
+      } catch (e) {
+        if (e instanceof Error) throw e;
+        return { status: `error`, error: e };
+      }
+    },
+    async cloudSaveStopDownload(e) {
+      try {
+        return { status: `ok`, data: await i(`cloud_save_stop_download`, { appId: e }) };
       } catch (e) {
         if (e instanceof Error) throw e;
         return { status: `error`, error: e };
@@ -3123,6 +3147,7 @@ var a = e({ commands: () => o }),
     catalogUpdatedEvent: `catalog-updated-event`,
     checkoutOverlayVisibilityEvent: `checkout-overlay-visibility-event`,
     cloudSaveDecisionRequiredEvent: `cloud-save-decision-required-event`,
+    cloudSaveDownloadEvent: `cloud-save-download-event`,
     cloudSaveSyncStateEvent: `cloud-save-sync-state-event`,
     cloudSaveUploadStateEvent: `cloud-save-upload-state-event`,
     customEnginesUpdatedEvent: `custom-engines-updated-event`,

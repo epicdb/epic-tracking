@@ -1,8 +1,8 @@
 import { r as e } from "./rolldown-runtime.js";
 import { L as t, N as n, b as r } from "./eds.js";
 import { S as i, c as a, n as o, x as s } from "./global.js";
-import { Nt as c, Pt as l } from "./notificationStore.js";
-import { Fn as u, Pn as d } from "./main.js";
+import { Ft as c, Pt as l } from "./notificationStore.js";
+import { Fn as u, In as d } from "./main.js";
 import { n as f, r as p, t as m } from "./purify.es.js";
 import { B as h } from "./EdsViewModeSelect.js";
 import { n as g } from "./bindings.js";
@@ -20,10 +20,10 @@ var _ = e(i(), 1),
   b = () => {};
 function x() {
   let { t: e } = h(`eula`),
-    i = d(),
-    s = u((e) => e.isBusy),
-    x = u((e) => e.setBusy),
-    S = u((e) => e.dropPrompt),
+    i = u(),
+    s = d((e) => e.isBusy),
+    x = d((e) => e.setBusy),
+    S = d((e) => e.dropPrompt),
     [C, w] = (0, _.useState)(!1),
     T = i?.promptId ?? null;
   (0, _.useEffect)(() => {
@@ -48,8 +48,8 @@ function x() {
         g.openUrl(r).then((e) => {
           e.status === `error` &&
             a(`warn`, `Eula.LinkOpenFailed`, `Failed to open EULA link in browser`, {
-              ...l(e.error),
-              context: { url: r, error: c(e.error) },
+              ...c(e.error),
+              context: { url: r, error: l(e.error) },
             });
         });
       };
@@ -66,15 +66,15 @@ function x() {
           let t = e === `accept` ? await g.acceptEula(i.promptId) : await g.dismissEula(i.promptId);
           t.status === `error` &&
             a(`warn`, `Eula.DecisionFailed`, `Failed to ${e} EULA prompt`, {
-              ...l(t.error),
+              ...c(t.error),
               operation_kind: e,
-              context: { error: c(t.error) },
+              context: { error: l(t.error) },
             });
         } catch (t) {
           a(`error`, `Eula.DecisionFailed`, `Failed to ${e} EULA prompt`, {
-            ...l(t),
+            ...c(t),
             operation_kind: e,
-            context: { error: c(t) },
+            context: { error: l(t) },
           });
         } finally {
           S(i.promptId), (k.current = !1);

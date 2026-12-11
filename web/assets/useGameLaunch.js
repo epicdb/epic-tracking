@@ -1,14 +1,14 @@
 import { r as e } from "./rolldown-runtime.js";
 import {
-  A as t,
-  C as n,
-  F as r,
-  L as i,
-  P as a,
-  Pt as o,
-  T as s,
-  d as c,
-  lt as l,
+  E as t,
+  F as n,
+  Ft as r,
+  I as i,
+  R as a,
+  d as o,
+  j as s,
+  ut as c,
+  w as l,
 } from "./notificationStore.js";
 import { S as u, c as d, i as f, o as p } from "./global.js";
 import "./useBridge.js";
@@ -27,7 +27,7 @@ function E() {
   T.setState({ keys: new Set(w.keys()) });
 }
 function D(e) {
-  return t(e);
+  return s(e);
 }
 function O(e) {
   return `local-engine:${e}`;
@@ -69,7 +69,7 @@ var F = f((e) => ({
   close: (t) => e((e) => (t && e.request !== t ? e : { request: null })),
 }));
 function I(e, t) {
-  return !r(e) || e.code !== `INSTALL_FOLDER_NOT_WRITABLE` ? !1 : (F.getState().open(t), !0);
+  return !i(e) || e.code !== `INSTALL_FOLDER_NOT_WRITABLE` ? !1 : (F.getState().open(t), !0);
 }
 var L = 6e5,
   R = 3e4,
@@ -178,23 +178,23 @@ function se(e) {
 var ce = 4e3;
 async function le(e, t) {
   let n,
-    r = new Promise((e) => {
+    i = new Promise((e) => {
       n = setTimeout(() => e(`timeout`), ce);
     }),
-    i = y(`refresh_catalog_item`, { appId: t }).then(
+    a = y(`refresh_catalog_item`, { appId: t }).then(
       () => (e.invalidateQueries({ queryKey: _ }), `ok`),
       (e) => (
         d(
           `debug`,
           `Library.Launch.CatalogRefreshFailed`,
           `Pre-launch catalog item refresh failed`,
-          { ...o(e), context: { error: e } },
+          { ...r(e), context: { error: e } },
         ),
         `error`
       ),
     );
   try {
-    let e = await Promise.race([i, r]);
+    let e = await Promise.race([a, i]);
     return (
       e === `timeout` &&
         d(
@@ -209,10 +209,10 @@ async function le(e, t) {
   }
 }
 function Z(e) {
-  return r(e) ? e.code : null;
+  return i(e) ? e.code : null;
 }
 function Q(e) {
-  return s(m.getState().catalog[e.itemId]) ?? void 0;
+  return t(m.getState().catalog[e.itemId]) ?? void 0;
 }
 function ue(e, t, n, r) {
   t === `waitingForUpdate`
@@ -229,7 +229,7 @@ function ue(e, t, n, r) {
       });
 }
 function de(e, t) {
-  let { spawnCause: n, osErrorCode: i } = r(e) ? e : { spawnCause: void 0, osErrorCode: void 0 };
+  let { spawnCause: n, osErrorCode: r } = i(e) ? e : { spawnCause: void 0, osErrorCode: void 0 };
   switch (n) {
     case `blocked_by_app_control`:
       return p.t(`games:toasts.launchBlockedByAppControl`, { title: t });
@@ -243,30 +243,30 @@ function de(e, t) {
     case `blocked_by_policy`:
       return p.t(`games:toasts.launchBlockedByPolicy`, { title: t });
     default:
-      return typeof i == `number`
-        ? p.t(`games:toasts.launchCouldNotStartCode`, { title: t, code: i })
+      return typeof r == `number`
+        ? p.t(`games:toasts.launchCouldNotStartCode`, { title: t, code: r })
         : p.t(`games:toasts.launchCouldNotStart`, { title: t });
   }
 }
-function $(e, n, o, s, c) {
-  let l = Z(n);
+function $(e, t, r, o, c) {
+  let l = Z(t);
   if (
     l === `CABINED_LAUNCH_BLOCKED` ||
     l === `PROTON_RUNTIME_MISSING` ||
     l === `FORTNITE_LINUX_UNAVAILABLE` ||
     l === `LAUNCH_AUTH_UNAVAILABLE` ||
     l === `CLOUD_SAVE_DECISION_REQUIRED` ||
-    I(n, {
-      appId: o,
-      action: b.getState().states.get(t(o)) === `canResumeInstall` ? `resume` : `update`,
+    I(t, {
+      appId: r,
+      action: b.getState().states.get(s(r)) === `canResumeInstall` ? `resume` : `update`,
       continue: c && (() => c()),
     })
   )
     return;
-  let u = Q(o);
+  let u = Q(r);
   if (l === `LAUNCH_ELEVATION_DECLINED`) {
-    e(p.t(`games:toasts.launchNeedsElevation`, { title: s }), `info`, 1e4, {
-      gameName: s,
+    e(p.t(`games:toasts.launchNeedsElevation`, { title: o }), `info`, 1e4, {
+      gameName: o,
       imageUrl: u,
       quietTimeCategory: `FORCE_SEND`,
       userInitiated: !0,
@@ -275,8 +275,8 @@ function $(e, n, o, s, c) {
     return;
   }
   if (l === `PREREQ_INSTALL_FAILED`) {
-    e(B(r(n) ? n : {}, s), `error`, 1e4, {
-      gameName: s,
+    e(B(i(t) ? t : {}, o), `error`, 1e4, {
+      gameName: o,
       imageUrl: u,
       quietTimeCategory: `FORCE_SEND`,
       userInitiated: !0,
@@ -292,8 +292,8 @@ function $(e, n, o, s, c) {
     return;
   }
   if (l === `LAUNCH_SPAWN_FAILED`) {
-    e(de(n, s), `error`, 1e4, {
-      gameName: s,
+    e(de(t, o), `error`, 1e4, {
+      gameName: o,
       imageUrl: u,
       quietTimeCategory: `FORCE_SEND`,
       userInitiated: !0,
@@ -301,8 +301,8 @@ function $(e, n, o, s, c) {
     return;
   }
   if (l === `OWNERSHIP_TOKEN_UNWRITABLE`) {
-    e(p.t(`games:toasts.launchOwnershipTokenUnwritable`, { title: s }), `error`, 1e4, {
-      gameName: s,
+    e(p.t(`games:toasts.launchOwnershipTokenUnwritable`, { title: o }), `error`, 1e4, {
+      gameName: o,
       imageUrl: u,
       quietTimeCategory: `FORCE_SEND`,
       userInitiated: !0,
@@ -310,101 +310,101 @@ function $(e, n, o, s, c) {
     return;
   }
   if (l === `UPDATE_REQUIRED`) {
-    e(p.t(`games:toasts.launchNeedsUpdate`, { title: s }), `info`, 8e3, {
-      gameName: s,
+    e(p.t(`games:toasts.launchNeedsUpdate`, { title: o }), `info`, 8e3, {
+      gameName: o,
       imageUrl: u,
       quietTimeCategory: `FORCE_SEND`,
     });
     return;
   }
   if (l === `INSTALL_FOLDER_REMOVED`) {
-    e(p.t(`games:toasts.launchFolderRemoved`, { title: s }), `error`, 1e4, {
-      gameName: s,
+    e(p.t(`games:toasts.launchFolderRemoved`, { title: o }), `error`, 1e4, {
+      gameName: o,
       imageUrl: u,
       quietTimeCategory: `FORCE_SEND`,
     });
     return;
   }
   if (l === `NOT_FOUND`) {
-    e(p.t(`games:toasts.launchCorrupted`, { title: s }), `error`, 1e4, {
-      gameName: s,
+    e(p.t(`games:toasts.launchCorrupted`, { title: o }), `error`, 1e4, {
+      gameName: o,
       imageUrl: u,
       quietTimeCategory: `FORCE_SEND`,
     });
     return;
   }
-  let d = i(n, p.getFixedT(null, `errors`));
+  let d = a(t, p.getFixedT(null, `errors`));
   if (l === `DOWNLOAD_ERROR`) {
-    let t = r(n) ? n.message : String(n);
+    let r = i(t) ? t.message : String(t);
     e(
-      /install location is unavailable/i.test(t)
-        ? p.t(`games:toasts.installLocationUnavailable`, { title: s })
-        : p.t(`games:toasts.installFailed`, { title: s, message: d }),
+      /install location is unavailable/i.test(r)
+        ? p.t(`games:toasts.installLocationUnavailable`, { title: o })
+        : p.t(`games:toasts.installFailed`, { title: o, message: d }),
       `error`,
       1e4,
-      { gameName: s, imageUrl: u, ...a(n), quietTimeCategory: `FORCE_SEND` },
+      { gameName: o, imageUrl: u, ...n(t), quietTimeCategory: `FORCE_SEND` },
     );
   } else
-    e(p.t(`games:toasts.launchFailed`, { title: s, message: d }), `error`, 1e4, {
-      gameName: s,
+    e(p.t(`games:toasts.launchFailed`, { title: o, message: d }), `error`, 1e4, {
+      gameName: o,
       imageUrl: u,
-      ...a(n),
+      ...n(t),
       quietTimeCategory: `FORCE_SEND`,
     });
 }
 function fe() {
-  let e = c((e) => e.addToast);
+  let e = o((e) => e.addToast);
   (0, x.useEffect)(() => {
     let t = !1,
-      r = null;
+      n = null;
     return (
       (async () => {
         try {
-          let i = await te.deferredLaunchFailedEvent.listen((r) => {
+          let r = await te.deferredLaunchFailedEvent.listen((n) => {
             if (t) return;
             let {
-                appId: i,
-                code: a,
-                message: o,
-                spawnCause: s,
-                osErrorCode: c,
-                prereqName: l,
+                appId: r,
+                code: i,
+                message: a,
+                spawnCause: o,
+                osErrorCode: s,
+                prereqName: c,
                 prereqExitCode: u,
                 prereqDeclined: d,
-              } = r.payload,
-              f = m.getState().catalog[i.itemId],
-              p = f ? n({ appId: i }, f) : i.appName;
+              } = n.payload,
+              f = m.getState().catalog[r.itemId],
+              p = f ? l({ appId: r }, f) : r.appName;
             $(
               e,
               {
-                code: a,
-                message: o,
-                spawnCause: s ?? void 0,
-                osErrorCode: c,
-                prereqName: l ?? void 0,
+                code: i,
+                message: a,
+                spawnCause: o ?? void 0,
+                osErrorCode: s,
+                prereqName: c ?? void 0,
                 prereqExitCode: u,
                 prereqDeclined: d ?? void 0,
               },
-              i,
+              r,
               p,
             );
           });
           if (t) {
-            i();
+            r();
             return;
           }
-          r = i;
+          n = r;
         } catch (e) {
           d(
             `error`,
             `Library.Launch.DeferredFailureSubscribeFailed`,
             `Failed to subscribe to deferred launch failures`,
-            { ...o(e) },
+            { ...r(e) },
           );
         }
       })(),
       () => {
-        (t = !0), r?.();
+        (t = !0), n?.();
       }
     );
   }, [e]);
@@ -438,13 +438,13 @@ function me(e, t) {
 function he(e) {
   return P(e ? D(e) : null);
 }
-function ge(e = `library`, { unattended: n = !1 } = {}) {
-  let r = l(),
-    i = c((e) => e.addToast),
-    a = (0, x.useCallback)(
-      async (o, s, c, l) => {
-        let u = t(o),
-          f = D(o);
+function ge(e = `library`, { unattended: t = !1 } = {}) {
+  let n = c(),
+    r = o((e) => e.addToast),
+    i = (0, x.useCallback)(
+      async (a, o, c, l) => {
+        let u = s(a),
+          f = D(a);
         if (ee(u))
           return (
             d(
@@ -459,44 +459,44 @@ function ge(e = `library`, { unattended: n = !1 } = {}) {
         J(), b.getState().setOptimistic(u, `running`);
         let p = `skipped`;
         try {
-          v(o, m.getState().catalog) && (p = await le(r, o)),
+          v(a, m.getState().catalog) && (p = await le(n, a)),
             !c && !l && z.getState().noteUiLaunch(u);
           let t = l?.uefnProjectPath
               ? y(`launch_uefn_project`, {
-                  appId: o,
+                  appId: a,
                   descriptorPath: l.uefnProjectPath,
                   source: e,
                   catalogRefresh: p,
                   prereqChoice: l.prereqChoice ?? null,
                 })
               : y(`launch_game`, {
-                  appId: o,
+                  appId: a,
                   extraLaunchOptionId: c ?? null,
                   source: e,
                   catalogRefresh: p,
                   prereqChoice: l?.prereqChoice ?? null,
                   playOffline: l?.playOffline ?? null,
                 }),
-            n = () => z.getState().clearUiLaunch(u);
-          t.then(n, n), M(f, t), b.getState().holdOptimistic(u, t);
-          let a = me(u, t),
+            i = () => z.getState().clearUiLaunch(u);
+          t.then(i, i), M(f, t), b.getState().holdOptimistic(u, t);
+          let s = me(u, t),
             d;
           try {
             d = await t;
           } finally {
-            a();
+            s();
           }
           return d && d !== `launched`
-            ? (N(f), b.getState().clearOptimistic(u), ue(i, d, o, s), !1)
+            ? (N(f), b.getState().clearOptimistic(u), ue(r, d, a, o), !1)
             : (document.hasFocus() && J(),
-              r.invalidateQueries({ queryKey: h.recentlyPlayed }),
-              r.invalidateQueries({ queryKey: g.all }),
+              n.invalidateQueries({ queryKey: h.recentlyPlayed }),
+              n.invalidateQueries({ queryKey: g.all }),
               !0);
         } catch (e) {
           return (
             N(f),
             b.getState().clearOptimistic(u),
-            n && Z(e) === `ADDON_NOT_READY`
+            t && Z(e) === `ADDON_NOT_READY`
               ? (d(
                   `debug`,
                   `Library.Launch.AutoLaunchAddonNotReady`,
@@ -504,20 +504,20 @@ function ge(e = `library`, { unattended: n = !1 } = {}) {
                   { app_id: u },
                 ),
                 !1)
-              : ($(i, e, o, s, (e) => void a(o, s, c, e ? { ...l, prereqChoice: e } : l)), !1)
+              : ($(r, e, a, o, (e) => void i(a, o, c, e ? { ...l, prereqChoice: e } : l)), !1)
           );
         }
       },
-      [r, i, e, n],
+      [n, r, e, t],
     );
   return {
     launchGame: (0, x.useCallback)(
       async (e, t, n) => {
-        await a(e, t, n);
+        await i(e, t, n);
       },
-      [a],
+      [i],
     ),
-    startLaunch: a,
+    startLaunch: i,
   };
 }
 export {

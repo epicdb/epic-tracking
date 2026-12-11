@@ -1,5 +1,5 @@
 import { r as e } from "./rolldown-runtime.js";
-import { G as t, H as n, j as r } from "./notificationStore.js";
+import { K as t, M as n, U as r } from "./notificationStore.js";
 import { S as i } from "./global.js";
 import { B as a } from "./EdsViewModeSelect.js";
 var o = e(i(), 1);
@@ -149,21 +149,21 @@ function S(e, t) {
         .formatToParts(1)
         .find((e) => e.type === `unit`)?.value ?? ``);
 }
-function C(e, t, n) {
-  if (e == null || e < 0) return n.calculating;
-  if (e === 0) return n.complete;
-  if (e < 1) return r(1, `second`, t);
+function C(e, t, r) {
+  if (e == null || e < 0) return r.calculating;
+  if (e === 0) return r.complete;
+  if (e < 1) return n(1, `second`, t);
   let i = Math.floor(e / 3600),
     a = Math.floor((e % 3600) / 60),
     o = Math.floor(e % 60);
   return i > 0
-    ? `${r(i, `hour`, t)} ${r(a, `minute`, t)}`
+    ? `${n(i, `hour`, t)} ${n(a, `minute`, t)}`
     : a > 0
-      ? `${r(a, `minute`, t)} ${r(o, `second`, t)}`
-      : r(o, `second`, t);
+      ? `${n(a, `minute`, t)} ${n(o, `second`, t)}`
+      : n(o, `second`, t);
 }
 function w() {
-  return s(n());
+  return s(r());
 }
 function T() {
   let { i18n: e } = a(),

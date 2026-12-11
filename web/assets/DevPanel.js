@@ -8,16 +8,16 @@ const __vite__mapDeps = (
       "assets/global.js",
       "assets/global.css",
       "assets/image.js",
-      "assets/dist-js-Ded2bBkL.js",
+      "assets/dist-js-DPbj9lVv.js",
     ]),
 ) => i.map((i) => d[i]);
 import { r as e } from "./rolldown-runtime.js";
 import { t } from "./useEnginePlugins.js";
 import { dt as n, ht as r, w as i } from "./useLaunchArgsPreview.js";
-import { Gn as a, Mi as o, Mn as s, lr as c } from "./main.js";
+import { Kn as a, Ni as o, Nn as s, ur as c } from "./main.js";
 import { B as l, L as u, P as d, k as f } from "./EdsViewModeSelect.js";
 import { S as p, a as m, c as h, o as g, x as _ } from "./global.js";
-import { A as v, Pt as y, T as b, d as x } from "./notificationStore.js";
+import { E as v, Ft as y, d as b, j as x } from "./notificationStore.js";
 import { o as S } from "./productStateStore.js";
 import { t as C } from "./useOverlayRegion.js";
 import { n as w } from "./bindings.js";
@@ -53,12 +53,12 @@ var T = e(p(), 1),
 function F() {
   let e = n.getState().catalog;
   for (let t of Object.values(e)) {
-    let e = b(t);
+    let e = v(t);
     if (e) return e;
   }
 }
 function I() {
-  let e = x.getState().addToast;
+  let e = b.getState().addToast;
   return {
     title: `In-app toasts`,
     actions: [
@@ -134,7 +134,7 @@ function I() {
   };
 }
 function L() {
-  let e = x.getState().addToast;
+  let e = b.getState().addToast;
   return {
     title: `Auth`,
     actions: [
@@ -156,7 +156,7 @@ function R() {
     .getQueriesData({ queryKey: t.all })
     .flatMap(([, e]) => (Array.isArray(e) ? e : []))
     .filter((e) => e.recordState === `installed`)
-    .map((e) => v(e.appId));
+    .map((e) => x(e.appId));
 }
 function z() {
   return [I(), L()];
@@ -234,7 +234,7 @@ function V() {
 function H() {
   let [e, t] = (0, T.useState)(!1),
     n = (0, T.useCallback)(async () => {
-      let e = x.getState().addToast;
+      let e = b.getState().addToast;
       t(!0);
       try {
         let t = await w.refreshCatalogFromServer();
@@ -285,12 +285,12 @@ function U() {
       [t],
     ),
     r = (0, T.useCallback)(async () => {
-      let e = x.getState().addToast,
+      let e = b.getState().addToast,
         n = null;
       try {
         let { locale: e } = await m(
           async () => {
-            let { locale: e } = await import(`./dist-js-Ded2bBkL.js`).then((e) => e.t);
+            let { locale: e } = await import(`./dist-js-DPbj9lVv.js`).then((e) => e.t);
             return { locale: e };
           },
           __vite__mapDeps([5, 1, 2, 3]),
@@ -349,7 +349,7 @@ function K() {
   let [e, t] = (0, T.useState)(G.size > 0),
     n = (0, T.useCallback)(async () => {
       let n = S.getState(),
-        r = x.getState().addToast;
+        r = b.getState().addToast;
       if (e) {
         let e = await w.getAllProductStates();
         if (e.status !== `ok`) {

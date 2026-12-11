@@ -1,21 +1,25 @@
 import { n as e } from "./rolldown-runtime.js";
-var t = e({ default: () => m }),
+var t = e({ default: () => h }),
   n = { epicGames: `EPIC GAMES`, launcher: `Pelancar Epic Games` },
-  r = {
+  r = JSON.parse(
+    `{"accountBanned":"Clips isn't available for this account","accountBannedBody":"This Epic account can't save or watch clips right now. If you think this is a mistake, contact Player Support.","accountBannedSupport":"Hubungi Sokongan Pemain","addSticker":"Tambah pelekat","banner":{"connectedAccount":"Connected account","crossPlatform":"Your clips go wherever you play: clips you record on your phone or console show up here too.","hint":"Create a clip to dismiss this message","nintendo":"Nintendo","noLinks":"Clipping is now available in Fortnite. Clip on PC with this Epic account, or link your PlayStation, Xbox or Nintendo account to it to clip on console too.","pc":"PC","playStation":"PlayStation","title":"Clipping available","xbox":"Xbox"},"bringToFront":"Bawa ke hadapan","clearFilters":"Kosongkan penapis","composeCancel":"Cancel highlight reel","delete":"Padamkan klip","deleteAccept":"Padam","deleteBody":"Adakah anda pasti ingin memadamkan klip ini? Tindakan memadam tidak boleh dibuat asal.","deleteCancel":"Batal","deleteFailed":"Gagal memadamkan klip. Cuba lagi.","deleteManyBody":"Are you sure you want to delete these clips? Deleting them can't be undone.","deleteManyFailed":"Couldn't delete the clips. Try again.","deleteManyTitle":"{count, plural, one {Delete # clip?} other {Delete # clips?}}","deleteManyWithReelsBody":"Are you sure you want to delete these clips? Highlight reels that use them are deleted with them. Deleting can't be undone.","deleteManyWithReelsTitle":"{count, plural, one {Delete # clip and highlight reels?} other {Delete # clips and highlight reels?}}","deleteSelected":"Padam","deleteTitle":"Padamkan klip?","deleteWithReelsBody":"Adakah anda pasti ingin memadamkan klip ini? Video sorotan yang menggunakannya akan dipadamkan bersama-sama dengannya. Pemadaman tidak boleh diundur.","deleteWithReelsCount":"{count, plural, one {This also deletes # highlight reel.} other {This also deletes # highlight reels.}}","deleteWithReelsTitle":"Padamkan klip dan video sorotan?","displayMode":"Tukar mod paparan klip","edit":"Ubah","edited":"Diedit","editorCancel":"Batal","editorDiscard":"Buang","editorDiscardBody":"Edit anda pada klip ini akan hilang.","editorDiscardTitle":"Buang perubahan?","editorKeep":"Teruskan mengedit","editorSave":"Simpan","editorSaveFailed":"Tidak dapat menyimpan perubahan anda. Cuba lagi.","empty":"Tiada klip","emptyCombined":"Tapis kosong","emptyCombinedDescription":"Tiada klip dalam penapis ini.","emptyDescription":"Cipta klip dalam permainan dan ia akan dipaparkan di sini.","emptyFavorites":"Tiada kegemaran","emptyFavoritesDescription":"Pilih ikon hati pada klip untuk menambahkannya ke kegemaran anda.","emptyFortnite":"Tiada klip Fortnite","emptyFortniteDescription":"Cipta klip di Fortnite untuk menambahkan klip tersebut pada penapis ini.","emptyReels":"Tiada video sorotan","emptyReelsDescription":"Pilih Cipta video sorotan untuk menghasilkan satu daripada klip anda.","emptyRocketLeague":"Tiada klip Rocket League","emptyRocketLeagueDescription":"Cipta klip dalam Rocket League untuk menambahkannya ke penapis ini.","emptyUnseen":"Terkini","emptyUnseenDescription":"Anda telah menonton semua klip dalam pustaka anda. Cipta lebih banyak klip dalam permainan!","eventElimination":"Penyingkiran","eventGoal":"Gol","eventVictoryRoyale":"Victory Royale","expiresIn":"{count, plural, one {Expires in # day} other {Expires in # days}}","expiry":{"body":"{count, plural, one {Attention! Your unwatched clips will expire after # day. Watch your clips to ensure they're saved!} other {Attention! Your unwatched clips will expire after # days. Watch your clips to ensure they're saved!}}","ok":"OK","title":"Klip akan tamat tempoh"},"export":"Eksport","exportCancel":"Cancel export","exportFailed":"Tidak dapat mengeksport klip ini.","exported":"Dieksport","favoriteAria":"Tambah klip {{game}} ke kegemaran","favoriteFailed":"Tidak dapat mengemas kini kegemaran. Cuba lagi.","filterClear":"Kosongkan","filterClose":"Tutup penapis","filterFavorites":"Kegemaran","filterGame":"Permainan","filterPanel":"Penapis klip","filterReels":"Video sorotan","filterShow":"Tunjukkan","filterUnseen":"Belum dilihat","filters":"Tapis","forbidden":"Akaun ini tidak dapat melihat klip","gameFortnite":"Fortnite","gameRocketLeague":"Rocket League","island":{"label":"Main pulau dalam klip video di sini:"},"listFailed":"Tidak dapat memuatkan klip anda","loadMoreFailed":"Tidak dapat memuatkan lebih banyak klip","loadingMore":"Memuatkan lebih banyak klip","more":"Lebih banyak tindakan klip","mute":"Bisu","newCount":"{count, plural, one {# new clip} other {# new clips}}","newCountMany":"Lebih daripada 9 klip baharu","newTag":"Baharu","next":"Klip seterusnya","pause":"Jeda","play":"Main","playFailed":"Klip ini tidak dapat dimainkan.","previous":"Klip sebelum ini","processingBanner":{"description":"Mungkin mengambil masa beberapa minit untuk menerima klip","title":"{count, plural, one {# clip processing…} other {# clips processing…}}"},"progressCompose":"Creating highlight reel","progressExport":"Exporting clip","progressMore":"+{{more}}","recordHint":"On PC, hold Esc in game to save a clip. You can change the key in the game's settings, under Controls.","reel":"Video sorotan","reelBuild":"Create highlight reel","reelCreate":"Create highlight reel","reelCreateAction":"Cipta","reelCreateFailed":"Couldn't create the highlight reel.","reelFailed":"Couldn't create this highlight reel.","reelHint":"Pick {{min}} to {{max}} clips","reelMoveDown":"Alih ke bawah","reelMoveUp":"Alih ke atas","reelOrder":"Highlight reel order","reelPickedClip":"{{clip}}, number {{position}} in the reel","reelPreviewClip":"Play clip {{index}} of {{count}}","reelPreviewEmpty":"Pick clips to preview your highlight reel","reelRemove":"Alih keluar","reelSummary":"{{picked}} of {{max}} clips · {{duration}}","refresh":"Muat semula","refreshFailed":"Tidak dapat menyegar semula klip anda","removeSticker":"Buang pelekat","replay":"Main semula","retry":"Cuba lagi","seek":"Cari","select":"Select","selectCancel":"Batal","selectedCount":"{count, plural, one {# selected} other {# selected}}","showInFolder":"Papar dalam folder","staff":{"heading":"Klip","linkLabel":"Postparty link","linkState":{"linked":"Dipautkan","notLinked":"Not linked","unknown":"Tidak Diketahui"},"linkStatus":"{{state}} · {{accountId}}","mockActionsDescription":"Favorite, mark as viewed, delete, save edit and create highlight reel fail for every clip, mock clips included.","mockActionsLabel":"Kegagalan tindakan klip simulasi","mockBanDescription":"Shows the ban notice in place of the library, as if the account link answered banned. Nothing is signed out.","mockBanLabel":"Mock account ban","mockClipsDescription":"Adds mock tiles made from your newest loaded clip that can play: a basic one, one per upload status, one whose media won't load, unseen, seen and favorite, edited, each event, three near expiry and three highlight reels (not composed, composed, compose fails). You can favorite and delete the mock tiles; that changes only the mocks. They can't be put in a highlight reel. With no such clip loaded, it adds nothing.","mockClipsLabel":"Klip simulasi","mockConsolesDescription":"The clipping available banner lists an Xbox, a PlayStation and a Nintendo account. The banner shows only with no clips.","mockConsolesLabel":"Mock linked consoles","mockExpiryReminderDescription":"Mulai kunjungan Klip anda yang seterusnya, peringatan klip tamat tempoh sekali sahaja akan ditunjukkan 3 saat selepas Klip dibuka, setiap kali, seolah-olah ia tidak pernah ditunjukkan sebelum ini. Ia tidak akan direkodkan sebagai telah ditunjukkan.","mockExpiryReminderLabel":"Peringatan klip tamat tempoh simulasi","mockLatencyDescription":"Menunggu selama ini sebelum setiap permintaan Galeri. Berkuat kuasa pada permintaan seterusnya; segar semula untuk melihatnya dalam senarai.","mockLatencyLabel":"Simulasikan rangkaian perlahan","mockListFailureDescription":"Halaman pertama senarai klip gagal. Segarkan semula untuk melihatnya.","mockListFailureLabel":"Kegagalan senarai simulasi","mockListLoadingDescription":"Mengekalkan senarai klip pada rangka muatannya semasa ciri ini diaktifkan.","mockListLoadingLabel":"Senarai pemuatan simulasi","mockNextPageDescription":"Setiap halaman selepas yang pertama gagal, jadi menatal ke bawah akan menunjukkan cubaan semula. Memerlukan lebih daripada satu halaman klip.","mockNextPageLabel":"Gagal simulasi halaman seterusnya","mockOfflineDescription":"Setiap permintaan Galeri gagal seolah-olah rangkaian terputus. Klip yang dimuatkan kekal; segar semula untuk melihat kegagalan.","mockOfflineLabel":"Luar talian simulasi","mockOption":{"custom":"Penyesuaian","download":"Muat Turun","empty":"Kosong","failed":"Gagal","forbidden":"Dilarang (403)","off":"Potongan","render":"Render","unavailable":"Tidak Tersedia","unsupported":"Tidak disokong","write":"Tulis"},"mockPlayFailureDescription":"Setiap klip gagal dimainkan dalam pemain video.","mockPlayFailureLabel":"Kegagalan main balik simulasi","mockSeconds":"{{count}} s","mockStickersDescription":"Senarai pelekat editor kembali kosong atau gagal dimuatkan. Tersuai juga menunjukkan tiga pelekat pertamanya sebagai pelekat klip itu sendiri, di bawah Untuk klip ini.","mockStickersLabel":"Pelekat simulasi","mockTile":{"basic":"Klip asas","broken":"Media gagal dimuatkan","caption":"Simulasi: {{what}}","edited":"Diedit","elimination":"Penyingkiran","expiryToday":"Tamat tempoh hari ini","expiryUrgent":"Tamat tempoh esok","expiryWarning":"Tamat tempoh dalam 4 hari","favorite":"Dilihat dan kegemaran","goal":"Matlamat","reelFails":"Highlight reel, compose fails","reelNew":"Highlight reel, not composed","reelReady":"Highlight reel, composed","statusBlocked":"Disekat","statusPendingModeration":"Menunggu moderasi","statusProcessing":"Memproses","statusQueued":"Dalam barisan","statusUnknown":"Status tidak diketahui","unseen":"Belum Dilihat","victory":"Victory Royale"},"mockVideoDescription":"Saving a clip to this computer and composing a highlight reel fail for this reason.","mockVideoLabel":"Kegagalan eksport simulasi","unlinkBody":"Your clips are kept. The launcher won't link this account again until you sign in again or restart it.","unlinkButton":"Nyahpautkan","unlinkCancel":"Batal","unlinkConfirm":"Nyahpautkan","unlinkDescription":"Unlinks this account from Postparty. Clips are kept.","unlinkFailed":"The account couldn't be unlinked. Try again.","unlinkLabel":"Postparty connection","unlinkRateLimited":"Postparty allows one unlink a minute. Try again in a minute.","unlinkTitle":"Unlink Postparty?"},"stickerLimit":"{count, plural, one {You can add up to # sticker} other {You can add up to # stickers}}","stickersAll":"Pelekat","stickersCustom":"Untuk klip ini","stickersEmpty":"Tiada pelekat tersedia","stickersFailed":"Ada masalah berlaku. Pelekat tidak dapat dimuatkan.","title":"Klip","trimEndLabel":"Potong bahagian akhir","trimRange":"{{start}} – {{end}} · {{length}}s","trimStartLabel":"Pangkas permulaan","unavailable":"Klip tidak dapat dimuatkan.","unavailableRefused":"Clips tidak tersedia untuk akaun ini.","unfavoriteAria":"Keluarkan klip {{game}} daripada kegemaran","unmute":"Nyahbisu","uploadStatus":{"blocked":"Disekat","pendingModeration":"Menunggu moderasi","processing":"Memproses","queued":"Dalam barisan","unknown":"Status tidak diketahui"}}`,
+  ),
+  i = {
     copyDetails: `Salin Butiran Ralat`,
     reload: `Muat Semula`,
     reloadPrompt: `Ralat tidak dijangka berlaku. Sila cuba muat semula.`,
     title: `Ada masalah berlaku`,
     unexpected: `Ralat tidak dijangka berlaku`,
   },
-  i = { createFailed: `Fab tidak dapat dibuka. Cuba semula sebentar lagi.` },
-  a = {
+  a = { createFailed: `Fab tidak dapat dibuka. Cuba semula sebentar lagi.` },
+  o = {
     restoredNotice: `Permainan dan aplikasi yang anda simpan semasa menyahpasang pelancar kini kembali dalam pustaka anda.`,
   },
-  o = `Memuatkan...`,
-  s = {
+  s = `Memuatkan...`,
+  c = {
     autoAddedNotice: `{{label}} telah ditambahkan ke bar atas anda`,
     autoAddedNoticeAction: `Sesuaikan`,
+    clips: `Klip`,
     communities: `Komuniti`,
     develop: `Bangunkan`,
     developerNews: `Berita Pembangun`,
@@ -35,7 +39,7 @@ var t = e({ default: () => m }),
     trimmedRemovedNotice: `Beberapa entri bar atas melebihi had dan dialih keluar apabila anda menyimpan bar atas.`,
     unrealEngine: `Unreal Engine`,
   },
-  c = {
+  l = {
     itemAria: `{{title}}`,
     launchAria: `Lancarkan {{title}}`,
     notInstalled: `Tidak dipasang`,
@@ -45,7 +49,7 @@ var t = e({ default: () => m }),
     running: `Berjalan`,
     title: `Pelancaran pantas`,
   },
-  l = {
+  u = {
     emptyBody: `Permainan dan aplikasi yang anda lancarkan akan dipaparkan di sini.`,
     emptyTitle: `Tiada pelancaran terbaharu`,
     itemAria: `{{title}}`,
@@ -60,13 +64,14 @@ var t = e({ default: () => m }),
     title: `Terkini`,
     triggerAria: `Permainan yang dimainkan baru-baru ini`,
   },
-  u = {
+  d = {
     account: `Akaun saya`,
     accountBalance: `Baki akaun`,
     changeAccount: `Tukar akaun`,
     coupons: `Kupon`,
     epicRewards: `Ganjaran Epic`,
     exit: `Keluar`,
+    fabRefundPolicy: `Dasar bayaran balik Fab`,
     gifts: `Hadiah`,
     menuAria: `Menu akaun`,
     privacyPolicy: `Dasar privasi`,
@@ -83,8 +88,8 @@ var t = e({ default: () => m }),
     termsPolicies: `Terma dan dasar`,
     triggerAria: `Buka menu akaun`,
   },
-  d = { createFailed: `Kedai tidak dapat dibuka. Cuba semula sebentar lagi.` },
-  f = {
+  f = { createFailed: `Kedai tidak dapat dibuka. Cuba semula sebentar lagi.` },
+  p = {
     applyingHint: `Proses ini mungkin mengambil sedikit masa`,
     applyingTitle: `Memasang kemas kini`,
     applyingVersionLine: `Versi {{version}}`,
@@ -120,25 +125,26 @@ var t = e({ default: () => m }),
     retryDownloadTooltip: `Muat turun kemas kini gagal. Cuba lagi.`,
     versionLine: `Versi anda: {{current}} -- Terkini: {{latest}}`,
   },
-  p = {
+  m = {
     close: `Tutup tetingkap`,
     maximize: `Maksimumkan tetingkap`,
     minimize: `Minimumkan tetingkap`,
     restore: `Pulihkan tetingkap`,
   },
-  m = {
+  h = {
     brand: n,
-    errorBoundary: r,
-    fabWebview: i,
-    keptContent: a,
-    loading: o,
-    navigation: s,
-    quickLaunch: c,
-    recent: l,
-    shellMenu: u,
-    storeWebview: d,
-    update: f,
-    window: p,
+    clips: r,
+    errorBoundary: i,
+    fabWebview: a,
+    keptContent: o,
+    loading: s,
+    navigation: c,
+    quickLaunch: l,
+    recent: u,
+    shellMenu: d,
+    storeWebview: f,
+    update: p,
+    window: m,
     windowMenu: {
       close: `Tutup`,
       maximize: `Maksimumkan`,
@@ -146,8 +152,8 @@ var t = e({ default: () => m }),
       restore: `Pulihkan`,
     },
   },
-  h = e({ default: () => g }),
-  g = {
+  g = e({ default: () => _ }),
+  _ = {
     account: {
       fallback: `Akaun`,
       settings: `Tetapan`,
@@ -191,8 +197,8 @@ var t = e({ default: () => m }),
       waitingTitle: `Teruskan dalam pelayar anda`,
     },
   },
-  _ = e({ default: () => v }),
-  v = {
+  v = e({ default: () => y }),
+  y = {
     actions: {
       back: `Kembali`,
       cancel: `Batal`,
@@ -249,8 +255,8 @@ var t = e({ default: () => m }),
       storeStart: `Kandungan kedai`,
     },
   },
-  y = e({ default: () => b }),
-  b = {
+  b = e({ default: () => x }),
+  x = {
     actions: {
       cancel: `Batal`,
       clearHistoryForever: `Padam sejarah`,
@@ -406,8 +412,8 @@ var t = e({ default: () => m }),
       resume: `Sambung semula`,
     },
   },
-  x = e({ default: () => S }),
-  S = {
+  S = e({ default: () => C }),
+  C = {
     byCode: {
       ADDON_NOT_READY: `Bahagian permainan ini belum dipasang atau dikemas kini lagi. Sambung semula atau kemas kini permainan, atau matikan tambahan di bawah {{label}}, kemudian cuba lagi.`,
       ALREADY_INSTALLING: `Ini sedang dipasang atau telah dipasang.`,
@@ -415,14 +421,14 @@ var t = e({ default: () => m }),
       AUTH_ERROR: `Gagal mendaftar masuk. Sila daftar masuk sekali lagi.`,
       CACHE_CORRUPTED: `Data setempat rosak dan telah ditetapkan semula.`,
       COMPONENT_LIST_UNAVAILABLE: `Tidak dapat membaca pilihan pemasangan permainan ini. Semak sambungan anda dan cuba lagi.`,
-      DATA_DRIVE_FULL: `The drive with the launcher's data is full. Free up space there, then try again.`,
+      DATA_DRIVE_FULL: `Pemacu yang mengandungi data Pelancar telah penuh. Kosongkan ruang di sana, kemudian cuba lagi.`,
       DOWNLOAD_ERROR: `Muat turun tidak dapat diselesaikan.`,
       DOWNLOAD_NOT_PERMITTED: `Judul ini tidak boleh dimuat turun menggunakan akaun ini buat masa ini.`,
       ENGINE_EDITOR_RUNNING: `Unreal Editor sedang menggunakan fail-fail ini. Sila tutup aplikasi dan cuba lagi.`,
       EOS_ERROR: `Ciri Epic Online Services tidak bertindak balas. Sesetengah ciri sosial dan dalam permainan mungkin tidak tersedia.`,
       EULA_DECLINED: `Anda perlu menerima perjanjian lesen untuk meneruskan.`,
-      EULA_UNVERIFIED: `This game's license agreement couldn't be checked. Connect to the internet, then try again.`,
-      FAB_ANOTHER_BUILD_OFFLINE: `You're currently offline. Your downloaded copy of this item isn't compatible with this engine version. Please reconnect to the Internet to continue.`,
+      EULA_UNVERIFIED: `Perjanjian lesen permainan ini tidak dapat disemak. Sambung ke internet, kemudian cuba lagi.`,
+      FAB_ANOTHER_BUILD_OFFLINE: `Anda sedang luar talian. Salinan item yang dimuat turun tidak serasi dengan versi enjin ini. Sila sambung semula ke Internet untuk meneruskan.`,
       FAB_ERROR: `Fab tidak dapat melengkapkan tindakan itu. Cuba semula sebentar lagi.`,
       FEEDBACK_CONTENT_REJECTED: `Maaf, kami tidak dapat menyerahkan maklum balas ini kerana ia mengandungi bahasa, imej atau maklumat peribadi yang tidak sesuai. Sila olah semula maklum balas anda atau buang tangkapan skrin.`,
       FEEDBACK_REJECTED: `Perkhidmatan maklum balas menolak laporan ini. Masalah ini tidak berkaitan dengan daftar masuk, jadi log masuk semula tidak akan membantu. Cuba rangkaian lain jika masalah ini terus berlaku.`,
@@ -454,6 +460,7 @@ var t = e({ default: () => m }),
       LOOPBACK_BIND_NOT_PERMITTED: `Mendaftar masuk memerlukan port setempat, dan perisian keselamatan pada komputer ini menyekatnya. Periksa tetapan tembok api anda dan cuba lagi.`,
       LOOPBACK_PORT_UNAVAILABLE: `Komputer ini tiada port tempatan yang tersedia untuk menyelesaikan log masuk. Cuba lagi, atau mulakan semula komputer anda jika masalah ini terus berlaku.`,
       NETWORK_ERROR: `Ralat rangkaian. Semak sambungan anda dan cuba lagi.`,
+      NOT_ENTITLED: `This isn't in your account yet. Try again to accept its license and add it.`,
       NOT_FOUND: `Item yang diminta tidak dapat ditemukan.`,
       PARENT_DIRECTORY_MISMATCH: `Tambahan ini hanya boleh dipasang pada folder permainannya. Pasangkannya dari permainan itu.`,
       PARENT_INSTALL_STARTING: `Ini dijalankan dalam permainan yang masih memulakan pemasangannya. Cuba semula sebentar lagi.`,
@@ -495,8 +502,8 @@ var t = e({ default: () => m }),
     },
     unknown: `Ada masalah berlaku. Sila cuba lagi.`,
   },
-  C = e({ default: () => w }),
-  w = {
+  w = e({ default: () => T }),
+  T = {
     accept: `Terima`,
     accepting: `Menerima…`,
     dismiss: `Ketepikan`,
@@ -505,8 +512,8 @@ var t = e({ default: () => m }),
     readAndAgree: `Saya telah membaca dan bersetuju dengan Perjanjian Lesen Pengguna Akhir`,
     title: `Perjanjian Lesen Pengguna Akhir`,
   },
-  T = e({ default: () => E }),
-  E = {
+  E = e({ default: () => D }),
+  D = {
     badge: { aria: `Diurus oleh {{store}}. Kemaskinian tidak diurus oleh Epic Games.` },
     filters: { source: `Sumber` },
     launch: {
@@ -535,8 +542,8 @@ var t = e({ default: () => m }),
       tooltip: `{{store}} telah memasang permainan ini dan menguruskannya. Buka {{store}} untuk memasang, mengemas kini, atau membaikinya.`,
     },
   },
-  D = e({ default: () => ee }),
-  ee = {
+  ee = e({ default: () => O }),
+  O = {
     addToProject: {
       cancel: `Batal`,
       createProject: { create: `Cipta Projek`, creating: `Mencipta...`, title: `Cipta Projek` },
@@ -612,8 +619,8 @@ var t = e({ default: () => m }),
     },
     reveal: { onDisk: `Tunjukkan pada cakera` },
   },
-  O = e({ default: () => k }),
-  k = {
+  k = e({ default: () => A }),
+  A = {
     cancel: `Batal`,
     consent: `The information you include is sent to Epic`,
     description: {
@@ -657,8 +664,8 @@ var t = e({ default: () => m }),
     },
     uploadLogs: { label: `Muat naik log` },
   },
-  A = e({ default: () => j }),
-  j = {
+  j = e({ default: () => M }),
+  M = {
     removeV1: {
       blocked: {
         downloadInProgress: `Muat turun atau pembaikan dalam Pelancar Epic Games lama masih terhenti. Tunggu sebentar, kemudian pilih {{label}} semula.`,
@@ -768,8 +775,8 @@ var t = e({ default: () => m }),
       title: `Pelancar Epic Games telah berkembang maju`,
     },
   },
-  M = e({ default: () => N }),
-  N = {
+  N = e({ default: () => P }),
+  P = {
     actions: {
       addToCollection: `Tambah ke koleksi`,
       addToFavorites: `Tambah ke kegemaran`,
@@ -1257,8 +1264,8 @@ var t = e({ default: () => m }),
       title: `Nyahpasang {{title}}?`,
     },
   },
-  P = e({ default: () => F }),
-  F = {
+  F = e({ default: () => I }),
+  I = {
     bottomBar: {
       found_one: `{{count}} permainan ditemukan`,
       found_other: `{{count}} permainan ditemukan`,
@@ -1295,8 +1302,8 @@ var t = e({ default: () => m }),
       imported_zero: `Tiada item diimport`,
     },
   },
-  I = e({ default: () => L }),
-  L = {
+  L = e({ default: () => R }),
+  R = {
     error: {
       cancelled: `Pemasangan dibatalkan`,
       close: `Tutup`,
@@ -1371,8 +1378,8 @@ var t = e({ default: () => m }),
       title: `Nyahpasang {{appName}}?`,
     },
   },
-  R = e({ default: () => z }),
-  z = {
+  z = e({ default: () => B }),
+  B = {
     card: { untitledSubscription: `Langganan` },
     collectionDetail: {
       backAria: `Kembali kepada koleksi`,
@@ -1671,7 +1678,6 @@ var t = e({ default: () => m }),
     segments: {
       allContent: `Semua kandungan`,
       apps: `Aplikasi dan editor`,
-      backends: `Sistem Belakang FN`,
       favorites: `Kegemaran`,
       games: `Permainan`,
     },
@@ -1707,7 +1713,6 @@ var t = e({ default: () => m }),
       apps: `Aplikasi & Editor`,
       appsAndEditors: `Aplikasi dan editor`,
       aria: `Tab pustaka`,
-      backends: `Sistem Belakang FN`,
       collections: `Koleksi`,
       favorites: `Kegemaran`,
       filteredCount: `{{filtered}} daripada {{total}} sepadan dengan penapis anda`,
@@ -1734,7 +1739,6 @@ var t = e({ default: () => m }),
       category: {
         all: `Semua`,
         apps: `Aplikasi dan editor`,
-        backends: `Sistem Belakang FN`,
         favorites: `Kegemaran`,
         games: `Permainan`,
       },
@@ -1743,8 +1747,8 @@ var t = e({ default: () => m }),
       installedChip: `Dipasang sahaja`,
     },
   },
-  B = e({ default: () => V }),
-  V = {
+  V = e({ default: () => H }),
+  H = {
     infoPlist: {
       NSBluetoothAlwaysUsageDescription: `Pelancar Epic Games memerlukan akses Bluetooth untuk menyokong perkhidmatan pembayaran.`,
       NSInputMonitoringUsageDescription: `Pelancar Epic Games menggunakan pemantauan input papan kekunci hanya jika anda mengaktifkan tolak untuk bercakap. Ia tidak pernah digunakan di latar.`,
@@ -1752,8 +1756,8 @@ var t = e({ default: () => m }),
       NSSpeechRecognitionUsageDescription: `Pelancar Epic Games menggunakan pengecaman pertuturan hanya apabila anda memulakan imlak pertuturan kepada teks, untuk menukar apa yang anda katakan kepada teks sembang. Ia tidak pernah digunakan di latar.`,
     },
   },
-  H = e({ default: () => U }),
-  U = {
+  U = e({ default: () => W }),
+  W = {
     actions: {
       getClient: `Dapatkan {{client}}`,
       linkAccount: `Pautkan akaun anda`,
@@ -1811,8 +1815,8 @@ var t = e({ default: () => m }),
       runsThrough: `Dijalankan melalui {{client}}.`,
     },
   },
-  W = e({ default: () => G }),
-  G = {
+  G = e({ default: () => K }),
+  K = {
     about: {
       attributions: {
         description: `Perisian sumber terbuka disertakan dalam pelancar`,
@@ -2275,8 +2279,8 @@ var t = e({ default: () => m }),
     },
     title: `Tetapan`,
   },
-  K = e({ default: () => q }),
-  q = {
+  q = e({ default: () => J }),
+  J = {
     gameInvites: {
       accept: `Terima`,
       decline: `Tolak`,
@@ -2297,8 +2301,8 @@ var t = e({ default: () => m }),
       loading: `Memuatkan panel sosial`,
     },
   },
-  J = e({ default: () => Y }),
-  Y = {
+  Y = e({ default: () => X }),
+  X = {
     app: { menu: { go: `Pergi`, settings: `Tetapan…` } },
     product: { name: `Pelancar Epic Games` },
     social: {
@@ -2379,8 +2383,8 @@ Sila pastikan tiada salinan pelancar lain yang sedang ditutup, kemudian cuba lag
 Jika Windows sedang memasang atau mengemas kininya, tunggu sebentar dan pilih Cuba Semula. Jika tidak, pasangkannya daripada https://developer.microsoft.com/microsoft-edge/webview2/ dan pilih Cuba Semula.`,
     },
   },
-  X = e({ default: () => Z }),
-  Z = {
+  Z = e({ default: () => Q }),
+  Q = {
     article: {
       desc: {
         fullReleaseNotes: `Antara yang baharu dalam {{release}}. Lihat nota keluaran untuk senarai penuh.`,
@@ -2569,8 +2573,8 @@ Jika Windows sedang memasang atau mengemas kininya, tunggu sebentar dan pilih Cu
     },
     whatsNew: { playAria: `Main video {{release}}`, tag: { news: `Berita`, release: `Keluaran` } },
   },
-  Q = e({ default: () => $ }),
-  $ = {
+  $ = e({ default: () => te }),
+  te = {
     autoUpdate: {
       description: `Muat turun kemas kini untuk versi ini secara automatik apabila tersedia`,
       saveFailed: `Tidak dapat menyimpan tetapan kemas kini automatik. Cuba lagi.`,
@@ -3139,8 +3143,8 @@ Jika Windows sedang memasang atau mengemas kininya, tunggu sebentar dan pilih Cu
     },
     type: { engine: `Enjin`, service: `Perkhidmatan`, tool: `Alatan pencipta`, uefn: `UEFN` },
   },
-  te = e({ default: () => ne }),
-  ne = {
+  ne = e({ default: () => re }),
+  re = {
     category: { fix: `Pembetulan pepijat`, update: `Kemas kini` },
     close: `Tutup`,
     doNotShowAgain: `Jangan tunjuk lagi`,
@@ -3153,26 +3157,26 @@ Jika Windows sedang memasang atau mengemas kininya, tunggu sebentar dan pilih Cu
   };
 export {
   t as S,
-  C as _,
-  K as a,
-  _ as b,
-  B as c,
-  P as d,
-  M as f,
-  T as g,
-  D as h,
-  J as i,
-  R as l,
-  O as m,
-  Q as n,
-  W as o,
-  A as p,
-  X as r,
-  H as s,
-  te as t,
-  I as u,
-  x as v,
-  h as x,
-  y,
+  w as _,
+  q as a,
+  v as b,
+  V as c,
+  F as d,
+  N as f,
+  E as g,
+  ee as h,
+  Y as i,
+  z as l,
+  k as m,
+  $ as n,
+  G as o,
+  j as p,
+  Z as r,
+  U as s,
+  ne as t,
+  L as u,
+  S as v,
+  g as x,
+  b as y,
 };
 //# sourceMappingURL=locale-ms.js.map

@@ -1,11 +1,11 @@
 import { r as e } from "./rolldown-runtime.js";
-import { Q as t, cr as n, sr as r, ti as i } from "./main.js";
+import { Q as t, cr as n, lr as r, ni as i } from "./main.js";
 import { D as a, L as o, N as s, b as c, c as l, j as u, k as d } from "./eds.js";
 import { Et as f, I as p, Rt as m } from "./icons.js";
 import { n as h } from "./SettingsModal.js";
 import { S as g, n as _, x as v } from "./global.js";
 import { B as y } from "./EdsViewModeSelect.js";
-import { Z as b, lt as x } from "./notificationStore.js";
+import { Q as b, ut as x } from "./notificationStore.js";
 import { n as S } from "./bindings.js";
 import { n as C } from "./unwrapResult.js";
 import { n as w, t as T } from "./useFeedbackHistory.js";
@@ -264,7 +264,7 @@ function L({ entry: e, copied: t, onCopy: i }) {
                 color: `primary`,
                 id: u,
                 className: A.code,
-                children: (0, O.jsx)(n, { dir: `ltr`, children: r(e.code) }),
+                children: (0, O.jsx)(r, { dir: `ltr`, children: n(e.code) }),
               }),
               (0, O.jsx)(l, {
                 content: d,

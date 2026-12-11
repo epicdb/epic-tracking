@@ -1,21 +1,25 @@
 import { n as e } from "./rolldown-runtime.js";
-var t = e({ default: () => m }),
+var t = e({ default: () => h }),
   n = { epicGames: `EPIC GAMES`, launcher: `Epic Games Launcher` },
-  r = {
+  r = JSON.parse(
+    `{"accountBanned":"Leikkeet-toiminto ei ole käytettävissä tällä tilillä","accountBannedBody":"Tämä Epic-tili ei voi tallentaa tai katsella leikkeitä juuri nyt. Jos uskot tämän olevan virhe, ota yhteys pelaajatukeen.","accountBannedSupport":"Ota yhteys pelaajatukeen","addSticker":"Lisää tarra","banner":{"connectedAccount":"Yhdistetty tili","crossPlatform":"Leikkeesi kulkevat mukanasi missä ikinä pelaatkaan: puhelimella tai konsolilla tallentamasi leikkeet näkyvät myös täällä.","hint":"Luo leike poistaaksesi tämän ilmoituksen","nintendo":"Nintendo","noLinks":"Videoleikkeiden tallennus on nyt saatavilla Fortnitessa. Tee leikkeitä PC:llä tällä Epic-tilillä tai yhdistä siihen PlayStation-, Xbox- tai Nintendo-tilisi tehdäksesi leikkeitä myös konsolilla.","pc":"PC","playStation":"PlayStation","title":"Leikkeet käytettävissä","xbox":"Xbox"},"bringToFront":"Tuo eteen","clearFilters":"Tyhjennä suodattimet","composeCancel":"Cancel highlight reel","delete":"Poista leike","deleteAccept":"Poista","deleteBody":"Haluatko varmasti poistaa tämän videoleikkeen? Poistamista ei voi peruuttaa.","deleteCancel":"Peruuta","deleteFailed":"Leikettä ei voitu poistaa. Yritä uudelleen.","deleteManyBody":"Haluatko varmasti poistaa nämä leikkeet? Poistamista ei voi kumota.","deleteManyFailed":"Leikkeitä ei voitu poistaa. Yritä uudelleen.","deleteManyTitle":"{count, plural, one {Poistetaanko # leike?} other {Poistetaanko # leikettä?}}","deleteManyWithReelsBody":"Haluatko varmasti poistaa nämä videoleikkeet? Niitä käyttävät kohokohtakoosteet poistetaan niiden mukana. Poistamista ei voi peruuttaa.","deleteManyWithReelsTitle":"{count, plural, one {Poistetaanko # leike ja kohokohtakooste?} other {Poistetaanko # leikettä ja kohokohtakoostetta?}}","deleteSelected":"Poista","deleteTitle":"Poistetaanko leike?","deleteWithReelsBody":"Haluatko varmasti poistaa tämän videoleikkeen? Sitä käyttävät kohokohtakosteet poistetaan sen mukana. Poistamista ei voi peruuttaa.","deleteWithReelsCount":"{count, plural, one {Tämä poistaa myös # kohokohtakoosteen} other {Tämä poistaa # kohokohtakoostetta.}}","deleteWithReelsTitle":"Poistetaanko leike ja kohokohtakoosteet?","displayMode":"Vaihda videoleikkeen näyttötilaa","edit":"Muokkaa","edited":"Muokattu","editorCancel":"Peruuta","editorDiscard":"Hylkää","editorDiscardBody":"Tähän leikkeeseen tekemäsi muokkaukset menetetään.","editorDiscardTitle":"Hylätäänkö muutokset?","editorKeep":"Jatka muokkaamista","editorSave":"Tallenna","editorSaveFailed":"Muokkaustasi ei voitu tallentaa. Yritä uudelleen.","empty":"Ei leikkeitä","emptyCombined":"Suodata tyhjät","emptyCombinedDescription":"Tässä suodattimessa ei ole leikkeitä.","emptyDescription":"Luo leikkeitä pelissä, niin ne ilmestyvät tänne.","emptyFavorites":"Ei suosikkeja","emptyFavoritesDescription":"Valitse leikkeen sydänkuvake lisätäksesi sen suosikkeihisi.","emptyFortnite":"Ei Fortnite-leikkeitä","emptyFortniteDescription":"Luo leikkeitä Fortnitessa lisätäksesi ne tähän suodattimeen.","emptyReels":"Ei kohokohtakoosteita","emptyReelsDescription":"Valitse Luo kohokohtakooste luodaksesi sellaisen leikkeistäsi.","emptyRocketLeague":"Ei Rocket League -leikkeitä","emptyRocketLeagueDescription":"Luo leikkeitä Rocket Leaguessa lisätäksesi ne tähän suodattimeen.","emptyUnseen":"Ajan tasalla","emptyUnseenDescription":"Olet katsonut kaikki kirjastossasi olevat leikkeet. Luo lisää leikkeitä pelissä!","eventElimination":"Eliminaatio","eventGoal":"Maali","eventVictoryRoyale":"Victory Royale","expiresIn":"{count, plural, one {Vanhenee # päivässä} other {Vanhenee # päivässä}}","expiry":{"body":"{count, plural, one {Huomio! Katsomattomat leikkeesi vanhentuvat # päivän päästä. Katso leikkeesi, jotta ne tallennetaan!} other {Huomio! Katsomattomat leikkeesi vanhentuvat # päivän päästä. Katso leikkeesi, jotta ne tallennetaan!}}","ok":"OK","title":"Vanhenevat leikkeet"},"export":"Vie","exportCancel":"Cancel export","exportFailed":"Tämän leikkeen vieminen epäonnistui.","exported":"Viety","favoriteAria":"Lisää {{game}} -leike suosikkeihin","favoriteFailed":"Suosikkeja ei voitu päivittää. Yritä uudelleen.","filterClear":"Tyhjennä","filterClose":"Sulje suodattimet","filterFavorites":"Suosikit","filterGame":"Peli","filterPanel":"Leikesuodattimet","filterReels":"Kohokohtakoosteet","filterShow":"Näytä","filterUnseen":"Katsomattomat","filters":"Suodattimet","forbidden":"Tämä tili ei voi katsoa leikkeitä","gameFortnite":"Fortnite","gameRocketLeague":"Rocket League","island":{"label":"Pelaa videoleikkeessä näkyvää saarta täällä:"},"listFailed":"Leikkeitäsi ei voitu ladata","loadMoreFailed":"Lisää leikkeitä ei voitu ladata","loadingMore":"Ladataan lisää leikkeitä","more":"Lisää leiketoimintoja","mute":"Mykistä","newCount":"{count, plural, one {# uusi leike} other {# uutta leikettä}}","newCountMany":"Yli 9 uutta leikettä","newTag":"Uusi","next":"Seuraava leike","pause":"Keskeytä","play":"Toista","playFailed":"Tätä videoleikettä ei voida toistaa.","previous":"Edellinen leike","processingBanner":{"description":"Leikkeiden vastaanottamisessa saattaa kestää useita minuutteja","title":"{count, plural, one {# leikettä käsitellään...} other {# leikettä käsitellään…}}"},"progressCompose":"Creating highlight reel","progressExport":"Exporting clip","progressMore":"+{{more}}","recordHint":"Pidä Esc-näppäintä painettuna pelissä tallentaaksesi leikkeen PC-alustalla. Voit vaihtaa painikkeen pelin asetuksista kohdasta Controls.","reel":"Kohokohtakooste","reelBuild":"Create highlight reel","reelCreate":"Create highlight reel","reelCreateAction":"Luo","reelCreateFailed":"Couldn't create the highlight reel.","reelFailed":"Couldn't create this highlight reel.","reelHint":"Pick {{min}} to {{max}} clips","reelMoveDown":"Siirrä alas","reelMoveUp":"Siirrä ylöspäin","reelOrder":"Highlight reel order","reelPickedClip":"{{clip}}, number {{position}} in the reel","reelPreviewClip":"Play clip {{index}} of {{count}}","reelPreviewEmpty":"Pick clips to preview your highlight reel","reelRemove":"Poista","reelSummary":"{{picked}} of {{max}} clips · {{duration}}","refresh":"Päivitä","refreshFailed":"Leikkeitäsi ei voitu päivittää","removeSticker":"Poista tarra","replay":"Toista uudelleen","retry":"Yritä uudelleen","seek":"Etsi","select":"Valitse","selectCancel":"Peruuta","selectedCount":"{count, plural, one {# valittu} other {# valittu}}","showInFolder":"Näytä kansiossa","staff":{"heading":"Leikkeet","linkLabel":"Postparty-linkki","linkState":{"linked":"Yhdistetty","notLinked":"Ei yhdistetty","unknown":"Ei tiedossa"},"linkStatus":"{{state}} · {{accountId}}","mockActionsDescription":"Favorite, mark as viewed, delete, save edit and create highlight reel fail for every clip, mock clips included.","mockActionsLabel":"Simuloi epäonnistuneita leiketoimintoja","mockBanDescription":"Näyttää porttikieltoilmoituksen kirjaston tilalla, aivan kuin tililinkki olisi palauttanut tiedon porttikiellosta. Mitään ei ole kirjattu ulos.","mockBanLabel":"Simuloi tilin porttikielto","mockClipsDescription":"Adds mock tiles made from your newest loaded clip that can play: a basic one, one per upload status, one whose media won't load, unseen, seen and favorite, edited, each event, three near expiry and three highlight reels (not composed, composed, compose fails). You can favorite and delete the mock tiles; that changes only the mocks. They can't be put in a highlight reel. With no such clip loaded, it adds nothing.","mockClipsLabel":"Mallileikkeet","mockConsolesDescription":"Leikkeen tallentamiseen käytettävissä olevien palveluiden banneri luettelee Xbox-, PlayStation- ja Nintendo-tilin. Banneri näkyy vain ilman leikkeitä.","mockConsolesLabel":"Simuloi yhdistettyjä konsoleita","mockExpiryReminderDescription":"Seuraavasta Leikkeet-käynnistäsi alkaen näyttää kertaluonteisen, vanhenevan Leikkeet-muistutuksen joka kerta 3 sekuntia Leikkeiden avautumisen jälkeen, aivan kuin sitä ei olisi koskaan näytetty. Sitä ei koskaan tallenneta näytetyssä muodossa.","mockExpiryReminderLabel":"Muistutus vanhentuvista mallileikkeistä","mockLatencyDescription":"Odottaa näin kauan ennen jokaista galleriapyyntöä. Astuu voimaan seuraavan pyynnön yhteydessä; päivitä nähdäksesi sen luettelossa.","mockLatencyLabel":"Simuloi hidasta verkkoa","mockListFailureDescription":"Leikeluettelon ensimmäisen sivun lataaminen epäonnistuu. Päivitä nähdäksesi sen.","mockListFailureLabel":"Simuloi luettelon virhettä","mockListLoadingDescription":"Pitää leikeluettelon latausrungossaan, kun tämä on käytössä.","mockListLoadingLabel":"Simuloi lataava luetteloa","mockNextPageDescription":"Jokainen sivu ensimmäisen jälkeen epäonnistuu, joten alas vierittäminen näyttää uudelleenyrityksen. Tarvitsee enemmän kuin yhden sivun leikkeitä.","mockNextPageLabel":"Simuloi seuraavan sivun latausvirhettä","mockOfflineDescription":"Jokainen galleriapyyntö epäonnistuu aivan kuin verkkoyhteys olisi poikki. Ladatut leikkeet pysyvät; päivitä nähdäksesi virheen.","mockOfflineLabel":"Simuloi offline-tilaa","mockOption":{"custom":"Mukautettu","download":"Lataa","empty":"Tyhjä","failed":"Epäonnistui","forbidden":"Kielletty (403)","off":"Pois käytöstä","render":"Render","unavailable":"Ei saatavilla","unsupported":"Ei tuettu","write":"Kirjoita"},"mockPlayFailureDescription":"Yksikään leike ei toistu katseluohjelmassa.","mockPlayFailureLabel":"Simuloi toistovirhettä","mockSeconds":"{{count}} s","mockStickersDescription":"Editorin tarraluettelo palaa tyhjänä tai sen lataaminen epäonnistuu. Mukautettu-asetus näyttää myös sen kolme ensimmäistä tarraa leikkeen omina kohdassa ”Tälle leikkeelle”.","mockStickersLabel":"Mallitarrat","mockTile":{"basic":"Perusleike","broken":"Media ei lataudu","caption":"Malli: {{what}}","edited":"Muokattu","elimination":"Eliminaatio","expiryToday":"Vanhenee tänään","expiryUrgent":"Vanhenee huomenna","expiryWarning":"Vanhenee 4 päivän kuluttua","favorite":"Nähdyt ja suosikit","goal":"Maali","reelFails":"Highlight reel, compose fails","reelNew":"Highlight reel, not composed","reelReady":"Highlight reel, composed","statusBlocked":"Estetty","statusPendingModeration":"Odottaa moderointia","statusProcessing":"Käsitellään","statusQueued":"Jonossa","statusUnknown":"Tuntematon tila","unseen":"Katsomaton","victory":"Victory Royale"},"mockVideoDescription":"Saving a clip to this computer and composing a highlight reel fail for this reason.","mockVideoLabel":"Simuloi viennin epäonnistumista","unlinkBody":"Leikkeesi on säilytetty. Käynnistysohjelma ei yhdistä tätä tiliä uudelleen, ennen kuin kirjaudut sisään uudelleen tai käynnistät sen uudelleen.","unlinkButton":"Poista yhdistäminen","unlinkCancel":"Peruuta","unlinkConfirm":"Poista yhdistäminen","unlinkDescription":"Poistaa tämän tilin yhdistämisen Postpartysta. Leikkeet säilytetään.","unlinkFailed":"Tilin yhteyttä ei voitu poistaa. Yritä uudelleen.","unlinkLabel":"Postparty-yhteys","unlinkRateLimited":"Postparty sallii yhden yhdistämisen poiston minuutissa. Yritä uudelleen minuutin kuluttua.","unlinkTitle":"Katkaise Postparty-yhdistäminen?"},"stickerLimit":"{count, plural, one {Voit lisätä jopa # tarran} other {Voit lisätä jopa # tarraa}}","stickersAll":"Tarrat","stickersCustom":"Tälle leikkeelle","stickersEmpty":"Tarroja ei ole saatavilla","stickersFailed":"Jokin meni vikaan. Tarroja ei voitu ladata.","title":"Leikkeet","trimEndLabel":"Trimmaa loppu","trimRange":"{{start}} – {{end}} · {{length}} s","trimStartLabel":"Trimmaa alku","unavailable":"Leikkeitä ei voitu ladata.","unavailableRefused":"Leikkeet-palvelu ei ole käytettävissä tällä tilillä.","unfavoriteAria":"Poista {{game}} -leike suosikeista","unmute":"Poista mykistys","uploadStatus":{"blocked":"Estetty","pendingModeration":"Odottaa moderointia","processing":"Käsitellään","queued":"Jonossa","unknown":"Tuntematon tila"}}`,
+  ),
+  i = {
     copyDetails: `Kopioi virhetiedot`,
     reload: `Lataa uudelleen`,
     reloadPrompt: `Tapahtui odottamaton virhe. Yritä ladata uudelleen.`,
     title: `Jokin meni vikaan`,
     unexpected: `Tapahtui odottamaton virhe.`,
   },
-  i = { createFailed: `Fabia ei voitu avata. Yritä hetken kuluttua uudelleen.` },
-  a = {
+  a = { createFailed: `Fabia ei voitu avata. Yritä hetken kuluttua uudelleen.` },
+  o = {
     restoredNotice: `Pelit ja sovellukset, jotka säilytit poistaessasi käynnistysohjelman asennuksen, ovat taas kirjastossasi.`,
   },
-  o = `Ladataan…`,
-  s = {
+  s = `Ladataan…`,
+  c = {
     autoAddedNotice: `{{label}} lisättiin yläpalkkiisi`,
     autoAddedNoticeAction: `Mukauta`,
+    clips: `Leikkeet`,
     communities: `Yhteisöt`,
     develop: `Kehitä`,
     developerNews: `Kehittäjän uutiset`,
@@ -35,7 +39,7 @@ var t = e({ default: () => m }),
     trimmedRemovedNotice: `Jotkin yläpalkin kohteet ylittivät rajan ja ne poistettiin, kun tallensit yläpalkin.`,
     unrealEngine: `Unreal Engine`,
   },
-  c = {
+  l = {
     itemAria: `{{title}}`,
     launchAria: `Käynnistä {{title}}`,
     notInstalled: `Ei asennettu`,
@@ -45,7 +49,7 @@ var t = e({ default: () => m }),
     running: `Käytössä`,
     title: `Pikakäynnistä`,
   },
-  l = {
+  u = {
     emptyBody: `Käynnistämäsi pelit ja sovellukset näkyvät täällä.`,
     emptyTitle: `Ei viimeaikaisia julkaisuja`,
     itemAria: `{{title}}`,
@@ -60,13 +64,14 @@ var t = e({ default: () => m }),
     title: `Viimeaikainen`,
     triggerAria: `Äskettäin pelatut pelit`,
   },
-  u = {
+  d = {
     account: `Oma tili`,
     accountBalance: `Tilin saldo`,
     changeAccount: `Vaihda tiliä`,
     coupons: `Kupongit`,
     epicRewards: `Epic-palkinnot`,
     exit: `Poistu`,
+    fabRefundPolicy: `Fab-hyvityskäytäntö`,
     gifts: `Lahjat`,
     menuAria: `Tilivalikko`,
     privacyPolicy: `Tietosuojakäytäntö`,
@@ -83,8 +88,8 @@ var t = e({ default: () => m }),
     termsPolicies: `Ehdot ja käytännöt`,
     triggerAria: `Avaa tilivalikko`,
   },
-  d = { createFailed: `Kauppaa ei voitu avata. Yritä hetken kuluttua uudelleen.` },
-  f = {
+  f = { createFailed: `Kauppaa ei voitu avata. Yritä hetken kuluttua uudelleen.` },
+  p = {
     applyingHint: `Tässä saattaa kestää hetki`,
     applyingTitle: `Päivityksiä asennetaan`,
     applyingVersionLine: `Versio {{version}}`,
@@ -120,29 +125,30 @@ var t = e({ default: () => m }),
     retryDownloadTooltip: `Päivityksen lataus epäonnistui. Yritä uudelleen.`,
     versionLine: `Versiosi: {{current}} -- Uusin: {{latest}}`,
   },
-  p = {
+  m = {
     close: `Sulje ikkuna`,
     maximize: `Suurenna ikkuna`,
     minimize: `Pienennä ikkuna`,
     restore: `Palauta ikkuna`,
   },
-  m = {
+  h = {
     brand: n,
-    errorBoundary: r,
-    fabWebview: i,
-    keptContent: a,
-    loading: o,
-    navigation: s,
-    quickLaunch: c,
-    recent: l,
-    shellMenu: u,
-    storeWebview: d,
-    update: f,
-    window: p,
+    clips: r,
+    errorBoundary: i,
+    fabWebview: a,
+    keptContent: o,
+    loading: s,
+    navigation: c,
+    quickLaunch: l,
+    recent: u,
+    shellMenu: d,
+    storeWebview: f,
+    update: p,
+    window: m,
     windowMenu: { close: `Sulje`, maximize: `Suurenna`, minimize: `Pienennä`, restore: `Palauta` },
   },
-  h = e({ default: () => g }),
-  g = {
+  g = e({ default: () => _ }),
+  _ = {
     account: {
       fallback: `Tili`,
       settings: `Asetukset`,
@@ -186,8 +192,8 @@ var t = e({ default: () => m }),
       waitingTitle: `Jatka selaimessasi`,
     },
   },
-  _ = e({ default: () => v }),
-  v = {
+  v = e({ default: () => y }),
+  y = {
     actions: {
       back: `Takaisin`,
       cancel: `Peruuta`,
@@ -243,8 +249,8 @@ var t = e({ default: () => m }),
       storeStart: `Kaupan sisältö`,
     },
   },
-  y = e({ default: () => b }),
-  b = {
+  b = e({ default: () => x }),
+  x = {
     actions: {
       cancel: `Peruuta`,
       clearHistoryForever: `Poista historia`,
@@ -398,8 +404,8 @@ var t = e({ default: () => m }),
       resume: `Jatka`,
     },
   },
-  x = e({ default: () => S }),
-  S = {
+  S = e({ default: () => C }),
+  C = {
     byCode: {
       ADDON_NOT_READY: `Osa tästä pelistä ei ole vielä asennettu tai ajan tasalla. Jatka pelin asennusta tai päivitä peli, tai poista laajennus käytöstä kohdassa {{label}}, ja yritä sitten uudelleen.`,
       ALREADY_INSTALLING: `Tämä on jo asentumassa tai asennettu.`,
@@ -407,14 +413,14 @@ var t = e({ default: () => m }),
       AUTH_ERROR: `Kirjautuminen sisään epäonnistui. Kirjaudu sisään uudelleen.`,
       CACHE_CORRUPTED: `Paikalliset tiedot olivat vioittuneet ja ne on nollattu.`,
       COMPONENT_LIST_UNAVAILABLE: `Tämän pelin asennusasetuksia ei voitu lukea. Tarkista yhteys ja yritä uudelleen.`,
-      DATA_DRIVE_FULL: `The drive with the launcher's data is full. Free up space there, then try again.`,
+      DATA_DRIVE_FULL: `Asema, jolla käynnistysohjelman tiedot ovat, on täynnä. Vapauta tilaa sieltä ja yritä sitten uudelleen.`,
       DOWNLOAD_ERROR: `Latausta ei voitu suorittaa loppuun.`,
       DOWNLOAD_NOT_PERMITTED: `Tätä peliä ei voi ladata tällä tilillä juuri nyt.`,
       ENGINE_EDITOR_RUNNING: `Unreal Editor käyttää näitä tiedostoja. Sulje se ja yritä uudelleen.`,
       EOS_ERROR: `Epic Online Services -ominaisuus ei vastaa. Jotkin sosiaaliset ja pelinsisäiset toiminnot saattavat olla poissa käytöstä.`,
       EULA_DECLINED: `Sinun on hyväksyttävä lisenssisopimus jatkaaksesi.`,
-      EULA_UNVERIFIED: `This game's license agreement couldn't be checked. Connect to the internet, then try again.`,
-      FAB_ANOTHER_BUILD_OFFLINE: `You're currently offline. Your downloaded copy of this item isn't compatible with this engine version. Please reconnect to the Internet to continue.`,
+      EULA_UNVERIFIED: `Tämän pelin lisenssisopimusta ei voitu tarkistaa. Yhdistä internetiin ja yritä sitten uudelleen.`,
+      FAB_ANOTHER_BUILD_OFFLINE: `Olet tällä hetkellä offline-tilassa. Lataamasi kopio tästä kohteesta ei ole yhteensopiva tämän moottoriversion kanssa. Yhdistä uudelleen internetiin jatkaaksesi.`,
       FAB_ERROR: `Fab ei pystynyt suorittamaan toimintoa. Yritä hetken kuluttua uudelleen.`,
       FEEDBACK_CONTENT_REJECTED: `Pahoittelemme, emme voi lähettää tätä palautetta, koska se sisältää sopimatonta kieltä, kuvia tai henkilötietoja. Muotoile palautteesi uudelleen tai poista kuvakaappaus.`,
       FEEDBACK_REJECTED: `Palautejärjestelmä hylkäsi tämän ilmoituksen. Tämä ei ole kirjautumisongelma, joten uudelleenkirjautuminen ei auta. Kokeile toista verkkoa, jos ongelma jatkuu.`,
@@ -436,16 +442,17 @@ var t = e({ default: () => m }),
       INVALID_INPUT: `Antamasi tiedot ovat virheelliset.`,
       INVALID_STATE: `Käynnistysohjelman tila on odottamaton. Käynnistä uudelleen.`,
       IO_ERROR: `Tapahtui tiedostojärjestelmävirhe.`,
-      LAUNCHER_DATA_ACCESS_DENIED: `The launcher can't write to its own data folder. Check that folder's permissions, then try again.`,
+      LAUNCHER_DATA_ACCESS_DENIED: `Käynnistysohjelma ei pysty kirjoittamaan omaan tietokansioonsa. Tarkista kyseisen kansion käyttöoikeudet ja yritä sitten uudelleen.`,
       LAUNCHER_DATA_REMOVAL_IN_PROGRESS: `Käynnistysohjelman tietojen poistaminen on jo käynnissä.`,
       LAUNCHER_DATA_REMOVAL_ISOLATED_DEFAULT_ROOT: `Käynnistysohjelman tietoja ei voi poistaa, kun eristetyt tunnistetiedot käyttävät tavallista tietokansiotasi.`,
       LAUNCHER_DATA_REMOVAL_REFUSED: `Jokin on edelleen käynnissä. Sulje se ja yritä sitten uudelleen.`,
       LAUNCHER_DATA_REMOVED: `Käynnistysohjelman tiedot on poistettu. Jatka käynnistämällä käynnistysohjelma uudelleen.`,
-      LAUNCHER_DATA_WRITE_FAILED: `The launcher couldn't save to its own data folder. Try again.`,
+      LAUNCHER_DATA_WRITE_FAILED: `Käynnistysohjelma ei voinut tallentaa omaan tietokansioonsa. Yritä uudelleen.`,
       LOOPBACK_BIND_FAILED: `Kirjautumiseen tarvitaan paikallinen portti, jota ei voitu avata tällä tietokoneella. Yritä uudelleen ja käynnistä tietokoneesi uudelleen, jos sama toistuu.`,
       LOOPBACK_BIND_NOT_PERMITTED: `Kirjautuminen vaatii paikallisen portin, ja tämän tietokoneen suojausohjelmisto estää sen. Tarkista palomuuriasetukset ja yritä uudelleen.`,
       LOOPBACK_PORT_UNAVAILABLE: `Tällä tietokoneella ei ollut vapaata paikallista porttia kirjautumisen viimeistelyyn. Yritä hetken kuluttua uudelleen, tai käynnistä tietokoneesi uudelleen, jos sama toistuu.`,
       NETWORK_ERROR: `Verkkovirhe. Tarkista yhteys ja yritä uudelleen.`,
+      NOT_ENTITLED: `This isn't in your account yet. Try again to accept its license and add it.`,
       NOT_FOUND: `Pyydettyä kohdetta ei löytynyt.`,
       PARENT_DIRECTORY_MISMATCH: `Tämä lisäosa voidaan asentaa vain pelinsä kansioon. Asenna se sen sijaan pelistään.`,
       PARENT_INSTALL_STARTING: `Peli, jossa tämä toimii, on yhä käynnistämässä asennustaan. Yritä hetken kuluttua uudelleen.`,
@@ -487,8 +494,8 @@ var t = e({ default: () => m }),
     },
     unknown: `Jokin meni vikaan. Yritä uudelleen.`,
   },
-  C = e({ default: () => w }),
-  w = {
+  w = e({ default: () => T }),
+  T = {
     accept: `Hyväksy`,
     accepting: `Hyväksytään…`,
     dismiss: `Hylkää`,
@@ -497,8 +504,8 @@ var t = e({ default: () => m }),
     readAndAgree: `Olen lukenut loppukäyttäjän lisenssisopimuksen ja hyväksyn sen`,
     title: `Loppukäyttäjän lisenssisopimus`,
   },
-  T = e({ default: () => E }),
-  E = {
+  E = e({ default: () => D }),
+  D = {
     badge: { aria: `Hallinnoija: {{store}}. Päivityksiä ei hallinnoi Epic Games.` },
     filters: { source: `Lähde` },
     launch: {
@@ -527,8 +534,8 @@ var t = e({ default: () => m }),
       tooltip: `{{store}} asensi tämän pelin ja hallinnoi sitä. Avaa {{store}} ja asenna, päivitä tai korjaa se.`,
     },
   },
-  D = e({ default: () => ee }),
-  ee = {
+  ee = e({ default: () => O }),
+  O = {
     addToProject: {
       cancel: `Peruuta`,
       createProject: { create: `Luo projekti`, creating: `Luodaan…`, title: `Luo projekti` },
@@ -604,8 +611,8 @@ var t = e({ default: () => m }),
     },
     reveal: { onDisk: `Näytä levyllä` },
   },
-  O = e({ default: () => k }),
-  k = {
+  k = e({ default: () => A }),
+  A = {
     cancel: `Peruuta`,
     consent: `The information you include is sent to Epic`,
     description: {
@@ -649,8 +656,8 @@ var t = e({ default: () => m }),
     },
     uploadLogs: { label: `Lataa lokit` },
   },
-  A = e({ default: () => j }),
-  j = {
+  j = e({ default: () => M }),
+  M = {
     removeV1: {
       blocked: {
         downloadInProgress: `Vanhan Epic Games Launcherin lataus tai korjaus on yhä pysähtymässä. Odota hetki ja valitse sitten {{label}} uudelleen.`,
@@ -760,8 +767,8 @@ var t = e({ default: () => m }),
       title: `Epic Games Launcher on kehittynyt`,
     },
   },
-  M = e({ default: () => N }),
-  N = {
+  N = e({ default: () => P }),
+  P = {
     actions: {
       addToCollection: `Lisää kokoelmaan`,
       addToFavorites: `Lisää suosikkeihin`,
@@ -1251,8 +1258,8 @@ var t = e({ default: () => m }),
       title: `Poistetaanko {{title}}?`,
     },
   },
-  P = e({ default: () => F }),
-  F = {
+  F = e({ default: () => I }),
+  I = {
     bottomBar: {
       found_one: `{{count}} peli löytyi`,
       found_other: `{{count}} peliä löytyi`,
@@ -1289,8 +1296,8 @@ var t = e({ default: () => m }),
       imported_zero: `Ei tuotuja kohteita`,
     },
   },
-  I = e({ default: () => L }),
-  L = {
+  L = e({ default: () => R }),
+  R = {
     error: {
       cancelled: `Asennus peruutettu`,
       close: `Sulje`,
@@ -1365,8 +1372,8 @@ var t = e({ default: () => m }),
       title: `Poistetaanko {{appName}}?`,
     },
   },
-  R = e({ default: () => z }),
-  z = {
+  z = e({ default: () => B }),
+  B = {
     card: { untitledSubscription: `Tilaus` },
     collectionDetail: {
       backAria: `Takaisin kokoelmiin`,
@@ -1665,7 +1672,6 @@ var t = e({ default: () => m }),
     segments: {
       allContent: `Kaikki sisältö`,
       apps: `Sovellukset ja editorit`,
-      backends: `FN-taustajärjestelmät`,
       favorites: `Suosikit`,
       games: `Pelit`,
     },
@@ -1701,7 +1707,6 @@ var t = e({ default: () => m }),
       apps: `Sovellukset ja editorit`,
       appsAndEditors: `Sovellukset ja editorit`,
       aria: `Kirjastovälilehdet`,
-      backends: `FN-taustajärjestelmät`,
       collections: `Kokoelmat`,
       favorites: `Suosikit`,
       filteredCount: `{{filtered}}/{{total}} vastaa suodattimiasi`,
@@ -1728,7 +1733,6 @@ var t = e({ default: () => m }),
       category: {
         all: `Kaikki`,
         apps: `Sovellukset ja editorit`,
-        backends: `FN-taustajärjestelmät`,
         favorites: `Suosikit`,
         games: `Pelit`,
       },
@@ -1737,8 +1741,8 @@ var t = e({ default: () => m }),
       installedChip: `Vain asennettu`,
     },
   },
-  B = e({ default: () => V }),
-  V = {
+  V = e({ default: () => H }),
+  H = {
     infoPlist: {
       NSBluetoothAlwaysUsageDescription: `Epic Games Launcher tarvitsee Bluetooth-käyttöoikeuden maksupalvelujen tukemiseen.`,
       NSInputMonitoringUsageDescription: `Epic Games Launcher seuraa näppäimistön syötteitä vain, jos otat käyttöön puhepainiketoiminnon. Sitä ei koskaan käytetä taustalla.`,
@@ -1746,8 +1750,8 @@ var t = e({ default: () => m }),
       NSSpeechRecognitionUsageDescription: `Epic Games Launcher käyttää puheentunnistusta vain, kun aloitat puheen sanelun tekstiksi, jotta sanomasi voidaan muuntaa keskusteluviestiksi. Sitä ei koskaan käytetä taustalla.`,
     },
   },
-  H = e({ default: () => U }),
-  U = {
+  U = e({ default: () => W }),
+  W = {
     actions: {
       getClient: `Hanki {{client}}`,
       linkAccount: `Yhdistä tilisi`,
@@ -1805,8 +1809,8 @@ var t = e({ default: () => m }),
       runsThrough: `Suoritetaan {{client}}:n kautta`,
     },
   },
-  W = e({ default: () => G }),
-  G = {
+  G = e({ default: () => K }),
+  K = {
     about: {
       attributions: {
         description: `Käynnistysohjelmaan sisältyvä avoimen lähdekoodin ohjelmisto`,
@@ -2259,8 +2263,8 @@ var t = e({ default: () => m }),
     },
     title: `Asetukset`,
   },
-  K = e({ default: () => q }),
-  q = {
+  q = e({ default: () => J }),
+  J = {
     gameInvites: {
       accept: `Hyväksy`,
       decline: `Hylkää`,
@@ -2281,8 +2285,8 @@ var t = e({ default: () => m }),
       loading: `Ladataan sosiaalista paneelia`,
     },
   },
-  J = e({ default: () => Y }),
-  Y = {
+  Y = e({ default: () => X }),
+  X = {
     app: { menu: { go: `Siirry`, settings: `Asetukset...` } },
     product: { name: `Epic Games Launcher` },
     social: {
@@ -2363,8 +2367,8 @@ Varmista, ettei muita käynnistysohjelman esiintymiä ole enää sulkeutumassa, 
 Jos Windows on asentamassa tai päivittämässä sitä, odota hetki ja valitse Yritä uudelleen. Muussa tapauksessa asenna se osoitteesta https://developer.microsoft.com/microsoft-edge/webview2/ ja valitse Yritä uudelleen.`,
     },
   },
-  X = e({ default: () => Z }),
-  Z = {
+  Z = e({ default: () => Q }),
+  Q = {
     article: {
       desc: {
         fullReleaseNotes: `Tässä on vain osa {{release}} -julkaisun uutuuksista. Katso täydellinen luettelo julkaisutiedoista.`,
@@ -2556,8 +2560,8 @@ Jos Windows on asentamassa tai päivittämässä sitä, odota hetki ja valitse Y
       tag: { news: `Uutiset`, release: `Julkaisu` },
     },
   },
-  Q = e({ default: () => $ }),
-  $ = {
+  $ = e({ default: () => te }),
+  te = {
     autoUpdate: {
       description: `Lataa tämän version päivitykset automaattisesti, kun niitä on saatavilla`,
       saveFailed: `Automaattisten päivitysten asetusta ei voitu tallentaa. Yritä uudelleen.`,
@@ -3123,8 +3127,8 @@ Jos Windows on asentamassa tai päivittämässä sitä, odota hetki ja valitse Y
     },
     type: { engine: `Pelimoottori`, service: `Palvelu`, tool: `Tekijätyökalu`, uefn: `UEFN` },
   },
-  te = e({ default: () => ne }),
-  ne = {
+  ne = e({ default: () => re }),
+  re = {
     category: { fix: `Virheenkorjaus`, update: `Päivitä` },
     close: `Sulje`,
     doNotShowAgain: `Älä näytä uudelleen`,
@@ -3137,26 +3141,26 @@ Jos Windows on asentamassa tai päivittämässä sitä, odota hetki ja valitse Y
   };
 export {
   t as S,
-  C as _,
-  K as a,
-  _ as b,
-  B as c,
-  P as d,
-  M as f,
-  T as g,
-  D as h,
-  J as i,
-  R as l,
-  O as m,
-  Q as n,
-  W as o,
-  A as p,
-  X as r,
-  H as s,
-  te as t,
-  I as u,
-  x as v,
-  h as x,
-  y,
+  w as _,
+  q as a,
+  v as b,
+  V as c,
+  F as d,
+  N as f,
+  E as g,
+  ee as h,
+  Y as i,
+  z as l,
+  k as m,
+  $ as n,
+  G as o,
+  j as p,
+  Z as r,
+  U as s,
+  ne as t,
+  L as u,
+  S as v,
+  g as x,
+  b as y,
 };
 //# sourceMappingURL=locale-fi.js.map

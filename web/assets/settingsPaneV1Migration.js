@@ -1,14 +1,14 @@
 import { r as e } from "./rolldown-runtime.js";
-import { Wr as t, cr as n } from "./main.js";
+import { Gr as t, lr as n } from "./main.js";
 import { L as r, N as i, P as a } from "./eds.js";
 import { n as o } from "./useInstallScanEntryPoint.js";
-import { F as s, Nt as c, Pt as l } from "./notificationStore.js";
+import { Ft as s, I as c, Pt as l } from "./notificationStore.js";
 import { S as u, c as d, x as f } from "./global.js";
 import { B as p } from "./EdsViewModeSelect.js";
 import { n as m } from "./bindings.js";
 import { n as h } from "./unwrapResult.js";
 import { n as g, r as _ } from "./SettingsModal.js";
-import { Ct as v, bt as y } from "./useLaunchArgsPreview.js";
+import { Et as v, xt as y } from "./useLaunchArgsPreview.js";
 import { n as b } from "./ipc.js";
 var x = e(u(), 1);
 function S() {
@@ -23,7 +23,7 @@ function S() {
           await b(`relaunch`);
       } catch (e) {
         d(`warn`, `Settings.Staff.FirstRunReplayFailed`, `Failed to replay first-run`, {
-          ...l(e),
+          ...s(e),
           context: { error: e },
         }),
           t(`error`);
@@ -82,12 +82,12 @@ function k() {
       n({ kind: `done`, report: await e(), previewed: t });
     } catch (e) {
       d(
-        s(e) ? `warn` : `error`,
+        c(e) ? `warn` : `error`,
         `Settings.Staff.MigrationFailed`,
         `previous-launcher migration failed`,
-        { ...l(e), context: { error: c(e) } },
+        { ...s(e), context: { error: l(e) } },
       ),
-        n({ kind: `failed`, error: c(e) });
+        n({ kind: `failed`, error: l(e) });
     }
   }
   return (0, T.jsxs)(T.Fragment, {

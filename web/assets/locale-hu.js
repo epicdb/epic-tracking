@@ -1,21 +1,25 @@
 import { n as e } from "./rolldown-runtime.js";
-var t = e({ default: () => m }),
+var t = e({ default: () => h }),
   n = { epicGames: `EPIC GAMES`, launcher: `Epic Games Launcher` },
-  r = {
+  r = JSON.parse(
+    `{"accountBanned":"Clips isn't available for this account","accountBannedBody":"This Epic account can't save or watch clips right now. If you think this is a mistake, contact Player Support.","accountBannedSupport":"Kapcsolat a játékostámogatással","addSticker":"Matrica hozzáadása","banner":{"connectedAccount":"Connected account","crossPlatform":"Your clips go wherever you play: clips you record on your phone or console show up here too.","hint":"Create a clip to dismiss this message","nintendo":"Nintendo","noLinks":"Clipping is now available in Fortnite. Clip on PC with this Epic account, or link your PlayStation, Xbox or Nintendo account to it to clip on console too.","pc":"PC","playStation":"PlayStation","title":"Clipping available","xbox":"Xbox"},"bringToFront":"Előrehozás","clearFilters":"Szűrők törlése","composeCancel":"Cancel highlight reel","delete":"Klip törlése","deleteAccept":"Törlés","deleteBody":"Biztosan törölni szeretnéd ezt a klipet? A törlés nem vonható vissza.","deleteCancel":"Mégse","deleteFailed":"Nem sikerült törölni a klipet. Újrapróbálkozás","deleteManyBody":"Are you sure you want to delete these clips? Deleting them can't be undone.","deleteManyFailed":"Couldn't delete the clips. Try again.","deleteManyTitle":"{count, plural, one {Delete # clip?} other {Delete # clips?}}","deleteManyWithReelsBody":"Are you sure you want to delete these clips? Highlight reels that use them are deleted with them. Deleting can't be undone.","deleteManyWithReelsTitle":"{count, plural, one {Delete # clip and highlight reels?} other {Delete # clips and highlight reels?}}","deleteSelected":"Törlés","deleteTitle":"Törlöd a klipet?","deleteWithReelsBody":"Biztosan törölni szeretnéd ezt a klipet? Az azt használó kiemelt videók is törlődnek vele együtt. A törlés nem vonható vissza.","deleteWithReelsCount":"{count, plural, one {This also deletes # highlight reel.} other {This also deletes # highlight reels.}}","deleteWithReelsTitle":"Törlöd a klipet és a legjobb pillanatok gyűjteményét?","displayMode":"Klipmegjelenítési mód módosítása","edit":"Szerkesztés","edited":"Szerkesztve","editorCancel":"Mégse","editorDiscard":"Elvetés","editorDiscardBody":"A klipen végzett módosításaid elvesznek.","editorDiscardTitle":"Elveted a változtatásokat?","editorKeep":"Szerkesztés folytatása","editorSave":"Mentés","editorSaveFailed":"Nem sikerült menteni a szerkesztésedet. Újrapróbálkozás","empty":"Nincsenek klipek","emptyCombined":"Üres szűrő","emptyCombinedDescription":"Nincsenek klipek ebben a szűrőben.","emptyDescription":"Készíts klipeket a játékban, és itt fognak megjelenni.","emptyFavorites":"Nincsenek kedvencek","emptyFavoritesDescription":"Kattints a klipen látható szív ikonra, hogy hozzáadd a kedvenceidhez.","emptyFortnite":"Nincsenek Fortnite-videók","emptyFortniteDescription":"Készíts klipeket a Fortnite-ban, hogy hozzáadd őket ehhez a szűrőhöz.","emptyReels":"Nincsenek összefoglaló videók","emptyReelsDescription":"Válaszd az Összefoglaló készítése lehetőséget, hogy létrehozz egyet a klipjeidből.","emptyRocketLeague":"Nincsenek Rocket League-videók","emptyRocketLeagueDescription":"Készíts klipeket a Rocket League-ben, hogy hozzáadd őket ehhez a szűrőhöz.","emptyUnseen":"Naprakész","emptyUnseenDescription":"Megnézted a könyvtáradban lévő összes klipet. Készíts még több klipet a játékban!","eventElimination":"Kiesés","eventGoal":"Cél","eventVictoryRoyale":"Victory Royale","expiresIn":"{count, plural, one {Expires in # day} other {Expires in # days}}","expiry":{"body":"{count, plural, one {Attention! Your unwatched clips will expire after # day. Watch your clips to ensure they're saved!} other {Attention! Your unwatched clips will expire after # days. Watch your clips to ensure they're saved!}}","ok":"OK","title":"Lejáró klipek"},"export":"Exportálás","exportCancel":"Cancel export","exportFailed":"Nem sikerült exportálni ezt a klipet.","exported":"Exportálva","favoriteAria":"{{game}} klip hozzáadása a kedvencekhez","favoriteFailed":"Nem sikerült frissíteni a kedvenceket. Újrapróbálkozás","filterClear":"Törlés","filterClose":"Szűrők bezárása","filterFavorites":"Kedvencek","filterGame":"Játék","filterPanel":"Klipszűrők","filterReels":"Legjobb pillanatok","filterShow":"Megjelenítés","filterUnseen":"Nem látott","filters":"Szűrők","forbidden":"Ez a fiók nem láthat klipeket","gameFortnite":"Fortnite","gameRocketLeague":"Rocket League","island":{"label":"Játszd a klipben látható szigetet itt:"},"listFailed":"Nem sikerült betölteni a klipjeidet","loadMoreFailed":"Nem sikerült további klipeket betölteni","loadingMore":"További klipek betöltése...","more":"További klipműveletek","mute":"Némítás","newCount":"{count, plural, one {# new clip} other {# new clips}}","newCountMany":"Több mint 9 új klip","newTag":"Új","next":"Következő klip","pause":"Szüneteltetés","play":"Játék","playFailed":"Ez a klip nem játszható le.","previous":"Előző klip","processingBanner":{"description":"A klipek fogadása eltarthat néhány percig","title":"{count, plural, one {# clip processing…} other {# clips processing…}}"},"progressCompose":"Creating highlight reel","progressExport":"Exporting clip","progressMore":"+{{more}}","recordHint":"On PC, hold Esc in game to save a clip. You can change the key in the game's settings, under Controls.","reel":"Összefoglaló videó","reelBuild":"Create highlight reel","reelCreate":"Create highlight reel","reelCreateAction":"Létrehozás","reelCreateFailed":"Couldn't create the highlight reel.","reelFailed":"Couldn't create this highlight reel.","reelHint":"Pick {{min}} to {{max}} clips","reelMoveDown":"Le","reelMoveUp":"Fel","reelOrder":"Highlight reel order","reelPickedClip":"{{clip}}, number {{position}} in the reel","reelPreviewClip":"Play clip {{index}} of {{count}}","reelPreviewEmpty":"Pick clips to preview your highlight reel","reelRemove":"Eltávolítás","reelSummary":"{{picked}} of {{max}} clips · {{duration}}","refresh":"Frissítés","refreshFailed":"Nem sikerült frissíteni a klipjeidet","removeSticker":"Matrica eltávolítása","replay":"Visszajátszás","retry":"Újrapróbálkozás","seek":"Keresés","select":"Select","selectCancel":"Mégse","selectedCount":"{count, plural, one {# selected} other {# selected}}","showInFolder":"Megjelenítés mappában","staff":{"heading":"Klipek","linkLabel":"Postparty link","linkState":{"linked":"Összekapcsolt","notLinked":"Not linked","unknown":"Ismeretlen"},"linkStatus":"{{state}} · {{accountId}}","mockActionsDescription":"Favorite, mark as viewed, delete, save edit and create highlight reel fail for every clip, mock clips included.","mockActionsLabel":"Sikertelen klipműveletek szimulálása","mockBanDescription":"Shows the ban notice in place of the library, as if the account link answered banned. Nothing is signed out.","mockBanLabel":"Mock account ban","mockClipsDescription":"Adds mock tiles made from your newest loaded clip that can play: a basic one, one per upload status, one whose media won't load, unseen, seen and favorite, edited, each event, three near expiry and three highlight reels (not composed, composed, compose fails). You can favorite and delete the mock tiles; that changes only the mocks. They can't be put in a highlight reel. With no such clip loaded, it adds nothing.","mockClipsLabel":"Klipek szimulálása","mockConsolesDescription":"The clipping available banner lists an Xbox, a PlayStation and a Nintendo account. The banner shows only with no clips.","mockConsolesLabel":"Mock linked consoles","mockExpiryReminderDescription":"A következő Clips-látogatásodtól kezdve a Clips megnyitása után 3 másodperccel minden alkalommal megjelenik az egyszeri, lejáró klipekre vonatkozó emlékeztető, mintha még soha nem jelent volna meg. Soha nem kerül mentésre a bemutatott módon.","mockExpiryReminderLabel":"Lejáró klipek miatti emlékeztető tesztelése szimulálása","mockLatencyDescription":"Ennyit vár minden egyes galériakérelem előtt. A következő kérésnél lép érvénybe; frissíts a listában való megjelenítéshez.","mockLatencyLabel":"Lassú hálózat szimulálása","mockListFailureDescription":"A klipgyűjtemény első oldalának betöltése sikertelen. Frissíts a megtekintéséhez.","mockListFailureLabel":"Lista hiba szimulálása","mockListLoadingDescription":"Amíg ez be van kapcsolva, a betöltési vázán tartja a klip listáját.","mockListLoadingLabel":"Betöltési lista szimulálása","mockNextPageDescription":"Az első oldal után mindegyik sikertelen, így lefelé görgetve az újbóli próbálkozás gomb jelenik meg. Több mint egy oldalnyi klipre van szükség.","mockNextPageLabel":"Következő oldal betöltési hiba szimulálása","mockOfflineDescription":"Minden Galéria-lekérés meghiúsul, mintha nem lenne hálózati kapcsolat. A betöltött klipek megmaradnak; frissíts a hiba megtekintéséhez.","mockOfflineLabel":"Offline szimulálása","mockOption":{"custom":"Egyéni","download":"Letöltés","empty":"Üres","failed":"Sikertelen","forbidden":"Tiltott (403)","off":"Ki","render":"Render","unavailable":"Nem érhető el","unsupported":"Nem támogatott","write":"Írás"},"mockPlayFailureDescription":"Egyetlen klipet sem sikerül lejátszani a nézőkében.","mockPlayFailureLabel":"Sikertelen próbalejátszás szimulálása","mockSeconds":"{{count}} s","mockStickersDescription":"A szerkesztő matricalistája üresen tér vissza, vagy nem töltődik be. Az Egyedi kategóriában is megjelenik az első három matrica a klip sajátjaként, az Ehhez a kliphez rész alatt.","mockStickersLabel":"Szimulált matricák","mockTile":{"basic":"Alapvető klip","broken":"A média nem töltődik be","caption":"Szimulált: {{what}}","edited":"Szerkesztve","elimination":"Kiesés","expiryToday":"Ma lejár","expiryUrgent":"Holnap lejár","expiryWarning":"Lejár 4 nap múlva","favorite":"Láttam és kedvencek közé tettem","goal":"Cél","reelFails":"Highlight reel, compose fails","reelNew":"Highlight reel, not composed","reelReady":"Highlight reel, composed","statusBlocked":"Letiltott","statusPendingModeration":"Moderálásra vár","statusProcessing":"Feldolgozás","statusQueued":"Várólistán","statusUnknown":"Ismeretlen állapot","unseen":"Nem látott","victory":"Victory Royale"},"mockVideoDescription":"Saving a clip to this computer and composing a highlight reel fail for this reason.","mockVideoLabel":"Sikertelen szimulált exportálás","unlinkBody":"Your clips are kept. The launcher won't link this account again until you sign in again or restart it.","unlinkButton":"Szétkapcsolás","unlinkCancel":"Mégse","unlinkConfirm":"Szétkapcsolás","unlinkDescription":"Unlinks this account from Postparty. Clips are kept.","unlinkFailed":"The account couldn't be unlinked. Try again.","unlinkLabel":"Postparty connection","unlinkRateLimited":"Postparty allows one unlink a minute. Try again in a minute.","unlinkTitle":"Unlink Postparty?"},"stickerLimit":"{count, plural, one {You can add up to # sticker} other {You can add up to # stickers}}","stickersAll":"Matricák","stickersCustom":"Ehhez a kliphez","stickersEmpty":"Nem érhetők el matricák","stickersFailed":"Hiba történt. A matricákat nem sikerült betölteni.","title":"Klipek","trimEndLabel":"Vágás a végén","trimRange":"{{start}} – {{end}} · {{length}} mp","trimStartLabel":"Kezdés levágása","unavailable":"A klipeket nem sikerült betölteni.","unavailableRefused":"A Clips nem érhető el ehhez a fiókhoz.","unfavoriteAria":"Kedvencek {{game}} klipjének eltávolítása","unmute":"Némítás feloldása","uploadStatus":{"blocked":"Letiltott","pendingModeration":"Moderálás alatt","processing":"Feldolgozás","queued":"Várólistán","unknown":"Ismeretlen állapot"}}`,
+  ),
+  i = {
     copyDetails: `Hiba részleteinek másolása`,
     reload: `Újratöltés`,
     reloadPrompt: `Váratlan hiba történt. Próbáld meg újratölteni az oldalt.`,
     title: `Hiba történt`,
     unexpected: `Váratlan hiba történt`,
   },
-  i = { createFailed: `Nem sikerült megnyitni a Fabot. Próbáld újra egy kicsit később.` },
-  a = {
+  a = { createFailed: `Nem sikerült megnyitni a Fabot. Próbáld újra egy kicsit később.` },
+  o = {
     restoredNotice: `A Launcher eltávolításakor megtartott játékok és alkalmazások visszakerültek a könyvtáradba.`,
   },
-  o = `Betöltés…`,
-  s = {
+  s = `Betöltés…`,
+  c = {
     autoAddedNotice: `A(z) {{label}} bekerült a felső sávodba`,
     autoAddedNoticeAction: `Testreszabás`,
+    clips: `Klipek`,
     communities: `Közösségek`,
     develop: `Fejlesztés`,
     developerNews: `Fejlesztői hírek`,
@@ -35,7 +39,7 @@ var t = e({ default: () => m }),
     trimmedRemovedNotice: `A felső sáv egyes elemei túllépték a korlátot, ezért a sáv mentésekor eltávolítottuk őket.`,
     unrealEngine: `Unreal Engine`,
   },
-  c = {
+  l = {
     itemAria: `{{title}}`,
     launchAria: `{{title}} indítása`,
     notInstalled: `Nincs telepítve`,
@@ -45,7 +49,7 @@ var t = e({ default: () => m }),
     running: `Fut`,
     title: `Gyorsindítás`,
   },
-  l = {
+  u = {
     emptyBody: `Az általad elindított játékok és alkalmazások itt jelennek majd meg.`,
     emptyTitle: `Nincsenek legutóbbi indítások`,
     itemAria: `{{title}}`,
@@ -60,13 +64,14 @@ var t = e({ default: () => m }),
     title: `Legutóbbi`,
     triggerAria: `Legutóbb játszott játékok`,
   },
-  u = {
+  d = {
     account: `Fiókom`,
     accountBalance: `Fiókegyenleg`,
     changeAccount: `Fiókváltás`,
     coupons: `Kuponok`,
     epicRewards: `Epic jutalmak`,
     exit: `Kilépés`,
+    fabRefundPolicy: `Fab visszatérítési szabályzat`,
     gifts: `Ajándékok`,
     menuAria: `Shell menü`,
     privacyPolicy: `Adatvédelmi szabályzat`,
@@ -83,8 +88,8 @@ var t = e({ default: () => m }),
     termsPolicies: `Feltételek és szabályzatok`,
     triggerAria: `Fiókmenü megnyitása`,
   },
-  d = { createFailed: `Nem sikerült megnyitni az áruházat. Próbáld újra egy kis idő múlva.` },
-  f = {
+  f = { createFailed: `Nem sikerült megnyitni az áruházat. Próbáld újra egy kis idő múlva.` },
+  p = {
     applyingHint: `Ez eltarthat egy ideig`,
     applyingTitle: `Frissítés telepítése`,
     applyingVersionLine: `Verzió: {{version}}`,
@@ -120,25 +125,26 @@ var t = e({ default: () => m }),
     retryDownloadTooltip: `A frissítés letöltése sikertelen. Próbáld újra.`,
     versionLine: `A te verziód: {{current}} – A legújabb: {{latest}}`,
   },
-  p = {
+  m = {
     close: `Ablak bezárása`,
     maximize: `Ablak maximalizálása`,
     minimize: `Ablak minimalizálása`,
     restore: `Ablak visszaállítása`,
   },
-  m = {
+  h = {
     brand: n,
-    errorBoundary: r,
-    fabWebview: i,
-    keptContent: a,
-    loading: o,
-    navigation: s,
-    quickLaunch: c,
-    recent: l,
-    shellMenu: u,
-    storeWebview: d,
-    update: f,
-    window: p,
+    clips: r,
+    errorBoundary: i,
+    fabWebview: a,
+    keptContent: o,
+    loading: s,
+    navigation: c,
+    quickLaunch: l,
+    recent: u,
+    shellMenu: d,
+    storeWebview: f,
+    update: p,
+    window: m,
     windowMenu: {
       close: `Bezárás`,
       maximize: `Teljes méret`,
@@ -146,8 +152,8 @@ var t = e({ default: () => m }),
       restore: `Előző méret`,
     },
   },
-  h = e({ default: () => g }),
-  g = {
+  g = e({ default: () => _ }),
+  _ = {
     account: {
       fallback: `Fiók`,
       settings: `Beállítások`,
@@ -191,8 +197,8 @@ var t = e({ default: () => m }),
       waitingTitle: `Folytatás a böngészőben`,
     },
   },
-  _ = e({ default: () => v }),
-  v = {
+  v = e({ default: () => y }),
+  y = {
     actions: {
       back: `Vissza`,
       cancel: `Mégse`,
@@ -249,8 +255,8 @@ var t = e({ default: () => m }),
       storeStart: `Bolt tartalma`,
     },
   },
-  y = e({ default: () => b }),
-  b = {
+  b = e({ default: () => x }),
+  x = {
     actions: {
       cancel: `Mégse`,
       clearHistoryForever: `Előzmények törlése`,
@@ -406,8 +412,8 @@ var t = e({ default: () => m }),
       resume: `Folytatás`,
     },
   },
-  x = e({ default: () => S }),
-  S = {
+  S = e({ default: () => C }),
+  C = {
     byCode: {
       ADDON_NOT_READY: `A játék egy része még nincs telepítve vagy frissítve. Folytasd vagy frissítsd a játékot, vagy kapcsold ki a bővítményt itt: {{label}}, majd próbáld újra.`,
       ALREADY_INSTALLING: `Ez már telepítés alatt áll, vagy már telepítve van.`,
@@ -415,14 +421,14 @@ var t = e({ default: () => m }),
       AUTH_ERROR: `A bejelentkezés sikertelen. Kérjük, jelentkezz be újra.`,
       CACHE_CORRUPTED: `A helyi adatok megsérültek, ezért visszaállítottuk őket.`,
       COMPONENT_LIST_UNAVAILABLE: `Nem sikerült beolvasni ennek a játéknak a telepítési beállításait. Ellenőrizd az internetkapcsolatot, majd próbáld újra.`,
-      DATA_DRIVE_FULL: `The drive with the launcher's data is full. Free up space there, then try again.`,
+      DATA_DRIVE_FULL: `A Launcher adatait tartalmazó meghajtó megtelt. Szabadíts fel ott helyet, majd próbáld újra.`,
       DOWNLOAD_ERROR: `A letöltés nem fejezhető be.`,
       DOWNLOAD_NOT_PERMITTED: `Ez a tartalom jelenleg nem tölthető le ezzel a fiókkal.`,
       ENGINE_EDITOR_RUNNING: `Egy Unreal Editor éppen használja ezeket a fájlokat. Zárd be, és próbáld újra.`,
       EOS_ERROR: `Az Epic Online Services egyik funkciója nem válaszol. Előfordulhat, hogy egyes közösségi és játékbeli funkciók nem érhetők el.`,
       EULA_DECLINED: `A folytatáshoz el kell fogadnod a licencszerződést.`,
-      EULA_UNVERIFIED: `This game's license agreement couldn't be checked. Connect to the internet, then try again.`,
-      FAB_ANOTHER_BUILD_OFFLINE: `You're currently offline. Your downloaded copy of this item isn't compatible with this engine version. Please reconnect to the Internet to continue.`,
+      EULA_UNVERIFIED: `Nem sikerült ellenőrizni a játék licencmegállapodását. Csatlakozz az internethez, majd próbáld újra.`,
+      FAB_ANOTHER_BUILD_OFFLINE: `Jelenleg offline vagy. Az elem letöltött példánya nem kompatibilis ezzel a motorverzióval. A folytatáshoz kérjük, csatlakozz újra az internetre.`,
       FAB_ERROR: `A Fabnak nem sikerült ezt végrehajtania. Próbáld újra egy kis idő múlva.`,
       FEEDBACK_CONTENT_REJECTED: `Sajnáljuk, de nem tudjuk elküldeni ezt a visszajelzést, mert sértő nyelvezetet, képeket vagy személyes adatokat tartalmaz. Fogalmazd át a visszajelzésedet, vagy távolítsd el a képernyőképet.`,
       FEEDBACK_REJECTED: `A visszajelzési szolgáltatás elutasította ezt a jelentést. Ez nem bejelentkezési probléma, ezért az újbóli bejelentkezés nem oldja meg. Ha továbbra is fennáll a probléma, próbálj meg másik hálózatot.`,
@@ -454,6 +460,7 @@ var t = e({ default: () => m }),
       LOOPBACK_BIND_NOT_PERMITTED: `A bejelentkezéshez szükség van egy helyi portra, amelyet a számítógépen futó biztonsági szoftver blokkol. Ellenőrizd a tűzfal beállításait, majd próbáld újra.`,
       LOOPBACK_PORT_UNAVAILABLE: `A számítógépen nem volt szabad helyi port a bejelentkezés befejezéséhez. Próbáld meg újra egy pillanat múlva, vagy ha a hiba továbbra is fennáll, indítsd újra a számítógépedet.`,
       NETWORK_ERROR: `Hálózati hiba. Ellenőrizd az internetkapcsolatot, majd próbáld újra.`,
+      NOT_ENTITLED: `This isn't in your account yet. Try again to accept its license and add it.`,
       NOT_FOUND: `A kért elem nem található.`,
       PARENT_DIRECTORY_MISMATCH: `Ez a kiegészítő csak a hozzá tartozó játék mappájába telepíthető. Ehelyett inkább az adott játékból telepítsd.`,
       PARENT_INSTALL_STARTING: `Az a játék, amelyben ez fut, még mindig a telepítés elindításán dolgozik. Próbáld újra egy kicsit később.`,
@@ -495,8 +502,8 @@ var t = e({ default: () => m }),
     },
     unknown: `Hiba történt. Próbáld újra.`,
   },
-  C = e({ default: () => w }),
-  w = {
+  w = e({ default: () => T }),
+  T = {
     accept: `Elfogadás`,
     accepting: `Elfogadás folyamatban...`,
     dismiss: `Elvetés`,
@@ -505,8 +512,8 @@ var t = e({ default: () => m }),
     readAndAgree: `Elolvastam és elfogadom a végfelhasználói licencszerződést`,
     title: `Végfelhasználói licencszerződés`,
   },
-  T = e({ default: () => E }),
-  E = {
+  E = e({ default: () => D }),
+  D = {
     badge: { aria: `Kezelő: {{store}}. A frissítéseket nem az Epic Games kezeli.` },
     filters: { source: `Forrás` },
     launch: {
@@ -535,8 +542,8 @@ var t = e({ default: () => m }),
       tooltip: `A(z) {{store}} telepítette és kezeli ezt a játékot. Nyisd meg a(z) {{store}} áruházat a játék telepítéséhez, frissítéséhez vagy javításához.`,
     },
   },
-  D = e({ default: () => ee }),
-  ee = {
+  ee = e({ default: () => O }),
+  O = {
     addToProject: {
       cancel: `Mégse`,
       createProject: {
@@ -616,8 +623,8 @@ var t = e({ default: () => m }),
     },
     reveal: { onDisk: `Megjelenítés a lemezen` },
   },
-  O = e({ default: () => k }),
-  k = {
+  k = e({ default: () => A }),
+  A = {
     cancel: `Mégse`,
     consent: `The information you include is sent to Epic`,
     description: {
@@ -661,8 +668,8 @@ var t = e({ default: () => m }),
     },
     uploadLogs: { label: `Naplók feltöltése` },
   },
-  A = e({ default: () => j }),
-  j = {
+  j = e({ default: () => M }),
+  M = {
     removeV1: {
       blocked: {
         downloadInProgress: `Még mindig leáll a letöltés vagy a javítás a régi Epic Games Launcherben. Várj egy pillanatot, majd válaszd ki ismét a következőt: {{label}}.`,
@@ -769,8 +776,8 @@ var t = e({ default: () => m }),
       title: `Az Epic Games Launcher megújult`,
     },
   },
-  M = e({ default: () => N }),
-  N = {
+  N = e({ default: () => P }),
+  P = {
     actions: {
       addToCollection: `Hozzáadás gyűjteményhez`,
       addToFavorites: `Hozzáadás a kedvencekhez`,
@@ -1258,8 +1265,8 @@ var t = e({ default: () => m }),
       title: `Eltávolítod a(z) {{title}} játékot?`,
     },
   },
-  P = e({ default: () => F }),
-  F = {
+  F = e({ default: () => I }),
+  I = {
     bottomBar: {
       found_one: `{{count}} játék található`,
       found_other: `{{count}} játék található`,
@@ -1296,8 +1303,8 @@ var t = e({ default: () => m }),
       imported_zero: `Nincsenek importált elemek`,
     },
   },
-  I = e({ default: () => L }),
-  L = {
+  L = e({ default: () => R }),
+  R = {
     error: {
       cancelled: `Telepítés megszakítva`,
       close: `Bezárás`,
@@ -1372,8 +1379,8 @@ var t = e({ default: () => m }),
       title: `Eltávolítod a(z) {{appName}} játékot?`,
     },
   },
-  R = e({ default: () => z }),
-  z = {
+  z = e({ default: () => B }),
+  B = {
     card: { untitledSubscription: `Előfizetés` },
     collectionDetail: {
       backAria: `Vissza a gyűjteményekhez`,
@@ -1672,7 +1679,6 @@ var t = e({ default: () => m }),
     segments: {
       allContent: `Összes tartalom`,
       apps: `Alkalmazások és szerkesztők`,
-      backends: `FN-háttérrendszerek`,
       favorites: `Kedvencek`,
       games: `Játékok`,
     },
@@ -1708,7 +1714,6 @@ var t = e({ default: () => m }),
       apps: `Alkalmazások és szerkesztők`,
       appsAndEditors: `Alkalmazások és szerkesztők`,
       aria: `Könyvtárfülek`,
-      backends: `FN-háttérrendszerek`,
       collections: `Gyűjtemények`,
       favorites: `Kedvencek`,
       filteredCount: `{{total}}/{{filtered}} elem felel meg a szűrőknek`,
@@ -1735,7 +1740,6 @@ var t = e({ default: () => m }),
       category: {
         all: `Összes`,
         apps: `Alkalmazások és szerkesztők`,
-        backends: `FN-háttérrendszerek`,
         favorites: `Kedvencek`,
         games: `Játékok`,
       },
@@ -1744,8 +1748,8 @@ var t = e({ default: () => m }),
       installedChip: `Csak telepített`,
     },
   },
-  B = e({ default: () => V }),
-  V = {
+  V = e({ default: () => H }),
+  H = {
     infoPlist: {
       NSBluetoothAlwaysUsageDescription: `Az Epic Games Launchernek Bluetooth-hozzáférésre van szüksége a fizetési szolgáltatások működéséhez.`,
       NSInputMonitoringUsageDescription: `Az Epic Games Launcher csak akkor figyeli a billentyűzet bevitelét, ha bekapcsolod a push-to-talk funkciót. A háttérben soha nem történik ilyen megfigyelés.`,
@@ -1753,8 +1757,8 @@ var t = e({ default: () => m }),
       NSSpeechRecognitionUsageDescription: `Az Epic Games Launcher csak akkor használ beszédfelismerést, ha beszédfelismeréses diktálást indítasz, hogy az elhangzottakat csevegőüzenetté alakítsa. A háttérben soha nem használ beszédfelismerést.`,
     },
   },
-  H = e({ default: () => U }),
-  U = {
+  U = e({ default: () => W }),
+  W = {
     actions: {
       getClient: `{{client}} beszerzése`,
       linkAccount: `Kapcsold össze a fiókjaidat`,
@@ -1812,8 +1816,8 @@ var t = e({ default: () => m }),
       runsThrough: `Futtatás a(z) {{client}} segítségével.`,
     },
   },
-  W = e({ default: () => G }),
-  G = {
+  G = e({ default: () => K }),
+  K = {
     about: {
       attributions: {
         description: `Nyílt forráskódú szoftverek az indítóprogramban`,
@@ -2272,8 +2276,8 @@ var t = e({ default: () => m }),
     },
     title: `Beállítások`,
   },
-  K = e({ default: () => q }),
-  q = {
+  q = e({ default: () => J }),
+  J = {
     gameInvites: {
       accept: `Elfogadás`,
       decline: `Elutasítás`,
@@ -2294,8 +2298,8 @@ var t = e({ default: () => m }),
       loading: `Közösségi panel betöltése...`,
     },
   },
-  J = e({ default: () => Y }),
-  Y = {
+  Y = e({ default: () => X }),
+  X = {
     app: { menu: { go: `Ugrás`, settings: `Beállítások...` } },
     product: { name: `Epic Games Launcher` },
     social: {
@@ -2376,8 +2380,8 @@ Győződj meg róla, hogy az indítóprogram egyetlen másik példánya sem fut,
 Ha a Windows éppen telepíti vagy frissíti, várj egy pillanatot, majd válaszd az Újra lehetőséget. Ellenkező esetben telepítsd innen: https://developer.microsoft.com/microsoft-edge/webview2/, majd válaszd az Újra lehetőséget.`,
     },
   },
-  X = e({ default: () => Z }),
-  Z = {
+  Z = e({ default: () => Q }),
+  Q = {
     article: {
       desc: {
         fullReleaseNotes: `A(z) {{release}} verzió csak néhány újdonsága. A teljes listáért tekintsd meg a kiadási jegyzéket.`,
@@ -2569,8 +2573,8 @@ Ha a Windows éppen telepíti vagy frissíti, várj egy pillanatot, majd válasz
       tag: { news: `Hírek`, release: `Kiadás` },
     },
   },
-  Q = e({ default: () => $ }),
-  $ = {
+  $ = e({ default: () => te }),
+  te = {
     autoUpdate: {
       description: `A verzió frissítéseinek automatikus letöltése, amint elérhetővé válnak`,
       saveFailed: `Nem sikerült menteni az automatikus frissítések beállítását. Próbáld újra.`,
@@ -3150,8 +3154,8 @@ Ha a Windows éppen telepíti vagy frissíti, várj egy pillanatot, majd válasz
       uefn: `UEFN`,
     },
   },
-  te = e({ default: () => ne }),
-  ne = {
+  ne = e({ default: () => re }),
+  re = {
     category: { fix: `Hibajavítás`, update: `Frissítés` },
     close: `Bezárás`,
     doNotShowAgain: `Ne jelenjen meg újra`,
@@ -3164,26 +3168,26 @@ Ha a Windows éppen telepíti vagy frissíti, várj egy pillanatot, majd válasz
   };
 export {
   t as S,
-  C as _,
-  K as a,
-  _ as b,
-  B as c,
-  P as d,
-  M as f,
-  T as g,
-  D as h,
-  J as i,
-  R as l,
-  O as m,
-  Q as n,
-  W as o,
-  A as p,
-  X as r,
-  H as s,
-  te as t,
-  I as u,
-  x as v,
-  h as x,
-  y,
+  w as _,
+  q as a,
+  v as b,
+  V as c,
+  F as d,
+  N as f,
+  E as g,
+  ee as h,
+  Y as i,
+  z as l,
+  k as m,
+  $ as n,
+  G as o,
+  j as p,
+  Z as r,
+  U as s,
+  ne as t,
+  L as u,
+  S as v,
+  g as x,
+  b as y,
 };
 //# sourceMappingURL=locale-hu.js.map

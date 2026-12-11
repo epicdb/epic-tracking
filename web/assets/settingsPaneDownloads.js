@@ -8,20 +8,20 @@ import { Y as ie } from "./useLaunchArgsPreview.js";
 import { a as p, i as ae, n as oe, r as m } from "./SettingsModal.js";
 import { S as se, c as ce, i as h, n as g, o as _, x as le } from "./global.js";
 import {
-  F as ue,
-  H as de,
-  L as fe,
-  Nt as v,
-  P as y,
+  $ as ue,
+  F as de,
+  Ft as v,
+  I as y,
   Pt as b,
-  Q as x,
-  U as pe,
-  Y as me,
+  R as x,
+  U as fe,
+  W as pe,
+  X as me,
   d as S,
-  lt as C,
+  ut as C,
 } from "./notificationStore.js";
 import { B as w, r as he } from "./EdsViewModeSelect.js";
-import { cr as T } from "./main.js";
+import { lr as T } from "./main.js";
 import { n as E } from "./bindings.js";
 import { r as D } from "./unwrapResult.js";
 var O = e(se(), 1),
@@ -90,7 +90,7 @@ function P() {
     _ = f(`toolsInstallDir`, h),
     le = d(o?.toolsInstallDir ?? ``),
     ue = d(h),
-    fe = p(`downloadSpeedUnit`),
+    de = p(`downloadSpeedUnit`),
     v = p(`automaticDownloadsEnabled`),
     y = p(`autoLaunchOnDownloadComplete`),
     b = p(`downloadScheduleEnabled`),
@@ -106,7 +106,7 @@ function P() {
     M = o?.downloadSpeedUnit ?? `bits`,
     P = te(M),
     F = (t) => `${e(`downloads.speedUnit.${t}`)} (${ee(t, r.language)})`,
-    I = s(de()),
+    I = s(fe()),
     L = o?.downloadSpeedLimit ?? null,
     R = o?.downloadSpeedLimitGameplay ?? null,
     [z, B] = (0, O.useState)(``),
@@ -257,7 +257,7 @@ function P() {
             items: we.map((e) => ({ value: e, label: F(e) })),
             onSelect: (e) => {
               let t = we.find((t) => t === e);
-              t && fe.setValue(t);
+              t && de.setValue(t);
             },
             "aria-labelledby": e,
           }),
@@ -643,8 +643,8 @@ function L({ isOpen: e, onClose: i, state: a }) {
             role: `alert`,
             className: F.text,
             "data-testid": I.fabLeftoversError,
-            "data-error-code": ue(d) ? d.code : void 0,
-            children: fe(d, ee),
+            "data-error-code": y(d) ? d.code : void 0,
+            children: x(d, ee),
           }),
       ],
     }),
@@ -686,16 +686,16 @@ async function Te(e, t, n) {
       `warn`,
       `Settings.Downloads.FabLeftoverRemoveFailed`,
       `removing a leftover Fab download failed`,
-      { ...b(e), context: { error: v(e) } },
+      { ...v(e), context: { error: b(e) } },
     ),
       r.setState({ error: e }),
-      r.getState().dialogOpen || S.getState().addToast(U(e), `error`, void 0, { ...y(e) });
+      r.getState().dialogOpen || S.getState().addToast(U(e), `error`, void 0, { ...de(e) });
   } finally {
     r.setState({ removing: !1 }), n.invalidateQueries({ queryKey: R });
   }
 }
 function U(e) {
-  let t = fe(e, _.getFixedT(null, `errors`));
+  let t = x(e, _.getFixedT(null, `errors`));
   return _.t(`settings:downloads.fab.leftovers.toast.failed`, { error: t });
 }
 async function W(e) {
@@ -707,7 +707,7 @@ async function W(e) {
         `warn`,
         `Settings.Downloads.FabLeftoversReadFailed`,
         `reading leftover Fab downloads failed`,
-        { ...b(t), context: { sizes: e, error: v(t) } },
+        { ...v(t), context: { sizes: e, error: b(t) } },
       ),
       t)
     );
@@ -718,8 +718,8 @@ function G() {
     t = u(),
     n = B(),
     r = { retry: !1, refetchOnWindowFocus: !1, meta: { errorReported: !0 } },
-    i = x({ queryKey: [...R, `listed`], queryFn: () => W(!1), ...r }),
-    a = x({
+    i = ue({ queryKey: [...R, `listed`], queryFn: () => W(!1), ...r }),
+    a = ue({
       queryKey: [...R, `measured`],
       queryFn: () => W(!0),
       enabled: (i.data?.length ?? 0) > 0,

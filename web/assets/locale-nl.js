@@ -1,21 +1,25 @@
 import { n as e } from "./rolldown-runtime.js";
-var t = e({ default: () => m }),
+var t = e({ default: () => h }),
   n = { epicGames: `EPIC GAMES`, launcher: `Epic Games Launcher` },
-  r = {
+  r = JSON.parse(
+    `{"accountBanned":"Clips isn't available for this account","accountBannedBody":"This Epic account can't save or watch clips right now. If you think this is a mistake, contact Player Support.","accountBannedSupport":"Neem contact op met spelersondersteuning","addSticker":"Sticker toevoegen","banner":{"connectedAccount":"Gekoppeld account","crossPlatform":"Your clips go wherever you play: clips you record on your phone or console show up here too.","hint":"Create a clip to dismiss this message","nintendo":"Nintendo","noLinks":"Clipping is now available in Fortnite. Clip on PC with this Epic account, or link your PlayStation, Xbox or Nintendo account to it to clip on console too.","pc":"Pc","playStation":"PlayStation","title":"Clipping available","xbox":"Xbox"},"bringToFront":"Naar voorgrond brengen","clearFilters":"Filters wissen","composeCancel":"Cancel highlight reel","delete":"Clip verwijderen","deleteAccept":"Verwijderen","deleteBody":"Weet je zeker dat je deze clip wilt verwijderen? Je kunt dit niet ongedaan maken.","deleteCancel":"Annuleren","deleteFailed":"Kan de clip niet verwijderen. Opnieuw proberen","deleteManyBody":"Are you sure you want to delete these clips? Deleting them can't be undone.","deleteManyFailed":"Couldn't delete the clips. Try again.","deleteManyTitle":"{count, plural, one {Delete # clip?} other {Delete # clips?}}","deleteManyWithReelsBody":"Are you sure you want to delete these clips? Highlight reels that use them are deleted with them. Deleting can't be undone.","deleteManyWithReelsTitle":"{count, plural, one {Delete # clip and highlight reels?} other {Delete # clips and highlight reels?}}","deleteSelected":"Verwijderen","deleteTitle":"Clip verwijderen?","deleteWithReelsBody":"Weet je zeker dat je deze clip wilt verwijderen? Hoogtepuntenvideo's waarin deze clip wordt gebruikt, worden ook verwijderd. Je kunt dit niet ongedaan maken.","deleteWithReelsCount":"{count, plural, one {This also deletes # highlight reel.} other {This also deletes # highlight reels.}}","deleteWithReelsTitle":"Clip en hoogtepuntenvideo's verwijderen?","displayMode":"Weergavemodus voor clips wijzigen","edit":"Bewerken","edited":"Bewerkt","editorCancel":"Annuleren","editorDiscard":"Verwerpen","editorDiscardBody":"Je wijzigingen aan deze clip gaan verloren.","editorDiscardTitle":"Wijzigingen verwerpen?","editorKeep":"Blijven bewerken","editorSave":"Opslaan","editorSaveFailed":"Je bewerking kon niet worden opgeslagen. Opnieuw proberen","empty":"Geen clips","emptyCombined":"Filter is leeg","emptyCombinedDescription":"Er zijn geen clips in dit filter.","emptyDescription":"Maak clips in de game en ze verschijnen hier.","emptyFavorites":"Nog geen favorieten","emptyFavoritesDescription":"Selecteer het hartje bij een clip om deze aan je favorieten toe te voegen.","emptyFortnite":"Geen clips van Fortnite","emptyFortniteDescription":"Maak clips in Fortnite om ze aan dit filter toe te voegen.","emptyReels":"Geen hoogtepuntenvideo's","emptyReelsDescription":"Selecteer Hoogtepuntenvideo maken om je clips samen te voegen tot één video.","emptyRocketLeague":"Geen clips van Rocket League","emptyRocketLeagueDescription":"Maak clips in Rocket League om ze aan dit filter toe te voegen.","emptyUnseen":"Helemaal bij","emptyUnseenDescription":"Je hebt alle clips in je bibliotheek bekeken. Maak meer clips in de game!","eventElimination":"Eliminatie","eventGoal":"Doelpunt","eventVictoryRoyale":"Victory Royale","expiresIn":"{count, plural, one {Expires in # day} other {Expires in # days}}","expiry":{"body":"{count, plural, one {Attention! Your unwatched clips will expire after # day. Watch your clips to ensure they're saved!} other {Attention! Your unwatched clips will expire after # days. Watch your clips to ensure they're saved!}}","ok":"OK","title":"Clips die binnenkort verlopen"},"export":"Exporteren","exportCancel":"Cancel export","exportFailed":"Deze clip kon niet worden geëxporteerd.","exported":"Geëxporteerd","favoriteAria":"Voeg de clip van {{game}} toe aan je favorieten","favoriteFailed":"Favorieten konden niet worden bijgewerkt. Opnieuw proberen","filterClear":"Wissen","filterClose":"Filters sluiten","filterFavorites":"Favorieten","filterGame":"Game","filterPanel":"Clipfilters","filterReels":"Hoogtepuntenvideo's","filterShow":"Weergeven","filterUnseen":"Niet bekeken","filters":"Filters","forbidden":"Dit account kan geen clips bekijken","gameFortnite":"Fortnite","gameRocketLeague":"Rocket League","island":{"label":"Speel hier het eiland dat je in de clip ziet:"},"listFailed":"Je clips konden niet worden geladen","loadMoreFailed":"Er konden geen extra clips worden geladen","loadingMore":"Meer clips laden...","more":"Meer acties voor clips","mute":"Dempen","newCount":"{count, plural, one {# new clip} other {# new clips}}","newCountMany":"Meer dan 9 nieuwe clips","newTag":"Nieuw","next":"Volgende clip","pause":"Pauzeren","play":"Afspelen","playFailed":"Deze clip kan niet worden afgespeeld.","previous":"Vorige clip","processingBanner":{"description":"Het kan enkele minuten duren voordat je clips ontvangt","title":"{count, plural, one {# clip processing…} other {# clips processing…}}"},"progressCompose":"Creating highlight reel","progressExport":"Exporting clip","progressMore":"+{{more}}","recordHint":"On PC, hold Esc in game to save a clip. You can change the key in the game's settings, under Controls.","reel":"Hoogtepuntenvideo","reelBuild":"Create highlight reel","reelCreate":"Create highlight reel","reelCreateAction":"Aanmaken","reelCreateFailed":"Couldn't create the highlight reel.","reelFailed":"Couldn't create this highlight reel.","reelHint":"Pick {{min}} to {{max}} clips","reelMoveDown":"Omlaag","reelMoveUp":"Omhoog","reelOrder":"Highlight reel order","reelPickedClip":"{{clip}}, number {{position}} in the reel","reelPreviewClip":"Play clip {{index}} of {{count}}","reelPreviewEmpty":"Pick clips to preview your highlight reel","reelRemove":"Verwijderen","reelSummary":"{{picked}} of {{max}} clips · {{duration}}","refresh":"Vernieuwen","refreshFailed":"Je clips konden niet worden vernieuwd","removeSticker":"Sticker verwijderen","replay":"Opnieuw afspelen","retry":"Opnieuw proberen","seek":"Zoek","select":"Selecteren","selectCancel":"Annuleren","selectedCount":"{count, plural, one {# selected} other {# selected}}","showInFolder":"Weergeven in map","staff":{"heading":"Clips","linkLabel":"Postparty link","linkState":{"linked":"Gekoppeld","notLinked":"Not linked","unknown":"Onbekend"},"linkStatus":"{{state}} · {{accountId}}","mockActionsDescription":"Favorite, mark as viewed, delete, save edit and create highlight reel fail for every clip, mock clips included.","mockActionsLabel":"Mislukte gesimuleerde clipacties","mockBanDescription":"Shows the ban notice in place of the library, as if the account link answered banned. Nothing is signed out.","mockBanLabel":"Mock account ban","mockClipsDescription":"Adds mock tiles made from your newest loaded clip that can play: a basic one, one per upload status, one whose media won't load, unseen, seen and favorite, edited, each event, three near expiry and three highlight reels (not composed, composed, compose fails). You can favorite and delete the mock tiles; that changes only the mocks. They can't be put in a highlight reel. With no such clip loaded, it adds nothing.","mockClipsLabel":"Testclips","mockConsolesDescription":"The clipping available banner lists an Xbox, a PlayStation and a Nintendo account. The banner shows only with no clips.","mockConsolesLabel":"Mock linked consoles","mockExpiryReminderDescription":"Vanaf je volgende bezoek aan Clips wordt de eenmalige herinnering voor bijna verlopen clips telkens drie seconden na het openen van Clips getoond, alsof deze nog niet eerder is weergegeven. Er wordt nooit vastgelegd dat de herinnering is weergegeven.","mockExpiryReminderLabel":"Herinnering voor bijna verlopen clips simuleren","mockLatencyDescription":"Wacht zo lang bij elk Gallery-verzoek. Gaat in bij het volgende verzoek. Vernieuw om het in de lijst te zien.","mockLatencyLabel":"Trage netwerkverbinding nabootsen","mockListFailureDescription":"De eerste pagina van de cliplijst kan niet worden geladen. Vernieuw de pagina om dit te zien.","mockListFailureLabel":"Fout bij het laden van de lijst simuleren","mockListLoadingDescription":"Houdt de cliplijst op het laadskelet terwijl dit actief is.","mockListLoadingLabel":"Gesimuleerde laadlijst","mockNextPageDescription":"Elke pagina na de eerste kan niet worden geladen, dus als je naar beneden scrolt, verschijnt de optie Opnieuw proberen. Hiervoor is meer dan één pagina met clips nodig.","mockNextPageLabel":"Fout bij het laden van de volgende pagina simuleren","mockOfflineDescription":"Elke galerie-aanvraag mislukt alsof de netwerkverbinding is verbroken. Geladen clips blijven behouden; vernieuw om de fout te zien.","mockOfflineLabel":"Offline simulatie","mockOption":{"custom":"Aangepast","download":"Downloaden","empty":"Leeg","failed":"Mislukt","forbidden":"Verboden (403)","off":"Uit","render":"Render","unavailable":"Niet beschikbaar","unsupported":"Niet ondersteund","write":"Schrijven"},"mockPlayFailureDescription":"Geen enkele clip kan worden afgespeeld in de viewer.","mockPlayFailureLabel":"Afspeelfout nabootsen","mockSeconds":"{{count}} s","mockStickersDescription":"De stickerlijst van de editor is leeg of kan niet worden geladen. In de sectie 'Aangepast' worden ook de eerste drie stickers als stickers van de clip getoond, onder 'Voor deze clip'.","mockStickersLabel":"Teststickers","mockTile":{"basic":"Basisclip","broken":"Media laadt niet","caption":"Simulatie: {{what}}","edited":"Bewerkt","elimination":"Eliminatie","expiryToday":"Verloopt vandaag","expiryUrgent":"Verloopt morgen","expiryWarning":"Verloopt over 4 dagen","favorite":"Gezien en favoriet","goal":"Doelpunt","reelFails":"Highlight reel, compose fails","reelNew":"Highlight reel, not composed","reelReady":"Highlight reel, composed","statusBlocked":"Geblokkeerd","statusPendingModeration":"In afwachting van moderatie","statusProcessing":"Verwerken","statusQueued":"In wachtrij","statusUnknown":"Onbekende status","unseen":"Niet bekeken","victory":"Victory Royale"},"mockVideoDescription":"Saving a clip to this computer and composing a highlight reel fail for this reason.","mockVideoLabel":"Exportfout simuleren","unlinkBody":"Your clips are kept. The launcher won't link this account again until you sign in again or restart it.","unlinkButton":"Ontkoppelen","unlinkCancel":"Annuleren","unlinkConfirm":"Ontkoppelen","unlinkDescription":"Unlinks this account from Postparty. Clips are kept.","unlinkFailed":"The account couldn't be unlinked. Try again.","unlinkLabel":"Postparty connection","unlinkRateLimited":"Postparty allows one unlink a minute. Try again in a minute.","unlinkTitle":"Unlink Postparty?"},"stickersAll":"Stickers","stickersCustom":"Voor deze clip","stickersEmpty":"Geen stickers beschikbaar","stickersFailed":"Er is iets misgegaan. Stickers konden niet worden geladen.","title":"Clips","trimEndLabel":"Einde inkorten","trimRange":"{{start}} – {{end}} · {{length}} sec","trimStartLabel":"Begin inkorten","unavailable":"Clips konden niet worden geladen.","unavailableRefused":"Clips is niet beschikbaar voor dit account.","unfavoriteAria":"Verwijder {{game}}-clip uit favorieten","unmute":"Dempen opheffen","uploadStatus":{"blocked":"Geblokkeerd","pendingModeration":"In afwachting van moderatie","processing":"Verwerken","queued":"In wachtrij","unknown":"Onbekende status"}}`,
+  ),
+  i = {
     copyDetails: `Foutdetails kopiëren`,
     reload: `Opnieuw laden`,
     reloadPrompt: `Er is een onverwachte fout opgetreden. Probeer opnieuw te laden.`,
     title: `Er is iets misgegaan`,
     unexpected: `Er is een onverwachte fout opgetreden`,
   },
-  i = { createFailed: `Fab kon niet worden geopend. Probeer het later nog eens.` },
-  a = {
+  a = { createFailed: `Fab kon niet worden geopend. Probeer het later nog eens.` },
+  o = {
     restoredNotice: `De games en apps die je hebt behouden toen je de launcher verwijderde, staan weer in je bibliotheek.`,
   },
-  o = `Bezig met laden...`,
-  s = {
+  s = `Bezig met laden...`,
+  c = {
     autoAddedNotice: `{{label}} is toegevoegd aan je bovenbalk`,
     autoAddedNoticeAction: `Aanpassen`,
+    clips: `Clips`,
     communities: `Community's`,
     develop: `Ontwikkelen`,
     developerNews: `Ontwikkelaarsnieuws`,
@@ -35,7 +39,7 @@ var t = e({ default: () => m }),
     trimmedRemovedNotice: `Sommige bovenbalkitems overschreden de limiet en zijn verwijderd toen je de bovenbalk opsloeg.`,
     unrealEngine: `Unreal Engine`,
   },
-  c = {
+  l = {
     itemAria: `{{title}}`,
     launchAria: `{{title}} starten`,
     notInstalled: `Niet geïnstalleerd`,
@@ -45,7 +49,7 @@ var t = e({ default: () => m }),
     running: `Wordt uitgevoerd`,
     title: `Snel starten`,
   },
-  l = {
+  u = {
     emptyBody: `Gestarte games en apps verschijnen hier.`,
     emptyTitle: `Nog niets gestart`,
     itemAria: `{{title}}`,
@@ -60,13 +64,14 @@ var t = e({ default: () => m }),
     title: `Recent`,
     triggerAria: `Onlangs gespeelde games`,
   },
-  u = {
+  d = {
     account: `Mijn account`,
     accountBalance: `Accountsaldo`,
     changeAccount: `Account wisselen`,
     coupons: `Coupons`,
     epicRewards: `Epic-beloningen`,
     exit: `Afsluiten`,
+    fabRefundPolicy: `Terugbetalingsbeleid van Fab`,
     gifts: `Cadeaus`,
     menuAria: `Shellmenu`,
     privacyPolicy: `Privacybeleid`,
@@ -83,8 +88,8 @@ var t = e({ default: () => m }),
     termsPolicies: `Voorwaarden en beleid`,
     triggerAria: `Shellmenu openen`,
   },
-  d = { createFailed: `De Store kon niet worden geopend. Probeer het zo meteen nog eens.` },
-  f = {
+  f = { createFailed: `De Store kon niet worden geopend. Probeer het zo meteen nog eens.` },
+  p = {
     applyingHint: `Dit kan even duren`,
     applyingTitle: `Update installeren`,
     applyingVersionLine: `Versie {{version}}`,
@@ -120,25 +125,26 @@ var t = e({ default: () => m }),
     retryDownloadTooltip: `Het downloaden van de update is mislukt. Probeer het opnieuw.`,
     versionLine: `Je versie: {{current}} -- Nieuwste: {{latest}}`,
   },
-  p = {
+  m = {
     close: `Venster sluiten`,
     maximize: `Venster maximaliseren`,
     minimize: `Venster minimaliseren`,
     restore: `Venster herstellen`,
   },
-  m = {
+  h = {
     brand: n,
-    errorBoundary: r,
-    fabWebview: i,
-    keptContent: a,
-    loading: o,
-    navigation: s,
-    quickLaunch: c,
-    recent: l,
-    shellMenu: u,
-    storeWebview: d,
-    update: f,
-    window: p,
+    clips: r,
+    errorBoundary: i,
+    fabWebview: a,
+    keptContent: o,
+    loading: s,
+    navigation: c,
+    quickLaunch: l,
+    recent: u,
+    shellMenu: d,
+    storeWebview: f,
+    update: p,
+    window: m,
     windowMenu: {
       close: `Sluiten`,
       maximize: `Maximaliseren`,
@@ -146,8 +152,8 @@ var t = e({ default: () => m }),
       restore: `Vorig formaat`,
     },
   },
-  h = e({ default: () => g }),
-  g = {
+  g = e({ default: () => _ }),
+  _ = {
     account: {
       fallback: `Account`,
       settings: `Instellingen`,
@@ -191,8 +197,8 @@ var t = e({ default: () => m }),
       waitingTitle: `Ga verder in je browser`,
     },
   },
-  _ = e({ default: () => v }),
-  v = {
+  v = e({ default: () => y }),
+  y = {
     actions: {
       back: `Terug`,
       cancel: `Annuleren`,
@@ -249,8 +255,8 @@ var t = e({ default: () => m }),
       storeStart: `Winkelcontent`,
     },
   },
-  y = e({ default: () => b }),
-  b = {
+  b = e({ default: () => x }),
+  x = {
     actions: {
       cancel: `Annuleren`,
       clearHistoryForever: `Geschiedenis verwijderen`,
@@ -406,8 +412,8 @@ var t = e({ default: () => m }),
       resume: `Hervatten`,
     },
   },
-  x = e({ default: () => S }),
-  S = {
+  S = e({ default: () => C }),
+  C = {
     byCode: {
       ADDON_NOT_READY: `Een deel van deze game is nog niet geïnstalleerd of bijgewerkt. Hervat de game of werk deze bij, of schakel de add-on uit onder {{label}} en probeer het daarna opnieuw.`,
       ALREADY_INSTALLING: `Dit is al aan het installeren of geïnstalleerd.`,
@@ -415,14 +421,14 @@ var t = e({ default: () => m }),
       AUTH_ERROR: `Inloggen mislukt. Log opnieuw in.`,
       CACHE_CORRUPTED: `Lokale gegevens zijn beschadigd geraakt en gereset.`,
       COMPONENT_LIST_UNAVAILABLE: `De installatieopties van deze game konden niet worden gelezen. Controleer je verbinding en probeer het opnieuw.`,
-      DATA_DRIVE_FULL: `The drive with the launcher's data is full. Free up space there, then try again.`,
+      DATA_DRIVE_FULL: `De schijf met de gegevens van de Launcher is vol. Maak daar ruimte vrij en probeer het opnieuw.`,
       DOWNLOAD_ERROR: `De download kon niet worden voltooid.`,
       DOWNLOAD_NOT_PERMITTED: `Deze titel kan op dit moment niet worden gedownload met dit account.`,
       ENGINE_EDITOR_RUNNING: `Een Unreal Editor gebruikt deze bestanden. Sluit deze en probeer het opnieuw.`,
       EOS_ERROR: `Een functie van Epic Online Services reageert niet. Sommige sociale en in-game functies zijn mogelijk niet beschikbaar.`,
       EULA_DECLINED: `Je moet akkoord gaan met de licentieovereenkomst om door te gaan.`,
-      EULA_UNVERIFIED: `This game's license agreement couldn't be checked. Connect to the internet, then try again.`,
-      FAB_ANOTHER_BUILD_OFFLINE: `You're currently offline. Your downloaded copy of this item isn't compatible with this engine version. Please reconnect to the Internet to continue.`,
+      EULA_UNVERIFIED: `De licentieovereenkomst van deze game kon niet worden gecontroleerd. Maak verbinding met internet en probeer het opnieuw.`,
+      FAB_ANOTHER_BUILD_OFFLINE: `Je bent momenteel offline. Je gedownloade kopie van dit item is niet compatibel met deze engine-versie. Maak opnieuw verbinding met internet om verder te gaan.`,
       FAB_ERROR: `Fab kon dat niet voltooien. Probeer het zo meteen nog eens.`,
       FEEDBACK_CONTENT_REJECTED: `We kunnen deze feedback niet indienen omdat deze ongepaste taal, afbeeldingen of persoonlijke informatie bevat. Pas je feedback aan of verwijder de screenshot.`,
       FEEDBACK_REJECTED: `De feedbackservice wees dit rapport af. Dit is geen inlogprobleem, dus opnieuw inloggen zal het niet verhelpen. Als dit probleem zich blijft voordoen, probeer dan een ander netwerk.`,
@@ -454,6 +460,7 @@ var t = e({ default: () => m }),
       LOOPBACK_BIND_NOT_PERMITTED: `Voor het inloggen is een lokale poort nodig, maar beveiligingssoftware op deze computer blokkeert de toegang. Controleer je firewallinstellingen en probeer het opnieuw.`,
       LOOPBACK_PORT_UNAVAILABLE: `Deze computer had geen vrije lokale poort om in te kunnen loggen. Probeer het straks opnieuw. Als dit probleem zich blijft voordoen, start dan je computer opnieuw op.`,
       NETWORK_ERROR: `Netwerkfout. Controleer je verbinding en probeer het opnieuw.`,
+      NOT_ENTITLED: `This isn't in your account yet. Try again to accept its license and add it.`,
       NOT_FOUND: `Het gevraagde item kon niet worden gevonden.`,
       PARENT_DIRECTORY_MISMATCH: `Deze add-on kan alleen in de map van de game worden geïnstalleerd. Installeer deze add-on in plaats daarvan vanuit de game zelf.`,
       PARENT_INSTALL_STARTING: `De installatie van de game waarin dit draait, wordt nog gestart. Probeer het later nog eens.`,
@@ -495,8 +502,8 @@ var t = e({ default: () => m }),
     },
     unknown: `Er is iets misgegaan. Probeer het opnieuw.`,
   },
-  C = e({ default: () => w }),
-  w = {
+  w = e({ default: () => T }),
+  T = {
     accept: `Accepteren`,
     accepting: `Accepteren…`,
     dismiss: `Afwijzen`,
@@ -505,8 +512,8 @@ var t = e({ default: () => m }),
     readAndAgree: `Ik heb de Eindgebruikersovereenkomst gelezen en ga ermee akkoord`,
     title: `Eindgebruikersovereenkomst`,
   },
-  T = e({ default: () => E }),
-  E = {
+  E = e({ default: () => D }),
+  D = {
     badge: { aria: `Beheerd door {{store}}. Updates worden niet beheerd door Epic Games.` },
     filters: { source: `Bron` },
     launch: {
@@ -535,8 +542,8 @@ var t = e({ default: () => m }),
       tooltip: `{{store}} heeft deze game geïnstalleerd en beheert het. Open {{store}} om het te installeren, updaten of repareren.`,
     },
   },
-  D = e({ default: () => ee }),
-  ee = {
+  ee = e({ default: () => O }),
+  O = {
     addToProject: {
       cancel: `Annuleren`,
       createProject: { create: `Project maken`, creating: `Maken…`, title: `Project maken` },
@@ -612,8 +619,8 @@ var t = e({ default: () => m }),
     },
     reveal: { onDisk: `Weergeven op schijf` },
   },
-  O = e({ default: () => k }),
-  k = {
+  k = e({ default: () => A }),
+  A = {
     cancel: `Annuleren`,
     consent: `The information you include is sent to Epic`,
     description: {
@@ -657,8 +664,8 @@ var t = e({ default: () => m }),
     },
     uploadLogs: { label: `Logs uploaden` },
   },
-  A = e({ default: () => j }),
-  j = {
+  j = e({ default: () => M }),
+  M = {
     removeV1: {
       blocked: {
         downloadInProgress: `Een download of reparatie in de oude Epic Games Launcher wordt nog beëindigd. Wacht even en selecteer daarna opnieuw {{label}}.`,
@@ -765,8 +772,8 @@ var t = e({ default: () => m }),
       title: `De Epic Games Launcher is geëvolueerd`,
     },
   },
-  M = e({ default: () => N }),
-  N = {
+  N = e({ default: () => P }),
+  P = {
     actions: {
       addToCollection: `Toevoegen aan collectie`,
       addToFavorites: `Toevoegen aan favorieten`,
@@ -1256,8 +1263,8 @@ var t = e({ default: () => m }),
       title: `{{title}} verwijderen?`,
     },
   },
-  P = e({ default: () => F }),
-  F = {
+  F = e({ default: () => I }),
+  I = {
     bottomBar: {
       found_one: `{{count}} game gevonden`,
       found_other: `{{count}} games gevonden`,
@@ -1294,8 +1301,8 @@ var t = e({ default: () => m }),
       imported_zero: `Geen items geïmporteerd`,
     },
   },
-  I = e({ default: () => L }),
-  L = {
+  L = e({ default: () => R }),
+  R = {
     error: {
       cancelled: `Installatie geannuleerd`,
       close: `Sluiten`,
@@ -1370,8 +1377,8 @@ var t = e({ default: () => m }),
       title: `{{appName}} verwijderen?`,
     },
   },
-  R = e({ default: () => z }),
-  z = {
+  z = e({ default: () => B }),
+  B = {
     card: { untitledSubscription: `Abonnement` },
     collectionDetail: {
       backAria: `Terug naar collecties`,
@@ -1670,7 +1677,6 @@ var t = e({ default: () => m }),
     segments: {
       allContent: `Alle content`,
       apps: `Apps en editors`,
-      backends: `FN-backends`,
       favorites: `Favorieten`,
       games: `Games`,
     },
@@ -1706,7 +1712,6 @@ var t = e({ default: () => m }),
       apps: `Apps en editors`,
       appsAndEditors: `Apps en editors`,
       aria: `Bibliotheektabbladen`,
-      backends: `FN-backends`,
       collections: `Collecties`,
       favorites: `Favorieten`,
       filteredCount: `{{filtered}} van {{total}} voldoen aan je filters`,
@@ -1730,20 +1735,14 @@ var t = e({ default: () => m }),
       viewModeMenuAria: `Weergavemodus kiezen`,
     },
     unified: {
-      category: {
-        all: `Alles`,
-        apps: `Apps en editors`,
-        backends: `FN-backends`,
-        favorites: `Favorieten`,
-        games: `Games`,
-      },
+      category: { all: `Alles`, apps: `Apps en editors`, favorites: `Favorieten`, games: `Games` },
       categoryGroupAria: `Filteren op categorie`,
       clearAll: `Alles wissen`,
       installedChip: `Alleen geïnstalleerd`,
     },
   },
-  B = e({ default: () => V }),
-  V = {
+  V = e({ default: () => H }),
+  H = {
     infoPlist: {
       NSBluetoothAlwaysUsageDescription: `De Epic Games Launcher heeft toegang tot Bluetooth nodig om betaaldiensten te ondersteunen.`,
       NSInputMonitoringUsageDescription: `De Epic Games Launcher controleert je toetsenbordinvoer alleen als je push-to-talk inschakelt. Dit gebeurt nooit op de achtergrond.`,
@@ -1751,8 +1750,8 @@ var t = e({ default: () => m }),
       NSSpeechRecognitionUsageDescription: `De Epic Games Launcher gebruikt spraakherkenning alleen wanneer je begint met dicteren via de spraak-naar-tekstfunctie, om wat je zegt om te zetten in chattekst. Spraakherkenning wordt nooit op de achtergrond gebruikt.`,
     },
   },
-  H = e({ default: () => U }),
-  U = {
+  U = e({ default: () => W }),
+  W = {
     actions: {
       getClient: `{{client}} halen`,
       linkAccount: `Koppel je accounts`,
@@ -1810,8 +1809,8 @@ var t = e({ default: () => m }),
       runsThrough: `Loopt via {{client}}.`,
     },
   },
-  W = e({ default: () => G }),
-  G = {
+  G = e({ default: () => K }),
+  K = {
     about: {
       attributions: {
         description: `Open-sourcesoftware inbegrepen in de launcher`,
@@ -2274,8 +2273,8 @@ var t = e({ default: () => m }),
     },
     title: `Instellingen`,
   },
-  K = e({ default: () => q }),
-  q = {
+  q = e({ default: () => J }),
+  J = {
     gameInvites: {
       accept: `Accepteren`,
       decline: `Afwijzen`,
@@ -2296,8 +2295,8 @@ var t = e({ default: () => m }),
       loading: `Sociaal venster laden`,
     },
   },
-  J = e({ default: () => Y }),
-  Y = {
+  Y = e({ default: () => X }),
+  X = {
     app: { menu: { go: `Ga`, settings: `Instellingen` } },
     product: { name: `Epic Games Launcher` },
     social: {
@@ -2378,8 +2377,8 @@ Controleer of er geen andere exemplaren van de launcher nog worden afgesloten en
 Als Windows de runtime aan het installeren of bijwerken is, wacht dan even en selecteer 'Opnieuw proberen'. Installeer de runtime anders via https://developer.microsoft.com/microsoft-edge/webview2/ en selecteer 'Opnieuw proberen'.`,
     },
   },
-  X = e({ default: () => Z }),
-  Z = {
+  Z = e({ default: () => Q }),
+  Q = {
     article: {
       desc: {
         fullReleaseNotes: `Een greep uit wat nieuw is in {{release}}. Bekijk de releasenotes voor de volledige lijst.`,
@@ -2571,8 +2570,8 @@ Als Windows de runtime aan het installeren of bijwerken is, wacht dan even en se
       tag: { news: `Nieuws`, release: `Release` },
     },
   },
-  Q = e({ default: () => $ }),
-  $ = {
+  $ = e({ default: () => te }),
+  te = {
     autoUpdate: {
       description: `Updates voor deze versie automatisch downloaden zodra ze beschikbaar zijn`,
       saveFailed: `De instelling voor automatische updates kon niet worden opgeslagen. Probeer het opnieuw.`,
@@ -3141,8 +3140,8 @@ Als Windows de runtime aan het installeren of bijwerken is, wacht dan even en se
     },
     type: { engine: `Engine`, service: `Service`, tool: `Creator-tool`, uefn: `UEFN` },
   },
-  te = e({ default: () => ne }),
-  ne = {
+  ne = e({ default: () => re }),
+  re = {
     category: { fix: `Bugfix`, update: `Bijwerken` },
     close: `Sluiten`,
     doNotShowAgain: `Niet meer weergeven`,
@@ -3155,26 +3154,26 @@ Als Windows de runtime aan het installeren of bijwerken is, wacht dan even en se
   };
 export {
   t as S,
-  C as _,
-  K as a,
-  _ as b,
-  B as c,
-  P as d,
-  M as f,
-  T as g,
-  D as h,
-  J as i,
-  R as l,
-  O as m,
-  Q as n,
-  W as o,
-  A as p,
-  X as r,
-  H as s,
-  te as t,
-  I as u,
-  x as v,
-  h as x,
-  y,
+  w as _,
+  q as a,
+  v as b,
+  V as c,
+  F as d,
+  N as f,
+  E as g,
+  ee as h,
+  Y as i,
+  z as l,
+  k as m,
+  $ as n,
+  G as o,
+  j as p,
+  Z as r,
+  U as s,
+  ne as t,
+  L as u,
+  S as v,
+  g as x,
+  b as y,
 };
 //# sourceMappingURL=locale-nl.js.map

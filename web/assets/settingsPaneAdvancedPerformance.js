@@ -2,11 +2,11 @@ import { r as e } from "./rolldown-runtime.js";
 import { Y as t } from "./useLaunchArgsPreview.js";
 import { F as n, N as r, c as i, h as a } from "./eds.js";
 import { S as o, c as s, n as c, x as l } from "./global.js";
-import { Pt as u } from "./notificationStore.js";
+import { Ft as u } from "./notificationStore.js";
 import { n as d } from "./ipc.js";
 import { B as f, r as p } from "./EdsViewModeSelect.js";
 import { i as m, n as h, r as g } from "./SettingsModal.js";
-import { Br as _, Vr as v, zr as y } from "./main.js";
+import { Br as _, Hr as v, Vr as y } from "./main.js";
 var b = e(o(), 1),
   x = { warning: `I65TJJXz` },
   S = l(),
@@ -25,8 +25,8 @@ function D({ profile: e }) {
       () => C.map((e) => ({ label: t(`performanceProfile.preset.${e}.label`), value: e })),
       [t],
     ),
-    v = (0, b.useMemo)(
-      () => _.map((e) => ({ label: t(`performanceProfile.destroyMode.${e}`), value: e })),
+    _ = (0, b.useMemo)(
+      () => y.map((e) => ({ label: t(`performanceProfile.destroyMode.${e}`), value: e })),
       [t],
     );
   return (0, S.jsxs)(S.Fragment, {
@@ -79,7 +79,7 @@ function D({ profile: e }) {
                   trigger: (0, S.jsx)(m, {
                     label: t(`performanceProfile.destroyMode.${a.destroyBackgroundedTabs}`),
                   }),
-                  items: v,
+                  items: _,
                   onSelect: (t) => void e.setFlag(`destroyBackgroundedTabs`, t),
                   matchTriggerWidth: !0,
                   disabled: !i,
@@ -133,7 +133,7 @@ function k({ locked: e, children: t }) {
 }
 function A() {
   let { data: e } = t(),
-    n = y(e ?? null);
+    n = _(e ?? null);
   return n ? (0, S.jsx)(D, { profile: n }) : null;
 }
 export { A as default };

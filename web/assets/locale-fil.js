@@ -1,21 +1,25 @@
 import { n as e } from "./rolldown-runtime.js";
-var t = e({ default: () => m }),
+var t = e({ default: () => h }),
   n = { epicGames: `EPIC GAMES`, launcher: `Epic Games Launcher` },
-  r = {
+  r = JSON.parse(
+    `{"accountBanned":"Clips isn't available for this account","accountBannedBody":"This Epic account can't save or watch clips right now. If you think this is a mistake, contact Player Support.","accountBannedSupport":"Kontakin ang Suporta para sa Player","addSticker":"Magdagdag ng sticker","banner":{"connectedAccount":"Connected account","crossPlatform":"Your clips go wherever you play: clips you record on your phone or console show up here too.","hint":"Create a clip to dismiss this message","nintendo":"Nintendo","noLinks":"Clipping is now available in Fortnite. Clip on PC with this Epic account, or link your PlayStation, Xbox or Nintendo account to it to clip on console too.","pc":"PC","playStation":"PlayStation","title":"Clipping available","xbox":"Xbox"},"bringToFront":"Dalhin sa harap","clearFilters":"I-clear ang filters","composeCancel":"Cancel highlight reel","delete":"I-delete ang clip","deleteAccept":"I-delete","deleteBody":"Sigurado ka bang gusto mong i-delete ang clip na ito? Hindi na mababawi ang pag-delete dito.","deleteCancel":"Kanselahin","deleteFailed":"Hindi ma-delete ang clip. Subukan ulit.","deleteManyBody":"Are you sure you want to delete these clips? Deleting them can't be undone.","deleteManyFailed":"Couldn't delete the clips. Try again.","deleteManyTitle":"{count, plural, one {Delete # clip?} other {Delete # clips?}}","deleteManyWithReelsBody":"Are you sure you want to delete these clips? Highlight reels that use them are deleted with them. Deleting can't be undone.","deleteManyWithReelsTitle":"{count, plural, one {Delete # clip and highlight reels?} other {Delete # clips and highlight reels?}}","deleteSelected":"I-delete","deleteTitle":"I-delete ang clip?","deleteWithReelsBody":"Sigurado ka bang gusto mong i-delete ang clip na ito? Made-delete rin kasabay nito ang highlight reels na gumagamit dito. Hindi na mababawi ang pag-delete.","deleteWithReelsCount":"{count, plural, one {This also deletes # highlight reel.} other {This also deletes # highlight reels.}}","deleteWithReelsTitle":"I-delete ang clip at highlight reels?","displayMode":"Baguhin ang display mode ng clip","edit":"I-edit","edited":"Na-edit","editorCancel":"Kanselahin","editorDiscard":"I-discard","editorDiscardBody":"Mawawala ang mga in-edit mo sa clip na ito.","editorDiscardTitle":"I-discard ang mga pagbabago?","editorKeep":"Ipagpatuloy ang pag-edit","editorSave":"I-save","editorSaveFailed":"Hindi ma-save ang in-edit mo. Subukan ulit.","empty":"Walang clip","emptyCombined":"I-filter ang walang laman","emptyCombinedDescription":"Walang clip sa filter na ito.","emptyDescription":"Gumawa ng clips sa laro at lalabas ang mga iyon dito.","emptyFavorites":"Walang paborito","emptyFavoritesDescription":"Pindutin ang puso sa isang clip para idagdag ito sa mga paborito mo.","emptyFortnite":"Walang clip ng Fortnite","emptyFortniteDescription":"Gumawa ng clips sa Fortnite para idagdag ang mga iyon sa filter na ito.","emptyReels":"Walang highlight reel","emptyReelsDescription":"Piliin ang Gumawa ng highlight reel para gumawa ng ganito mula sa iyong clips.","emptyRocketLeague":"Walang clip ng Rocket League","emptyRocketLeagueDescription":"Gumawa ng clips sa Rocket League para idagdag ang mga iyon sa filter na ito.","emptyUnseen":"Updated","emptyUnseenDescription":"Napanood mo na ang lahat ng clip sa iyong library. Gumawa pa ng clips sa laro!","eventElimination":"Elimination","eventGoal":"Goal","eventVictoryRoyale":"Victory Royale","expiresIn":"{count, plural, one {Expires in # day} other {Expires in # days}}","expiry":{"body":"{count, plural, one {Attention! Your unwatched clips will expire after # day. Watch your clips to ensure they're saved!} other {Attention! Your unwatched clips will expire after # days. Watch your clips to ensure they're saved!}}","ok":"OK","title":"Mag-e-expire na clips"},"export":"I-export","exportCancel":"Cancel export","exportFailed":"Hindi ma-export ang clip na ito.","exported":"Na-export na","favoriteAria":"Idagdag ang clip ng {{game}} sa mga paborito","favoriteFailed":"Hindi ma-update ang mga paborito. Subukan ulit","filterClear":"I-clear","filterClose":"Isara ang filters","filterFavorites":"Mga Paborito","filterGame":"Laro","filterPanel":"Mga filter ng clip","filterReels":"Highlight reels","filterShow":"Ipakita","filterUnseen":"Hindi Nakikita","filters":"Filters","forbidden":"Hindi nakakakita ng clips ang account na ito","gameFortnite":"Fortnite","gameRocketLeague":"Rocket League","island":{"label":"I-play ang isla sa clip dito:"},"listFailed":"Hindi ma-load ang clips mo","loadMoreFailed":"Hindi makapag-load ng higit pang clip","loadingMore":"Naglo-load ng higit pang clip","more":"Marami pang aksiyon sa clip","mute":"I-mute","newCount":"{count, plural, one {# new clip} other {# new clips}}","newCountMany":"Higit sa 9 na bagong clip","newTag":"Bago","next":"Susunod na clip","pause":"I-pause","play":"Maglaro","playFailed":"Hindi mape-play ang clip na ito.","previous":"Nakaraang clip","processingBanner":{"description":"Posibleng abutin nang ilang minuto bago matanggap ang clips","title":"{count, plural, one {# clip processing…} other {# clips processing…}}"},"progressCompose":"Creating highlight reel","progressExport":"Exporting clip","progressMore":"+{{more}}","recordHint":"On PC, hold Esc in game to save a clip. You can change the key in the game's settings, under Controls.","reel":"Highlight reel","reelBuild":"Create highlight reel","reelCreate":"Create highlight reel","reelCreateAction":"Gawin","reelCreateFailed":"Couldn't create the highlight reel.","reelFailed":"Couldn't create this highlight reel.","reelHint":"Pick {{min}} to {{max}} clips","reelMoveDown":"Ilipat pababa","reelMoveUp":"Lumipat sa itaas","reelOrder":"Highlight reel order","reelPickedClip":"{{clip}}, number {{position}} in the reel","reelPreviewClip":"Play clip {{index}} of {{count}}","reelPreviewEmpty":"Pick clips to preview your highlight reel","reelRemove":"Alisin","reelSummary":"{{picked}} of {{max}} clips · {{duration}}","refresh":"I-refresh","refreshFailed":"Hindi ma-refresh ang clips mo","removeSticker":"Alisin ang sticker","replay":"I-replay","retry":"Subukan ulit","seek":"Maghanap","select":"Select","selectCancel":"Kanselahin","selectedCount":"{count, plural, one {# selected} other {# selected}}","showInFolder":"Ipakita sa folder","staff":{"heading":"Clips","linkLabel":"Postparty link","linkState":{"linked":"Naka-link","notLinked":"Not linked","unknown":"Hindi Matukoy"},"linkStatus":"{{state}} · {{accountId}}","mockActionsDescription":"Favorite, mark as viewed, delete, save edit and create highlight reel fail for every clip, mock clips included.","mockActionsLabel":"Mga nabigong aksiyon sa mock clip","mockBanDescription":"Shows the ban notice in place of the library, as if the account link answered banned. Nothing is signed out.","mockBanLabel":"Mock account ban","mockClipsDescription":"Adds mock tiles made from your newest loaded clip that can play: a basic one, one per upload status, one whose media won't load, unseen, seen and favorite, edited, each event, three near expiry and three highlight reels (not composed, composed, compose fails). You can favorite and delete the mock tiles; that changes only the mocks. They can't be put in a highlight reel. With no such clip loaded, it adds nothing.","mockClipsLabel":"Mock clips","mockConsolesDescription":"The clipping available banner lists an Xbox, a PlayStation and a Nintendo account. The banner shows only with no clips.","mockConsolesLabel":"Mock linked consoles","mockExpiryReminderDescription":"Simula sa susunod mong pagbisita sa Clips, ipapakita ang isang beses na paalala para sa mag-e-expire na clips reminder 3 segundo pagkabukas ng Clips, sa bawat pagkakataon, na tila hindi pa ito kailanman naipakita. Hindi ito kailanman sine-save tulad ng ipinapakita.","mockExpiryReminderLabel":"Paalala para sa mag-e-expire na mock clips","mockLatencyDescription":"Naghihintay nang ganito katagal bago ang bawat Gallery request. Magkakabisa sa susunod na request; i-refresh para makita ito sa listahan.","mockLatencyLabel":"Mabagal na network ng mock","mockListFailureDescription":"Nagka-error sa unang page ng listahan ng clip. I-refresh para makita ito.","mockListFailureLabel":"Nabigo ang mock list","mockListLoadingDescription":"Hawak ang listahan ng clip sa loading skeleton nito habang naka-on ito.","mockListLoadingLabel":"Listahan ng naglo-load ng mock","mockNextPageDescription":"Hindi gumagana ang bawat page pagkatapos ng una, kaya kapag nag-scroll pababa, ipapakita ang subukan ulit. Kailangan ng higit sa isang page ng clips.","mockNextPageLabel":"Nabigo ang susunod na page ng mock","mockOfflineDescription":"Nabibigo ang bawat Gallery request na tila ba down ang network. Mananatili ang na-load na clips; i-refresh para makita ang nabigo.","mockOfflineLabel":"Offline ang mock","mockOption":{"custom":"Custom","download":"Pag-download","empty":"Walang Laman","failed":"Nabigo","forbidden":"Ipinagbabawal (403)","off":"I-off","render":"Render","unavailable":"Hindi available","unsupported":"Hindi sinusuportahan","write":"Pag-write"},"mockPlayFailureDescription":"Hindi ma-play ang bawat clip sa viewer.","mockPlayFailureLabel":"Nabigo ang mock playback","mockSeconds":"{{count}} s","mockStickersDescription":"Bumabalik na walang laman o hindi naglo-load ang listahan ng sticker ng editor. Ipinapakita rin ng custom ang unang tatlong sticker nito bilang sariling sticker ng clip, sa ilalim ng Para sa clip na ito.","mockStickersLabel":"Mock stickers","mockTile":{"basic":"Basic clip","broken":"Ayaw mag-load ng media","caption":"Mock: {{what}}","edited":"Na-edit","elimination":"Elimination","expiryToday":"Mag-e-expire ngayon","expiryUrgent":"Mag-e-expire bukas","expiryWarning":"Mag-e-expire sa 4 na araw","favorite":"Nakita at paborito","goal":"Goal","reelFails":"Highlight reel, compose fails","reelNew":"Highlight reel, not composed","reelReady":"Highlight reel, composed","statusBlocked":"Naka-block","statusPendingModeration":"Nakabinbing moderation","statusProcessing":"Ipinoproseso","statusQueued":"Nakapila","statusUnknown":"Hindi alam na status","unseen":"Hindi Nakikita","victory":"Victory Royale"},"mockVideoDescription":"Saving a clip to this computer and composing a highlight reel fail for this reason.","mockVideoLabel":"Nabigo ang mock export","unlinkBody":"Your clips are kept. The launcher won't link this account again until you sign in again or restart it.","unlinkButton":"I-unlink","unlinkCancel":"Kanselahin","unlinkConfirm":"I-unlink","unlinkDescription":"Unlinks this account from Postparty. Clips are kept.","unlinkFailed":"The account couldn't be unlinked. Try again.","unlinkLabel":"Postparty connection","unlinkRateLimited":"Postparty allows one unlink a minute. Try again in a minute.","unlinkTitle":"Unlink Postparty?"},"stickerLimit":"{count, plural, one {You can add up to # sticker} other {Puwede kang magdagdag ng hanggang sa # (na) sticker}}","stickersAll":"Stickers","stickersCustom":"Para sa clip na ito","stickersEmpty":"Walang available na sticker","stickersFailed":"Nagkaproblema. Hindi ma-load ang stickers.","title":"Clips","trimEndLabel":"I-trim ang wakas","trimRange":"{{start}} – {{end}} · {{length}}s","trimStartLabel":"I-trim ang simula","unavailable":"Hindi ma-load ang clips.","unavailableRefused":"Hindi available ang clips para sa account na ito.","unfavoriteAria":"Alisin ang clip ng {{game}} sa mga paborito","unmute":"I-unmute","uploadStatus":{"blocked":"Naka-block","pendingModeration":"Nakabinbing moderation","processing":"Ipinoproseso","queued":"Nakapila","unknown":"Hindi alam na status"}}`,
+  ),
+  i = {
     copyDetails: `Kopyahin ang mga Detalye ng Error`,
     reload: `I-reload`,
     reloadPrompt: `Nagkaroon ng hindi inaasahang error. Subukang mag-reload.`,
     title: `Nagkaproblema`,
     unexpected: `Nagkaroon ng hindi inaasahang error`,
   },
-  i = { createFailed: `Hindi mabuksan ang Fab. Subukan ulit sa ilang saglit.` },
-  a = {
+  a = { createFailed: `Hindi mabuksan ang Fab. Subukan ulit sa ilang saglit.` },
+  o = {
     restoredNotice: `Ang mga laro at app na itinabi mo noong nag-uninstall ka ng launcher ay bumalik na sa iyong library.`,
   },
-  o = `Naglo-load...`,
-  s = {
+  s = `Naglo-load...`,
+  c = {
     autoAddedNotice: `Naidagdag ang {{label}} sa iyong top bar`,
     autoAddedNoticeAction: `I-customize`,
+    clips: `Clips`,
     communities: `Mga Komunidad`,
     develop: `Develop`,
     developerNews: `Balita para sa developer`,
@@ -35,7 +39,7 @@ var t = e({ default: () => m }),
     trimmedRemovedNotice: `Ang ilang top bar entry ay lumagpas sa limit at naalis nang i-save mo ang top bar.`,
     unrealEngine: `Unreal Engine`,
   },
-  c = {
+  l = {
     itemAria: `{{title}}`,
     launchAria: `I-launch ang {{title}}`,
     notInstalled: `Hindi na-install`,
@@ -45,7 +49,7 @@ var t = e({ default: () => m }),
     running: `Nagra-run`,
     title: `Mabilisang pag-launch`,
   },
-  l = {
+  u = {
     emptyBody: `Lalabas dito ang mga laro at app na ilo-launch mo.`,
     emptyTitle: `Walang ni-launch kamakailan`,
     itemAria: `{{title}}`,
@@ -60,13 +64,14 @@ var t = e({ default: () => m }),
     title: `Kamakailan`,
     triggerAria: `Mga nilaro kamakailan`,
   },
-  u = {
+  d = {
     account: `Account ko`,
     accountBalance: `Account balance`,
     changeAccount: `Magpalit ng account`,
     coupons: `Mga Coupon`,
     epicRewards: `Mga reward ng Epic`,
     exit: `Lumabas`,
+    fabRefundPolicy: `Patakaran sa refund ng Fab`,
     gifts: `Mga Regalo`,
     menuAria: `Shell menu`,
     privacyPolicy: `Patakaran sa pagkapribado`,
@@ -83,8 +88,8 @@ var t = e({ default: () => m }),
     termsPolicies: `Mga tuntunin at patakaran`,
     triggerAria: `Buksan ang shell menu`,
   },
-  d = { createFailed: `Hindi mabuksan ang Store. Subukan ulit maya-maya.` },
-  f = {
+  f = { createFailed: `Hindi mabuksan ang Store. Subukan ulit maya-maya.` },
+  p = {
     applyingHint: `Posibleng tumagal ito nang saglit`,
     applyingTitle: `Ini-install ang update`,
     applyingVersionLine: `Version {{version}}`,
@@ -120,25 +125,26 @@ var t = e({ default: () => m }),
     retryDownloadTooltip: `Nabigo ang pag-download ng update. Subukan ulit.`,
     versionLine: `Version mo: {{current}} -- Pinakabago: {{latest}}`,
   },
-  p = {
+  m = {
     close: `Isara ang window`,
     maximize: `I-maximize ang window`,
     minimize: `I-minimize ang window`,
     restore: `I-restore ang window`,
   },
-  m = {
+  h = {
     brand: n,
-    errorBoundary: r,
-    fabWebview: i,
-    keptContent: a,
-    loading: o,
-    navigation: s,
-    quickLaunch: c,
-    recent: l,
-    shellMenu: u,
-    storeWebview: d,
-    update: f,
-    window: p,
+    clips: r,
+    errorBoundary: i,
+    fabWebview: a,
+    keptContent: o,
+    loading: s,
+    navigation: c,
+    quickLaunch: l,
+    recent: u,
+    shellMenu: d,
+    storeWebview: f,
+    update: p,
+    window: m,
     windowMenu: {
       close: `Isara`,
       maximize: `I-maximize`,
@@ -146,8 +152,8 @@ var t = e({ default: () => m }),
       restore: `I-restore`,
     },
   },
-  h = e({ default: () => g }),
-  g = {
+  g = e({ default: () => _ }),
+  _ = {
     account: {
       fallback: `Account`,
       settings: `Mga Setting`,
@@ -191,8 +197,8 @@ var t = e({ default: () => m }),
       waitingTitle: `Magpatuloy sa iyong browser`,
     },
   },
-  _ = e({ default: () => v }),
-  v = {
+  v = e({ default: () => y }),
+  y = {
     actions: {
       back: `Bumalik`,
       cancel: `Kanselahin`,
@@ -249,8 +255,8 @@ var t = e({ default: () => m }),
       storeStart: `Store content`,
     },
   },
-  y = e({ default: () => b }),
-  b = {
+  b = e({ default: () => x }),
+  x = {
     actions: {
       cancel: `Kanselahin`,
       clearHistoryForever: `I-delete ang history`,
@@ -406,8 +412,8 @@ var t = e({ default: () => m }),
       resume: `Ipagpatuloy`,
     },
   },
-  x = e({ default: () => S }),
-  S = {
+  S = e({ default: () => C }),
+  C = {
     byCode: {
       ADDON_NOT_READY: `Hindi pa naka-install o updated ang bahagi ng larong ito. Ipagpatuloy o i-update ang laro, o i-off ang add-on sa ilalim ng {{label}}, saka subukan ulit.`,
       ALREADY_INSTALLING: `Nag-i-install o naka-install na ito.`,
@@ -415,14 +421,14 @@ var t = e({ default: () => m }),
       AUTH_ERROR: `Hindi maka-sign in. Mag-sign in ulit.`,
       CACHE_CORRUPTED: `Na-corrupt at ni-reset ang lokal na data.`,
       COMPONENT_LIST_UNAVAILABLE: `Hindi mabasa ang mga opsiyon sa pag-install ng larong ito. I-check ang connection mo at subukan ulit.`,
-      DATA_DRIVE_FULL: `The drive with the launcher's data is full. Free up space there, then try again.`,
+      DATA_DRIVE_FULL: `Puno na ang drive na may data ng launcher. Magbakante ng espasyo doon, saka subukan ulit.`,
       DOWNLOAD_ERROR: `Hindi makumpleto ang pag-download.`,
       DOWNLOAD_NOT_PERMITTED: `Hindi maida-download ang title na ito gamit ang account na ito sa ngayon.`,
       ENGINE_EDITOR_RUNNING: `Ginagamit ng Unreal Editor ang mga file na ito. Isara ito at subukan ulit.`,
       EOS_ERROR: `Hindi tumutugon ang isang feature ng Epic Online Services. Maaaring hindi available ang ilang social at in-game feature.`,
       EULA_DECLINED: `Kailangan mong tanggapin ang kasunduan sa lisensiya para magpatuloy.`,
-      EULA_UNVERIFIED: `This game's license agreement couldn't be checked. Connect to the internet, then try again.`,
-      FAB_ANOTHER_BUILD_OFFLINE: `You're currently offline. Your downloaded copy of this item isn't compatible with this engine version. Please reconnect to the Internet to continue.`,
+      EULA_UNVERIFIED: `Hindi ma-check ang kasunduan sa lisensiya ng larong ito. Kumonekta sa internet, pagkatapos ay subukan ulit.`,
+      FAB_ANOTHER_BUILD_OFFLINE: `Kasalukuyan kang offline. Hindi compatible sa version ng engine na ito ang na-download mong kopya ng item na ito. Kumonekta ulit sa internet para magpatuloy.`,
       FAB_ERROR: `Hindi ito makumpleto ni Fab. Subukan ulit maya-maya.`,
       FEEDBACK_CONTENT_REJECTED: `Paumanhin, hindi namin masusumite ang feedback na ito dahil naglalaman ito ng hindi angkop na pananalita, mga larawan, o personal na impormasyon. Pakibago ang iyong feedback o alisin ang screenshot.`,
       FEEDBACK_REJECTED: `Tinanggihan ng feedback service ang report na ito. Hindi ito problema sa pag-sign in, kaya hindi makakatulong ang pag-sign in ulit. Subukan sa ibang network kung patuloy itong nangyayari.`,
@@ -454,6 +460,7 @@ var t = e({ default: () => m }),
       LOOPBACK_BIND_NOT_PERMITTED: `Kailangan ng pag-sign in ng local port, at bina-block ito ng security software sa computer na ito. Tingnan ang firewall settings mo at subukan ulit.`,
       LOOPBACK_PORT_UNAVAILABLE: `Walang libreng local port ang computer na ito para matapos ang pag-sign in. Subukan muli maya-maya, o i-restart ang iyong computer kung patuloy itong nangyayari.`,
       NETWORK_ERROR: `Network error. I-check ang connection mo at subukan ulit.`,
+      NOT_ENTITLED: `This isn't in your account yet. Try again to accept its license and add it.`,
       NOT_FOUND: `Hindi mahanap ang ni-request na item.`,
       PARENT_DIRECTORY_MISMATCH: `Mai-install lang ang add-on na ito sa folder ng laro nito. Sa halip, i-install ito mula sa laro.`,
       PARENT_INSTALL_STARTING: `Nagsisimula pa lang i-install ang laro kung saan ito tumatakbo. Subukan ulit maya-maya.`,
@@ -495,8 +502,8 @@ var t = e({ default: () => m }),
     },
     unknown: `Nagkaproblema. Pakisubukan ulit.`,
   },
-  C = e({ default: () => w }),
-  w = {
+  w = e({ default: () => T }),
+  T = {
     accept: `Tanggapin`,
     accepting: `Tinatanggap…`,
     dismiss: `I-dismiss`,
@@ -505,8 +512,8 @@ var t = e({ default: () => m }),
     readAndAgree: `Nabasa ko at sinasang-ayunan ko ang Kasunduan sa Lisensiya ng End User`,
     title: `Kasunduan sa Lisensiya ng End User`,
   },
-  T = e({ default: () => E }),
-  E = {
+  E = e({ default: () => D }),
+  D = {
     badge: { aria: `Mina-manage ng {{store}}. Hindi mina-manage ng Epic Games ang updates.` },
     filters: { source: `Source` },
     launch: {
@@ -535,8 +542,8 @@ var t = e({ default: () => m }),
       tooltip: `Ang {{store}} ang nag-install sa larong ito at nagma-manage nito. Buksan ang {{store}} para i-install, i-update, o i-repair ito.`,
     },
   },
-  D = e({ default: () => ee }),
-  ee = {
+  ee = e({ default: () => O }),
+  O = {
     addToProject: {
       cancel: `Kanselahin`,
       createProject: {
@@ -616,8 +623,8 @@ var t = e({ default: () => m }),
     },
     reveal: { onDisk: `Ipakita sa disk` },
   },
-  O = e({ default: () => k }),
-  k = {
+  k = e({ default: () => A }),
+  A = {
     cancel: `Kanselahin`,
     consent: `The information you include is sent to Epic`,
     description: {
@@ -661,8 +668,8 @@ var t = e({ default: () => m }),
     },
     uploadLogs: { label: `I-upload ang mga log` },
   },
-  A = e({ default: () => j }),
-  j = {
+  j = e({ default: () => M }),
+  M = {
     removeV1: {
       blocked: {
         downloadInProgress: `Humihinto pa rin ang pag-download o pag-ayos sa lumang Epic Games Launcher. Maghintay sandali, pagkatapos ay piliin ulit ang {{label}}.`,
@@ -772,8 +779,8 @@ var t = e({ default: () => m }),
       title: `Nag-evolve na ang Epic Games Launcher`,
     },
   },
-  M = e({ default: () => N }),
-  N = {
+  N = e({ default: () => P }),
+  P = {
     actions: {
       addToCollection: `Idagdag sa collection`,
       addToFavorites: `Idagdag sa mga paborito`,
@@ -1263,8 +1270,8 @@ var t = e({ default: () => m }),
       title: `I-uninstall ang {{title}}?`,
     },
   },
-  P = e({ default: () => F }),
-  F = {
+  F = e({ default: () => I }),
+  I = {
     bottomBar: {
       found_one: `{{count}} laro ang nahanap`,
       found_other: `{{count}} (na) laro ang nahanap`,
@@ -1301,8 +1308,8 @@ var t = e({ default: () => m }),
       imported_zero: `Walang na-import na item`,
     },
   },
-  I = e({ default: () => L }),
-  L = {
+  L = e({ default: () => R }),
+  R = {
     error: {
       cancelled: `Kinansela ang pag-install`,
       close: `Isara`,
@@ -1377,8 +1384,8 @@ var t = e({ default: () => m }),
       title: `I-uninstall ang {{appName}}?`,
     },
   },
-  R = e({ default: () => z }),
-  z = {
+  z = e({ default: () => B }),
+  B = {
     card: { untitledSubscription: `Subscription` },
     collectionDetail: {
       backAria: `Bumalik sa collections`,
@@ -1677,7 +1684,6 @@ var t = e({ default: () => m }),
     segments: {
       allContent: `Lahat ng content`,
       apps: `Mga app at editor`,
-      backends: `Mga FN Backend`,
       favorites: `Mga Paborito`,
       games: `Mga Laro`,
     },
@@ -1713,7 +1719,6 @@ var t = e({ default: () => m }),
       apps: `Mga App at Editor`,
       appsAndEditors: `Mga app at editor`,
       aria: `Mga tab ng library`,
-      backends: `Mga FN Backend`,
       collections: `Collections`,
       favorites: `Mga Paborito`,
       filteredCount: `{{filtered}} sa {{total}} ang tumutugma sa mga filter mo`,
@@ -1740,7 +1745,6 @@ var t = e({ default: () => m }),
       category: {
         all: `Lahat`,
         apps: `Mga app at editor`,
-        backends: `Mga FN Backend`,
         favorites: `Mga Paborito`,
         games: `Mga Laro`,
       },
@@ -1749,8 +1753,8 @@ var t = e({ default: () => m }),
       installedChip: `Naka-install lang`,
     },
   },
-  B = e({ default: () => V }),
-  V = {
+  V = e({ default: () => H }),
+  H = {
     infoPlist: {
       NSBluetoothAlwaysUsageDescription: `Kailangan ng Epic Games Launcher ng access sa Bluetooth para suportahan ang mga payment service.`,
       NSInputMonitoringUsageDescription: `Ginagamit lang ng Epic Games Launcher ang keyboard input monitoring kapag binuksan mo ang push-to-talk. Hindi ito kailanman ginagamit sa background.`,
@@ -1758,8 +1762,8 @@ var t = e({ default: () => m }),
       NSSpeechRecognitionUsageDescription: `Gumagamit lang ang Epic Games Launcher ng speech recognition kapag sinimulan mo ang speech-to-text dictation, para gawing chat text ang sinasabi mo. Hindi ito kailanman ginagamit sa background.`,
     },
   },
-  H = e({ default: () => U }),
-  U = {
+  U = e({ default: () => W }),
+  W = {
     actions: {
       getClient: `Kunin ang {{client}}`,
       linkAccount: `I-link ang iyong mga account`,
@@ -1817,8 +1821,8 @@ var t = e({ default: () => m }),
       runsThrough: `Mapapatakbo sa {{client}}.`,
     },
   },
-  W = e({ default: () => G }),
-  G = {
+  G = e({ default: () => K }),
+  K = {
     about: {
       attributions: {
         description: `Open-source software na kasama sa launcher`,
@@ -2287,8 +2291,8 @@ var t = e({ default: () => m }),
     },
     title: `Mga Setting`,
   },
-  K = e({ default: () => q }),
-  q = {
+  q = e({ default: () => J }),
+  J = {
     gameInvites: {
       accept: `Tanggapin`,
       decline: `Tanggihan`,
@@ -2309,8 +2313,8 @@ var t = e({ default: () => m }),
       loading: `Naglo-load ng social panel`,
     },
   },
-  J = e({ default: () => Y }),
-  Y = {
+  Y = e({ default: () => X }),
+  X = {
     app: { menu: { go: `Sige`, settings: `Mga Setting...` } },
     product: { name: `Epic Games Launcher` },
     social: {
@@ -2391,8 +2395,8 @@ Pakisiguro na walang ibang kopya ng launcher na kasalukuyang isinasara, at pagka
 Kung ini-install o ina-update ito ng Windows, maghintay nang saglit at piliin ang Retry. Kung hindi, i-install ito mula sa https://developer.microsoft.com/microsoft-edge/webview2/ at piliin ang Retry.`,
     },
   },
-  X = e({ default: () => Z }),
-  Z = {
+  Z = e({ default: () => Q }),
+  Q = {
     article: {
       desc: {
         fullReleaseNotes: `Ilan lang sa mga bago sa {{release}}. Tingnan ang release notes para sa kumpletong listahan.`,
@@ -2584,8 +2588,8 @@ Kung ini-install o ina-update ito ng Windows, maghintay nang saglit at piliin an
       tag: { news: `Mga Balita`, release: `Release` },
     },
   },
-  Q = e({ default: () => $ }),
-  $ = {
+  $ = e({ default: () => te }),
+  te = {
     autoUpdate: {
       description: `Awtomatikong i-download ang mga update para sa version na ito kapag available na ang mga ito`,
       saveFailed: `Hindi na-save ang setting para sa mga awtomatikong update. Subukan ulit.`,
@@ -3160,8 +3164,8 @@ Kung ini-install o ina-update ito ng Windows, maghintay nang saglit at piliin an
     },
     type: { engine: `Engine`, service: `Mga Serbisyo`, tool: `Tool ng creator`, uefn: `UEFN` },
   },
-  te = e({ default: () => ne }),
-  ne = {
+  ne = e({ default: () => re }),
+  re = {
     category: { fix: `Pag-aayos ng bug`, update: `I-update` },
     close: `Isara`,
     doNotShowAgain: `Huwag nang ipakita ulit`,
@@ -3174,26 +3178,26 @@ Kung ini-install o ina-update ito ng Windows, maghintay nang saglit at piliin an
   };
 export {
   t as S,
-  C as _,
-  K as a,
-  _ as b,
-  B as c,
-  P as d,
-  M as f,
-  T as g,
-  D as h,
-  J as i,
-  R as l,
-  O as m,
-  Q as n,
-  W as o,
-  A as p,
-  X as r,
-  H as s,
-  te as t,
-  I as u,
-  x as v,
-  h as x,
-  y,
+  w as _,
+  q as a,
+  v as b,
+  V as c,
+  F as d,
+  N as f,
+  E as g,
+  ee as h,
+  Y as i,
+  z as l,
+  k as m,
+  $ as n,
+  G as o,
+  j as p,
+  Z as r,
+  U as s,
+  ne as t,
+  L as u,
+  S as v,
+  g as x,
+  b as y,
 };
 //# sourceMappingURL=locale-fil.js.map

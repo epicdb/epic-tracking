@@ -1,21 +1,25 @@
 import { n as e } from "./rolldown-runtime.js";
-var t = e({ default: () => m }),
+var t = e({ default: () => h }),
   n = { epicGames: `EPIC GAMES`, launcher: `Epic Games Launcher` },
-  r = {
+  r = JSON.parse(
+    `{"accountBanned":"Clips isn't available for this account","accountBannedBody":"This Epic account can't save or watch clips right now. If you think this is a mistake, contact Player Support.","accountBannedSupport":"Kontaktovat podporu pro hráče","addSticker":"Přidat nálepku","banner":{"connectedAccount":"Propojený účet","crossPlatform":"Your clips go wherever you play: clips you record on your phone or console show up here too.","hint":"Create a clip to dismiss this message","nintendo":"Nintendo","noLinks":"Clipping is now available in Fortnite. Clip on PC with this Epic account, or link your PlayStation, Xbox or Nintendo account to it to clip on console too.","pc":"PC","playStation":"PlayStation","title":"Clipping available","xbox":"Xbox"},"bringToFront":"Přenést do popředí","clearFilters":"Vymazat filtry","composeCancel":"Cancel highlight reel","delete":"Smazat klip","deleteAccept":"Smazat","deleteBody":"Opravdu chcete tento klip smazat? Smazání nelze vrátit zpět.","deleteCancel":"Zrušit","deleteFailed":"Nepodařilo se smazat klip. Zkuste to znovu.","deleteManyBody":"Are you sure you want to delete these clips? Deleting them can't be undone.","deleteManyFailed":"Couldn't delete the clips. Try again.","deleteManyTitle":"{count, plural, one {Delete # clip?} other {Delete # clips?}}","deleteManyWithReelsBody":"Are you sure you want to delete these clips? Highlight reels that use them are deleted with them. Deleting can't be undone.","deleteManyWithReelsTitle":"{count, plural, one {Delete # clip and highlight reels?} other {Delete # clips and highlight reels?}}","deleteSelected":"Smazat","deleteTitle":"Smazat klip?","deleteWithReelsBody":"Opravdu chcete tento klip smazat? S\xA0ním se smažou i\xA0sestřihy nejlepších momentů, které ho využívají. Smazání nelze vrátit zpět.","deleteWithReelsCount":"{count, plural, one {This also deletes # highlight reel.} other {This also deletes # highlight reels.}}","deleteWithReelsTitle":"Smazat klip a sestřihy nejlepších momentů?","displayMode":"Změnit režim zobrazení klipu","edit":"Upravit","edited":"Upraveno","editorCancel":"Zrušit","editorDiscard":"Zahodit","editorDiscardBody":"O úpravy tohoto klipu přijdete.","editorDiscardTitle":"Zahodit změny?","editorKeep":"Pokračovat v úpravách","editorSave":"Uložit","editorSaveFailed":"Nepodařilo se uložit vaše úpravy. Zkuste to znovu.","empty":"Žádné klipy","emptyCombined":"Ve filtrech nejsou žádné klipy","emptyCombinedDescription":"V tomto filtru nejsou žádné klipy.","emptyDescription":"Vytvořte ve hře klipy a\xA0ty se pak objeví zde.","emptyFavorites":"Zatím žádné oblíbené","emptyFavoritesDescription":"Vyberte srdíčko u klipu a přidejte ho do oblíbených.","emptyFortnite":"Žádné klipy ze hry Fortnite","emptyFortniteDescription":"Vytvářejte klipy ve Fortnite a\xA0zobrazí se v\xA0tomto filtru.","emptyReels":"Žádné sestřihy nejlepších momentů","emptyReelsDescription":"Vyberte možnost Vytvořit sestřih nejlepších momentů a vytvořte jej ze svých klipů.","emptyRocketLeague":"Žádné klipy z Rocket League","emptyRocketLeagueDescription":"Vytvářejte klipy ve hře Rocket League a\xA0zobrazí se v\xA0tomto filtru.","emptyUnseen":"Žádné nezhlédnuté klipy","emptyUnseenDescription":"Zhlédli jste všechny klipy ve své knihovně. Vytvářejte ve hře více klipů!","eventElimination":"Eliminace","eventGoal":"Gól","eventVictoryRoyale":"Victory Royale","expiresIn":"{count, plural, one {Expires in # day} other {Expires in # days}}","expiry":{"body":"{count, plural, one {Attention! Your unwatched clips will expire after # day. Watch your clips to ensure they're saved!} other {Attention! Your unwatched clips will expire after # days. Watch your clips to ensure they're saved!}}","ok":"OK","title":"Exspirující klipy"},"export":"Exportovat","exportCancel":"Cancel export","exportFailed":"Tento klip se nepodařilo exportovat.","exported":"Exportováno","favoriteAria":"Přidat klip {{game}} do oblíbených","favoriteFailed":"Nepodařilo se aktualizovat oblíbené položky. Zkuste to znovu.","filterClear":"Vymazat","filterClose":"Zavřít filtry","filterFavorites":"Oblíbené","filterGame":"Hra","filterPanel":"Filtry klipů","filterReels":"Sestřihy nejlepších momentů","filterShow":"Zobrazit","filterUnseen":"Neviděno","filters":"Filtry","forbidden":"Tento účet nemůže zobrazit klipy","gameFortnite":"Fortnite","gameRocketLeague":"Rocket League","island":{"label":"Zahrajte si ostrov z\xA0tohoto klipu zde:"},"listFailed":"Nepodařilo se načíst vaše klipy","loadMoreFailed":"Nepodařilo se načíst další klipy","loadingMore":"Načítám další klipy","more":"Další akce klipu","mute":"Ztlumit","newCount":"{count, plural, one {# new clip} other {# new clips}}","newCountMany":"Více než 9 nových klipů","newTag":"Nový","next":"Další klip","pause":"Pozastavit","play":"Přehrát","playFailed":"Tento klip nelze přehrát.","previous":"Předchozí klip","processingBanner":{"description":"Doručení klipů může trvat několik minut","title":"{count, plural, one {# clip processing…} other {# clips processing…}}"},"progressCompose":"Creating highlight reel","progressExport":"Exporting clip","progressMore":"+{{more}}","recordHint":"On PC, hold Esc in game to save a clip. You can change the key in the game's settings, under Controls.","reel":"Sestřih nejlepších momentů","reelBuild":"Create highlight reel","reelCreate":"Create highlight reel","reelCreateAction":"Vytvořit","reelCreateFailed":"Couldn't create the highlight reel.","reelFailed":"Couldn't create this highlight reel.","reelHint":"Pick {{min}} to {{max}} clips","reelMoveDown":"Posunout dolů","reelMoveUp":"Posunout nahoru","reelOrder":"Highlight reel order","reelPickedClip":"{{clip}}, number {{position}} in the reel","reelPreviewClip":"Play clip {{index}} of {{count}}","reelPreviewEmpty":"Pick clips to preview your highlight reel","reelRemove":"Odebrat","reelSummary":"{{picked}} of {{max}} clips · {{duration}}","refresh":"Obnovit","refreshFailed":"Nepodařilo se obnovit vaše klipy","removeSticker":"Odebrat nálepku","replay":"Přehrát znovu","retry":"Zkusit znovu","seek":"Posunout přehrávání","select":"Vybrat","selectCancel":"Zrušit","selectedCount":"{count, plural, one {# selected} other {# selected}}","showInFolder":"Zobrazit ve složce","staff":{"heading":"Klipy","linkLabel":"Postparty link","linkState":{"linked":"Propojeno","notLinked":"Not linked","unknown":"Neznámé"},"linkStatus":"{{state}} · {{accountId}}","mockActionsDescription":"Favorite, mark as viewed, delete, save edit and create highlight reel fail for every clip, mock clips included.","mockActionsLabel":"Simulovat selhání akcí s klipy","mockBanDescription":"Shows the ban notice in place of the library, as if the account link answered banned. Nothing is signed out.","mockBanLabel":"Mock account ban","mockClipsDescription":"Adds mock tiles made from your newest loaded clip that can play: a basic one, one per upload status, one whose media won't load, unseen, seen and favorite, edited, each event, three near expiry and three highlight reels (not composed, composed, compose fails). You can favorite and delete the mock tiles; that changes only the mocks. They can't be put in a highlight reel. With no such clip loaded, it adds nothing.","mockClipsLabel":"Falešné klipy","mockConsolesDescription":"The clipping available banner lists an Xbox, a PlayStation and a Nintendo account. The banner shows only with no clips.","mockConsolesLabel":"Mock linked consoles","mockExpiryReminderDescription":"Při každé další návštěvě sekce Klipy se jednorázové upozornění na vypršení platnosti klipů zobrazí 3\xA0sekundy po otevření, jako by se předtím nikdy nezobrazilo. Nikdy se nezaznamená jako zobrazené.","mockExpiryReminderLabel":"Simulovat upozornění na vypršení platnosti klipů","mockLatencyDescription":"Před každým požadavkem na načtení galerie počká nastavenou dobu. Projeví se při příštím požadavku. Chcete-li změnu vidět v seznamu, obnovte stránku.","mockLatencyLabel":"Simulovat pomalou síť","mockListFailureDescription":"První stránku seznamu klipů se nepodařilo načíst. Chybu zobrazíte obnovením seznamu.","mockListFailureLabel":"Simulovat chybu načtení seznamu","mockListLoadingDescription":"Po zapnutí zůstane místo seznamu klipů zobrazená zástupná struktura pro načítání.","mockListLoadingLabel":"Simulovat načítání seznamu","mockNextPageDescription":"Každá stránka po té první se nenačte, takže se při posunu dolů zobrazí možnost zkusit načtení znovu. Vyžaduje více než jednu stránku klipů.","mockNextPageLabel":"Simulovat chybu načtení dalších stránek","mockOfflineDescription":"Každý požadavek na načtení galerie selže, jako by byla síť odpojená. Načtené klipy zůstanou zobrazené. Chybu uvidíte po obnovení seznamu.","mockOfflineLabel":"Simulovat režim offline","mockOption":{"custom":"Vlastní","download":"Stahování","empty":"Prázdné","failed":"Nezdařilo se","forbidden":"Zakázáno (403)","off":"Vypnuto","render":"Render","unavailable":"Nedostupné","unsupported":"Nepodporováno","write":"Zápis"},"mockPlayFailureDescription":"V přehrávači se nepodaří přehrát žádný klip.","mockPlayFailureLabel":"Simulovat selhání přehrávání","mockSeconds":"{{count}} s","mockStickersDescription":"Seznam nálepek v editoru je prázdný nebo se nenačte. Možnost Vlastní také zobrazuje své první tři nálepky jako vlastní nálepky klipu v\xA0sekci Pro tento klip.","mockStickersLabel":"Testovací nálepky","mockTile":{"basic":"Základní klip","broken":"Média se nenačítají","caption":"Testovací klip: {{what}}","edited":"Upraveno","elimination":"Eliminace","expiryToday":"Vyprší dnes","expiryUrgent":"Vyprší zítra","expiryWarning":"Vyprší za 4\xA0dny","favorite":"Zobrazené a oblíbené","goal":"Gól","reelFails":"Highlight reel, compose fails","reelNew":"Highlight reel, not composed","reelReady":"Highlight reel, composed","statusBlocked":"Blokován","statusPendingModeration":"Čeká na moderování","statusProcessing":"Zpracování","statusQueued":"Ve frontě","statusUnknown":"Neznámý stav","unseen":"Neviděno","victory":"Victory Royale"},"mockVideoDescription":"Saving a clip to this computer and composing a highlight reel fail for this reason.","mockVideoLabel":"Simulovat selhání exportu","unlinkBody":"Your clips are kept. The launcher won't link this account again until you sign in again or restart it.","unlinkButton":"Odpojit","unlinkCancel":"Zrušit","unlinkConfirm":"Odpojit","unlinkDescription":"Unlinks this account from Postparty. Clips are kept.","unlinkFailed":"The account couldn't be unlinked. Try again.","unlinkLabel":"Postparty connection","unlinkRateLimited":"Postparty allows one unlink a minute. Try again in a minute.","unlinkTitle":"Unlink Postparty?"},"stickerLimit":"{count, plural, one {Můžete přidat až # nálepku} few {Můžete přidat až # nálepky} other {Můžete přidat až # nálepek}}","stickersAll":"Nálepky","stickersCustom":"Pro tento klip","stickersEmpty":"Žádné nálepky nejsou k dispozici","stickersFailed":"Došlo k\xA0chybě. Nálepky se nepodařilo načíst.","title":"Klipy","trimEndLabel":"Oříznout konec","trimRange":"{{start}} – {{end}} · {{length}}\xA0s","trimStartLabel":"Oříznout začátek","unavailable":"Klipy se nepodařilo načíst.","unavailableRefused":"Funkce Klipy není pro tento účet k dispozici.","unfavoriteAria":"Odebrat klip {{game}} z oblíbených","unmute":"Zrušit ztlumení","uploadStatus":{"blocked":"Blokován","pendingModeration":"Čeká na moderování","processing":"Zpracování","queued":"Ve frontě","unknown":"Neznámý stav"}}`,
+  ),
+  i = {
     copyDetails: `Kopírovat podrobnosti chyby`,
     reload: `Obnovit`,
     reloadPrompt: `Došlo k\xA0neočekávané chybě. Zkuste to prosím znovu načíst.`,
     title: `Došlo k\xA0chybě`,
     unexpected: `Došlo k neočekávané chybě`,
   },
-  i = { createFailed: `Fab se nepodařilo otevřít. Zkuste to za chvíli znovu.` },
-  a = {
+  a = { createFailed: `Fab se nepodařilo otevřít. Zkuste to za chvíli znovu.` },
+  o = {
     restoredNotice: `Hry a aplikace, které jste si ponechali při odinstalaci launcheru, jsou zpět ve vaší knihovně.`,
   },
-  o = `Načítání…`,
-  s = {
+  s = `Načítání…`,
+  c = {
     autoAddedNotice: `Přidáno na horní lištu: {{label}}`,
     autoAddedNoticeAction: `Přizpůsobit`,
+    clips: `Klipy`,
     communities: `Komunity`,
     develop: `Vývoj`,
     developerNews: `Novinky pro vývojáře`,
@@ -35,7 +39,7 @@ var t = e({ default: () => m }),
     trimmedRemovedNotice: `Některé položky horní lišty překročily limit a byly odstraněny, když jste lištu uložili.`,
     unrealEngine: `Unreal Engine`,
   },
-  c = {
+  l = {
     itemAria: `{{title}}`,
     launchAria: `Spustit {{title}}`,
     notInstalled: `Není nainstalováno`,
@@ -45,7 +49,7 @@ var t = e({ default: () => m }),
     running: `Běží`,
     title: `Rychlé spuštění`,
   },
-  l = {
+  u = {
     emptyBody: `Zde se objeví hry a aplikace, které spustíte.`,
     emptyTitle: `Žádná nedávná spuštění`,
     itemAria: `{{title}}`,
@@ -60,13 +64,14 @@ var t = e({ default: () => m }),
     title: `Nedávné`,
     triggerAria: `Nedávno hrané hry`,
   },
-  u = {
+  d = {
     account: `Můj účet`,
     accountBalance: `Zůstatek účtu`,
     changeAccount: `Přepnout účet`,
     coupons: `Poukazy`,
     epicRewards: `Odměny Epic`,
     exit: `Odejít`,
+    fabRefundPolicy: `Zásady vracení peněz na Fab`,
     gifts: `Dárky`,
     menuAria: `Menu prostředí`,
     privacyPolicy: `Zásady ochrany osobních údajů`,
@@ -83,8 +88,8 @@ var t = e({ default: () => m }),
     termsPolicies: `Podmínky a zásady`,
     triggerAria: `Otevřít nabídku prostředí`,
   },
-  d = { createFailed: `Obchod se nepodařilo otevřít. Zkuste to za chvíli znovu.` },
-  f = {
+  f = { createFailed: `Obchod se nepodařilo otevřít. Zkuste to za chvíli znovu.` },
+  p = {
     applyingHint: `Může to chvilku trvat`,
     applyingTitle: `Instalace aktualizace`,
     applyingVersionLine: `Verze {{version}}`,
@@ -120,25 +125,26 @@ var t = e({ default: () => m }),
     retryDownloadTooltip: `Stažení aktualizace se nezdařilo. Zkuste to znovu.`,
     versionLine: `Vaše verze: {{current}} -- Nejnovější: {{latest}}`,
   },
-  p = {
+  m = {
     close: `Zavřít okno`,
     maximize: `Maximalizovat okno`,
     minimize: `Minimalizovat okno`,
     restore: `Obnovit okno`,
   },
-  m = {
+  h = {
     brand: n,
-    errorBoundary: r,
-    fabWebview: i,
-    keptContent: a,
-    loading: o,
-    navigation: s,
-    quickLaunch: c,
-    recent: l,
-    shellMenu: u,
-    storeWebview: d,
-    update: f,
-    window: p,
+    clips: r,
+    errorBoundary: i,
+    fabWebview: a,
+    keptContent: o,
+    loading: s,
+    navigation: c,
+    quickLaunch: l,
+    recent: u,
+    shellMenu: d,
+    storeWebview: f,
+    update: p,
+    window: m,
     windowMenu: {
       close: `Zavřít`,
       maximize: `Maximalizovat`,
@@ -146,8 +152,8 @@ var t = e({ default: () => m }),
       restore: `Obnovit`,
     },
   },
-  h = e({ default: () => g }),
-  g = {
+  g = e({ default: () => _ }),
+  _ = {
     account: {
       fallback: `Účet`,
       settings: `Nastavení`,
@@ -191,8 +197,8 @@ var t = e({ default: () => m }),
       waitingTitle: `Pokračovat ve svém prohlížeči`,
     },
   },
-  _ = e({ default: () => v }),
-  v = {
+  v = e({ default: () => y }),
+  y = {
     actions: {
       back: `Zpět`,
       cancel: `Zrušit`,
@@ -249,8 +255,8 @@ var t = e({ default: () => m }),
       storeStart: `Obsah obchodu`,
     },
   },
-  y = e({ default: () => b }),
-  b = {
+  b = e({ default: () => x }),
+  x = {
     actions: {
       cancel: `Zrušit`,
       clearHistoryForever: `Smazat historii`,
@@ -406,8 +412,8 @@ var t = e({ default: () => m }),
       resume: `Pokračovat`,
     },
   },
-  x = e({ default: () => S }),
-  S = {
+  S = e({ default: () => C }),
+  C = {
     byCode: {
       ADDON_NOT_READY: `Část této hry ještě není nainstalovaná nebo aktualizovaná. Obnovte nebo aktualizujte hru, případně vypněte doplněk v sekci {{label}}, a poté to zkuste znovu.`,
       ALREADY_INSTALLING: `Tato položka se již instaluje nebo je nainstalována.`,
@@ -415,14 +421,14 @@ var t = e({ default: () => m }),
       AUTH_ERROR: `Přihlášení se nezdařilo. Přihlaste se prosím znovu.`,
       CACHE_CORRUPTED: `Lokální data byla poškozena a byla resetována.`,
       COMPONENT_LIST_UNAVAILABLE: `Nepodařilo se načíst možnosti instalace této hry. Zkontrolujte připojení a zkuste to znovu.`,
-      DATA_DRIVE_FULL: `The drive with the launcher's data is full. Free up space there, then try again.`,
+      DATA_DRIVE_FULL: `Disk s daty launcheru je plný. Uvolněte tam místo a zkuste to znovu.`,
       DOWNLOAD_ERROR: `Stahování se nepodařilo dokončit.`,
       DOWNLOAD_NOT_PERMITTED: `Tento titul nelze pomocí tohoto účtu momentálně stáhnout.`,
       ENGINE_EDITOR_RUNNING: `Editor Unreal používá tyto soubory. Zavřete ho a zkuste to znovu.`,
       EOS_ERROR: `Funkce Epic Online Services nereaguje. Některé sociální funkce a funkce ve hře mohou být nedostupné.`,
       EULA_DECLINED: `Musíte přijmout licenční smlouvu pro pokračování.`,
-      EULA_UNVERIFIED: `This game's license agreement couldn't be checked. Connect to the internet, then try again.`,
-      FAB_ANOTHER_BUILD_OFFLINE: `You're currently offline. Your downloaded copy of this item isn't compatible with this engine version. Please reconnect to the Internet to continue.`,
+      EULA_UNVERIFIED: `Licenční smlouvu této hry se nepodařilo zkontrolovat. Připojte se k internetu a zkuste to znovu.`,
+      FAB_ANOTHER_BUILD_OFFLINE: `Aktuálně jste v režimu offline. Stažená kopie této položky není s touto verzí enginu kompatibilní. Chcete-li pokračovat, připojte se prosím k internetu.`,
       FAB_ERROR: `Fab to nedokázal dokončit. Zkuste to za chvíli znovu.`,
       FEEDBACK_CONTENT_REJECTED: `Omlouváme se, nemůžeme odeslat tuto zpětnou vazbu, protože obsahuje nevhodný jazyk, obrázky nebo osobní údaje. Přeformulujte prosím svou zpětnou vazbu nebo odstraňte snímek obrazovky.`,
       FEEDBACK_REJECTED: `Služba zpětné vazby tuto zprávu zamítla. Nejedná se o problém s přihlášením, proto opětovné přihlášení nepomůže. Zkuste jinou síť, pokud se to bude opakovat.`,
@@ -454,6 +460,7 @@ var t = e({ default: () => m }),
       LOOPBACK_BIND_NOT_PERMITTED: `Přihlášení vyžaduje lokální port a bezpečnostní software na tomto počítači ho blokuje. Zkontrolujte nastavení brány firewall a zkuste to znovu.`,
       LOOPBACK_PORT_UNAVAILABLE: `Tento počítač neměl žádný volný lokální port pro dokončení přihlášení. Zkuste to za chvíli znovu, nebo restartujte počítač, pokud se to bude opakovat.`,
       NETWORK_ERROR: `Chyba sítě. Zkontrolujte připojení a zkuste to znovu.`,
+      NOT_ENTITLED: `This isn't in your account yet. Try again to accept its license and add it.`,
       NOT_FOUND: `Požadovaná položka nebyla nalezena.`,
       PARENT_DIRECTORY_MISMATCH: `Tento doplněk lze nainstalovat pouze do složky své hry. Nainstalujte jej přímo z dané hry.`,
       PARENT_INSTALL_STARTING: `Hra, ve které toto běží, se teprve začíná instalovat. Zkuste to za chvíli znovu.`,
@@ -495,8 +502,8 @@ var t = e({ default: () => m }),
     },
     unknown: `Došlo k\xA0chybě. Zkuste to prosím znovu.`,
   },
-  C = e({ default: () => w }),
-  w = {
+  w = e({ default: () => T }),
+  T = {
     accept: `Přijmout`,
     accepting: `Přijímá se…`,
     dismiss: `Zrušit`,
@@ -505,8 +512,8 @@ var t = e({ default: () => m }),
     readAndAgree: `Potvrzuji přečtení licenční smlouvy s\xA0koncovým uživatelem a\xA0souhlasím s\xA0ní`,
     title: `Licenční ujednání s koncovým uživatelem (EULA)`,
   },
-  T = e({ default: () => E }),
-  E = {
+  E = e({ default: () => D }),
+  D = {
     badge: { aria: `Spravuje {{store}}. Aktualizace nespravuje Epic Games.` },
     filters: { source: `Zdroj` },
     launch: {
@@ -535,8 +542,8 @@ var t = e({ default: () => m }),
       tooltip: `{{store}} tuto hru nainstaloval a spravuje ji. Otevřete {{store}}, abyste ji mohli nainstalovat, aktualizovat nebo opravit.`,
     },
   },
-  D = e({ default: () => ee }),
-  ee = {
+  ee = e({ default: () => O }),
+  O = {
     addToProject: {
       cancel: `Zrušit`,
       createProject: {
@@ -616,8 +623,8 @@ var t = e({ default: () => m }),
     },
     reveal: { onDisk: `Zobrazit na disku` },
   },
-  O = e({ default: () => k }),
-  k = {
+  k = e({ default: () => A }),
+  A = {
     cancel: `Zrušit`,
     consent: `The information you include is sent to Epic`,
     description: {
@@ -661,8 +668,8 @@ var t = e({ default: () => m }),
     },
     uploadLogs: { label: `Nahrát logy` },
   },
-  A = e({ default: () => j }),
-  j = {
+  j = e({ default: () => M }),
+  M = {
     removeV1: {
       blocked: {
         downloadInProgress: `Stahování nebo oprava ve staré verzi Epic Games Launcher se stále zastavuje. Počkejte chvíli a\xA0poté znovu vyberte {{label}}.`,
@@ -769,8 +776,8 @@ var t = e({ default: () => m }),
       title: `Epic Games Launcher se vyvinul`,
     },
   },
-  M = e({ default: () => N }),
-  N = {
+  N = e({ default: () => P }),
+  P = {
     actions: {
       addToCollection: `Přidat do kolekce`,
       addToFavorites: `Přidat k\xA0oblíbeným`,
@@ -1258,8 +1265,8 @@ var t = e({ default: () => m }),
       title: `Odinstalovat {{title}}?`,
     },
   },
-  P = e({ default: () => F }),
-  F = {
+  F = e({ default: () => I }),
+  I = {
     bottomBar: {
       found_one: `Počet nalezených her: {{count}}`,
       found_other: `Počet nalezených her: {{count}}`,
@@ -1296,8 +1303,8 @@ var t = e({ default: () => m }),
       imported_zero: `Nebyly importovány žádné položky`,
     },
   },
-  I = e({ default: () => L }),
-  L = {
+  L = e({ default: () => R }),
+  R = {
     error: {
       cancelled: `Instalace zrušena`,
       close: `Zavřít`,
@@ -1372,8 +1379,8 @@ var t = e({ default: () => m }),
       title: `Odinstalovat {{appName}}?`,
     },
   },
-  R = e({ default: () => z }),
-  z = {
+  z = e({ default: () => B }),
+  B = {
     card: { untitledSubscription: `Předplatné` },
     collectionDetail: {
       backAria: `Zpět na kolekce`,
@@ -1672,7 +1679,6 @@ var t = e({ default: () => m }),
     segments: {
       allContent: `Veškerý obsah`,
       apps: `Aplikace a editory`,
-      backends: `FN Backendy`,
       favorites: `Oblíbené`,
       games: `Hry`,
     },
@@ -1708,7 +1714,6 @@ var t = e({ default: () => m }),
       apps: `Aplikace a editory`,
       appsAndEditors: `Aplikace a editory`,
       aria: `Záložky knihovny`,
-      backends: `FN Backendy`,
       collections: `Kolekce`,
       favorites: `Oblíbené`,
       filteredCount: `{{filtered}} z {{total}} odpovídá vašim filtrům`,
@@ -1732,20 +1737,14 @@ var t = e({ default: () => m }),
       viewModeMenuAria: `Vyberte režim zobrazení`,
     },
     unified: {
-      category: {
-        all: `Vše`,
-        apps: `Aplikace a editory`,
-        backends: `FN Backendy`,
-        favorites: `Oblíbené`,
-        games: `Hry`,
-      },
+      category: { all: `Vše`, apps: `Aplikace a editory`, favorites: `Oblíbené`, games: `Hry` },
       categoryGroupAria: `Filtrovat podle kategorie`,
       clearAll: `Vymazat vše`,
       installedChip: `Jen nainstalované`,
     },
   },
-  B = e({ default: () => V }),
-  V = {
+  V = e({ default: () => H }),
+  H = {
     infoPlist: {
       NSBluetoothAlwaysUsageDescription: `Epic Games Launcher vyžaduje přístup k rozhraní Bluetooth, aby mohl podporovat platební služby.`,
       NSInputMonitoringUsageDescription: `Epic Games Launcher využívá sledování vstupů z klávesnice pouze v případě, že zapnete funkci push-to-talk. Nikdy se nepoužívá na pozadí.`,
@@ -1753,8 +1752,8 @@ var t = e({ default: () => m }),
       NSSpeechRecognitionUsageDescription: `Epic Games Launcher používá rozpoznávání řeči pouze v případě, že spustíte diktování s převodem řeči na text, aby převedl to, co říkáte, na text v chatu. Nikdy se nepoužívá na pozadí.`,
     },
   },
-  H = e({ default: () => U }),
-  U = {
+  U = e({ default: () => W }),
+  W = {
     actions: {
       getClient: `Získejte {{client}}`,
       linkAccount: `Propojte své účty`,
@@ -1812,8 +1811,8 @@ var t = e({ default: () => m }),
       runsThrough: `Běží přes {{client}}.`,
     },
   },
-  W = e({ default: () => G }),
-  G = {
+  G = e({ default: () => K }),
+  K = {
     about: {
       attributions: {
         description: `Software s otevřeným zdrojovým kódem zahrnutý v launcheru`,
@@ -2272,8 +2271,8 @@ var t = e({ default: () => m }),
     },
     title: `Nastavení`,
   },
-  K = e({ default: () => q }),
-  q = {
+  q = e({ default: () => J }),
+  J = {
     gameInvites: {
       accept: `Přijmout`,
       decline: `Odmítnout`,
@@ -2294,8 +2293,8 @@ var t = e({ default: () => m }),
       loading: `Načítání sociálního panelu`,
     },
   },
-  J = e({ default: () => Y }),
-  Y = {
+  Y = e({ default: () => X }),
+  X = {
     app: { menu: { go: `Pokračovat`, settings: `Nastavení…` } },
     product: { name: `Epic Games Launcher` },
     social: {
@@ -2376,8 +2375,8 @@ Ujistěte se prosím, že se žádné další instance spouštěče ještě neza
 Pokud jej systém Windows právě instaluje nebo aktualizuje, chvíli počkejte a vyberte možnost Opakovat. V opačném případě jej nainstalujte z webu https://developer.microsoft.com/microsoft-edge/webview2/ a vyberte možnost Opakovat.`,
     },
   },
-  X = e({ default: () => Z }),
-  Z = {
+  Z = e({ default: () => Q }),
+  Q = {
     article: {
       desc: {
         fullReleaseNotes: `Tady je pár novinek: {{release}}. Prohlédněte si poznámky k vydání pro kompletní seznam.`,
@@ -2566,8 +2565,8 @@ Pokud jej systém Windows právě instaluje nebo aktualizuje, chvíli počkejte 
       tag: { news: `Novinky`, release: `Vydání` },
     },
   },
-  Q = e({ default: () => $ }),
-  $ = {
+  $ = e({ default: () => te }),
+  te = {
     autoUpdate: {
       description: `Automaticky stahovat aktualizace pro tuto verzi, jakmile budou k dispozici`,
       saveFailed: `Nepodařilo se uložit nastavení automatických aktualizací. Zkuste to znovu.`,
@@ -3138,8 +3137,8 @@ Pokud jej systém Windows právě instaluje nebo aktualizuje, chvíli počkejte 
     },
     type: { engine: `Engine`, service: `Služba`, tool: `Nástroj pro tvůrce`, uefn: `UEFN` },
   },
-  te = e({ default: () => ne }),
-  ne = {
+  ne = e({ default: () => re }),
+  re = {
     category: { fix: `Oprava chyby`, update: `Aktualizace` },
     close: `Zavřít`,
     doNotShowAgain: `Nezobrazovat znovu`,
@@ -3152,26 +3151,26 @@ Pokud jej systém Windows právě instaluje nebo aktualizuje, chvíli počkejte 
   };
 export {
   t as S,
-  C as _,
-  K as a,
-  _ as b,
-  B as c,
-  P as d,
-  M as f,
-  T as g,
-  D as h,
-  J as i,
-  R as l,
-  O as m,
-  Q as n,
-  W as o,
-  A as p,
-  X as r,
-  H as s,
-  te as t,
-  I as u,
-  x as v,
-  h as x,
-  y,
+  w as _,
+  q as a,
+  v as b,
+  V as c,
+  F as d,
+  N as f,
+  E as g,
+  ee as h,
+  Y as i,
+  z as l,
+  k as m,
+  $ as n,
+  G as o,
+  j as p,
+  Z as r,
+  U as s,
+  ne as t,
+  L as u,
+  S as v,
+  g as x,
+  b as y,
 };
 //# sourceMappingURL=locale-cs.js.map

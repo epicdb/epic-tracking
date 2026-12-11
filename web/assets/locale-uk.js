@@ -1,21 +1,25 @@
 import { n as e } from "./rolldown-runtime.js";
-var t = e({ default: () => m }),
+var t = e({ default: () => h }),
   n = { epicGames: `EPIC GAMES`, launcher: `Лаунчер Epic Games` },
-  r = {
+  r = JSON.parse(
+    `{"accountBanned":"Clips isn't available for this account","accountBannedBody":"This Epic account can't save or watch clips right now. If you think this is a mistake, contact Player Support.","accountBannedSupport":"Звернення до служби підтримки гравців","addSticker":"Додати наліпку","banner":{"connectedAccount":"Пов’язаний обліковий запис","crossPlatform":"Your clips go wherever you play: clips you record on your phone or console show up here too.","hint":"Create a clip to dismiss this message","nintendo":"Nintendo","noLinks":"Clipping is now available in Fortnite. Clip on PC with this Epic account, or link your PlayStation, Xbox or Nintendo account to it to clip on console too.","pc":"ПК","playStation":"PlayStation","title":"Clipping available","xbox":"Xbox"},"bringToFront":"На передній план","clearFilters":"Очистити фільтри","composeCancel":"Cancel highlight reel","delete":"Видалити кліп","deleteAccept":"Видалити","deleteBody":"Ви впевнені, що хочете видалити цей кліп? Видалення неможливо скасувати.","deleteCancel":"Скасувати","deleteFailed":"Не вдалося видалити кліп. Спробувати знову","deleteManyBody":"Are you sure you want to delete these clips? Deleting them can't be undone.","deleteManyFailed":"Couldn't delete the clips. Try again.","deleteManyTitle":"{count, plural, one {Delete # clip?} other {Delete # clips?}}","deleteManyWithReelsBody":"Are you sure you want to delete these clips? Highlight reels that use them are deleted with them. Deleting can't be undone.","deleteManyWithReelsTitle":"{count, plural, one {Delete # clip and highlight reels?} other {Delete # clips and highlight reels?}}","deleteSelected":"Видалити","deleteTitle":"Видалити кліп?","deleteWithReelsBody":"Ви впевнені, що хочете видалити цей кліп? Найкращі моменти, у яких його використано, видаляються разом із ним. Видалення неможливо скасувати.","deleteWithReelsCount":"{count, plural, one {This also deletes # highlight reel.} other {This also deletes # highlight reels.}}","deleteWithReelsTitle":"Видалити кліп і добірки найкращих моментів?","displayMode":"Змінити режим показу кліпів","edit":"Змінити","edited":"Редаговано","editorCancel":"Скасувати","editorDiscard":"Скасувати","editorDiscardBody":"Ваші зміни до цього кліпу будуть втрачені.","editorDiscardTitle":"Скасувати зміни?","editorKeep":"Продовжуйте редагувати","editorSave":"Зберегти","editorSaveFailed":"Не вдалося зберегти зміни. Спробувати знову","empty":"Немає кліпів","emptyCombined":"Фільтр порожній","emptyCombinedDescription":"За цим фільтром немає кліпів.","emptyDescription":"Створюйте кліпи в грі, і вони з’являтимуться тут.","emptyFavorites":"Немає впорядкованого","emptyFavoritesDescription":"Натисніть значок серця на кліпі, щоб додати його до улюблених.","emptyFortnite":"Немає кліпів Fortnite","emptyFortniteDescription":"Створюйте кліпи у Fortnite, щоб додати їх до цього фільтра.","emptyReels":"Немає найкращих моментів","emptyReelsDescription":"Виберіть «Створити добірку найкращих моментів», щоб зробити її зі своїх відео.","emptyRocketLeague":"Немає кліпів Rocket League","emptyRocketLeagueDescription":"Створюйте кліпи в Rocket League, щоб додати їх до цього фільтра.","emptyUnseen":"Оновлено","emptyUnseenDescription":"Ви переглянули всі кліпи у своїй бібліотеці. Створюйте більше кліпів у грі!","eventElimination":"Ліквідація","eventGoal":"Ціль","eventVictoryRoyale":"Королівська перемога","expiresIn":"{count, plural, one {Expires in # day} other {Expires in # days}}","expiry":{"body":"{count, plural, one {Attention! Your unwatched clips will expire after # day. Watch your clips to ensure they're saved!} other {Attention! Your unwatched clips will expire after # days. Watch your clips to ensure they're saved!}}","ok":"ГАРАЗД","title":"Термін дії кліпів закінчується"},"export":"Експорт","exportCancel":"Cancel export","exportFailed":"Не вдалося експортувати цей кліп.","exported":"Експортовано","favoriteAria":"Додати кліп {{game}} до вибраного","favoriteFailed":"Не вдалося оновити улюблені. Спробувати знову","filterClear":"Очистити","filterClose":"Закрити фільтри","filterFavorites":"Улюблені","filterGame":"Гра","filterPanel":"Фільтри кліпів","filterReels":"Найкращі моменти","filterShow":"Показати","filterUnseen":"Не переглянуте","filters":"Фільтри","forbidden":"Цей обліковий запис не може переглядати кліпи","gameFortnite":"Fortnite","gameRocketLeague":"Rocket League","island":{"label":"Зіграйте на острові з цього відео:"},"listFailed":"Не вдалося завантажити ваші кліпи","loadMoreFailed":"Не вдалося завантажити більше кліпів","loadingMore":"Завантаження нових кліпів","more":"Більше дій із кліпом","mute":"Вимкнути звук","newCount":"{count, plural, one {# new clip} other {# new clips}}","newCountMany":"Понад 9 нових кліпів","newTag":"Нове","next":"Наступний кліп","pause":"Зупинити","play":"Грати","playFailed":"Цей кліп не вдається відтворити.","previous":"Попередній кліп","processingBanner":{"description":"Отримання кліпів може тривати кілька хвилин","title":"{count, plural, one {# clip processing…} other {# clips processing…}}"},"progressCompose":"Creating highlight reel","progressExport":"Exporting clip","progressMore":"+{{more}}","recordHint":"On PC, hold Esc in game to save a clip. You can change the key in the game's settings, under Controls.","reel":"Добірка найкращих моментів","reelBuild":"Create highlight reel","reelCreate":"Create highlight reel","reelCreateAction":"Створити","reelCreateFailed":"Couldn't create the highlight reel.","reelFailed":"Couldn't create this highlight reel.","reelHint":"Pick {{min}} to {{max}} clips","reelMoveDown":"Перемістити нижче","reelMoveUp":"Перемістити вище","reelOrder":"Highlight reel order","reelPickedClip":"{{clip}}, number {{position}} in the reel","reelPreviewClip":"Play clip {{index}} of {{count}}","reelPreviewEmpty":"Pick clips to preview your highlight reel","reelRemove":"Видалити","reelSummary":"{{picked}} of {{max}} clips · {{duration}}","refresh":"Оновити","refreshFailed":"Не вдалося оновити ваші відеокліпи","removeSticker":"Видалити наліпку","replay":"Переглянути ще раз","retry":"Спробувати знову","seek":"Шукати","select":"Вибрати","selectCancel":"Скасувати","selectedCount":"{count, plural, one {# selected} other {# selected}}","showInFolder":"Показати в теці","staff":{"heading":"Кліпи","linkLabel":"Postparty link","linkState":{"linked":"Пов’язано","notLinked":"Not linked","unknown":"Невідомо"},"linkStatus":"{{state}} · {{accountId}}","mockActionsDescription":"Favorite, mark as viewed, delete, save edit and create highlight reel fail for every clip, mock clips included.","mockActionsLabel":"Імітувати невдалі дії з кліпами","mockBanDescription":"Shows the ban notice in place of the library, as if the account link answered banned. Nothing is signed out.","mockBanLabel":"Mock account ban","mockClipsDescription":"Adds mock tiles made from your newest loaded clip that can play: a basic one, one per upload status, one whose media won't load, unseen, seen and favorite, edited, each event, three near expiry and three highlight reels (not composed, composed, compose fails). You can favorite and delete the mock tiles; that changes only the mocks. They can't be put in a highlight reel. With no such clip loaded, it adds nothing.","mockClipsLabel":"Пробні кліпи","mockConsolesDescription":"The clipping available banner lists an Xbox, a PlayStation and a Nintendo account. The banner shows only with no clips.","mockConsolesLabel":"Mock linked consoles","mockExpiryReminderDescription":"Починаючи з наступного відкриття розділу «Кліпи», нагадування про завершення терміну зберігання кліпів відображатиметься щоразу через 3 секунди після відкриття розділу, наче його ще жодного разу не показували. Інформація про те, що нагадування вже було показано, не зберігається.","mockExpiryReminderLabel":"Тестове нагадування про завершення терміну дії кліпів","mockLatencyDescription":"Затримка перед кожним запитом до галереї. Набирає чинності з наступним запитом; оновіть, щоб побачити у списку.","mockLatencyLabel":"Імітувати повільну мережу","mockListFailureDescription":"Помилка завантаження першої сторінки списку кліпів. Оновіть, щоб побачити це.","mockListFailureLabel":"Помилка макету списку","mockListLoadingDescription":"Утримує список кліпів на скелеті завантаження, поки це увімкнено.","mockListLoadingLabel":"Тестове завантаження списку","mockNextPageDescription":"Кожна сторінка після першої завантажується з помилкою, тому під час прокручування вниз відображається кнопка повторної спроби. Потрібно понад одну сторінку відеокліпів.","mockNextPageLabel":"Імітувати помилку переходу на наступну сторінку","mockOfflineDescription":"Кожен запит до галереї зазнає помилки, ніби мережа не працює. Завантажені кліпи залишаються; оновіть, щоб переглянути помилку.","mockOfflineLabel":"Імітація гри поза мережею","mockOption":{"custom":"Користувацький","download":"Завантаження","empty":"Порожньо","failed":"Помилка","forbidden":"Доступ заборонено (403)","off":"Вимкнено","render":"Render","unavailable":"Недоступно","unsupported":"Не підтримується","write":"Запис"},"mockPlayFailureDescription":"Жоден кліп не відтворюється у вікні перегляду.","mockPlayFailureLabel":"Імітувати помилку відтворення","mockSeconds":"{{count}} с","mockStickersDescription":"Список наліпок редактора повернувся порожнім або не завантажився. У розділі «Для цього кліпу» у вкладці «Власні» також відображаються перші три наліпки як власні наліпки кліпу.","mockStickersLabel":"Макет наліпок","mockTile":{"basic":"Звичайний кліп","broken":"Уміст не завантажується","caption":"{{what}}","edited":"Відредаговано","elimination":"Ліквідація","expiryToday":"Термін дії спливає сьогодні","expiryUrgent":"Термін дії спливає завтра","expiryWarning":"Термін дії спливає за 4\xA0дн.","favorite":"Переглянуте та вибране","goal":"Ціль","reelFails":"Highlight reel, compose fails","reelNew":"Highlight reel, not composed","reelReady":"Highlight reel, composed","statusBlocked":"Заблоковано","statusPendingModeration":"Очікує на модерацію","statusProcessing":"Обробка","statusQueued":"У черзі","statusUnknown":"Невідомий статус","unseen":"Не переглянуте","victory":"Королівська перемога"},"mockVideoDescription":"Saving a clip to this computer and composing a highlight reel fail for this reason.","mockVideoLabel":"Імітувати помилку експорту","unlinkBody":"Your clips are kept. The launcher won't link this account again until you sign in again or restart it.","unlinkButton":"Відв’язати","unlinkCancel":"Скасувати","unlinkConfirm":"Відв’язати","unlinkDescription":"Unlinks this account from Postparty. Clips are kept.","unlinkFailed":"The account couldn't be unlinked. Try again.","unlinkLabel":"Postparty connection","unlinkRateLimited":"Postparty allows one unlink a minute. Try again in a minute.","unlinkTitle":"Unlink Postparty?"},"stickerLimit":"{count, plural, one {Можна додати # наліпку} few {Можна додати до # наліпки} other {Можна додати до # наліпок}}","stickersAll":"Наліпки","stickersCustom":"Для цього кліпу","stickersEmpty":"Наліпки недоступні","stickersFailed":"Щось пішло не так. Не вдалося завантажити наліпки.","title":"Кліпи","trimEndLabel":"Початок фрагмента","trimRange":"{{start}} – {{end}} · {{length}}\xA0с","trimStartLabel":"Кінець фрагмента","unavailable":"Не вдалося завантажити кліпи.","unavailableRefused":"Функція кліпів недоступна для цього облікового запису.","unfavoriteAria":"Видалити кліп {{game}} з обраного","unmute":"Увімкнути звук","uploadStatus":{"blocked":"Заблоковано","pendingModeration":"Очікує на модерацію","processing":"Обробка","queued":"У черзі","unknown":"Невідомий статус"}}`,
+  ),
+  i = {
     copyDetails: `Копіювати опис помилки`,
     reload: `Оновити`,
     reloadPrompt: `Сталася непередбачувана помилка. Спробуйте перезавантажити.`,
     title: `Щось пішло не так`,
     unexpected: `Сталася непередбачувана помилка`,
   },
-  i = { createFailed: `Не вдалося відкрити Fab. Спробуйте ще раз трохи пізніше.` },
-  a = {
+  a = { createFailed: `Не вдалося відкрити Fab. Спробуйте ще раз трохи пізніше.` },
+  o = {
     restoredNotice: `Ігри та програми, залишені під час видалення лаунчера, повернулися до бібліотеки.`,
   },
-  o = `Завантаження…`,
-  s = {
+  s = `Завантаження…`,
+  c = {
     autoAddedNotice: `{{label}} додано на верхню панель`,
     autoAddedNoticeAction: `Налаштувати`,
+    clips: `Кліпи`,
     communities: `Спільноти`,
     develop: `Для розробників`,
     developerNews: `Новини для розробників`,
@@ -35,7 +39,7 @@ var t = e({ default: () => m }),
     trimmedRemovedNotice: `Деякі елементи верхньої панелі перевищували обмеження і вилучилися під час збереження.`,
     unrealEngine: `Unreal Engine`,
   },
-  c = {
+  l = {
     itemAria: `{{title}}`,
     launchAria: `Запустити {{title}}`,
     notInstalled: `Не встановлено`,
@@ -45,7 +49,7 @@ var t = e({ default: () => m }),
     running: `Запущено`,
     title: `Швидкий запуск`,
   },
-  l = {
+  u = {
     emptyBody: `Тут відображатимуться ігри та програми, які ви запускаєте.`,
     emptyTitle: `Нещодавно нічого не було запущено`,
     itemAria: `{{title}}`,
@@ -60,13 +64,14 @@ var t = e({ default: () => m }),
     title: `Нещодавнє`,
     triggerAria: `Нещодавні ігри`,
   },
-  u = {
+  d = {
     account: `Мій обліковий запис`,
     accountBalance: `Баланс облікового запису`,
     changeAccount: `Змінити обліковий запис`,
     coupons: `Купони`,
     epicRewards: `Винагороди Epic`,
     exit: `Закрити`,
+    fabRefundPolicy: `Політика відшкодувань Fab`,
     gifts: `Подарунки`,
     menuAria: `Контекстне меню`,
     privacyPolicy: `Політика приватності`,
@@ -83,8 +88,8 @@ var t = e({ default: () => m }),
     termsPolicies: `Умови та політики`,
     triggerAria: `Відкрити контекстне меню`,
   },
-  d = { createFailed: `Не вдалося відкрити крамницю. Спробуйте ще раз за хвильку.` },
-  f = {
+  f = { createFailed: `Не вдалося відкрити крамницю. Спробуйте ще раз за хвильку.` },
+  p = {
     applyingHint: `Це може зайняти трохи часу.`,
     applyingTitle: `Установлення оновлення`,
     applyingVersionLine: `Версія {{version}}`,
@@ -120,25 +125,26 @@ var t = e({ default: () => m }),
     retryDownloadTooltip: `Не вдалося завантажити оновлення. Спробуйте ще раз.`,
     versionLine: `Ваша версія: {{current}}\xA0— Остання: {{latest}}`,
   },
-  p = {
+  m = {
     close: `Закрити вікно`,
     maximize: `Розгорнути вікно`,
     minimize: `Згорнути вікно`,
     restore: `Відновити вікно`,
   },
-  m = {
+  h = {
     brand: n,
-    errorBoundary: r,
-    fabWebview: i,
-    keptContent: a,
-    loading: o,
-    navigation: s,
-    quickLaunch: c,
-    recent: l,
-    shellMenu: u,
-    storeWebview: d,
-    update: f,
-    window: p,
+    clips: r,
+    errorBoundary: i,
+    fabWebview: a,
+    keptContent: o,
+    loading: s,
+    navigation: c,
+    quickLaunch: l,
+    recent: u,
+    shellMenu: d,
+    storeWebview: f,
+    update: p,
+    window: m,
     windowMenu: {
       close: `Закрити`,
       maximize: `Розгорнути`,
@@ -146,8 +152,8 @@ var t = e({ default: () => m }),
       restore: `Відновити`,
     },
   },
-  h = e({ default: () => g }),
-  g = {
+  g = e({ default: () => _ }),
+  _ = {
     account: {
       fallback: `Обліковий запис`,
       settings: `Налаштування`,
@@ -191,8 +197,8 @@ var t = e({ default: () => m }),
       waitingTitle: `Продовжити в вебоглядачі`,
     },
   },
-  _ = e({ default: () => v }),
-  v = {
+  v = e({ default: () => y }),
+  y = {
     actions: {
       back: `Назад`,
       cancel: `Скасувати`,
@@ -249,8 +255,8 @@ var t = e({ default: () => m }),
       storeStart: `Уміст крамниці`,
     },
   },
-  y = e({ default: () => b }),
-  b = {
+  b = e({ default: () => x }),
+  x = {
     actions: {
       cancel: `Скасувати`,
       clearHistoryForever: `Видалити історію`,
@@ -406,10 +412,10 @@ var t = e({ default: () => m }),
       resume: `Продовжити`,
     },
   },
-  x = e({ default: () => S }),
-  S = {
+  S = e({ default: () => C }),
+  C = {
     byCode: JSON.parse(
-      `{"ADDON_NOT_READY":"Частина цієї гри ще не встановлена або не оновлена. Відновіть або оновіть гру чи вимкніть доповнення в {{label}}, а потім спробуйте знову.","ALREADY_INSTALLING":"Вже встановлюється або встановлено","ARTIFACT_NOT_RELEASED":"Ця гра наразі недоступна. Перевірте згодом, ближче до дати виходу.","AUTH_ERROR":"Помилка входу. Увійдіть ще раз.","CACHE_CORRUPTED":"Локальні дані було пошкоджено та скинуто.","COMPONENT_LIST_UNAVAILABLE":"Не вдалося зчитати параметри встановлення цієї гри. Перевірте з’єднання і спробуйте ще раз.","DATA_DRIVE_FULL":"The drive with the launcher's data is full. Free up space there, then try again.","DOWNLOAD_ERROR":"Неможливо завершити завантаження.","DOWNLOAD_NOT_PERMITTED":"Наразі неможливо завантажити гру для цього облікового запису.","ENGINE_EDITOR_RUNNING":"Ці файли використовує Unreal Editor. Закрийте його та спробуйте знову.","EOS_ERROR":"Epic Online Services не відповідають. Деякі соціальні та внутрішньоігрові можливості можуть бути недоступні.","EULA_DECLINED":"Вам потрібно прийняти ліцензійну угоду, щоб продовжити.","EULA_UNVERIFIED":"This game's license agreement couldn't be checked. Connect to the internet, then try again.","FAB_ANOTHER_BUILD_OFFLINE":"You're currently offline. Your downloaded copy of this item isn't compatible with this engine version. Please reconnect to the Internet to continue.","FAB_ERROR":"Fab не вдалося це завершити. Спробуйте ще раз за хвильку.","FEEDBACK_CONTENT_REJECTED":"Перепрошуємо, ми не можемо надіслати цей відгук, оскільки він містить неприйнятну лексику, зображення або особисту інформацію. Будь ласка, перефразуйте свій відгук або вилучіть знімок екрана.","FEEDBACK_REJECTED":"Сервер відхилив цей звіт. Проблема полягає не у процедурі входу, тому повторний вхід не допоможе. Якщо це продовжуватиметься, спробуйте іншу мережу.","FEEDBACK_TOO_LARGE":"Цей звіт занадто великий для надсилання. Спробуйте знімок екрана меншого розміру або надішліть звіт без нього.","FILES_IN_USE":"Деякі файли використовуються, тому не вдалося завершити операцію. Закрийте програми, які їх використовують, і повторіть спробу.","FILES_STAY_DAMAGED":"Деякі файли цієї гри залишилися пошкодженими навіть після кількох повторних завантажень. Зазвичай це означає, що їх змінює якась програма на цьому комп’ютері, як-от антивірус, або ж виникають несправності з пам’яттю чи диском. Перевірте їх або встановіть гру на інший диск.","GAME_IN_ACTIVE_OPERATION":"Ця гра встановлюється, оновлюється або перевіряється. Спробуйте знову після завершення процесу.","IMPORTED_SELECTION_UNAVAILABLE":"Дані про встановлення цієї гри в попередній програмі запуску відсутні, тому її завантаження неможливо відновити. Видаліть гру й установіть її знову.","INSTALLATION_NEEDS_REPAIR":"Для цієї гри необхідно інсталювати обов’язковий компонент, і його інстальовані дані неповні. Відновіть інсталяцію, потім спробуйте ще раз.","INSTALL_DRIVE_CORRUPT":"Диск, на якому встановлено цю гру, має помилки. Перевірте диск на наявність помилок або встановіть гру на інший диск.","INSTALL_FOLDER_NOT_WRITABLE":"Лаунчер не має дозволу на зміну файлів у теці цієї гри, оскільки вона доступна лише для читання або захищена.","INSTALL_FOLDER_REMOVED":"Теку встановлення цієї гри вилучено. Установіть гру знову, щоб грати.","INSTALL_LOCATION_NOT_RESPONDING":"Диск для встановлення перестав відповідати. Перевірте, чи є з’єднання та чи все працює, а потім спробуйте знову.","INSTALL_LOCATION_OCCUPIED":"У цій теці вже є інша встановлена копія. Виберіть інше розташування.","INSTALL_LOCATION_UNAVAILABLE":"Місце встановлення недоступне. Повторно під’єднайте диск або виберіть інше розташування і спробуйте ще раз.","INSTALL_SELECTION_MATCHED_NOTHING":"Вибрані компоненти відсутні в цій збірці, тому завантажувати було нічого. Відкрийте параметри встановлення та виберіть знову.","INSTALL_TREE_INCOMPLETE":"Досі не завершено встановлення або оновлення гри чи одного з доповнень. Відновіть процес, а потім спробуйте знову.","INSUFFICIENT_DISK_SPACE":"Недостатньо місця на диску. Звільніть місце та спробуйте знову.","INVALID_INPUT":"Указані хибні дані.","INVALID_STATE":"Лаунчер перебуває в неочікуваному стані. Перезапустіть програму.","IO_ERROR":"Помилка файлової системи.","LAUNCHER_DATA_ACCESS_DENIED":"The launcher can't write to its own data folder. Check that folder's permissions, then try again.","LAUNCHER_DATA_REMOVAL_IN_PROGRESS":"Дані лаунчера вилучаються.","LAUNCHER_DATA_REMOVAL_ISOLATED_DEFAULT_ROOT":"Дані лаунчера неможливо вилучити, поки ізольовані облікові дані використовують звичайну теку даних.","LAUNCHER_DATA_REMOVAL_REFUSED":"Щось досі працює. Закрийте та спробуйте знову.","LAUNCHER_DATA_REMOVED":"Дані лаунчера вилучено. Перезапустіть лаунчер, щоби продовжити.","LAUNCHER_DATA_WRITE_FAILED":"The launcher couldn't save to its own data folder. Try again.","LOOPBACK_BIND_FAILED":"Для входу в систему потрібен локальний порт, який не вдалося відкрити на цьому комп’ютері. Спробуйте ще раз і перезавантажте комп’ютер, якщо це повторюватиметься.","LOOPBACK_BIND_NOT_PERMITTED":"Для входу потрібен локальний порт, і програмне забезпечення безпеки на цьому комп’ютері блокує його. Перевірте налаштування брандмауера й спробуйте ще раз.","LOOPBACK_PORT_UNAVAILABLE":"Цей комп’ютер не мав вільного локального порту для завершення входу. Спробуйте за мить знову або перезавантажте комп’ютер, якщо це повторюватиметься.","NETWORK_ERROR":"Помилка мережі. Перевірте з’єднання та спробуйте ще раз.","NOT_FOUND":"Запитуваний елемент не знайдено.","PARENT_DIRECTORY_MISMATCH":"Доповнення можна встановити лише до теки його гри. Натомість установіть його безпосередньо з гри.","PARENT_INSTALL_STARTING":"Гра, у якій це запускається, ще готується до встановлення. Спробуйте ще раз за хвильку.","PARENT_NOT_INSTALLED":"Це запускається в грі, яку не встановлено. Установіть гру, потім спробуйте ще раз.","PLATFORM_UNAVAILABLE":"Ця гра недоступна на вашій платформі.","PREREQ_INSTALL_FAILED":"Неможливо запустити гру: компонент, необхідний для цієї гри, не вдалося інсталювати. Спробуйте ще раз, або відновіть інсталяцію.","PRODUCT_NOT_AVAILABLE":"Цей продукт недоступний для вашого облікового запису.","PROJECT_NAME_TAKEN":"Тека з такою назвою проєкту вже існує в цьому місці. Виберіть іншу назву або розташування.","PROJECT_UNAVAILABLE":"Цей проєкт переміщено або видалено, або не вдається прочитати його файл.","RATE_LIMITED":"Надто багато спроб. Зачекайте й спробуйте ще раз.","SELF_UPDATE_NOT_WRITABLE":"Ви не маєте дозволу на оновлення лаунчера в його поточній теці. Попросіть адміністратора встановити оновлення або перемістіть лаунчер до теки, яка належить вам.","SELF_UPDATE_UNAVAILABLE":"Наразі в наявності жодного оновлення лаунчера. Спробуйте пізніше.","SERIALIZATION_ERROR":"Лаунчер отримав від однієї зі служб несподівані дані.","SERVER_ERROR":"Служба недоступна. Спробуйте знову незабаром.","SIGN_IN_ALREADY_IN_PROGRESS":"Вхід досі завершується. Зачекайте й спробуйте ще раз.","UPDATE_REQUIRED":"Ця гра оновлюється. Ви зможете грати після завершення оновлення."}`,
+      `{"ADDON_NOT_READY":"Частина цієї гри ще не встановлена або не оновлена. Відновіть або оновіть гру чи вимкніть доповнення в {{label}}, а потім спробуйте знову.","ALREADY_INSTALLING":"Вже встановлюється або встановлено","ARTIFACT_NOT_RELEASED":"Ця гра наразі недоступна. Перевірте згодом, ближче до дати виходу.","AUTH_ERROR":"Помилка входу. Увійдіть ще раз.","CACHE_CORRUPTED":"Локальні дані було пошкоджено та скинуто.","COMPONENT_LIST_UNAVAILABLE":"Не вдалося зчитати параметри встановлення цієї гри. Перевірте з’єднання і спробуйте ще раз.","DATA_DRIVE_FULL":"На диску з даними запускача немає вільного місця. Звільніть місце на накопичувачі та спробуйте знову.","DOWNLOAD_ERROR":"Неможливо завершити завантаження.","DOWNLOAD_NOT_PERMITTED":"Наразі неможливо завантажити гру для цього облікового запису.","ENGINE_EDITOR_RUNNING":"Ці файли використовує Unreal Editor. Закрийте його та спробуйте знову.","EOS_ERROR":"Epic Online Services не відповідають. Деякі соціальні та внутрішньоігрові можливості можуть бути недоступні.","EULA_DECLINED":"Вам потрібно прийняти ліцензійну угоду, щоб продовжити.","EULA_UNVERIFIED":"Не вдалося перевірити ліцензійну угоду цієї гри. Під’єднайтеся до інтернету, а потім спробуйте знову.","FAB_ANOTHER_BUILD_OFFLINE":"Ви зараз поза мережею. Завантажена копія цього елемента несумісна з цією версією рушія. Щоб продовжити, підключіться до інтернету.","FAB_ERROR":"Fab не вдалося це завершити. Спробуйте ще раз за хвильку.","FEEDBACK_CONTENT_REJECTED":"Перепрошуємо, ми не можемо надіслати цей відгук, оскільки він містить неприйнятну лексику, зображення або особисту інформацію. Будь ласка, перефразуйте свій відгук або вилучіть знімок екрана.","FEEDBACK_REJECTED":"Сервер відхилив цей звіт. Проблема полягає не у процедурі входу, тому повторний вхід не допоможе. Якщо це продовжуватиметься, спробуйте іншу мережу.","FEEDBACK_TOO_LARGE":"Цей звіт занадто великий для надсилання. Спробуйте знімок екрана меншого розміру або надішліть звіт без нього.","FILES_IN_USE":"Деякі файли використовуються, тому не вдалося завершити операцію. Закрийте програми, які їх використовують, і повторіть спробу.","FILES_STAY_DAMAGED":"Деякі файли цієї гри залишилися пошкодженими навіть після кількох повторних завантажень. Зазвичай це означає, що їх змінює якась програма на цьому комп’ютері, як-от антивірус, або ж виникають несправності з пам’яттю чи диском. Перевірте їх або встановіть гру на інший диск.","GAME_IN_ACTIVE_OPERATION":"Ця гра встановлюється, оновлюється або перевіряється. Спробуйте знову після завершення процесу.","IMPORTED_SELECTION_UNAVAILABLE":"Дані про встановлення цієї гри в попередній програмі запуску відсутні, тому її завантаження неможливо відновити. Видаліть гру й установіть її знову.","INSTALLATION_NEEDS_REPAIR":"Для цієї гри необхідно інсталювати обов’язковий компонент, і його інстальовані дані неповні. Відновіть інсталяцію, потім спробуйте ще раз.","INSTALL_DRIVE_CORRUPT":"Диск, на якому встановлено цю гру, має помилки. Перевірте диск на наявність помилок або встановіть гру на інший диск.","INSTALL_FOLDER_NOT_WRITABLE":"Лаунчер не має дозволу на зміну файлів у теці цієї гри, оскільки вона доступна лише для читання або захищена.","INSTALL_FOLDER_REMOVED":"Теку встановлення цієї гри вилучено. Установіть гру знову, щоб грати.","INSTALL_LOCATION_NOT_RESPONDING":"Диск для встановлення перестав відповідати. Перевірте, чи є з’єднання та чи все працює, а потім спробуйте знову.","INSTALL_LOCATION_OCCUPIED":"У цій теці вже є інша встановлена копія. Виберіть інше розташування.","INSTALL_LOCATION_UNAVAILABLE":"Місце встановлення недоступне. Повторно під’єднайте диск або виберіть інше розташування і спробуйте ще раз.","INSTALL_SELECTION_MATCHED_NOTHING":"Вибрані компоненти відсутні в цій збірці, тому завантажувати було нічого. Відкрийте параметри встановлення та виберіть знову.","INSTALL_TREE_INCOMPLETE":"Досі не завершено встановлення або оновлення гри чи одного з доповнень. Відновіть процес, а потім спробуйте знову.","INSUFFICIENT_DISK_SPACE":"Недостатньо місця на диску. Звільніть місце та спробуйте знову.","INVALID_INPUT":"Указані хибні дані.","INVALID_STATE":"Лаунчер перебуває в неочікуваному стані. Перезапустіть програму.","IO_ERROR":"Помилка файлової системи.","LAUNCHER_DATA_ACCESS_DENIED":"The launcher can't write to its own data folder. Check that folder's permissions, then try again.","LAUNCHER_DATA_REMOVAL_IN_PROGRESS":"Дані лаунчера вилучаються.","LAUNCHER_DATA_REMOVAL_ISOLATED_DEFAULT_ROOT":"Дані лаунчера неможливо вилучити, поки ізольовані облікові дані використовують звичайну теку даних.","LAUNCHER_DATA_REMOVAL_REFUSED":"Щось досі працює. Закрийте та спробуйте знову.","LAUNCHER_DATA_REMOVED":"Дані лаунчера вилучено. Перезапустіть лаунчер, щоби продовжити.","LAUNCHER_DATA_WRITE_FAILED":"The launcher couldn't save to its own data folder. Try again.","LOOPBACK_BIND_FAILED":"Для входу в систему потрібен локальний порт, який не вдалося відкрити на цьому комп’ютері. Спробуйте ще раз і перезавантажте комп’ютер, якщо це повторюватиметься.","LOOPBACK_BIND_NOT_PERMITTED":"Для входу потрібен локальний порт, і програмне забезпечення безпеки на цьому комп’ютері блокує його. Перевірте налаштування брандмауера й спробуйте ще раз.","LOOPBACK_PORT_UNAVAILABLE":"Цей комп’ютер не мав вільного локального порту для завершення входу. Спробуйте за мить знову або перезавантажте комп’ютер, якщо це повторюватиметься.","NETWORK_ERROR":"Помилка мережі. Перевірте з’єднання та спробуйте ще раз.","NOT_ENTITLED":"This isn't in your account yet. Try again to accept its license and add it.","NOT_FOUND":"Запитуваний елемент не знайдено.","PARENT_DIRECTORY_MISMATCH":"Доповнення можна встановити лише до теки його гри. Натомість установіть його безпосередньо з гри.","PARENT_INSTALL_STARTING":"Гра, у якій це запускається, ще готується до встановлення. Спробуйте ще раз за хвильку.","PARENT_NOT_INSTALLED":"Це запускається в грі, яку не встановлено. Установіть гру, потім спробуйте ще раз.","PLATFORM_UNAVAILABLE":"Ця гра недоступна на вашій платформі.","PREREQ_INSTALL_FAILED":"Неможливо запустити гру: компонент, необхідний для цієї гри, не вдалося інсталювати. Спробуйте ще раз, або відновіть інсталяцію.","PRODUCT_NOT_AVAILABLE":"Цей продукт недоступний для вашого облікового запису.","PROJECT_NAME_TAKEN":"Тека з такою назвою проєкту вже існує в цьому місці. Виберіть іншу назву або розташування.","PROJECT_UNAVAILABLE":"Цей проєкт переміщено або видалено, або не вдається прочитати його файл.","RATE_LIMITED":"Надто багато спроб. Зачекайте й спробуйте ще раз.","SELF_UPDATE_NOT_WRITABLE":"Ви не маєте дозволу на оновлення лаунчера в його поточній теці. Попросіть адміністратора встановити оновлення або перемістіть лаунчер до теки, яка належить вам.","SELF_UPDATE_UNAVAILABLE":"Наразі в наявності жодного оновлення лаунчера. Спробуйте пізніше.","SERIALIZATION_ERROR":"Лаунчер отримав від однієї зі служб несподівані дані.","SERVER_ERROR":"Служба недоступна. Спробуйте знову незабаром.","SIGN_IN_ALREADY_IN_PROGRESS":"Вхід досі завершується. Зачекайте й спробуйте ще раз.","UPDATE_REQUIRED":"Ця гра оновлюється. Ви зможете грати після завершення оновлення."}`,
     ),
     byCodeOnMac: {
       INSTALL_DRIVE_CORRUPT: `Диск, на який установлено цю гру, містить помилки. Виправте це за допомогою функції «Перша допомога» в Дисковій утиліті на macOS або встановіть гру на інший диск.`,
@@ -435,8 +441,8 @@ var t = e({ default: () => m }),
     },
     unknown: `Щось пішло не так. Спробуйте знову.`,
   },
-  C = e({ default: () => w }),
-  w = {
+  w = e({ default: () => T }),
+  T = {
     accept: `Прийняти`,
     accepting: `Приймання…`,
     dismiss: `Відхилити`,
@@ -445,8 +451,8 @@ var t = e({ default: () => m }),
     readAndAgree: `Я приймаю умови прочитаної мною ліцензійної угоди з кінцевим користувачем`,
     title: `Ліцензійна угода з кінцевим користувачем`,
   },
-  T = e({ default: () => E }),
-  E = {
+  E = e({ default: () => D }),
+  D = {
     badge: { aria: `Керується {{store}}. Оновлення не керуються Epic Games.` },
     filters: { source: `Джерело` },
     launch: {
@@ -475,8 +481,8 @@ var t = e({ default: () => m }),
       tooltip: `Цю гру встановлено через {{store}}; керувати нею можна там. Відкрийте {{store}}, щоб установити, оновити або відновити її.`,
     },
   },
-  D = e({ default: () => ee }),
-  ee = {
+  ee = e({ default: () => O }),
+  O = {
     addToProject: {
       cancel: `Скасувати`,
       createProject: {
@@ -556,8 +562,8 @@ var t = e({ default: () => m }),
     },
     reveal: { onDisk: `Показати на диску` },
   },
-  O = e({ default: () => k }),
-  k = {
+  k = e({ default: () => A }),
+  A = {
     cancel: `Скасувати`,
     consent: `The information you include is sent to Epic`,
     description: {
@@ -601,8 +607,8 @@ var t = e({ default: () => m }),
     },
     uploadLogs: { label: `Вивантажити журнали` },
   },
-  A = e({ default: () => j }),
-  j = {
+  j = e({ default: () => M }),
+  M = {
     removeV1: {
       blocked: {
         downloadInProgress: `У старому лаунчері Epic Games досі триває зупинення завантаження чи відновлення. Трохи зачекайте, а потім знову виберіть {{label}}.`,
@@ -712,8 +718,8 @@ var t = e({ default: () => m }),
       title: `Еволюція лаунчера Epic Games`,
     },
   },
-  M = e({ default: () => N }),
-  N = {
+  N = e({ default: () => P }),
+  P = {
     actions: {
       addToCollection: `Додати до колекції`,
       addToFavorites: `Додати до улюблених`,
@@ -1132,8 +1138,8 @@ var t = e({ default: () => m }),
       title: `Видалити {{title}}?`,
     },
   },
-  P = e({ default: () => F }),
-  F = {
+  F = e({ default: () => I }),
+  I = {
     bottomBar: {
       found_one: `Знайдено {{count}} гру`,
       found_other: `Знайдено ігор: {{count}}`,
@@ -1170,8 +1176,8 @@ var t = e({ default: () => m }),
       imported_zero: `Жодного елементу не імпортовано.`,
     },
   },
-  I = e({ default: () => L }),
-  L = {
+  L = e({ default: () => R }),
+  R = {
     error: {
       cancelled: `Установлення скасовано.`,
       close: `Закрити`,
@@ -1246,8 +1252,8 @@ var t = e({ default: () => m }),
       title: `Видалити {{appName}}?`,
     },
   },
-  R = e({ default: () => z }),
-  z = {
+  z = e({ default: () => B }),
+  B = {
     card: { untitledSubscription: `Підписка` },
     collectionDetail: {
       backAria: `Повернутися до колекції`,
@@ -1546,7 +1552,6 @@ var t = e({ default: () => m }),
     segments: {
       allContent: `Увесь вміст`,
       apps: `Застосунки та редактори`,
-      backends: `Бекенди FN`,
       favorites: `Улюблені`,
       games: `Ігри`,
     },
@@ -1582,7 +1587,6 @@ var t = e({ default: () => m }),
       apps: `Застосунки та редактори`,
       appsAndEditors: `Застосунки та редактори`,
       aria: `Вкладки бібліотеки`,
-      backends: `Бекенди FN`,
       collections: `Колекції`,
       favorites: `Улюблені`,
       filteredCount: `Вашим фільтрам відповідають: {{filtered}} з {{total}}`,
@@ -1609,7 +1613,6 @@ var t = e({ default: () => m }),
       category: {
         all: `Усі`,
         apps: `Застосунки та редактори`,
-        backends: `Бекенди FN`,
         favorites: `Улюблені`,
         games: `Ігри`,
       },
@@ -1618,8 +1621,8 @@ var t = e({ default: () => m }),
       installedChip: `Лише встановлені`,
     },
   },
-  B = e({ default: () => V }),
-  V = {
+  V = e({ default: () => H }),
+  H = {
     infoPlist: {
       NSBluetoothAlwaysUsageDescription: `Для підтримки роботи платіжних служб лаунчеру Epic Games потрібен доступ до Bluetooth.`,
       NSInputMonitoringUsageDescription: `Лаунчер Epic Games використовує відстеження введення з клавіатури, лише якщо ввімкнено режим «тисни й говори». Це ніколи не використовується у фоновому режимі.`,
@@ -1627,8 +1630,8 @@ var t = e({ default: () => m }),
       NSSpeechRecognitionUsageDescription: `Лаунчер Epic Games використовує розпізнавання мовлення лише тоді, коли працює диктування для перетворення мовлення на текст — заповнення вашими словами текстового чату. Це ніколи не використовується у фоновому режимі.`,
     },
   },
-  H = e({ default: () => U }),
-  U = {
+  U = e({ default: () => W }),
+  W = {
     actions: {
       getClient: `Отримати {{client}}`,
       linkAccount: `Пов’яжіть облікові записи`,
@@ -1686,8 +1689,8 @@ var t = e({ default: () => m }),
       runsThrough: `Діє до {{client}}.`,
     },
   },
-  W = e({ default: () => G }),
-  G = {
+  G = e({ default: () => K }),
+  K = {
     about: {
       attributions: {
         description: `Відкрите програмне забезпечення, включене до лаунчера`,
@@ -2158,8 +2161,8 @@ var t = e({ default: () => m }),
     },
     title: `Налаштування`,
   },
-  K = e({ default: () => q }),
-  q = {
+  q = e({ default: () => J }),
+  J = {
     gameInvites: {
       accept: `Прийняти`,
       decline: `Відхилити`,
@@ -2180,8 +2183,8 @@ var t = e({ default: () => m }),
       loading: `Завантаження соціальної панелі`,
     },
   },
-  J = e({ default: () => Y }),
-  Y = {
+  Y = e({ default: () => X }),
+  X = {
     app: { menu: { go: `Перейти`, settings: `Налаштування…` } },
     product: { name: `Лаунчер Epic Games` },
     social: {
@@ -2262,8 +2265,8 @@ var t = e({ default: () => m }),
 Якщо Windows установлює або оновлює його, зачекайте трохи й виберіть «Повторити спробу». В іншому разі встановіть його з https://developer.microsoft.com/microsoft-edge/webview2/ і виберіть «Повторити спробу».`,
     },
   },
-  X = e({ default: () => Z }),
-  Z = {
+  Z = e({ default: () => Q }),
+  Q = {
     article: {
       desc: {
         fullReleaseNotes: `Лише деякі новинки в {{release}}. Вичерпний список наведено у примітках до випуску.`,
@@ -2452,8 +2455,8 @@ var t = e({ default: () => m }),
       tag: { news: `Новини`, release: `Випуск` },
     },
   },
-  Q = e({ default: () => $ }),
-  $ = {
+  $ = e({ default: () => te }),
+  te = {
     autoUpdate: {
       description: `Автоматично завантажувати оновлення для цієї версії, коли вони стануть доступними`,
       saveFailed: `Не вдалося зберегти параметр автоматичного оновлення. Спробуйте ще раз.`,
@@ -3013,8 +3016,8 @@ var t = e({ default: () => m }),
     },
     type: { engine: `Рушій`, service: `Служба`, tool: `Інструмент автора`, uefn: `UEFN` },
   },
-  te = e({ default: () => ne }),
-  ne = {
+  ne = e({ default: () => re }),
+  re = {
     category: { fix: `Виправлення помилок`, update: `Оновити` },
     close: `Закрити`,
     doNotShowAgain: `Більше не показувати`,
@@ -3027,26 +3030,26 @@ var t = e({ default: () => m }),
   };
 export {
   t as S,
-  C as _,
-  K as a,
-  _ as b,
-  B as c,
-  P as d,
-  M as f,
-  T as g,
-  D as h,
-  J as i,
-  R as l,
-  O as m,
-  Q as n,
-  W as o,
-  A as p,
-  X as r,
-  H as s,
-  te as t,
-  I as u,
-  x as v,
-  h as x,
-  y,
+  w as _,
+  q as a,
+  v as b,
+  V as c,
+  F as d,
+  N as f,
+  E as g,
+  ee as h,
+  Y as i,
+  z as l,
+  k as m,
+  $ as n,
+  G as o,
+  j as p,
+  Z as r,
+  U as s,
+  ne as t,
+  L as u,
+  S as v,
+  g as x,
+  b as y,
 };
 //# sourceMappingURL=locale-uk.js.map

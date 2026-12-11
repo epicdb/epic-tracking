@@ -1,21 +1,25 @@
 import { n as e } from "./rolldown-runtime.js";
-var t = e({ default: () => m }),
+var t = e({ default: () => h }),
   n = { epicGames: `EPIC GAMES`, launcher: `Epic Games Launcher` },
-  r = {
+  r = JSON.parse(
+    `{"accountBanned":"Clips isn't available for this account","accountBannedBody":"This Epic account can't save or watch clips right now. If you think this is a mistake, contact Player Support.","accountBannedSupport":"Spieler-Support kontaktieren","addSticker":"Sticker hinzufügen","banner":{"connectedAccount":"Verknüpftes Konto","crossPlatform":"Your clips go wherever you play: clips you record on your phone or console show up here too.","hint":"Create a clip to dismiss this message","nintendo":"Nintendo","noLinks":"Clipping is now available in Fortnite. Clip on PC with this Epic account, or link your PlayStation, Xbox or Nintendo account to it to clip on console too.","pc":"PC","playStation":"PlayStation","title":"Clipping available","xbox":"Xbox"},"bringToFront":"Nach vorne bringen","clearFilters":"Filter aufheben","composeCancel":"Cancel highlight reel","delete":"Clip löschen","deleteAccept":"Löschen","deleteBody":"Möchtest du diesen Clip wirklich löschen? Das Löschen kann nicht rückgängig gemacht werden.","deleteCancel":"Abbrechen","deleteFailed":"Der Clip konnte nicht gelöscht werden. Versuche es erneut.","deleteManyBody":"Are you sure you want to delete these clips? Deleting them can't be undone.","deleteManyFailed":"Couldn't delete the clips. Try again.","deleteManyTitle":"{count, plural, one {Delete # clip?} other {Delete # clips?}}","deleteManyWithReelsBody":"Are you sure you want to delete these clips? Highlight reels that use them are deleted with them. Deleting can't be undone.","deleteManyWithReelsTitle":"{count, plural, one {Delete # clip and highlight reels?} other {Delete # clips and highlight reels?}}","deleteSelected":"Löschen","deleteTitle":"Clip löschen?","deleteWithReelsBody":"Möchtest du diesen Clip wirklich löschen? Highlight-Reels, die dieses verwenden, werden damit gelöscht. Das Löschen kann nicht rückgängig gemacht werden.","deleteWithReelsCount":"{count, plural, one {This also deletes # highlight reel.} other {This also deletes # highlight reels.}}","deleteWithReelsTitle":"Clip und Highlight-Reels löschen?","displayMode":"Clip-Anzeigemodus ändern","edit":"Bearbeiten","edited":"Bearbeitet","editorCancel":"Abbrechen","editorDiscard":"Verwerfen","editorDiscardBody":"Deine Bearbeitungen an diesem Clip gehen verloren.","editorDiscardTitle":"Änderungen verwerfen?","editorKeep":"Weiter bearbeiten","editorSave":"Speichern","editorSaveFailed":"Deine Bearbeitung konnte nicht gespeichert werden. Versuche es erneut.","empty":"Keine Magazine","emptyCombined":"Leer filtern","emptyCombinedDescription":"Für diesen Filter wurden keine Clips gefunden.","emptyDescription":"Erstelle Clips im Spiel und sie werden hier angezeigt.","emptyFavorites":"Keine Favoriten","emptyFavoritesDescription":"Wähle das Herz bei einem Clip aus, um ihn zu deinen Favoriten hinzuzufügen.","emptyFortnite":"Keine Fortnite-Clips","emptyFortniteDescription":"Erstelle Clips in Fortnite, um sie diesem Filter hinzuzufügen.","emptyReels":"Keine Highlight-Reels","emptyReelsDescription":"Wähle „Highlight-Reel erstellen“, um eines aus deinen Clips zu machen.","emptyRocketLeague":"Keine Rocket League-Clips","emptyRocketLeagueDescription":"Erstellt Clips in Rocket League, um sie diesem Filter hinzuzufügen.","emptyUnseen":"Auf dem neuesten Stand","emptyUnseenDescription":"Du hast dir alle Clips in deiner Bibliothek angesehen. Erstelle mehr Clips im Spiel!","eventElimination":"Eliminierung","eventGoal":"Ziel","eventVictoryRoyale":"Epischer Sieg","expiresIn":"{count, plural, one {Expires in # day} other {Expires in # days}}","expiry":{"body":"{count, plural, one {Attention! Your unwatched clips will expire after # day. Watch your clips to ensure they're saved!} other {Attention! Your unwatched clips will expire after # days. Watch your clips to ensure they're saved!}}","ok":"OK","title":"Ablaufende Clips"},"export":"Exportieren","exportCancel":"Cancel export","exportFailed":"Dieser Clip konnte nicht exportiert werden.","exported":"Exportiert","favoriteAria":"{{game}}-Clip zu Favoriten hinzufügen","favoriteFailed":"Favoriten konnten nicht aktualisiert werden. Versuche es erneut.","filterClear":"Entfernen","filterClose":"Filter schließen","filterFavorites":"Favoriten","filterGame":"Spiel","filterPanel":"Clip-Filter","filterReels":"Highlight-Reels","filterShow":"Anzeigen","filterUnseen":"Unsichtbar","filters":"Filter","forbidden":"Dieses Konto kann keine Clips sehen","gameFortnite":"Fortnite","gameRocketLeague":"Rocket League","island":{"label":"Spiele die Insel aus dem Clip hier:"},"listFailed":"Deine Clips konnten nicht geladen werden.","loadMoreFailed":"Weitere Clips konnten nicht geladen werden","loadingMore":"Magazine werden geladen","more":"Mehr Clip-Aktionen","mute":"Stumm schalten","newCount":"{count, plural, one {# new clip} other {# new clips}}","newCountMany":"Mehr als 9 neue Magazine","newTag":"Neu","next":"Nächster Clip","pause":"Pausieren","play":"Spielen","playFailed":"Dieser Clip kann nicht abgespielt werden.","previous":"Vorheriger Clip","processingBanner":{"description":"Es kann einige Minuten dauern, bis Clips empfangen werden.","title":"{count, plural, one {# clip processing…} other {# clips processing…}}"},"progressCompose":"Creating highlight reel","progressExport":"Exporting clip","progressMore":"{{more}} mehr","recordHint":"On PC, hold Esc in game to save a clip. You can change the key in the game's settings, under Controls.","reel":"Highlight-Reel","reelBuild":"Create highlight reel","reelCreate":"Create highlight reel","reelCreateAction":"Erstellen","reelCreateFailed":"Couldn't create the highlight reel.","reelFailed":"Couldn't create this highlight reel.","reelHint":"Pick {{min}} to {{max}} clips","reelMoveDown":"Nach unten bewegen","reelMoveUp":"Nach oben bewegen","reelOrder":"Highlight reel order","reelPickedClip":"{{clip}}, number {{position}} in the reel","reelPreviewClip":"Play clip {{index}} of {{count}}","reelPreviewEmpty":"Pick clips to preview your highlight reel","reelRemove":"Entfernen","reelSummary":"{{picked}} of {{max}} clips · {{duration}}","refresh":"Aktualisieren","refreshFailed":"Deine Clips konnten nicht aktualisiert werden","removeSticker":"Sticker entfernen","replay":"Wiederholen","retry":"Erneut versuchen","seek":"Springen","select":"Auswählen","selectCancel":"Abbrechen","selectedCount":"{count, plural, one {# selected} other {# selected}}","showInFolder":"In Ordner anzeigen","staff":{"heading":"Clips","linkLabel":"Postparty link","linkState":{"linked":"Verknüpft","notLinked":"Not linked","unknown":"Unbekannt"},"linkStatus":"{{state}} · {{accountId}}","mockActionsDescription":"Favorite, mark as viewed, delete, save edit and create highlight reel fail for every clip, mock clips included.","mockActionsLabel":"Fehlgeschlagene simulierte Clip-Aktionen","mockBanDescription":"Shows the ban notice in place of the library, as if the account link answered banned. Nothing is signed out.","mockBanLabel":"Mock account ban","mockClipsDescription":"Adds mock tiles made from your newest loaded clip that can play: a basic one, one per upload status, one whose media won't load, unseen, seen and favorite, edited, each event, three near expiry and three highlight reels (not composed, composed, compose fails). You can favorite and delete the mock tiles; that changes only the mocks. They can't be put in a highlight reel. With no such clip loaded, it adds nothing.","mockClipsLabel":"Mock-Clips","mockConsolesDescription":"The clipping available banner lists an Xbox, a PlayStation and a Nintendo account. The banner shows only with no clips.","mockConsolesLabel":"Mock linked consoles","mockExpiryReminderDescription":"Ab deinem nächsten Besuch der Clips wird die einmalige Erinnerung an ablaufende Clips jedes Mal 3 Sekunden nach dem Öffnen der Clips angezeigt, als wäre sie noch nie angezeigt worden. Es wird nie wie dargestellt gespeichert.","mockExpiryReminderLabel":"Erinnerung an ablaufende Mock-Clips","mockLatencyDescription":"Wartet so lange vor jeder Galerie-Anfrage. Tritt bei der nächsten Anfrage in Kraft. Aktualisiere, um es in der Liste anzuzeigen.","mockLatencyLabel":"Schein-Netzwerksimulation für langsame Verbindung","mockListFailureDescription":"Die erste Seite der Clipliste schlägt fehl. Aktualisiere die Seite, um es zu sehen.","mockListFailureLabel":"Mock-Listenfehler","mockListLoadingDescription":"Hält die Clip-Liste auf seinem Lade-Skelett, während dies aktiv ist.","mockListLoadingLabel":"Test-Ladeliste","mockNextPageDescription":"Jede Seite nach der ersten schlägt fehl, sodass beim Herunterscrollen die Schaltfläche für einen erneuten Versuch angezeigt wird. Benötigt mehr als eine Seite mit Clips.","mockNextPageLabel":"Fehler bei simulierter nächster Seite","mockOfflineDescription":"Jede Galerieanfrage schlägt fehl, als ob das Netzwerk offline wäre. Geladene Clips bleiben bestehen; aktualisieren, um den Fehler anzuzeigen.","mockOfflineLabel":"Mock offline","mockOption":{"custom":"Benutzerdefiniert","download":"Download","empty":"Leer","failed":"Fehlgeschlagen","forbidden":"Verboten (403)","off":"Aus","render":"Render","unavailable":"Nicht verfügbar","unsupported":"Nicht unterstützt","write":"Schreiben"},"mockPlayFailureDescription":"Kein Videoclip kann im Viewer abgespielt werden.","mockPlayFailureLabel":"Fehler bei der Testwiedergabe","mockSeconds":"{{count}} s","mockStickersDescription":"Die Sticker-Liste des Editors ist leer oder konnte nicht geladen werden. Unter „Für diesen Clip“ werden bei „Benutzerdefiniert“ ebenfalls die ersten drei Sticker als dem Clip zugehörig angezeigt.","mockStickersLabel":"Mock-Sticker","mockTile":{"basic":"Einfacher Clip","broken":"Medien werden nicht geladen","caption":"Mock: {{what}}","edited":"Bearbeitet","elimination":"Eliminierung","expiryToday":"Läuft heute ab","expiryUrgent":"Läuft morgen ab","expiryWarning":"Läuft in 4 Tagen ab","favorite":"Gesehen und favorisiert","goal":"Ziel","reelFails":"Highlight reel, compose fails","reelNew":"Highlight reel, not composed","reelReady":"Highlight reel, composed","statusBlocked":"Blockiert","statusPendingModeration":"Ausstehende Moderation","statusProcessing":"Wird bearbeitet","statusQueued":"In der Warteschlange","statusUnknown":"Unbekannter Status","unseen":"Unsichtbar","victory":"Epischer Sieg"},"mockVideoDescription":"Saving a clip to this computer and composing a highlight reel fail for this reason.","mockVideoLabel":"Mock-Export fehlgeschlagen","unlinkBody":"Your clips are kept. The launcher won't link this account again until you sign in again or restart it.","unlinkButton":"Verknüpfung aufheben","unlinkCancel":"Abbrechen","unlinkConfirm":"Verknüpfung aufheben","unlinkDescription":"Unlinks this account from Postparty. Clips are kept.","unlinkFailed":"The account couldn't be unlinked. Try again.","unlinkLabel":"Postparty connection","unlinkRateLimited":"Postparty allows one unlink a minute. Try again in a minute.","unlinkTitle":"Unlink Postparty?"},"stickersAll":"Sticker","stickersCustom":"Für diesen Clip","stickersEmpty":"Keine Sticker verfügbar","stickersFailed":"Etwas ist schiefgelaufen. Sticker konnten nicht geladen werden.","title":"Clips","trimEndLabel":"Ende zuschneiden","trimRange":"{{start}} – {{end}} · {{length}}s","trimStartLabel":"Anfang zuschneiden","unavailable":"Clips konnten nicht geladen werden.","unavailableRefused":"Clips ist für dieses Konto nicht verfügbar.","unfavoriteAria":"{{game}}-Clip aus Favoriten entfernen","unmute":"Laut schalten","uploadStatus":{"blocked":"Blockiert","pendingModeration":"Ausstehende Moderation","processing":"Wird bearbeitet","queued":"In der Warteschlange","unknown":"Unbekannter Status"}}`,
+  ),
+  i = {
     copyDetails: `Fehlerdetails kopieren`,
     reload: `Neu laden`,
     reloadPrompt: `Ein unerwarteter Fehler ist aufgetreten. Bitte versuche, neu zu laden.`,
     title: `Etwas ist schiefgelaufen.`,
     unexpected: `Ein unerwarteter Fehler ist aufgetreten.`,
   },
-  i = { createFailed: `Fab konnte nicht geöffnet werden. Versuche es in einigen Minuten erneut.` },
-  a = {
+  a = { createFailed: `Fab konnte nicht geöffnet werden. Versuche es in einigen Minuten erneut.` },
+  o = {
     restoredNotice: `Die Spiele und Apps, die du beim Deinstallieren des Launchers behalten hast, sind wieder in deiner Bibliothek.`,
   },
-  o = `Wird geladen\xA0…`,
-  s = {
+  s = `Wird geladen\xA0…`,
+  c = {
     autoAddedNotice: `{{label}} wurde deiner oberen Leiste hinzugefügt`,
     autoAddedNoticeAction: `Anpassen`,
+    clips: `Clips`,
     communities: `Communitys`,
     develop: `Entwicklung`,
     developerNews: `Entwickler-Neuigkeiten`,
@@ -35,7 +39,7 @@ var t = e({ default: () => m }),
     trimmedRemovedNotice: `Einige Einträge in der oberen Leiste lagen außerhalb des zulässigen Bereichs und wurden beim Speichern der oberen Leiste entfernt.`,
     unrealEngine: `Unreal Engine`,
   },
-  c = {
+  l = {
     itemAria: `{{title}}`,
     launchAria: `{{title}} starten`,
     notInstalled: `Nicht installiert`,
@@ -45,7 +49,7 @@ var t = e({ default: () => m }),
     running: `Wird ausgeführt`,
     title: `Schnellstart`,
   },
-  l = {
+  u = {
     emptyBody: `Spiele und Apps, die du startest, werden hier angezeigt.`,
     emptyTitle: `Keine kürzlich gestarteten Spiele`,
     itemAria: `{{title}}`,
@@ -60,13 +64,14 @@ var t = e({ default: () => m }),
     title: `Kürzlich gestartet`,
     triggerAria: `Zuletzt gespielte Spiele`,
   },
-  u = {
+  d = {
     account: `Mein Account`,
     accountBalance: `Account-Guthaben`,
     changeAccount: `Account wechseln`,
     coupons: `Gutscheine`,
     epicRewards: `Epic-Belohnungen`,
     exit: `Beenden`,
+    fabRefundPolicy: `Fab-Rückerstattungsrichtlinie`,
     gifts: `Geschenke`,
     menuAria: `Shell-Menü`,
     privacyPolicy: `Datenschutzrichtlinie`,
@@ -83,10 +88,10 @@ var t = e({ default: () => m }),
     termsPolicies: `Nutzungsbedingungen und Richtlinien`,
     triggerAria: `Account-Menü öffnen`,
   },
-  d = {
+  f = {
     createFailed: `Der Store konnte nicht geöffnet werden. Versuche es in einigen Minuten erneut.`,
   },
-  f = {
+  p = {
     applyingHint: `Das kann einen Moment dauern`,
     applyingTitle: `Update wird installiert`,
     applyingVersionLine: `Version {{version}}`,
@@ -122,25 +127,26 @@ var t = e({ default: () => m }),
     retryDownloadTooltip: `Der Update-Download ist fehlgeschlagen. Versuche es erneut.`,
     versionLine: `Deine Version: {{current}}\xA0– Aktuellste Version: {{latest}}`,
   },
-  p = {
+  m = {
     close: `Fenster schließen`,
     maximize: `Fenster maximieren`,
     minimize: `Fenster minimieren`,
     restore: `Fenster wiederherstellen`,
   },
-  m = {
+  h = {
     brand: n,
-    errorBoundary: r,
-    fabWebview: i,
-    keptContent: a,
-    loading: o,
-    navigation: s,
-    quickLaunch: c,
-    recent: l,
-    shellMenu: u,
-    storeWebview: d,
-    update: f,
-    window: p,
+    clips: r,
+    errorBoundary: i,
+    fabWebview: a,
+    keptContent: o,
+    loading: s,
+    navigation: c,
+    quickLaunch: l,
+    recent: u,
+    shellMenu: d,
+    storeWebview: f,
+    update: p,
+    window: m,
     windowMenu: {
       close: `Schließen`,
       maximize: `Maximieren`,
@@ -148,8 +154,8 @@ var t = e({ default: () => m }),
       restore: `Wiederherstellen`,
     },
   },
-  h = e({ default: () => g }),
-  g = {
+  g = e({ default: () => _ }),
+  _ = {
     account: {
       fallback: `Account`,
       settings: `Einstellungen`,
@@ -193,8 +199,8 @@ var t = e({ default: () => m }),
       waitingTitle: `In deinem Browser fortfahren`,
     },
   },
-  _ = e({ default: () => v }),
-  v = {
+  v = e({ default: () => y }),
+  y = {
     actions: {
       back: `Zurück`,
       cancel: `Abbrechen`,
@@ -251,8 +257,8 @@ var t = e({ default: () => m }),
       storeStart: `Store-Inhalte`,
     },
   },
-  y = e({ default: () => b }),
-  b = {
+  b = e({ default: () => x }),
+  x = {
     actions: {
       cancel: `Abbrechen`,
       clearHistoryForever: `Verlauf löschen`,
@@ -408,8 +414,8 @@ var t = e({ default: () => m }),
       resume: `Fortsetzen`,
     },
   },
-  x = e({ default: () => S }),
-  S = {
+  S = e({ default: () => C }),
+  C = {
     byCode: {
       ADDON_NOT_READY: `Ein Teil dieses Spiels ist noch nicht installiert oder auf dem neuesten Stand. Setze das Spiel fort oder aktualisiere es oder schalte das Add-on unter {{label}} aus und versuche es dann erneut.`,
       ALREADY_INSTALLING: `Die Installation läuft bereits oder ist bereits abgeschlossen.`,
@@ -417,14 +423,14 @@ var t = e({ default: () => m }),
       AUTH_ERROR: `Anmeldung fehlgeschlagen Bitte melde dich erneut an.`,
       CACHE_CORRUPTED: `Die lokalen Daten waren beschädigt und wurden zurückgesetzt.`,
       COMPONENT_LIST_UNAVAILABLE: `Die Installationsoptionen dieses Spiels konnten nicht gelesen werden. Überprüfe deine Verbindung und versuche es erneut.`,
-      DATA_DRIVE_FULL: `The drive with the launcher's data is full. Free up space there, then try again.`,
+      DATA_DRIVE_FULL: `Das Laufwerk mit den Daten des Launchers ist voll. Gib dort Speicherplatz frei und versuche es dann erneut.`,
       DOWNLOAD_ERROR: `Der Download konnte nicht abgeschlossen werden.`,
       DOWNLOAD_NOT_PERMITTED: `Dieser Titel kann mit diesem Account derzeit nicht heruntergeladen werden.`,
       ENGINE_EDITOR_RUNNING: `Ein Unreal Editor verwendet diese Dateien. Schließe ihn und versuche es erneut.`,
       EOS_ERROR: `Eine Funktion von Epic Online Services reagiert nicht. Einige soziale und In-Game-Funktionen sind möglicherweise nicht verfügbar.`,
       EULA_DECLINED: `Du musst die Lizenzvereinbarung akzeptieren, um fortzufahren.`,
-      EULA_UNVERIFIED: `This game's license agreement couldn't be checked. Connect to the internet, then try again.`,
-      FAB_ANOTHER_BUILD_OFFLINE: `You're currently offline. Your downloaded copy of this item isn't compatible with this engine version. Please reconnect to the Internet to continue.`,
+      EULA_UNVERIFIED: `Die Lizenzvereinbarung dieses Spiels konnte nicht überprüft werden. Verbinde dich mit dem Internet und versuche es erneut.`,
+      FAB_ANOTHER_BUILD_OFFLINE: `Du bist derzeit offline. Deine heruntergeladene Kopie dieses Eintrags ist nicht mit dieser Engine-Version kompatibel. Bitte verbinde dich wieder mit dem Internet, um fortzufahren.`,
       FAB_ERROR: `Fab konnte das nicht abschließen. Versuche es in einigen Minuten erneut.`,
       FEEDBACK_CONTENT_REJECTED: `Leider können wir dieses Feedback nicht senden, da es unangemessene Ausdrücke, Bilder oder persönliche Daten enthält. Bitte formuliere dein Feedback anders oder entferne den Screenshot.`,
       FEEDBACK_REJECTED: `Der Feedback-Service hat diesen Bericht abgelehnt. Das ist kein Problem mit der Anmeldung, daher hilft es nicht, dich noch einmal anzumelden. Versuche es mit einem anderen Netzwerk, wenn das Problem weiterhin auftritt.`,
@@ -456,6 +462,7 @@ var t = e({ default: () => m }),
       LOOPBACK_BIND_NOT_PERMITTED: `Für die Anmeldung wird ein lokaler Port benötigt, der jedoch von der Sicherheitssoftware auf diesem Computer blockiert wird. Überprüfe deine Firewall-Einstellungen und versuche es noch einmal.`,
       LOOPBACK_PORT_UNAVAILABLE: `Dieser Computer hatte keinen verfügbaren lokalen Port, um die Anmeldung abzuschließen. Versuch es gleich erneut oder starte deinen Computer neu, falls das Problem weiterhin auftritt.`,
       NETWORK_ERROR: `Netzwerkfehler. Überprüfe deine Verbindung und versuche es erneut.`,
+      NOT_ENTITLED: `This isn't in your account yet. Try again to accept its license and add it.`,
       NOT_FOUND: `Der gewünschte Inhalt wurde nicht gefunden.`,
       PARENT_DIRECTORY_MISMATCH: `Dieses Add-on kann nur im Ordner des jeweiligen Spiels installiert werden. Installiere es stattdessen über dieses Spiel.`,
       PARENT_INSTALL_STARTING: `Das Spiel, in dem dies läuft, wird gerade noch installiert. Versuche es in einigen Minuten erneut.`,
@@ -497,8 +504,8 @@ var t = e({ default: () => m }),
     },
     unknown: `Etwas ist schiefgelaufen. Bitte versuche es erneut.`,
   },
-  C = e({ default: () => w }),
-  w = {
+  w = e({ default: () => T }),
+  T = {
     accept: `Annehmen`,
     accepting: `Wird akzeptiert\xA0…`,
     dismiss: `Ablehnen`,
@@ -507,8 +514,8 @@ var t = e({ default: () => m }),
     readAndAgree: `Ich habe die Endbenutzer-Lizenzvereinbarung gelesen und erkläre mich mit den Bedingungen einverstanden.`,
     title: `Endbenutzer-Lizenzvereinbarung`,
   },
-  T = e({ default: () => E }),
-  E = {
+  E = e({ default: () => D }),
+  D = {
     badge: { aria: `Verwaltet von {{store}}. Updates werden nicht von Epic Games verwaltet.` },
     filters: { source: `Quelle` },
     launch: {
@@ -537,8 +544,8 @@ var t = e({ default: () => m }),
       tooltip: `{{store}} hat dieses Spiel installiert und verwaltet es. Öffne {{store}}, um zu installieren, zu aktualisieren oder zu reparieren.`,
     },
   },
-  D = e({ default: () => ee }),
-  ee = {
+  ee = e({ default: () => O }),
+  O = {
     addToProject: {
       cancel: `Abbrechen`,
       createProject: {
@@ -618,8 +625,8 @@ var t = e({ default: () => m }),
     },
     reveal: { onDisk: `Auf Festplatte anzeigen` },
   },
-  O = e({ default: () => k }),
-  k = {
+  k = e({ default: () => A }),
+  A = {
     cancel: `Abbrechen`,
     consent: `The information you include is sent to Epic`,
     description: {
@@ -663,8 +670,8 @@ var t = e({ default: () => m }),
     },
     uploadLogs: { label: `Protokolle hochladen` },
   },
-  A = e({ default: () => j }),
-  j = {
+  j = e({ default: () => M }),
+  M = {
     removeV1: {
       blocked: {
         downloadInProgress: `Ein Download oder eine Reparatur im alten Epic Games Launcher stoppt weiterhin. Warte einen Moment und wähle dann erneut {{label}}.`,
@@ -774,8 +781,8 @@ var t = e({ default: () => m }),
       title: `Der Epic Games Launcher hat sich weiterentwickelt`,
     },
   },
-  M = e({ default: () => N }),
-  N = {
+  N = e({ default: () => P }),
+  P = {
     actions: {
       addToCollection: `Zur Sammlung hinzufügen`,
       addToFavorites: `Zu Favoriten hinzufügen`,
@@ -1263,8 +1270,8 @@ var t = e({ default: () => m }),
       title: `{{title}} deinstallieren?`,
     },
   },
-  P = e({ default: () => F }),
-  F = {
+  F = e({ default: () => I }),
+  I = {
     bottomBar: {
       found_one: `{{count}} Spiel gefunden`,
       found_other: `{{count}} Spiele gefunden`,
@@ -1301,8 +1308,8 @@ var t = e({ default: () => m }),
       imported_zero: `Keine Gegenstände importiert`,
     },
   },
-  I = e({ default: () => L }),
-  L = {
+  L = e({ default: () => R }),
+  R = {
     error: {
       cancelled: `Installation abgebrochen`,
       close: `Schließen`,
@@ -1377,8 +1384,8 @@ var t = e({ default: () => m }),
       title: `{{appName}} deinstallieren?`,
     },
   },
-  R = e({ default: () => z }),
-  z = {
+  z = e({ default: () => B }),
+  B = {
     card: { untitledSubscription: `Abonnement` },
     collectionDetail: {
       backAria: `Zurück zu den Sammlungen`,
@@ -1677,7 +1684,6 @@ var t = e({ default: () => m }),
     segments: {
       allContent: `Alle Inhalte`,
       apps: `Apps und Editoren`,
-      backends: `FN Backends`,
       favorites: `Favoriten`,
       games: `Spiele`,
     },
@@ -1713,7 +1719,6 @@ var t = e({ default: () => m }),
       apps: `Apps und Editoren`,
       appsAndEditors: `Apps und Editoren`,
       aria: `Bibliotheks-Tabs`,
-      backends: `FN Backends`,
       collections: `Sammlungen`,
       favorites: `Favoriten`,
       filteredCount: `{{filtered}} von {{total}} entsprechen deinen Filtern`,
@@ -1737,20 +1742,14 @@ var t = e({ default: () => m }),
       viewModeMenuAria: `Anzeigemodus auswählen`,
     },
     unified: {
-      category: {
-        all: `Alle`,
-        apps: `Apps und Editoren`,
-        backends: `FN Backends`,
-        favorites: `Favoriten`,
-        games: `Spiele`,
-      },
+      category: { all: `Alle`, apps: `Apps und Editoren`, favorites: `Favoriten`, games: `Spiele` },
       categoryGroupAria: `Nach Kategorie filtern`,
       clearAll: `Alles löschen`,
       installedChip: `Nur Installierte`,
     },
   },
-  B = e({ default: () => V }),
-  V = {
+  V = e({ default: () => H }),
+  H = {
     infoPlist: {
       NSBluetoothAlwaysUsageDescription: `Der Epic Games Launcher benötigt Bluetooth-Zugriff, um Zahlungsdienste zu unterstützen.`,
       NSInputMonitoringUsageDescription: `Der Epic Games Launcher überwacht die Tastatureingaben nur, wenn du „Push-to-Talk“ aktivierst. Es wird niemals im Hintergrund verwendet.`,
@@ -1758,8 +1757,8 @@ var t = e({ default: () => m }),
       NSSpeechRecognitionUsageDescription: `Der Epic Games Launcher nutzt die Spracherkennung nur, wenn du die Sprache-zu-Text-Diktierfunktion startest, um das, was du sagst, in Chat-Text umzuwandeln. Es wird niemals im Hintergrund verwendet.`,
     },
   },
-  H = e({ default: () => U }),
-  U = {
+  U = e({ default: () => W }),
+  W = {
     actions: {
       getClient: `{{client}} erhalten`,
       linkAccount: `Verknüpfe deine Konten`,
@@ -1817,8 +1816,8 @@ var t = e({ default: () => m }),
       runsThrough: `Läuft via {{client}}.`,
     },
   },
-  W = e({ default: () => G }),
-  G = {
+  G = e({ default: () => K }),
+  K = {
     about: {
       attributions: {
         description: `Im Launcher enthaltene Open-Source-Software`,
@@ -2289,8 +2288,8 @@ var t = e({ default: () => m }),
     },
     title: `Einstellungen`,
   },
-  K = e({ default: () => q }),
-  q = {
+  q = e({ default: () => J }),
+  J = {
     gameInvites: {
       accept: `Annehmen`,
       decline: `Ablehnen`,
@@ -2311,8 +2310,8 @@ var t = e({ default: () => m }),
       loading: `Freundefenster wird geladen`,
     },
   },
-  J = e({ default: () => Y }),
-  Y = {
+  Y = e({ default: () => X }),
+  X = {
     app: { menu: { go: `Los`, settings: `Einstellungen` } },
     product: { name: `Epic Games Launcher` },
     social: {
@@ -2393,8 +2392,8 @@ Bitte stell sicher, dass keine anderen Instanzen des Launchers mehr geschlossen 
 Falls Windows sie gerade installiert oder aktualisiert, warte einen Moment und wähle „Wiederholen“. Installiere sie andernfalls über https://developer.microsoft.com/microsoft-edge/webview2/ und wähle „Wiederholen“.`,
     },
   },
-  X = e({ default: () => Z }),
-  Z = {
+  Z = e({ default: () => Q }),
+  Q = {
     article: {
       desc: {
         fullReleaseNotes: `Nur ein kleiner Einblick in die Neuerungen von {{release}}. Sieh dir die Veröffentlichungshinweise für die vollständige Liste an.`,
@@ -2586,8 +2585,8 @@ Falls Windows sie gerade installiert oder aktualisiert, warte einen Moment und w
       tag: { news: `Neuigkeiten`, release: `Veröffentlichung` },
     },
   },
-  Q = e({ default: () => $ }),
-  $ = {
+  $ = e({ default: () => te }),
+  te = {
     autoUpdate: {
       description: `Updates für diese Version automatisch herunterladen, wenn sie verfügbar sind`,
       saveFailed: `Die Einstellung für automatische Updates konnte nicht gespeichert werden. Versuche es noch einmal.`,
@@ -3162,8 +3161,8 @@ Falls Windows sie gerade installiert oder aktualisiert, warte einen Moment und w
     },
     type: { engine: `Engine`, service: `Dienst`, tool: `Creator-Tool`, uefn: `UEFN` },
   },
-  te = e({ default: () => ne }),
-  ne = {
+  ne = e({ default: () => re }),
+  re = {
     category: { fix: `Fehlerbehebung`, update: `Aktualisieren` },
     close: `Schließen`,
     doNotShowAgain: `Nicht mehr anzeigen`,
@@ -3176,26 +3175,26 @@ Falls Windows sie gerade installiert oder aktualisiert, warte einen Moment und w
   };
 export {
   t as S,
-  C as _,
-  K as a,
-  _ as b,
-  B as c,
-  P as d,
-  M as f,
-  T as g,
-  D as h,
-  J as i,
-  R as l,
-  O as m,
-  Q as n,
-  W as o,
-  A as p,
-  X as r,
-  H as s,
-  te as t,
-  I as u,
-  x as v,
-  h as x,
-  y,
+  w as _,
+  q as a,
+  v as b,
+  V as c,
+  F as d,
+  N as f,
+  E as g,
+  ee as h,
+  Y as i,
+  z as l,
+  k as m,
+  $ as n,
+  G as o,
+  j as p,
+  Z as r,
+  U as s,
+  ne as t,
+  L as u,
+  S as v,
+  g as x,
+  b as y,
 };
 //# sourceMappingURL=locale-de.js.map

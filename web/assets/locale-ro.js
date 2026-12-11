@@ -1,21 +1,25 @@
 import { n as e } from "./rolldown-runtime.js";
-var t = e({ default: () => m }),
+var t = e({ default: () => h }),
   n = { epicGames: `EPIC GAMES`, launcher: `Epic Games Launcher` },
-  r = {
+  r = JSON.parse(
+    `{"accountBanned":"Clips isn't available for this account","accountBannedBody":"This Epic account can't save or watch clips right now. If you think this is a mistake, contact Player Support.","accountBannedSupport":"Contactează asistența pentru jucători","addSticker":"Adaugă sticker","banner":{"connectedAccount":"Cont conectat","crossPlatform":"Your clips go wherever you play: clips you record on your phone or console show up here too.","hint":"Create a clip to dismiss this message","nintendo":"Nintendo","noLinks":"Clipping is now available in Fortnite. Clip on PC with this Epic account, or link your PlayStation, Xbox or Nintendo account to it to clip on console too.","pc":"PC","playStation":"PlayStation","title":"Clipping available","xbox":"Xbox"},"bringToFront":"Afișează în prim-plan","clearFilters":"Golește filtrele","composeCancel":"Cancel highlight reel","delete":"Șterge clipul","deleteAccept":"Șterge","deleteBody":"Sigur vrei să ștergi acest clip? Ștergerea este ireversibilă.","deleteCancel":"Anulează","deleteFailed":"Nu s-a putut șterge clipul. Încearcă din nou.","deleteManyBody":"Are you sure you want to delete these clips? Deleting them can't be undone.","deleteManyFailed":"Couldn't delete the clips. Try again.","deleteManyTitle":"{count, plural, one {Delete # clip?} other {Delete # clips?}}","deleteManyWithReelsBody":"Are you sure you want to delete these clips? Highlight reels that use them are deleted with them. Deleting can't be undone.","deleteManyWithReelsTitle":"{count, plural, one {Delete # clip and highlight reels?} other {Delete # clips and highlight reels?}}","deleteSelected":"Șterge","deleteTitle":"Ștergi clipul?","deleteWithReelsBody":"Sigur vrei să ștergi acest clip? Secvențele evidențiate care îl folosesc sunt șterse odată cu el. Ștergerea este ireversibilă.","deleteWithReelsCount":"{count, plural, one {This also deletes # highlight reel.} other {This also deletes # highlight reels.}}","deleteWithReelsTitle":"Ștergi clipul și selecția de momente importante?","displayMode":"Schimbă modul de afișare a clipurilor","edit":"Editează","edited":"Editat","editorCancel":"Anulează","editorDiscard":"Renunță","editorDiscardBody":"Modificările aduse acestui clip se vor pierde.","editorDiscardTitle":"Renunți la modificări?","editorKeep":"Continuă editarea","editorSave":"Salvează","editorSaveFailed":"Nu s-au putut salva modificările. Încearcă din nou.","empty":"Nu există clipuri","emptyCombined":"Filtru gol","emptyCombinedDescription":"Nu există clipuri în acest filtru.","emptyDescription":"Creează clipuri în joc și acestea vor apărea aici.","emptyFavorites":"Nu există favorite","emptyFavoritesDescription":"Apasă pe pictograma inimii de pe un clip pentru a-l adăuga la favorite.","emptyFortnite":"Nu există clipuri Fortnite","emptyFortniteDescription":"Creează clipuri în Fortnite pentru a le adăuga la acest filtru.","emptyReels":"Nu există clipuri cu momente memorabile","emptyReelsDescription":"Selectează „Creează un colaj de momente memorabile” pentru a realiza unul din clipurile tale.","emptyRocketLeague":"Nu există clipuri Rocket League","emptyRocketLeagueDescription":"Creează clipuri în Rocket League pentru a le adăuga în acest filtru.","emptyUnseen":"Actualizat","emptyUnseenDescription":"Ai vizionat toate clipurile din biblioteca ta. Creează mai multe clipuri în joc!","eventElimination":"Eliminare","eventGoal":"Obiectiv","eventVictoryRoyale":"Victory Royale","expiresIn":"{count, plural, one {Expires in # day} other {Expires in # days}}","expiry":{"body":"{count, plural, one {Attention! Your unwatched clips will expire after # day. Watch your clips to ensure they're saved!} other {Attention! Your unwatched clips will expire after # days. Watch your clips to ensure they're saved!}}","ok":"OK","title":"Clipuri care expiră"},"export":"Exportă","exportCancel":"Cancel export","exportFailed":"Nu s-a putut exporta acest clip.","exported":"Exportat","favoriteAria":"Adaugă clipul {{game}} la favorite","favoriteFailed":"Nu s-au putut actualiza favoritele. Încearcă din nou.","filterClear":"Golește","filterClose":"Închide panoul de filtre","filterFavorites":"Favorite","filterGame":"Joc","filterPanel":"Filtre clipuri","filterReels":"Momente memorabile","filterShow":"Afișează","filterUnseen":"Nevizualizat","filters":"Filtre","forbidden":"Acest cont nu poate viziona clipuri","gameFortnite":"Fortnite","gameRocketLeague":"Rocket League","island":{"label":"Joacă pe insula din acest clip:"},"listFailed":"Clipurile tale nu au putut fi încărcate","loadMoreFailed":"Nu s-au putut încărca mai multe clipuri","loadingMore":"Se încarcă mai multe clipuri","more":"Mai multe acțiuni pentru clipuri","mute":"Dezactivează microfonul","newCount":"{count, plural, one {# new clip} other {# new clips}}","newCountMany":"Peste 9 clipuri noi","newTag":"Nou","next":"Următorul clip","pause":"Pune pe pauză","play":"Joacă","playFailed":"Acest videoclip nu poate fi redat.","previous":"Clipul anterior","processingBanner":{"description":"Primirea clipurilor poate dura câteva minute","title":"{count, plural, one {# clip processing…} other {# clips processing…}}"},"progressCompose":"Creating highlight reel","progressExport":"Exporting clip","progressMore":"+{{more}}","recordHint":"On PC, hold Esc in game to save a clip. You can change the key in the game's settings, under Controls.","reel":"Momente memorabile","reelBuild":"Create highlight reel","reelCreate":"Create highlight reel","reelCreateAction":"Creează","reelCreateFailed":"Couldn't create the highlight reel.","reelFailed":"Couldn't create this highlight reel.","reelHint":"Pick {{min}} to {{max}} clips","reelMoveDown":"Mută în jos","reelMoveUp":"Mută în sus","reelOrder":"Highlight reel order","reelPickedClip":"{{clip}}, number {{position}} in the reel","reelPreviewClip":"Play clip {{index}} of {{count}}","reelPreviewEmpty":"Pick clips to preview your highlight reel","reelRemove":"Elimină","reelSummary":"{{picked}} of {{max}} clips · {{duration}}","refresh":"Reîncarcă","refreshFailed":"Nu s-au putut actualiza clipurile","removeSticker":"Elimină stickerul","replay":"Reluare","retry":"Încearcă din nou","seek":"Caută","select":"Selectează","selectCancel":"Anulează","selectedCount":"{count, plural, one {# selected} other {# selected}}","showInFolder":"Afișează în folder","staff":{"heading":"Clipuri","linkLabel":"Postparty link","linkState":{"linked":"Asociat","notLinked":"Not linked","unknown":"Necunoscut"},"linkStatus":"{{state}} · {{accountId}}","mockActionsDescription":"Favorite, mark as viewed, delete, save edit and create highlight reel fail for every clip, mock clips included.","mockActionsLabel":"Simulare de erori la acțiunile asupra clipurilor","mockBanDescription":"Shows the ban notice in place of the library, as if the account link answered banned. Nothing is signed out.","mockBanLabel":"Mock account ban","mockClipsDescription":"Adds mock tiles made from your newest loaded clip that can play: a basic one, one per upload status, one whose media won't load, unseen, seen and favorite, edited, each event, three near expiry and three highlight reels (not composed, composed, compose fails). You can favorite and delete the mock tiles; that changes only the mocks. They can't be put in a highlight reel. With no such clip loaded, it adds nothing.","mockClipsLabel":"Clipuri demonstrative","mockConsolesDescription":"The clipping available banner lists an Xbox, a PlayStation and a Nintendo account. The banner shows only with no clips.","mockConsolesLabel":"Mock linked consoles","mockExpiryReminderDescription":"La fiecare accesare a secțiunii Clipuri, începând de data viitoare, afișează notificarea despre clipurile care expiră la 3 secunde după deschidere, ca și cum utilizatorul nu ar fi văzut-o niciodată. Nu se salvează niciodată ca fiind afișat.","mockExpiryReminderLabel":"Notificare de test privind clipurile care expiră","mockLatencyDescription":"Așteaptă acest interval de timp înainte de fiecare solicitare către Galerie. Modificarea se aplică începând cu următoarea solicitare., reîmprospătează pagina pentru a o vedea în listă.","mockLatencyLabel":"Simulează o rețea lentă","mockListFailureDescription":"Prima pagină a listei de clipuri nu se încarcă. Reîmprospătează pentru a o vizualiza.","mockListFailureLabel":"Eșec listă de test","mockListLoadingDescription":"Păstrează lista de clipuri pe scheletul său de încărcare în timp ce aceasta este activată.","mockListLoadingLabel":"Listă de încărcare simulată","mockNextPageDescription":"Fiecare pagină de după prima eșuează, așa că derularea în jos afișează opțiunea de reîncercare. Are nevoie de mai mult de o pagină de clipuri.","mockNextPageLabel":"Eroare la simularea paginii următoare","mockOfflineDescription":"Fiecare solicitare către Galerie eșuează, ca și cum nu ar exista conexiune la internet. Clipurile deja încărcate rămân disponibile, reîmprospătează pagina pentru a vedea eroarea.","mockOfflineLabel":"Simulare offline","mockOption":{"custom":"Personalizat","download":"Descarcă","empty":"Gol","failed":"Eșuat","forbidden":"Interzis (403)","off":"Dezactivat","render":"Render","unavailable":"Indisponibil","unsupported":"Neacceptat","write":"Scrie"},"mockPlayFailureDescription":"Niciun clip nu poate fi redat în vizualizator.","mockPlayFailureLabel":"Eroare simulată de redare","mockSeconds":"{{count}} s","mockStickersDescription":"Lista de stickere a editorului este goală sau nu s-a putut încărca. Opțiunea „Personalizat” afișează de asemenea primele sale trei stickere ca fiind ale clipului, la secțiunea „Pentru acest clip”.","mockStickersLabel":"Stickere simulate","mockTile":{"basic":"Clip de bază","broken":"Conținutul media nu se încarcă","caption":"Simulare: {{what}}","edited":"Editat","elimination":"Eliminare","expiryToday":"Expiră astăzi","expiryUrgent":"Expiră mâine","expiryWarning":"Expiră în 4 zile","favorite":"Văzute și favorite","goal":"Obiectiv","reelFails":"Highlight reel, compose fails","reelNew":"Highlight reel, not composed","reelReady":"Highlight reel, composed","statusBlocked":"Blocat","statusPendingModeration":"În așteptarea moderării","statusProcessing":"Se procesează","statusQueued":"În coadă","statusUnknown":"Stare necunoscută","unseen":"Nevizualizat","victory":"Victory Royale"},"mockVideoDescription":"Saving a clip to this computer and composing a highlight reel fail for this reason.","mockVideoLabel":"Eșec simulare export","unlinkBody":"Your clips are kept. The launcher won't link this account again until you sign in again or restart it.","unlinkButton":"Anulează asocierea","unlinkCancel":"Anulează","unlinkConfirm":"Anulează asocierea","unlinkDescription":"Unlinks this account from Postparty. Clips are kept.","unlinkFailed":"The account couldn't be unlinked. Try again.","unlinkLabel":"Postparty connection","unlinkRateLimited":"Postparty allows one unlink a minute. Try again in a minute.","unlinkTitle":"Unlink Postparty?"},"stickerLimit":"{count, plural, one {You can add up to # sticker} other {Poți adăuga până la # stickere}}","stickersAll":"Stickere","stickersCustom":"Pentru acest clip","stickersEmpty":"Fără stickere disponibile","stickersFailed":"Ceva nu a mers bine. Stickerele nu au putut fi încărcate.","title":"Clipuri","trimEndLabel":"Decupează finalul","trimRange":"{{start}} – {{end}} · {{length}} s","trimStartLabel":"Decupează începutul","unavailable":"Clipurile nu s-au putut încărca.","unavailableRefused":"Clipurile nu sunt disponibile pentru acest cont","unfavoriteAria":"Elimină clipul {{game}} de la favorite","unmute":"Reactivează microfonul","uploadStatus":{"blocked":"Blocat","pendingModeration":"În așteptarea moderării","processing":"Se procesează","queued":"În coadă","unknown":"Stare necunoscută"}}`,
+  ),
+  i = {
     copyDetails: `Copiază detaliile erorii`,
     reload: `Reîncarcă`,
     reloadPrompt: `A survenit o eroare neașteptată. Te rugăm să încerci să reîncarci.`,
     title: `A intervenit o problemă`,
     unexpected: `A survenit o eroare neașteptată`,
   },
-  i = { createFailed: `Fab nu a putut fi deschis. Încearcă din nou peste puțin timp.` },
-  a = {
+  a = { createFailed: `Fab nu a putut fi deschis. Încearcă din nou peste puțin timp.` },
+  o = {
     restoredNotice: `Jocurile și aplicațiile pe care le-ai păstrat când ai dezinstalat lansatorul sunt din nou în biblioteca ta.`,
   },
-  o = `Se încarcă...`,
-  s = {
+  s = `Se încarcă...`,
+  c = {
     autoAddedNotice: `{{label}} a fost adăugat în bara de sus`,
     autoAddedNoticeAction: `Personalizează`,
+    clips: `Clipuri`,
     communities: `Comunități`,
     develop: `Dezvoltă`,
     developerNews: `Știri despre dezvoltatori`,
@@ -35,7 +39,7 @@ var t = e({ default: () => m }),
     trimmedRemovedNotice: `Unele intrări din bara de sus au depășit limita și au fost șterse când ai salvat bara de sus.`,
     unrealEngine: `Unreal Engine`,
   },
-  c = {
+  l = {
     itemAria: `{{title}}`,
     launchAria: `Lansează {{title}}`,
     notInstalled: `Neinstalat(e)`,
@@ -45,7 +49,7 @@ var t = e({ default: () => m }),
     running: `Rulează`,
     title: `Lansare rapidă`,
   },
-  l = {
+  u = {
     emptyBody: `Jocurile și aplicațiile pe care le lansezi vor apărea aici.`,
     emptyTitle: `Nicio lansare recentă`,
     itemAria: `{{title}}`,
@@ -60,13 +64,14 @@ var t = e({ default: () => m }),
     title: `Recent`,
     triggerAria: `Jocuri jucate recent`,
   },
-  u = {
+  d = {
     account: `Contul meu`,
     accountBalance: `Soldul contului`,
     changeAccount: `Schimbă contul`,
     coupons: `Cupoane`,
     epicRewards: `Recompense Epic`,
     exit: `Ieși`,
+    fabRefundPolicy: `Politica de rambursare Fab`,
     gifts: `Cadouri`,
     menuAria: `Meniu shell`,
     privacyPolicy: `Politica de confidențialitate`,
@@ -83,8 +88,8 @@ var t = e({ default: () => m }),
     termsPolicies: `Termeni și politici`,
     triggerAria: `Deschide meniul contului`,
   },
-  d = { createFailed: `Magazinul nu s-a putut deschide. Încearcă din nou peste puțin.` },
-  f = {
+  f = { createFailed: `Magazinul nu s-a putut deschide. Încearcă din nou peste puțin.` },
+  p = {
     applyingHint: `S-ar putea să dureze câteva momente`,
     applyingTitle: `Se instalează actualizarea`,
     applyingVersionLine: `Versiunea {{version}}`,
@@ -120,25 +125,26 @@ var t = e({ default: () => m }),
     retryDownloadTooltip: `Descărcarea actualizării a eșuat. Încearcă din nou.`,
     versionLine: `Versiunea ta: {{current}} -- Ultima: {{latest}}`,
   },
-  p = {
+  m = {
     close: `Închide fereastra`,
     maximize: `Maximizează fereastra`,
     minimize: `Minimizează fereastra`,
     restore: `Restabilește fereastra`,
   },
-  m = {
+  h = {
     brand: n,
-    errorBoundary: r,
-    fabWebview: i,
-    keptContent: a,
-    loading: o,
-    navigation: s,
-    quickLaunch: c,
-    recent: l,
-    shellMenu: u,
-    storeWebview: d,
-    update: f,
-    window: p,
+    clips: r,
+    errorBoundary: i,
+    fabWebview: a,
+    keptContent: o,
+    loading: s,
+    navigation: c,
+    quickLaunch: l,
+    recent: u,
+    shellMenu: d,
+    storeWebview: f,
+    update: p,
+    window: m,
     windowMenu: {
       close: `Închide`,
       maximize: `Maximizează`,
@@ -146,8 +152,8 @@ var t = e({ default: () => m }),
       restore: `Restabilește`,
     },
   },
-  h = e({ default: () => g }),
-  g = {
+  g = e({ default: () => _ }),
+  _ = {
     account: {
       fallback: `Cont`,
       settings: `Setări`,
@@ -191,8 +197,8 @@ var t = e({ default: () => m }),
       waitingTitle: `Continuă în browser`,
     },
   },
-  _ = e({ default: () => v }),
-  v = {
+  v = e({ default: () => y }),
+  y = {
     actions: {
       back: `Înapoi`,
       cancel: `Anulează`,
@@ -249,8 +255,8 @@ var t = e({ default: () => m }),
       storeStart: `Conținut Magazin`,
     },
   },
-  y = e({ default: () => b }),
-  b = {
+  b = e({ default: () => x }),
+  x = {
     actions: {
       cancel: `Anulează`,
       clearHistoryForever: `Șterge istoricul`,
@@ -406,8 +412,8 @@ var t = e({ default: () => m }),
       resume: `Reia`,
     },
   },
-  x = e({ default: () => S }),
-  S = {
+  S = e({ default: () => C }),
+  C = {
     byCode: {
       ADDON_NOT_READY: `O parte din acest joc nu este instalată sau actualizată încă. Reia sau actualizează jocul ori dezactivează conținutul suplimentar din {{label}}, apoi încearcă din nou.`,
       ALREADY_INSTALLING: `E deja instalat sau se instalează chiar acum.`,
@@ -415,14 +421,14 @@ var t = e({ default: () => m }),
       AUTH_ERROR: `Conectare nereușită Conectează-te din nou.`,
       CACHE_CORRUPTED: `Datele locale s-au deteriorat, așa că le-am resetat.`,
       COMPONENT_LIST_UNAVAILABLE: `Nu s-au putut citi opțiunile de instalare ale acestui joc. Verifică conexiunea și încearcă din nou.`,
-      DATA_DRIVE_FULL: `The drive with the launcher's data is full. Free up space there, then try again.`,
+      DATA_DRIVE_FULL: `Unitatea de stocare care conține datele lansatorului este plină. Eliberează spațiu acolo, apoi încearcă din nou.`,
       DOWNLOAD_ERROR: `Descărcarea nu a putut fi finalizată cu succes.`,
       DOWNLOAD_NOT_PERMITTED: `În acest moment, titlul nu poate fi descărcat cu acest cont.`,
       ENGINE_EDITOR_RUNNING: `Aceste fișiere sunt folosite în prezent de un Unreal Editor. Închide-l și încearcă din nou.`,
       EOS_ERROR: `O funcționalitate Epic Online Services nu răspunde. Unele funcționalități sociale și de joc pot fi indisponibile.`,
       EULA_DECLINED: `Pentru a continua, este necesar să accepți acordul de licență.`,
-      EULA_UNVERIFIED: `This game's license agreement couldn't be checked. Connect to the internet, then try again.`,
-      FAB_ANOTHER_BUILD_OFFLINE: `You're currently offline. Your downloaded copy of this item isn't compatible with this engine version. Please reconnect to the Internet to continue.`,
+      EULA_UNVERIFIED: `Acordul de licență al acestui joc nu a putut fi verificat. Conectează-te la internet, apoi încearcă din nou.`,
+      FAB_ANOTHER_BUILD_OFFLINE: `În prezent ești offline. Copia descărcată a acestui articol nu este compatibilă cu această versiune de motor. Conectează-te la internet pentru a continua.`,
       FAB_ERROR: `Fab nu a putut finaliza această acțiune. Încearcă din nou peste puțin.`,
       FEEDBACK_CONTENT_REJECTED: `Ne pare rău, nu putem trimite acest feedback deoarece conține limbaj, imagini sau informații personale nepotrivite. Te rugăm să reformulezi feedbackul sau să elimini captura de ecran.`,
       FEEDBACK_REJECTED: `Serviciul de feedback a refuzat acest raport. Aceasta nu este o problemă legată de conectare, așa că reconectarea nu va rezolva situația. Dacă problema persistă, încearcă o altă rețea.`,
@@ -454,6 +460,7 @@ var t = e({ default: () => m }),
       LOOPBACK_BIND_NOT_PERMITTED: `Procesul de conectare necesită un port local, însă software-ul de securitate instalat pe acest computer îl blochează. Verifică setările firewall-ului, apoi încearcă din nou.`,
       LOOPBACK_PORT_UNAVAILABLE: `Acest computer nu avea niciun port local liber pentru a finaliza conectarea. Încearcă din nou peste o clipă sau repornește computerul dacă se întâmplă în continuare.`,
       NETWORK_ERROR: `Eroare de rețea. Verifică-ți conexiunea și încearcă din nou.`,
+      NOT_ENTITLED: `This isn't in your account yet. Try again to accept its license and add it.`,
       NOT_FOUND: `Elementul solicitat nu a putut fi localizat.`,
       PARENT_DIRECTORY_MISMATCH: `Acest conținut suplimentar poate fi instalat doar în folderul jocului căruia îi aparține. În schimb, instalează-l direct din joc.`,
       PARENT_INSTALL_STARTING: `Jocul în care rulează acest proces încă își începe instalarea. Încearcă din nou peste puțin timp.`,
@@ -495,8 +502,8 @@ var t = e({ default: () => m }),
     },
     unknown: `A intervenit o problemă. Încearcă din nou.`,
   },
-  C = e({ default: () => w }),
-  w = {
+  w = e({ default: () => T }),
+  T = {
     accept: `Acceptă`,
     accepting: `Se acceptă…`,
     dismiss: `Închide`,
@@ -505,8 +512,8 @@ var t = e({ default: () => m }),
     readAndAgree: `Am citit și sunt de acord cu termenii Acordului de licență pentru utilizatorul final`,
     title: `Acord de licență pentru utilizatorul final`,
   },
-  T = e({ default: () => E }),
-  E = {
+  E = e({ default: () => D }),
+  D = {
     badge: { aria: `Gestionat de {{store}}. Actualizările nu sunt gestionate de Epic Games.` },
     filters: { source: `Sursă` },
     launch: {
@@ -535,8 +542,8 @@ var t = e({ default: () => m }),
       tooltip: `Acest joc a fost instalat de {{store}}, care îl și gestionează. Deschide {{store}} pentru a-l instala, actualiza sau repara.`,
     },
   },
-  D = e({ default: () => ee }),
-  ee = {
+  ee = e({ default: () => O }),
+  O = {
     addToProject: {
       cancel: `Anulează`,
       createProject: {
@@ -616,8 +623,8 @@ var t = e({ default: () => m }),
     },
     reveal: { onDisk: `Afișează locația pe disc` },
   },
-  O = e({ default: () => k }),
-  k = {
+  k = e({ default: () => A }),
+  A = {
     cancel: `Anulează`,
     consent: `The information you include is sent to Epic`,
     description: {
@@ -661,8 +668,8 @@ var t = e({ default: () => m }),
     },
     uploadLogs: { label: `Încarcă jurnalele` },
   },
-  A = e({ default: () => j }),
-  j = {
+  j = e({ default: () => M }),
+  M = {
     removeV1: {
       blocked: {
         downloadInProgress: `O descărcare sau o reparare în vechiul Epic Games Launcher este încă oprită. Așteaptă un moment, apoi selectează {{label}} din nou.`,
@@ -772,8 +779,8 @@ var t = e({ default: () => m }),
       title: `Epic Games Launcher a evoluat`,
     },
   },
-  M = e({ default: () => N }),
-  N = {
+  N = e({ default: () => P }),
+  P = {
     actions: {
       addToCollection: `Adaugă în colecție`,
       addToFavorites: `Adaugă la favorite`,
@@ -1263,8 +1270,8 @@ var t = e({ default: () => m }),
       title: `Vrei să dezinstalezi {{title}}?`,
     },
   },
-  P = e({ default: () => F }),
-  F = {
+  F = e({ default: () => I }),
+  I = {
     bottomBar: {
       found_one: `{{count}} joc identificat`,
       found_other: `{{count}} jocuri identificate`,
@@ -1301,8 +1308,8 @@ var t = e({ default: () => m }),
       imported_zero: `Niciun element importat`,
     },
   },
-  I = e({ default: () => L }),
-  L = {
+  L = e({ default: () => R }),
+  R = {
     error: {
       cancelled: `Instalare anulată`,
       close: `Închide`,
@@ -1377,8 +1384,8 @@ var t = e({ default: () => m }),
       title: `Vrei să dezinstalezi {{appName}}?`,
     },
   },
-  R = e({ default: () => z }),
-  z = {
+  z = e({ default: () => B }),
+  B = {
     card: { untitledSubscription: `Abonament` },
     collectionDetail: {
       backAria: `Revino la colecții`,
@@ -1677,7 +1684,6 @@ var t = e({ default: () => m }),
     segments: {
       allContent: `Tot conținutul`,
       apps: `Aplicații și editori`,
-      backends: `FN Backends`,
       favorites: `Favorite`,
       games: `Jocuri`,
     },
@@ -1713,7 +1719,6 @@ var t = e({ default: () => m }),
       apps: `Aplicații și editori`,
       appsAndEditors: `Aplicații și editori`,
       aria: `Filele din bibliotecă`,
-      backends: `FN Backends`,
       collections: `Colecții`,
       favorites: `Favorite`,
       filteredCount: `{{filtered}} din {{total}} corespund filtrelor tale`,
@@ -1740,7 +1745,6 @@ var t = e({ default: () => m }),
       category: {
         all: `Toate`,
         apps: `Aplicații și editori`,
-        backends: `FN Backends`,
         favorites: `Favorite`,
         games: `Jocuri`,
       },
@@ -1749,8 +1753,8 @@ var t = e({ default: () => m }),
       installedChip: `Doar instalate`,
     },
   },
-  B = e({ default: () => V }),
-  V = {
+  V = e({ default: () => H }),
+  H = {
     infoPlist: {
       NSBluetoothAlwaysUsageDescription: `Epic Games Launcher necesită acces la Bluetooth pentru a oferi servicii de plată.`,
       NSInputMonitoringUsageDescription: `Epic Games Launcher monitorizează comenzile de la tastatură doar dacă activezi funcția „apasă pentru a vorbi”. Nu monitorizează niciodată în fundal.`,
@@ -1758,8 +1762,8 @@ var t = e({ default: () => m }),
       NSSpeechRecognitionUsageDescription: `Epic Games Launcher folosește recunoașterea vocală doar atunci când pornești dictarea pentru transformarea vorbirii în text, pentru a transforma ceea ce spui în text de chat. Nu este folosită niciodată în fundal.`,
     },
   },
-  H = e({ default: () => U }),
-  U = {
+  U = e({ default: () => W }),
+  W = {
     actions: {
       getClient: `Obține {{client}}`,
       linkAccount: `Asociază-ți conturile`,
@@ -1817,8 +1821,8 @@ var t = e({ default: () => m }),
       runsThrough: `Rulează prin {{client}}.`,
     },
   },
-  W = e({ default: () => G }),
-  G = {
+  G = e({ default: () => K }),
+  K = {
     about: {
       attributions: {
         description: `Software open-source inclus în lansator`,
@@ -2287,8 +2291,8 @@ var t = e({ default: () => m }),
     },
     title: `Setări`,
   },
-  K = e({ default: () => q }),
-  q = {
+  q = e({ default: () => J }),
+  J = {
     gameInvites: {
       accept: `Acceptă`,
       decline: `Refuză`,
@@ -2309,8 +2313,8 @@ var t = e({ default: () => m }),
       loading: `Se încarcă panoul social`,
     },
   },
-  J = e({ default: () => Y }),
-  Y = {
+  Y = e({ default: () => X }),
+  X = {
     app: { menu: { go: `Mergi`, settings: `Setări` } },
     product: { name: `Epic Games Launcher` },
     social: {
@@ -2391,8 +2395,8 @@ Asigură-te că nu mai există alte copii ale aplicației Launcher aflate încă
 Dacă Windows îl instalează sau îl actualizează, așteaptă un moment și selectează „Reîncercare”. În caz contrar, instalează-l de pe https://developer.microsoft.com/microsoft-edge/webview2/ și selectează „Reîncercare”.`,
     },
   },
-  X = e({ default: () => Z }),
-  Z = {
+  Z = e({ default: () => Q }),
+  Q = {
     article: {
       desc: {
         fullReleaseNotes: `Iată doar o parte dintre noutățile aduse de {{release}}. Consultă notele de lansare pentru lista integrală.`,
@@ -2588,8 +2592,8 @@ Dacă Windows îl instalează sau îl actualizează, așteaptă un moment și se
       tag: { news: `Știri`, release: `Versiune lansată` },
     },
   },
-  Q = e({ default: () => $ }),
-  $ = {
+  $ = e({ default: () => te }),
+  te = {
     autoUpdate: {
       description: `Descarcă automat actualizările pentru această versiune când sunt disponibile`,
       saveFailed: `Nu s-a putut salva setarea pentru actualizări automate. Încearcă din nou.`,
@@ -3165,8 +3169,8 @@ Dacă Windows îl instalează sau îl actualizează, așteaptă un moment și se
       uefn: `UEFN`,
     },
   },
-  te = e({ default: () => ne }),
-  ne = {
+  ne = e({ default: () => re }),
+  re = {
     category: { fix: `Remediere a unei erori`, update: `Actualizează` },
     close: `Închide`,
     doNotShowAgain: `Nu mai afișa`,
@@ -3179,26 +3183,26 @@ Dacă Windows îl instalează sau îl actualizează, așteaptă un moment și se
   };
 export {
   t as S,
-  C as _,
-  K as a,
-  _ as b,
-  B as c,
-  P as d,
-  M as f,
-  T as g,
-  D as h,
-  J as i,
-  R as l,
-  O as m,
-  Q as n,
-  W as o,
-  A as p,
-  X as r,
-  H as s,
-  te as t,
-  I as u,
-  x as v,
-  h as x,
-  y,
+  w as _,
+  q as a,
+  v as b,
+  V as c,
+  F as d,
+  N as f,
+  E as g,
+  ee as h,
+  Y as i,
+  z as l,
+  k as m,
+  $ as n,
+  G as o,
+  j as p,
+  Z as r,
+  U as s,
+  ne as t,
+  L as u,
+  S as v,
+  g as x,
+  b as y,
 };
 //# sourceMappingURL=locale-ro.js.map

@@ -1,31 +1,31 @@
 import { r as e } from "./rolldown-runtime.js";
 import { S as t, c as n, i as r, o as i } from "./global.js";
 import {
-  Dt as a,
-  F as o,
-  Mt as s,
-  N as c,
-  Nt as l,
-  P as u,
-  Pt as d,
-  Q as f,
-  Tt as ee,
-  Z as p,
-  at as te,
+  $ as a,
+  At as o,
+  Et as s,
+  F as c,
+  Ft as l,
+  I as u,
+  Nt as d,
+  Ot as f,
+  P as p,
+  Pt as m,
+  Q as h,
+  at as ee,
+  ct as te,
   d as ne,
-  dt as m,
-  et as h,
-  it as g,
-  kt as re,
-  lt as _,
-  mt as v,
-  nt as y,
-  ot as ie,
-  rt as ae,
-  st as oe,
-  tt as b,
+  ft as g,
+  ht as _,
+  it as re,
+  nt as v,
+  ot as y,
+  rt as b,
+  st as ie,
+  tt as ae,
+  ut as x,
 } from "./notificationStore.js";
-import { j as x, n as S } from "./ipc.js";
+import { j as oe, n as S } from "./ipc.js";
 function C(e, t) {
   let n = new Set(t);
   return e.filter((e) => !n.has(e));
@@ -34,7 +34,7 @@ function w(e, t, n) {
   let r = e.slice(0);
   return (r[t] = n), r;
 }
-var T = class extends s {
+var T = class extends d {
     #e;
     #t;
     #n;
@@ -74,7 +74,7 @@ var T = class extends s {
     setQueries(e, t) {
       (this.#n = e),
         (this.#r = t),
-        v.batch(() => {
+        _.batch(() => {
           let e = this.#i,
             t = this.#f(this.#n);
           t.forEach((e) => e.observer.setOptions(e.defaultedQueryOptions));
@@ -82,18 +82,18 @@ var T = class extends s {
             r = n.map((e) => e.getCurrentResult()),
             i = e.length !== n.length,
             a = n.some((t, n) => t !== e[n]),
-            o = i || a,
-            s = o
+            s = i || a,
+            c = s
               ? !0
               : r.some((e, t) => {
                   let n = this.#t[t];
-                  return !n || !re(e, n);
+                  return !n || !o(e, n);
                 });
-          (o || s) &&
-            (o && ((this.#l = t), (this.#i = n)),
+          (s || c) &&
+            (s && ((this.#l = t), (this.#i = n)),
             (this.#t = r),
             this.hasListeners() &&
-              (o &&
+              (s &&
                 (C(e, n).forEach((e) => {
                   e.destroy();
                 }),
@@ -142,7 +142,7 @@ var T = class extends s {
             ((this.#o = t),
             (this.#s = this.#t),
             n !== void 0 && (this.#c = n),
-            (this.#a = a(this.#a, t(e)))),
+            (this.#a = f(this.#a, t(e)))),
           this.#a
         );
       }
@@ -160,7 +160,7 @@ var T = class extends s {
       return (
         e.forEach((e) => {
           let r = this.#e.defaultQueryOptions(e),
-            i = t.get(r.queryHash)?.shift() ?? new m(this.#e, r);
+            i = t.get(r.queryHash)?.shift() ?? new g(this.#e, r);
           n.push({ defaultedQueryOptions: r, observer: i });
         }),
         n
@@ -175,7 +175,7 @@ var T = class extends s {
         let e = this.#a,
           t = this.#u(this.#t, this.#l);
         e !== this.#d(t, this.#r?.combine) &&
-          v.batch(() => {
+          _.batch(() => {
             this.listeners.forEach((e) => {
               e(this.#t);
             });
@@ -185,8 +185,8 @@ var T = class extends s {
   },
   E = e(t(), 1);
 function D({ queries: e, ...t }, n) {
-  let r = _(n),
-    i = oe(),
+  let r = x(n),
+    i = te(),
     a = ie(),
     o = E.useMemo(
       () =>
@@ -197,38 +197,38 @@ function D({ queries: e, ...t }, n) {
       [e, r, i],
     );
   o.forEach((e) => {
-    h(e);
+    ae(e);
     let t = r.getQueryCache().get(e.queryHash);
-    ae(e, a, t);
+    re(e, a, t);
   }),
-    te(a);
-  let [s] = E.useState(() => new T(r, o, t)),
-    [c, l, u] = s.getOptimisticResult(o, t.combine),
-    d = !i && t.subscribed !== !1;
+    y(a);
+  let [c] = E.useState(() => new T(r, o, t)),
+    [l, u, d] = c.getOptimisticResult(o, t.combine),
+    f = !i && t.subscribed !== !1;
   E.useSyncExternalStore(
-    E.useCallback((e) => (d ? s.subscribe(v.batchCalls(e)) : ee), [s, d]),
-    () => s.getCurrentResult(),
-    () => s.getCurrentResult(),
+    E.useCallback((e) => (f ? c.subscribe(_.batchCalls(e)) : s), [c, f]),
+    () => c.getCurrentResult(),
+    () => c.getCurrentResult(),
   ),
     E.useEffect(() => {
-      s.setQueries(o, t);
-    }, [o, t, s]);
-  let f = c.some((e, t) => y(o[t], e))
-    ? c.flatMap((e, t) => {
+      c.setQueries(o, t);
+    }, [o, t, c]);
+  let p = l.some((e, t) => b(o[t], e))
+    ? l.flatMap((e, t) => {
         let n = o[t];
-        if (n && y(n, e)) {
-          let e = new m(r, n);
-          return b(n, e, a);
+        if (n && b(n, e)) {
+          let e = new g(r, n);
+          return v(n, e, a);
         }
         return [];
       })
     : [];
-  if (f.length > 0) throw Promise.all(f);
-  let p = c.find((e, t) => {
+  if (p.length > 0) throw Promise.all(p);
+  let m = l.find((e, t) => {
     let n = o[t];
     return (
       n &&
-      g({
+      ee({
         result: e,
         errorResetBoundary: a,
         throwOnError: n.throwOnError,
@@ -237,8 +237,8 @@ function D({ queries: e, ...t }, n) {
       })
     );
   });
-  if (p?.error) throw p.error;
-  return l(u());
+  if (m?.error) throw m.error;
+  return u(d());
 }
 var se = `Favorites`,
   O = `EGS_STATIC_FAV_COLLECTION`,
@@ -255,19 +255,19 @@ function j(e, t, n, r) {
 function M(e) {
   if (!e) throw Error(`Cannot mutate collections: not signed in`);
 }
-function N(e, t, r, a, s) {
-  n(o(a) ? `warn` : `error`, e, `${t} failed`, { ...d(a), context: { error: l(a) } });
-  let c = i.t;
-  ne.getState().addToast(c(`library:collections.errors.${r}`, { name: s ?? `` }), `error`, void 0, {
-    ...u(a),
+function N(e, t, r, a, o) {
+  n(u(a) ? `warn` : `error`, e, `${t} failed`, { ...l(a), context: { error: m(a) } });
+  let s = i.t;
+  ne.getState().addToast(s(`library:collections.errors.${r}`, { name: o ?? `` }), `error`, void 0, {
+    ...c(a),
   });
 }
 function P(e, t) {
   return e?.find((e) => e.collectionId === t)?.name ?? ``;
 }
 function F() {
-  let e = c((e) => e.accountId);
-  return f({
+  let e = p((e) => e.accountId);
+  return a({
     queryKey: k.all(e ?? ``),
     queryFn: async () => S(`list_collections`),
     enabled: !!e,
@@ -281,8 +281,8 @@ function I() {
   return (0, E.useMemo)(() => (e ? e.filter((e) => e.collectionId !== O) : []), [e]);
 }
 function L(e) {
-  let t = c((e) => e.accountId);
-  return f({
+  let t = p((e) => e.accountId);
+  return a({
     queryKey: k.items(t ?? ``, e ?? ``),
     queryFn: async () => S(`list_collection_items`, { collectionId: e }),
     enabled: !!t && !!e,
@@ -296,7 +296,7 @@ function R(e, t) {
   return (0, E.useMemo)(() => (!e || !t || !n ? !1 : n.some((e) => A(t, e))), [e, t, n]);
 }
 function z(e) {
-  let t = c((e) => e.accountId) ?? ``,
+  let t = p((e) => e.accountId) ?? ``,
     n = I(),
     r = !!t && !!e,
     i = D({
@@ -324,10 +324,10 @@ function B(e, t) {
   if (t) return e.find((e) => e.collectionId === t) ?? e.find((e) => e.name === t);
 }
 function V() {
-  let e = _(),
-    t = c((e) => e.accountId) ?? ``,
+  let e = x(),
+    t = p((e) => e.accountId) ?? ``,
     n = k.all(t);
-  return p({
+  return h({
     meta: { errorReported: !0 },
     mutationFn: async (e) => (M(t), S(`create_collection`, { name: e })),
     onMutate: async (t) => {
@@ -351,10 +351,10 @@ function V() {
   });
 }
 function H() {
-  let e = _(),
-    t = c((e) => e.accountId) ?? ``,
+  let e = x(),
+    t = p((e) => e.accountId) ?? ``,
     n = k.all(t);
-  return p({
+  return h({
     meta: { errorReported: !0 },
     mutationFn: async ({ collectionId: e, name: n }) => (
       M(t), S(`rename_collection`, { collectionId: e, name: n })
@@ -386,10 +386,10 @@ function H() {
   });
 }
 function U() {
-  let e = _(),
-    t = c((e) => e.accountId) ?? ``,
+  let e = x(),
+    t = p((e) => e.accountId) ?? ``,
     n = k.all(t);
-  return p({
+  return h({
     meta: { errorReported: !0 },
     mutationFn: async (e) => {
       M(t), await S(`delete_collection`, { collectionId: e });
@@ -418,9 +418,9 @@ function U() {
   });
 }
 function W() {
-  let e = _(),
-    t = c((e) => e.accountId) ?? ``;
-  return p({
+  let e = x(),
+    t = p((e) => e.accountId) ?? ``;
+  return h({
     meta: { errorReported: !0 },
     mutationFn: async ({ collectionId: e, item: n }) => (
       M(t),
@@ -457,9 +457,9 @@ function W() {
   });
 }
 function G() {
-  let e = _(),
-    t = c((e) => e.accountId) ?? ``;
-  return p({
+  let e = x(),
+    t = p((e) => e.accountId) ?? ``;
+  return h({
     meta: { errorReported: !0 },
     mutationFn: async ({ collectionId: e, item: n }) => (
       M(t),
@@ -493,8 +493,8 @@ function G() {
 }
 function le() {
   L(O);
-  let e = _(),
-    t = c((e) => e.accountId) ?? ``,
+  let e = x(),
+    t = p((e) => e.accountId) ?? ``,
     { mutate: n } = W(),
     { mutate: r } = G();
   return (0, E.useCallback)(
@@ -533,7 +533,7 @@ function Y(e, t) {
   );
 }
 var X = r()(
-  x(
+  oe(
     (e, t) => ({
       states: new Map(),
       optimisticOverrides: new Map(),

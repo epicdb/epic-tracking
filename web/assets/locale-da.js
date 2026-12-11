@@ -1,21 +1,25 @@
 import { n as e } from "./rolldown-runtime.js";
-var t = e({ default: () => m }),
+var t = e({ default: () => h }),
   n = { epicGames: `EPIC GAMES`, launcher: `Epic Games Launcher` },
-  r = {
+  r = JSON.parse(
+    `{"accountBanned":"Clips isn't available for this account","accountBannedBody":"This Epic account can't save or watch clips right now. If you think this is a mistake, contact Player Support.","accountBannedSupport":"Kontakt spillersupport","addSticker":"Tilføj klistermærke","banner":{"connectedAccount":"Tilknyttet konto","crossPlatform":"Your clips go wherever you play: clips you record on your phone or console show up here too.","hint":"Create a clip to dismiss this message","nintendo":"Nintendo","noLinks":"Clipping is now available in Fortnite. Clip on PC with this Epic account, or link your PlayStation, Xbox or Nintendo account to it to clip on console too.","pc":"Pc","playStation":"PlayStation","title":"Clipping available","xbox":"Xbox"},"bringToFront":"Placer forrest","clearFilters":"Ryd filtre","composeCancel":"Cancel highlight reel","delete":"Slet klip","deleteAccept":"Slet","deleteBody":"Er du sikker på, at du vil slette dette klip? Sletningen kan ikke fortrydes.","deleteCancel":"Annuller","deleteFailed":"Kunne ikke slette klippet. Prøv igen.","deleteManyBody":"Are you sure you want to delete these clips? Deleting them can't be undone.","deleteManyFailed":"Couldn't delete the clips. Try again.","deleteManyTitle":"{count, plural, one {Delete # clip?} other {Delete # clips?}}","deleteManyWithReelsBody":"Are you sure you want to delete these clips? Highlight reels that use them are deleted with them. Deleting can't be undone.","deleteManyWithReelsTitle":"{count, plural, one {Delete # clip and highlight reels?} other {Delete # clips and highlight reels?}}","deleteSelected":"Slet","deleteTitle":"Slet klip?","deleteWithReelsBody":"Er du sikker på, at du vil slette dette klip? Højdepunkter, der bruger det, slettes sammen med det. Sletning kan ikke fortrydes.","deleteWithReelsCount":"{count, plural, one {This also deletes # highlight reel.} other {This also deletes # highlight reels.}}","deleteWithReelsTitle":"Slet klip og videoer med højdepunkter?","displayMode":"Skift visningstilstand for klip","edit":"Rediger","edited":"Redigeret","editorCancel":"Annuller","editorDiscard":"Kassér","editorDiscardBody":"Dine redigeringer af dette klip vil gå tabt.","editorDiscardTitle":"Slet ændringer?","editorKeep":"Fortsæt redigering","editorSave":"Gem","editorSaveFailed":"Din redigering kunne ikke gemmes. Prøv igen.","empty":"Ingen klip","emptyCombined":"Filtrer tomme","emptyCombinedDescription":"Der er ingen klip i dette filter.","emptyDescription":"Opret klip i spil, så vises de her.","emptyFavorites":"Ingen favoritter","emptyFavoritesDescription":"Vælg hjertet på et klip for at føje det til dine favoritter.","emptyFortnite":"Ingen Fortnite-klip","emptyFortniteDescription":"Opret klip i Fortnite for at føje dem til dette filter.","emptyReels":"Ingen videoer med højdepunkter","emptyReelsDescription":"Vælg Opret video med højdepunkter for at lave en ud fra dine klip.","emptyRocketLeague":"Ingen Rocket League-klip","emptyRocketLeagueDescription":"Opret klip i Rocket League for at føje dem til dette filter.","emptyUnseen":"Opdateret","emptyUnseenDescription":"Du har set alle klippene i dit bibliotek. Opret flere klip i spillet!","eventElimination":"Eliminering","eventGoal":"Mål","eventVictoryRoyale":"Victory Royale","expiresIn":"{count, plural, one {Expires in # day} other {Expires in # days}}","expiry":{"body":"{count, plural, one {Attention! Your unwatched clips will expire after # day. Watch your clips to ensure they're saved!} other {Attention! Your unwatched clips will expire after # days. Watch your clips to ensure they're saved!}}","ok":"OK","title":"Klip, der udløber"},"export":"Eksporter","exportCancel":"Cancel export","exportFailed":"Kunne ikke eksportere dette klip.","exported":"Eksporteret","favoriteAria":"Føj {{game}}-klip til favoritter","favoriteFailed":"Kunne ikke opdatere favoritter. Prøv igen","filterClear":"Ryd","filterClose":"Luk filtre","filterFavorites":"Favoritter","filterGame":"Spil","filterPanel":"Klipfiltre","filterReels":"Videoer med højdepunkter","filterShow":"Vis","filterUnseen":"Ikke set","filters":"Filtre","forbidden":"Denne konto kan ikke se klip","gameFortnite":"Fortnite","gameRocketLeague":"Rocket League","island":{"label":"Spil øen i klippet her:"},"listFailed":"Kunne ikke indlæse dine klip","loadMoreFailed":"Kunne ikke indlæse flere klip","loadingMore":"Indlæser flere klip","more":"Flere kliphandlinger","mute":"Slå lyd fra","newCount":"{count, plural, one {# new clip} other {# new clips}}","newCountMany":"Flere end 9 nye klip","newTag":"Nyt","next":"Næste klip","pause":"Sæt på pause","play":"Spil","playFailed":"Dette klip kan ikke afspilles.","previous":"Forrige klip","processingBanner":{"description":"Det kan tage flere minutter at modtage klip","title":"{count, plural, one {# clip processing…} other {# clips processing…}}"},"progressCompose":"Creating highlight reel","progressExport":"Exporting clip","progressMore":"+{{more}}","recordHint":"On PC, hold Esc in game to save a clip. You can change the key in the game's settings, under Controls.","reel":"Video med højdepunkter","reelBuild":"Create highlight reel","reelCreate":"Create highlight reel","reelCreateAction":"Opret","reelCreateFailed":"Couldn't create the highlight reel.","reelFailed":"Couldn't create this highlight reel.","reelHint":"Pick {{min}} to {{max}} clips","reelMoveDown":"Ryk ned","reelMoveUp":"Ryk op","reelOrder":"Highlight reel order","reelPickedClip":"{{clip}}, number {{position}} in the reel","reelPreviewClip":"Play clip {{index}} of {{count}}","reelPreviewEmpty":"Pick clips to preview your highlight reel","reelRemove":"Fjern","reelSummary":"{{picked}} of {{max}} clips · {{duration}}","refresh":"Opdater","refreshFailed":"Kunne ikke opdatere dine klip","removeSticker":"Fjern klistermærke","replay":"Genafspil","retry":"Prøv igen","seek":"Søg","select":"Vælg","selectCancel":"Annuller","selectedCount":"{count, plural, one {# selected} other {# selected}}","showInFolder":"Vis i mappe","staff":{"heading":"Klip","linkLabel":"Postparty link","linkState":{"linked":"Tilknyttet","notLinked":"Not linked","unknown":"Ukendt"},"linkStatus":"{{state}} · {{accountId}}","mockActionsDescription":"Favorite, mark as viewed, delete, save edit and create highlight reel fail for every clip, mock clips included.","mockActionsLabel":"Fejl i simulerede kliphandlinger","mockBanDescription":"Shows the ban notice in place of the library, as if the account link answered banned. Nothing is signed out.","mockBanLabel":"Mock account ban","mockClipsDescription":"Adds mock tiles made from your newest loaded clip that can play: a basic one, one per upload status, one whose media won't load, unseen, seen and favorite, edited, each event, three near expiry and three highlight reels (not composed, composed, compose fails). You can favorite and delete the mock tiles; that changes only the mocks. They can't be put in a highlight reel. With no such clip loaded, it adds nothing.","mockClipsLabel":"Testklip","mockConsolesDescription":"The clipping available banner lists an Xbox, a PlayStation and a Nintendo account. The banner shows only with no clips.","mockConsolesLabel":"Mock linked consoles","mockExpiryReminderDescription":"Fra dit næste besøg i Clips vises påmindelsen om engangsklip, der udløber, 3 sekunder efter Clips åbnes – hver gang, som om den aldrig var blevet vist før. Det gemmes aldrig som vist.","mockExpiryReminderLabel":"Påmindelse om udløb af testklip","mockLatencyDescription":"Venter så længe før hver anmodning i Galleri. Træder i kraft ved næste anmodning. Opdater for at se det på listen.","mockLatencyLabel":"Simuler langsomt netværk","mockListFailureDescription":"Første side af kliplisten mislykkes. Opdater for at se det.","mockListFailureLabel":"Fejl i testliste","mockListLoadingDescription":"Holder kliplisten på sit indlæsningsskelet, mens dette er aktiveret.","mockListLoadingLabel":"Simuleret indlæsningsliste","mockNextPageDescription":"Alle sider efter den første fejler, så hvis man scroller ned, vises forsøg igen. Kræver mere end én side med klip.","mockNextPageLabel":"Simuler fejl på næste side","mockOfflineDescription":"Enhver gallerianmodning mislykkes, som om netværket var nede. Indlæste klip forbliver; opdater for at se fejlen.","mockOfflineLabel":"Simuler offline","mockOption":{"custom":"Brugerdefineret","download":"Download","empty":"Tom","failed":"Mislykket","forbidden":"Forbudt (403)","off":"Fra","render":"Render","unavailable":"Ikke tilgængelig","unsupported":"Ikke understøttet","write":"Skriv"},"mockPlayFailureDescription":"Ingen af klippene kan afspilles i fremviseren.","mockPlayFailureLabel":"Simuleret afspilningsfejl","mockSeconds":"{{count}} s","mockStickersDescription":"Editorens klistermærkeliste er tom eller kan ikke indlæses. Under Brugerdefineret vises de første tre klistermærker også som klippets egne under For dette klip.","mockStickersLabel":"Testklistermærker","mockTile":{"basic":"Basisklip","broken":"Mediet kan ikke indlæses","caption":"Test: {{what}}","edited":"Redigeret","elimination":"Eliminering","expiryToday":"Udløber i dag","expiryUrgent":"Udløber i morgen","expiryWarning":"Udløber om 4 dage","favorite":"Set og favorit","goal":"Mål","reelFails":"Highlight reel, compose fails","reelNew":"Highlight reel, not composed","reelReady":"Highlight reel, composed","statusBlocked":"Blokeret","statusPendingModeration":"Afventer moderation","statusProcessing":"Behandler","statusQueued":"Sat i kø","statusUnknown":"Ukendt status","unseen":"Ikke set","victory":"Victory Royale"},"mockVideoDescription":"Saving a clip to this computer and composing a highlight reel fail for this reason.","mockVideoLabel":"Simuleret eksportfejl","unlinkBody":"Your clips are kept. The launcher won't link this account again until you sign in again or restart it.","unlinkButton":"Fjern tilknytningen","unlinkCancel":"Annuller","unlinkConfirm":"Fjern tilknytningen","unlinkDescription":"Unlinks this account from Postparty. Clips are kept.","unlinkFailed":"The account couldn't be unlinked. Try again.","unlinkLabel":"Postparty connection","unlinkRateLimited":"Postparty allows one unlink a minute. Try again in a minute.","unlinkTitle":"Unlink Postparty?"},"stickersAll":"Klistermærker","stickersCustom":"Til dette klip","stickersEmpty":"Ingen klistermærker tilgængelige","stickersFailed":"Noget gik galt. Klistermærkerne kunne ikke indlæses.","title":"Klip","trimEndLabel":"Beskær slutning","trimRange":"{{start}} – {{end}} · {{length}}s","trimStartLabel":"Beskær start","unavailable":"Klip kunne ikke indlæses.","unavailableRefused":"Clips er ikke tilgængelig for denne konto.","unfavoriteAria":"Fjern {{game}} klip fra favoritter","unmute":"Slå lyd til","uploadStatus":{"blocked":"Blokeret","pendingModeration":"Under moderationsgennemgang","processing":"Behandler","queued":"Sat i kø","unknown":"Ukendt status"}}`,
+  ),
+  i = {
     copyDetails: `Kopiér fejldetaljer`,
     reload: `Genindlæs`,
     reloadPrompt: `Der opstod en uventet fejl. Prøv at genindlæse.`,
     title: `Noget gik galt`,
     unexpected: `Der opstod en uventet fejl`,
   },
-  i = { createFailed: `Fab kunne ikke åbnes. Prøv igen om et øjeblik.` },
-  a = {
+  a = { createFailed: `Fab kunne ikke åbnes. Prøv igen om et øjeblik.` },
+  o = {
     restoredNotice: `De spil og apps, du beholdt, da du afinstallerede launcheren, er tilbage i dit bibliotek.`,
   },
-  o = `Indlæser …`,
-  s = {
+  s = `Indlæser …`,
+  c = {
     autoAddedNotice: `{{label}} blev føjet til din topbjælke`,
     autoAddedNoticeAction: `Tilpas`,
+    clips: `Klip`,
     communities: `Fællesskaber`,
     develop: `Udvikling`,
     developerNews: `Udviklernyheder`,
@@ -35,7 +39,7 @@ var t = e({ default: () => m }),
     trimmedRemovedNotice: `Nogle elementer i topbjælken overskred grænsen og blev fjernet, da du gemte topbjælken.`,
     unrealEngine: `Unreal Engine`,
   },
-  c = {
+  l = {
     itemAria: `{{title}}`,
     launchAria: `Start {{title}}`,
     notInstalled: `Ikke installeret`,
@@ -45,7 +49,7 @@ var t = e({ default: () => m }),
     running: `Kører`,
     title: `Hurtigstart`,
   },
-  l = {
+  u = {
     emptyBody: `Spil og apps, du starter, vises her.`,
     emptyTitle: `Ingen nye lanceringer`,
     itemAria: `{{title}}`,
@@ -60,13 +64,14 @@ var t = e({ default: () => m }),
     title: `Seneste`,
     triggerAria: `Senest spillede spil`,
   },
-  u = {
+  d = {
     account: `Min konto`,
     accountBalance: `Kontosaldo`,
     changeAccount: `Skift konto`,
     coupons: `Kuponer`,
     epicRewards: `Epic-belønninger`,
     exit: `Afslut`,
+    fabRefundPolicy: `Fabs politik for tilbagebetalinger`,
     gifts: `Gaver`,
     menuAria: `Kontomenu`,
     privacyPolicy: `Privatlivspolitik`,
@@ -83,8 +88,8 @@ var t = e({ default: () => m }),
     termsPolicies: `Vilkår og politikker`,
     triggerAria: `Åbn kontomenu`,
   },
-  d = { createFailed: `Butikken kunne ikke åbnes. Prøv igen om et øjeblik.` },
-  f = {
+  f = { createFailed: `Butikken kunne ikke åbnes. Prøv igen om et øjeblik.` },
+  p = {
     applyingHint: `Dette kan tage et øjeblik.`,
     applyingTitle: `Installerer opdateringer`,
     applyingVersionLine: `Version {{version}}`,
@@ -120,29 +125,30 @@ var t = e({ default: () => m }),
     retryDownloadTooltip: `Download af opdateringen mislykkedes. Prøv igen.`,
     versionLine: `Din version: {{current}} – seneste: {{latest}}`,
   },
-  p = {
+  m = {
     close: `Luk vindue`,
     maximize: `Maksimér vindue`,
     minimize: `Minimer vindue`,
     restore: `Gendan vindue`,
   },
-  m = {
+  h = {
     brand: n,
-    errorBoundary: r,
-    fabWebview: i,
-    keptContent: a,
-    loading: o,
-    navigation: s,
-    quickLaunch: c,
-    recent: l,
-    shellMenu: u,
-    storeWebview: d,
-    update: f,
-    window: p,
+    clips: r,
+    errorBoundary: i,
+    fabWebview: a,
+    keptContent: o,
+    loading: s,
+    navigation: c,
+    quickLaunch: l,
+    recent: u,
+    shellMenu: d,
+    storeWebview: f,
+    update: p,
+    window: m,
     windowMenu: { close: `Luk`, maximize: `Maksimér`, minimize: `Minimer`, restore: `Gendan` },
   },
-  h = e({ default: () => g }),
-  g = {
+  g = e({ default: () => _ }),
+  _ = {
     account: {
       fallback: `Konto`,
       settings: `Indstillinger`,
@@ -186,8 +192,8 @@ var t = e({ default: () => m }),
       waitingTitle: `Fortsæt i din browser`,
     },
   },
-  _ = e({ default: () => v }),
-  v = {
+  v = e({ default: () => y }),
+  y = {
     actions: {
       back: `Tilbage`,
       cancel: `Annuller`,
@@ -244,8 +250,8 @@ var t = e({ default: () => m }),
       storeStart: `Butiksindhold`,
     },
   },
-  y = e({ default: () => b }),
-  b = {
+  b = e({ default: () => x }),
+  x = {
     actions: {
       cancel: `Annuller`,
       clearHistoryForever: `Slet historik`,
@@ -401,8 +407,8 @@ var t = e({ default: () => m }),
       resume: `Genoptag`,
     },
   },
-  x = e({ default: () => S }),
-  S = {
+  S = e({ default: () => C }),
+  C = {
     byCode: {
       ADDON_NOT_READY: `En del af dette spil er ikke installeret eller opdateret endnu. Genoptag eller opdater spillet, eller slå tilføjelsen fra under {{label}}, og prøv igen.`,
       ALREADY_INSTALLING: `Dette installeres allerede eller er installeret.`,
@@ -410,14 +416,14 @@ var t = e({ default: () => m }),
       AUTH_ERROR: `Login mislykkedes. Log ind igen.`,
       CACHE_CORRUPTED: `Lokale data blev beskadiget og er blevet nulstillet.`,
       COMPONENT_LIST_UNAVAILABLE: `Kunne ikke læse dette spils installationsindstillinger. Tjek din forbindelse, og prøv igen.`,
-      DATA_DRIVE_FULL: `The drive with the launcher's data is full. Free up space there, then try again.`,
+      DATA_DRIVE_FULL: `Drevet med data fra din Launcher er fuldt. Frigør plads, og prøv igen.`,
       DOWNLOAD_ERROR: `Downloadet kunne ikke fuldføres.`,
       DOWNLOAD_NOT_PERMITTED: `Dette spil kan ikke downloades med denne konto lige nu.`,
       ENGINE_EDITOR_RUNNING: `Unreal Editor bruger disse filer. Luk det, og prøv igen.`,
       EOS_ERROR: `En Epic Online Services-funktion reagerer ikke. Nogle sociale funktioner og spilfunktioner er muligvis ikke tilgængelige.`,
       EULA_DECLINED: `Du skal acceptere licensaftalen for at fortsætte.`,
-      EULA_UNVERIFIED: `This game's license agreement couldn't be checked. Connect to the internet, then try again.`,
-      FAB_ANOTHER_BUILD_OFFLINE: `You're currently offline. Your downloaded copy of this item isn't compatible with this engine version. Please reconnect to the Internet to continue.`,
+      EULA_UNVERIFIED: `Dette spils licensaftale kunne ikke kontrolleres. Opret forbindelse til internettet, og prøv igen.`,
+      FAB_ANOTHER_BUILD_OFFLINE: `Du er i øjeblikket offline. Din downloadede kopi af dette element er ikke kompatibel med denne engine-version. Opret forbindelse til internettet igen for at fortsætte.`,
       FAB_ERROR: `Fab kunne ikke gennemføre dette. Prøv igen om et øjeblik.`,
       FEEDBACK_CONTENT_REJECTED: `Vi beklager, men vi kan ikke indsende denne feedback, da den indeholder upassende sprog, billeder eller personlige oplysninger. Formuler din feedback på ny, eller fjern skærmbilledet.`,
       FEEDBACK_REJECTED: `Feedbacktjenesten afviste denne rapport. Dette er ikke et login-problem, så det hjælper ikke at logge ind igen. Prøv et andet netværk, hvis det fortsætter.`,
@@ -449,6 +455,7 @@ var t = e({ default: () => m }),
       LOOPBACK_BIND_NOT_PERMITTED: `Log ind kræver en lokal port, og sikkerhedssoftware på denne computer blokerer den. Tjek dine firewall-indstillinger, og prøv igen.`,
       LOOPBACK_PORT_UNAVAILABLE: `Denne computer havde ingen ledig lokal port til at logge ind. Prøv igen om et øjeblik, eller genstart din computer, hvis det bliver ved med at ske.`,
       NETWORK_ERROR: `Netværksfejl. Tjek din forbindelse, og prøv igen.`,
+      NOT_ENTITLED: `This isn't in your account yet. Try again to accept its license and add it.`,
       NOT_FOUND: `Det anmodede element kunne ikke findes.`,
       PARENT_DIRECTORY_MISMATCH: `Denne tilføjelse kan kun installeres i spillets mappe. Installer den fra det spil i stedet.`,
       PARENT_INSTALL_STARTING: `Spillet, som dette kører i, er stadig ved at starte installationen. Prøv igen om et øjeblik.`,
@@ -490,8 +497,8 @@ var t = e({ default: () => m }),
     },
     unknown: `Noget gik galt. Prøv igen.`,
   },
-  C = e({ default: () => w }),
-  w = {
+  w = e({ default: () => T }),
+  T = {
     accept: `Accepter`,
     accepting: `Accepterer …`,
     dismiss: `Afvis`,
@@ -500,8 +507,8 @@ var t = e({ default: () => m }),
     readAndAgree: `Jeg har læst og accepterer slutbrugerlicensaftalen`,
     title: `Slutbrugerlicensaftale`,
   },
-  T = e({ default: () => E }),
-  E = {
+  E = e({ default: () => D }),
+  D = {
     badge: { aria: `Administreret af {{store}}. Opdateringer administreres ikke af Epic Games.` },
     filters: { source: `Kilde` },
     launch: {
@@ -530,8 +537,8 @@ var t = e({ default: () => m }),
       tooltip: `{{store}} har installeret dette spil og administrerer det. Åbn {{store}} for at installere, opdatere eller reparere det.`,
     },
   },
-  D = e({ default: () => ee }),
-  ee = {
+  ee = e({ default: () => O }),
+  O = {
     addToProject: {
       cancel: `Annuller`,
       createProject: {
@@ -611,8 +618,8 @@ var t = e({ default: () => m }),
     },
     reveal: { onDisk: `Vis på disk` },
   },
-  O = e({ default: () => k }),
-  k = {
+  k = e({ default: () => A }),
+  A = {
     cancel: `Annuller`,
     consent: `The information you include is sent to Epic`,
     description: {
@@ -656,8 +663,8 @@ var t = e({ default: () => m }),
     },
     uploadLogs: { label: `Upload logfiler` },
   },
-  A = e({ default: () => j }),
-  j = {
+  j = e({ default: () => M }),
+  M = {
     removeV1: {
       blocked: {
         downloadInProgress: `Et download eller en reparation i den gamle Epic Games Launcher stopper stadig. Vent et øjeblik, og vælg så {{label}} igen.`,
@@ -767,8 +774,8 @@ var t = e({ default: () => m }),
       title: `Epic Games Launcher har udviklet sig`,
     },
   },
-  M = e({ default: () => N }),
-  N = {
+  N = e({ default: () => P }),
+  P = {
     actions: {
       addToCollection: `Føj til samling`,
       addToFavorites: `Føj til favoritter`,
@@ -1256,8 +1263,8 @@ var t = e({ default: () => m }),
       title: `Afinstaller {{title}}?`,
     },
   },
-  P = e({ default: () => F }),
-  F = {
+  F = e({ default: () => I }),
+  I = {
     bottomBar: {
       found_one: `{{count}} spil fundet`,
       found_other: `{{count}} spil fundet`,
@@ -1294,8 +1301,8 @@ var t = e({ default: () => m }),
       imported_zero: `Ingen elementer importeret`,
     },
   },
-  I = e({ default: () => L }),
-  L = {
+  L = e({ default: () => R }),
+  R = {
     error: {
       cancelled: `Installationen blev annulleret`,
       close: `Luk`,
@@ -1370,8 +1377,8 @@ var t = e({ default: () => m }),
       title: `Afinstaller {{appName}}?`,
     },
   },
-  R = e({ default: () => z }),
-  z = {
+  z = e({ default: () => B }),
+  B = {
     card: { untitledSubscription: `Abonnement` },
     collectionDetail: {
       backAria: `Tilbage til samlinger`,
@@ -1670,7 +1677,6 @@ var t = e({ default: () => m }),
     segments: {
       allContent: `Alt indhold`,
       apps: `Apps og editors`,
-      backends: `FN-backends`,
       favorites: `Favoritter`,
       games: `Spil`,
     },
@@ -1706,7 +1712,6 @@ var t = e({ default: () => m }),
       apps: `Apps og editors`,
       appsAndEditors: `Apps og editors`,
       aria: `Biblioteksfaner`,
-      backends: `FN-backends`,
       collections: `Samlinger`,
       favorites: `Favoritter`,
       filteredCount: `{{filtered}} ud af {{total}} matcher dine filtre`,
@@ -1730,20 +1735,14 @@ var t = e({ default: () => m }),
       viewModeMenuAria: `Vælg visningstilstand`,
     },
     unified: {
-      category: {
-        all: `Alle`,
-        apps: `Apps og editors`,
-        backends: `FN-backends`,
-        favorites: `Favoritter`,
-        games: `Spil`,
-      },
+      category: { all: `Alle`, apps: `Apps og editors`, favorites: `Favoritter`, games: `Spil` },
       categoryGroupAria: `Filtrer efter kategori`,
       clearAll: `Ryd alle`,
       installedChip: `Kun installeret`,
     },
   },
-  B = e({ default: () => V }),
-  V = {
+  V = e({ default: () => H }),
+  H = {
     infoPlist: {
       NSBluetoothAlwaysUsageDescription: `Epic Games Launcher kræver Bluetooth-adgang for at understøtte betalingstjenester.`,
       NSInputMonitoringUsageDescription: `Epic Games Launcher bruger kun overvågning af tastaturinput, hvis du slår push-to-talk til. Den bruges aldrig i baggrunden.`,
@@ -1751,8 +1750,8 @@ var t = e({ default: () => m }),
       NSSpeechRecognitionUsageDescription: `Epic Games Launcher bruger kun talegenkendelse, når du starter tale-til-tekst-diktering, for at omdanne det, du siger, til tekstchat. Den bruges aldrig i baggrunden.`,
     },
   },
-  H = e({ default: () => U }),
-  U = {
+  U = e({ default: () => W }),
+  W = {
     actions: {
       getClient: `Få {{client}}`,
       linkAccount: `Tilknyt dine konti`,
@@ -1810,8 +1809,8 @@ var t = e({ default: () => m }),
       runsThrough: `Gælder indtil {{client}}.`,
     },
   },
-  W = e({ default: () => G }),
-  G = {
+  G = e({ default: () => K }),
+  K = {
     about: {
       attributions: {
         description: `Open source-software inkluderet i launcheren`,
@@ -2272,8 +2271,8 @@ var t = e({ default: () => m }),
     },
     title: `Indstillinger`,
   },
-  K = e({ default: () => q }),
-  q = {
+  q = e({ default: () => J }),
+  J = {
     gameInvites: {
       accept: `Acceptér`,
       decline: `Afvis`,
@@ -2294,8 +2293,8 @@ var t = e({ default: () => m }),
       loading: `Indlæser socialt panel`,
     },
   },
-  J = e({ default: () => Y }),
-  Y = {
+  Y = e({ default: () => X }),
+  X = {
     app: { menu: { go: `Start`, settings: `Indstillinger ...` } },
     product: { name: `Epic Games Launcher` },
     social: {
@@ -2376,8 +2375,8 @@ Sørg for, at ingen andre kopier af launcher'en stadig er ved at lukke ned, og p
 Hvis Windows installerer eller opdaterer det, skal du vente et øjeblik og vælge Prøv igen. Ellers skal du installere det fra https://developer.microsoft.com/microsoft-edge/webview2/ og vælge Prøv igen.`,
     },
   },
-  X = e({ default: () => Z }),
-  Z = {
+  Z = e({ default: () => Q }),
+  Q = {
     article: {
       desc: {
         fullReleaseNotes: `Et udpluk af nyhederne i {{release}}. Se udgivelsesnoterne for den fulde liste.`,
@@ -2569,8 +2568,8 @@ Hvis Windows installerer eller opdaterer det, skal du vente et øjeblik og vælg
       tag: { news: `Nyheder`, release: `Udgivelse` },
     },
   },
-  Q = e({ default: () => $ }),
-  $ = {
+  $ = e({ default: () => te }),
+  te = {
     autoUpdate: {
       description: `Download opdateringer til denne version automatisk, når de er tilgængelige`,
       saveFailed: `Kunne ikke gemme indstillingen for automatiske opdateringer. Prøv igen.`,
@@ -3133,8 +3132,8 @@ Hvis Windows installerer eller opdaterer det, skal du vente et øjeblik og vælg
     },
     type: { engine: `Engine`, service: `Tjeneste`, tool: `Kreatørværktøjer`, uefn: `UEFN` },
   },
-  te = e({ default: () => ne }),
-  ne = {
+  ne = e({ default: () => re }),
+  re = {
     category: { fix: `Fejlrettelse`, update: `Opdater` },
     close: `Luk`,
     doNotShowAgain: `Vis ikke igen`,
@@ -3147,26 +3146,26 @@ Hvis Windows installerer eller opdaterer det, skal du vente et øjeblik og vælg
   };
 export {
   t as S,
-  C as _,
-  K as a,
-  _ as b,
-  B as c,
-  P as d,
-  M as f,
-  T as g,
-  D as h,
-  J as i,
-  R as l,
-  O as m,
-  Q as n,
-  W as o,
-  A as p,
-  X as r,
-  H as s,
-  te as t,
-  I as u,
-  x as v,
-  h as x,
-  y,
+  w as _,
+  q as a,
+  v as b,
+  V as c,
+  F as d,
+  N as f,
+  E as g,
+  ee as h,
+  Y as i,
+  z as l,
+  k as m,
+  $ as n,
+  G as o,
+  j as p,
+  Z as r,
+  U as s,
+  ne as t,
+  L as u,
+  S as v,
+  g as x,
+  b as y,
 };
 //# sourceMappingURL=locale-da.js.map

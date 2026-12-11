@@ -1,5 +1,5 @@
 import { c as e, i as t } from "./global.js";
-import { Nt as n, Pt as r } from "./notificationStore.js";
+import { Ft as n, Pt as r } from "./notificationStore.js";
 import { n as i, r as a } from "./bindings.js";
 var o = t((e) => ({
   flags: {},
@@ -28,13 +28,13 @@ async function u(t) {
           context: { reason: t, hydrated: a.data.hydrated, live: a.data.live },
         }))
       : e(`warn`, `Flags.LoadFailed`, `get_feature_flags returned error; using defaults`, {
-          ...r(a.error),
-          context: { reason: t, error: n(a.error) },
+          ...n(a.error),
+          context: { reason: t, error: r(a.error) },
         });
-  } catch (n) {
+  } catch (r) {
     e(`warn`, `Flags.LoadFailed`, `get_feature_flags failed; using defaults`, {
-      ...r(n),
-      context: { reason: t, error: String(n) },
+      ...n(r),
+      context: { reason: t, error: String(r) },
     });
   }
 }
@@ -92,7 +92,7 @@ function h(e) {
 async function g() {
   if (l) return;
   l = !0;
-  let { setFlag: t, setLdState: n } = o.getState(),
+  let { setFlag: t, setLdState: r } = o.getState(),
     i = d();
   try {
     await a.flagChangedEvent.listen((n) => {
@@ -108,16 +108,16 @@ async function g() {
           context: { hydrated: t.payload.hydrated, live: t.payload.live },
         }),
           i.applyEvent(() => {
-            let { hydrated: e, live: r } = o.getState();
-            n({ status: t.payload.status, hydrated: t.payload.hydrated }),
+            let { hydrated: e, live: n } = o.getState();
+            r({ status: t.payload.status, hydrated: t.payload.hydrated }),
               t.payload.hydrated && !e
                 ? i.read(`hydrated`)
-                : t.payload.live && !r && i.read(`live`);
+                : t.payload.live && !n && i.read(`live`);
           });
       });
   } catch (t) {
     e(`warn`, `Flags.SubscribeFailed`, `feature-flag event subscription failed`, {
-      ...r(t),
+      ...n(t),
       context: { error: String(t) },
     });
   }

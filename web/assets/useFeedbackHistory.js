@@ -1,12 +1,12 @@
-import { N as e, Q as t } from "./notificationStore.js";
+import { $ as e, P as t } from "./notificationStore.js";
 import { n } from "./bindings.js";
 var r = [`feedbackHistory`];
 function i(e) {
   return [...r, e];
 }
 function a() {
-  let r = e((e) => e.accountId);
-  return t({
+  let r = t((e) => e.accountId);
+  return e({
     queryKey: i(r),
     queryFn: async () => {
       let e = await n.getFeedbackHistory();

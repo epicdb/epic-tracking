@@ -1,6 +1,6 @@
 import { r as e } from "./rolldown-runtime.js";
 import { L as t, f as n } from "./eds.js";
-import { F as r, Nt as i, Pt as a } from "./notificationStore.js";
+import { Ft as r, I as i, Pt as a } from "./notificationStore.js";
 import { n as o, t as s } from "./linux-unavailable-apps.js";
 import { S as c, c as l, x as u } from "./global.js";
 import { B as d } from "./EdsViewModeSelect.js";
@@ -65,6 +65,13 @@ var g = [
       defaultValue: !0,
       description: `Kill switch for the install disk profile (#7071): on, a fresh install records its resume checkpoint without a flush on an internal fixed disk and writes at an HDD's pace on one; off, every record is flushed and the writers follow the core count. Read when an install starts.`,
       owner: `backend/src/download/assembler.rs (disk_profile_enabled)`,
+    },
+    {
+      key: `download-slot-release-enabled`,
+      type: `boolean`,
+      defaultValue: !1,
+      description: `Holdout gate for releasing a chunk request's concurrency slot when its body arrives (#9320): on, the chunk is decoded and stored after the slot goes back to the next request; off, the slot is held until the chunk is stored. Read once per download.`,
+      owner: `backend/src/download/perf_flags.rs (PerfFlags::read)`,
     },
     {
       key: `feedback-ingest-url`,
@@ -284,6 +291,13 @@ var g = [
       owner: `backend/src/cloud_saves (backend-evaluated)`,
     },
     {
+      key: `cloud-saves-background-download`,
+      type: `boolean`,
+      defaultValue: !1,
+      description: `Cloud save downloads carry on in the background after a launch's two-minute wait, and are applied only while no game runs. Needs cloud-saves-enabled. Default off: every pull runs in one go before the launch.`,
+      owner: `backend/src/cloud_saves/background.rs (backend-evaluated)`,
+    },
+    {
       key: `partner-ea-uri-scheme`,
       type: `string`,
       defaultValue: `auto`,
@@ -445,10 +459,10 @@ function T() {
               e || (s(d), u(r.source), E(r.live));
           } catch (t) {
             l(
-              r(t) ? `warn` : `error`,
+              i(t) ? `warn` : `error`,
               `Settings.Staff.FlagViewerReadFailed`,
               `LD flag viewer: failed to read flags from backend`,
-              { ...a(t), context: { error: i(t) } },
+              { ...r(t), context: { error: a(t) } },
             ),
               e || s([]);
           } finally {
@@ -470,7 +484,7 @@ function T() {
               `warn`,
               `Settings.Staff.FlagViewerPresenceCheckFailed`,
               `LD flag presence check failed`,
-              { ...a(t), context: { error: i(t) } },
+              { ...r(t), context: { error: a(t) } },
             );
           }
         })(),

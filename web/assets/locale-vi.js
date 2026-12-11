@@ -1,21 +1,25 @@
 import { n as e } from "./rolldown-runtime.js";
-var t = e({ default: () => m }),
+var t = e({ default: () => h }),
   n = { epicGames: `EPIC GAMES`, launcher: `Epic Games Launcher` },
-  r = {
+  r = JSON.parse(
+    `{"accountBanned":"Clips isn't available for this account","accountBannedBody":"This Epic account can't save or watch clips right now. If you think this is a mistake, contact Player Support.","accountBannedSupport":"Liên hệ bộ phận Hỗ trợ Người chơi","addSticker":"Thêm nhãn dán","banner":{"connectedAccount":"Connected account","crossPlatform":"Your clips go wherever you play: clips you record on your phone or console show up here too.","hint":"Create a clip to dismiss this message","nintendo":"Nintendo","noLinks":"Clipping is now available in Fortnite. Clip on PC with this Epic account, or link your PlayStation, Xbox or Nintendo account to it to clip on console too.","pc":"PC","playStation":"PlayStation","title":"Clipping available","xbox":"Xbox"},"bringToFront":"Đưa ra trước","clearFilters":"Xóa bộ lọc","composeCancel":"Cancel highlight reel","delete":"Xóa clip","deleteAccept":"Xóa","deleteBody":"Bạn có chắc chắn muốn xóa clip này không? Không thể hoàn tác sau khi xóa.","deleteCancel":"Hủy","deleteFailed":"Không thể xóa clip. Vui lòng thử lại.","deleteManyBody":"Are you sure you want to delete these clips? Deleting them can't be undone.","deleteManyFailed":"Couldn't delete the clips. Try again.","deleteManyTitle":"{count, plural, one {Delete # clip?} other {Delete # clips?}}","deleteManyWithReelsBody":"Are you sure you want to delete these clips? Highlight reels that use them are deleted with them. Deleting can't be undone.","deleteManyWithReelsTitle":"{count, plural, one {Delete # clip and highlight reels?} other {Delete # clips and highlight reels?}}","deleteSelected":"Xóa","deleteTitle":"Xóa clip?","deleteWithReelsBody":"Bạn có chắc chắn muốn xóa clip này không? Các khoảnh khắc ấn tượng sử dụng clip này cũng sẽ bị xóa cùng với clip đó. Không thể hoàn tác sau khi xóa.","deleteWithReelsCount":"{count, plural, one {This also deletes # highlight reel.} other {This also deletes # highlight reels.}}","deleteWithReelsTitle":"Xóa clip và khoảnh khắc ấn tượng?","displayMode":"Thay đổi chế độ hiển thị clip","edit":"Sửa","edited":"Đã chỉnh sửa","editorCancel":"Hủy","editorDiscard":"Loại bỏ","editorDiscardBody":"Chỉnh sửa của bạn đối với clip này sẽ bị mất.","editorDiscardTitle":"Loại bỏ thay đổi?","editorKeep":"Sửa tiếp","editorSave":"Lưu","editorSaveFailed":"Không thể lưu chỉnh sửa. Hãy thử lại đi.","empty":"Không còn clip nào","emptyCombined":"Bộ lọc trống","emptyCombinedDescription":"Không có clip nào trong bộ lọc này.","emptyDescription":"Tạo clip trong trò chơi để clip xuất hiện ở đây.","emptyFavorites":"Không có mục yêu thích","emptyFavoritesDescription":"Chọn biểu tượng trái tim trên một clip để thêm vào mục yêu thích của bạn.","emptyFortnite":"Không còn clip Fortnite nào","emptyFortniteDescription":"Tạo các clip trong Fortnite để thêm clip vào bộ lọc này.","emptyReels":"Không có khoảnh khắc ấn tượng","emptyReelsDescription":"Chọn Tạo khoảnh khắc ấn tượng để tạo một khoảnh khắc từ các clip của bạn.","emptyRocketLeague":"Không có clip của Rocket League","emptyRocketLeagueDescription":"Tạo các clip trong Rocket League để thêm clip vào bộ lọc này.","emptyUnseen":"Đã cập nhật","emptyUnseenDescription":"Bạn đã xem tất cả các clip trong thư viện của mình. Tạo thêm clip trong trò chơi!","eventElimination":"Lượt Hạ Gục","eventGoal":"Mục Tiêu","eventVictoryRoyale":"Hào Quang Chiến Thắng","expiresIn":"{count, plural, one {Expires in # day} other {Expires in # days}}","expiry":{"body":"{count, plural, one {Attention! Your unwatched clips will expire after # day. Watch your clips to ensure they're saved!} other {Attention! Your unwatched clips will expire after # days. Watch your clips to ensure they're saved!}}","ok":"OK","title":"Clip sắp hết hạn"},"export":"Xuất","exportCancel":"Cancel export","exportFailed":"Không thể xuất clip này.","exported":"Đã xuất","favoriteAria":"Thêm clip {{game}} vào danh sách yêu thích","favoriteFailed":"Không cập nhật được danh sách yêu thích. Vui lòng thử lại.","filterClear":"Xóa","filterClose":"Đóng bộ lọc","filterFavorites":"Yêu thích","filterGame":"Trò chơi","filterPanel":"Bộ lọc clip","filterReels":"Khoảnh khắc ấn tượng","filterShow":"Hiển thị","filterUnseen":"Chưa xem","filters":"Bộ lọc","forbidden":"Tài khoản này không thể xem các clip","gameFortnite":"Fortnite","gameRocketLeague":"Rocket League","island":{"label":"Chơi trên hòn đảo trong clip tại đây:"},"listFailed":"Không thể tải các video clip của bạn","loadMoreFailed":"Không thể tải thêm video clip","loadingMore":"Đang tải thêm clip","more":"Thêm hành động với clip","mute":"Tắt tiếng","newCount":"{count, plural, one {# new clip} other {# new clips}}","newCountMany":"Hơn 9 clip mới","newTag":"Mới","next":"Clip tiếp theo","pause":"Tạm dừng","play":"Chơi","playFailed":"Không thể phát clip này.","previous":"Clip trước","processingBanner":{"description":"Có thể mất vài phút để nhận clip","title":"{count, plural, one {# clip processing…} other {# clips processing…}}"},"progressCompose":"Creating highlight reel","progressExport":"Exporting clip","progressMore":"+{{more}}","recordHint":"On PC, hold Esc in game to save a clip. You can change the key in the game's settings, under Controls.","reel":"Khoảnh khắc ấn tượng","reelBuild":"Create highlight reel","reelCreate":"Create highlight reel","reelCreateAction":"Tạo","reelCreateFailed":"Couldn't create the highlight reel.","reelFailed":"Couldn't create this highlight reel.","reelHint":"Pick {{min}} to {{max}} clips","reelMoveDown":"Di chuyển xuống","reelMoveUp":"Di chuyển lên","reelOrder":"Highlight reel order","reelPickedClip":"{{clip}}, number {{position}} in the reel","reelPreviewClip":"Play clip {{index}} of {{count}}","reelPreviewEmpty":"Pick clips to preview your highlight reel","reelRemove":"Xóa","reelSummary":"{{picked}} of {{max}} clips · {{duration}}","refresh":"Tải lại","refreshFailed":"Không thể làm mới các clip của bạn","removeSticker":"Gỡ nhãn dán","replay":"Phát Lại","retry":"Thử lại","seek":"Tìm","select":"Select","selectCancel":"Hủy","selectedCount":"{count, plural, one {# selected} other {# selected}}","showInFolder":"Hiển thị trong thư mục","staff":{"heading":"Clip","linkLabel":"Postparty link","linkState":{"linked":"Đã liên kết","notLinked":"Not linked","unknown":"Không xác định"},"linkStatus":"{{state}} · {{accountId}}","mockActionsDescription":"Favorite, mark as viewed, delete, save edit and create highlight reel fail for every clip, mock clips included.","mockActionsLabel":"Thử nghiệm các lỗi với hành động clip","mockBanDescription":"Shows the ban notice in place of the library, as if the account link answered banned. Nothing is signed out.","mockBanLabel":"Mock account ban","mockClipsDescription":"Adds mock tiles made from your newest loaded clip that can play: a basic one, one per upload status, one whose media won't load, unseen, seen and favorite, edited, each event, three near expiry and three highlight reels (not composed, composed, compose fails). You can favorite and delete the mock tiles; that changes only the mocks. They can't be put in a highlight reel. With no such clip loaded, it adds nothing.","mockClipsLabel":"Clip giả lập","mockConsolesDescription":"The clipping available banner lists an Xbox, a PlayStation and a Nintendo account. The banner shows only with no clips.","mockConsolesLabel":"Mock linked consoles","mockExpiryReminderDescription":"Từ lần truy cập Clip tiếp theo của bạn trở đi, hệ thống sẽ hiện lời nhắc một lần về các clip sắp hết hạn sau 3 giây kể từ khi mở Clip vào mỗi lần, như thể lời nhắc đó chưa từng được hiển thị. Lời nhắc sẽ không bao giờ được lưu là đã hiển thị.","mockExpiryReminderLabel":"Lời nhắc về các clip giả lập sắp hết hạn","mockLatencyDescription":"Chờ khoảng thời gian này trước mỗi yêu cầu Thư Viện. Có hiệu lực trong yêu cầu tiếp theo; hãy làm mới để thấy trong danh sách.","mockLatencyLabel":"Giả lập mạng chậm","mockListFailureDescription":"Trang đầu tiên của danh sách clip bị lỗi. Làm mới để xem.","mockListFailureLabel":"Danh sách giả lập bị lỗi","mockListLoadingDescription":"Giữ danh sách clip trên khung xương tải của clip khi bật chức năng này.","mockListLoadingLabel":"Danh sách tải giả lập","mockNextPageDescription":"Mọi trang sau trang đầu tiên đều bị lỗi, vì vậy khi cuộn xuống sẽ hiển thị nút thử lại. Cần nhiều hơn một clip.","mockNextPageLabel":"Mô phỏng lỗi trang tiếp theo","mockOfflineDescription":"Mọi yêu cầu đến Thư viện đều thất bại như thể mạng bị rớt. Clip đã tải sẽ giữ nguyên; vui lòng làm mới để thấy lỗi xảy ra.","mockOfflineLabel":"Chế độ ngoại tuyến giả lập","mockOption":{"custom":"Tùy chỉnh","download":"Tải xuống","empty":"Trống","failed":"Thất bại","forbidden":"Bị cấm (403)","off":"Tắt","render":"Render","unavailable":"Không khả dụng","unsupported":"Không hỗ trợ","write":"Ghi"},"mockPlayFailureDescription":"Tất cả clip đều không thể phát trong trình xem.","mockPlayFailureLabel":"Không giả lập phát lại được","mockSeconds":"{{count}} giây","mockStickersDescription":"Danh sách nhãn dán của trình biên tập trống hoặc không tải được. Tùy chỉnh cũng hiển thị ba nhãn dán đầu tiên là của riêng clip, trong mục Dành cho clip này.","mockStickersLabel":"Nhãn dán mô phỏng","mockTile":{"basic":"Clip cơ bản","broken":"Nội dung nghe nhìn không tải được","caption":"Giả lập: {{what}}","edited":"Đã sửa","elimination":"Lượt Hạ Gục","expiryToday":"Hết hạn hôm nay","expiryUrgent":"Hết hạn vào ngày mai","expiryWarning":"Hết hạn sau 4 ngày","favorite":"Xem và yêu thích","goal":"Mục Tiêu","reelFails":"Highlight reel, compose fails","reelNew":"Highlight reel, not composed","reelReady":"Highlight reel, composed","statusBlocked":"Đã chặn","statusPendingModeration":"Đang chờ kiểm duyệt","statusProcessing":"Đang xử lý","statusQueued":"Đã xếp hàng chờ","statusUnknown":"Trạng thái không rõ","unseen":"Vô Hình","victory":"Hào Quang Chiến Thắng"},"mockVideoDescription":"Saving a clip to this computer and composing a highlight reel fail for this reason.","mockVideoLabel":"Xuất mô phỏng thất bại","unlinkBody":"Your clips are kept. The launcher won't link this account again until you sign in again or restart it.","unlinkButton":"Gỡ liên kết","unlinkCancel":"Hủy","unlinkConfirm":"Gỡ liên kết","unlinkDescription":"Unlinks this account from Postparty. Clips are kept.","unlinkFailed":"The account couldn't be unlinked. Try again.","unlinkLabel":"Postparty connection","unlinkRateLimited":"Postparty allows one unlink a minute. Try again in a minute.","unlinkTitle":"Unlink Postparty?"},"stickerLimit":"{count, plural, one {You can add up to # sticker} other {Bạn có thể thêm tới # nhãn dán}}","stickersAll":"Nhãn dán","stickersCustom":"Dành cho clip này","stickersEmpty":"Không có nhãn dán nào","stickersFailed":"Đã có sự cố xảy ra. Không thể tải nhãn dán.","title":"Clip","trimEndLabel":"Cắt đuôi","trimRange":"{{start}} – {{end}} · {{length}} giây","trimStartLabel":"Cắt đầu","unavailable":"Không thể tải clip.","unavailableRefused":"Tính năng Clip không khả dụng cho tài khoản này.","unfavoriteAria":"Xóa clip {{game}} khỏi danh sách yêu thích","unmute":"Bật tiếng","uploadStatus":{"blocked":"Đã chặn","pendingModeration":"Đang chờ kiểm duyệt","processing":"Đang xử lý","queued":"Đã xếp hàng chờ","unknown":"Trạng thái không rõ"}}`,
+  ),
+  i = {
     copyDetails: `Sao chép chi tiết lỗi`,
     reload: `Tải lại`,
     reloadPrompt: `Đã xảy ra lỗi ngoài ý muốn. Vui lòng thử tải lại.`,
     title: `Có lỗi xảy ra`,
     unexpected: `Đã xảy ra lỗi ngoài ý muốn`,
   },
-  i = { createFailed: `Không thể mở Fab. Hãy thử lại sau giây lát.` },
-  a = {
+  a = { createFailed: `Không thể mở Fab. Hãy thử lại sau giây lát.` },
+  o = {
     restoredNotice: `Các trò chơi và ứng dụng bạn đã giữ lại khi gỡ cài đặt trình khởi chạy hiện đã xuất hiện trở lại trong thư viện.`,
   },
-  o = `Đang tải…`,
-  s = {
+  s = `Đang tải…`,
+  c = {
     autoAddedNotice: `{{label}} đã được thêm vào thanh trên cùng của bạn`,
     autoAddedNoticeAction: `Tùy chỉnh`,
+    clips: `Clip`,
     communities: `Cộng đồng`,
     develop: `Phát triển`,
     developerNews: `Tin tức nhà phát triển`,
@@ -35,7 +39,7 @@ var t = e({ default: () => m }),
     trimmedRemovedNotice: `Một số mục ở thanh đầu trang đã vượt quá giới hạn và bị xóa khi bạn lưu thanh đầu trang.`,
     unrealEngine: `Unreal Engine`,
   },
-  c = {
+  l = {
     itemAria: `{{title}}`,
     launchAria: `Khởi chạy {{title}}`,
     notInstalled: `Chưa được cài đặt`,
@@ -45,7 +49,7 @@ var t = e({ default: () => m }),
     running: `Đang chạy`,
     title: `Khởi chạy nhanh`,
   },
-  l = {
+  u = {
     emptyBody: `Game và ứng dụng bạn mở sẽ xuất hiện ở đây.`,
     emptyTitle: `Không có khởi chạy gần đây`,
     itemAria: `{{title}}`,
@@ -60,13 +64,14 @@ var t = e({ default: () => m }),
     title: `Gần đây`,
     triggerAria: `Game đã chơi gần đây`,
   },
-  u = {
+  d = {
     account: `Tài khoản của tôi`,
     accountBalance: `Số dư tài khoản`,
     changeAccount: `Đổi tài khoản`,
     coupons: `Phiếu giảm giá`,
     epicRewards: `Phần thưởng Epic`,
     exit: `Thoát`,
+    fabRefundPolicy: `Chính sách hoàn tiền của Fab`,
     gifts: `Quà tặng`,
     menuAria: `Menu chính`,
     privacyPolicy: `Chính sách quyền riêng tư`,
@@ -83,8 +88,8 @@ var t = e({ default: () => m }),
     termsPolicies: `Điều khoản và chính sách`,
     triggerAria: `Mở Menu chính`,
   },
-  d = { createFailed: `Không thể mở Cửa hàng. Hãy thử lại sau giây lát.` },
-  f = {
+  f = { createFailed: `Không thể mở Cửa hàng. Hãy thử lại sau giây lát.` },
+  p = {
     applyingHint: `Hành động này có thể mất một chút thời gian`,
     applyingTitle: `Đang cài đặt cập nhật`,
     applyingVersionLine: `Phiên bản {{version}}`,
@@ -120,29 +125,30 @@ var t = e({ default: () => m }),
     retryDownloadTooltip: `Tải xuống cập nhật thất bại. Thử lại.`,
     versionLine: `Phiên bản của bạn: {{current}} -- Mới nhất: {{latest}}`,
   },
-  p = {
+  m = {
     close: `Đóng cửa sổ`,
     maximize: `Phóng to cửa sổ`,
     minimize: `Thu nhỏ cửa sổ`,
     restore: `Khôi phục cửa sổ`,
   },
-  m = {
+  h = {
     brand: n,
-    errorBoundary: r,
-    fabWebview: i,
-    keptContent: a,
-    loading: o,
-    navigation: s,
-    quickLaunch: c,
-    recent: l,
-    shellMenu: u,
-    storeWebview: d,
-    update: f,
-    window: p,
+    clips: r,
+    errorBoundary: i,
+    fabWebview: a,
+    keptContent: o,
+    loading: s,
+    navigation: c,
+    quickLaunch: l,
+    recent: u,
+    shellMenu: d,
+    storeWebview: f,
+    update: p,
+    window: m,
     windowMenu: { close: `Đóng`, maximize: `Mở rộng`, minimize: `Thu nhỏ`, restore: `Khôi phục` },
   },
-  h = e({ default: () => g }),
-  g = {
+  g = e({ default: () => _ }),
+  _ = {
     account: {
       fallback: `Tài khoản`,
       settings: `Cài đặt`,
@@ -186,8 +192,8 @@ var t = e({ default: () => m }),
       waitingTitle: `Tiếp tục trong trình duyệt của bạn`,
     },
   },
-  _ = e({ default: () => v }),
-  v = {
+  v = e({ default: () => y }),
+  y = {
     actions: {
       back: `Quay lại`,
       cancel: `Hủy`,
@@ -244,8 +250,8 @@ var t = e({ default: () => m }),
       storeStart: `Nội dung cửa hàng`,
     },
   },
-  y = e({ default: () => b }),
-  b = {
+  b = e({ default: () => x }),
+  x = {
     actions: {
       cancel: `Hủy`,
       clearHistoryForever: `Xóa lịch sử`,
@@ -401,8 +407,8 @@ var t = e({ default: () => m }),
       resume: `Khôi phục`,
     },
   },
-  x = e({ default: () => S }),
-  S = {
+  S = e({ default: () => C }),
+  C = {
     byCode: {
       ADDON_NOT_READY: `Một phần của trò chơi này chưa được cài đặt hoặc cập nhật. Tiếp tục hoặc cập nhật trò chơi, hoặc tắt tiện ích mở rộng trong {{label}}, sau đó thử lại.`,
       ALREADY_INSTALLING: `Đang cài đặt hoặc đã cài đặt.`,
@@ -410,14 +416,14 @@ var t = e({ default: () => m }),
       AUTH_ERROR: `Đăng nhập không thành công. Vui lòng đăng nhập lại.`,
       CACHE_CORRUPTED: `Dữ liệu cục bộ đã bị hỏng và đã được đặt lại.`,
       COMPONENT_LIST_UNAVAILABLE: `Không thể đọc các tùy chọn cài đặt của trò chơi này. Hãy kiểm tra kết nối rồi thử lại.`,
-      DATA_DRIVE_FULL: `The drive with the launcher's data is full. Free up space there, then try again.`,
+      DATA_DRIVE_FULL: `Ổ đĩa chứa dữ liệu của trình khởi chạy đã đầy. Vui lòng giải phóng dung lượng tại đó, sau đó thử lại.`,
       DOWNLOAD_ERROR: `Không thể hoàn tất tải xuống.`,
       DOWNLOAD_NOT_PERMITTED: `Tựa game này hiện không thể tải xuống bằng tài khoản này.`,
       ENGINE_EDITOR_RUNNING: `Unreal Editor đang sử dụng các tệp này. Đóng và thử lại.`,
       EOS_ERROR: `Một tính năng của Dịch Vụ Trực Tuyến Epic (Epic Online Services) không phản hồi. Một số tính năng xã hội và trong trò chơi có thể không khả dụng.`,
       EULA_DECLINED: `Bạn cần chấp nhận thỏa thuận giấy phép để tiếp tục.`,
-      EULA_UNVERIFIED: `This game's license agreement couldn't be checked. Connect to the internet, then try again.`,
-      FAB_ANOTHER_BUILD_OFFLINE: `You're currently offline. Your downloaded copy of this item isn't compatible with this engine version. Please reconnect to the Internet to continue.`,
+      EULA_UNVERIFIED: `Không thể kiểm tra thỏa thuận cấp phép của trò chơi này. Hãy kết nối Internet rồi thử lại.`,
+      FAB_ANOTHER_BUILD_OFFLINE: `Bạn hiện đang ngoại tuyến. Bản tải xuống của vật phẩm này không tương thích với phiên bản engine này. Vui lòng kết nối lại Internet để tiếp tục.`,
       FAB_ERROR: `Fab không thể hoàn tất thao tác đó. Hãy thử lại sau giây lát.`,
       FEEDBACK_CONTENT_REJECTED: `Rất tiếc, chúng tôi không thể gửi phản hồi này vì nội dung trong đó có chứa ngôn từ, hình ảnh không phù hợp hoặc thông tin cá nhân. Vui lòng diễn đạt lại phản hồi hoặc xóa ảnh chụp màn hình.`,
       FEEDBACK_REJECTED: `Dịch vụ phản hồi đã từ chối báo cáo này. Đây không phải là lỗi đăng nhập, nên đăng nhập lại cũng không giúp ích gì. Hãy thử mạng khác nếu tình trạng này vẫn xảy ra.`,
@@ -449,6 +455,7 @@ var t = e({ default: () => m }),
       LOOPBACK_BIND_NOT_PERMITTED: `Đăng nhập cần một cổng cục bộ và phần mềm bảo mật trên máy tính này đang chặn cổng đó. Kiểm tra cài đặt tường lửa của bạn và thử lại.`,
       LOOPBACK_PORT_UNAVAILABLE: `PC này không có cổng cục bộ nào trống để hoàn tất đăng nhập. Hãy thử lại sau một lát hoặc khởi động lại PC nếu tình trạng này tiếp diễn.`,
       NETWORK_ERROR: `Lỗi mạng. Kiểm tra kết nối của bạn và thử lại.`,
+      NOT_ENTITLED: `This isn't in your account yet. Try again to accept its license and add it.`,
       NOT_FOUND: `Không tìm thấy mục bắt buộc.`,
       PARENT_DIRECTORY_MISMATCH: `Gói bổ trợ này chỉ có thể cài đặt vào thư mục game của nó. Hãy cài đặt từ game đó.`,
       PARENT_INSTALL_STARTING: `Trò chơi chứa mục này vẫn đang bắt đầu cài đặt. Hãy thử lại sau giây lát.`,
@@ -490,8 +497,8 @@ var t = e({ default: () => m }),
     },
     unknown: `Có lỗi xảy ra. Vui lòng thử lại.`,
   },
-  C = e({ default: () => w }),
-  w = {
+  w = e({ default: () => T }),
+  T = {
     accept: `Chấp nhận`,
     accepting: `Đang chấp nhận...`,
     dismiss: `Bỏ qua`,
@@ -500,8 +507,8 @@ var t = e({ default: () => m }),
     readAndAgree: `Tôi đã đọc và đồng ý với Thỏa Thuận Giấy Phép Người Dùng Cuối`,
     title: `Thỏa Thuận Giấy Phép Người Dùng Cuối`,
   },
-  T = e({ default: () => E }),
-  E = {
+  E = e({ default: () => D }),
+  D = {
     badge: { aria: `Do {{store}} quản lý. Cập nhật không được Epic Games quản lý.` },
     filters: { source: `Nguồn` },
     launch: {
@@ -530,8 +537,8 @@ var t = e({ default: () => m }),
       tooltip: `{{store}} đã cài đặt và quản lý trò chơi này. Mở {{store}} để cài đặt, cập nhật hoặc sửa chữa.`,
     },
   },
-  D = e({ default: () => ee }),
-  ee = {
+  ee = e({ default: () => O }),
+  O = {
     addToProject: {
       cancel: `Hủy`,
       createProject: { create: `Tạo dự án`, creating: `Đang tạo…`, title: `Tạo dự án` },
@@ -607,8 +614,8 @@ var t = e({ default: () => m }),
     },
     reveal: { onDisk: `Hiển thị trên đĩa` },
   },
-  O = e({ default: () => k }),
-  k = {
+  k = e({ default: () => A }),
+  A = {
     cancel: `Hủy`,
     consent: `The information you include is sent to Epic`,
     description: {
@@ -652,8 +659,8 @@ var t = e({ default: () => m }),
     },
     uploadLogs: { label: `Tải lên bản ghi` },
   },
-  A = e({ default: () => j }),
-  j = {
+  j = e({ default: () => M }),
+  M = {
     removeV1: {
       blocked: {
         downloadInProgress: `Quá trình tải xuống hoặc sửa chữa trong Epic Games Launcher cũ vẫn đang dừng. Chờ một lát, rồi chọn lại {{label}}.`,
@@ -763,8 +770,8 @@ var t = e({ default: () => m }),
       title: `Epic Games Launcher đã nâng cấp`,
     },
   },
-  M = e({ default: () => N }),
-  N = {
+  N = e({ default: () => P }),
+  P = {
     actions: {
       addToCollection: `Thêm vào Bộ sưu tập`,
       addToFavorites: `Thêm vào Ưa thích`,
@@ -1254,8 +1261,8 @@ var t = e({ default: () => m }),
       title: `Gỡ cài đặt {{title}}?`,
     },
   },
-  P = e({ default: () => F }),
-  F = {
+  F = e({ default: () => I }),
+  I = {
     bottomBar: {
       found_one: `Đã tìm thấy {{count}} trò chơi`,
       found_other: `Đã tìm thấy {{count}} trò chơi`,
@@ -1292,8 +1299,8 @@ var t = e({ default: () => m }),
       imported_zero: `Không nhập mục nào`,
     },
   },
-  I = e({ default: () => L }),
-  L = {
+  L = e({ default: () => R }),
+  R = {
     error: {
       cancelled: `Đã hủy cài đặt`,
       close: `Đóng`,
@@ -1368,8 +1375,8 @@ var t = e({ default: () => m }),
       title: `Gỡ cài đặt {{appName}}?`,
     },
   },
-  R = e({ default: () => z }),
-  z = {
+  z = e({ default: () => B }),
+  B = {
     card: { untitledSubscription: `Gói đăng ký` },
     collectionDetail: {
       backAria: `Quay lại Bộ sưu tập`,
@@ -1668,7 +1675,6 @@ var t = e({ default: () => m }),
     segments: {
       allContent: `Tất cả nội dung`,
       apps: `Ứng dụng và trình chỉnh sửa`,
-      backends: `FN Backends`,
       favorites: `Ưa thích`,
       games: `Trò chơi`,
     },
@@ -1704,7 +1710,6 @@ var t = e({ default: () => m }),
       apps: `Ứng dụng & Trình chỉnh sửa`,
       appsAndEditors: `Ứng dụng và trình chỉnh sửa`,
       aria: `Tab thư viện`,
-      backends: `FN Backends`,
       collections: `Bộ sưu tập`,
       favorites: `Ưa thích`,
       filteredCount: `{{filtered}} trên {{total}} khớp với bộ lọc của bạn`,
@@ -1731,7 +1736,6 @@ var t = e({ default: () => m }),
       category: {
         all: `Tất cả`,
         apps: `Ứng dụng và trình chỉnh sửa`,
-        backends: `Phần phụ trợ FN`,
         favorites: `Ưa thích`,
         games: `Trò chơi`,
       },
@@ -1740,8 +1744,8 @@ var t = e({ default: () => m }),
       installedChip: `Chỉ lọc đã cài đặt`,
     },
   },
-  B = e({ default: () => V }),
-  V = {
+  V = e({ default: () => H }),
+  H = {
     infoPlist: {
       NSBluetoothAlwaysUsageDescription: `Epic Games Launcher yêu cầu quyền truy cập Bluetooth để hỗ trợ các dịch vụ thanh toán.`,
       NSInputMonitoringUsageDescription: `Epic Games Launcher chỉ sử dụng tính năng giám sát đầu vào bàn phím nếu bạn bật tính năng nhấn để nói. Tính năng này không bao giờ chạy nền.`,
@@ -1749,8 +1753,8 @@ var t = e({ default: () => m }),
       NSSpeechRecognitionUsageDescription: `Epic Games Launcher chỉ sử dụng tính năng nhận dạng giọng nói khi bạn bắt đầu chuyển đổi giọng nói thành văn bản nhằm chuyển những gì bạn nói thành văn bản chat. Tính năng này không bao giờ chạy nền.`,
     },
   },
-  H = e({ default: () => U }),
-  U = {
+  U = e({ default: () => W }),
+  W = {
     actions: {
       getClient: `Tải {{client}}`,
       linkAccount: `Liên kết tài khoản`,
@@ -1808,8 +1812,8 @@ var t = e({ default: () => m }),
       runsThrough: `Chạy thông qua {{client}}.`,
     },
   },
-  W = e({ default: () => G }),
-  G = {
+  G = e({ default: () => K }),
+  K = {
     about: {
       attributions: {
         description: `Phần mềm mã nguồn mở có trong trình khởi chạy`,
@@ -2267,8 +2271,8 @@ var t = e({ default: () => m }),
     },
     title: `Cài đặt`,
   },
-  K = e({ default: () => q }),
-  q = {
+  q = e({ default: () => J }),
+  J = {
     gameInvites: {
       accept: `Chấp nhận`,
       decline: `Từ chối`,
@@ -2289,8 +2293,8 @@ var t = e({ default: () => m }),
       loading: `Đang tải bảng xã hội`,
     },
   },
-  J = e({ default: () => Y }),
-  Y = {
+  Y = e({ default: () => X }),
+  X = {
     app: { menu: { go: `Đi`, settings: `Cài đặt` } },
     product: { name: `Epic Games Launcher` },
     social: {
@@ -2371,8 +2375,8 @@ Vui lòng chờ mọi phiên bản khác của trình khởi chạy đóng hoàn
 Nếu Windows đang cài đặt hoặc cập nhật thành phần này, hãy chờ một lát rồi chọn Thử lại. Nếu không, hãy cài đặt từ https://developer.microsoft.com/microsoft-edge/webview2/ rồi chọn Thử lại.`,
     },
   },
-  X = e({ default: () => Z }),
-  Z = {
+  Z = e({ default: () => Q }),
+  Q = {
     article: {
       desc: {
         fullReleaseNotes: `Chỉ một vài điểm mới trong {{release}}. Xem ghi chú phát hành để biết danh sách đầy đủ.`,
@@ -2561,8 +2565,8 @@ Nếu Windows đang cài đặt hoặc cập nhật thành phần này, hãy ch�
     },
     whatsNew: { playAria: `Phát video {{release}}`, tag: { news: `Tin tức`, release: `Thả` } },
   },
-  Q = e({ default: () => $ }),
-  $ = {
+  $ = e({ default: () => te }),
+  te = {
     autoUpdate: {
       description: `Tự động tải xuống các bản cập nhật cho phiên bản này khi có bản cập nhật`,
       saveFailed: `Không thể lưu cài đặt tự động cập nhật. Hãy thử lại.`,
@@ -3122,8 +3126,8 @@ Nếu Windows đang cài đặt hoặc cập nhật thành phần này, hãy ch�
     },
     type: { engine: `Engine`, service: `Dịch Vụ`, tool: `Công cụ nhà sáng tạo`, uefn: `UEFN` },
   },
-  te = e({ default: () => ne }),
-  ne = {
+  ne = e({ default: () => re }),
+  re = {
     category: { fix: `Sửa lỗi`, update: `Cập nhật` },
     close: `Đóng`,
     doNotShowAgain: `Không hiện lại`,
@@ -3136,26 +3140,26 @@ Nếu Windows đang cài đặt hoặc cập nhật thành phần này, hãy ch�
   };
 export {
   t as S,
-  C as _,
-  K as a,
-  _ as b,
-  B as c,
-  P as d,
-  M as f,
-  T as g,
-  D as h,
-  J as i,
-  R as l,
-  O as m,
-  Q as n,
-  W as o,
-  A as p,
-  X as r,
-  H as s,
-  te as t,
-  I as u,
-  x as v,
-  h as x,
-  y,
+  w as _,
+  q as a,
+  v as b,
+  V as c,
+  F as d,
+  N as f,
+  E as g,
+  ee as h,
+  Y as i,
+  z as l,
+  k as m,
+  $ as n,
+  G as o,
+  j as p,
+  Z as r,
+  U as s,
+  ne as t,
+  L as u,
+  S as v,
+  g as x,
+  b as y,
 };
 //# sourceMappingURL=locale-vi.js.map

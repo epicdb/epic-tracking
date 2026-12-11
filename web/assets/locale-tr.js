@@ -1,21 +1,25 @@
 import { n as e } from "./rolldown-runtime.js";
-var t = e({ default: () => m }),
+var t = e({ default: () => h }),
   n = { epicGames: `EPIC GAMES`, launcher: `Epic Games Başlatıcısı` },
-  r = {
+  r = JSON.parse(
+    `{"accountBanned":"Clips isn't available for this account","accountBannedBody":"This Epic account can't save or watch clips right now. If you think this is a mistake, contact Player Support.","accountBannedSupport":"Oyuncu Desteği ile iletişime geç","addSticker":"Çıkartma ekle","banner":{"connectedAccount":"Bağlı hesap","crossPlatform":"Your clips go wherever you play: clips you record on your phone or console show up here too.","hint":"Create a clip to dismiss this message","nintendo":"Nintendo","noLinks":"Clipping is now available in Fortnite. Clip on PC with this Epic account, or link your PlayStation, Xbox or Nintendo account to it to clip on console too.","pc":"PC","playStation":"PlayStation","title":"Clipping available","xbox":"Xbox"},"bringToFront":"Öne getir","clearFilters":"Filtreleri temizle","composeCancel":"Cancel highlight reel","delete":"Klibi sil","deleteAccept":"Sil","deleteBody":"Bu klibi silmek istediğinden emin misin? Silme işlemi geri alınamaz.","deleteCancel":"İptal et","deleteFailed":"Klip silinemedi. Tekrar dene.","deleteManyBody":"Are you sure you want to delete these clips? Deleting them can't be undone.","deleteManyFailed":"Couldn't delete the clips. Try again.","deleteManyTitle":"{count, plural, one {Delete # clip?} other {Delete # clips?}}","deleteManyWithReelsBody":"Are you sure you want to delete these clips? Highlight reels that use them are deleted with them. Deleting can't be undone.","deleteManyWithReelsTitle":"{count, plural, one {Delete # clip and highlight reels?} other {Delete # clips and highlight reels?}}","deleteSelected":"Sil","deleteTitle":"Klipi silinsin mi?","deleteWithReelsBody":"Bu klibi silmek istediğinden emin misin? Klibi kullanan öne çıkanlar da onunla birlikte silinir. Silme işlemi geri alınamaz.","deleteWithReelsCount":"{count, plural, one {This also deletes # highlight reel.} other {This also deletes # highlight reels.}}","deleteWithReelsTitle":"Klip ve öne çıkanlar silinsin mi?","displayMode":"Klip görüntüleme modunu değiştir","edit":"Düzenle","edited":"Düzenlendi","editorCancel":"İptal et","editorDiscard":"At","editorDiscardBody":"Bu klipte yaptığın düzenlemeler kaybolacak.","editorDiscardTitle":"Değişiklikler silinsin mi?","editorKeep":"Düzenlemeye devam et","editorSave":"Kaydet","editorSaveFailed":"Düzenlemen kaydedilemedi. Tekrar dene.","empty":"Klip yok","emptyCombined":"Filtre boş","emptyCombinedDescription":"Bu filtrede klip yok.","emptyDescription":"Oyun içinde klipler oluştur, oluşturduğun klipler burada görünür.","emptyFavorites":"Favori yok","emptyFavoritesDescription":"Favorilerine eklemek için bir klibin üzerindeki kalbi seç.","emptyFortnite":"Fortnite klibi yok","emptyFortniteDescription":"Bu filtreye eklemek için Fortnite'ta klipler oluştur.","emptyReels":"Öne çıkanlar yok","emptyReelsDescription":"Kliplerinden bir tane oluşturmak için \\"Öne çıkanlar oluştur\\" seçeneğini seç.","emptyRocketLeague":"Rocket League klibi yok","emptyRocketLeagueDescription":"Bu filtreye eklemek için Rocket League'de klipler oluştur.","emptyUnseen":"Güncel","emptyUnseenDescription":"Kütüphanendeki tüm klipleri izledin. Oyunda daha fazla klip oluştur!","eventElimination":"Avlama","eventGoal":"Hedef","eventVictoryRoyale":"Azmin Zaferi","expiresIn":"{count, plural, one {Expires in # day} other {Expires in # days}}","expiry":{"body":"{count, plural, one {Attention! Your unwatched clips will expire after # day. Watch your clips to ensure they're saved!} other {Attention! Your unwatched clips will expire after # days. Watch your clips to ensure they're saved!}}","ok":"Tamam","title":"Süresi dolan klipler"},"export":"Dışa Aktar","exportCancel":"Cancel export","exportFailed":"Bu klip dışa aktarılamadı.","exported":"Dışa Aktarıldı","favoriteAria":"{{game}} klibini favorilerine ekle","favoriteFailed":"Favoriler güncellenemedi. Tekrar dene.","filterClear":"Temizle","filterClose":"Filtreleri kapat","filterFavorites":"Favoriler","filterGame":"Oyun","filterPanel":"Klip filtreleri","filterReels":"Vurgu makaraları","filterShow":"Göster","filterUnseen":"Görülmeyen","filters":"Filtreler","forbidden":"Bu hesap klipleri görüntüleyemez","gameFortnite":"Fortnite","gameRocketLeague":"Rocket League","island":{"label":"Klipteki adayı buradan oyna:"},"listFailed":"Kliplerin yüklenemedi","loadMoreFailed":"Daha fazla klip yüklenemedi","loadingMore":"Yeni klipler yükleniyor","more":"Daha fazla klip işlemi","mute":"Sustur","newCount":"{count, plural, one {# new clip} other {# new clips}}","newCountMany":"9'dan fazla yeni klip","newTag":"Yeni","next":"Sonraki klip","pause":"Durdur","play":"Oyna","playFailed":"Bu klip oynatılamıyor.","previous":"Önceki klip","processingBanner":{"description":"Kliplerin alınması birkaç dakika sürebilir","title":"{count, plural, one {# clip processing…} other {# clips processing…}}"},"progressCompose":"Creating highlight reel","progressExport":"Exporting clip","progressMore":"+{{more}}","recordHint":"On PC, hold Esc in game to save a clip. You can change the key in the game's settings, under Controls.","reel":"Öne çıkanlar","reelBuild":"Create highlight reel","reelCreate":"Create highlight reel","reelCreateAction":"Oluştur","reelCreateFailed":"Couldn't create the highlight reel.","reelFailed":"Couldn't create this highlight reel.","reelHint":"Pick {{min}} to {{max}} clips","reelMoveDown":"Aşağı taşı","reelMoveUp":"Yukarı taşı","reelOrder":"Highlight reel order","reelPickedClip":"{{clip}}, number {{position}} in the reel","reelPreviewClip":"Play clip {{index}} of {{count}}","reelPreviewEmpty":"Pick clips to preview your highlight reel","reelRemove":"Kaldır","reelSummary":"{{picked}} of {{max}} clips · {{duration}}","refresh":"Yenile","refreshFailed":"Kliplerin yenilenemedi","removeSticker":"Çıkartmayı kaldır","replay":"Tekrar Göster","retry":"Tekrar dene","seek":"Ara","select":"Seç","selectCancel":"İptal et","selectedCount":"{count, plural, one {# selected} other {# selected}}","showInFolder":"Klasörde göster","staff":{"heading":"Klipler","linkLabel":"Postparty link","linkState":{"linked":"Bağlı","notLinked":"Not linked","unknown":"Bilinmiyor"},"linkStatus":"{{state}} · {{accountId}}","mockActionsDescription":"Favorite, mark as viewed, delete, save edit and create highlight reel fail for every clip, mock clips included.","mockActionsLabel":"Sahte klip hareketi hataları","mockBanDescription":"Shows the ban notice in place of the library, as if the account link answered banned. Nothing is signed out.","mockBanLabel":"Mock account ban","mockClipsDescription":"Adds mock tiles made from your newest loaded clip that can play: a basic one, one per upload status, one whose media won't load, unseen, seen and favorite, edited, each event, three near expiry and three highlight reels (not composed, composed, compose fails). You can favorite and delete the mock tiles; that changes only the mocks. They can't be put in a highlight reel. With no such clip loaded, it adds nothing.","mockClipsLabel":"Sahte klipler","mockConsolesDescription":"The clipping available banner lists an Xbox, a PlayStation and a Nintendo account. The banner shows only with no clips.","mockConsolesLabel":"Mock linked consoles","mockExpiryReminderDescription":"Bir sonraki Klipler ziyaretinden itibaren, Klipler açıldıktan 3 saniye sonra tek seferlik süresi dolan klip uyarısı sanki daha önce hiç gösterilmemiş gibi her seferinde gösterir. Hiçbir zaman gösterildiği gibi kaydedilmez.","mockExpiryReminderLabel":"Süresi dolmak üzere olan sahte kliplerin uyarısı","mockLatencyDescription":"Her Galeri isteğinden önce bu kadar bekler. Bir sonraki istekte yürürlüğe girer; listede görmek için yenile.","mockLatencyLabel":"Sahte yavaş ağ","mockListFailureDescription":"Klip listesinin ilk sayfası başarısız oldu. Görmek için yenile.","mockListFailureLabel":"Sahte liste hatası","mockListLoadingDescription":"Bu etkinken klip listesini yükleme iskeletinde tutar.","mockListLoadingLabel":"Sahte yükleme listesi","mockNextPageDescription":"İlk sayfadan sonraki her sayfa başarısız oluyor, bu yüzden aşağı kaydırıldığında yeniden deneme seçeneği görünüyor. Bir sayfadan fazla klip gerekiyor.","mockNextPageLabel":"Sahte sonraki sayfa hatası","mockOfflineDescription":"Ağ çökmüş gibi her Galeri talebi başarısız oluyor. Yüklenen şarjörler kalır; hatayı görmek için yenile.","mockOfflineLabel":"Sahte çevrimdışı","mockOption":{"custom":"Özel","download":"İndirme","empty":"Boş","failed":"Başarısız","forbidden":"Yasak (403)","off":"Kapalı","render":"Render","unavailable":"Kullanılamıyor","unsupported":"Desteklenmiyor","write":"Yazma"},"mockPlayFailureDescription":"İzleyicideki hiçbir klip oynatılamıyor.","mockPlayFailureLabel":"Sahte kayıttan oynatma hatası","mockSeconds":"{{count}} s","mockStickersDescription":"Editörün çıkartma listesi boş dönüyor veya yüklenemiyor. Özel seçeneği ayrıca ilk üç çıkartmasını \\"Bu klip için\\" altında klibin kendi çıkartması olarak gösteriyor.","mockStickersLabel":"Sahte çıkartmalar","mockTile":{"basic":"Temel klip","broken":"Medya yüklenemiyor","caption":"Sahte: {{what}}","edited":"Düzenlendi","elimination":"Avlama","expiryToday":"Bugün süresi doluyor","expiryUrgent":"Süresi yarın doluyor","expiryWarning":"4 gün içinde süresi doluyor","favorite":"Görüldü ve favorilere eklendi","goal":"Hedef","reelFails":"Highlight reel, compose fails","reelNew":"Highlight reel, not composed","reelReady":"Highlight reel, composed","statusBlocked":"Engellendi","statusPendingModeration":"Bekleyen moderasyon","statusProcessing":"İşleniyor","statusQueued":"Kuyruğa alındı","statusUnknown":"Bilinmeyen durum","unseen":"Görülmeyen","victory":"Azmin Zaferi"},"mockVideoDescription":"Saving a clip to this computer and composing a highlight reel fail for this reason.","mockVideoLabel":"Sahte dışa aktarma hatası","unlinkBody":"Your clips are kept. The launcher won't link this account again until you sign in again or restart it.","unlinkButton":"Bağlantıyı Kaldır","unlinkCancel":"İptal et","unlinkConfirm":"Bağlantıyı Kaldır","unlinkDescription":"Unlinks this account from Postparty. Clips are kept.","unlinkFailed":"The account couldn't be unlinked. Try again.","unlinkLabel":"Postparty connection","unlinkRateLimited":"Postparty allows one unlink a minute. Try again in a minute.","unlinkTitle":"Unlink Postparty?"},"stickerLimit":"{count, plural, one {You can add up to # sticker} other {You can add up to # stickers}}","stickersAll":"Çıkartmalar","stickersCustom":"Bu klip için","stickersEmpty":"Çıkartma yok","stickersFailed":"Bir şeyler ters gitti. Çıkartmalar yüklenemedi.","title":"Klipler","trimEndLabel":"Sonu kırp","trimRange":"{{start}} – {{end}} · {{length}} sn.","trimStartLabel":"Başlangıcı kırp","unavailable":"Klipler yüklenemedi.","unavailableRefused":"Klipler bu hesap için kullanılamıyor.","unfavoriteAria":"{{game}} klibini favorilerden kaldır","unmute":"Susturmayı kaldır","uploadStatus":{"blocked":"Engellendi","pendingModeration":"Bekleyen denetleme","processing":"İşleniyor","queued":"Kuyruğa alındı","unknown":"Bilinmeyen durum"}}`,
+  ),
+  i = {
     copyDetails: `Hata Detaylarını Kopyala`,
     reload: `Tekrar yükle`,
     reloadPrompt: `Beklenmedik bir hata oluştu. Lütfen yeniden yüklemeyi dene.`,
     title: `Bir sorun oluştu`,
     unexpected: `Beklenmedik bir hata oluştu`,
   },
-  i = { createFailed: `Fab açılamadı. Birazdan tekrar dene.` },
-  a = {
+  a = { createFailed: `Fab açılamadı. Birazdan tekrar dene.` },
+  o = {
     restoredNotice: `Başlatıcıyı kaldırdığında sakladığın oyunlar ve uygulamalar yeniden kütüphanene eklendi.`,
   },
-  o = `Yükleniyor...`,
-  s = {
+  s = `Yükleniyor...`,
+  c = {
     autoAddedNotice: `{{label}} üst çubuğuna eklendi`,
     autoAddedNoticeAction: `Özelleştir`,
+    clips: `Klipler`,
     communities: `Topluluklar`,
     develop: `Geliştir`,
     developerNews: `Geliştirici haberleri`,
@@ -35,7 +39,7 @@ var t = e({ default: () => m }),
     trimmedRemovedNotice: `Sınırı aşan bazı üst çubuk öğeleri, üst çubuğu kaydettiğinde kaldırıldı.`,
     unrealEngine: `Unreal Engine`,
   },
-  c = {
+  l = {
     itemAria: `{{title}}`,
     launchAria: `{{title}} Uygulamasını Başlat`,
     notInstalled: `Kurulmadı`,
@@ -45,7 +49,7 @@ var t = e({ default: () => m }),
     running: `Çalışıyor`,
     title: `Hızlı başlatma`,
   },
-  l = {
+  u = {
     emptyBody: `Başlattığın oyunlar ve uygulamalar burada görünür.`,
     emptyTitle: `Yakın zamanda başlatılan yok`,
     itemAria: `{{title}}`,
@@ -60,13 +64,14 @@ var t = e({ default: () => m }),
     title: `Son`,
     triggerAria: `Yakınlarda oynanan oyunlar`,
   },
-  u = {
+  d = {
     account: `Hesabım`,
     accountBalance: `Hesap bakiyesi`,
     changeAccount: `Hesap değiştir`,
     coupons: `Kuponlar`,
     epicRewards: `Epic ödülleri`,
     exit: `Çık`,
+    fabRefundPolicy: `Fab iade politikası`,
     gifts: `Hediyeler`,
     menuAria: `Kabuk menüsü`,
     privacyPolicy: `Gizlilik politikası`,
@@ -83,8 +88,8 @@ var t = e({ default: () => m }),
     termsPolicies: `Şartlar ve politikalar`,
     triggerAria: `Kabuk menüsünü aç`,
   },
-  d = { createFailed: `Mağaza açılamadı. Birazdan tekrar dene.` },
-  f = {
+  f = { createFailed: `Mağaza açılamadı. Birazdan tekrar dene.` },
+  p = {
     applyingHint: `Bu biraz sürebilir`,
     applyingTitle: `Güncellemeler yükleniyor`,
     applyingVersionLine: `Sürüm {{version}}`,
@@ -120,25 +125,26 @@ var t = e({ default: () => m }),
     retryDownloadTooltip: `Güncelleme indirilemedi. Tekrar dene.`,
     versionLine: `Senin sürümün: {{current}} -- En son: {{latest}}`,
   },
-  p = {
+  m = {
     close: `Pencereyi kapat`,
     maximize: `Pencereyi büyüt`,
     minimize: `Pencereyi simge durumuna küçült`,
     restore: `Pencereyi geri yükle`,
   },
-  m = {
+  h = {
     brand: n,
-    errorBoundary: r,
-    fabWebview: i,
-    keptContent: a,
-    loading: o,
-    navigation: s,
-    quickLaunch: c,
-    recent: l,
-    shellMenu: u,
-    storeWebview: d,
-    update: f,
-    window: p,
+    clips: r,
+    errorBoundary: i,
+    fabWebview: a,
+    keptContent: o,
+    loading: s,
+    navigation: c,
+    quickLaunch: l,
+    recent: u,
+    shellMenu: d,
+    storeWebview: f,
+    update: p,
+    window: m,
     windowMenu: {
       close: `Kapat`,
       maximize: `Büyüt`,
@@ -146,8 +152,8 @@ var t = e({ default: () => m }),
       restore: `Eski Haline Getir`,
     },
   },
-  h = e({ default: () => g }),
-  g = {
+  g = e({ default: () => _ }),
+  _ = {
     account: {
       fallback: `Hesap`,
       settings: `Ayarlar`,
@@ -191,8 +197,8 @@ var t = e({ default: () => m }),
       waitingTitle: `Tarayıcında devam et`,
     },
   },
-  _ = e({ default: () => v }),
-  v = {
+  v = e({ default: () => y }),
+  y = {
     actions: {
       back: `Geri`,
       cancel: `İPTAL ET`,
@@ -249,8 +255,8 @@ var t = e({ default: () => m }),
       storeStart: `Mağaza içerikleri`,
     },
   },
-  y = e({ default: () => b }),
-  b = {
+  b = e({ default: () => x }),
+  x = {
     actions: {
       cancel: `İPTAL ET`,
       clearHistoryForever: `Geçmişi sil`,
@@ -406,8 +412,8 @@ var t = e({ default: () => m }),
       resume: `Devam et`,
     },
   },
-  x = e({ default: () => S }),
-  S = {
+  S = e({ default: () => C }),
+  C = {
     byCode: {
       ADDON_NOT_READY: `Bu oyunun bir kısmı henüz kurulmadı veya güncel değil. Oyunu devam ettir veya güncelle ya da {{label}} altındaki eklentiyi kapat, ardından tekrar dene.`,
       ALREADY_INSTALLING: `Bu zaten yükleniyor veya yüklü.`,
@@ -415,14 +421,14 @@ var t = e({ default: () => m }),
       AUTH_ERROR: `Oturum açma başarısız. Lütfen tekrar giriş yap.`,
       CACHE_CORRUPTED: `Yerel veriler bozuldu ve sıfırlandı.`,
       COMPONENT_LIST_UNAVAILABLE: `Bu oyunun yükleme seçenekleri okunamadı. Bağlantını kontrol et ve tekrar dene.`,
-      DATA_DRIVE_FULL: `The drive with the launcher's data is full. Free up space there, then try again.`,
+      DATA_DRIVE_FULL: `Başlatıcının verilerinin bulunduğu sürücü dolu. Orada yer aç, ardından tekrar dene.`,
       DOWNLOAD_ERROR: `İndirme işlemi tamamlanamadı.`,
       DOWNLOAD_NOT_PERMITTED: `Bu oyun şu an bu hesapla indirilemiyor.`,
       ENGINE_EDITOR_RUNNING: `Unreal Editor bu dosyaları kullanıyor. Kapat ve tekrar dene.`,
       EOS_ERROR: `Bir Epic Online Services özelliği yanıt vermiyor. Bazı sosyal ve oyun içi özellikler kullanılamayabilir.`,
       EULA_DECLINED: `Devam etmek için lisans anlaşmasını kabul etmelisin.`,
-      EULA_UNVERIFIED: `This game's license agreement couldn't be checked. Connect to the internet, then try again.`,
-      FAB_ANOTHER_BUILD_OFFLINE: `You're currently offline. Your downloaded copy of this item isn't compatible with this engine version. Please reconnect to the Internet to continue.`,
+      EULA_UNVERIFIED: `Bu oyunun lisans sözleşmesi kontrol edilemedi. İnternete bağlan ve tekrar dene.`,
+      FAB_ANOTHER_BUILD_OFFLINE: `Şu anda çevrimdışısın. Bu öğenin indirdiğin kopyası bu motor sürümüyle uyumlu değil. Devam etmek için lütfen internete yeniden bağlan.`,
       FAB_ERROR: `Fab bunu tamamlayamadı. Birazdan tekrar dene.`,
       FEEDBACK_CONTENT_REJECTED: `Üzgünüz; uygunsuz dil, görseller veya kişisel bilgiler içerdiği için bu geri bildirimi gönderemiyoruz. Lütfen geri bildirimini yeniden düzenle veya ekran görüntüsünü kaldır.`,
       FEEDBACK_REJECTED: `Geri bildirim hizmeti bu raporu reddetti. Bu bir oturum açma sorunu değil, bu yüzden tekrar oturum açmak yardımcı olmaz. Devam ederse farklı bir ağ dene.`,
@@ -454,6 +460,7 @@ var t = e({ default: () => m }),
       LOOPBACK_BIND_NOT_PERMITTED: `Giriş yapmak için yerel bir bağlantı noktası gerekiyor ve bu bilgisayardaki güvenlik yazılımı bunu engelliyor. Güvenlik duvarı ayarlarını kontrol et ve tekrar dene.`,
       LOOPBACK_PORT_UNAVAILABLE: `Bu bilgisayarda oturum açma işlemini tamamlayacak boş yerel bağlantı noktası bulunamadı. Birazdan tekrar dene veya bu durum devam ederse bilgisayarını yeniden başlat.`,
       NETWORK_ERROR: `Ağ hatası. Bağlantını kontrol et ve tekrar dene.`,
+      NOT_ENTITLED: `This isn't in your account yet. Try again to accept its license and add it.`,
       NOT_FOUND: `İstenen öğe bulunamadı.`,
       PARENT_DIRECTORY_MISMATCH: `Bu eklenti yalnızca ait olduğu oyununun klasörüne yüklenebilir. Bunun yerine ilgili oyundan yükle.`,
       PARENT_INSTALL_STARTING: `Bunun içinde çalıştığı oyunun yüklenmesi henüz başlıyor. Birazdan tekrar dene.`,
@@ -495,8 +502,8 @@ var t = e({ default: () => m }),
     },
     unknown: `Bir sorun oluştu. Lütfen tekrar dene.`,
   },
-  C = e({ default: () => w }),
-  w = {
+  w = e({ default: () => T }),
+  T = {
     accept: `Kabul Et`,
     accepting: `Kabul Ediliyor…`,
     dismiss: `Kapat`,
@@ -505,8 +512,8 @@ var t = e({ default: () => m }),
     readAndAgree: `Son Kullanıcı Lisans Anlaşması’nı okudum ve kabul ediyorum`,
     title: `Son Kullanıcı Lisans Sözleşmesi`,
   },
-  T = e({ default: () => E }),
-  E = {
+  E = e({ default: () => D }),
+  D = {
     badge: {
       aria: `{{store}} tarafından yönetiliyor. Güncellemeler Epic Games tarafından yönetilmiyor.`,
     },
@@ -537,8 +544,8 @@ var t = e({ default: () => m }),
       tooltip: `{{store}} bu oyunu kurdu ve yönetiyor. Kurmak, güncellemek veya onarmak için {{store}} uygulamasını aç.`,
     },
   },
-  D = e({ default: () => ee }),
-  ee = {
+  ee = e({ default: () => O }),
+  O = {
     addToProject: {
       cancel: `İptal Et`,
       createProject: {
@@ -618,8 +625,8 @@ var t = e({ default: () => m }),
     },
     reveal: { onDisk: `Diskte göster` },
   },
-  O = e({ default: () => k }),
-  k = {
+  k = e({ default: () => A }),
+  A = {
     cancel: `İptal Et`,
     consent: `The information you include is sent to Epic`,
     description: {
@@ -663,8 +670,8 @@ var t = e({ default: () => m }),
     },
     uploadLogs: { label: `Günlükleri yükle` },
   },
-  A = e({ default: () => j }),
-  j = {
+  j = e({ default: () => M }),
+  M = {
     removeV1: {
       blocked: {
         downloadInProgress: `Eski Epic Games Başlatıcısı'ndaki bir indirme veya onarım işlemi hâlâ duruyor. Bir süre bekle, ardından tekrar {{label}} seçeneğini seç.`,
@@ -774,8 +781,8 @@ var t = e({ default: () => m }),
       title: `Epic Games Başlatıcısı gelişti`,
     },
   },
-  M = e({ default: () => N }),
-  N = {
+  N = e({ default: () => P }),
+  P = {
     actions: {
       addToCollection: `Koleksiyona ekle`,
       addToFavorites: `Favorilere ekle`,
@@ -1263,8 +1270,8 @@ var t = e({ default: () => m }),
       title: `{{title}} kaldırılsın mı?`,
     },
   },
-  P = e({ default: () => F }),
-  F = {
+  F = e({ default: () => I }),
+  I = {
     bottomBar: {
       found_one: `{{count}} oyun bulundu`,
       found_other: `{{count}} oyun bulundu`,
@@ -1301,8 +1308,8 @@ var t = e({ default: () => m }),
       imported_zero: `İçe aktarılan öğe yok`,
     },
   },
-  I = e({ default: () => L }),
-  L = {
+  L = e({ default: () => R }),
+  R = {
     error: {
       cancelled: `Kurulum iptal edildi.`,
       close: `Kapat`,
@@ -1377,8 +1384,8 @@ var t = e({ default: () => m }),
       title: `{{appName}} kaldırılsın mı?`,
     },
   },
-  R = e({ default: () => z }),
-  z = {
+  z = e({ default: () => B }),
+  B = {
     card: { untitledSubscription: `Abonelik` },
     collectionDetail: {
       backAria: `Koleksiyona geri dön`,
@@ -1677,7 +1684,6 @@ var t = e({ default: () => m }),
     segments: {
       allContent: `Tüm içerikler`,
       apps: `Uygulamalar ve düzenleyiciler`,
-      backends: `FN Arka Uçlar`,
       favorites: `Favoriler`,
       games: `Oyunlar`,
     },
@@ -1713,7 +1719,6 @@ var t = e({ default: () => m }),
       apps: `Uygulamalar ve Düzenleyiciler`,
       appsAndEditors: `Uygulamalar ve düzenleyiciler`,
       aria: `Kütüphane sekmeleri`,
-      backends: `FN Arka Uçlar`,
       collections: `Koleksiyonlar`,
       favorites: `Favoriler`,
       filteredCount: `{{total}} taneden {{filtered}} tanesi filtrelerinle eşleşiyor.`,
@@ -1740,7 +1745,6 @@ var t = e({ default: () => m }),
       category: {
         all: `Tümü`,
         apps: `Uygulamalar ve düzenleyiciler`,
-        backends: `FN Arka Uçlar`,
         favorites: `Favoriler`,
         games: `Oyunlar`,
       },
@@ -1749,8 +1753,8 @@ var t = e({ default: () => m }),
       installedChip: `Sadece yüklü`,
     },
   },
-  B = e({ default: () => V }),
-  V = {
+  V = e({ default: () => H }),
+  H = {
     infoPlist: {
       NSBluetoothAlwaysUsageDescription: `Epic Games Başlatıcısı, ödeme hizmetlerini destekleyebilmek için Bluetooth erişimi gerektirir.`,
       NSInputMonitoringUsageDescription: `Epic Games Başlatıcısı, klavye girdisi izleme özelliğini yalnızca bas-konuş özelliğini etkinleştirdiğinde kullanır. Arka planda hiçbir zaman kullanılmaz.`,
@@ -1758,8 +1762,8 @@ var t = e({ default: () => m }),
       NSSpeechRecognitionUsageDescription: `Epic Games Başlatıcısı, ses tanıma özelliğini yalnızca konuşmayı metne dönüştürme özelliğini başlattığında, konuşmanı sohbet metnine dönüştürmek amacıyla kullanır. Arka planda hiçbir zaman kullanılmaz.`,
     },
   },
-  H = e({ default: () => U }),
-  U = {
+  U = e({ default: () => W }),
+  W = {
     actions: {
       getClient: `{{client}} al`,
       linkAccount: `Hesaplarını bağla`,
@@ -1817,8 +1821,8 @@ var t = e({ default: () => m }),
       runsThrough: `{{client}} üzerinden çalışır.`,
     },
   },
-  W = e({ default: () => G }),
-  G = {
+  G = e({ default: () => K }),
+  K = {
     about: {
       attributions: {
         description: `Başlatıcıya dahil olan açık kaynaklı yazılımlar`,
@@ -2272,8 +2276,8 @@ var t = e({ default: () => m }),
     },
     title: `Ayarlar`,
   },
-  K = e({ default: () => q }),
-  q = {
+  q = e({ default: () => J }),
+  J = {
     gameInvites: {
       accept: `Kabul Et`,
       decline: `Reddet`,
@@ -2294,8 +2298,8 @@ var t = e({ default: () => m }),
       loading: `Sosyal panel yükleniyor`,
     },
   },
-  J = e({ default: () => Y }),
-  Y = {
+  Y = e({ default: () => X }),
+  X = {
     app: { menu: { go: `Git`, settings: `Ayarlar…` } },
     product: { name: `Epic Games Başlatıcısı` },
     social: {
@@ -2376,8 +2380,8 @@ Lütfen başlatıcının başka kopyalarının hâlâ kapanmadığından emin ol
 Windows bunu yüklüyor veya güncelliyorsa biraz bekle ve Yeniden Dene seçeneğini seç. Aksi takdirde https://developer.microsoft.com/microsoft-edge/webview2/ adresinden yükle ve Yeniden Dene seçeneğini seç.`,
     },
   },
-  X = e({ default: () => Z }),
-  Z = {
+  Z = e({ default: () => Q }),
+  Q = {
     article: {
       desc: {
         fullReleaseNotes: `{{release}} yeniliklerinden sadece bazıları. Tam liste için sürüm notlarına göz at.`,
@@ -2566,8 +2570,8 @@ Windows bunu yüklüyor veya güncelliyorsa biraz bekle ve Yeniden Dene seçene�
       tag: { news: `Haberler`, release: `Sürüm` },
     },
   },
-  Q = e({ default: () => $ }),
-  $ = {
+  $ = e({ default: () => te }),
+  te = {
     autoUpdate: {
       description: `Bu sürümün güncellemelerini kullanılabilir olduğunda otomatik olarak indir`,
       saveFailed: `Otomatik güncelleme ayarı kaydedilemedi. Tekrar dene.`,
@@ -3127,8 +3131,8 @@ Windows bunu yüklüyor veya güncelliyorsa biraz bekle ve Yeniden Dene seçene�
     },
     type: { engine: `Motor`, service: `Hizmet`, tool: `İçerik üreticisi aracı`, uefn: `UEFN` },
   },
-  te = e({ default: () => ne }),
-  ne = {
+  ne = e({ default: () => re }),
+  re = {
     category: { fix: `Hata düzeltmesi`, update: `Güncelle` },
     close: `Kapat`,
     doNotShowAgain: `Tekrar gösterme`,
@@ -3141,26 +3145,26 @@ Windows bunu yüklüyor veya güncelliyorsa biraz bekle ve Yeniden Dene seçene�
   };
 export {
   t as S,
-  C as _,
-  K as a,
-  _ as b,
-  B as c,
-  P as d,
-  M as f,
-  T as g,
-  D as h,
-  J as i,
-  R as l,
-  O as m,
-  Q as n,
-  W as o,
-  A as p,
-  X as r,
-  H as s,
-  te as t,
-  I as u,
-  x as v,
-  h as x,
-  y,
+  w as _,
+  q as a,
+  v as b,
+  V as c,
+  F as d,
+  N as f,
+  E as g,
+  ee as h,
+  Y as i,
+  z as l,
+  k as m,
+  $ as n,
+  G as o,
+  j as p,
+  Z as r,
+  U as s,
+  ne as t,
+  L as u,
+  S as v,
+  g as x,
+  b as y,
 };
 //# sourceMappingURL=locale-tr.js.map

@@ -1,21 +1,25 @@
 import { n as e } from "./rolldown-runtime.js";
-var t = e({ default: () => m }),
+var t = e({ default: () => h }),
   n = { epicGames: `EPIC GAMES`, launcher: `Программа запуска Epic Games` },
-  r = {
+  r = JSON.parse(
+    `{"accountBanned":"Clips isn't available for this account","accountBannedBody":"This Epic account can't save or watch clips right now. If you think this is a mistake, contact Player Support.","accountBannedSupport":"Обратиться в службу поддержки игроков","addSticker":"Добавить наклейку","banner":{"connectedAccount":"Подключённую учётную запись","crossPlatform":"Your clips go wherever you play: clips you record on your phone or console show up here too.","hint":"Create a clip to dismiss this message","nintendo":"Nintendo","noLinks":"Clipping is now available in Fortnite. Clip on PC with this Epic account, or link your PlayStation, Xbox or Nintendo account to it to clip on console too.","pc":"ПК","playStation":"PlayStation","title":"Clipping available","xbox":"Xbox"},"bringToFront":"Вывести на передний план","clearFilters":"Убрать фильтры","composeCancel":"Cancel highlight reel","delete":"Удалить клип","deleteAccept":"Удалить","deleteBody":"Вы действительно хотите удалить этот клип? Удаление нельзя будет отменить.","deleteCancel":"Отмена","deleteFailed":"Не удалось удалить клип. Попробуйте ещё раз.","deleteManyBody":"Are you sure you want to delete these clips? Deleting them can't be undone.","deleteManyFailed":"Couldn't delete the clips. Try again.","deleteManyTitle":"{count, plural, one {Delete # clip?} other {Delete # clips?}}","deleteManyWithReelsBody":"Are you sure you want to delete these clips? Highlight reels that use them are deleted with them. Deleting can't be undone.","deleteManyWithReelsTitle":"{count, plural, one {Delete # clip and highlight reels?} other {Delete # clips and highlight reels?}}","deleteSelected":"Удалить","deleteTitle":"Удалить клип?","deleteWithReelsBody":"Вы уверены, что хотите удалить этот клип? Связанные с ним ролики с моментами будут удалены вместе с ним. Удаление нельзя будет отменить.","deleteWithReelsCount":"{count, plural, one {This also deletes # highlight reel.} other {This also deletes # highlight reels.}}","deleteWithReelsTitle":"Удалить клип и ролики с моментами?","displayMode":"Изменить режим отображения клипов","edit":"Редактировать","edited":"Отредактировано","editorCancel":"Отмена","editorDiscard":"Сбросить","editorDiscardBody":"Изменения в этом клипе будут потеряны.","editorDiscardTitle":"Отменить изменения?","editorKeep":"Продолжить редактирование","editorSave":"Сохранить","editorSaveFailed":"Не удалось сохранить изменения. Повторите попытку.","empty":"Нет клипов","emptyCombined":"Ничего не найдено","emptyCombinedDescription":"В этом фильтре нет клипов.","emptyDescription":"Создавайте клипы в игре, и они будут появляться здесь.","emptyFavorites":"Нет избранного","emptyFavoritesDescription":"Нажмите сердечко на клипе, чтобы добавить его в избранное.","emptyFortnite":"Нет клипов Fortnite","emptyFortniteDescription":"Создавайте клипы в Fortnite, чтобы добавлять их в этот фильтр.","emptyReels":"Нет роликов с моментами","emptyReelsDescription":"Выберите «Создать ролик с моментами», чтобы смонтировать его из ваших клипов.","emptyRocketLeague":"Нет клипов Rocket League","emptyRocketLeagueDescription":"Создавайте клипы в Rocket League, чтобы добавить их в этот фильтр.","emptyUnseen":"Всё просмотрено","emptyUnseenDescription":"Вы посмотрели все клипы в своей библиотеке. Создавайте больше клипов в игре!","eventElimination":"Устранение","eventGoal":"Гол","eventVictoryRoyale":"Королевская победа","expiresIn":"{count, plural, one {Expires in # day} other {Expires in # days}}","expiry":{"body":"{count, plural, one {Attention! Your unwatched clips will expire after # day. Watch your clips to ensure they're saved!} other {Attention! Your unwatched clips will expire after # days. Watch your clips to ensure they're saved!}}","ok":"ОК","title":"Истекающие клипы"},"export":"Экспортировать","exportCancel":"Cancel export","exportFailed":"Не удалось экспортировать этот клип.","exported":"Экспортировано","favoriteAria":"Добавить клип {{game}} в избранное","favoriteFailed":"Не удалось обновить список избранного. Повторите попытку.","filterClear":"Очистить","filterClose":"Закрыть фильтры","filterFavorites":"Избранное","filterGame":"Игра","filterPanel":"Фильтры клипов","filterReels":"Ролики с моментами","filterShow":"Показать","filterUnseen":"Не просмотрено","filters":"Фильтры","forbidden":"Эта учётная запись не может просматривать клипы","gameFortnite":"Fortnite","gameRocketLeague":"Rocket League","island":{"label":"Сыграйте на острове из этого клипа:"},"listFailed":"Не удалось загрузить ваши клипы","loadMoreFailed":"Не удалось загрузить больше клипов","loadingMore":"Загрузка других клипов","more":"Другие действия с клипом","mute":"Выключить звук","newCount":"{count, plural, one {# new clip} other {# new clips}}","newCountMany":"Более 9\xA0новых клипов","newTag":"Новое","next":"Следующий клип","pause":"Пауза","play":"Воспроизвести","playFailed":"Этот клип невозможно воспроизвести.","previous":"Предыдущий клип","processingBanner":{"description":"Получение клипов может занять несколько минут","title":"{count, plural, one {# clip processing…} other {# clips processing…}}"},"progressCompose":"Creating highlight reel","progressExport":"Exporting clip","progressMore":"+{{more}}","recordHint":"On PC, hold Esc in game to save a clip. You can change the key in the game's settings, under Controls.","reel":"Ролик с моментами","reelBuild":"Create highlight reel","reelCreate":"Create highlight reel","reelCreateAction":"Создать","reelCreateFailed":"Couldn't create the highlight reel.","reelFailed":"Couldn't create this highlight reel.","reelHint":"Pick {{min}} to {{max}} clips","reelMoveDown":"Переместить вниз","reelMoveUp":"Переместить вверх","reelOrder":"Highlight reel order","reelPickedClip":"{{clip}}, number {{position}} in the reel","reelPreviewClip":"Play clip {{index}} of {{count}}","reelPreviewEmpty":"Pick clips to preview your highlight reel","reelRemove":"Удалить","reelSummary":"{{picked}} of {{max}} clips · {{duration}}","refresh":"Обновить","refreshFailed":"Не удалось обновить ваши клипы","removeSticker":"Удалить наклейку","replay":"Воспроизвести снова","retry":"Попробовать снова","seek":"Перемотка","select":"Выбрать","selectCancel":"Отмена","selectedCount":"{count, plural, one {# selected} other {# selected}}","showInFolder":"Показать в папке","staff":{"heading":"Клипы","linkLabel":"Postparty link","linkState":{"linked":"Привязано","notLinked":"Not linked","unknown":"Неизвестно"},"linkStatus":"{{state}} · {{accountId}}","mockActionsDescription":"Favorite, mark as viewed, delete, save edit and create highlight reel fail for every clip, mock clips included.","mockActionsLabel":"Имитировать сбои действий с клипами","mockBanDescription":"Shows the ban notice in place of the library, as if the account link answered banned. Nothing is signed out.","mockBanLabel":"Mock account ban","mockClipsDescription":"Adds mock tiles made from your newest loaded clip that can play: a basic one, one per upload status, one whose media won't load, unseen, seen and favorite, edited, each event, three near expiry and three highlight reels (not composed, composed, compose fails). You can favorite and delete the mock tiles; that changes only the mocks. They can't be put in a highlight reel. With no such clip loaded, it adds nothing.","mockClipsLabel":"Имитировать клипы","mockConsolesDescription":"The clipping available banner lists an Xbox, a PlayStation and a Nintendo account. The banner shows only with no clips.","mockConsolesLabel":"Mock linked consoles","mockExpiryReminderDescription":"Начиная со следующего посещения раздела клипов, одноразовое напоминание об истекающих клипах показывается через 3 секунды после открытия раздела каждый раз, как будто его ещё не показывали. Отметка о показе не сохраняется.","mockExpiryReminderLabel":"Имитировать напоминание об истекающих клипах","mockLatencyDescription":"Время ожидания перед каждым запросом к галерее. Вступает в силу при следующем запросе. Обновите страницу, чтобы увидеть изменения в списке.","mockLatencyLabel":"Имитировать медленную сеть","mockListFailureDescription":"Первая страница списка клипов не загружается. Обновите страницу, чтобы увидеть это.","mockListFailureLabel":"Имитировать сбой списка","mockListLoadingDescription":"Пока параметр включён, список клипов остаётся в состоянии загрузки.","mockListLoadingLabel":"Имитировать загрузку списка","mockNextPageDescription":"Каждая страница после первой загружается со сбоем, поэтому при прокрутке вниз отображается кнопка повторной попытки. Требуется более одной страницы клипов.","mockNextPageLabel":"Имитировать сбой загрузки следующей страницы","mockOfflineDescription":"Каждый запрос к галерее завершается ошибкой, как будто отсутствует подключение к сети. Загруженные клипы остаются; обновите страницу, чтобы увидеть ошибку.","mockOfflineLabel":"Имитировать офлайн-режим","mockOption":{"custom":"Пользовательский","download":"Загрузка","empty":"Пусто","failed":"Ошибка","forbidden":"Доступ запрещён (403)","off":"Выкл.","render":"Render","unavailable":"Недоступно","unsupported":"Не поддерживается","write":"Запись"},"mockPlayFailureDescription":"В средстве просмотра не воспроизводится ни один клип.","mockPlayFailureLabel":"Имитировать сбой воспроизведения","mockSeconds":"{{count}} с","mockStickersDescription":"Список наклеек редактора пуст или не загружается. В варианте «Пользовательский» первые три наклейки также отображаются как собственные наклейки клипа в разделе «Для этого клипа».","mockStickersLabel":"Тестовые наклейки","mockTile":{"basic":"Простой клип","broken":"Не удаётся загрузить медиафайл","caption":"Имитация: {{what}}","edited":"Отредактировано","elimination":"Устранение","expiryToday":"Истекает сегодня","expiryUrgent":"Истекает завтра","expiryWarning":"Истекает через 4 дня","favorite":"Просмотрено и в избранном","goal":"Гол","reelFails":"Highlight reel, compose fails","reelNew":"Highlight reel, not composed","reelReady":"Highlight reel, composed","statusBlocked":"Заблокирован","statusPendingModeration":"Ожидает модерации","statusProcessing":"Обработка","statusQueued":"В очереди","statusUnknown":"Неизвестный статус","unseen":"Не просмотрено","victory":"Королевская победа"},"mockVideoDescription":"Saving a clip to this computer and composing a highlight reel fail for this reason.","mockVideoLabel":"Имитация ошибки экспорта","unlinkBody":"Your clips are kept. The launcher won't link this account again until you sign in again or restart it.","unlinkButton":"Удалить привязку","unlinkCancel":"Отмена","unlinkConfirm":"Удалить привязку","unlinkDescription":"Unlinks this account from Postparty. Clips are kept.","unlinkFailed":"The account couldn't be unlinked. Try again.","unlinkLabel":"Postparty connection","unlinkRateLimited":"Postparty allows one unlink a minute. Try again in a minute.","unlinkTitle":"Unlink Postparty?"},"stickersAll":"Наклейки","stickersCustom":"Для этого клипа","stickersEmpty":"Нет доступных наклеек","stickersFailed":"Произошла ошибка. Не удалось загрузить наклейки.","title":"Клипы","trimEndLabel":"Обрезать конец","trimRange":"{{start}} – {{end}} · {{length}} сек.","trimStartLabel":"Обрезать начало","unavailable":"Не удалось загрузить клипы.","unavailableRefused":"Раздел «Клипы» недоступен для этой учётной записи.","unfavoriteAria":"Удалить клип {{game}} из избранного","unmute":"Включить звук","uploadStatus":{"blocked":"Заблокирован","pendingModeration":"Ожидает модерации","processing":"Обработка","queued":"В очереди","unknown":"Неизвестный статус"}}`,
+  ),
+  i = {
     copyDetails: `Скопировать данные ошибки`,
     reload: `Перезагрузить`,
     reloadPrompt: `Произошла неизвестная ошибка. Попробуйте выполнить перезагрузку.`,
     title: `Что-то пошло не так`,
     unexpected: `Произошла неизвестная ошибка`,
   },
-  i = { createFailed: `Не удалось открыть Fab. Повторите попытку позже.` },
-  a = {
+  a = { createFailed: `Не удалось открыть Fab. Повторите попытку позже.` },
+  o = {
     restoredNotice: `Игры и приложения, которые вы сохранили при удалении программы запуска, вернулись в вашу библиотеку.`,
   },
-  o = `Загрузка...`,
-  s = {
+  s = `Загрузка...`,
+  c = {
     autoAddedNotice: `{{label}}: добавлено на верхнюю панель`,
     autoAddedNoticeAction: `Настроить`,
+    clips: `Клипы`,
     communities: `Сообщества`,
     develop: `Разработка`,
     developerNews: `Новости разработчиков`,
@@ -35,7 +39,7 @@ var t = e({ default: () => m }),
     trimmedRemovedNotice: `Некоторые элементы верхней панели превышали лимит и были удалены при сохранении.`,
     unrealEngine: `Unreal Engine`,
   },
-  c = {
+  l = {
     itemAria: `{{title}}`,
     launchAria: `Запустить: {{title}}`,
     notInstalled: `Не установлено`,
@@ -45,7 +49,7 @@ var t = e({ default: () => m }),
     running: `Запуск`,
     title: `Быстрый запуск`,
   },
-  l = {
+  u = {
     emptyBody: `Здесь будут отображаться игры и приложения, которые вы запускаете.`,
     emptyTitle: `Нет недавних запусков`,
     itemAria: `{{title}}`,
@@ -60,13 +64,14 @@ var t = e({ default: () => m }),
     title: `Недавние`,
     triggerAria: `Недавние игры`,
   },
-  u = {
+  d = {
     account: `Моя учётная запись`,
     accountBalance: `Баланс счёта`,
     changeAccount: `Сменить учётную запись`,
     coupons: `Купоны`,
     epicRewards: `Вознаграждения Epic`,
     exit: `Закрыть`,
+    fabRefundPolicy: `Политика возврата Fab`,
     gifts: `Подарки`,
     menuAria: `Меню оболочки`,
     privacyPolicy: `Политика конфиденциальности`,
@@ -83,8 +88,8 @@ var t = e({ default: () => m }),
     termsPolicies: `Условия и политики`,
     triggerAria: `Открыть меню оболочки`,
   },
-  d = { createFailed: `Не удалось открыть магазин. Повторите попытку позже.` },
-  f = {
+  f = { createFailed: `Не удалось открыть магазин. Повторите попытку позже.` },
+  p = {
     applyingHint: `Установка займёт некоторое время.`,
     applyingTitle: `Установка обновления`,
     applyingVersionLine: `Версия {{version}}`,
@@ -120,25 +125,26 @@ var t = e({ default: () => m }),
     retryDownloadTooltip: `Загрузка обновления не удалась. Повторите попытку.`,
     versionLine: `Ваша версия: {{current}} — Последняя: {{latest}}`,
   },
-  p = {
+  m = {
     close: `Закрыть окно`,
     maximize: `Развернуть окно`,
     minimize: `Свернуть окно`,
     restore: `Восстановить окно`,
   },
-  m = {
+  h = {
     brand: n,
-    errorBoundary: r,
-    fabWebview: i,
-    keptContent: a,
-    loading: o,
-    navigation: s,
-    quickLaunch: c,
-    recent: l,
-    shellMenu: u,
-    storeWebview: d,
-    update: f,
-    window: p,
+    clips: r,
+    errorBoundary: i,
+    fabWebview: a,
+    keptContent: o,
+    loading: s,
+    navigation: c,
+    quickLaunch: l,
+    recent: u,
+    shellMenu: d,
+    storeWebview: f,
+    update: p,
+    window: m,
     windowMenu: {
       close: `Закрыть`,
       maximize: `Развернуть`,
@@ -146,8 +152,8 @@ var t = e({ default: () => m }),
       restore: `Восстановить`,
     },
   },
-  h = e({ default: () => g }),
-  g = {
+  g = e({ default: () => _ }),
+  _ = {
     account: {
       fallback: `Учётная запись`,
       settings: `Настройки`,
@@ -191,8 +197,8 @@ var t = e({ default: () => m }),
       waitingTitle: `Продолжить в браузере`,
     },
   },
-  _ = e({ default: () => v }),
-  v = {
+  v = e({ default: () => y }),
+  y = {
     actions: {
       back: `Назад`,
       cancel: `Отмена`,
@@ -249,8 +255,8 @@ var t = e({ default: () => m }),
       storeStart: `Контент магазина`,
     },
   },
-  y = e({ default: () => b }),
-  b = {
+  b = e({ default: () => x }),
+  x = {
     actions: {
       cancel: `Отмена`,
       clearHistoryForever: `Удалить историю`,
@@ -406,10 +412,10 @@ var t = e({ default: () => m }),
       resume: `Продолжить`,
     },
   },
-  x = e({ default: () => S }),
-  S = {
+  S = e({ default: () => C }),
+  C = {
     byCode: JSON.parse(
-      `{"ADDON_NOT_READY":"Часть этой игры ещё не установлена или не обновлена. Возобновите установку или обновление игры, либо отключите дополнение в разделе {{label}}, а затем попробуйте снова.","ALREADY_INSTALLING":"Уже устанавливается или установлено.","ARTIFACT_NOT_RELEASED":"Этот продукт пока недоступен. Загляните ближе к дате выхода.","AUTH_ERROR":"Не удалось войти в систему. Выполните вход заново.","CACHE_CORRUPTED":"Локальные данные были повреждены и сброшены.","COMPONENT_LIST_UNAVAILABLE":"Не удалось прочитать параметры установки этой игры. Проверьте подключение и повторите попытку.","DATA_DRIVE_FULL":"The drive with the launcher's data is full. Free up space there, then try again.","DOWNLOAD_ERROR":"Не удалось завершить загрузку.","DOWNLOAD_NOT_PERMITTED":"Сейчас этот продукт нельзя загрузить с этой учётной записью.","ENGINE_EDITOR_RUNNING":"Эти файлы используются редактором Unreal Engine. Закройте его и повторите попытку.","EOS_ERROR":"Функция Epic Online Services не отвечает. Некоторые социальные и внутриигровые функции могут быть недоступны.","EULA_DECLINED":"Чтобы продолжить, необходимо принять условия Лицензионного соглашения.","EULA_UNVERIFIED":"This game's license agreement couldn't be checked. Connect to the internet, then try again.","FAB_ANOTHER_BUILD_OFFLINE":"You're currently offline. Your downloaded copy of this item isn't compatible with this engine version. Please reconnect to the Internet to continue.","FAB_ERROR":"Fab не удалось выполнить операцию. Повторите попытку позже.","FEEDBACK_CONTENT_REJECTED":"К сожалению, мы не можем отправить этот отзыв, поскольку он содержит неприемлемые выражения, изображения или личную информацию. Перефразируйте свой отзыв или удалите снимок экрана.","FEEDBACK_REJECTED":"Служба обратной связи отклонила этот отчёт. Это не проблема со входом в систему, поэтому повторный вход не поможет. Попробуйте другую сеть, если проблема повторится.","FEEDBACK_TOO_LARGE":"Этот отчёт слишком большой для отправки. Попробуйте сделать снимок экрана меньшего размера или отправьте отчёт без него.","FILES_IN_USE":"Некоторые файлы используются, поэтому не удалось завершить операцию. Закройте использующие их программы и повторите попытку.","FILES_STAY_DAMAGED":"Некоторые файлы этой игры остались повреждёнными даже после повторной многократной загрузки. Это означает, что их меняет компонент системы или программа компьютера, например, антивирус, оперативная память или накопитель. Проверьте их или установите игру на другой диск.","GAME_IN_ACTIVE_OPERATION":"Эта игра устанавливается, обновляется или проверяется. Повторите попытку, когда этот процесс завершится.","IMPORTED_SELECTION_UNAVAILABLE":"Данные установки этой игры из предыдущей программы запуска отсутствуют, поэтому возобновить её загрузку невозможно. Удалите игру и установите её заново.","INSTALLATION_NEEDS_REPAIR":"Этой игре требуется установленный обязательный компонент, но его установочные данные неполны. Восстановите установку и попробуйте ещё раз.","INSTALL_DRIVE_CORRUPT":"На диске, на который установлена эта игра, обнаружены ошибки. Проверьте диск на наличие ошибок или установите игру на другой диск.","INSTALL_FOLDER_NOT_WRITABLE":"Программа запуска не имеет разрешения на изменение файлов в папке этой игры, так как она доступна только для чтения или защищена.","INSTALL_FOLDER_REMOVED":"Папка установки этой игры отсутствует. Установите её заново, чтобы начать игру.","INSTALL_LOCATION_NOT_RESPONDING":"Диск установки перестал отвечать на запросы. Убедитесь, что он подключён и исправен, а затем повторите попытку.","INSTALL_LOCATION_OCCUPIED":"Приложение уже установлено в этой папке. Выберите другое расположение.","INSTALL_LOCATION_UNAVAILABLE":"Место установки недоступно. Переподключите диск или выберите другое расположение и попробуйте снова.","INSTALL_SELECTION_MATCHED_NOTHING":"В этой сборке нет ни одного из выбранных компонентов, поэтому загружать нечего. Откройте параметры установки и заново выберите компоненты.","INSTALL_TREE_INCOMPLETE":"Установка или обновление этой игры либо одного из её дополнений ещё не завершены. Возобновите процесс, а затем повторите попытку.","INSUFFICIENT_DISK_SPACE":"Недостаточно места на диске. Освободите место и попробуйте снова.","INVALID_INPUT":"Предоставленная вами информация недействительна.","INVALID_STATE":"Программа запуска находится в непредвиденном состоянии. Перезапустите программу запуска.","IO_ERROR":"Произошла ошибка файловой системы.","LAUNCHER_DATA_ACCESS_DENIED":"The launcher can't write to its own data folder. Check that folder's permissions, then try again.","LAUNCHER_DATA_REMOVAL_IN_PROGRESS":"Данные программы запуска уже удаляются.","LAUNCHER_DATA_REMOVAL_ISOLATED_DEFAULT_ROOT":"Нельзя удалить данные программы запуска, пока изолированная учётная запись использует вашу обычную папку данных.","LAUNCHER_DATA_REMOVAL_REFUSED":"Что-то ещё запущено. Закройте это и повторите попытку.","LAUNCHER_DATA_REMOVED":"Данные программы запуска удалены. Перезапустите программу запуска, чтобы продолжить.","LAUNCHER_DATA_WRITE_FAILED":"The launcher couldn't save to its own data folder. Try again.","LOOPBACK_BIND_FAILED":"Для входа в систему требуется локальный порт, который не удалось открыть на этом компьютере. Повторите попытку и перезагрузите компьютер, если проблема повторится.","LOOPBACK_BIND_NOT_PERMITTED":"Для входа в систему требуется локальный порт, но программа безопасности на этом компьютере блокирует его. Проверьте настройки брандмауэра и попробуйте снова.","LOOPBACK_PORT_UNAVAILABLE":"На этом компьютере не оказалось свободного локального порта для завершения входа. Повторите попытку через некоторое время. Если проблема не исчезнет, перезагрузите компьютер.","NETWORK_ERROR":"Ошибка сети. Проверьте подключение и повторите попытку.","NOT_FOUND":"Запрашиваемый элемент не найден.","PARENT_DIRECTORY_MISMATCH":"Это дополнение можно установить только в папку игры. Установите его из самой игры.","PARENT_INSTALL_STARTING":"Игра, в которой работает этот контент, ещё начинает устанавливаться. Повторите попытку позже.","PARENT_NOT_INSTALLED":"Это предназначено для игры, которая сейчас не установлена. Установите эту игру, затем попробуйте ещё раз.","PLATFORM_UNAVAILABLE":"Этот продукт недоступен на вашей платформе.","PREREQ_INSTALL_FAILED":"Не удалось установить компонент, необходимый для этой игры, поэтому запуск игры невозможен. Повторите попытку или восстановите установку.","PRODUCT_NOT_AVAILABLE":"Этот продукт недоступен для вашей учётной записи.","PROJECT_NAME_TAKEN":"Папка с таким именем проекта уже существует в этом месте. Измените имя или расположение.","PROJECT_UNAVAILABLE":"Этот проект был перемещён или удалён, либо его файл не удаётся прочитать.","RATE_LIMITED":"Вы делаете это слишком часто. Подождите немного и повторите попытку.","SELF_UPDATE_NOT_WRITABLE":"У вас нет разрешения на обновление программы запуска в её текущей папке. Обратитесь к администратору для установки обновления или переместите программу запуска в папку, к которой у вас есть доступ.","SELF_UPDATE_UNAVAILABLE":"Обновление программы запуска сейчас недоступно для установки. Повторите попытку позже.","SERIALIZATION_ERROR":"Программа запуска получила непредвиденные данные от сервиса.","SERVER_ERROR":"Одна из служб недоступна. Попробуйте снова позже.","SIGN_IN_ALREADY_IN_PROGRESS":"Авторизация всё ещё завершается. Подождите немного и повторите попытку.","UPDATE_REQUIRED":"Эта игра обновляется. Вы сможете сыграть, когда обновление завершится."}`,
+      `{"ADDON_NOT_READY":"Часть этой игры ещё не установлена или не обновлена. Возобновите установку или обновление игры, либо отключите дополнение в разделе {{label}}, а затем попробуйте снова.","ALREADY_INSTALLING":"Уже устанавливается или установлено.","ARTIFACT_NOT_RELEASED":"Этот продукт пока недоступен. Загляните ближе к дате выхода.","AUTH_ERROR":"Не удалось войти в систему. Выполните вход заново.","CACHE_CORRUPTED":"Локальные данные были повреждены и сброшены.","COMPONENT_LIST_UNAVAILABLE":"Не удалось прочитать параметры установки этой игры. Проверьте подключение и повторите попытку.","DATA_DRIVE_FULL":"Диск с данными программы запуска переполнен. Освободите место и попробуйте снова.","DOWNLOAD_ERROR":"Не удалось завершить загрузку.","DOWNLOAD_NOT_PERMITTED":"Сейчас этот продукт нельзя загрузить с этой учётной записью.","ENGINE_EDITOR_RUNNING":"Эти файлы используются редактором Unreal Engine. Закройте его и повторите попытку.","EOS_ERROR":"Функция Epic Online Services не отвечает. Некоторые социальные и внутриигровые функции могут быть недоступны.","EULA_DECLINED":"Чтобы продолжить, необходимо принять условия Лицензионного соглашения.","EULA_UNVERIFIED":"Не удалось проверить лицензионное соглашение этой игры. Подключитесь к интернету и повторите попытку.","FAB_ANOTHER_BUILD_OFFLINE":"Вы сейчас не в сети. Загруженная копия этого продукта несовместима с этой версией движка. Подключитесь к интернету, чтобы продолжить.","FAB_ERROR":"Fab не удалось выполнить операцию. Повторите попытку позже.","FEEDBACK_CONTENT_REJECTED":"К сожалению, мы не можем отправить этот отзыв, поскольку он содержит неприемлемые выражения, изображения или личную информацию. Перефразируйте свой отзыв или удалите снимок экрана.","FEEDBACK_REJECTED":"Служба обратной связи отклонила этот отчёт. Это не проблема со входом в систему, поэтому повторный вход не поможет. Попробуйте другую сеть, если проблема повторится.","FEEDBACK_TOO_LARGE":"Этот отчёт слишком большой для отправки. Попробуйте сделать снимок экрана меньшего размера или отправьте отчёт без него.","FILES_IN_USE":"Некоторые файлы используются, поэтому не удалось завершить операцию. Закройте использующие их программы и повторите попытку.","FILES_STAY_DAMAGED":"Некоторые файлы этой игры остались повреждёнными даже после повторной многократной загрузки. Это означает, что их меняет компонент системы или программа компьютера, например, антивирус, оперативная память или накопитель. Проверьте их или установите игру на другой диск.","GAME_IN_ACTIVE_OPERATION":"Эта игра устанавливается, обновляется или проверяется. Повторите попытку, когда этот процесс завершится.","IMPORTED_SELECTION_UNAVAILABLE":"Данные установки этой игры из предыдущей программы запуска отсутствуют, поэтому возобновить её загрузку невозможно. Удалите игру и установите её заново.","INSTALLATION_NEEDS_REPAIR":"Этой игре требуется установленный обязательный компонент, но его установочные данные неполны. Восстановите установку и попробуйте ещё раз.","INSTALL_DRIVE_CORRUPT":"На диске, на который установлена эта игра, обнаружены ошибки. Проверьте диск на наличие ошибок или установите игру на другой диск.","INSTALL_FOLDER_NOT_WRITABLE":"Программа запуска не имеет разрешения на изменение файлов в папке этой игры, так как она доступна только для чтения или защищена.","INSTALL_FOLDER_REMOVED":"Папка установки этой игры отсутствует. Установите её заново, чтобы начать игру.","INSTALL_LOCATION_NOT_RESPONDING":"Диск установки перестал отвечать на запросы. Убедитесь, что он подключён и исправен, а затем повторите попытку.","INSTALL_LOCATION_OCCUPIED":"Приложение уже установлено в этой папке. Выберите другое расположение.","INSTALL_LOCATION_UNAVAILABLE":"Место установки недоступно. Переподключите диск или выберите другое расположение и попробуйте снова.","INSTALL_SELECTION_MATCHED_NOTHING":"В этой сборке нет ни одного из выбранных компонентов, поэтому загружать нечего. Откройте параметры установки и заново выберите компоненты.","INSTALL_TREE_INCOMPLETE":"Установка или обновление этой игры либо одного из её дополнений ещё не завершены. Возобновите процесс, а затем повторите попытку.","INSUFFICIENT_DISK_SPACE":"Недостаточно места на диске. Освободите место и попробуйте снова.","INVALID_INPUT":"Предоставленная вами информация недействительна.","INVALID_STATE":"Программа запуска находится в непредвиденном состоянии. Перезапустите программу запуска.","IO_ERROR":"Произошла ошибка файловой системы.","LAUNCHER_DATA_ACCESS_DENIED":"The launcher can't write to its own data folder. Check that folder's permissions, then try again.","LAUNCHER_DATA_REMOVAL_IN_PROGRESS":"Данные программы запуска уже удаляются.","LAUNCHER_DATA_REMOVAL_ISOLATED_DEFAULT_ROOT":"Нельзя удалить данные программы запуска, пока изолированная учётная запись использует вашу обычную папку данных.","LAUNCHER_DATA_REMOVAL_REFUSED":"Что-то ещё запущено. Закройте это и повторите попытку.","LAUNCHER_DATA_REMOVED":"Данные программы запуска удалены. Перезапустите программу запуска, чтобы продолжить.","LAUNCHER_DATA_WRITE_FAILED":"The launcher couldn't save to its own data folder. Try again.","LOOPBACK_BIND_FAILED":"Для входа в систему требуется локальный порт, который не удалось открыть на этом компьютере. Повторите попытку и перезагрузите компьютер, если проблема повторится.","LOOPBACK_BIND_NOT_PERMITTED":"Для входа в систему требуется локальный порт, но программа безопасности на этом компьютере блокирует его. Проверьте настройки брандмауэра и попробуйте снова.","LOOPBACK_PORT_UNAVAILABLE":"На этом компьютере не оказалось свободного локального порта для завершения входа. Повторите попытку через некоторое время. Если проблема не исчезнет, перезагрузите компьютер.","NETWORK_ERROR":"Ошибка сети. Проверьте подключение и повторите попытку.","NOT_ENTITLED":"This isn't in your account yet. Try again to accept its license and add it.","NOT_FOUND":"Запрашиваемый элемент не найден.","PARENT_DIRECTORY_MISMATCH":"Это дополнение можно установить только в папку игры. Установите его из самой игры.","PARENT_INSTALL_STARTING":"Игра, в которой работает этот контент, ещё начинает устанавливаться. Повторите попытку позже.","PARENT_NOT_INSTALLED":"Это предназначено для игры, которая сейчас не установлена. Установите эту игру, затем попробуйте ещё раз.","PLATFORM_UNAVAILABLE":"Этот продукт недоступен на вашей платформе.","PREREQ_INSTALL_FAILED":"Не удалось установить компонент, необходимый для этой игры, поэтому запуск игры невозможен. Повторите попытку или восстановите установку.","PRODUCT_NOT_AVAILABLE":"Этот продукт недоступен для вашей учётной записи.","PROJECT_NAME_TAKEN":"Папка с таким именем проекта уже существует в этом месте. Измените имя или расположение.","PROJECT_UNAVAILABLE":"Этот проект был перемещён или удалён, либо его файл не удаётся прочитать.","RATE_LIMITED":"Вы делаете это слишком часто. Подождите немного и повторите попытку.","SELF_UPDATE_NOT_WRITABLE":"У вас нет разрешения на обновление программы запуска в её текущей папке. Обратитесь к администратору для установки обновления или переместите программу запуска в папку, к которой у вас есть доступ.","SELF_UPDATE_UNAVAILABLE":"Обновление программы запуска сейчас недоступно для установки. Повторите попытку позже.","SERIALIZATION_ERROR":"Программа запуска получила непредвиденные данные от сервиса.","SERVER_ERROR":"Одна из служб недоступна. Попробуйте снова позже.","SIGN_IN_ALREADY_IN_PROGRESS":"Авторизация всё ещё завершается. Подождите немного и повторите попытку.","UPDATE_REQUIRED":"Эта игра обновляется. Вы сможете сыграть, когда обновление завершится."}`,
     ),
     byCodeOnMac: {
       INSTALL_DRIVE_CORRUPT: `На диске, на который установлена эта игра, обнаружены ошибки. Исправьте их с помощью функции «Первая помощь» в приложении «Дисковая утилита» на macOS или установите игру на другой диск.`,
@@ -435,8 +441,8 @@ var t = e({ default: () => m }),
     },
     unknown: `Произошла ошибка. Попробуйте снова.`,
   },
-  C = e({ default: () => w }),
-  w = {
+  w = e({ default: () => T }),
+  T = {
     accept: `Принять`,
     accepting: `Принимается…`,
     dismiss: `Закрыть`,
@@ -445,8 +451,8 @@ var t = e({ default: () => m }),
     readAndAgree: `Я прочитал(-а) лицензионное соглашение с конечным пользователем и согласен(-на) с ним`,
     title: `Лицензионное соглашение с конечным пользователем`,
   },
-  T = e({ default: () => E }),
-  E = {
+  E = e({ default: () => D }),
+  D = {
     badge: { aria: `Управляется {{store}}. Обновления не управляются Epic Games.` },
     filters: { source: `Источник` },
     launch: {
@@ -475,8 +481,8 @@ var t = e({ default: () => m }),
       tooltip: `Приложение {{store}} установило эту игру и управляет ею. Откройте приложение {{store}}, чтобы установить, обновить или восстановить её.`,
     },
   },
-  D = e({ default: () => ee }),
-  ee = {
+  ee = e({ default: () => O }),
+  O = {
     addToProject: {
       cancel: `Отмена`,
       createProject: { create: `Создать проект`, creating: `Создание…`, title: `Создать проект` },
@@ -552,8 +558,8 @@ var t = e({ default: () => m }),
     },
     reveal: { onDisk: `Показать на диске` },
   },
-  O = e({ default: () => k }),
-  k = {
+  k = e({ default: () => A }),
+  A = {
     cancel: `Отмена`,
     consent: `The information you include is sent to Epic`,
     description: {
@@ -597,8 +603,8 @@ var t = e({ default: () => m }),
     },
     uploadLogs: { label: `Выгрузить журналы` },
   },
-  A = e({ default: () => j }),
-  j = {
+  j = e({ default: () => M }),
+  M = {
     removeV1: {
       blocked: {
         downloadInProgress: `В старой программе запуска Epic Games по-прежнему останавливается загрузка или восстановление. Подождите немного, а затем выберите {{label}} ещё раз.`,
@@ -708,8 +714,8 @@ var t = e({ default: () => m }),
       title: `Программа запуска Epic Games стала лучше`,
     },
   },
-  M = e({ default: () => N }),
-  N = {
+  N = e({ default: () => P }),
+  P = {
     actions: {
       addToCollection: `Добавить в коллекцию`,
       addToFavorites: `Добавить в избранное`,
@@ -1130,8 +1136,8 @@ var t = e({ default: () => m }),
       title: `Удалить: {{title}}?`,
     },
   },
-  P = e({ default: () => F }),
-  F = {
+  F = e({ default: () => I }),
+  I = {
     bottomBar: {
       found_one: `Найдена {{count}} игра`,
       found_other: `Найдено игр: {{count}}`,
@@ -1168,8 +1174,8 @@ var t = e({ default: () => m }),
       imported_zero: `Ничего не импортировано`,
     },
   },
-  I = e({ default: () => L }),
-  L = {
+  L = e({ default: () => R }),
+  R = {
     error: {
       cancelled: `Установка отменена`,
       close: `Закрыть`,
@@ -1244,8 +1250,8 @@ var t = e({ default: () => m }),
       title: `Удалить: {{appName}}?`,
     },
   },
-  R = e({ default: () => z }),
-  z = {
+  z = e({ default: () => B }),
+  B = {
     card: { untitledSubscription: `Подписка` },
     collectionDetail: {
       backAria: `Вернуться к коллекциям`,
@@ -1544,7 +1550,6 @@ var t = e({ default: () => m }),
     segments: {
       allContent: `Весь контент`,
       apps: `Приложения и редакторы`,
-      backends: `Серверная часть FN`,
       favorites: `Избранное`,
       games: `Игры`,
     },
@@ -1580,7 +1585,6 @@ var t = e({ default: () => m }),
       apps: `Приложения и редакторы`,
       appsAndEditors: `Приложения и редакторы`,
       aria: `Вкладки библиотеки`,
-      backends: `Серверная часть FN`,
       collections: `Коллекции`,
       favorites: `Избранное`,
       filteredCount: `{{filtered}} из {{total}} элементов соответствуют вашим фильтрам`,
@@ -1607,7 +1611,6 @@ var t = e({ default: () => m }),
       category: {
         all: `Все`,
         apps: `Приложения и редакторы`,
-        backends: `Серверная часть FN`,
         favorites: `Избранное`,
         games: `Игры`,
       },
@@ -1616,8 +1619,8 @@ var t = e({ default: () => m }),
       installedChip: `Только установленные`,
     },
   },
-  B = e({ default: () => V }),
-  V = {
+  V = e({ default: () => H }),
+  H = {
     infoPlist: {
       NSBluetoothAlwaysUsageDescription: `Программе запуска Epic Games требуется доступ к Bluetooth для поддержки платёжных служб.`,
       NSInputMonitoringUsageDescription: `Программа запуска Epic Games использует отслеживание ввода с клавиатуры только при включённом режиме рации. Оно никогда не используется в фоновом режиме.`,
@@ -1625,8 +1628,8 @@ var t = e({ default: () => m }),
       NSSpeechRecognitionUsageDescription: `Программа запуска Epic Games использует распознавание речи, только когда вы используете преобразование речи в текст, чтобы преобразовать вашу речь в текстовое сообщение чата. Оно никогда не используется в фоновом режиме.`,
     },
   },
-  H = e({ default: () => U }),
-  U = {
+  U = e({ default: () => W }),
+  W = {
     actions: {
       getClient: `Получить {{client}}`,
       linkAccount: `Связать учётные записи`,
@@ -1684,8 +1687,8 @@ var t = e({ default: () => m }),
       runsThrough: `Запускается через {{client}}.`,
     },
   },
-  W = e({ default: () => G }),
-  G = {
+  G = e({ default: () => K }),
+  K = {
     about: {
       attributions: {
         description: `ПО с открытым исходным кодом, входящее в состав программы запуска`,
@@ -2152,8 +2155,8 @@ var t = e({ default: () => m }),
     },
     title: `Настройки`,
   },
-  K = e({ default: () => q }),
-  q = {
+  q = e({ default: () => J }),
+  J = {
     gameInvites: {
       accept: `Принять`,
       decline: `Отклонить`,
@@ -2174,8 +2177,8 @@ var t = e({ default: () => m }),
       loading: `Загрузка панели общения`,
     },
   },
-  J = e({ default: () => Y }),
-  Y = {
+  Y = e({ default: () => X }),
+  X = {
     app: { menu: { go: `Перейти`, settings: `Настройки…` } },
     product: { name: `Программа запуска Epic Games` },
     social: {
@@ -2256,8 +2259,8 @@ var t = e({ default: () => m }),
 Если операционная система Windows выполняет установку или обновление, подождите немного и выберите «Повторить». В противном случае установите её из https://developer.microsoft.com/microsoft-edge/webview2/ и выберите «Повторить».`,
     },
   },
-  X = e({ default: () => Z }),
-  Z = {
+  Z = e({ default: () => Q }),
+  Q = {
     article: {
       desc: {
         fullReleaseNotes: `Это лишь часть нововведений в {{release}}. Полный список можно найти в примечаниях к выпуску.`,
@@ -2449,8 +2452,8 @@ var t = e({ default: () => m }),
       tag: { news: `Новости`, release: `Версия` },
     },
   },
-  Q = e({ default: () => $ }),
-  $ = {
+  $ = e({ default: () => te }),
+  te = {
     autoUpdate: {
       description: `Автоматически загружать обновления для этой версии при их наличии`,
       saveFailed: `Не удалось сохранить настройку автоматического обновления. Повторите попытку.`,
@@ -3021,8 +3024,8 @@ var t = e({ default: () => m }),
     },
     type: { engine: `Движок`, service: `Служба`, tool: `Инструмент для авторов`, uefn: `UEFN` },
   },
-  te = e({ default: () => ne }),
-  ne = {
+  ne = e({ default: () => re }),
+  re = {
     category: { fix: `Исправление программной ошибки`, update: `Обновить` },
     close: `Закрыть`,
     doNotShowAgain: `Больше не показывать`,
@@ -3035,26 +3038,26 @@ var t = e({ default: () => m }),
   };
 export {
   t as S,
-  C as _,
-  K as a,
-  _ as b,
-  B as c,
-  P as d,
-  M as f,
-  T as g,
-  D as h,
-  J as i,
-  R as l,
-  O as m,
-  Q as n,
-  W as o,
-  A as p,
-  X as r,
-  H as s,
-  te as t,
-  I as u,
-  x as v,
-  h as x,
-  y,
+  w as _,
+  q as a,
+  v as b,
+  V as c,
+  F as d,
+  N as f,
+  E as g,
+  ee as h,
+  Y as i,
+  z as l,
+  k as m,
+  $ as n,
+  G as o,
+  j as p,
+  Z as r,
+  U as s,
+  ne as t,
+  L as u,
+  S as v,
+  g as x,
+  b as y,
 };
 //# sourceMappingURL=locale-ru.js.map

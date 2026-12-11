@@ -1,6 +1,6 @@
 import { r as e } from "./rolldown-runtime.js";
 import { S as t, c as n } from "./global.js";
-import { Pt as r } from "./notificationStore.js";
+import { Ft as r } from "./notificationStore.js";
 import { n as i } from "./ipc.js";
 import { pt as a } from "./useLaunchArgsPreview.js";
 var o = e(t(), 1),

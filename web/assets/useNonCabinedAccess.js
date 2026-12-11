@@ -1,5 +1,5 @@
 import { r as e } from "./rolldown-runtime.js";
-import { N as t, Pt as n } from "./notificationStore.js";
+import { Ft as t, P as n } from "./notificationStore.js";
 import { S as r, c as i } from "./global.js";
 import { n as a } from "./ipc.js";
 import { r as o } from "./bindings.js";
@@ -45,14 +45,14 @@ function y() {
   let e = !1,
     r = 0,
     a,
-    s = t.getState();
+    s = n.getState();
   async function c() {
     let a = ++r,
       o = () => e || a !== r;
     g(`unknown`);
     let s = l();
     if (s && (await s, o())) return;
-    let { phase: c, accountId: u } = t.getState(),
+    let { phase: c, accountId: u } = n.getState(),
       d = _(c);
     if (d) g(d);
     else if (!u) g(`denied`);
@@ -62,13 +62,13 @@ function y() {
         e && g(e);
       } catch (e) {
         i(`warn`, `Auth.Cabined.AccessReadFailed`, `Failed to read cabined access state`, {
-          ...n(e),
+          ...t(e),
           context: { error: String(e) },
         }),
           g(`denied`);
       }
   }
-  let u = t.subscribe((e) => {
+  let u = n.subscribe((e) => {
     (e.phase !== s.phase || e.accountId !== s.accountId) && ((s = e), ++r, g(`unknown`), a && c());
   });
   return (
@@ -84,7 +84,7 @@ function y() {
           `warn`,
           `Auth.Cabined.AccessSubscribeFailed`,
           `Failed to subscribe to cabined access changes`,
-          { ...n(e), context: { error: String(e) } },
+          { ...t(e), context: { error: String(e) } },
         ),
           g(`denied`);
       }),
