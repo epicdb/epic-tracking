@@ -67,10 +67,32 @@ var g = [
       owner: `backend/src/download/assembler.rs (disk_profile_enabled)`,
     },
     {
+      key: `download-repair-local-reuse-enabled`,
+      type: `boolean`,
+      defaultValue: !1,
+      description: `Holdout gate for local reuse in automatic repair (#9380): on, a repair after an install or update rebuilds a bad file's chunks that are still intact on disk and downloads only the rest; off, it downloads every chunk of the bad file. Read once per repair attempt.`,
+      owner: `backend/src/download/perf_flags.rs (PerfFlags::read)`,
+    },
+    {
       key: `download-slot-release-enabled`,
       type: `boolean`,
       defaultValue: !1,
       description: `Holdout gate for releasing a chunk request's concurrency slot when its body arrives (#9320): on, the chunk is decoded and stored after the slot goes back to the next request; off, the slot is held until the chunk is stored. Read once per download.`,
+      owner: `backend/src/download/perf_flags.rs (PerfFlags::read)`,
+    },
+    {
+      key: `exp-h2-ping-wake-rebuild`,
+      type: `json`,
+      defaultValue: null,
+      description:
+        "A/B experiment config (ADR-0155, #9163). Bucket `on` makes the download clients PING their HTTP/2 connections every 10 s and drop one unanswered for 5 s, and replaces the clients after the machine wakes or a network wait ends, sending the requests in flight again. Control keeps one unPINGed client. Read when a chunk download starts.",
+      owner: `backend/src/download/perf_flags.rs (PerfFlags::read)`,
+    },
+    {
+      key: `update-reuse-hash-enabled`,
+      type: `boolean`,
+      defaultValue: !1,
+      description: `Holdout gate for hashing the chunks an update reuses from the old install (#9381): on, every reused chunk is hashed before it is read into a new file, and one that fails is downloaded instead; off, reuse checks only that the old file is long enough. Read once per update.`,
       owner: `backend/src/download/perf_flags.rs (PerfFlags::read)`,
     },
     {
@@ -373,6 +395,22 @@ var g = [
       defaultValue: {},
       description: `The free offer a tagged install claims for its game, as an object keyed by "<namespace>:<itemId>", each value {"offerId": "<32 hex>", "namespace": "<the same namespace as the game>"}. The claim reads the title agreements from its catalog item. Signed in, the claim runs before the install is queued; signed out, at the next sign-in. A game not listed, or an entry that is not well formed, is not claimed. Only read while preauth-install-enabled is on. #8518.`,
       owner: `backend/src/preauth_install.rs (backend-evaluated)`,
+    },
+    {
+      key: `exp-download-chunk-connections`,
+      type: `json`,
+      defaultValue: null,
+      description:
+        "A/B experiment (ADR-0155): the chunk connection pool's holdout. Bucket `pool` opens download-chunk-connections HTTP/2 connections to each CDN host; `control`, and every machine not enrolled, opens one, the behaviour before #9164. Decided by the session's first chunk download and kept. ADR-0184.",
+      owner: `backend/src/experiments (read in backend/src/download/chunk_connections.rs)`,
+    },
+    {
+      key: `download-chunk-connections`,
+      type: `number`,
+      defaultValue: 0,
+      description:
+        "How many HTTP/2 connections a game download in the exp-download-chunk-connections `pool` bucket opens to each CDN host. 0 is the platform default, 4, or 8 on macOS; 1 to 32 is that many. Values over 32 count as 32; anything not a whole number counts as the default. Has no effect outside the `pool` bucket. #9164, ADR-0184.",
+      owner: `backend/src/download/chunk_connections.rs (backend-evaluated)`,
     },
   ],
   _ = e(c(), 1),

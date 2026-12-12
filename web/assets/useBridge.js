@@ -639,26 +639,33 @@ function Le() {
   let e = f();
   (0, W.useEffect)(() => {
     let t = !1,
-      r = null;
+      r = [],
+      i = () => {
+        e.invalidateQueries({ queryKey: T.all }), e.invalidateQueries({ queryKey: E, exact: !0 });
+      };
     return (
       (async () => {
         try {
-          let { listen: i } = await n(
+          let { listen: a } = await n(
               async () => {
                 let { listen: e } = await import(`./global.js`).then((e) => e.p);
                 return { listen: e };
               },
               __vite__mapDeps([0, 1, 2]),
             ),
-            a = await i(`last-played-rekeyed-event`, () => {
-              e.invalidateQueries({ queryKey: T.all }),
-                e.invalidateQueries({ queryKey: E, exact: !0 });
-            });
-          t ? x(a) : (r = a);
+            o = await Promise.all([
+              a(`last-played-rekeyed-event`, i),
+              a(`play-history-carried-event`, () => {
+                e.invalidateQueries({ queryKey: w.recentlyPlayed }), i();
+              }),
+            ]);
+          if (t) for (let e of o) x(e);
+          else r.push(...o);
         } catch {}
       })(),
       () => {
-        (t = !0), x(r);
+        t = !0;
+        for (let e of r) x(e);
       }
     );
   }, [e]);

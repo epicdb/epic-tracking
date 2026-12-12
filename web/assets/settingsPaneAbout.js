@@ -1,15 +1,15 @@
 import { r as e } from "./rolldown-runtime.js";
 import {
-  $r as t,
-  Er as n,
-  Ir as r,
-  Lr as i,
-  Mr as a,
-  Nr as o,
-  Rr as s,
+  Br as t,
+  Fr as n,
+  Or as r,
+  Pr as i,
+  Rr as a,
+  Vr as o,
+  dr as s,
   ii as c,
-  lr as l,
-  ni as ee,
+  oi as l,
+  ri as ee,
   ti as te,
   tt as u,
   zr as d,
@@ -122,7 +122,7 @@ var R = {
   },
   z = ie();
 function B({ children: e }) {
-  return (0, z.jsx)(l, { dir: `ltr`, className: R.machineText, children: e });
+  return (0, z.jsx)(s, { dir: `ltr`, className: R.machineText, children: e });
 }
 function V({ packageRemoval: e, testId: t }) {
   let { t: n } = O(`settings`);
@@ -576,7 +576,7 @@ function me() {
         return;
       }
       try {
-        await c();
+        await l();
       } catch (t) {
         y(
           `warn`,
@@ -608,32 +608,32 @@ function Y({ labelId: e, descriptionId: t }) {
   let n = `${e}-action`;
   return { id: n, "aria-labelledby": `${e} ${n}`, "aria-describedby": t };
 }
-function X({ onViewReleaseNotes: e, onViewFeedbackHistory: c }) {
+function X({ onViewReleaseNotes: e, onViewFeedbackHistory: l }) {
   let { t: p } = O([`settings`, `whatsNew`, `feedback`, `app`, `common`]),
-    h = r((e) => e.decision),
-    g = r((e) => e.targetVersion),
-    v = r((e) => e.lazyDownloadStatus),
-    y = r(i),
-    ie = r(s),
-    S = r((e) => e.forcedDownloadStatus),
-    C = r((e) => e.forcedFailReason),
-    w = r((e) => e.lazyProgress),
-    T = r((e) => e.forcedProgress),
-    ae = r((e) => e.forcedPhase),
-    E = r((e) => e.ldReady),
-    j = r((e) => e.flagsLive),
-    P = r((e) => e.retryLazyDownload),
-    se = r((e) => e.retryForcedDownload),
-    ce = r((e) => e.updateNow),
-    F = r((e) => e.installRequested),
-    le = r((e) => e.lazyInstallInProgress),
-    I = r((e) => e.selfUpdateDeferred),
-    L = r((e) => e.manualCheckRunning),
-    ue = r((e) => e.checkForUpdateNow),
+    h = a((e) => e.decision),
+    g = a((e) => e.targetVersion),
+    v = a((e) => e.lazyDownloadStatus),
+    y = a(d),
+    ie = a(t),
+    S = a((e) => e.forcedDownloadStatus),
+    C = a((e) => e.forcedFailReason),
+    w = a((e) => e.lazyProgress),
+    T = a((e) => e.forcedProgress),
+    ae = a((e) => e.forcedPhase),
+    E = a((e) => e.ldReady),
+    j = a((e) => e.flagsLive),
+    P = a((e) => e.retryLazyDownload),
+    se = a((e) => e.retryForcedDownload),
+    ce = a((e) => e.updateNow),
+    F = a((e) => e.installRequested),
+    le = a((e) => e.lazyInstallInProgress),
+    I = a((e) => e.selfUpdateDeferred),
+    L = a((e) => e.manualCheckRunning),
+    ue = a((e) => e.checkForUpdateNow),
     R = me(),
     B = _(),
-    V = re(te, !1),
-    H = ee(),
+    V = re(ee, !1),
+    H = c(),
     U = V && H,
     [W, G] = (0, M.useState)(!1),
     K = async () => {
@@ -662,15 +662,15 @@ function X({ onViewReleaseNotes: e, onViewFeedbackHistory: c }) {
       gcTime: 1 / 0,
     }),
     J = h !== `none` && g !== ``,
-    X = n(g),
+    X = r(g),
     Z = /^\d+\.\d+\.\d+$/.test(X) ? X : null,
     Q = h === `forced` ? S : h === `lazy` ? v : null,
-    ge = h === `forced` && Q === `dismissed` && d(C),
+    ge = h === `forced` && Q === `dismissed` && o(C),
     $ = J && (Q === `failed` || ge),
     _e = ie || (h === `forced` && C === `write`),
     ve = J && !I && !$ && Q !== `dismissed`,
     ye = (F || (h === `forced` ? ae === `downloading` : Q === `checking`)) && Q !== `downloaded`,
-    be = t((h === `forced` ? T : h === `lazy` ? w : null) ?? null),
+    be = te((h === `forced` ? T : h === `lazy` ? w : null) ?? null),
     xe = !I && h === `none`;
   return (0, z.jsxs)(oe, {
     heading: p(`settings:nav.about`),
@@ -688,7 +688,7 @@ function X({ onViewReleaseNotes: e, onViewFeedbackHistory: c }) {
               color: `secondary`,
               className: N.copyable,
               "data-testid": b.settingsPage.versionLabel,
-              children: (0, z.jsx)(l, { dir: `ltr`, children: n(de) }),
+              children: (0, z.jsx)(s, { dir: `ltr`, children: r(de) }),
             }),
             $
               ? (0, z.jsx)(f, {
@@ -755,10 +755,10 @@ function X({ onViewReleaseNotes: e, onViewFeedbackHistory: c }) {
                   variant: `primary`,
                   size: `md`,
                   disabled: !0,
-                  leftIcon: (0, z.jsx)(a, { size: 20 }),
+                  leftIcon: (0, z.jsx)(i, { size: 20 }),
                   "data-testid": b.settingsPage.updateDownloading,
                   ...Y(e),
-                  children: (0, z.jsx)(o, { percent: be }),
+                  children: (0, z.jsx)(n, { percent: be }),
                 }),
               ve &&
                 !ye &&
@@ -803,7 +803,7 @@ function X({ onViewReleaseNotes: e, onViewFeedbackHistory: c }) {
           color: `secondary`,
           className: N.copyable,
           "data-testid": b.settingsPage.eosSdkVersionLabel,
-          children: (0, z.jsx)(l, { dir: `ltr`, children: fe ?? `—` }),
+          children: (0, z.jsx)(s, { dir: `ltr`, children: fe ?? `—` }),
         }),
       }),
       (0, z.jsx)(A, {
@@ -921,7 +921,7 @@ function X({ onViewReleaseNotes: e, onViewFeedbackHistory: c }) {
             (0, z.jsx)(m, {
               variant: `secondary`,
               size: `md`,
-              onClick: c,
+              onClick: l,
               "data-testid": b.settingsPage.feedbackHistoryButton,
               ...Y(e),
               children: p(`common:actions.view`),

@@ -6,7 +6,7 @@ import { Ft as u } from "./notificationStore.js";
 import { n as d } from "./ipc.js";
 import { B as f, r as p } from "./EdsViewModeSelect.js";
 import { i as m, n as h, r as g } from "./SettingsModal.js";
-import { Br as _, Hr as v, Vr as y } from "./main.js";
+import { Hr as _, Ur as v, Wr as y } from "./main.js";
 var b = e(o(), 1),
   x = { warning: `I65TJJXz` },
   S = l(),
@@ -15,7 +15,7 @@ var b = e(o(), 1),
 function T(e) {
   return w.includes(e);
 }
-var E = v.flatMap((e) => e.keys);
+var E = y.flatMap((e) => e.keys);
 function D({ profile: e }) {
   let { t } = f(`settings`),
     i = e.pendingSettings.preset === `custom`,
@@ -26,7 +26,7 @@ function D({ profile: e }) {
       [t],
     ),
     _ = (0, b.useMemo)(
-      () => y.map((e) => ({ label: t(`performanceProfile.destroyMode.${e}`), value: e })),
+      () => v.map((e) => ({ label: t(`performanceProfile.destroyMode.${e}`), value: e })),
       [t],
     );
   return (0, S.jsxs)(S.Fragment, {

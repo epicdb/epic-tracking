@@ -3,7 +3,7 @@ const __vite__mapDeps = (
   m = __vite__mapDeps,
   d = m.f ||
     (m.f = [
-      "assets/dist-js-DPbj9lVv.js",
+      "assets/dist-js-TzyQPz2t.js",
       "assets/rolldown-runtime.js",
       "assets/global.js",
       "assets/global.css",
@@ -14,7 +14,7 @@ const __vite__mapDeps = (
     ]),
 ) => i.map((i) => d[i]);
 import { r as e } from "./rolldown-runtime.js";
-import { Ln as t, Tr as n, tr as r } from "./main.js";
+import { Dr as t, rr as n, zn as r } from "./main.js";
 import { S as i, a, c as o, x as s } from "./global.js";
 import { n as c } from "./authApi.js";
 import { Ft as l, P as u, Pt as d } from "./notificationStore.js";
@@ -33,7 +33,7 @@ var C = e(i(), 1),
     windowSurface: `bPVDiRmB`,
   },
   T = s();
-function E({ onClose: e, children: t }) {
+function E({ onClose: e, children: n }) {
   let [r, i] = (0, C.useState)(!1);
   return (
     (0, C.useEffect)(() => {
@@ -41,7 +41,7 @@ function E({ onClose: e, children: t }) {
       return (
         a(
           () =>
-            import(`./dist-js-DPbj9lVv.js`)
+            import(`./dist-js-TzyQPz2t.js`)
               .then((e) => e.t)
               .then((t) => {
                 e || i(t.platform() === `windows`);
@@ -72,10 +72,10 @@ function E({ onClose: e, children: t }) {
             "data-tauri-drag-region": !0,
             children: [
               (0, T.jsx)(`div`, { className: w.spacer, "data-tauri-drag-region": !0 }),
-              (0, T.jsx)(n, { target: `current`, onClose: e }),
+              (0, T.jsx)(t, { target: `current`, onClose: e }),
             ],
           }),
-        (0, T.jsx)(`div`, { className: w.windowSurface, children: t }),
+        (0, T.jsx)(`div`, { className: w.windowSurface, children: n }),
       ],
     })
   );
@@ -123,11 +123,11 @@ function D() {
     }, []),
     p(),
     m(),
-    t(),
+    r(),
     f();
 }
 function O() {
-  y(), r(), D(), b();
+  y(), n(), D(), b();
   let { t: e } = x(`downloads`);
   return (
     (0, C.useEffect)(() => {

@@ -10,7 +10,7 @@ const __vite__mapDeps = (
       "assets/global.js",
       "assets/global.css",
       "assets/image.js",
-      "assets/dist-js-DPbj9lVv.js",
+      "assets/dist-js-TzyQPz2t.js",
       "assets/developPdpPath.js",
       "assets/main.js",
       "assets/modulepreload-polyfill.js",
@@ -513,7 +513,7 @@ async function cn() {
   try {
     let { platform: e } = await n(
         async () => {
-          let { platform: e } = await import(`./dist-js-DPbj9lVv.js`).then((e) => e.t);
+          let { platform: e } = await import(`./dist-js-TzyQPz2t.js`).then((e) => e.t);
           return { platform: e };
         },
         __vite__mapDeps([7, 2, 4, 5]),
@@ -581,7 +581,14 @@ function xn(e) {
 function Sn(e) {
   return e && (xn(e) || e === `queued`) ? e : `installing`;
 }
-var Cn = new Set([...bn, `canResumeInstall`, `repairingPaused`, `installing`, `queued`]);
+var Cn = new Set([
+  ...bn,
+  `canResumeInstall`,
+  `repairingPaused`,
+  `installing`,
+  `queued`,
+  `uninstalling`,
+]);
 function wn(e) {
   switch (e) {
     case `verifying`:
@@ -594,6 +601,8 @@ function wn(e) {
       return c.t(`games:state.queued`);
     case `updating`:
       return c.t(`games:state.updating`);
+    case `uninstalling`:
+      return c.t(`games:state.uninstalling`);
     default:
       return e;
   }
@@ -603,7 +612,7 @@ function Tn(e, t, n) {
     i = new Set(),
     a = new Map();
   for (let [e, n] of t)
-    if (xn(n)) a.set(e, n);
+    if (xn(n) || n === `uninstalling`) a.set(e, n);
     else if (r.has(e)) continue;
     else (n === `canResumeInstall` || n === `repairingPaused`) && i.add(e);
   for (let e of n) !r.has(e) && !a.has(e) && i.add(e);
@@ -2118,7 +2127,17 @@ function ba(e, t) {
   let i = new Set(r.map((e) => N(e.appId)));
   return va(e, n, R.getState().catalog, i, Ke);
 }
-async function xa(e, t) {
+function xa(e, t) {
+  return A(e) && e.code === `PROCESS_RUNNING_FROM_FOLDER` && e.processName
+    ? c.t(`games:toasts.uninstallProgramRunning`, { title: t, process: e.processName })
+    : A(e) && e.code === `FILES_IN_USE`
+      ? c.t(`games:toasts.uninstallFilesInUse`, { title: t })
+      : c.t(`games:toasts.uninstallFailed`, {
+          title: t,
+          message: fe(e, c.getFixedT(null, `errors`)),
+        });
+}
+async function Sa(e, t) {
   let n = await H.getDlcManifestSizes(e, t);
   if (n.status === `error`) return null;
   let r = n.data,
@@ -2131,27 +2150,27 @@ async function xa(e, t) {
   }
   return i;
 }
-var Sa = new Map(),
-  Ca = 3e4;
-function wa(e) {
-  let t = Sa.get(e);
+var Ca = new Map(),
+  wa = 3e4;
+function Ta(e) {
+  let t = Ca.get(e);
   t && (t.replaced = !0);
   let n = { startedAt: performance.now(), replaced: !1 };
   return (
-    Sa.set(e, n),
+    Ca.set(e, n),
     {
       isCurrent: () => !n.replaced,
       release: () => {
-        Sa.get(e) === n && Sa.delete(e);
+        Ca.get(e) === n && Ca.delete(e);
       },
     }
   );
 }
-function Ta(e) {
-  let t = Sa.get(e);
+function Ea(e) {
+  let t = Ca.get(e);
   if (t) {
     let n = Math.round(performance.now() - t.startedAt);
-    if (n < Ca)
+    if (n < wa)
       return (
         i(
           `debug`,
@@ -2168,17 +2187,17 @@ function Ta(e) {
       { app_id: e, duration_ms: n },
     );
   }
-  return wa(e);
+  return Ta(e);
 }
-function Ea(e) {
-  return wa(e);
+function Da(e) {
+  return Ta(e);
 }
-function Da(e, t, n) {
+function Oa(e, t, n) {
   if (n) return n;
   let r = ot(W.getState(), t) ?? $i(t);
   return r || i(`debug`, e, `No operation holds the app; nothing to act on`, { app_id: N(t) }), r;
 }
-function Oa({ addToast: e, appId: t, title: n, kept: r }) {
+function ka({ addToast: e, appId: t, title: n, kept: r }) {
   let a = se(R.getState().catalog[t.itemId]) ?? void 0;
   e(c.t(`games:toasts.uninstallKeptFiles`, { title: n, count: r.fileCount }), `info`, 1e4, {
     gameName: n,
@@ -2192,7 +2211,7 @@ function Oa({ addToast: e, appId: t, title: n, kept: r }) {
     userInitiated: !0,
   });
 }
-function ka() {
+function Aa() {
   let e = Se(),
     t = _e((e) => e.addToast),
     n = W((e) => e.removeActiveDownload),
@@ -2384,7 +2403,7 @@ function ka() {
         });
         if (m === null) return { status: `needsDialog`, reason: `sizeUnavailable` };
         let h = r?.withAddons ?? [],
-          g = h.length > 0 ? await xa(n.appId, h) : 0;
+          g = h.length > 0 ? await Sa(n.appId, h) : 0;
         if (g === null) return { status: `needsDialog`, reason: `sizeUnavailable` };
         if (Ki(await qi(f), m + g)) return { status: `needsDialog`, reason: `insufficientSpace` };
         if (!o.isCurrent()) return { status: `alreadyRunning` };
@@ -2422,7 +2441,7 @@ function ka() {
     ),
     u = (0, K.useCallback)(
       async (e, t) => {
-        let n = Ta(N(e.appId));
+        let n = Ea(N(e.appId));
         if (!n) return { status: `alreadyRunning` };
         try {
           let r = await l(e, t, n);
@@ -2443,7 +2462,7 @@ function ka() {
     ),
     d = (0, K.useCallback)(
       async (t, n) => {
-        let r = Da(`Download.PauseFailed`, t, n);
+        let r = Oa(`Download.PauseFailed`, t, n);
         if (!r) return;
         let a = N(t);
         V.getState().setOptimistic(a, `paused`), o(`User.DownloadPauseRequested`, ge(t));
@@ -2461,7 +2480,7 @@ function ka() {
     ),
     f = (0, K.useCallback)(
       async (n, r) => {
-        let a = Da(`Download.ResumeFailed`, n, r);
+        let a = Oa(`Download.ResumeFailed`, n, r);
         if (!a) return;
         let s = N(n),
           l = V.getState().states.get(s),
@@ -2573,7 +2592,7 @@ function ka() {
     ),
     v = (0, K.useCallback)(async (e, t) => {
       o(`User.DownloadQueueReorderRequested`, { kind: `prioritize`, ...ge(e) });
-      let n = Da(`Download.PrioritizeFailed`, e, t);
+      let n = Oa(`Download.PrioritizeFailed`, e, t);
       if (n)
         try {
           await I(`prioritize_download`, { operationId: n });
@@ -2587,13 +2606,14 @@ function ka() {
     y = (0, K.useCallback)(
       async (n, r, a) => {
         let o = N(n);
-        V.getState().setOptimistic(o, `canInstall`);
+        V.getState().setOptimistic(o, `uninstalling`);
         try {
           let i = await I(`uninstall_game`, {
             appId: n,
             deleteCompatData: a?.deleteCompatData ?? !1,
           });
-          i && Oa({ addToast: t, appId: n, title: r, kept: i }),
+          V.getState().setOptimistic(o, `canInstall`),
+            i && ka({ addToast: t, appId: n, title: r, kept: i }),
             e.invalidateQueries({ queryKey: B.installed }),
             e.invalidateQueries({ queryKey: He }),
             e.invalidateQueries({ queryKey: B.recentlyPlayed });
@@ -2607,13 +2627,7 @@ function ka() {
             ht(e, { appId: n, action: `uninstall`, continue: () => y(n, r, a) }))
           )
             return;
-          let s =
-              A(e) && e.code === `FILES_IN_USE`
-                ? c.t(`games:toasts.uninstallFilesInUse`, { title: r })
-                : c.t(`games:toasts.uninstallFailed`, {
-                    title: r,
-                    message: fe(e, c.getFixedT(null, `errors`)),
-                  }),
+          let s = xa(e, r),
             l = se(R.getState().catalog[n.itemId]) ?? void 0;
           t(s, `error`, 1e4, {
             gameName: r,
@@ -2641,119 +2655,119 @@ function ka() {
     ),
   };
 }
-function Aa(e, t, n = N(t)) {
-  if (e) return ja(e, n);
+function ja(e, t, n = N(t)) {
+  if (e) return Ma(e, n);
 }
-function ja(e, t) {
+function Ma(e, t) {
   return Object.prototype.hasOwnProperty.call(e, t) ? e[t] : void 0;
 }
-var Ma = /[\uFE00-\uFE0F\u20E3\u{E0100}-\u{E01EF}]/gu;
-function Na(e) {
+var Na = /[\uFE00-\uFE0F\u20E3\u{E0100}-\u{E01EF}]/gu;
+function Pa(e) {
   return e
     .replace(/[\uFF00-\uFFEF]+/g, (e) => e.normalize(`NFKC`))
     .normalize(`NFD`)
-    .replace(Ma, ``)
+    .replace(Na, ``)
     .replace(/(\p{Script=Latin})\p{M}+/gu, `$1`)
     .replace(/(^|[^\p{L}\p{N}\p{M}])\p{M}+/gu, `$1`)
     .normalize(`NFC`)
     .toLowerCase()
     .replace(/[^\p{L}\p{M}\p{N}]+/gu, ``);
 }
-var Pa = /[\s\u0085]+/u,
-  Fa = /[\p{L}\p{N}]/u,
-  Ia = 2e4,
-  La = new Map();
-function Ra(e) {
-  let t = La.get(e);
+var Fa = /[\s\u0085]+/u,
+  Ia = /[\p{L}\p{N}]/u,
+  La = 2e4,
+  Ra = new Map();
+function za(e) {
+  let t = Ra.get(e);
   if (t === void 0) {
-    if (La.size >= Ia) {
-      let e = La.keys().next().value;
-      e !== void 0 && La.delete(e);
+    if (Ra.size >= La) {
+      let e = Ra.keys().next().value;
+      e !== void 0 && Ra.delete(e);
     }
-    (t = { words: e.split(Pa).map(Na).filter(Boolean).join(` `), literal: e.toLowerCase() }),
-      La.set(e, t);
+    (t = { words: e.split(Fa).map(Pa).filter(Boolean).join(` `), literal: e.toLowerCase() }),
+      Ra.set(e, t);
   }
   return t;
 }
-var za = { words: [], symbols: [] };
-function Ba(e) {
+var Ba = { words: [], symbols: [] };
+function Va(e) {
   return e.words.length === 0 && e.symbols.length === 0;
 }
-var Va = ``,
-  Ha = za;
-function Ua(e) {
-  if (e === Va) return Ha;
-  Va = e;
+var Ha = ``,
+  Ua = Ba;
+function Wa(e) {
+  if (e === Ha) return Ua;
+  Ha = e;
   let t = e.trim().toLowerCase();
-  if (!t) return (Ha = za), Ha;
+  if (!t) return (Ua = Ba), Ua;
   let n = [],
     r = [];
-  for (let e of t.split(Pa)) {
+  for (let e of t.split(Fa)) {
     if (!e) continue;
-    let t = Fa.test(e) ? Na(e) : ``;
+    let t = Ia.test(e) ? Pa(e) : ``;
     t ? n.push(t) : r.push(e);
   }
-  return (Ha = { words: n, symbols: r }), Ha;
+  return (Ua = { words: n, symbols: r }), Ua;
 }
-function Wa(e, t) {
+function Ga(e, t) {
   return t.words.every((t) => e.words.includes(t)) && t.symbols.every((t) => e.literal.includes(t));
 }
-var Ga = new Intl.Collator(void 0, { sensitivity: `base` });
-function Ka(e, t) {
+var Ka = new Intl.Collator(void 0, { sensitivity: `base` });
+function qa(e, t) {
   return e.filter((e) => {
     let n = t[e.appId.itemId];
     return !!n?.title && !be(n);
   });
 }
-function qa(e, t) {
+function Ja(e, t) {
   return e.filter((e) => e.recordType === `SUBSCRIPTION` || !le(t[e.appId.itemId]));
 }
-function Ja(e) {
+function Ya(e) {
   let t = e.trim().toLowerCase();
   return t === `win32` ? `windows` : t;
 }
-function Ya(e, t, n) {
+function Xa(e, t, n) {
   if (t.length === 0) return !0;
-  let r = new Set(t.map(Ja));
+  let r = new Set(t.map(Ya));
   if (n) {
-    for (let e of n) r.delete(Ja(e));
+    for (let e of n) r.delete(Ya(e));
     if (r.size === 0) return !1;
   }
   let i = e?.releaseInfo;
-  return i ? i.some((e) => e.platform?.some((e) => r.has(Ja(e)))) : !1;
+  return i ? i.some((e) => e.platform?.some((e) => r.has(Ya(e)))) : !1;
 }
-function Xa(e, t) {
-  return { item: e, titleKey: Ra(t?.title || e.title || ``), serializedAppId: N(e.appId) };
+function Za(e, t) {
+  return { item: e, titleKey: za(t?.title || e.title || ``), serializedAppId: N(e.appId) };
 }
-var Za = new Set(),
-  Qa = [];
-function $a() {
+var Qa = new Set(),
+  $a = [];
+function eo() {
   let e = Ae(Pe),
     t = V((e) => e.hydrated),
     n = V(Nn),
     r = z(Me);
   return (0, K.useMemo)(() => {
-    if (!t || !e) return Za;
+    if (!t || !e) return Qa;
     let i = new Set([...Fn(n), ...De(r)]),
       a = ke(e).filter((e) => !i.has(e));
-    return a.length > 0 ? new Set(a) : Za;
+    return a.length > 0 ? new Set(a) : Qa;
   }, [t, e, n, r]);
 }
-function eo() {
+function to() {
   let e = In()?.installedOrResumable,
     t = V(Mn),
     n = z(Ue);
   return (0, K.useMemo)(
-    () => (!t && !n ? (e ?? Za) : new Set([...(e ?? []), ...Fn(t), ...je(n)])),
+    () => (!t && !n ? (e ?? Qa) : new Set([...(e ?? []), ...Fn(t), ...je(n)])),
     [e, t, n],
   );
 }
-function to(e, t) {
+function no(e, t) {
   if (t.length === 0) return !0;
   let n = e.tags;
   return !n || n.length === 0 ? !1 : n.some((e) => t.includes(e.id));
 }
-function no(e, t) {
+function ro(e, t) {
   let {
     catalog: n,
     keyword: r,
@@ -2777,16 +2791,16 @@ function no(e, t) {
       !ze(e.item.appId.namespaceId)
         ? f
         : void 0;
-    if (!Ya(n[e.item.appId.itemId], a, t)) return !1;
+    if (!Xa(n[e.item.appId.itemId], a, t)) return !1;
   }
   return !(
-    (!Ba(r) && !Wa(e.titleKey, r)) ||
+    (!Va(r) && !Ga(e.titleKey, r)) ||
     (i && !o.has(e.serializedAppId)) ||
-    !to(e.item, s) ||
-    !to(e.item, c)
+    !no(e.item, s) ||
+    !no(e.item, c)
   );
 }
-function ro(e, t) {
+function io(e, t) {
   let n = F((e) => e.keywordFilter),
     r = t?.keywordOverride ?? n,
     i = F((e) => e.installedOnly),
@@ -2805,8 +2819,8 @@ function ro(e, t) {
     _ = ft(Le()),
     v = R((e) => e.catalog),
     y = (0, K.useDeferredValue)(r),
-    b = eo(),
-    x = $a(),
+    b = to(),
+    x = eo(),
     ee = me(),
     S = b.size,
     C = (0, K.useMemo)(() => new Set(c), [c]),
@@ -2816,10 +2830,10 @@ function ro(e, t) {
     ),
     ne = (0, K.useMemo)(() => {
       if (!e) return [];
-      let n = Ka(e, v);
-      return t?.skipDlcFilter ? n : qa(n, v);
+      let n = qa(e, v);
+      return t?.skipDlcFilter ? n : Ja(n, v);
     }, [e, v, t?.skipDlcFilter]),
-    re = (0, K.useMemo)(() => (ne.length ? ne.map((e) => Xa(e, v[e.appId.itemId])) : []), [ne, v]),
+    re = (0, K.useMemo)(() => (ne.length ? ne.map((e) => Za(e, v[e.appId.itemId])) : []), [ne, v]),
     ie = (0, K.useMemo)(() => {
       if (C.size === 0) return 0;
       let e = 0;
@@ -2829,7 +2843,7 @@ function ro(e, t) {
     ae = (0, K.useMemo)(
       () => ({
         catalog: v,
-        keyword: Ua(y),
+        keyword: Wa(y),
         installedOnly: i,
         platformFilters: a,
         installedSet: b,
@@ -2843,30 +2857,30 @@ function ro(e, t) {
       [v, y, i, a, b, o, s, C, l, x, ee],
     ),
     w = (0, K.useMemo)(
-      () => so(Te[d], { catalog: v, recentlyPlayed: g, lastPlayed: _, playtimeMap: te }),
+      () => co(Te[d], { catalog: v, recentlyPlayed: g, lastPlayed: _, playtimeMap: te }),
       [d, v, g, _, te],
     ),
     T = (0, K.useMemo)(() => {
-      let e = re.filter((e) => no(e, ae));
+      let e = re.filter((e) => ro(e, ae));
       return w ? e.sort(w) : e;
     }, [re, ae, w]),
     E = t?.pendingSource ?? e,
     oe = (0, K.useMemo)(() => {
-      if (!f || !E) return Qa;
+      if (!f || !E) return $a;
       let e = { ...ae, platformFilters: [] },
         t = [];
       for (let n of E) {
         if (v[n.appId.itemId]) continue;
-        let r = Xa(n);
-        no(r, e) && t.push(r);
+        let r = Za(n);
+        ro(r, e) && t.push(r);
       }
       return t;
     }, [f, E, v, ae]),
-    D = (0, K.useMemo)(() => (f && w ? fo(T, oe, w) : T), [f, w, T, oe]),
+    D = (0, K.useMemo)(() => (f && w ? po(T, oe, w) : T), [f, w, T, oe]),
     se = (0, K.useMemo)(() => D.map((e) => e.item), [D]),
     O = T.length - D.length,
     k = oe.length;
-  mo(f, D.length, O, k);
+  ho(f, D.length, O, k);
   let A = ne.length,
     ce = T.length,
     le = !u || a.length === 0 || (a.length === 1 && a[0] === p),
@@ -2889,19 +2903,19 @@ function ro(e, t) {
     deferredKeyword: y,
   };
 }
-var io = { genre: new Map(), feature: new Map() };
-function ao(e, t, n = []) {
+var ao = { genre: new Map(), feature: new Map() };
+function oo(e, t, n = []) {
   let r = new Map(),
     i = new Set();
   for (let a of e)
-    if (no(a, t) && !(n.length > 0 && to(a.item, n))) {
+    if (ro(a, t) && !(n.length > 0 && no(a.item, n))) {
       i.clear();
       for (let e of a.item.tags ?? [])
         i.has(e.id) || (i.add(e.id), r.set(e.id, (r.get(e.id) ?? 0) + 1));
     }
   return r;
 }
-function oo(e, t) {
+function so(e, t) {
   let n = R((e) => e.catalog),
     r = F((e) => e.installedOnly),
     i = F((e) => e.platformFilters),
@@ -2909,20 +2923,20 @@ function oo(e, t) {
     o = F((e) => e.featureFilters),
     s = F((e) => e.hiddenItems),
     c = F((e) => e.showHiddenItems),
-    l = eo(),
-    u = $a(),
+    l = to(),
+    u = eo(),
     d = me(),
     f = (0, K.useMemo)(() => new Set(s), [s]),
     p = (0, K.useMemo)(
       () =>
-        t ? e.filter((e) => (e.tags?.length ?? 0) > 0).map((e) => Xa(e, n[e.appId.itemId])) : Qa,
+        t ? e.filter((e) => (e.tags?.length ?? 0) > 0).map((e) => Za(e, n[e.appId.itemId])) : $a,
       [t, e, n],
     );
   return (0, K.useMemo)(() => {
-    if (p.length === 0) return io;
+    if (p.length === 0) return ao;
     let e = {
       catalog: n,
-      keyword: za,
+      keyword: Ba,
       installedOnly: r,
       platformFilters: i,
       installedSet: l,
@@ -2934,16 +2948,16 @@ function oo(e, t) {
       hostBuildPlatforms: d,
     };
     return {
-      genre: ao(p, { ...e, genreFilters: [] }, a),
-      feature: ao(p, { ...e, featureFilters: [] }, o),
+      genre: oo(p, { ...e, genreFilters: [] }, a),
+      feature: oo(p, { ...e, featureFilters: [] }, o),
     };
   }, [p, n, r, i, l, a, o, f, c, u, d]);
 }
-function so(e, t) {
+function co(e, t) {
   if (!e) return null;
   let { catalog: n } = t,
     r = (e, t) =>
-      Ga.compare(Ce(e.item, n?.[e.item.appId.itemId]), Ce(t.item, n?.[t.item.appId.itemId]));
+      Ka.compare(Ce(e.item, n?.[e.item.appId.itemId]), Ce(t.item, n?.[t.item.appId.itemId]));
   switch (e.field) {
     case `name`: {
       let t = e.direction === `asc` ? 1 : -1;
@@ -2956,13 +2970,13 @@ function so(e, t) {
     }
     case `recentlyPlayed`: {
       let e = new Map(t.recentlyPlayed?.map((e, t) => [e, t])),
-        n = co(t.lastPlayed);
+        n = lo(t.lastPlayed);
       return (t, i) => {
         let a = e.get(t.serializedAppId),
           o = e.get(i.serializedAppId);
         if (a !== void 0 || o !== void 0) return (a ?? 1 / 0) - (o ?? 1 / 0);
-        let s = Aa(n, t.item.appId, t.serializedAppId) ?? -1 / 0,
-          c = Aa(n, i.item.appId, i.serializedAppId) ?? -1 / 0;
+        let s = ja(n, t.item.appId, t.serializedAppId) ?? -1 / 0,
+          c = ja(n, i.item.appId, i.serializedAppId) ?? -1 / 0;
         return s === c ? r(t, i) : c > s ? 1 : -1;
       };
     }
@@ -2976,7 +2990,7 @@ function so(e, t) {
     }
   }
 }
-function co(e) {
+function lo(e) {
   let t = Object.create(null);
   if (!e) return t;
   for (let [n, r] of Object.entries(e)) {
@@ -2985,14 +2999,14 @@ function co(e) {
   }
   return t;
 }
-function lo(e, t) {
+function uo(e, t) {
   let n = e.map((e) => ({ item: e, serializedAppId: N(e.appId) }));
   return t && n.sort(t), n.map((e) => e.item);
 }
-function uo(e, t) {
-  return lo(e, so(Te.recentlyPlayed, t));
+function fo(e, t) {
+  return uo(e, co(Te.recentlyPlayed, t));
 }
-function fo(e, t, n) {
+function po(e, t, n) {
   if (t.length === 0) return e;
   let r = t[0];
   for (let e = 1; e < t.length; e++) {
@@ -3003,8 +3017,8 @@ function fo(e, t, n) {
   for (; i < e.length && n(e[i], r) < 0; ) i++;
   return i === e.length ? e : e.slice(0, i);
 }
-var po = 3e3;
-function mo(e, t, n, r) {
+var mo = 3e3;
+function ho(e, t, n, r) {
   let a = (0, K.useRef)(n);
   a.current = n;
   let o = n + r > 0;
@@ -3013,15 +3027,15 @@ function mo(e, t, n, r) {
     let n = setTimeout(() => {
       i(`debug`, `Library.ViewVerdictChanged`, `cold-catalog hold released: prefix stalled`, {
         count: t,
-        context: { heldCount: a.current, pendingCount: r, stallMs: po },
+        context: { heldCount: a.current, pendingCount: r, stallMs: mo },
       }),
         F.getState().releaseColdCatalogHold();
-    }, po);
+    }, mo);
     return () => clearTimeout(n);
   }, [e, o, t, r]);
 }
-var ho = { root: [`installActivity`], all: (e) => [...ho.root, e ?? ``] };
-async function go(e) {
+var go = { root: [`installActivity`], all: (e) => [...go.root, e ?? ``] };
+async function _o(e) {
   let t = await H.getInstallActivity(e);
   return t.status === `error`
     ? (i(`warn`, `Library.InstallActivityReadFailed`, `read failed; feed will be empty`, {
@@ -3031,20 +3045,20 @@ async function go(e) {
       [])
     : t.data;
 }
-var _o = 3e5,
-  vo = 36e5;
-function yo(e) {
+var vo = 3e5,
+  yo = 36e5;
+function bo(e) {
   let t = ue((e) => e.accountId);
   return oe({
-    queryKey: ho.all(t),
-    queryFn: () => go(t),
+    queryKey: go.all(t),
+    queryFn: () => _o(t),
     enabled: t != null,
-    staleTime: _o,
-    gcTime: vo,
+    staleTime: vo,
+    gcTime: yo,
     select: (t) => t.filter((t) => t.key === e),
   });
 }
-var bo = a((e, t) => ({
+var xo = a((e, t) => ({
     armed: new Set(),
     arm: (t) =>
       e((e) => {
@@ -3070,25 +3084,25 @@ var bo = a((e, t) => ({
         return n.delete(t), { armed: n };
       }),
   })),
-  xo = {
-    arm: (e) => bo.getState().arm(e),
-    consume: (e) => bo.getState().consume(e),
-    clear: (e) => bo.getState().clear(e),
+  So = {
+    arm: (e) => xo.getState().arm(e),
+    consume: (e) => xo.getState().consume(e),
+    clear: (e) => xo.getState().clear(e),
   },
-  So = new Set([`copying`, `finishing`]),
-  Co = a()((e) => ({
+  Co = new Set([`copying`, `finishing`]),
+  wo = a()((e) => ({
     progress: {},
     apply: (t) =>
       e((e) => {
         let n = N(t.appId),
           { [n]: r, ...i } = e.progress;
-        return { progress: So.has(t.status) ? { ...i, [n]: t } : i };
+        return { progress: Co.has(t.status) ? { ...i, [n]: t } : i };
       }),
   }));
-function wo(e) {
-  return Co((t) => t.progress[e] ?? null);
-}
 function To(e) {
+  return wo((t) => t.progress[e] ?? null);
+}
+function Eo(e) {
   switch (e) {
     case `notEnoughSpace`:
       return `games:toasts.moveFailedNotEnoughSpace`;
@@ -3108,8 +3122,8 @@ function To(e) {
       return `games:toasts.moveFailed`;
   }
 }
-var Eo = new Set();
-function Do(e, t) {
+var Do = new Set();
+function Oo(e, t) {
   let n = t ? `suppressed` : `shown`;
   i(`info`, `Download.FailureShown`, `failure toast ${n}: ${e}`, {
     cause: e,
@@ -3118,43 +3132,43 @@ function Do(e, t) {
     context: { gate: t },
   });
 }
-function Oo(e) {
-  Eo.add(N(e));
-}
 function ko(e) {
-  Eo.delete(N(e));
+  Do.add(N(e));
 }
-function Ao(e, t = `library`) {
+function Ao(e) {
+  Do.delete(N(e));
+}
+function jo(e, t = `library`) {
   let n = t === `library`;
-  n && Oo(e),
+  n && ko(e),
     I(`verify_game_files`, { appId: e }).catch((r) => {
-      n && ko(e),
+      n && Ao(e),
         i(
           `warn`,
           n ? `Library.VerifyStartFailed` : `Engines.VerifyStartFailed`,
           `verify_game_files failed`,
           { ...k(r), app_id: N(e), context: { error: j(r) } },
         ),
-        ht(r, { appId: e, action: `repair`, continue: () => Ao(e, t) });
+        ht(r, { appId: e, action: `repair`, continue: () => jo(e, t) });
     });
 }
-var jo = new Set();
-function Mo(e) {
-  jo.add(N(e));
-}
+var Mo = new Set();
 function No(e) {
-  jo.delete(N(e));
+  Mo.add(N(e));
 }
-var Po = { Verify: `repair`, Update: `update`, Modify: `modify` };
-function Fo(e) {
-  return Eo.has(e) ? (Eo.delete(e), !0) : !1;
+function Po(e) {
+  Mo.delete(N(e));
 }
-function Io(e, t) {
+var Fo = { Verify: `repair`, Update: `update`, Modify: `modify` };
+function Io(e) {
+  return Do.has(e) ? (Do.delete(e), !0) : !1;
+}
+function Lo(e, t) {
   let n = R.getState().catalog,
     r = ar(e, t, n);
-  return qa(Ka(t ?? [], n), n).some((e) => N(e.appId) === r) ? er(r, { trigger: `toast` }) : null;
+  return Ja(qa(t ?? [], n), n).some((e) => N(e.appId) === r) ? er(r, { trigger: `toast` }) : null;
 }
-function Lo() {
+function Ro() {
   let e = _e((e) => e.addToast),
     t = Se(),
     { data: a } = _t(),
@@ -3166,7 +3180,7 @@ function Lo() {
   let { launchGame: u } = pt(`library`, { unattended: !0 }),
     d = (0, K.useRef)(u);
   d.current = u;
-  let { resumeIncompleteInstall: f } = ka(),
+  let { resumeIncompleteInstall: f } = Aa(),
     p = (0, K.useRef)(f);
   p.current = f;
   let { updateGame: m } = di(),
@@ -3271,7 +3285,7 @@ function Lo() {
             ),
             o = await r(`game-move-progress-event`, (n) => {
               let r = n.payload;
-              if ((Co.getState().apply(r), !r.mainGame)) return;
+              if ((wo.getState().apply(r), !r.mainGame)) return;
               let i = N(r.appId),
                 a = b.current(i),
                 o = { gameName: a, imageUrl: x.current(i) };
@@ -3289,7 +3303,7 @@ function Lo() {
                     6e3,
                     o,
                   ))
-                : r.status === `failed` && e(c.t(To(r.failure), { title: a }), `error`, 1e4, o);
+                : r.status === `failed` && e(c.t(Eo(r.failure), { title: a }), `error`, 1e4, o);
             });
           a ? o() : (i = o);
         })(),
@@ -3325,8 +3339,8 @@ function Lo() {
                       actionHandler: () => rr({ targetRoute: `/downloads` }),
                       targetRoute: `/downloads`,
                       quietTimeCategory: `FORCE_SEND`,
-                      onNotShown: (e) => Do(`dataDriveFull`, e),
-                    }) && Do(`dataDriveFull`, null);
+                      onNotShown: (e) => Oo(`dataDriveFull`, e),
+                    }) && Oo(`dataDriveFull`, null);
                   return;
                 }
                 if (r === 0) return;
@@ -3378,19 +3392,19 @@ function Lo() {
             ui(a);
             let f = u?.title ?? s(a),
               p = x.current(a);
-            if (Fo(a)) {
+            if (Io(a)) {
               e(c.t(`games:toasts.allFilesVerified`), `success`, 5e3, {
                 gameName: f,
                 imageUrl: p,
-                targetRoute: Io(a, o.current) ?? `/library`,
+                targetRoute: Lo(a, o.current) ?? `/library`,
               }),
                 t.invalidateQueries({ queryKey: B.installed }),
-                xo.clear(a);
+                So.clear(a);
               continue;
             }
             t.invalidateQueries({ queryKey: B.installed }),
               t.invalidateQueries({ queryKey: He }),
-              t.invalidateQueries({ queryKey: ho.root });
+              t.invalidateQueries({ queryKey: go.root });
             let h = `/downloads`,
               v = ar(a, o.current, R.getState().catalog),
               y = g.current(v),
@@ -3409,7 +3423,7 @@ function Lo() {
                   targetRoute: h,
                   quietTimeCategory: `FORCE_SEND`,
                 }),
-              ee = xo.consume(a),
+              ee = So.consume(a),
               S = t.getQueryData(Oe)?.autoLaunchOnDownloadComplete ?? !1,
               C = n.completedKinds[a] === `Install`,
               te = !m && (ee || (S && C)) ? g.current(a) : void 0;
@@ -3447,7 +3461,7 @@ function Lo() {
             !n.activeDownloads.has(t) &&
             (!o || (it(o) && !it(r))) &&
             !u.has(i) &&
-            (ui(i), Eo.delete(i), xo.clear(i), i in n.failed && !jo.has(i))
+            (ui(i), Do.delete(i), So.clear(i), i in n.failed && !Mo.has(i))
           ) {
             let t = a.fabDisplay[i]?.title ?? a.completedDisplay[i]?.title;
             if (t != null) {
@@ -3485,10 +3499,10 @@ function Lo() {
                   refusedBy: he(a.refusedBy, R.getState().catalog),
                 }),
                 f = u || d ? r.appId : void 0,
-                m = (r.operationKind && Po[r.operationKind]) || `resume`,
+                m = (r.operationKind && Fo[r.operationKind]) || `resume`,
                 g = (e) =>
                   ({
-                    repair: () => Ao(e, _r(i) ? `engine` : `library`),
+                    repair: () => jo(e, _r(i) ? `engine` : `library`),
                     update: () => h.current(e, t),
                     resume: () => p.current(e, `toast`),
                   })[V.getState().states.get(N(e)) === `canResumeInstall` ? `resume` : m],
@@ -3511,8 +3525,8 @@ function Lo() {
                     : {}),
                 targetRoute: `/downloads`,
                 quietTimeCategory: `FORCE_SEND`,
-                onNotShown: (e) => Do(o, e),
-              }) && Do(o, null);
+                onNotShown: (e) => Oo(o, e),
+              }) && Oo(o, null);
             }
           }
         }
@@ -3524,8 +3538,8 @@ function Lo() {
       };
     }, [e, t]);
 }
-var Ro = { fraction: null, percent: null };
-function zo(e, t) {
+var zo = { fraction: null, percent: null };
+function Bo(e, t) {
   let n = t && e.totalDownloadBytes > 0,
     r = n ? e.bytesDownloaded : e.bytesInstalled,
     i = n ? e.totalDownloadBytes : e.totalInstallBytes;
@@ -3533,33 +3547,40 @@ function zo(e, t) {
     ? { fraction: Math.max(0, Math.min(1, r / i)), percent: $e(r, i) }
     : { fraction: 0, percent: 0 };
 }
-function Bo(e) {
+function Vo(e) {
   let t = e.operation?.actions;
-  if (!t || (t.secondary.length === 0 && t.implicit.length === 0)) return [];
-  let n = new Map((e.operation?.actionProgress ?? []).map((e) => [N(e.appId), e])),
-    r = new Map((e.operation?.actionSizes ?? []).map((e) => [N(e.appId), e.installBytes])),
-    i = et(e).phase === `transfer`,
-    a = (e, t) => {
-      let a = N(e),
-        o = n.get(a);
+  if (!t) return [];
+  let n = t.remove ?? [];
+  if (t.secondary.length === 0 && t.implicit.length === 0 && n.length === 0) return [];
+  let r = new Map((e.operation?.actionProgress ?? []).map((e) => [N(e.appId), e])),
+    i = new Map((e.operation?.actionSizes ?? []).map((e) => [N(e.appId), e])),
+    a = et(e).phase === `transfer`,
+    o = (e, t) => {
+      let n = N(e),
+        o = r.get(n),
+        s = i.get(n),
+        c = o ? o.totalInstallBytes : (s?.installBytes ?? null),
+        l = o?.verb ?? s?.verb ?? null;
       return {
         appId: e,
-        key: a,
+        key: n,
         role: t,
-        installBytes: o ? o.totalInstallBytes : (r.get(a) ?? null),
-        ...(o ? zo(o, i) : Ro),
+        installBytes: c,
+        verb: t === `remove` ? `uninstalling` : l,
+        ...(o ? Bo(o, a) : zo),
       };
     };
   return [
-    a(t.primary.appId, `primary`),
-    ...t.secondary.map((e) => a(e.appId, `secondary`)),
-    ...t.implicit.map((e) => a(e.appId, `implicit`)),
+    o(t.primary.appId, `primary`),
+    ...t.secondary.map((e) => o(e.appId, `secondary`)),
+    ...t.implicit.map((e) => o(e.appId, `implicit`)),
+    ...n.map((e) => o(e.appId, `remove`)),
   ];
 }
-function Vo(e) {
+function Ho(e) {
   return e.operation?.actions?.primary.appId ?? e.appId;
 }
-var Ho = new Set([
+var Uo = new Set([
     `preparing`,
     `downloading`,
     `installing`,
@@ -3567,8 +3588,8 @@ var Ho = new Set([
     `repairing`,
     `finalizing`,
   ]),
-  Uo = new Set([`canLaunch`, `update`]),
-  Wo = new Set([
+  Wo = new Set([`canLaunch`, `update`]),
+  Go = new Set([
     `queued`,
     `installing`,
     `updating`,
@@ -3577,10 +3598,10 @@ var Ho = new Set([
     `repairing`,
     `repairingPaused`,
   ]);
-function Go(e, t, n, r) {
-  if (!e || !t || N(Vo(e)) === n || !rt(e).includes(n) || r === `unknown` || Wo.has(r)) return null;
-  let i = Ho.has(e.status);
-  return (!i && e.status !== `paused`) || (!i && Uo.has(r))
+function Ko(e, t, n, r) {
+  if (!e || !t || N(Ho(e)) === n || !rt(e).includes(n) || r === `unknown` || Go.has(r)) return null;
+  let i = Uo.has(e.status);
+  return (!i && e.status !== `paused`) || (!i && Wo.has(r))
     ? null
     : r === `canInstall`
       ? i
@@ -3592,21 +3613,21 @@ function Go(e, t, n, r) {
           : `paused`
         : null;
 }
-function Ko(e) {
+function qo(e) {
   let t = We(e);
   return (
     W((n) => {
-      let r = e ? qo(n, e) : void 0;
-      return Go(r, r !== void 0 && n.queueTopology.activeKey === nt(r), e, t);
+      let r = e ? Jo(n, e) : void 0;
+      return Ko(r, r !== void 0 && n.queueTopology.activeKey === nt(r), e, t);
     }) ?? t
   );
 }
-function qo(e, t) {
+function Jo(e, t) {
   let { activeKey: n } = e.queueTopology,
     r = n ? e.activeDownloads.get(n) : void 0;
   return r && rt(r).includes(t) ? r : tt(e.activeDownloads, t);
 }
-function Jo(e, t) {
+function Yo(e, t) {
   let { t: n } = T([`games`]),
     r = vt(),
     i = Ae((e) => e.statuses),
@@ -3633,9 +3654,9 @@ function Jo(e, t) {
     [a, t, r, i, n],
   );
 }
-var Yo = `__ue_core`,
-  Xo = {
-    [Yo]: `unrealEngine:components.core`,
+var Xo = `__ue_core`,
+  Zo = {
+    [Xo]: `unrealEngine:components.core`,
     editor_symbols: `unrealEngine:components.debug-symbols`,
     engine_source: `unrealEngine:components.engine-source`,
     metahuman_content: `unrealEngine:components.metahuman`,
@@ -3651,11 +3672,11 @@ var Yo = `__ue_core`,
     platform_Win32: `unrealEngine:platforms.Win32`,
     platform_WinARM64: `unrealEngine:platforms.WinArm64`,
   };
-function Zo(e) {
-  return Xo[e] ?? null;
+function Qo(e) {
+  return Zo[e] ?? null;
 }
-var Qo = new Set([
-  Yo,
+var $o = new Set([
+  Xo,
   `editor_symbols`,
   `engine_source`,
   `metahuman_content`,
@@ -3667,24 +3688,24 @@ var Qo = new Set([
   `platform_VOS`,
   `platform_WinARM64`,
 ]);
-function $o() {
+function es() {
   let { t: e } = T([`unrealEngine`]);
   return (0, K.useCallback)(
     (t) =>
-      Qo.has(t.uniqueId)
+      $o.has(t.uniqueId)
         ? e(`unrealEngine:moduleDescriptions.${t.uniqueId}`)
         : e(`unrealEngine:module.descriptionMissing`),
     [e],
   );
 }
-function es(e) {
+function ts(e) {
   return e.startsWith(`platform_`) ? `targetPlatform` : `component`;
 }
-function ts() {
+function ns() {
   let { t: e } = T([`unrealEngine`]);
   return (0, K.useCallback)(
     (t) => {
-      let n = Zo(t.uniqueId);
+      let n = Qo(t.uniqueId);
       return n ? e(n) : t.title;
     },
     [e],
@@ -3721,7 +3742,7 @@ var Y = {
     options: `iM4j2tSb`,
     sizeIcon: `zscmMw-i`,
   },
-  ns = {
+  rs = {
     tabbed: `SnttRAzB`,
     header: `_7B95iQO6`,
     chevron: `CBtVb1lp`,
@@ -3731,7 +3752,7 @@ var Y = {
     body: `k-nz3PhQ`,
   },
   X = l();
-function rs({
+function is({
   title: e,
   summary: t,
   defaultOpen: n = !0,
@@ -3742,13 +3763,13 @@ function rs({
   let [o, s] = (0, K.useState)(n),
     c = (0, K.useId)();
   return (0, X.jsxs)(`section`, {
-    className: r ? ns.tabbed : void 0,
+    className: r ? rs.tabbed : void 0,
     "data-tabbed": r || void 0,
     "data-testid": a,
     children: [
       (0, X.jsxs)(`button`, {
         type: `button`,
-        className: ns.header,
+        className: rs.header,
         onClick: () => s((e) => !e),
         "aria-expanded": o,
         "aria-controls": c,
@@ -3757,24 +3778,24 @@ function rs({
           (0, X.jsx)(re, {
             width: 16,
             height: 16,
-            className: `${ns.chevron} ${o ? ns.chevronOpen : ``}`,
+            className: `${rs.chevron} ${o ? rs.chevronOpen : ``}`,
           }),
-          (0, X.jsx)(d, { variant: `body-md`, as: `span`, className: ns.title, children: e }),
+          (0, X.jsx)(d, { variant: `body-md`, as: `span`, className: rs.title, children: e }),
           t != null &&
             (0, X.jsx)(d, {
               variant: r ? `body-md` : `body-sm`,
               color: `secondary`,
               as: `span`,
-              className: ns.summary,
+              className: rs.summary,
               children: t,
             }),
         ],
       }),
-      o && (0, X.jsx)(`div`, { id: c, className: ns.body, children: i }),
+      o && (0, X.jsx)(`div`, { id: c, className: rs.body, children: i }),
     ],
   });
 }
-function is(e) {
+function as(e) {
   switch (e) {
     case `refused`:
       return `not_permitted`;
@@ -3786,7 +3807,7 @@ function is(e) {
       return `size_unavailable`;
   }
 }
-function as(e) {
+function os(e) {
   return e.isLoading
     ? `loading`
     : e.loadError === null
@@ -3801,7 +3822,7 @@ function as(e) {
               : null
       : `load_failed`;
 }
-function os(e, t) {
+function ss(e, t) {
   return !e || t?.pathLimit == null
     ? !1
     : e.replace(/[\\/]+$/, ``).length + t.deepestSuffixLen >= t.pathLimit;
@@ -3827,11 +3848,11 @@ var Z = {
     rowControls: `jfj2Dgok`,
     rowRequires: `_0hgT3ALI nR0kttI2`,
   },
-  ss = `clamp(640px, 85vh, 960px)`;
-function cs() {
+  cs = `clamp(640px, 85vh, 960px)`;
+function ls() {
   return [lt((e) => e.ueModuleViewMode), lt((e) => e.setUeModuleViewMode)];
 }
-function ls({ value: e, onChange: t }) {
+function us({ value: e, onChange: t }) {
   return (0, X.jsx)(E, {
     value: e,
     onChange: t,
@@ -3842,7 +3863,7 @@ function ls({ value: e, onChange: t }) {
     },
   });
 }
-function us() {
+function ds() {
   let [e, t] = (0, K.useState)(null),
     [n, r] = (0, K.useState)(!1);
   return (
@@ -3856,24 +3877,24 @@ function us() {
     [t, n]
   );
 }
-function ds(e, t) {
+function fs(e, t) {
   if (t.length === 0) return !1;
   let n = new Set(t);
   return e.tags.some((e) => n.has(e));
 }
-function fs({ uniqueId: e }) {
+function ps({ uniqueId: e }) {
   let { t } = T([`unrealEngine`]);
   return (0, X.jsx)(`span`, {
     className: Z.eyebrow,
     children: t(
-      es(e) === `component`
+      ts(e) === `component`
         ? `unrealEngine:module.categoryComponent`
         : `unrealEngine:module.categoryTargetPlatform`,
     ),
   });
 }
-function ps({ uniqueId: e, description: t, className: n }) {
-  let [r, i] = us();
+function ms({ uniqueId: e, description: t, className: n }) {
+  let [r, i] = ds();
   return (0, X.jsx)(v, {
     content: t,
     disabled: !i,
@@ -3887,8 +3908,8 @@ function ps({ uniqueId: e, description: t, className: n }) {
     }),
   });
 }
-function ms({ title: e }) {
-  let [t, n] = us();
+function hs({ title: e }) {
+  let [t, n] = ds();
   return (0, X.jsx)(v, {
     content: e,
     disabled: !n,
@@ -3904,7 +3925,7 @@ function ms({ title: e }) {
     }),
   });
 }
-function hs({ uniqueId: e, removing: t }) {
+function gs({ uniqueId: e, removing: t }) {
   let { t: n } = T([`unrealEngine`]);
   return (0, X.jsxs)(d, {
     variant: `paragraph-sm`,
@@ -3919,13 +3940,13 @@ function hs({ uniqueId: e, removing: t }) {
     ],
   });
 }
-function gs({ bytes: e }) {
+function _s({ bytes: e }) {
   let t = vt();
   return e == null || e <= 0
     ? null
     : (0, X.jsx)(d, { variant: `paragraph-sm`, color: `secondary`, as: `span`, children: t(e) });
 }
-function _s({ comp: e, title: t, selected: n, locked: r, forced: i = !1, onToggle: a }) {
+function vs({ comp: e, title: t, selected: n, locked: r, forced: i = !1, onToggle: a }) {
   return (0, X.jsx)(x, {
     checked: r || n,
     onChange: a,
@@ -3935,12 +3956,12 @@ function _s({ comp: e, title: t, selected: n, locked: r, forced: i = !1, onToggl
     "data-testid": s.moduleCard.switch(e.uniqueId),
   });
 }
-function vs({ uniqueId: e, label: t, className: n }) {
+function ys({ uniqueId: e, label: t, className: n }) {
   return t
     ? (0, X.jsx)(`p`, { className: n, "data-testid": s.moduleCard.requires(e), children: t })
     : null;
 }
-function ys(e) {
+function bs(e) {
   let {
       comp: t,
       title: n,
@@ -3957,21 +3978,21 @@ function ys(e) {
       (0, X.jsxs)(`div`, {
         className: Z.cardBody,
         children: [
-          (0, X.jsx)(fs, { uniqueId: c }),
+          (0, X.jsx)(ps, { uniqueId: c }),
           (0, X.jsx)(d, { variant: `heading-sm`, as: `h3`, color: `primary`, children: n }),
-          (0, X.jsx)(ps, { uniqueId: c, description: r, className: Z.description }),
-          (0, X.jsx)(vs, { uniqueId: c, label: i, className: Z.requires }),
-          (a || o) && (0, X.jsx)(hs, { uniqueId: c, removing: o }),
+          (0, X.jsx)(ms, { uniqueId: c, description: r, className: Z.description }),
+          (0, X.jsx)(ys, { uniqueId: c, label: i, className: Z.requires }),
+          (a || o) && (0, X.jsx)(gs, { uniqueId: c, removing: o }),
         ],
       }),
       (0, X.jsxs)(`div`, {
         className: Z.cardFooter,
-        children: [(0, X.jsx)(_s, { ...e }), (0, X.jsx)(gs, { bytes: t.installSize })],
+        children: [(0, X.jsx)(vs, { ...e }), (0, X.jsx)(_s, { bytes: t.installSize })],
       }),
     ],
   });
 }
-function bs(e) {
+function xs(e) {
   let { comp: t, title: n, description: r, requiresLabel: i, removing: a = !1 } = e,
     o = t.uniqueId;
   return (0, X.jsxs)(`section`, {
@@ -3984,11 +4005,11 @@ function bs(e) {
           (0, X.jsxs)(`div`, {
             className: Z.rowHead,
             children: [
-              (0, X.jsx)(ms, { title: n }),
-              a && (0, X.jsx)(hs, { uniqueId: o, removing: !0 }),
+              (0, X.jsx)(hs, { title: n }),
+              a && (0, X.jsx)(gs, { uniqueId: o, removing: !0 }),
             ],
           }),
-          (0, X.jsx)(ps, { uniqueId: o, description: r, className: Z.rowDescription }),
+          (0, X.jsx)(ms, { uniqueId: o, description: r, className: Z.rowDescription }),
         ],
       }),
       (0, X.jsxs)(`div`, {
@@ -3996,16 +4017,16 @@ function bs(e) {
         children: [
           (0, X.jsxs)(`div`, {
             className: Z.rowMeta,
-            children: [(0, X.jsx)(fs, { uniqueId: o }), (0, X.jsx)(gs, { bytes: t.installSize })],
+            children: [(0, X.jsx)(ps, { uniqueId: o }), (0, X.jsx)(_s, { bytes: t.installSize })],
           }),
-          (0, X.jsx)(_s, { ...e }),
-          (0, X.jsx)(vs, { uniqueId: o, label: i, className: Z.rowRequires }),
+          (0, X.jsx)(vs, { ...e }),
+          (0, X.jsx)(ys, { uniqueId: o, label: i, className: Z.rowRequires }),
         ],
       }),
     ],
   });
 }
-function xs({ value: e, onChange: t, disabled: n = !1 }) {
+function Ss({ value: e, onChange: t, disabled: n = !1 }) {
   let { t: r } = T([`unrealEngine`]);
   return (0, X.jsx)(ee, {
     variant: `outline`,
@@ -4020,24 +4041,24 @@ function xs({ value: e, onChange: t, disabled: n = !1 }) {
     testIdPrefix: s.moduleCard.filterPrefix,
   });
 }
-function Ss(e, t) {
-  let n = e.filter((e) => ds(e, t)).length;
+function Cs(e, t) {
+  let n = e.filter((e) => fs(e, t)).length;
   return n > 0 && n < e.length;
 }
-function Cs({ components: e, installedTags: t, query: n, installFilter: r, resolveTitle: i }) {
-  let a = r !== void 0 && Ss(e, t),
+function ws({ components: e, installedTags: t, query: n, installFilter: r, resolveTitle: i }) {
+  let a = r !== void 0 && Cs(e, t),
     o = n.trim().toLowerCase();
   return {
     visible: e.filter((e) => {
       if (o && !i(e).toLowerCase().includes(o)) return !1;
       if (!a || r === `all`) return !0;
-      let n = ds(e, t);
+      let n = fs(e, t);
       return r === `installed` ? n : !n;
     }),
     canPartition: a,
   };
 }
-function ws({
+function Ts({
   components: e,
   installedTags: t = [],
   selectedIds: n,
@@ -4050,8 +4071,8 @@ function ws({
   viewMode: u = `grid`,
 }) {
   let { t: d } = T([`unrealEngine`]),
-    f = ts(),
-    p = $o(),
+    f = ns(),
+    p = es(),
     m = (t) => {
       let n = Ei(t)
         .map((t) => e.find((e) => e.uniqueId === t))
@@ -4062,17 +4083,17 @@ function ws({
     h = l !== void 0,
     g = (0, K.useMemo)(
       () =>
-        h ? new Set(e.filter((e) => !e.isRequired && ds(e, t)).map((e) => e.uniqueId)) : new Set(),
+        h ? new Set(e.filter((e) => !e.isRequired && fs(e, t)).map((e) => e.uniqueId)) : new Set(),
       [e, t, h],
     ),
-    { visible: _ } = Cs({
+    { visible: _ } = ws({
       components: e,
       installedTags: t,
       query: a,
       installFilter: o,
       resolveTitle: f,
     }),
-    v = u === `list` ? bs : ys;
+    v = u === `list` ? xs : bs;
   return (0, X.jsx)(X.Fragment, {
     children:
       _.length === 0
@@ -4102,11 +4123,11 @@ function ws({
           }),
   });
 }
-function Ts(e) {
+function Es(e) {
   return A(e) && e.code === `DOWNLOAD_NOT_PERMITTED`;
 }
-function Es(e, { platformIsFinal: t }) {
-  return Ts(e)
+function Ds(e, { platformIsFinal: t }) {
+  return Es(e)
     ? `refused`
     : A(e)
       ? e.code === `ARTIFACT_NOT_RELEASED`
@@ -4132,15 +4153,15 @@ var Q = {
     searchBar: `_4MuuvV-x`,
     searchField: `L2npJNm-`,
   },
-  Ds = {
+  Os = {
     c5c30696e4e0482f9c0a170873975230: `fab`,
     "1ce536b653df463bb2492f529d832b71": `quixelBridge`,
   };
-function Os() {
+function ks() {
   let { t: e } = T([`unrealEngine`]);
   return (0, K.useCallback)(
     (t) => {
-      switch (Ds[t]) {
+      switch (Os[t]) {
         case `fab`:
           return e(`unrealEngine:plugin.descriptionFab`);
         case `quixelBridge`:
@@ -4152,7 +4173,7 @@ function Os() {
     [e],
   );
 }
-function ks(e, t, n, r) {
+function As(e, t, n, r) {
   return t !== `manage` || !n
     ? null
     : e(
@@ -4167,13 +4188,13 @@ function ks(e, t, n, r) {
                 : `unrealEngine:plugin.stateInstalled`,
       );
 }
-function As({ item: e, busy: t, onToggle: n, onRemove: r, onUpdate: i, layout: a }) {
+function js({ item: e, busy: t, onToggle: n, onRemove: r, onUpdate: i, layout: a }) {
   let { t: o } = T([`unrealEngine`]);
   return (0, X.jsxs)(`div`, {
     className: Q.controls,
     "data-layout": a,
     children: [
-      (0, X.jsx)(js, { item: e, busy: t, onToggle: n, onRemove: r }),
+      (0, X.jsx)(Ms, { item: e, busy: t, onToggle: n, onRemove: r }),
       e.update === `available` &&
         (0, X.jsx)(v, {
           content: o(`unrealEngine:plugin.updateTooltip`),
@@ -4189,7 +4210,7 @@ function As({ item: e, busy: t, onToggle: n, onRemove: r, onUpdate: i, layout: a
     ],
   });
 }
-function js({ item: e, busy: t, onToggle: n, onRemove: r }) {
+function Ms({ item: e, busy: t, onToggle: n, onRemove: r }) {
   let { t: i } = T([`unrealEngine`]);
   return e.kind === `marketplace`
     ? (0, X.jsx)(p, {
@@ -4209,7 +4230,7 @@ function js({ item: e, busy: t, onToggle: n, onRemove: r }) {
         "data-testid": s.pluginCard.switch(e.appName),
       });
 }
-function Ms({ item: e }) {
+function Ns({ item: e }) {
   return e.update === `available`
     ? (0, X.jsx)(`span`, {
         className: Q.updateDot,
@@ -4218,7 +4239,7 @@ function Ms({ item: e }) {
       })
     : null;
 }
-function Ns({ item: e }) {
+function Ps({ item: e }) {
   let { t } = T([`unrealEngine`]);
   return (0, X.jsx)(`span`, {
     className: Z.eyebrow,
@@ -4228,9 +4249,9 @@ function Ns({ item: e }) {
         : t(`unrealEngine:plugin.categoryIncluded`),
   });
 }
-function Ps({ item: e, mode: t, className: n }) {
+function Fs({ item: e, mode: t, className: n }) {
   let { t: r } = T([`unrealEngine`]),
-    i = ks(r, t, e.status, e.update);
+    i = As(r, t, e.status, e.update);
   return i
     ? (0, X.jsx)(d, {
         variant: `paragraph-sm`,
@@ -4243,7 +4264,7 @@ function Ps({ item: e, mode: t, className: n }) {
       })
     : null;
 }
-function Fs({ item: e }) {
+function Is({ item: e }) {
   let t = vt();
   return e.installSize == null || e.installSize <= 0
     ? null
@@ -4255,8 +4276,8 @@ function Fs({ item: e }) {
         children: t(e.installSize),
       });
 }
-function Is({ item: e, className: t }) {
-  let [n, r] = us();
+function Ls({ item: e, className: t }) {
+  let [n, r] = ds();
   return e.description
     ? (0, X.jsx)(v, {
         content: e.description,
@@ -4267,7 +4288,7 @@ function Is({ item: e, className: t }) {
       })
     : null;
 }
-function Ls({ item: e, mode: t, busy: n = !1, onToggle: r, onRemove: i, onUpdate: a }) {
+function Rs({ item: e, mode: t, busy: n = !1, onToggle: r, onRemove: i, onUpdate: a }) {
   return (0, X.jsxs)(`section`, {
     className: `${Z.card} ${Q.card}`,
     "data-kind": e.kind,
@@ -4277,7 +4298,7 @@ function Ls({ item: e, mode: t, busy: n = !1, onToggle: r, onRemove: i, onUpdate
       (0, X.jsxs)(`div`, {
         className: Z.cardBody,
         children: [
-          (0, X.jsx)(Ns, { item: e }),
+          (0, X.jsx)(Ps, { item: e }),
           (0, X.jsxs)(`div`, {
             className: Q.titleGroup,
             children: [
@@ -4290,19 +4311,19 @@ function Ls({ item: e, mode: t, busy: n = !1, onToggle: r, onRemove: i, onUpdate
                     color: `primary`,
                     children: e.title,
                   }),
-                  (0, X.jsx)(Ms, { item: e }),
+                  (0, X.jsx)(Ns, { item: e }),
                 ],
               }),
-              (0, X.jsx)(Ps, { item: e, mode: t }),
+              (0, X.jsx)(Fs, { item: e, mode: t }),
             ],
           }),
-          (0, X.jsx)(Is, { item: e, className: `${Z.description} ${Q.description}` }),
+          (0, X.jsx)(Ls, { item: e, className: `${Z.description} ${Q.description}` }),
         ],
       }),
       (0, X.jsxs)(`div`, {
         className: Z.cardFooter,
         children: [
-          (0, X.jsx)(As, {
+          (0, X.jsx)(js, {
             item: e,
             busy: n,
             onToggle: r,
@@ -4310,13 +4331,13 @@ function Ls({ item: e, mode: t, busy: n = !1, onToggle: r, onRemove: i, onUpdate
             onUpdate: a,
             layout: `card`,
           }),
-          (0, X.jsx)(Fs, { item: e }),
+          (0, X.jsx)(Is, { item: e }),
         ],
       }),
     ],
   });
 }
-function Rs({ item: e, mode: t, busy: n = !1, onToggle: r, onRemove: i, onUpdate: a }) {
+function zs({ item: e, mode: t, busy: n = !1, onToggle: r, onRemove: i, onUpdate: a }) {
   return (0, X.jsxs)(`section`, {
     className: Z.row,
     "data-kind": e.kind,
@@ -4336,11 +4357,11 @@ function Rs({ item: e, mode: t, busy: n = !1, onToggle: r, onRemove: i, onUpdate
                 className: Z.rowTitle,
                 children: e.title,
               }),
-              (0, X.jsx)(Ms, { item: e }),
-              (0, X.jsx)(Ps, { item: e, mode: t, className: Q.rowStatus }),
+              (0, X.jsx)(Ns, { item: e }),
+              (0, X.jsx)(Fs, { item: e, mode: t, className: Q.rowStatus }),
             ],
           }),
-          (0, X.jsx)(Is, { item: e, className: Z.rowDescription }),
+          (0, X.jsx)(Ls, { item: e, className: Z.rowDescription }),
         ],
       }),
       (0, X.jsxs)(`div`, {
@@ -4348,9 +4369,9 @@ function Rs({ item: e, mode: t, busy: n = !1, onToggle: r, onRemove: i, onUpdate
         children: [
           (0, X.jsxs)(`div`, {
             className: Z.rowMeta,
-            children: [(0, X.jsx)(Ns, { item: e }), (0, X.jsx)(Fs, { item: e })],
+            children: [(0, X.jsx)(Ps, { item: e }), (0, X.jsx)(Is, { item: e })],
           }),
-          (0, X.jsx)(As, {
+          (0, X.jsx)(js, {
             item: e,
             busy: n,
             onToggle: r,
@@ -4363,7 +4384,7 @@ function Rs({ item: e, mode: t, busy: n = !1, onToggle: r, onRemove: i, onUpdate
     ],
   });
 }
-function zs({
+function Bs({
   mode: e,
   plugins: t,
   query: n = ``,
@@ -4379,8 +4400,8 @@ function zs({
     className: [Q.panel, u].filter(Boolean).join(` `),
     "data-testid": s.pluginsPanel.root,
     children: [
-      (0, X.jsx)(Bs, { mode: e, plugins: t, onGetMore: c }),
-      (0, X.jsx)(Vs, {
+      (0, X.jsx)(Vs, { mode: e, plugins: t, onGetMore: c }),
+      (0, X.jsx)(Hs, {
         mode: e,
         plugins: t,
         query: n,
@@ -4393,7 +4414,7 @@ function zs({
     ],
   });
 }
-function Bs({ mode: e, plugins: t, onGetMore: n }) {
+function Vs({ mode: e, plugins: t, onGetMore: n }) {
   let { t: r } = T([`unrealEngine`]),
     i = t.filter((t) => (e === `manage` && t.status ? t.status === `installed` : t.on)).length;
   return (0, X.jsxs)(`div`, {
@@ -4436,7 +4457,7 @@ function Bs({ mode: e, plugins: t, onGetMore: n }) {
     ],
   });
 }
-function Vs({
+function Hs({
   mode: e,
   plugins: t,
   query: n,
@@ -4467,7 +4488,7 @@ function Vs({
       "data-testid": s.pluginsPanel.noMatch,
       children: l(`unrealEngine:plugin.noMatch`, { query: n.trim() }),
     });
-  let p = c === `list` ? Rs : Ls;
+  let p = c === `list` ? zs : Rs;
   return (0, X.jsx)(`div`, {
     className: c === `list` ? Z.list : Z.grid,
     "data-view-mode": c,
@@ -4487,7 +4508,7 @@ function Vs({
     ),
   });
 }
-function Hs({ query: e, onQueryChange: t, viewMode: n, onViewModeChange: r, "data-testid": i }) {
+function Us({ query: e, onQueryChange: t, viewMode: n, onViewModeChange: r, "data-testid": i }) {
   let { t: a } = T([`unrealEngine`]);
   return (0, X.jsxs)(`div`, {
     className: Q.searchBar,
@@ -4502,11 +4523,11 @@ function Hs({ query: e, onQueryChange: t, viewMode: n, onViewModeChange: r, "dat
         "data-testid": i,
         className: Q.searchField,
       }),
-      (0, X.jsx)(ls, { value: n, onChange: r }),
+      (0, X.jsx)(us, { value: n, onChange: r }),
     ],
   });
 }
-var Us = {
+var Ws = {
   group: `hMXIenNW`,
   head: `_306IHWFi`,
   headContent: `IUDl4vDQ`,
@@ -4516,21 +4537,21 @@ var Us = {
   error: `NaLrnxdV`,
   children: `dB-hnXX-`,
 };
-function Ws({ comp: e, title: t, row: n, error: r, children: i }) {
+function Gs({ comp: e, title: t, row: n, error: r, children: i }) {
   let { t: a } = T([`games`]),
     [o, c] = (0, K.useState)(e.logic?.isDefaultExpanded ?? !1),
     l = (0, K.useId)();
   return (0, X.jsxs)(`div`, {
-    className: Us.group,
+    className: Ws.group,
     "data-testid": s.selectiveDownload.group(e.uniqueId),
     "data-expanded": o,
     children: [
       (0, X.jsxs)(`div`, {
-        className: Us.head,
+        className: Ws.head,
         children: [
           (0, X.jsx)(`button`, {
             type: `button`,
-            className: Us.expand,
+            className: Ws.expand,
             onClick: () => c((e) => !e),
             "aria-expanded": o,
             "aria-controls": l,
@@ -4539,11 +4560,11 @@ function Ws({ comp: e, title: t, row: n, error: r, children: i }) {
             children: (0, X.jsx)(re, {
               width: 16,
               height: 16,
-              className: `${Us.chevron} ${o ? Us.chevronOpen : ``}`,
+              className: `${Ws.chevron} ${o ? Ws.chevronOpen : ``}`,
             }),
           }),
           (0, X.jsx)(`div`, {
-            className: Us.headContent,
+            className: Ws.headContent,
             children: n ?? (0, X.jsx)(d, { variant: `body-md`, as: `span`, children: t }),
           }),
         ],
@@ -4553,15 +4574,15 @@ function Ws({ comp: e, title: t, row: n, error: r, children: i }) {
           variant: `body-sm`,
           color: `critical`,
           as: `p`,
-          className: Us.error,
+          className: Ws.error,
           "data-testid": s.selectiveDownload.groupError(e.uniqueId),
           children: r,
         }),
-      o && (0, X.jsx)(`div`, { id: l, className: Us.children, children: i }),
+      o && (0, X.jsx)(`div`, { id: l, className: Ws.children, children: i }),
     ],
   });
 }
-function Gs(e, t, n) {
+function Ks(e, t, n) {
   let { t: r } = T([`games`]),
     i = new Map();
   for (let a of t) {
@@ -4592,7 +4613,7 @@ var $ = {
   none: `_5k5d8SjE`,
   size: `urEmNwV3`,
 };
-function Ks({ title: e, row: t, countLine: n, linkLabel: r, testId: i, linkTestId: a }) {
+function qs({ title: e, row: t, countLine: n, linkLabel: r, testId: i, linkTestId: a }) {
   let { t: o } = T([`unrealEngine`, `games`]),
     [s, c] = (0, K.useState)(!1),
     l = (0, K.useId)();
@@ -4714,7 +4735,7 @@ function Ks({ title: e, row: t, countLine: n, linkLabel: r, testId: i, linkTestI
     ],
   });
 }
-function qs({ modules: e, plugins: t }) {
+function Js({ modules: e, plugins: t }) {
   let { t: n } = T([`unrealEngine`]),
     r = (e) =>
       e.total === 0
@@ -4737,7 +4758,7 @@ function qs({ modules: e, plugins: t }) {
         className: $.heading,
         children: n(`unrealEngine:install.summaryHeading`),
       }),
-      (0, X.jsx)(Ks, {
+      (0, X.jsx)(qs, {
         title: n(`unrealEngine:install.tabModules`),
         row: e,
         countLine: r(e),
@@ -4746,7 +4767,7 @@ function qs({ modules: e, plugins: t }) {
         linkTestId: s.installDialog.summaryModulesLink,
       }),
       t &&
-        (0, X.jsx)(Ks, {
+        (0, X.jsx)(qs, {
           title: n(`unrealEngine:install.tabPlugins`),
           row: t,
           countLine: r(t),
@@ -4760,15 +4781,15 @@ function qs({ modules: e, plugins: t }) {
     ],
   });
 }
-function Js(e, t, n) {
+function Ys(e, t, n) {
   let { plugins: r, isLoading: i } = St(e, t),
     a = (0, K.useMemo)(() => r.map((e) => e.appId), [r]),
     { sizes: o, isLoading: s } = G(e, a, t),
-    c = Os();
+    c = ks();
   return {
     plugins: r,
     isLoading: i,
-    items: (0, K.useMemo)(() => Ys(r, n, o, c), [r, n, o, c]),
+    items: (0, K.useMemo)(() => Xs(r, n, o, c), [r, n, o, c]),
     selectedSizes: (0, K.useMemo)(() => {
       let e = 0,
         t = 0;
@@ -4782,7 +4803,7 @@ function Js(e, t, n) {
     totalsPending: t && (i || s),
   };
 }
-function Ys(e, t, n, r) {
+function Xs(e, t, n, r) {
   return e.map((e) => {
     let i = N(e.appId);
     return {
@@ -4796,7 +4817,7 @@ function Ys(e, t, n, r) {
     };
   });
 }
-function Xs({
+function Zs({
   moduleCards: e,
   selectedIds: t,
   formatModuleTotal: n,
@@ -4804,13 +4825,13 @@ function Xs({
   plugins: i,
 }) {
   let a = vt(),
-    o = ts(),
-    s = $o(),
+    o = ns(),
+    s = es(),
     c = e.filter((e) => e.isRequired || t.has(e.uniqueId)),
     l = c.reduce((e, t) => e + (t.installSize ?? 0), 0),
     u = i?.items.filter((e) => e.on) ?? [],
     d = u.reduce((e, t) => e + (t.installSize ?? 0), 0);
-  return (0, X.jsx)(qs, {
+  return (0, X.jsx)(Js, {
     modules: {
       items: c.map((e) => ({
         key: e.uniqueId,
@@ -4836,7 +4857,7 @@ function Xs({
     },
   });
 }
-function Zs({
+function Qs({
   value: e,
   onChange: t,
   title: n,
@@ -4880,11 +4901,11 @@ function Zs({
                 "data-testid": `install-dialog-modules-search`,
                 className: Y.modulesSearch,
               }),
-              (0, X.jsx)(ls, { value: d, onChange: f }),
+              (0, X.jsx)(us, { value: d, onChange: f }),
             ],
           })
         : e === `plugins`
-          ? (0, X.jsx)(Hs, {
+          ? (0, X.jsx)(Us, {
               query: l,
               onQueryChange: u,
               viewMode: d,
@@ -4894,7 +4915,7 @@ function Zs({
           : void 0,
   });
 }
-function Qs(e, t, n) {
+function $s(e, t, n) {
   let r = new Set((t ?? []).map(N)),
     i = new Set();
   for (let t of e) {
@@ -4904,7 +4925,7 @@ function Qs(e, t, n) {
   }
   return i;
 }
-function $s(e, t, n, r) {
+function ec(e, t, n, r) {
   let i = N(t.appId),
     a = n.length > 0,
     {
@@ -4933,7 +4954,7 @@ function $s(e, t, n, r) {
     if (!a || s || d?.subject === i) return;
     let t = u.current,
       p = c >= t ? o : void 0;
-    (p === void 0 && l < t) || f({ subject: i, key: [...Qs(n, p, r)].sort().join(`,`) });
+    (p === void 0 && l < t) || f({ subject: i, key: [...$s(n, p, r)].sort().join(`,`) });
   }, [e, a, s, c, l, o, n, r, i, d]);
   let p = d?.subject === i ? d : null,
     m = p?.key ?? ``;
@@ -4942,7 +4963,7 @@ function $s(e, t, n, r) {
     latchId: p ? `${i}|${m}` : null,
   };
 }
-function ec(e, t) {
+function tc(e, t) {
   I(`prefetch_manifest`, { appId: e, hold: t }).catch((e) =>
     i(`warn`, `Install.ManifestHoldFailed`, `manifest hold failed`, {
       ...k(e),
@@ -4950,7 +4971,7 @@ function ec(e, t) {
     }),
   );
 }
-function tc(e, t) {
+function nc(e, t) {
   let n = N(e),
     r = (0, K.useRef)(e);
   (0, K.useLayoutEffect)(() => {
@@ -4961,22 +4982,22 @@ function tc(e, t) {
     if (t)
       return (
         (i.current = N(r.current)),
-        ec(r.current, `pin`),
+        tc(r.current, `pin`),
         () => {
-          (i.current = null), ec(r.current, `release`);
+          (i.current = null), tc(r.current, `release`);
         }
       );
   }, [t]),
     (0, K.useEffect)(() => {
       if (!t || i.current === n) return;
       let e = setTimeout(() => {
-        (i.current = n), ec(r.current, `select`);
+        (i.current = n), tc(r.current, `select`);
       }, 300);
       return () => clearTimeout(e);
     }, [t, n]);
 }
-var nc = `resolve_sd_selection failed`;
-function rc(e, t, n) {
+var rc = `resolve_sd_selection failed`;
+function ic(e, t, n) {
   let [r, a] = (0, K.useState)(() => new Set(n?.() ?? [])),
     [o, s] = (0, K.useState)(null),
     [c, l] = (0, K.useState)(!1),
@@ -5002,7 +5023,7 @@ function rc(e, t, n) {
             .then((a) => {
               if (n !== f.current) return;
               if (a.status === `error` || !Ri(a.data)) {
-                l(!1), s(null), la(nc, N(r), a.status === `error` ? a.error : ca);
+                l(!1), s(null), la(rc, N(r), a.status === `error` ? a.error : ca);
                 return;
               }
               let o = a.data,
@@ -5024,7 +5045,7 @@ function rc(e, t, n) {
                   }));
             })
             .catch((e) => {
-              n === f.current && (l(!1), s(null), la(nc, N(r), e));
+              n === f.current && (l(!1), s(null), la(rc, N(r), e));
             }))
         : l(!1);
     },
@@ -5056,7 +5077,7 @@ function rc(e, t, n) {
     toggle: v,
   };
 }
-function ic(e, t) {
+function ac(e, t) {
   if (e?.components && e.components.length > 0) {
     let t = Ti(e.components, Ai(e.components), e);
     if (t.installSize > 0) return t;
@@ -5065,20 +5086,20 @@ function ic(e, t) {
     ? { downloadSize: t.downloadSize, installSize: t.installSize }
     : { downloadSize: 0, installSize: 0 };
 }
-function ac(e, t) {
+function oc(e, t) {
   let n = Ai(e);
   if (t.length === 0) return n;
-  let r = oc(e, t);
+  let r = sc(e, t);
   return Array.from(ki(e, [...n, ...r]));
 }
-function oc(e, t) {
+function sc(e, t) {
   if (t.length === 0) return [];
   let n = new Set(t.map((e) => e.toLowerCase()));
   return e.filter((e) => e.tags.some((e) => n.has(e.toLowerCase()))).map((e) => e.uniqueId);
 }
-var sc = `install-dialog-addons-select-all-toggle`,
-  cc = (e) => `install-dialog-addon-toggle-${e}`;
-function lc(e, t, n, r = new Set()) {
+var cc = `install-dialog-addons-select-all-toggle`,
+  lc = (e) => `install-dialog-addon-toggle-${e}`;
+function uc(e, t, n, r = new Set()) {
   let i = new Map((t ?? []).map((e) => [N(e.appId), e.shouldBeInstalled])),
     a = {};
   for (let t of e) {
@@ -5087,7 +5108,7 @@ function lc(e, t, n, r = new Set()) {
   }
   return a;
 }
-function uc(e) {
+function dc(e) {
   switch (e.kind) {
     case `selection`:
       return e.tags.length > 0
@@ -5099,7 +5120,7 @@ function uc(e) {
       return { selectedTags: null, estimate: !0 };
   }
 }
-function dc({
+function fc({
   game: e,
   isOpen: t,
   onClose: r,
@@ -5124,9 +5145,9 @@ function dc({
     se = E.getQueryData(Be.game(e.appId)),
     O = ze(e.appId.namespaceId),
     A = e.appId.namespaceId === `ue`,
-    le = ts(),
+    le = ns(),
     ue = (0, K.useCallback)((e) => (O ? le(e) : e.title), [O, le]),
-    de = ic(D, se),
+    de = ac(D, se),
     fe = de.installSize <= 0,
     pe = D?.components ?? [],
     [M, me] = (0, K.useState)(``),
@@ -5152,7 +5173,7 @@ function dc({
       groupErrors: Le,
       seed: z,
       toggle: B,
-    } = rc(e.appId, L, () => Ai(pe)),
+    } = ic(e.appId, L, () => Ai(pe)),
     [He, Ue] = (0, K.useState)(!1),
     [We, Ge] = (0, K.useState)(null),
     [Ke, qe] = (0, K.useState)(null),
@@ -5160,7 +5181,7 @@ function dc({
     [U, Ze] = (0, K.useState)(null),
     [Qe, $e] = (0, K.useState)(`settings`),
     [et, tt] = (0, K.useState)(``),
-    [nt, rt] = cs(),
+    [nt, rt] = ls(),
     [it, at] = (0, K.useState)(``),
     [ot, st] = (0, K.useState)(!1),
     [W, ct] = (0, K.useState)(!1),
@@ -5170,7 +5191,7 @@ function dc({
   (0, K.useEffect)(() => {
     pt.current = Ne;
   }, [Ne]);
-  let { startInstall: mt, getManifestInfo: ht } = ka(),
+  let { startInstall: mt, getManifestInfo: ht } = Aa(),
     gt = Ve(e.appId.itemId),
     St = h || Ce(e, gt),
     G = N(e.appId),
@@ -5179,11 +5200,11 @@ function dc({
   (0, K.useEffect)(() => {
     $e(`settings`), tt(``), at(``), st(!1), ct(!1), dt({}), ft.current.clear();
   }, [t, G]),
-    tc(e.appId, t);
+    nc(e.appId, t);
   let Tt = (0, K.useMemo)(() => Bi(L, Pe), [L, Pe]),
     Et = (0, K.useMemo)(() => Tt.filter((e) => !e.invisible), [Tt]),
     Dt = (0, K.useCallback)((e) => e.isRequired || Ie.has(e.uniqueId), [Ie]),
-    Ot = Gs(L, Le, ue),
+    Ot = Ks(L, Le, ue),
     kt = Ot.size > 0,
     At = Et.some((e) => !e.isRequired),
     jt = O,
@@ -5193,11 +5214,11 @@ function dc({
         ? Et
         : [
             {
-              title: Yo,
+              title: Xo,
               titleTranslate: !1,
               description: ``,
               isRequired: !0,
-              uniqueId: Yo,
+              uniqueId: Xo,
               isDefaultSelected: !0,
               tags: [],
               invisible: !1,
@@ -5233,7 +5254,7 @@ function dc({
       items: Kt,
       selectedSizes: qt,
       totalsPending: Jt,
-    } = Js(e.appId, t && A, ut),
+    } = Ys(e.appId, t && A, ut),
     Yt = Wt.length > 0,
     { data: Xt, isLoading: Zt } = oe({
       queryKey: [`dlc-config`, G],
@@ -5241,8 +5262,8 @@ function dc({
       enabled: t && (Rt || A),
       staleTime: 0,
     }),
-    Qt = Jo(Ht, Ut),
-    { defaultOnKeys: $t, latchId: en } = $s(t, e, q, It),
+    Qt = Yo(Ht, Ut),
+    { defaultOnKeys: $t, latchId: en } = ec(t, e, q, It),
     [tn, nn] = (0, K.useState)(null),
     rn = Rt && (en === null || tn !== en),
     an = (0, K.useMemo)(() => {
@@ -5263,7 +5284,7 @@ function dc({
     (0, K.useEffect)(() => {
       t
         ? (sn((e) => {
-            let t = lc(q, Xt, $t, Bt);
+            let t = uc(q, Xt, $t, Bt);
             for (let n of cn.current) n in t && n in e && (t[n] = e[n]);
             return t;
           }),
@@ -5331,7 +5352,7 @@ function dc({
   }, [Pe]);
   let vn = (0, K.useCallback)(
       (t, n, r) => {
-        let { selectedTags: a, estimate: o } = uc(r),
+        let { selectedTags: a, estimate: o } = dc(r),
           s = Be.game(e.appId, a),
           c = (e) => {
             Te(e.downloadSize),
@@ -5355,7 +5376,7 @@ function dc({
                   app_id: N(e.appId),
                   context: { error: r },
                 }),
-                  Ct.current === t && (Ze(Es(r, { platformIsFinal: O }) ?? `unresolved`), De(!1));
+                  Ct.current === t && (Ze(Ds(r, { platformIsFinal: O }) ?? `unresolved`), De(!1));
               }));
       },
       [G, ht, E, O],
@@ -5366,8 +5387,8 @@ function dc({
             if ((Ae(!0), n?.components && n.components.length > 0)) {
               Oe(n.components),
                 Me({ baseDownloadSize: n.baseDownloadSize, baseInstallSize: n.baseInstallSize });
-              let r = ac(n.components, ae.current);
-              z(r, null, oc(n.components, ae.current));
+              let r = oc(n.components, ae.current);
+              z(r, null, sc(n.components, ae.current));
               let a = Ti(n.components, r, n);
               a.installSize > 0
                 ? (Te(a.downloadSize), Ee(a.installSize), Ue(!1), De(!1))
@@ -5398,7 +5419,7 @@ function dc({
                   Ct.current !== t)
                 )
                   return;
-                let r = Es(n, { platformIsFinal: O });
+                let r = Ds(n, { platformIsFinal: O });
                 r === null ? (Ae(!0), Ze(`unresolved`), De(!1)) : (Ze(r), De(!1));
               }))
           : n(r);
@@ -5528,7 +5549,7 @@ function dc({
       staleTime: 1 / 0,
       retry: !1,
     }),
-    wn = os(M, Cn),
+    wn = ss(M, Cn),
     Tn = P + hn + qt.install,
     En = we + gn + qt.download,
     Dn = Ki(We, Tn) && !He,
@@ -5574,7 +5595,7 @@ function dc({
     Bn = (0, K.useCallback)(() => {
       zn(
         `cancelled`,
-        as({
+        os({
           isLoading: F || Nn,
           loadError: U,
           installBlocked: v,
@@ -5633,7 +5654,7 @@ function dc({
           );
         }
       if (s() || (oa(e) && (await sa(e.appId, { autoUpdate: W }, E)), s())) return;
-      ot && xo.arm(G);
+      ot && So.arm(G);
       let d = mt(e, M, L.length > 0 ? xn : void 0, {
         createShortcut: be,
         hasSelectiveDownload: L.length > 0,
@@ -5643,10 +5664,10 @@ function dc({
       });
       t?.release();
       let f = await d;
-      ot && !f && xo.clear(G), f || l?.(), f && be && (await xi(e.appId, St));
+      ot && !f && So.clear(G), f || l?.(), f && be && (await xi(e.appId, St));
     }, [e, M, be, St, xn, L, mt, r, c, l, Rt, q, J, Qt, Yt, Wt, ut, ot, W, O, G, Fn, zn, ee]),
     Hn = (0, K.useCallback)(async () => {
-      let e = Ea(G);
+      let e = Da(G);
       wt.current = e;
       try {
         await Vn();
@@ -5665,7 +5686,7 @@ function dc({
               ...ge(e.appId),
               operation_id: Fn(),
               result: `failed`,
-              reason: is(U),
+              reason: as(U),
               has_enough_space: null,
               required_bytes: null,
               free_bytes: null,
@@ -5691,7 +5712,7 @@ function dc({
     Kn = (e) => (Gn ? S(`games:installDialog.calculating`) : Wn(e)),
     qn =
       Rt &&
-      (0, X.jsxs)(rs, {
+      (0, X.jsxs)(is, {
         title: S(`games:installDialog.addonsTitle`),
         tabbed: jt,
         defaultOpen: Vt.length > 0,
@@ -5722,7 +5743,7 @@ function dc({
                   className: Y.rowText,
                   children: (0, X.jsx)(`label`, {
                     className: Y.rowLabel,
-                    htmlFor: sc,
+                    htmlFor: cc,
                     children: (0, X.jsx)(d, {
                       variant: `body-sm`,
                       as: `span`,
@@ -5736,7 +5757,7 @@ function dc({
                     checked: fn,
                     onChange: pn,
                     size: `sm`,
-                    id: sc,
+                    id: cc,
                     "aria-label": S(`games:installDialog.addonsSelectAll`),
                     "data-testid": s.installDialog.addonsSelectAll,
                   }),
@@ -5758,7 +5779,7 @@ function dc({
                     children: r.selectable
                       ? (0, X.jsx)(`label`, {
                           className: Y.rowLabel,
-                          htmlFor: cc(t),
+                          htmlFor: lc(t),
                           children: (0, X.jsx)(d, { variant: `body-sm`, as: `span`, children: n }),
                         })
                       : (0, X.jsx)(d, { variant: `body-sm`, as: `span`, children: n }),
@@ -5778,7 +5799,7 @@ function dc({
                           checked: J[t] ?? !1,
                           onChange: () => un(t),
                           size: `sm`,
-                          id: cc(t),
+                          id: lc(t),
                           "aria-label": S(`games:addons.toggle`, { title: n }),
                         }),
                     ],
@@ -5818,7 +5839,7 @@ function dc({
           }),
         ],
       }),
-    Xn = (0, X.jsx)(zs, {
+    Xn = (0, X.jsx)(Bs, {
       mode: `install`,
       plugins: Kt,
       query: it,
@@ -5829,7 +5850,7 @@ function dc({
     }),
     Zn =
       jt &&
-      (0, X.jsx)(Xs, {
+      (0, X.jsx)(Zs, {
         moduleCards: Mt,
         selectedIds: Ne,
         formatModuleTotal: Wn,
@@ -5960,7 +5981,7 @@ function dc({
     tr = (e) =>
       e.comp.logic?.isGroup
         ? (0, X.jsx)(
-            Ws,
+            Gs,
             {
               comp: e.comp,
               title: ue(e.comp),
@@ -5974,7 +5995,7 @@ function dc({
     nr = Hi(Et).map(tr),
     rr =
       At &&
-      (0, X.jsx)(rs, {
+      (0, X.jsx)(is, {
         title: S(`games:installDialog.optionsTitle`),
         defaultOpen: !1,
         summary: !F && U === null && P > 0 ? w(P) : void 0,
@@ -6005,7 +6026,7 @@ function dc({
             }),
           ],
         }),
-        (0, X.jsx)(ws, {
+        (0, X.jsx)(Ts, {
           components: Mt,
           selectedIds: Ne,
           lockedIds: Ie,
@@ -6188,14 +6209,14 @@ function dc({
         : S(`games:installDialog.title`, { title: St }),
     size: jt ? `xl` : void 0,
     variant: jt ? `spacious` : void 0,
-    height: jt ? ss : void 0,
+    height: jt ? cs : void 0,
     bodyScroll: !jt,
     footer: ar,
     "data-testid": `install-dialog`,
     children: (0, X.jsx)(`div`, {
       className: Y.body,
       children: jt
-        ? (0, X.jsx)(Zs, {
+        ? (0, X.jsx)(Qs, {
             value: Pt,
             onChange: $e,
             title: St,
@@ -6217,7 +6238,7 @@ function dc({
     }),
   });
 }
-var fc = {
+var pc = {
   fieldset: `rp9NukOT`,
   fieldsetCards: `hqbC3exi rp9NukOT`,
   componentList: `b7B7CmtT`,
@@ -6241,7 +6262,7 @@ var fc = {
   tabPanel: `OoxuXAeP`,
   pillsRow: `sAwJjSyW`,
 };
-function pc({
+function mc({
   appId: e,
   components: t,
   installedTags: n,
@@ -6267,7 +6288,7 @@ function pc({
       groupErrors: m,
       seed: h,
       toggle: g,
-    } = rc(e, t, () => l);
+    } = ic(e, t, () => l);
   (0, K.useEffect)(() => {
     let e = s ? Array.from(s) : i ? [] : null;
     h(l, e);
@@ -6279,7 +6300,7 @@ function pc({
       },
       [g],
     ),
-    y = Gs(t, m, (e) => e.title),
+    y = Ks(t, m, (e) => e.title),
     b = y.size > 0,
     x = (0, K.useCallback)(() => Gi(u, t, d, f), [u, t, d, f]),
     ee = (0, K.useMemo)(() => Bi(t, d), [t, d]),
@@ -6334,7 +6355,7 @@ function pc({
     removedIds: w,
   };
 }
-function mc({ selection: e, installed: t, removalWarning: n }) {
+function hc({ selection: e, installed: t, removalWarning: n }) {
   let { t: r } = T(`games`),
     i = vt(),
     {
@@ -6358,7 +6379,7 @@ function mc({ selection: e, installed: t, removalWarning: n }) {
           children: r(`selectiveInstall.baselineUnknown`),
         }),
       (0, X.jsx)(`div`, {
-        className: fc.footer,
+        className: pc.footer,
         children:
           t && !a
             ? (0, X.jsxs)(X.Fragment, {
@@ -6401,7 +6422,7 @@ function mc({ selection: e, installed: t, removalWarning: n }) {
                 ],
               }),
       }),
-      (0, X.jsx)(hc, { text: n, visible: f }),
+      (0, X.jsx)(gc, { text: n, visible: f }),
       m &&
         (0, X.jsx)(d, {
           variant: `body-sm`,
@@ -6413,7 +6434,7 @@ function mc({ selection: e, installed: t, removalWarning: n }) {
     ],
   });
 }
-function hc({ text: e, visible: t, className: n }) {
+function gc({ text: e, visible: t, className: n }) {
   return !e || !t
     ? null
     : (0, X.jsx)(d, {
@@ -6425,12 +6446,12 @@ function hc({ text: e, visible: t, className: n }) {
         children: e,
       });
 }
-var gc = new Set();
-function _c({
+var _c = new Set();
+function vc({
   components: e,
   selectedIds: t,
   onToggle: n,
-  forcedIds: r = gc,
+  forcedIds: r = _c,
   groupErrorMessages: i,
   flat: a = !1,
   locked: o = !1,
@@ -6443,14 +6464,14 @@ function _c({
       return (0, X.jsxs)(
         `div`,
         {
-          className: fc.componentRow,
+          className: pc.componentRow,
           "data-testid": s.selectiveDownload.component(e.uniqueId),
           children: [
             (0, X.jsxs)(`div`, {
-              className: fc.componentTitle,
+              className: pc.componentTitle,
               children: [
                 (0, X.jsxs)(`div`, {
-                  className: fc.componentTitleRow,
+                  className: pc.componentTitleRow,
                   children: [
                     (0, X.jsx)(d, { variant: `body-md`, as: `span`, children: e.title }),
                     i &&
@@ -6467,7 +6488,7 @@ function _c({
                     variant: `body-sm`,
                     color: `secondary`,
                     as: `p`,
-                    className: fc.componentDescription,
+                    className: pc.componentDescription,
                     children: e.description,
                   }),
               ],
@@ -6477,16 +6498,16 @@ function _c({
                 variant: `body-sm`,
                 color: `secondary`,
                 as: `span`,
-                className: fc.componentSize,
+                className: pc.componentSize,
                 children: u(e.installSize),
               }),
             (0, X.jsx)(`span`, {
-              className: fc.spinnerSlot,
+              className: pc.spinnerSlot,
               "aria-hidden": !c?.has(e.uniqueId),
               children:
                 c?.has(e.uniqueId) &&
                 (0, X.jsx)(ae, {
-                  className: fc.spinner,
+                  className: pc.spinner,
                   width: 14,
                   height: 14,
                   "data-testid": s.selectiveDownload.spinner(e.uniqueId),
@@ -6513,7 +6534,7 @@ function _c({
     p = (e) =>
       e.comp.logic?.isGroup
         ? (0, X.jsx)(
-            Ws,
+            Gs,
             {
               comp: e.comp,
               title: e.comp.title,
@@ -6524,12 +6545,12 @@ function _c({
             e.comp.uniqueId,
           )
         : f(e.comp);
-  return (0, X.jsx)(`div`, { className: fc.componentList, children: a ? e.map(f) : Hi(e).map(p) });
-}
-function vc(e) {
-  return e == null ? null : A(e) && e.code === `NOT_FOUND` ? `notFound` : `failed`;
+  return (0, X.jsx)(`div`, { className: pc.componentList, children: a ? e.map(f) : Hi(e).map(p) });
 }
 function yc(e) {
+  return e == null ? null : A(e) && e.code === `NOT_FOUND` ? `notFound` : `failed`;
+}
+function bc(e) {
   let t = de({
     mutationKey: [`manageDialog`, `openInstallLocation`],
     mutationFn: () => I(`open_install_location`, { appId: e }),
@@ -6541,54 +6562,54 @@ function yc(e) {
       });
     },
   });
-  return { open: () => t.mutate(), opening: t.isPending, result: vc(t.error), reset: t.reset };
+  return { open: () => t.mutate(), opening: t.isPending, result: yc(t.error), reset: t.reset };
 }
 export {
   Ni as $,
   zt as $t,
-  yo as A,
+  bo as A,
   tr as At,
-  Ra as B,
+  za as B,
   Hn as Bt,
-  No as C,
+  Po as C,
   wr as Ct,
-  Ao as D,
+  jo as D,
   pr as Dt,
-  Oo as E,
+  ko as E,
   gr as Et,
-  ro as F,
+  io as F,
   er as Ft,
   _a as G,
   In as Gt,
-  Aa as H,
+  ja as H,
   Rn as Ht,
-  oo as I,
+  so as I,
   Zn as It,
   ia as J,
   cn as Jt,
   ca as K,
   mn as Kt,
-  Na as L,
+  Pa as L,
   Bn as Lt,
-  qa as M,
+  Ja as M,
   rr as Mt,
-  Ka as N,
+  qa as N,
   Qn as Nt,
-  Lo as O,
+  Ro as O,
   lr as Ot,
-  uo as P,
+  fo as P,
   $n as Pt,
   Ai as Q,
   Vt as Qt,
-  Ba as R,
+  Va as R,
   Vn as Rt,
-  Vo as S,
+  Ho as S,
   _r as St,
-  Mo as T,
+  No as T,
   mr as Tt,
-  ka as U,
+  Aa as U,
   wn as Ut,
-  Ua as V,
+  Wa as V,
   Ln as Vt,
   ma as W,
   _n as Wt,
@@ -6598,71 +6619,71 @@ export {
   J as Yt,
   Ti as Z,
   Ht as Zt,
-  Ss as _,
+  Cs as _,
   Rr as _t,
-  hc as a,
+  gc as a,
   Gt as an,
   mi as at,
-  Ko as b,
+  qo as b,
   jr as bt,
-  dc as c,
+  fc as c,
   Qt as cn,
   yi as ct,
-  Os as d,
+  ks as d,
   Jt as dn,
   di as dt,
   tn as en,
   Ri as et,
-  Ts as f,
+  Es as f,
   Wt as fn,
   Gr as ft,
-  ls as g,
+  us as g,
   zr as gt,
-  xs as h,
+  Ss as h,
   Vr as ht,
-  mc as i,
+  hc as i,
   Yt as in,
   hi as it,
-  Ga as j,
+  Ka as j,
   nr as jt,
-  wo as k,
+  To as k,
   ar as kt,
-  Hs as l,
+  Us as l,
   Xt as ln,
   fi as lt,
-  ws as m,
+  Ts as m,
   Wr as mt,
-  yc as n,
+  bc as n,
   Zt as nn,
   Vi as nt,
-  pc as o,
+  mc as o,
   Bt as on,
   pi as ot,
-  ss as p,
+  cs as p,
   Jr as pt,
   la as q,
   dn as qt,
-  _c as r,
+  vc as r,
   qt as rn,
   bi as rt,
-  fc as s,
+  pc as s,
   en as sn,
   vi as st,
-  vc as t,
+  yc as t,
   $t as tn,
   Li as tt,
-  zs as u,
+  Bs as u,
   Kt as un,
   li as ut,
-  cs as v,
+  ls as v,
   Fr as vt,
-  ko as w,
+  Ao as w,
   Tr as wt,
-  Bo as x,
+  Vo as x,
   xr as xt,
-  Jo as y,
+  Yo as y,
   Lr as yt,
-  Wa as z,
+  Ga as z,
   zn as zt,
 };
 //# sourceMappingURL=useOpenInstallLocation.js.map

@@ -1,15 +1,18 @@
-import { Sn as e, Ut as t, _r as n, mn as r, vr as i } from "./main.js";
-function a(n, i) {
-  let a = null;
-  if (n.namespaceId === `ue`) {
-    let e = i?.find((e) => e.appId.appName === n.appName);
-    a = e ? t(e) : null;
-  } else a = e(n.namespaceId)?.slug ?? null;
-  return a && r(a) ? a : null;
+import { En as e, On as t, Ut as n, br as r, gn as i, yr as a } from "./main.js";
+function o(r, a) {
+  let o = null;
+  if (r.namespaceId === `ue`) {
+    let e = a?.find((e) => e.appId.appName === r.appName);
+    o = e ? n(e) : null;
+  } else {
+    let e = i(r.namespaceId)?.slug;
+    o = e ? t(e, r.appName) : null;
+  }
+  return o && e(o) ? o : null;
 }
-function o(e, t) {
-  let r = a(e, t);
-  return r ? n(i, r) : i;
+function s(e, t) {
+  let n = o(e, t);
+  return n ? a(r, n) : r;
 }
-export { a as developCardIdForAppId, o as developPathForAppId };
+export { o as developCardIdForAppId, s as developPathForAppId };
 //# sourceMappingURL=developPdpPath.js.map

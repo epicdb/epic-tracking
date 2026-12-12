@@ -3,7 +3,7 @@ const __vite__mapDeps = (
   m = __vite__mapDeps,
   d = m.f ||
     (m.f = [
-      "assets/dist-js-DPbj9lVv.js",
+      "assets/dist-js-TzyQPz2t.js",
       "assets/rolldown-runtime.js",
       "assets/global.js",
       "assets/global.css",
@@ -85,15 +85,15 @@ const __vite__mapDeps = (
 import { r as e } from "./rolldown-runtime.js";
 import {
   $ as t,
-  Dr as n,
-  Fr as r,
-  Mi as i,
-  Pi as a,
-  Sr as o,
-  ai as s,
-  di as c,
-  oi as l,
-  rr as u,
+  Ii as n,
+  Lr as r,
+  Pi as i,
+  ar as a,
+  ci as o,
+  kr as s,
+  pi as c,
+  si as l,
+  wr as u,
 } from "./main.js";
 import { A as d, L as f, _ as p, b as m, c as h, g, h as _ } from "./eds.js";
 import {
@@ -165,7 +165,7 @@ function me() {
           try {
             let { platform: n } = await w(
                 async () => {
-                  let { platform: e } = await import(`./dist-js-DPbj9lVv.js`).then((e) => e.t);
+                  let { platform: e } = await import(`./dist-js-TzyQPz2t.js`).then((e) => e.t);
                   return { platform: e };
                 },
                 __vite__mapDeps([0, 1, 2, 3]),
@@ -341,13 +341,13 @@ function _e() {
 }
 var ve = `default`,
   ye = [ve, `store`, `library`, `develop`, `fab`],
-  be = ye.filter((e) => e === "default" || o(e)),
+  be = ye.filter((e) => e === "default" || u(e)),
   xe = `store`;
 function Se(e) {
-  return e === "default" ? null : l(e);
+  return e === "default" ? null : o(e);
 }
 function Ce(e) {
-  return s(e) ?? `default`;
+  return l(e) ?? `default`;
 }
 function we() {
   let { t: e } = I([`settings`, `app`]);
@@ -376,21 +376,21 @@ function Te() {
     n = me(),
     r = we(),
     i = he(),
-    [a, o] = (0, B.useState)(() => L.find((e) => e === t.language) ?? `en`),
-    s = (0, B.useCallback)(
+    [o, s] = (0, B.useState)(() => L.find((e) => e === t.language) ?? `en`),
+    c = (0, B.useCallback)(
       (e) => {
         let t = i.find((t) => t === e);
-        t && (o(t), le(t));
+        t && (s(t), le(t));
       },
       [i],
     ),
-    c = V(`defaultMainTab`),
-    l = pe(),
-    d = l === `allowed` ? ye : be,
+    l = V(`defaultMainTab`),
+    u = pe(),
+    d = u === `allowed` ? ye : be,
     f = V(`startOnBoot`),
     p = V(`minimizeToTray`),
     m = _e(),
-    h = u(null),
+    h = a(null),
     g = V(`verboseLogs`),
     v = (0, B.useCallback)(
       async (e) => {
@@ -408,7 +408,7 @@ function Te() {
       },
       [p],
     ),
-    y = Ce(c.value),
+    y = Ce(l.value),
     b = d.includes(y) ? y : ve;
   return (0, U.jsxs)(ge, {
     heading: e(`nav.general`),
@@ -420,10 +420,10 @@ function Te() {
         "data-testid": E.settingsPage.languageDropdown,
         children: ({ labelId: e }) =>
           (0, U.jsx)(R, {
-            trigger: (0, U.jsx)(W, { label: ce[a] }),
+            trigger: (0, U.jsx)(W, { label: ce[o] }),
             matchTriggerWidth: !0,
             items: i.map((e) => ({ value: e, label: ce[e] })),
-            onSelect: s,
+            onSelect: c,
             "aria-labelledby": e,
           }),
       }),
@@ -433,7 +433,7 @@ function Te() {
         description: e(`general.startUpLocationDescription`),
         "data-testid": E.settingsPage.startUpLocationDropdown,
         children: ({ labelId: e, descriptionId: t }) =>
-          l === `unknown`
+          u === `unknown`
             ? null
             : (0, U.jsx)(R, {
                 trigger: (0, U.jsx)(W, { label: r(b) }),
@@ -441,7 +441,7 @@ function Te() {
                 items: d.map((e) => ({ value: e, label: r(e), dividerBefore: e === xe })),
                 onSelect: (e) => {
                   let t = d.find((t) => t === e);
-                  t && c.setValue(Se(t));
+                  t && l.setValue(Se(t));
                 },
                 "aria-labelledby": e,
                 "aria-describedby": t,
@@ -516,7 +516,7 @@ function Te() {
     ],
   });
 }
-var Ee = n(() =>
+var Ee = s(() =>
     w(
       () => import(`./settingsPaneNavigation.js`).then((e) => e.t),
       __vite__mapDeps([
@@ -526,13 +526,13 @@ var Ee = n(() =>
       ]),
     ),
   ),
-  De = n(() =>
+  De = s(() =>
     w(
       () => import(`./settingsPaneNotifications.js`),
       __vite__mapDeps([55, 1, 5, 2, 3, 6, 7, 8, 9, 10, 13, 14]),
     ),
   ),
-  J = n(() =>
+  J = s(() =>
     w(
       () => import(`./settingsPaneLibrary.js`),
       __vite__mapDeps([
@@ -542,7 +542,7 @@ var Ee = n(() =>
       ]),
     ),
   ),
-  Oe = n(() =>
+  Oe = s(() =>
     w(
       () => import(`./settingsPaneDownloads.js`),
       __vite__mapDeps([
@@ -552,7 +552,7 @@ var Ee = n(() =>
       ]),
     ),
   ),
-  ke = n(() =>
+  ke = s(() =>
     w(
       () => import(`./settingsPaneSystem.js`),
       __vite__mapDeps([
@@ -562,7 +562,7 @@ var Ee = n(() =>
       ]),
     ),
   ),
-  Ae = n(() =>
+  Ae = s(() =>
     w(
       () => import(`./settingsPaneAbout.js`),
       __vite__mapDeps([
@@ -572,7 +572,7 @@ var Ee = n(() =>
       ]),
     ),
   ),
-  je = n(() =>
+  je = s(() =>
     w(
       () => import(`./settingsPaneEgStaff.js`),
       __vite__mapDeps([
@@ -582,13 +582,13 @@ var Ee = n(() =>
       ]),
     ),
   ),
-  Me = n(() =>
+  Me = s(() =>
     w(
       () => import(`./settingsPaneLdFlags.js`),
       __vite__mapDeps([68, 1, 5, 2, 3, 6, 7, 8, 9, 10, 13, 14, 37, 20, 21, 69]),
     ),
   ),
-  Ne = n(() =>
+  Ne = s(() =>
     w(
       () => import(`./settingsPaneAdvancedPerformance.js`),
       __vite__mapDeps([
@@ -598,7 +598,7 @@ var Ee = n(() =>
       ]),
     ),
   ),
-  Pe = n(() =>
+  Pe = s(() =>
     w(
       () => import(`./settingsPaneV1Migration.js`),
       __vite__mapDeps([
@@ -608,7 +608,7 @@ var Ee = n(() =>
       ]),
     ),
   ),
-  Fe = n(() =>
+  Fe = s(() =>
     w(
       () => import(`./settingsPaneReleaseNotes.js`),
       __vite__mapDeps([
@@ -618,7 +618,7 @@ var Ee = n(() =>
       ]),
     ),
   ),
-  Ie = n(() =>
+  Ie = s(() =>
     w(
       () => import(`./settingsPaneFeedbackHistory.js`),
       __vite__mapDeps([
@@ -944,13 +944,13 @@ var Ke = 120,
   Je = `[data-slot="control"] button`;
 function Ye({
   isOpen: e,
-  onClose: n,
-  initialPane: r = `general`,
+  onClose: r,
+  initialPane: a = `general`,
   initialTarget: o = null,
   onPaneChange: s,
 }) {
   let { t: l } = I([`settings`, `whatsNew`, `feedback`]),
-    [u, d] = (0, B.useState)(r),
+    [u, d] = (0, B.useState)(a),
     f = (0, B.useCallback)(
       (e) => {
         d(e), s?.(e);
@@ -1063,7 +1063,7 @@ function Ye({
     ];
   return (0, U.jsx)(m, {
     isOpen: e,
-    onClose: n,
+    onClose: r,
     title: l(`settings:title`),
     size: `xl`,
     variant: `spacious`,
@@ -1095,7 +1095,7 @@ function Ye({
           id: `settings-panel-${N}`,
           "aria-labelledby": `settings-tab-${N}`,
           children: (0, U.jsx)(
-            a,
+            n,
             {
               children: (0, U.jsxs)(B.Suspense, {
                 fallback: null,

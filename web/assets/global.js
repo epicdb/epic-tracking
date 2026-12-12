@@ -3262,6 +3262,18 @@ var Mt = (e) => {
       remember: `launch-auth-unavailable-remember`,
     },
     cloudSavePullFailed: { remember: `cloud-save-pull-failed-remember` },
+    cloudSaveDownload: {
+      progress: `cloud-save-download-progress`,
+      timeLeft: `cloud-save-download-time-left`,
+      stillDownloading: `cloud-save-still-downloading`,
+      keepDownloading: `cloud-save-keep-downloading`,
+      playAnyway: `cloud-save-play-anyway`,
+      remember: `cloud-save-still-downloading-remember`,
+      noSavesWarning: `cloud-save-no-saves-warning`,
+      playedWhileDownloading: `cloud-save-played-while-downloading`,
+      detailLine: `library-detail-cloud-save-download`,
+      detailStop: `library-detail-cloud-save-stop-download`,
+    },
     contentArea: {
       panel: `content-panel`,
       loadSpinner: `content-load-spinner`,

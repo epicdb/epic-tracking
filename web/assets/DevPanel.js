@@ -8,13 +8,13 @@ const __vite__mapDeps = (
       "assets/global.js",
       "assets/global.css",
       "assets/image.js",
-      "assets/dist-js-DPbj9lVv.js",
+      "assets/dist-js-TzyQPz2t.js",
     ]),
 ) => i.map((i) => d[i]);
 import { r as e } from "./rolldown-runtime.js";
 import { t } from "./useEnginePlugins.js";
 import { dt as n, ht as r, w as i } from "./useLaunchArgsPreview.js";
-import { Kn as a, Ni as o, Nn as s, ur as c } from "./main.js";
+import { Fi as a, Fn as o, Jn as s, fr as c } from "./main.js";
 import { B as l, L as u, P as d, k as f } from "./EdsViewModeSelect.js";
 import { S as p, a as m, c as h, o as g, x as _ } from "./global.js";
 import { E as v, Ft as y, d as b, j as x } from "./notificationStore.js";
@@ -106,7 +106,7 @@ function I() {
             e(`${P} (${t + 1} of ${M})`, `info`, 0, {
               gameName: `${N} (${t + 1})`,
               titleLayout: `above`,
-              avatar: { layout: `single`, discs: [{ gradient: s[t % s.length] }] },
+              avatar: { layout: `single`, discs: [{ gradient: o[t % o.length] }] },
               actionLabel: g.t(`social:gameInvites.accept`),
               actionHandler: () => {},
               secondaryActionLabel: g.t(`social:gameInvites.decline`),
@@ -290,7 +290,7 @@ function U() {
       try {
         let { locale: e } = await m(
           async () => {
-            let { locale: e } = await import(`./dist-js-DPbj9lVv.js`).then((e) => e.t);
+            let { locale: e } = await import(`./dist-js-TzyQPz2t.js`).then((e) => e.t);
             return { locale: e };
           },
           __vite__mapDeps([5, 1, 2, 3]),
@@ -385,10 +385,10 @@ function K() {
   });
 }
 function q() {
-  let e = a((e) => e.placeholderContent),
-    t = a((e) => e.setPlaceholderContent),
-    n = a((e) => e.forceEula),
-    r = a((e) => e.setForceEula);
+  let e = s((e) => e.placeholderContent),
+    t = s((e) => e.setPlaceholderContent),
+    n = s((e) => e.forceEula),
+    r = s((e) => e.setForceEula);
   return (0, D.jsxs)(`div`, {
     className: E.section,
     children: [
@@ -465,8 +465,8 @@ function q() {
   });
 }
 function J() {
-  let e = o((e) => e.socialPanelOpen),
-    t = o((e) => e.toggleSocialPanel);
+  let e = a((e) => e.socialPanelOpen),
+    t = a((e) => e.toggleSocialPanel);
   return (0, D.jsxs)(`div`, {
     className: E.section,
     children: [

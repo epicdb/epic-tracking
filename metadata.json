@@ -1,18 +1,18 @@
 {
-  "version": "0.134.0+gbf12404",
-  "pub_date": "2026-12-11T16:28:08Z",
-  "notes": "EGL v0.134.0+gbf12404",
-  "buildinfo_url": "https://content-download-egs.distro.on.epicgames.com/Builds/EGLv2/0.134.0%2Bgbf12404/Windows/buildinfo.json",
-  "installer_url": "https://content-download-egs.distro.on.epicgames.com/Builds/EGLv2/0.134.0%2Bgbf12404/Windows/EpicGamesLauncherSetup.exe",
-  "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVRcjRZNEZhdnVid3dlcm5vU0EwSmR6ZEJnV25RaGhLdVZ0ckd0VW4wbmNLSmhUTlpRVXF6bjRLK2Vxa3lKSHVmKy93bGNTSnVuNkRxN1VWYnBMUExuZGRrM2NiR0swSWc4PQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk3MDA2NDg4CWZpbGU6RXBpY0dhbWVzTGF1bmNoZXJTZXR1cC0wLjEzNC4wK2diZjEyNDA0LXdpbmRvd3MteDg2XzY0LmV4ZQpQaklZRmJqcVY1RitDRjVzMFcrazNNK3Y5S01SZFhjbTl4U1NxOXVCZ1lqNzlyR3V6NHBXVzZaOStWbStsVXE2QzU5cmJNOVdiN1JmTHlyeGxvL05BQT09Cg==",
+  "version": "0.135.0+g3516e57",
+  "pub_date": "2026-12-12T19:08:18Z",
+  "notes": "EGL v0.135.0+g3516e57",
+  "buildinfo_url": "https://content-download-egs.distro.on.epicgames.com/Builds/EGLv2/0.135.0%2Bg3516e57/Windows/buildinfo.json",
+  "installer_url": "https://content-download-egs.distro.on.epicgames.com/Builds/EGLv2/0.135.0%2Bg3516e57/Windows/EpicGamesLauncherSetup.exe",
+  "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVRcjRZNEZhdnVidytic01QUTV1eEp3TUxESnZmNm5lMGtrOEEzUmE5eVVwZmRKaGpDeDMzUzYzREhab0VFR2ZkK3JoSHlDZU9pV2xIcHYxVC9IMEt4T0VuZmdwM1ZOVmcwPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk3MTAyNDk3CWZpbGU6RXBpY0dhbWVzTGF1bmNoZXJTZXR1cC0wLjEzNS4wK2czNTE2ZTU3LXdpbmRvd3MteDg2XzY0LmV4ZQpSL2dVVkRVdVU0b1lyNEVVVTBDNndSWjVTUDJiSVRsR05HcTZiVDFCWHd4TGpRd1lWNVhEUjNEUHN1L2RnSG1sajRvcFQwUC8zUFgzc2JFK0lidFFEZz09Cg==",
   "stable_target": {
-    "version": "0.134.0+gbf12404",
+    "version": "0.135.0+g3516e57",
     "mode": "encouraged",
     "emergencyOverride": false
   },
   "asset_count": 349,
-  "total_size": 15693778,
-  "total_compressed_size": 7963655,
+  "total_size": 15707497,
+  "total_compressed_size": 7966659,
   "extensions": {
     "css": 30,
     "html": 3,

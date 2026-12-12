@@ -1,5 +1,5 @@
 import { r as e } from "./rolldown-runtime.js";
-import { Gr as t, lr as n } from "./main.js";
+import { dr as t, qr as n } from "./main.js";
 import { L as r, N as i, P as a } from "./eds.js";
 import { n as o } from "./useInstallScanEntryPoint.js";
 import { Ft as s, I as c, Pt as l } from "./notificationStore.js";
@@ -175,14 +175,14 @@ function M() {
 function N() {
   let { t: e } = p([`settings`]),
     {
-      snapshot: n,
+      snapshot: t,
       hydrated: r,
       isRunning: a,
       isStarting: o,
       startScan: s,
       refusal: c,
       startError: l,
-    } = t(),
+    } = n(),
     u = a || o || !r,
     d = l ?? c;
   return (0, T.jsxs)(T.Fragment, {
@@ -206,7 +206,7 @@ function N() {
             }),
           }),
       }),
-      (0, T.jsx)(P, { snapshot: n, running: a, error: d }),
+      (0, T.jsx)(P, { snapshot: t, running: a, error: d }),
     ],
   });
 }
@@ -287,7 +287,7 @@ function F() {
   });
 }
 function I({ state: e }) {
-  let { t } = p([`settings`]);
+  let { t: n } = p([`settings`]);
   if (e.kind === `idle` || e.kind === `running`) return null;
   if (e.kind === `failed`)
     return (0, T.jsx)(r, {
@@ -295,7 +295,7 @@ function I({ state: e }) {
       variant: `ui-sm`,
       color: `critical`,
       role: `alert`,
-      children: t(`settings:developer.v1Migration.failed`, { error: e.error }),
+      children: n(`settings:developer.v1Migration.failed`, { error: e.error }),
     });
   let { report: i, previewed: a } = e;
   if (i.configPath === null)
@@ -304,7 +304,7 @@ function I({ state: e }) {
       variant: `ui-md`,
       color: `secondary`,
       role: `status`,
-      children: t(`settings:developer.v1Migration.noConfigFound`),
+      children: n(`settings:developer.v1Migration.noConfigFound`),
     });
   let o = i.entries.filter((e) => e.status === `carried`),
     s = i.entries.filter((e) => e.status === `unreadable` || e.status === `accountUnknown`),
@@ -318,8 +318,8 @@ function I({ state: e }) {
         variant: `ui-md`,
         color: c ? `critical` : void 0,
         children: c
-          ? t(`settings:developer.v1Migration.saveFailed`)
-          : t(
+          ? n(`settings:developer.v1Migration.saveFailed`)
+          : n(
               a
                 ? `settings:developer.v1Migration.previewSummary`
                 : `settings:developer.v1Migration.appliedSummary`,
@@ -331,21 +331,21 @@ function I({ state: e }) {
         variant: `ui-sm`,
         color: `secondary`,
         className: w.path,
-        children: (0, T.jsx)(n, { children: i.configPath }),
+        children: (0, T.jsx)(t, { children: i.configPath }),
       }),
       i.account.kind === `ambiguous` &&
         (0, T.jsx)(r, {
           as: `p`,
           variant: `ui-sm`,
           color: `warning`,
-          children: t(`settings:developer.v1Migration.severalAccounts`),
+          children: n(`settings:developer.v1Migration.severalAccounts`),
         }),
       o.length === 0 && s.length === 0
         ? (0, T.jsx)(r, {
             as: `p`,
             variant: `ui-sm`,
             color: `secondary`,
-            children: t(`settings:developer.v1Migration.nothingToCarry`),
+            children: n(`settings:developer.v1Migration.nothingToCarry`),
           })
         : (0, T.jsx)(`ul`, {
             className: w.entries,
