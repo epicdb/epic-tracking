@@ -903,9 +903,22 @@ function Me(e) {
   F(`nav:start:${e}`);
 }
 function Ne(e) {
-  F(`nav:end:${e}`), I(`nav:duration:${e}`, `nav:start:${e}`, `nav:end:${e}`);
+  let t = `nav:start:${e}`,
+    n = `nav:end:${e}`,
+    r = `nav:duration:${e}`;
+  F(n),
+    I(r, t, n),
+    Pe(() => {
+      performance.clearMarks(t), performance.clearMarks(n), performance.clearMeasures(r);
+    });
 }
 function Pe(e) {
+  if (typeof performance < `u` && typeof performance.clearMarks == `function`)
+    try {
+      e();
+    } catch {}
+}
+function Fe(e) {
   if (!L()) return () => {};
   let t = `ipc:${e}`,
     n = performance.now();
@@ -920,23 +933,23 @@ function Pe(e) {
     }
   };
 }
-function Fe(e) {
+function Ie(e) {
   F(`render:complete:${e}`);
 }
-function Ie(e) {
+function Le(e) {
   F(`error:${e}`);
 }
-var Q = e({ invoke: () => Re });
+var Q = e({ invoke: () => ze });
 function $() {
   if (!(`__TAURI_INTERNALS__` in window)) return !1;
   let e = window.__TAURI_INTERNALS__;
   return !(typeof e == `object` && e && e.__eglMockShim === !0);
 }
-function Le(e) {
+function Re(e) {
   return $() ? new i(e) : void 0;
 }
-async function Re(e, t) {
-  let n = Pe(e);
+async function ze(e, t) {
+  let n = Fe(e);
   try {
     if ($()) {
       let r = await c(e, t);
@@ -977,14 +990,14 @@ export {
   w as k,
   xe as l,
   De as m,
-  Re as n,
+  ze as n,
   Te as o,
-  Ie as p,
+  Le as p,
   Q as r,
   be as s,
-  Le as t,
+  Re as t,
   Ee as u,
-  Fe as v,
+  Ie as v,
   ue as w,
   he as x,
   Y as y,

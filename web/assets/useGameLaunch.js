@@ -1,18 +1,18 @@
 import { r as e } from "./rolldown-runtime.js";
 import {
-  E as t,
-  F as n,
-  Ft as r,
-  I as i,
-  R as a,
-  d as o,
-  j as s,
-  ut as c,
-  w as l,
+  D as t,
+  I as n,
+  It as r,
+  L as i,
+  M as a,
+  T as o,
+  d as s,
+  dt as c,
+  z as l,
 } from "./notificationStore.js";
 import { S as u, c as d, i as f, o as p } from "./global.js";
 import "./useBridge.js";
-import { I as ee, dt as m, rt as h, tt as g, w as _, y as v } from "./useLaunchArgsPreview.js";
+import { I as ee, ft as m, rt as h, tt as g, w as _, y as v } from "./useLaunchArgsPreview.js";
 import "./EdsViewModeSelect.js";
 import { n as y } from "./ipc.js";
 import { o as b } from "./productStateStore.js";
@@ -27,7 +27,7 @@ function E() {
   T.setState({ keys: new Set(w.keys()) });
 }
 function D(e) {
-  return s(e);
+  return a(e);
 }
 function O(e) {
   return `local-engine:${e}`;
@@ -248,50 +248,50 @@ function de(e, t) {
         : p.t(`games:toasts.launchCouldNotStart`, { title: t });
   }
 }
-function $(e, t, r, o, c) {
-  let l = Z(t);
+function $(e, t, r, o, s) {
+  let c = Z(t);
   if (
-    l === `CABINED_LAUNCH_BLOCKED` ||
-    l === `PROTON_RUNTIME_MISSING` ||
-    l === `FORTNITE_LINUX_UNAVAILABLE` ||
-    l === `LAUNCH_AUTH_UNAVAILABLE` ||
-    l === `CLOUD_SAVE_DECISION_REQUIRED` ||
+    c === `CABINED_LAUNCH_BLOCKED` ||
+    c === `PROTON_RUNTIME_MISSING` ||
+    c === `FORTNITE_LINUX_UNAVAILABLE` ||
+    c === `LAUNCH_AUTH_UNAVAILABLE` ||
+    c === `CLOUD_SAVE_DECISION_REQUIRED` ||
     I(t, {
       appId: r,
-      action: b.getState().states.get(s(r)) === `canResumeInstall` ? `resume` : `update`,
-      continue: c && (() => c()),
+      action: b.getState().states.get(a(r)) === `canResumeInstall` ? `resume` : `update`,
+      continue: s && (() => s()),
     })
   )
     return;
   let u = Q(r);
-  if (l === `LAUNCH_ELEVATION_DECLINED`) {
+  if (c === `LAUNCH_ELEVATION_DECLINED`) {
     e(p.t(`games:toasts.launchNeedsElevation`, { title: o }), `info`, 1e4, {
       gameName: o,
       imageUrl: u,
       quietTimeCategory: `FORCE_SEND`,
       userInitiated: !0,
-      ...(c ? { actionLabel: p.t(`common:actions.retry`), actionHandler: () => c() } : {}),
+      ...(s ? { actionLabel: p.t(`common:actions.retry`), actionHandler: () => s() } : {}),
     });
     return;
   }
-  if (l === `PREREQ_INSTALL_FAILED`) {
+  if (c === `PREREQ_INSTALL_FAILED`) {
     e(B(i(t) ? t : {}, o), `error`, 1e4, {
       gameName: o,
       imageUrl: u,
       quietTimeCategory: `FORCE_SEND`,
       userInitiated: !0,
-      ...(c
+      ...(s
         ? {
             actionLabel: p.t(`games:prereqFailure.tryAgain`),
-            actionHandler: () => c(`run`),
+            actionHandler: () => s(`run`),
             secondaryActionLabel: p.t(`games:prereqFailure.launchAnyway`),
-            secondaryActionHandler: () => c(`skip`),
+            secondaryActionHandler: () => s(`skip`),
           }
         : {}),
     });
     return;
   }
-  if (l === `LAUNCH_SPAWN_FAILED`) {
+  if (c === `LAUNCH_SPAWN_FAILED`) {
     e(de(t, o), `error`, 1e4, {
       gameName: o,
       imageUrl: u,
@@ -300,7 +300,7 @@ function $(e, t, r, o, c) {
     });
     return;
   }
-  if (l === `OWNERSHIP_TOKEN_UNWRITABLE`) {
+  if (c === `OWNERSHIP_TOKEN_UNWRITABLE`) {
     e(p.t(`games:toasts.launchOwnershipTokenUnwritable`, { title: o }), `error`, 1e4, {
       gameName: o,
       imageUrl: u,
@@ -309,7 +309,7 @@ function $(e, t, r, o, c) {
     });
     return;
   }
-  if (l === `UPDATE_REQUIRED`) {
+  if (c === `UPDATE_REQUIRED`) {
     e(p.t(`games:toasts.launchNeedsUpdate`, { title: o }), `info`, 8e3, {
       gameName: o,
       imageUrl: u,
@@ -317,7 +317,7 @@ function $(e, t, r, o, c) {
     });
     return;
   }
-  if (l === `INSTALL_FOLDER_REMOVED`) {
+  if (c === `INSTALL_FOLDER_REMOVED`) {
     e(p.t(`games:toasts.launchFolderRemoved`, { title: o }), `error`, 1e4, {
       gameName: o,
       imageUrl: u,
@@ -325,7 +325,7 @@ function $(e, t, r, o, c) {
     });
     return;
   }
-  if (l === `NOT_FOUND`) {
+  if (c === `NOT_FOUND`) {
     e(p.t(`games:toasts.launchCorrupted`, { title: o }), `error`, 1e4, {
       gameName: o,
       imageUrl: u,
@@ -333,8 +333,8 @@ function $(e, t, r, o, c) {
     });
     return;
   }
-  let d = a(t, p.getFixedT(null, `errors`));
-  if (l === `DOWNLOAD_ERROR`) {
+  let d = l(t, p.getFixedT(null, `errors`));
+  if (c === `DOWNLOAD_ERROR`) {
     let r = i(t) ? t.message : String(t);
     e(
       /install location is unavailable/i.test(r)
@@ -353,7 +353,7 @@ function $(e, t, r, o, c) {
     });
 }
 function fe() {
-  let e = o((e) => e.addToast);
+  let e = s((e) => e.addToast);
   (0, x.useEffect)(() => {
     let t = !1,
       n = null;
@@ -366,22 +366,22 @@ function fe() {
                 appId: r,
                 code: i,
                 message: a,
-                spawnCause: o,
-                osErrorCode: s,
-                prereqName: c,
+                spawnCause: s,
+                osErrorCode: c,
+                prereqName: l,
                 prereqExitCode: u,
                 prereqDeclined: d,
               } = n.payload,
               f = m.getState().catalog[r.itemId],
-              p = f ? l({ appId: r }, f) : r.appName;
+              p = f ? o({ appId: r }, f) : r.appName;
             $(
               e,
               {
                 code: i,
                 message: a,
-                spawnCause: o ?? void 0,
-                osErrorCode: s,
-                prereqName: c ?? void 0,
+                spawnCause: s ?? void 0,
+                osErrorCode: c,
+                prereqName: l ?? void 0,
                 prereqExitCode: u,
                 prereqDeclined: d ?? void 0,
               },
@@ -440,11 +440,11 @@ function he(e) {
 }
 function ge(e = `library`, { unattended: t = !1 } = {}) {
   let n = c(),
-    r = o((e) => e.addToast),
+    r = s((e) => e.addToast),
     i = (0, x.useCallback)(
-      async (a, o, c, l) => {
-        let u = s(a),
-          f = D(a);
+      async (o, s, c, l) => {
+        let u = a(o),
+          f = D(o);
         if (ee(u))
           return (
             d(
@@ -459,18 +459,18 @@ function ge(e = `library`, { unattended: t = !1 } = {}) {
         J(), b.getState().setOptimistic(u, `running`);
         let p = `skipped`;
         try {
-          v(a, m.getState().catalog) && (p = await le(n, a)),
+          v(o, m.getState().catalog) && (p = await le(n, o)),
             !c && !l && z.getState().noteUiLaunch(u);
           let t = l?.uefnProjectPath
               ? y(`launch_uefn_project`, {
-                  appId: a,
+                  appId: o,
                   descriptorPath: l.uefnProjectPath,
                   source: e,
                   catalogRefresh: p,
                   prereqChoice: l.prereqChoice ?? null,
                 })
               : y(`launch_game`, {
-                  appId: a,
+                  appId: o,
                   extraLaunchOptionId: c ?? null,
                   source: e,
                   catalogRefresh: p,
@@ -479,15 +479,15 @@ function ge(e = `library`, { unattended: t = !1 } = {}) {
                 }),
             i = () => z.getState().clearUiLaunch(u);
           t.then(i, i), M(f, t), b.getState().holdOptimistic(u, t);
-          let s = me(u, t),
+          let a = me(u, t),
             d;
           try {
             d = await t;
           } finally {
-            s();
+            a();
           }
           return d && d !== `launched`
-            ? (N(f), b.getState().clearOptimistic(u), ue(r, d, a, o), !1)
+            ? (N(f), b.getState().clearOptimistic(u), ue(r, d, o, s), !1)
             : (document.hasFocus() && J(),
               n.invalidateQueries({ queryKey: h.recentlyPlayed }),
               n.invalidateQueries({ queryKey: g.all }),
@@ -504,7 +504,7 @@ function ge(e = `library`, { unattended: t = !1 } = {}) {
                   { app_id: u },
                 ),
                 !1)
-              : ($(r, e, a, o, (e) => void i(a, o, c, e ? { ...l, prereqChoice: e } : l)), !1)
+              : ($(r, e, o, s, (e) => void i(o, s, c, e ? { ...l, prereqChoice: e } : l)), !1)
           );
         }
       },

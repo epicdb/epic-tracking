@@ -726,9 +726,10 @@ function be(e, t, n, r) {
   }
 }
 function xe(e, t, n, r) {
+  if (e === `debug` && ce && !se) return;
   let { context: i, ...a } = r ?? {},
     o = he(i);
-  if ((e !== `debug` && be(e, t, n, o), e === `debug` && ce && !se)) return;
+  e !== `debug` && be(e, t, n, o);
   let s = e === `warn` || e === `error` || e === `fatal` ? ye() : null,
     c = null;
   try {
@@ -3173,9 +3174,6 @@ var Mt = (e) => {
       navMoreMenu: `sidebar-nav-more-menu`,
       navMoreItem: (e) => `sidebar-nav-more-item-${e}`,
       navMoreSeparator: `sidebar-nav-more-separator`,
-      quickLaunch: `sidebar-quick-launch`,
-      quickLaunchItem: `sidebar-quick-launch-item`,
-      quickLaunchSkeleton: `sidebar-quick-launch-skeleton`,
     },
     bottomBar: {
       root: `bottom-bar`,
@@ -3273,6 +3271,7 @@ var Mt = (e) => {
       playedWhileDownloading: `cloud-save-played-while-downloading`,
       detailLine: `library-detail-cloud-save-download`,
       detailStop: `library-detail-cloud-save-stop-download`,
+      detailFreeUpSpace: `library-detail-cloud-save-free-up-space`,
     },
     contentArea: {
       panel: `content-panel`,
@@ -3579,6 +3578,7 @@ var Mt = (e) => {
       launchOnStartupToggle: `settings-launch-on-startup-toggle`,
       startUpLocationDropdown: `settings-start-up-location-dropdown`,
       releaseChannelDropdown: `settings-release-channel-dropdown`,
+      clipsDebugOverride: `settings-clips-debug-override`,
       socialOverlayUrlField: `settings-social-overlay-url-field`,
       patchVersionField: `settings-patch-version-field`,
       patchButton: `settings-patch-button`,

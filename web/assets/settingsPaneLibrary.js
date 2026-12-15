@@ -2,26 +2,26 @@ import { r as e } from "./rolldown-runtime.js";
 import { F as t, L as n, N as r, h as i } from "./eds.js";
 import {
   $ as a,
-  Ft as o,
-  I as s,
-  P as c,
-  Pt as l,
-  Q as u,
-  U as d,
-  d as f,
-  j as p,
-  ut as m,
-  w as h,
+  F as o,
+  Ft as s,
+  It as c,
+  L as l,
+  M as u,
+  T as d,
+  W as f,
+  d as p,
+  dt as m,
+  et as h,
 } from "./notificationStore.js";
 import {
-  Et as g,
-  at as _,
-  dt as v,
-  gt as y,
-  st as b,
-  wt as x,
-  xt as S,
-  yt as C,
+  Dt as g,
+  St as _,
+  Tt as v,
+  _t as y,
+  at as b,
+  bt as x,
+  ft as S,
+  st as C,
 } from "./useLaunchArgsPreview.js";
 import { P as w, h as T, m as E } from "./main.js";
 import { n as D, r as O } from "./SettingsModal.js";
@@ -34,11 +34,11 @@ import { t as R } from "./nativeDialog.js";
 import { k as z } from "./ipc.js";
 import { n as B } from "./bindings.js";
 function V() {
-  return a({ queryKey: y.sourceStates, queryFn: S, staleTime: 1 / 0 });
+  return h({ queryKey: y.sourceStates, queryFn: _, staleTime: 1 / 0 });
 }
 function H() {
   let e = m();
-  return u({
+  return a({
     mutationFn: ({ source: e, enabled: t }) => g(e, t),
     onSuccess: () => {
       e.invalidateQueries({ queryKey: y.all });
@@ -131,11 +131,11 @@ function J({ catalogItem: e, className: t }) {
 var Y = { hiddenList: `rr0AviHp`, hiddenRow: `Uf-EnY0j`, hiddenTitle: `Vp6rY9fs` };
 function X({ items: e, onUnhide: t, focusAfterLast: n }) {
   let { t: i } = k(`games`),
-    a = v((e) => e.catalog),
+    a = S((e) => e.catalog),
     o = (0, K.useRef)(new Map()),
     s = (r) => {
       let i = e[r + 1] ?? e[r - 1],
-        a = i && o.current.get(p(i.appId));
+        a = i && o.current.get(u(i.appId));
       a ? a.focus() : n(), t(e[r]);
     },
     c = (e) => {
@@ -145,8 +145,8 @@ function X({ items: e, onUnhide: t, focusAfterLast: n }) {
     id: `library-hidden-items-list`,
     className: Y.hiddenList,
     children: e.map((e, t) => {
-      let n = p(e.appId),
-        l = h(e, a[e.appId.itemId]);
+      let n = u(e.appId),
+        l = d(e, a[e.appId.itemId]);
       return (0, W.jsxs)(
         `li`,
         {
@@ -194,7 +194,7 @@ function ie(e) {
   return e !== null && re.has(e);
 }
 function ae(e) {
-  let t = x(e);
+  let t = v(e);
   return ie(t) ? t : `failed`;
 }
 function oe(e, t) {
@@ -203,7 +203,7 @@ function oe(e, t) {
     : { multiple: !1, directory: !1 };
 }
 function $(e) {
-  let t = d(),
+  let t = f(),
     n = m(),
     [r, i] = (0, K.useState)({ state: `idle` });
   return {
@@ -215,19 +215,19 @@ function $(e) {
         r = typeof n == `string` ? n : null;
       } catch (e) {
         j(`debug`, `Library.ManualAppAddFailed`, `file dialog unavailable`, {
-          context: { error: l(e) },
+          context: { error: s(e) },
         });
         return;
       }
       if (r) {
         i({ state: `adding` });
         try {
-          let e = await C(r);
+          let e = await x(r);
           i({ state: `added`, title: e.title });
         } catch (e) {
           j(`warn`, `Library.ManualAppAddFailed`, `add_manual_application refused`, {
-            ...o(e),
-            context: { error: l(e) },
+            ...c(e),
+            context: { error: s(e) },
           }),
             i({ state: `rejected`, reason: ae(e) });
         } finally {
@@ -293,27 +293,27 @@ function le() {
   let { t: e } = k(`settings`),
     t = m(),
     [n, r] = (0, K.useState)(!1),
-    i = a({
-      queryKey: _,
+    i = h({
+      queryKey: b,
       queryFn: async () => {
         let e = await B.getLibrarySettings();
         if (e.status === `error`) throw e.error;
         return e.data;
       },
     }),
-    { data: c } = L(),
+    { data: o } = L(),
     d = z((e) => e.setShowHiddenItems),
-    h = b(),
-    g = f((e) => e.addToast),
-    v = i.data,
-    y = v?.showHiddenItems ?? !1,
-    x = (0, K.useMemo)(() => new Set(v?.hiddenItems ?? []), [v?.hiddenItems]),
-    S = (0, K.useMemo)(() => (c ?? []).filter((e) => x.has(p(e.appId))), [c, x]),
-    C = S.length;
+    f = C(),
+    g = p((e) => e.addToast),
+    _ = i.data,
+    v = _?.showHiddenItems ?? !1,
+    y = (0, K.useMemo)(() => new Set(_?.hiddenItems ?? []), [_?.hiddenItems]),
+    x = (0, K.useMemo)(() => (o ?? []).filter((e) => y.has(u(e.appId))), [o, y]),
+    S = x.length;
   (0, K.useEffect)(() => {
-    C === 0 && r(!1);
-  }, [C]);
-  let w = u({
+    S === 0 && r(!1);
+  }, [S]);
+  let w = a({
     meta: { errorReported: !0 },
     mutationFn: async (e) => {
       let t = await B.patchSettings({ showHiddenItems: e });
@@ -321,25 +321,25 @@ function le() {
     },
     onError: (t) => {
       j(
-        s(t) ? `warn` : `error`,
+        l(t) ? `warn` : `error`,
         `Settings.Library.HiddenItemsSaveFailed`,
         `failed to persist show-hidden-items`,
-        { ...o(t), context: { error: l(t) } },
+        { ...c(t), context: { error: s(t) } },
       ),
         g(e(`library.showHiddenItemsFailed`), `error`);
     },
     onSuccess: (e, n) => {
-      d(n), t.invalidateQueries({ queryKey: _ });
+      d(n), t.invalidateQueries({ queryKey: b });
     },
   });
   return {
-    showHiddenItems: y,
+    showHiddenItems: v,
     setShowHiddenItems: (e) => w.mutate(e),
-    hiddenOwnedItems: S,
-    hiddenCount: C,
-    listOpen: n && C > 0,
+    hiddenOwnedItems: x,
+    hiddenCount: S,
+    listOpen: n && S > 0,
     toggleList: () => r((e) => !e),
-    unhide: (e) => h(e, !1),
+    unhide: (e) => f(e, !1),
     busy: i.isPending || w.isPending,
   };
 }
@@ -347,11 +347,11 @@ function ue() {
   let { t: e } = k([`settings`, `importScan`]),
     { t: n, i18n: r } = k([`externalLibrary`]),
     a = le(),
-    o = N(),
-    { data: s } = V(),
-    l = c((e) => e.phase === `authenticated`),
+    s = N(),
+    { data: c } = V(),
+    l = o((e) => e.phase === `authenticated`),
     u = de(
-      (s ?? []).map((e) => w(e.source, n)),
+      (c ?? []).map((e) => w(e.source, n)),
       r.language,
     ),
     d = (0, K.useRef)(null);
@@ -401,9 +401,9 @@ function ue() {
               }),
           ],
         }),
-      o.offered && (0, W.jsx)(fe, {}),
+      s.offered && (0, W.jsx)(fe, {}),
       l && (0, W.jsx)(se, {}),
-      (s ?? []).map((e, r) =>
+      (c ?? []).map((e, r) =>
         (0, W.jsxs)(
           K.Fragment,
           {

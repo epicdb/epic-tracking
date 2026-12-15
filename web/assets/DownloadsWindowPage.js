@@ -3,7 +3,7 @@ const __vite__mapDeps = (
   m = __vite__mapDeps,
   d = m.f ||
     (m.f = [
-      "assets/dist-js-TzyQPz2t.js",
+      "assets/dist-js-CG_FzqL8.js",
       "assets/rolldown-runtime.js",
       "assets/global.js",
       "assets/global.css",
@@ -14,10 +14,10 @@ const __vite__mapDeps = (
     ]),
 ) => i.map((i) => d[i]);
 import { r as e } from "./rolldown-runtime.js";
-import { Dr as t, rr as n, zn as r } from "./main.js";
+import { Bn as t, Or as n, ir as r } from "./main.js";
 import { S as i, a, c as o, x as s } from "./global.js";
 import { n as c } from "./authApi.js";
-import { Ft as l, P as u, Pt as d } from "./notificationStore.js";
+import { F as l, Ft as u, It as d } from "./notificationStore.js";
 import { o as f } from "./useLibrary.js";
 import { Dt as p, Et as m, Xt as h, cn as g, en as _ } from "./useOpenInstallLocation.js";
 import { x as v } from "./downloadStore.js";
@@ -33,7 +33,7 @@ var C = e(i(), 1),
     windowSurface: `bPVDiRmB`,
   },
   T = s();
-function E({ onClose: e, children: n }) {
+function E({ onClose: e, children: t }) {
   let [r, i] = (0, C.useState)(!1);
   return (
     (0, C.useEffect)(() => {
@@ -41,7 +41,7 @@ function E({ onClose: e, children: n }) {
       return (
         a(
           () =>
-            import(`./dist-js-TzyQPz2t.js`)
+            import(`./dist-js-CG_FzqL8.js`)
               .then((e) => e.t)
               .then((t) => {
                 e || i(t.platform() === `windows`);
@@ -72,10 +72,10 @@ function E({ onClose: e, children: n }) {
             "data-tauri-drag-region": !0,
             children: [
               (0, T.jsx)(`div`, { className: w.spacer, "data-tauri-drag-region": !0 }),
-              (0, T.jsx)(t, { target: `current`, onClose: e }),
+              (0, T.jsx)(n, { target: `current`, onClose: e }),
             ],
           }),
-        (0, T.jsx)(`div`, { className: w.windowSurface, children: n }),
+        (0, T.jsx)(`div`, { className: w.windowSurface, children: t }),
       ],
     })
   );
@@ -89,7 +89,7 @@ function D() {
           e ||
             (t.authenticationStatus === `authenticated` &&
               t.accountId &&
-              u.getState().setAuthenticated(t.accountId, t.displayName));
+              l.getState().setAuthenticated(t.accountId, t.displayName));
         })
         .catch(() => {}),
       () => {
@@ -113,7 +113,7 @@ function D() {
               `warn`,
               `Download.RecentlyUpdatedSeedFailed`,
               `failed to seed recently updated downloads`,
-              { ...l(e), context: { error: d(e) } },
+              { ...d(e), context: { error: u(e) } },
             );
           }),
         () => {
@@ -123,11 +123,11 @@ function D() {
     }, []),
     p(),
     m(),
-    r(),
+    t(),
     f();
 }
 function O() {
-  y(), n(), D(), b();
+  y(), r(), D(), b();
   let { t: e } = x(`downloads`);
   return (
     (0, C.useEffect)(() => {

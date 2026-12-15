@@ -596,6 +596,11 @@ textarea,
     transition-duration: revert !important;
   }
 }
+html[data-window-hidden] *,
+html[data-window-hidden] :before,
+html[data-window-hidden] :after {
+  animation-play-state: paused !important;
+}
 .visually-hidden {
   clip: rect(0, 0, 0, 0);
   white-space: nowrap;

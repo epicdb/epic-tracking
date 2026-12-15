@@ -8,16 +8,16 @@ const __vite__mapDeps = (
       "assets/global.js",
       "assets/global.css",
       "assets/image.js",
-      "assets/dist-js-TzyQPz2t.js",
+      "assets/dist-js-CG_FzqL8.js",
     ]),
 ) => i.map((i) => d[i]);
 import { r as e } from "./rolldown-runtime.js";
 import { t } from "./useEnginePlugins.js";
-import { dt as n, ht as r, w as i } from "./useLaunchArgsPreview.js";
-import { Fi as a, Fn as o, Jn as s, fr as c } from "./main.js";
+import { ft as n, gt as r, w as i } from "./useLaunchArgsPreview.js";
+import { In as a, Li as o, Yn as s, pr as c } from "./main.js";
 import { B as l, L as u, P as d, k as f } from "./EdsViewModeSelect.js";
 import { S as p, a as m, c as h, o as g, x as _ } from "./global.js";
-import { E as v, Ft as y, d as b, j as x } from "./notificationStore.js";
+import { D as v, It as y, M as b, d as x } from "./notificationStore.js";
 import { o as S } from "./productStateStore.js";
 import { t as C } from "./useOverlayRegion.js";
 import { n as w } from "./bindings.js";
@@ -58,7 +58,7 @@ function F() {
   }
 }
 function I() {
-  let e = b.getState().addToast;
+  let e = x.getState().addToast;
   return {
     title: `In-app toasts`,
     actions: [
@@ -106,7 +106,7 @@ function I() {
             e(`${P} (${t + 1} of ${M})`, `info`, 0, {
               gameName: `${N} (${t + 1})`,
               titleLayout: `above`,
-              avatar: { layout: `single`, discs: [{ gradient: o[t % o.length] }] },
+              avatar: { layout: `single`, discs: [{ gradient: a[t % a.length] }] },
               actionLabel: g.t(`social:gameInvites.accept`),
               actionHandler: () => {},
               secondaryActionLabel: g.t(`social:gameInvites.decline`),
@@ -134,7 +134,7 @@ function I() {
   };
 }
 function L() {
-  let e = b.getState().addToast;
+  let e = x.getState().addToast;
   return {
     title: `Auth`,
     actions: [
@@ -156,7 +156,7 @@ function R() {
     .getQueriesData({ queryKey: t.all })
     .flatMap(([, e]) => (Array.isArray(e) ? e : []))
     .filter((e) => e.recordState === `installed`)
-    .map((e) => x(e.appId));
+    .map((e) => b(e.appId));
 }
 function z() {
   return [I(), L()];
@@ -234,7 +234,7 @@ function V() {
 function H() {
   let [e, t] = (0, T.useState)(!1),
     n = (0, T.useCallback)(async () => {
-      let e = b.getState().addToast;
+      let e = x.getState().addToast;
       t(!0);
       try {
         let t = await w.refreshCatalogFromServer();
@@ -285,12 +285,12 @@ function U() {
       [t],
     ),
     r = (0, T.useCallback)(async () => {
-      let e = b.getState().addToast,
+      let e = x.getState().addToast,
         n = null;
       try {
         let { locale: e } = await m(
           async () => {
-            let { locale: e } = await import(`./dist-js-TzyQPz2t.js`).then((e) => e.t);
+            let { locale: e } = await import(`./dist-js-CG_FzqL8.js`).then((e) => e.t);
             return { locale: e };
           },
           __vite__mapDeps([5, 1, 2, 3]),
@@ -349,7 +349,7 @@ function K() {
   let [e, t] = (0, T.useState)(G.size > 0),
     n = (0, T.useCallback)(async () => {
       let n = S.getState(),
-        r = b.getState().addToast;
+        r = x.getState().addToast;
       if (e) {
         let e = await w.getAllProductStates();
         if (e.status !== `ok`) {
@@ -465,8 +465,8 @@ function q() {
   });
 }
 function J() {
-  let e = a((e) => e.socialPanelOpen),
-    t = a((e) => e.toggleSocialPanel);
+  let e = o((e) => e.socialPanelOpen),
+    t = o((e) => e.toggleSocialPanel);
   return (0, D.jsxs)(`div`, {
     className: E.section,
     children: [

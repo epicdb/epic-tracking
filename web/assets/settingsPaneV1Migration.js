@@ -1,14 +1,14 @@
 import { r as e } from "./rolldown-runtime.js";
-import { dr as t, qr as n } from "./main.js";
+import { Jr as t, fr as n } from "./main.js";
 import { L as r, N as i, P as a } from "./eds.js";
 import { n as o } from "./useInstallScanEntryPoint.js";
-import { Ft as s, I as c, Pt as l } from "./notificationStore.js";
+import { Ft as s, It as c, L as l } from "./notificationStore.js";
 import { S as u, c as d, x as f } from "./global.js";
 import { B as p } from "./EdsViewModeSelect.js";
 import { n as m } from "./bindings.js";
 import { n as h } from "./unwrapResult.js";
 import { n as g, r as _ } from "./SettingsModal.js";
-import { Et as v, xt as y } from "./useLaunchArgsPreview.js";
+import { Dt as v, St as y } from "./useLaunchArgsPreview.js";
 import { n as b } from "./ipc.js";
 var x = e(u(), 1);
 function S() {
@@ -23,7 +23,7 @@ function S() {
           await b(`relaunch`);
       } catch (e) {
         d(`warn`, `Settings.Staff.FirstRunReplayFailed`, `Failed to replay first-run`, {
-          ...s(e),
+          ...c(e),
           context: { error: e },
         }),
           t(`error`);
@@ -82,12 +82,12 @@ function k() {
       n({ kind: `done`, report: await e(), previewed: t });
     } catch (e) {
       d(
-        c(e) ? `warn` : `error`,
+        l(e) ? `warn` : `error`,
         `Settings.Staff.MigrationFailed`,
         `previous-launcher migration failed`,
-        { ...s(e), context: { error: l(e) } },
+        { ...c(e), context: { error: s(e) } },
       ),
-        n({ kind: `failed`, error: l(e) });
+        n({ kind: `failed`, error: s(e) });
     }
   }
   return (0, T.jsxs)(T.Fragment, {
@@ -175,14 +175,14 @@ function M() {
 function N() {
   let { t: e } = p([`settings`]),
     {
-      snapshot: t,
+      snapshot: n,
       hydrated: r,
       isRunning: a,
       isStarting: o,
       startScan: s,
       refusal: c,
       startError: l,
-    } = n(),
+    } = t(),
     u = a || o || !r,
     d = l ?? c;
   return (0, T.jsxs)(T.Fragment, {
@@ -206,7 +206,7 @@ function N() {
             }),
           }),
       }),
-      (0, T.jsx)(P, { snapshot: t, running: a, error: d }),
+      (0, T.jsx)(P, { snapshot: n, running: a, error: d }),
     ],
   });
 }
@@ -287,7 +287,7 @@ function F() {
   });
 }
 function I({ state: e }) {
-  let { t: n } = p([`settings`]);
+  let { t } = p([`settings`]);
   if (e.kind === `idle` || e.kind === `running`) return null;
   if (e.kind === `failed`)
     return (0, T.jsx)(r, {
@@ -295,7 +295,7 @@ function I({ state: e }) {
       variant: `ui-sm`,
       color: `critical`,
       role: `alert`,
-      children: n(`settings:developer.v1Migration.failed`, { error: e.error }),
+      children: t(`settings:developer.v1Migration.failed`, { error: e.error }),
     });
   let { report: i, previewed: a } = e;
   if (i.configPath === null)
@@ -304,7 +304,7 @@ function I({ state: e }) {
       variant: `ui-md`,
       color: `secondary`,
       role: `status`,
-      children: n(`settings:developer.v1Migration.noConfigFound`),
+      children: t(`settings:developer.v1Migration.noConfigFound`),
     });
   let o = i.entries.filter((e) => e.status === `carried`),
     s = i.entries.filter((e) => e.status === `unreadable` || e.status === `accountUnknown`),
@@ -318,8 +318,8 @@ function I({ state: e }) {
         variant: `ui-md`,
         color: c ? `critical` : void 0,
         children: c
-          ? n(`settings:developer.v1Migration.saveFailed`)
-          : n(
+          ? t(`settings:developer.v1Migration.saveFailed`)
+          : t(
               a
                 ? `settings:developer.v1Migration.previewSummary`
                 : `settings:developer.v1Migration.appliedSummary`,
@@ -331,21 +331,21 @@ function I({ state: e }) {
         variant: `ui-sm`,
         color: `secondary`,
         className: w.path,
-        children: (0, T.jsx)(t, { children: i.configPath }),
+        children: (0, T.jsx)(n, { children: i.configPath }),
       }),
       i.account.kind === `ambiguous` &&
         (0, T.jsx)(r, {
           as: `p`,
           variant: `ui-sm`,
           color: `warning`,
-          children: n(`settings:developer.v1Migration.severalAccounts`),
+          children: t(`settings:developer.v1Migration.severalAccounts`),
         }),
       o.length === 0 && s.length === 0
         ? (0, T.jsx)(r, {
             as: `p`,
             variant: `ui-sm`,
             color: `secondary`,
-            children: n(`settings:developer.v1Migration.nothingToCarry`),
+            children: t(`settings:developer.v1Migration.nothingToCarry`),
           })
         : (0, T.jsx)(`ul`, {
             className: w.entries,

@@ -20,9 +20,9 @@ import {
   B as v,
   G as y,
   H as b,
-  In as x,
-  J as S,
-  K as C,
+  J as x,
+  K as S,
+  Ln as C,
   R as w,
   U as T,
   V as E,
@@ -478,7 +478,7 @@ function $({ toast: e, variant: t = `card` }) {
   let [n, r] = (0, j.useState)(!1),
     i = he(
       e,
-      e.avatar && e.socialSource === !0 && e.imageUrl ? x(e.avatar, e.imageUrl) : e.avatar,
+      e.avatar && e.socialSource === !0 && e.imageUrl ? C(e.avatar, e.imageUrl) : e.avatar,
       !!e.imageUrl && !n,
     );
   return i
@@ -815,7 +815,7 @@ function Te() {
     }, []),
     s = (0, j.useCallback)(
       (e, t) => {
-        S({ width: e, height: t }).then((e) => {
+        x({ width: e, height: t }).then((e) => {
           typeof e == `number` && o(e);
         });
       },
@@ -937,7 +937,7 @@ function Te() {
     onRemove: (e) => u(v, e),
     onDismissSummary: f,
     onAction: (e) => u(w, e),
-    onSecondaryAction: (e) => u(C, e),
+    onSecondaryAction: (e) => u(S, e),
     onToastClick: (e) => u(A, e.id),
     onHoverChange: d,
   });

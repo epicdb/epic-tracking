@@ -1,8 +1,8 @@
 import { r as e } from "./rolldown-runtime.js";
 import { L as t, N as n, b as r } from "./eds.js";
 import { S as i, c as a, n as o, x as s } from "./global.js";
-import { Ft as c, Pt as l } from "./notificationStore.js";
-import { Ln as u, Rn as d } from "./main.js";
+import { Ft as c, It as l } from "./notificationStore.js";
+import { Rn as u, zn as d } from "./main.js";
 import { n as f, r as p, t as m } from "./purify.es.js";
 import { B as h } from "./EdsViewModeSelect.js";
 import { n as g } from "./bindings.js";
@@ -48,8 +48,8 @@ function x() {
         g.openUrl(r).then((e) => {
           e.status === `error` &&
             a(`warn`, `Eula.LinkOpenFailed`, `Failed to open EULA link in browser`, {
-              ...c(e.error),
-              context: { url: r, error: l(e.error) },
+              ...l(e.error),
+              context: { url: r, error: c(e.error) },
             });
         });
       };
@@ -66,15 +66,15 @@ function x() {
           let t = e === `accept` ? await g.acceptEula(i.promptId) : await g.dismissEula(i.promptId);
           t.status === `error` &&
             a(`warn`, `Eula.DecisionFailed`, `Failed to ${e} EULA prompt`, {
-              ...c(t.error),
+              ...l(t.error),
               operation_kind: e,
-              context: { error: l(t.error) },
+              context: { error: c(t.error) },
             });
         } catch (t) {
           a(`error`, `Eula.DecisionFailed`, `Failed to ${e} EULA prompt`, {
-            ...c(t),
+            ...l(t),
             operation_kind: e,
-            context: { error: l(t) },
+            context: { error: c(t) },
           });
         } finally {
           S(i.promptId), (k.current = !1);

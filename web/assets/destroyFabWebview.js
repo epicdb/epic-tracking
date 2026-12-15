@@ -1,5 +1,5 @@
 import { c as e, i as t } from "./global.js";
-import { Ft as n } from "./notificationStore.js";
+import { It as n } from "./notificationStore.js";
 import { j as r, n as i } from "./ipc.js";
 var a = { revealedThisSession: !1, warmedThisSession: !1, paintedThisSession: !1 },
   o = t()(

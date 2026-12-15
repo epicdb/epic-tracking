@@ -1,76 +1,80 @@
 import { r as e } from "./rolldown-runtime.js";
 import { h as t } from "./eds.js";
-import { a as n, n as r, r as i } from "./SettingsModal.js";
-import { h as a } from "./notificationStore.js";
-import { S as o, n as s, x as c } from "./global.js";
-import { B as l } from "./EdsViewModeSelect.js";
-var u = e(o(), 1),
-  d = c();
-function f() {
-  let { t: e } = l([`settings`, `whatsNew`]),
-    o = n(`enableNotifications`),
-    c = n(`showWhatsNewOnStartup`),
-    f = n(`suppressNotificationsWhileGaming`),
-    p = (0, u.useCallback)(
+import { Z as n } from "./main.js";
+import { t as r } from "./useFeatureFlag.js";
+import { a as i, n as a, r as o } from "./SettingsModal.js";
+import { h as s } from "./notificationStore.js";
+import { S as c, n as l, x as u } from "./global.js";
+import { B as d } from "./EdsViewModeSelect.js";
+var f = e(c(), 1),
+  p = u();
+function m() {
+  let { t: e } = d([`settings`, `whatsNew`]),
+    c = i(`enableNotifications`),
+    u = i(`showWhatsNewOnStartup`),
+    m = r(n, !1),
+    h = i(`suppressNotificationsWhileGaming`),
+    g = (0, f.useCallback)(
       async (e) => {
-        let t = a.getState(),
+        let t = s.getState(),
           n = t.enabled;
-        t.setEnabled(e), (await o.setValue(e)) || t.setEnabled(n);
+        t.setEnabled(e), (await c.setValue(e)) || t.setEnabled(n);
       },
-      [o],
+      [c],
     ),
-    m = (0, u.useCallback)(
+    _ = (0, f.useCallback)(
       async (e) => {
-        let t = a.getState(),
+        let t = s.getState(),
           n = t.suppressWhileGaming;
-        t.setSuppressWhileGaming(e), (await f.setValue(e)) || t.setSuppressWhileGaming(n);
+        t.setSuppressWhileGaming(e), (await h.setValue(e)) || t.setSuppressWhileGaming(n);
       },
-      [f],
+      [h],
     );
-  return (0, d.jsxs)(r, {
+  return (0, p.jsxs)(a, {
     heading: e(`settings:nav.notifications`),
     children: [
-      (0, d.jsx)(i, {
+      (0, p.jsx)(o, {
         id: `show-notifications`,
         label: e(`settings:about.showNotifications`),
         children: ({ labelId: e }) =>
-          (0, d.jsx)(t, {
-            size: `lg`,
-            checked: o.value ?? !0,
-            onChange: (e) => void p(e),
-            disabled: o.isPending,
-            "data-testid": s.settingsPage.notificationsToggle,
-            "aria-labelledby": e,
-          }),
-      }),
-      (0, d.jsx)(i, {
-        id: `whats-new`,
-        label: e(`whatsNew:showOnStartup`),
-        children: ({ labelId: e }) =>
-          (0, d.jsx)(t, {
+          (0, p.jsx)(t, {
             size: `lg`,
             checked: c.value ?? !0,
-            onChange: (e) => void c.setValue(e),
+            onChange: (e) => void g(e),
             disabled: c.isPending,
-            "data-testid": s.settingsPage.whatsNewOnStartupToggle,
+            "data-testid": l.settingsPage.notificationsToggle,
             "aria-labelledby": e,
           }),
       }),
-      (0, d.jsx)(i, {
+      m &&
+        (0, p.jsx)(o, {
+          id: `whats-new`,
+          label: e(`whatsNew:showOnStartup`),
+          children: ({ labelId: e }) =>
+            (0, p.jsx)(t, {
+              size: `lg`,
+              checked: u.value ?? !0,
+              onChange: (e) => void u.setValue(e),
+              disabled: u.isPending,
+              "data-testid": l.settingsPage.whatsNewOnStartupToggle,
+              "aria-labelledby": e,
+            }),
+        }),
+      (0, p.jsx)(o, {
         id: `silence-while-gaming`,
         label: e(`settings:about.silenceWhileGaming`),
         children: ({ labelId: e }) =>
-          (0, d.jsx)(t, {
+          (0, p.jsx)(t, {
             size: `lg`,
-            checked: f.value ?? !0,
-            onChange: (e) => void m(e),
-            disabled: f.isPending,
-            "data-testid": s.settingsPage.silenceWhileGamingToggle,
+            checked: h.value ?? !0,
+            onChange: (e) => void _(e),
+            disabled: h.isPending,
+            "data-testid": l.settingsPage.silenceWhileGamingToggle,
             "aria-labelledby": e,
           }),
       }),
     ],
   });
 }
-export { f as default };
+export { m as default };
 //# sourceMappingURL=settingsPaneNotifications.js.map

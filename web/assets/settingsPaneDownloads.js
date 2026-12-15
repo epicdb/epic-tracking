@@ -2,29 +2,29 @@ import { r as e } from "./rolldown-runtime.js";
 import { L as t, N as n, b as r, d as i, h as a, j as o } from "./eds.js";
 import { c as s, d as ee, f as c, o as te, s as l, t as u } from "./useByteFormatters.js";
 import { o as ne } from "./useEngines.js";
-import { i as d, r as re } from "./engineInstallRoot.js";
-import { t as f } from "./useChangeInstallDir.js";
-import { Y as ie } from "./useLaunchArgsPreview.js";
-import { a as p, i as ae, n as oe, r as m } from "./SettingsModal.js";
-import { S as se, c as ce, i as h, n as g, o as _, x as le } from "./global.js";
+import { i as d, r as f } from "./engineInstallRoot.js";
+import { t as p } from "./useChangeInstallDir.js";
+import { Y as re } from "./useLaunchArgsPreview.js";
+import { a as m, i as ie, n as ae, r as h } from "./SettingsModal.js";
+import { S as oe, c as se, i as g, n as _, o as v, x as ce } from "./global.js";
 import {
-  $ as ue,
-  F as de,
-  Ft as v,
-  I as y,
-  Pt as b,
-  R as x,
-  U as fe,
-  W as pe,
-  X as me,
-  d as S,
-  ut as C,
+  Ft as le,
+  G as ue,
+  I as de,
+  It as y,
+  L as b,
+  W as fe,
+  Z as pe,
+  d as x,
+  dt as me,
+  et as S,
+  z as C,
 } from "./notificationStore.js";
 import { B as w, r as he } from "./EdsViewModeSelect.js";
-import { dr as T } from "./main.js";
+import { fr as T } from "./main.js";
 import { n as E } from "./bindings.js";
 import { r as D } from "./unwrapResult.js";
-var O = e(se(), 1),
+var O = e(oe(), 1),
   k = {
     pathRow: `TfeidgsW`,
     pathField: `nxFHV8Va`,
@@ -76,33 +76,33 @@ function M(e, t, n = c()) {
 function Se(e, t, n, r = c()) {
   if (e !== j(t, n, r)) return M(e, n, r);
 }
-var N = le(),
+var N = ce(),
   Ce = `schedule-time-error`,
   we = [`bits`, `bytes`];
 function P() {
   let { t: e, i18n: r } = w(`settings`),
-    { data: o } = ie(),
-    c = f(),
+    { data: o } = re(),
+    c = p(),
     l = d(o?.defaultInstallDir ?? ``),
     u = ne(),
-    se = pe(),
-    h = re({ defaultInstallDir: o?.defaultInstallDir ?? ``, toolsInstallDir: null }, u ?? [], se),
-    _ = f(`toolsInstallDir`, h),
-    le = d(o?.toolsInstallDir ?? ``),
-    ue = d(h),
-    de = p(`downloadSpeedUnit`),
-    v = p(`automaticDownloadsEnabled`),
-    y = p(`autoLaunchOnDownloadComplete`),
-    b = p(`downloadScheduleEnabled`),
-    x = p(`downloadScheduleStartMinute`),
-    S = p(`downloadScheduleEndMinute`),
-    C = p(`verifyFilesOnDrive`),
-    T = p(`verifyAllFilesOnUpdate`),
-    E = p(`updateGamesWhilePlaying`),
-    D = p(`inPlaceEngineUpdates`),
-    ye = p(`downloadMemoryLimitMb`),
-    be = p(`downloadSpeedLimit`),
-    xe = p(`downloadSpeedLimitGameplay`),
+    oe = ue(),
+    g = f({ defaultInstallDir: o?.defaultInstallDir ?? ``, toolsInstallDir: null }, u ?? [], oe),
+    v = p(`toolsInstallDir`, g),
+    ce = d(o?.toolsInstallDir ?? ``),
+    le = d(g),
+    de = m(`downloadSpeedUnit`),
+    y = m(`automaticDownloadsEnabled`),
+    b = m(`autoLaunchOnDownloadComplete`),
+    x = m(`downloadScheduleEnabled`),
+    me = m(`downloadScheduleStartMinute`),
+    S = m(`downloadScheduleEndMinute`),
+    C = m(`verifyFilesOnDrive`),
+    T = m(`verifyAllFilesOnUpdate`),
+    E = m(`updateGamesWhilePlaying`),
+    D = m(`inPlaceEngineUpdates`),
+    ye = m(`downloadMemoryLimitMb`),
+    be = m(`downloadSpeedLimit`),
+    xe = m(`downloadSpeedLimitGameplay`),
     M = o?.downloadSpeedUnit ?? `bits`,
     P = te(M),
     F = (t) => `${e(`downloads.speedUnit.${t}`)} (${ee(t, r.language)})`,
@@ -127,12 +127,12 @@ function P() {
       }
       let o = j(r, M, I);
       t !== o &&
-        (ce(`debug`, `Settings.Downloads.SpeedLimitRejected`, `speed limit entry is not a number`, {
+        (se(`debug`, `Settings.Downloads.SpeedLimitRejected`, `speed limit entry is not a number`, {
           context: { field: e, draft: t, kept: r },
         }),
         n(o));
     },
-    W = ge(me()),
+    W = ge(pe()),
     G = o?.downloadMemoryLimitMb ?? 2048,
     [Ee, K] = (0, O.useState)(``);
   (0, O.useEffect)(() => K(String(G)), [G]);
@@ -160,7 +160,7 @@ function P() {
       speedLimit: () => U(`downloadSpeedLimit`),
       gameplayLimit: () => U(`downloadSpeedLimitGameplay`),
       memoryLimit: De,
-      scheduleStart: () => Ae({ draft: Oe, stored: q, other: J, save: x.setValue }),
+      scheduleStart: () => Ae({ draft: Oe, stored: q, other: J, save: me.setValue }),
       scheduleEnd: () => Ae({ draft: ke, stored: J, other: q, save: S.setValue }),
     },
     Me = (0, O.useRef)(je);
@@ -183,11 +183,11 @@ function P() {
       (Ne.current = null), je[e]();
     },
   });
-  return (0, N.jsxs)(oe, {
+  return (0, N.jsxs)(ae, {
     heading: e(`nav.downloads`),
     "data-testid": `settings-downloads-section`,
     children: [
-      (0, N.jsx)(m, {
+      (0, N.jsx)(h, {
         layout: `stacked`,
         id: `install-dir`,
         label: e(`downloads.defaultInstallDirectory`),
@@ -196,7 +196,7 @@ function P() {
             className: k.pathRow,
             children: [
               (0, N.jsx)(i, {
-                "data-testid": g.settingsPage.installDirInput,
+                "data-testid": _.settingsPage.installDirInput,
                 className: k.pathField,
                 value: l,
                 dir: `ltr`,
@@ -208,14 +208,14 @@ function P() {
                 variant: `secondary`,
                 size: `md`,
                 onClick: () => void c(),
-                "data-testid": g.settingsPage.installDirChangeBtn,
+                "data-testid": _.settingsPage.installDirChangeBtn,
                 "aria-labelledby": t,
                 children: e(`downloads.changeInstallDirectory`),
               }),
             ],
           }),
       }),
-      (0, N.jsx)(m, {
+      (0, N.jsx)(h, {
         layout: `stacked`,
         id: `tools-install-dir`,
         label: e(`downloads.toolsInstallDirectory`),
@@ -224,35 +224,35 @@ function P() {
             className: k.pathRow,
             children: [
               (0, N.jsx)(i, {
-                "data-testid": g.settingsPage.toolsInstallDirInput,
+                "data-testid": _.settingsPage.toolsInstallDirInput,
                 className: k.pathField,
-                value: le,
-                placeholder: ue,
+                value: ce,
+                placeholder: le,
                 dir: `ltr`,
                 onChange: () => {},
                 readOnly: !0,
                 "aria-labelledby": t,
               }),
               (0, N.jsx)(n, {
-                "data-testid": g.settingsPage.toolsInstallDirChangeBtn,
+                "data-testid": _.settingsPage.toolsInstallDirChangeBtn,
                 variant: `secondary`,
                 size: `md`,
-                onClick: () => void _(),
+                onClick: () => void v(),
                 "aria-labelledby": t,
                 children: e(`downloads.changeInstallDirectory`),
               }),
             ],
           }),
       }),
-      (0, N.jsx)(m, {
+      (0, N.jsx)(h, {
         layout: `stacked`,
         id: `speed-display`,
         label: e(`downloads.speedUnit.title`),
         description: e(`downloads.speedUnit.description`),
-        "data-testid": g.settingsPage.downloadSpeedUnitDropdown,
+        "data-testid": _.settingsPage.downloadSpeedUnitDropdown,
         children: ({ labelId: e }) =>
           (0, N.jsx)(he, {
-            trigger: (0, N.jsx)(ae, { wide: !0, label: F(M) }),
+            trigger: (0, N.jsx)(ie, { wide: !0, label: F(M) }),
             matchTriggerWidth: !0,
             items: we.map((e) => ({ value: e, label: F(e) })),
             onSelect: (e) => {
@@ -262,7 +262,7 @@ function P() {
             "aria-labelledby": e,
           }),
       }),
-      (0, N.jsx)(m, {
+      (0, N.jsx)(h, {
         id: `speed-limit`,
         label: e(`downloads.speedLimit.title`),
         description: e(`downloads.speedLimit.description`),
@@ -272,7 +272,7 @@ function P() {
             children: [
               (0, N.jsx)(i, {
                 className: k.limitField,
-                "data-testid": g.settingsPage.downloadSpeedLimitInput,
+                "data-testid": _.settingsPage.downloadSpeedLimitInput,
                 value: z,
                 onChange: B,
                 ...$(`speedLimit`),
@@ -291,7 +291,7 @@ function P() {
             ],
           }),
       }),
-      (0, N.jsx)(m, {
+      (0, N.jsx)(h, {
         id: `gameplay-speed-limit`,
         label: e(`downloads.gameplayLimit.title`),
         description: e(`downloads.gameplayLimit.description`),
@@ -301,7 +301,7 @@ function P() {
             children: [
               (0, N.jsx)(i, {
                 className: k.limitField,
-                "data-testid": g.settingsPage.gameplaySpeedLimitInput,
+                "data-testid": _.settingsPage.gameplaySpeedLimitInput,
                 value: V,
                 onChange: H,
                 ...$(`gameplayLimit`),
@@ -320,62 +320,62 @@ function P() {
             ],
           }),
       }),
-      (0, N.jsx)(m, {
+      (0, N.jsx)(h, {
         id: `automatic-downloads`,
         label: e(`downloads.automaticDownloads.title`),
         description: e(`downloads.automaticDownloads.description`),
         children: ({ labelId: e, descriptionId: t }) =>
           (0, N.jsx)(a, {
             size: `lg`,
-            checked: v.value ?? !0,
-            onChange: (e) => void v.setValue(e),
-            disabled: v.isPending,
-            "data-testid": g.settingsPage.automaticDownloadsToggle,
+            checked: y.value ?? !0,
+            onChange: (e) => void y.setValue(e),
+            disabled: y.isPending,
+            "data-testid": _.settingsPage.automaticDownloadsToggle,
             "aria-labelledby": e,
             "aria-describedby": t,
           }),
       }),
-      (0, N.jsx)(m, {
+      (0, N.jsx)(h, {
         id: `auto-launch`,
         label: e(`downloads.autoLaunchOnDownloadComplete.title`),
         description: e(`downloads.autoLaunchOnDownloadComplete.description`),
         children: ({ labelId: e, descriptionId: t }) =>
           (0, N.jsx)(a, {
             size: `lg`,
-            checked: y.value ?? !1,
-            onChange: (e) => void y.setValue(e),
-            disabled: y.isPending,
-            "data-testid": g.settingsPage.autoLaunchOnDownloadCompleteToggle,
+            checked: b.value ?? !1,
+            onChange: (e) => void b.setValue(e),
+            disabled: b.isPending,
+            "data-testid": _.settingsPage.autoLaunchOnDownloadCompleteToggle,
             "aria-labelledby": e,
             "aria-describedby": t,
           }),
       }),
-      (0, N.jsx)(m, {
+      (0, N.jsx)(h, {
         id: `scheduled-downloads`,
         label: e(`downloads.downloadSchedule.title`),
         description: e(`downloads.downloadSchedule.description`),
         children: ({ labelId: e, descriptionId: t }) =>
           (0, N.jsx)(a, {
             size: `lg`,
-            "data-testid": g.settingsPage.downloadScheduleToggle,
-            checked: b.value ?? !1,
+            "data-testid": _.settingsPage.downloadScheduleToggle,
+            checked: x.value ?? !1,
             onChange: (e) => {
-              Q(!1), b.setValue(e);
+              Q(!1), x.setValue(e);
             },
-            disabled: b.isPending,
+            disabled: x.isPending,
             "aria-labelledby": e,
             "aria-describedby": t,
           }),
       }),
-      b.value &&
+      x.value &&
         (0, N.jsxs)(N.Fragment, {
           children: [
-            (0, N.jsx)(m, {
+            (0, N.jsx)(h, {
               id: `schedule-start`,
               label: e(`downloads.downloadSchedule.startTime`),
               children: ({ labelId: e }) =>
                 (0, N.jsx)(i, {
-                  "data-testid": g.settingsPage.downloadScheduleStartInput,
+                  "data-testid": _.settingsPage.downloadScheduleStartInput,
                   className: k.timeField,
                   type: `time`,
                   value: Oe,
@@ -386,16 +386,16 @@ function P() {
                   },
                   error: Z,
                   "aria-describedby": Z ? Ce : void 0,
-                  disabled: x.isPending,
+                  disabled: me.isPending,
                   "aria-labelledby": e,
                 }),
             }),
-            (0, N.jsx)(m, {
+            (0, N.jsx)(h, {
               id: `schedule-end`,
               label: e(`downloads.downloadSchedule.endTime`),
               children: ({ labelId: e }) =>
                 (0, N.jsx)(i, {
-                  "data-testid": g.settingsPage.downloadScheduleEndInput,
+                  "data-testid": _.settingsPage.downloadScheduleEndInput,
                   className: k.timeField,
                   type: `time`,
                   value: ke,
@@ -421,7 +421,7 @@ function P() {
               }),
           ],
         }),
-      (0, N.jsx)(m, {
+      (0, N.jsx)(h, {
         id: `verify-on-drive`,
         label: e(`downloads.verifyFilesOnDrive.title`),
         description: e(`downloads.verifyFilesOnDrive.description`),
@@ -431,12 +431,12 @@ function P() {
             checked: C.value ?? !1,
             onChange: (e) => void C.setValue(e),
             disabled: C.isPending,
-            "data-testid": g.settingsPage.verifyFilesOnDriveToggle,
+            "data-testid": _.settingsPage.verifyFilesOnDriveToggle,
             "aria-labelledby": e,
             "aria-describedby": t,
           }),
       }),
-      (0, N.jsx)(m, {
+      (0, N.jsx)(h, {
         id: `verify-on-update`,
         label: e(`downloads.verifyAllFilesOnUpdate.title`),
         description: e(`downloads.verifyAllFilesOnUpdate.description`),
@@ -446,12 +446,12 @@ function P() {
             checked: T.value ?? !1,
             onChange: (e) => void T.setValue(e),
             disabled: T.isPending,
-            "data-testid": g.settingsPage.verifyAllFilesOnUpdateToggle,
+            "data-testid": _.settingsPage.verifyAllFilesOnUpdateToggle,
             "aria-labelledby": e,
             "aria-describedby": t,
           }),
       }),
-      (0, N.jsx)(m, {
+      (0, N.jsx)(h, {
         id: `update-while-playing`,
         label: e(`downloads.updateGamesWhilePlaying.title`),
         description: e(`downloads.updateGamesWhilePlaying.description`),
@@ -461,12 +461,12 @@ function P() {
             checked: E.value ?? !1,
             onChange: (e) => void E.setValue(e),
             disabled: E.isPending,
-            "data-testid": g.settingsPage.updateGamesWhilePlayingToggle,
+            "data-testid": _.settingsPage.updateGamesWhilePlayingToggle,
             "aria-labelledby": e,
             "aria-describedby": t,
           }),
       }),
-      (0, N.jsx)(m, {
+      (0, N.jsx)(h, {
         id: `in-place-engine-updates`,
         label: e(`downloads.inPlaceEngineUpdates.title`),
         description: e(`downloads.inPlaceEngineUpdates.description`),
@@ -476,12 +476,12 @@ function P() {
             checked: D.value ?? !1,
             onChange: (e) => void D.setValue(e),
             disabled: D.isPending,
-            "data-testid": g.settingsPage.inPlaceEngineUpdatesToggle,
+            "data-testid": _.settingsPage.inPlaceEngineUpdatesToggle,
             "aria-labelledby": e,
             "aria-describedby": t,
           }),
       }),
-      (0, N.jsx)(m, {
+      (0, N.jsx)(h, {
         id: `download-memory-limit`,
         label: e(`downloads.memoryLimit.title`),
         description:
@@ -499,7 +499,7 @@ function P() {
                 onChange: K,
                 ...$(`memoryLimit`),
                 inputMode: `numeric`,
-                "data-testid": g.settingsPage.downloadMemoryLimitInput,
+                "data-testid": _.settingsPage.downloadMemoryLimitInput,
                 "aria-labelledby": n,
                 "aria-describedby": r,
               }),
@@ -524,13 +524,13 @@ var F = {
     itemText: `q39G1rK9`,
     title: `S--VNyY-`,
   },
-  I = g.settingsPage;
+  I = _.settingsPage;
 function L({ isOpen: e, onClose: i, state: a }) {
   let { t: s } = w([`settings`, `common`]),
     { t: ee } = w(`errors`),
     c = u(),
     te = (0, O.useId)(),
-    { leftovers: l, removing: ne, removeError: d, freedBytes: re, removedCount: f } = a;
+    { leftovers: l, removing: ne, removeError: d, freedBytes: f, removedCount: p } = a;
   return (0, N.jsx)(r, {
     isOpen: e,
     onClose: i,
@@ -623,7 +623,7 @@ function L({ isOpen: e, onClose: i, state: a }) {
                 ),
               ),
             }),
-        f > 0 &&
+        p > 0 &&
           (0, N.jsx)(t, {
             as: `p`,
             variant: `body-md`,
@@ -631,9 +631,9 @@ function L({ isOpen: e, onClose: i, state: a }) {
             className: F.text,
             "data-testid": I.fabLeftoversFreed,
             children:
-              re > 0
-                ? s(`settings:downloads.fab.leftovers.dialog.freed`, { size: c(re) })
-                : s(`settings:downloads.fab.leftovers.dialog.removed`, { count: f }),
+              f > 0
+                ? s(`settings:downloads.fab.leftovers.dialog.freed`, { size: c(f) })
+                : s(`settings:downloads.fab.leftovers.dialog.removed`, { count: p }),
           }),
         d != null &&
           (0, N.jsx)(t, {
@@ -643,8 +643,8 @@ function L({ isOpen: e, onClose: i, state: a }) {
             role: `alert`,
             className: F.text,
             "data-testid": I.fabLeftoversError,
-            "data-error-code": y(d) ? d.code : void 0,
-            children: x(d, ee),
+            "data-error-code": b(d) ? d.code : void 0,
+            children: C(d, ee),
           }),
       ],
     }),
@@ -652,7 +652,7 @@ function L({ isOpen: e, onClose: i, state: a }) {
 }
 var R = [`fab`, `leftovers`],
   z = { removing: !1, freedBytes: 0, removedCount: 0, error: null },
-  B = h(() => ({ ...z, dialogOpen: !1 }));
+  B = g(() => ({ ...z, dialogOpen: !1 }));
 function V(e) {
   B.setState({ dialogOpen: e });
 }
@@ -677,49 +677,49 @@ async function Te(e, t, n) {
     if (!r.getState().dialogOpen) {
       let e =
         a > 0
-          ? _.t(`settings:downloads.fab.leftovers.toast.removedFreed`, { count: i, size: t(a) })
-          : _.t(`settings:downloads.fab.leftovers.toast.removed`, { count: i });
-      S.getState().addToast(e, `success`);
+          ? v.t(`settings:downloads.fab.leftovers.toast.removedFreed`, { count: i, size: t(a) })
+          : v.t(`settings:downloads.fab.leftovers.toast.removed`, { count: i });
+      x.getState().addToast(e, `success`);
     }
   } catch (e) {
-    ce(
+    se(
       `warn`,
       `Settings.Downloads.FabLeftoverRemoveFailed`,
       `removing a leftover Fab download failed`,
-      { ...v(e), context: { error: b(e) } },
+      { ...y(e), context: { error: le(e) } },
     ),
       r.setState({ error: e }),
-      r.getState().dialogOpen || S.getState().addToast(U(e), `error`, void 0, { ...de(e) });
+      r.getState().dialogOpen || x.getState().addToast(U(e), `error`, void 0, { ...de(e) });
   } finally {
     r.setState({ removing: !1 }), n.invalidateQueries({ queryKey: R });
   }
 }
 function U(e) {
-  let t = x(e, _.getFixedT(null, `errors`));
-  return _.t(`settings:downloads.fab.leftovers.toast.failed`, { error: t });
+  let t = C(e, v.getFixedT(null, `errors`));
+  return v.t(`settings:downloads.fab.leftovers.toast.failed`, { error: t });
 }
 async function W(e) {
   try {
     return await D(E.fabListLeftovers(e));
   } catch (t) {
     throw (
-      (ce(
+      (se(
         `warn`,
         `Settings.Downloads.FabLeftoversReadFailed`,
         `reading leftover Fab downloads failed`,
-        { ...v(t), context: { sizes: e, error: b(t) } },
+        { ...y(t), context: { sizes: e, error: le(t) } },
       ),
       t)
     );
   }
 }
 function G() {
-  let e = C(),
+  let e = me(),
     t = u(),
     n = B(),
     r = { retry: !1, refetchOnWindowFocus: !1, meta: { errorReported: !0 } },
-    i = ue({ queryKey: [...R, `listed`], queryFn: () => W(!1), ...r }),
-    a = ue({
+    i = S({ queryKey: [...R, `listed`], queryFn: () => W(!1), ...r }),
+    a = S({
       queryKey: [...R, `measured`],
       queryFn: () => W(!0),
       enabled: (i.data?.length ?? 0) > 0,
@@ -749,9 +749,9 @@ function Ee() {
     ? null
     : (0, N.jsxs)(N.Fragment, {
         children: [
-          (0, N.jsx)(oe, {
+          (0, N.jsx)(ae, {
             heading: e(`downloads.fab.heading`),
-            children: (0, N.jsx)(m, {
+            children: (0, N.jsx)(h, {
               id: `fab-leftovers`,
               label: e(`downloads.fab.leftovers.title`),
               description: a.removing
@@ -765,7 +765,7 @@ function Ee() {
                         ? e(`downloads.fab.leftovers.calculating`)
                         : e(`downloads.fab.leftovers.description`, { size: t(a.totalBytes) })
                   : U(a.removeError),
-              "data-testid": g.settingsPage.fabLeftoversRow,
+              "data-testid": _.settingsPage.fabLeftoversRow,
               children: ({ labelId: t, descriptionId: r }) => {
                 let a = `${t}-action`;
                 return (0, N.jsx)(n, {
@@ -776,7 +776,7 @@ function Ee() {
                   "aria-describedby": r,
                   "aria-haspopup": `dialog`,
                   onClick: () => i(!0),
-                  "data-testid": g.settingsPage.fabLeftoversReviewButton,
+                  "data-testid": _.settingsPage.fabLeftoversReviewButton,
                   children: e(`downloads.fab.leftovers.action`),
                 });
               },

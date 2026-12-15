@@ -1,4 +1,4 @@
-import { I as e, Pt as t } from "./notificationStore.js";
+import { Ft as e, L as t } from "./notificationStore.js";
 var n = class extends Error {
   code;
   stage;
@@ -14,7 +14,7 @@ var n = class extends Error {
   }
 };
 function r(r) {
-  return r instanceof Error ? r : e(r) ? new n(r) : Error(t(r));
+  return r instanceof Error ? r : t(r) ? new n(r) : Error(e(r));
 }
 function i(e) {
   if (e.status === `error`) throw r(e.error);

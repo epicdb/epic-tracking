@@ -5,9 +5,9 @@ const __vite__mapDeps = (
 ) => i.map((i) => d[i]);
 import { n as e, r as t } from "./rolldown-runtime.js";
 import { S as n, a as r, c as i } from "./global.js";
-import { $ as a, Ft as o, ut as s } from "./notificationStore.js";
+import { It as a, dt as o, et as s } from "./notificationStore.js";
 import { n as c } from "./ipc.js";
-import { Ot as l, dt as u } from "./useLaunchArgsPreview.js";
+import { ft as l, kt as u } from "./useLaunchArgsPreview.js";
 import { B as d } from "./EdsViewModeSelect.js";
 import { r as f } from "./bindings.js";
 var p = `/assets/UE.jpg`,
@@ -120,7 +120,7 @@ function H(e, t, n) {
 function U() {
   let { t: e } = d(`uePdp`),
     t = e(`versionPicker.preview`),
-    { data: n } = a({ queryKey: R.all, queryFn: V, enabled: !1 });
+    { data: n } = s({ queryKey: R.all, queryFn: V, enabled: !1 });
   return (0, N.useCallback)(
     (e, r = `offered`) => {
       let i = n?.find((t) => t.appId.appName === e);
@@ -132,7 +132,7 @@ function U() {
 function W(e = !1) {
   let { t } = d(`uePdp`),
     n = t(`versionPicker.preview`),
-    { data: r } = a({ queryKey: R.all, queryFn: V, enabled: e, staleTime: 3e5 });
+    { data: r } = s({ queryKey: R.all, queryFn: V, enabled: e, staleTime: 3e5 });
   return (0, N.useCallback)(
     (e, t = `offered`) => {
       let i = r?.find((t) => t.appId.appName === e);
@@ -148,7 +148,7 @@ function W(e = !1) {
   );
 }
 function G() {
-  let { data: e } = a({ queryKey: R.all, queryFn: V, enabled: !1 });
+  let { data: e } = s({ queryKey: R.all, queryFn: V, enabled: !1 });
   return e ?? void 0;
 }
 async function K(e) {
@@ -164,7 +164,7 @@ async function K(e) {
   } catch (e) {
     return (
       i(`warn`, `Engines.EngineListUnavailable`, `engine list unavailable for an install path`, {
-        ...o(e),
+        ...a(e),
       }),
       []
     );
@@ -172,8 +172,8 @@ async function K(e) {
 }
 var q;
 function J() {
-  let e = s(),
-    t = a({ queryKey: R.all, queryFn: V, staleTime: 3e5 });
+  let e = o(),
+    t = s({ queryKey: R.all, queryFn: V, staleTime: 3e5 });
   (0, N.useEffect)(
     () =>
       I(`engines-updated-event`, (t) => {
@@ -197,13 +197,13 @@ function J() {
         let t = e[n];
         e[n] = { ...t, title: z(t.title) };
       }
-      u.setState((t) => ({ catalog: { ...t.catalog, ...e } }));
+      l.setState((t) => ({ catalog: { ...t.catalog, ...e } }));
     }, [n]),
     { engines: n ?? [], isLoading: t.isLoading, isError: t.isError, refetch: t.refetch }
   );
 }
 function Y() {
-  let e = s();
+  let e = o();
   (0, N.useEffect)(() => {
     let t = !1,
       n = null;
@@ -213,7 +213,7 @@ function Y() {
           let r = await f.installDiskSizesUpdatedEvent.listen(() => {
             e.invalidateQueries({ queryKey: R.all });
           });
-          t ? l(r) : (n = r);
+          t ? u(r) : (n = r);
         } catch {
           i(
             `debug`,
@@ -223,7 +223,7 @@ function Y() {
         }
       })(),
       () => {
-        (t = !0), l(n);
+        (t = !0), u(n);
       }
     );
   }, [e]);

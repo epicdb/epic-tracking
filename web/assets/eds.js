@@ -2120,8 +2120,9 @@ function nn({
       );
     }, [l, w]),
     (0, F.useEffect)(() => {
+      if (!d) return;
       let e = (e) => {
-        e.key === `Escape` && d && E();
+        e.key === `Escape` && E();
       };
       return (
         document.addEventListener(`keydown`, e), () => document.removeEventListener(`keydown`, e)

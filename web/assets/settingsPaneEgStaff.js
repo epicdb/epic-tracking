@@ -3,68 +3,68 @@ const __vite__mapDeps = (
   m = __vite__mapDeps,
   d = m.f ||
     (m.f = [
-      "assets/dist-js-TzyQPz2t.js",
+      "assets/dist-js-CG_FzqL8.js",
       "assets/rolldown-runtime.js",
       "assets/global.js",
       "assets/global.css",
-      "assets/dist-js-BTxg4n4W.js",
+      "assets/dist-js-CKYiXoE2.js",
     ]),
 ) => i.map((i) => d[i]);
 import { r as e } from "./rolldown-runtime.js";
 import { E as t, L as n, M as r, N as i, R as a, b as o, d as s, h as c, j as l } from "./eds.js";
 import {
-  $r as u,
-  Hr as d,
-  Ir as f,
-  Mr as p,
-  Rr as m,
-  Ur as h,
-  X as g,
-  Yn as _,
-  _i as v,
-  ai as y,
-  dr as b,
-  ei as x,
-  et as S,
-  ii as C,
-  jr as ee,
-  li as te,
-  mi as ne,
-  ni as w,
-  oi as T,
-  pi as re,
-  ti as ie,
-  tt as E,
-  ur as D,
+  Lr as u,
+  Mr as d,
+  Nr as f,
+  Ur as p,
+  Wr as m,
+  X as h,
+  Xn as g,
+  ai as _,
+  dr as v,
+  ei as y,
+  fr as b,
+  gi as x,
+  hi as S,
+  ni as C,
+  nt as ee,
+  oi as w,
+  ri as T,
+  si as E,
+  ti as D,
+  tt as te,
+  ui as ne,
+  yi as re,
+  zr as O,
 } from "./main.js";
-import { a as O, i as k, n as A, r as j } from "./SettingsModal.js";
+import { a as k, i as A, n as j, r as M } from "./SettingsModal.js";
 import {
-  $ as M,
-  Ft as N,
-  J as ae,
-  Q as oe,
-  R as P,
-  U as F,
-  Y as se,
-  ut as I,
+  $ as N,
+  It as P,
+  W as ie,
+  X as ae,
+  Y as oe,
+  dt as F,
+  et as I,
+  z as L,
 } from "./notificationStore.js";
-import { S as ce, a as L, c as R, n as z, x as B } from "./global.js";
-import { B as V, F as le, R as ue, r as H } from "./EdsViewModeSelect.js";
-import { a as U, n as de, t as W } from "./usePostpartyAuth.js";
-import { a as fe, n as pe, r as me } from "./clipsQueryKeys.js";
-import { Y as G } from "./useLaunchArgsPreview.js";
-import { t as he } from "./useBuildBranch.js";
-import { n as K } from "./ipc.js";
-import { It as ge } from "./icons.js";
-import { n as _e } from "./bindings.js";
-import { t as q } from "./useFeatureFlag.js";
-var J = e(ce(), 1),
-  Y = B(),
-  ve = [0, 1e3, 3e3, 1e4],
-  ye = [`off`, `unavailable`, `forbidden`],
-  be = [`off`, `empty`, `failed`, `custom`],
-  xe = [`off`, `download`, `render`, `write`, `unsupported`],
-  Se = {
+import { S as se, a as ce, c as R, n as z, x as le } from "./global.js";
+import { B, F as V, R as ue, r as H } from "./EdsViewModeSelect.js";
+import { a as U, n as de, t as fe } from "./usePostpartyAuth.js";
+import { a as pe, n as me, r as he } from "./clipsQueryKeys.js";
+import { Y as W } from "./useLaunchArgsPreview.js";
+import { t as ge } from "./useBuildBranch.js";
+import { n as G } from "./ipc.js";
+import { It as _e } from "./icons.js";
+import { n as ve } from "./bindings.js";
+import { t as ye } from "./useFeatureFlag.js";
+var K = e(se(), 1),
+  q = le(),
+  be = [0, 1e3, 3e3, 1e4],
+  xe = [`off`, `unavailable`, `forbidden`],
+  Se = [`off`, `empty`, `failed`, `custom`],
+  Ce = [`off`, `download`, `render`, `write`, `unsupported`],
+  we = {
     Clips: { label: `clips.staff.mockClipsLabel`, description: `clips.staff.mockClipsDescription` },
     ExpiryReminder: {
       label: `clips.staff.mockExpiryReminderLabel`,
@@ -109,15 +109,15 @@ var J = e(ce(), 1),
     },
     Video: { label: `clips.staff.mockVideoLabel`, description: `clips.staff.mockVideoDescription` },
   },
-  Ce = (e) => `clips-mock-${e.replace(/[A-Z]/g, (e, t) => (t ? `-` : ``) + e.toLowerCase())}`;
-function X({ name: e, testId: t, checked: n, onChange: r }) {
-  let { t: i } = V(`app`);
-  return (0, Y.jsx)(j, {
-    id: Ce(e),
-    label: i(Se[e].label),
-    description: i(Se[e].description),
+  Te = (e) => `clips-mock-${e.replace(/[A-Z]/g, (e, t) => (t ? `-` : ``) + e.toLowerCase())}`;
+function J({ name: e, testId: t, checked: n, onChange: r }) {
+  let { t: i } = B(`app`);
+  return (0, q.jsx)(M, {
+    id: Te(e),
+    label: i(we[e].label),
+    description: i(we[e].description),
     children: ({ labelId: e, descriptionId: i }) =>
-      (0, Y.jsx)(c, {
+      (0, q.jsx)(c, {
         size: `lg`,
         checked: n,
         onChange: r,
@@ -127,16 +127,16 @@ function X({ name: e, testId: t, checked: n, onChange: r }) {
       }),
   });
 }
-function we({ name: e, testId: t, value: n, options: r, label: i, onSelect: a }) {
-  let { t: o } = V(`app`);
-  return (0, Y.jsx)(j, {
-    id: Ce(e),
-    label: o(Se[e].label),
-    description: o(Se[e].description),
+function Y({ name: e, testId: t, value: n, options: r, label: i, onSelect: a }) {
+  let { t: o } = B(`app`);
+  return (0, q.jsx)(M, {
+    id: Te(e),
+    label: o(we[e].label),
+    description: o(we[e].description),
     "data-testid": t,
     children: ({ labelId: e, descriptionId: o }) =>
-      (0, Y.jsx)(H, {
-        trigger: (0, Y.jsx)(k, { label: i(n) }),
+      (0, q.jsx)(H, {
+        trigger: (0, q.jsx)(A, { label: i(n) }),
         triggerDataValue: String(n),
         matchTriggerWidth: !0,
         items: r.map((e) => ({
@@ -153,14 +153,14 @@ function we({ name: e, testId: t, value: n, options: r, label: i, onSelect: a })
       }),
   });
 }
-function Te() {
+function Ee() {
   let e = U((e) => e.ban),
     t = U((e) => e.consoles),
     { setBan: n, setConsoles: r } = U.getState();
-  return (0, Y.jsxs)(Y.Fragment, {
+  return (0, q.jsxs)(q.Fragment, {
     children: [
-      (0, Y.jsx)(X, { name: `Ban`, testId: z.clips.staffMockBan, checked: e, onChange: n }),
-      (0, Y.jsx)(X, {
+      (0, q.jsx)(J, { name: `Ban`, testId: z.clips.staffMockBan, checked: e, onChange: n }),
+      (0, q.jsx)(J, {
         name: `Consoles`,
         testId: z.clips.staffMockConsoles,
         checked: t,
@@ -169,35 +169,35 @@ function Te() {
     ],
   });
 }
-function Ee() {
-  let { t: e } = V(`app`),
-    t = I(),
+function De() {
+  let { t: e } = B(`app`),
+    t = F(),
     n = U((e) => e.stickers);
-  return (0, Y.jsx)(we, {
+  return (0, q.jsx)(Y, {
     name: `Stickers`,
     testId: z.clips.staffMockStickers,
     value: n,
-    options: be,
+    options: Se,
     label: (t) => e(`clips.staff.mockOption.${t}`),
     onSelect: (e) => {
-      U.getState().setStickers(e), t.resetQueries({ queryKey: fe });
+      U.getState().setStickers(e), t.resetQueries({ queryKey: pe });
     },
   });
 }
-function De() {
-  let { t: e } = V(`app`),
+function Oe() {
+  let { t: e } = B(`app`),
     t = U((e) => e.videoFailure);
-  return (0, Y.jsx)(we, {
+  return (0, q.jsx)(Y, {
     name: `Video`,
     testId: z.clips.staffMockVideo,
     value: t,
-    options: xe,
+    options: Ce,
     label: (t) => e(`clips.staff.mockOption.${t}`),
     onSelect: U.getState().setVideoFailure,
   });
 }
-function Oe() {
-  let { t: e } = V(`app`),
+function ke() {
+  let { t: e } = B(`app`),
     t = U((e) => e.clips),
     n = U((e) => e.expiryReminder),
     r = U((e) => e.listLoading),
@@ -219,99 +219,99 @@ function Oe() {
       setActionsFail: v,
     } = U.getState(),
     y = (t) => e(`clips.staff.mockOption.${t}`);
-  return (0, Y.jsxs)(Y.Fragment, {
+  return (0, q.jsxs)(q.Fragment, {
     children: [
-      (0, Y.jsx)(X, { name: `Clips`, testId: z.clips.staffMockClips, checked: t, onChange: u }),
-      (0, Y.jsx)(X, {
+      (0, q.jsx)(J, { name: `Clips`, testId: z.clips.staffMockClips, checked: t, onChange: u }),
+      (0, q.jsx)(J, {
         name: `ExpiryReminder`,
         testId: z.clips.staffMockExpiryReminder,
         checked: n,
         onChange: d,
       }),
-      (0, Y.jsx)(X, {
+      (0, q.jsx)(J, {
         name: `ListLoading`,
         testId: z.clips.staffMockListLoading,
         checked: r,
         onChange: f,
       }),
-      (0, Y.jsx)(X, {
+      (0, q.jsx)(J, {
         name: `PlayFailure`,
         testId: z.clips.staffMockPlayFailure,
         checked: i,
         onChange: p,
       }),
-      (0, Y.jsx)(we, {
+      (0, q.jsx)(Y, {
         name: `Latency`,
         testId: z.clips.staffMockLatency,
         value: a,
-        options: ve,
+        options: be,
         label: (t) => (t === 0 ? y(`off`) : e(`clips.staff.mockSeconds`, { count: t / 1e3 })),
         onSelect: m,
       }),
-      (0, Y.jsx)(X, { name: `Offline`, testId: z.clips.staffMockOffline, checked: o, onChange: h }),
-      (0, Y.jsx)(we, {
+      (0, q.jsx)(J, { name: `Offline`, testId: z.clips.staffMockOffline, checked: o, onChange: h }),
+      (0, q.jsx)(Y, {
         name: `ListFailure`,
         testId: z.clips.staffMockListFailure,
         value: s,
-        options: ye,
+        options: xe,
         label: y,
         onSelect: g,
       }),
-      (0, Y.jsx)(X, {
+      (0, q.jsx)(J, {
         name: `NextPage`,
         testId: z.clips.staffMockNextPage,
         checked: c,
         onChange: _,
       }),
-      (0, Y.jsx)(X, { name: `Actions`, testId: z.clips.staffMockActions, checked: l, onChange: v }),
-      (0, Y.jsx)(De, {}),
-      (0, Y.jsx)(Ee, {}),
-      (0, Y.jsx)(Te, {}),
+      (0, q.jsx)(J, { name: `Actions`, testId: z.clips.staffMockActions, checked: l, onChange: v }),
+      (0, q.jsx)(Oe, {}),
+      (0, q.jsx)(De, {}),
+      (0, q.jsx)(Ee, {}),
     ],
   });
 }
-var ke = { status: `xNpDmm-W` };
-async function Ae() {
-  let e = await W({ kind: `linkStatus` });
+var Ae = { status: `xNpDmm-W` };
+async function je() {
+  let e = await fe({ kind: `linkStatus` });
   if (e.kind !== `linkState`) throw Error(`postparty linkStatus answered ${e.kind}`);
   return e.result;
 }
-async function je() {
-  let e = await W({ kind: `unlink` });
+async function Me() {
+  let e = await fe({ kind: `unlink` });
   if (e.kind !== `unlinked`) throw Error(`postparty unlink answered ${e.kind}`);
   return e.result;
 }
-async function Me() {
-  let e = await W({ kind: `createTestClip` });
+async function Ne() {
+  let e = await fe({ kind: `createTestClip` });
   if (e.kind !== `testClip`) throw Error(`postparty createTestClip answered ${e.kind}`);
   return e.result;
 }
-function Ne(e) {
+function Pe(e) {
   return e?.kind === `known` ? (e.linked ? `linked` : `notLinked`) : `unknown`;
 }
-function Pe() {
+function Fe() {
   let { status: e } = de(),
     t = e.data?.kind === `signedIn` ? e.data.accountId : null;
-  return (0, Y.jsxs)(Y.Fragment, {
+  return (0, q.jsxs)(q.Fragment, {
     children: [
-      t !== null && (0, Y.jsx)(Fe, { accountId: t }),
-      t !== null && (0, Y.jsx)(Ie, {}),
-      t !== null && (0, Y.jsx)(Le, {}),
-      (0, Y.jsx)(Oe, {}),
+      t !== null && (0, q.jsx)(Ie, { accountId: t }),
+      t !== null && (0, q.jsx)(Le, {}),
+      t !== null && (0, q.jsx)(Re, {}),
+      (0, q.jsx)(ke, {}),
     ],
   });
 }
-function Fe({ accountId: e }) {
-  let { t } = V(`app`),
-    r = M({ queryKey: [...me, e], queryFn: Ae, refetchOnWindowFocus: !1 }),
-    a = Ne(r.data);
-  return (0, Y.jsx)(j, {
+function Ie({ accountId: e }) {
+  let { t } = B(`app`),
+    r = I({ queryKey: [...he, e], queryFn: je, refetchOnWindowFocus: !1 }),
+    a = Pe(r.data);
+  return (0, q.jsx)(M, {
     id: `clips-link`,
     label: t(`clips.staff.linkLabel`),
-    children: (0, Y.jsxs)(`div`, {
-      className: ke.status,
+    children: (0, q.jsxs)(`div`, {
+      className: Ae.status,
       children: [
-        (0, Y.jsx)(n, {
+        (0, q.jsx)(n, {
           as: `span`,
           "data-testid": z.clips.staffLinkStatus,
           "data-state": a,
@@ -320,7 +320,7 @@ function Fe({ accountId: e }) {
             accountId: e,
           }),
         }),
-        (0, Y.jsx)(i, {
+        (0, q.jsx)(i, {
           size: `sm`,
           variant: `secondary`,
           loading: r.isFetching,
@@ -333,24 +333,24 @@ function Fe({ accountId: e }) {
     }),
   });
 }
-function Ie() {
-  let { t: e } = V(`app`),
-    t = I(),
-    [n, r] = (0, J.useState)(!1),
-    a = oe({
-      mutationFn: je,
+function Le() {
+  let { t: e } = B(`app`),
+    t = F(),
+    [n, r] = (0, K.useState)(!1),
+    a = N({
+      mutationFn: Me,
       onSuccess: (e) => {
         (e.kind === `unlinked` || e.kind === `signedOut`) && r(!1),
-          t.invalidateQueries({ queryKey: me });
+          t.invalidateQueries({ queryKey: he });
       },
     });
-  return (0, Y.jsxs)(Y.Fragment, {
+  return (0, q.jsxs)(q.Fragment, {
     children: [
-      (0, Y.jsx)(j, {
+      (0, q.jsx)(M, {
         id: `clips-unlink`,
         label: e(`clips.staff.unlinkLabel`),
         description: e(`clips.staff.unlinkDescription`),
-        children: (0, Y.jsx)(i, {
+        children: (0, q.jsx)(i, {
           size: `md`,
           variant: `secondary`,
           onClick: () => {
@@ -361,7 +361,7 @@ function Ie() {
         }),
       }),
       n &&
-        (0, Y.jsx)(Re, {
+        (0, q.jsx)(ze, {
           pending: a.isPending,
           outcome: a.isError ? `failed` : a.data?.kind,
           onCancel: () => r(!1),
@@ -370,20 +370,20 @@ function Ie() {
     ],
   });
 }
-function Le() {
-  let { t: e } = V(`app`),
-    t = I(),
-    r = oe({
-      mutationFn: Me,
+function Re() {
+  let { t: e } = B(`app`),
+    t = F(),
+    r = N({
+      mutationFn: Ne,
       onSuccess: (e) => {
-        e.kind === `requested` && t.invalidateQueries({ queryKey: pe });
+        e.kind === `requested` && t.invalidateQueries({ queryKey: me });
       },
     }),
     a = r.isError ? `failed` : (r.data?.kind ?? `idle`);
-  return (0, Y.jsx)(j, {
+  return (0, q.jsx)(M, {
     id: `clips-test-clip`,
     label: e(`clips.staff.testClipLabel`),
-    descriptionNode: (0, Y.jsx)(n, {
+    descriptionNode: (0, q.jsx)(n, {
       as: `span`,
       variant: `ui-sm`,
       color: a === `notAllowed` || a === `failed` ? `critical` : `secondary`,
@@ -392,7 +392,7 @@ function Le() {
       "data-outcome": a,
       children: e(`clips.staff.testClipOutcome.${a}`),
     }),
-    children: (0, Y.jsx)(i, {
+    children: (0, q.jsx)(i, {
       size: `md`,
       variant: `secondary`,
       loading: r.isPending,
@@ -403,9 +403,9 @@ function Le() {
     }),
   });
 }
-function Re({ pending: e, outcome: t, onCancel: r, onConfirm: a }) {
-  let { t: s } = V(`app`);
-  return (0, Y.jsxs)(o, {
+function ze({ pending: e, outcome: t, onCancel: r, onConfirm: a }) {
+  let { t: s } = B(`app`);
+  return (0, q.jsxs)(o, {
     isOpen: !0,
     onClose: () => {
       e || r();
@@ -415,16 +415,16 @@ function Re({ pending: e, outcome: t, onCancel: r, onConfirm: a }) {
     variant: `v2`,
     titleGap: `sm`,
     size: `w472`,
-    footer: (0, Y.jsxs)(l, {
+    footer: (0, q.jsxs)(l, {
       children: [
-        (0, Y.jsx)(i, {
+        (0, q.jsx)(i, {
           type: `button`,
           variant: `secondary`,
           disabled: e,
           onClick: r,
           children: s(`clips.staff.unlinkCancel`),
         }),
-        (0, Y.jsx)(i, {
+        (0, q.jsx)(i, {
           type: `button`,
           variant: `danger`,
           loading: e,
@@ -436,9 +436,9 @@ function Re({ pending: e, outcome: t, onCancel: r, onConfirm: a }) {
       ],
     }),
     children: [
-      (0, Y.jsx)(n, { as: `p`, children: s(`clips.staff.unlinkBody`) }),
+      (0, q.jsx)(n, { as: `p`, children: s(`clips.staff.unlinkBody`) }),
       (t === `rateLimited` || t === `failed`) &&
-        (0, Y.jsx)(n, {
+        (0, q.jsx)(n, {
           as: `p`,
           color: `critical`,
           role: `alert`,
@@ -451,15 +451,15 @@ function Re({ pending: e, outcome: t, onCancel: r, onConfirm: a }) {
     ],
   });
 }
-function ze() {
-  return M({
+function Be() {
+  return I({
     queryKey: [`launcher-path`],
-    queryFn: () => K(`get_launcher_path`),
+    queryFn: () => G(`get_launcher_path`),
     staleTime: 1 / 0,
     gcTime: 1 / 0,
   });
 }
-var Z = {
+var X = {
   body: `R3QADMxB`,
   grid: `fsns3CqY`,
   row: `_0ecccQI-`,
@@ -467,66 +467,66 @@ var Z = {
   value: `UAgKkgP6`,
   copyButton: `Lo2Y-FUe`,
 };
-function Be() {
-  let { t: e, i18n: t } = V(`settings`),
-    n = he(),
-    { data: r } = te(),
-    { data: a } = ne(),
-    { data: o } = ze(),
-    { data: s } = M({
+function Ve() {
+  let { t: e, i18n: t } = B(`settings`),
+    n = ge(),
+    { data: r } = ne(),
+    { data: a } = x(),
+    { data: o } = Be(),
+    { data: s } = I({
       queryKey: [`eos-sdk-version`],
-      queryFn: () => K(`get_eos_sdk_version`),
+      queryFn: () => G(`get_eos_sdk_version`),
       staleTime: 1 / 0,
       gcTime: 1 / 0,
     }),
-    { data: c } = M({
+    { data: c } = I({
       queryKey: [`runtime-versions`],
-      queryFn: () => K(`get_runtime_versions`),
+      queryFn: () => G(`get_runtime_versions`),
       staleTime: 1 / 0,
       gcTime: 1 / 0,
     }),
-    l = m((e) => e.mode),
-    u = m((e) => e.targetVersion),
-    d = m((e) => e.decision),
-    [f, p] = (0, J.useState)(``),
-    [h, g] = (0, J.useState)(``),
-    [_, v] = (0, J.useState)(``),
-    [y, x] = (0, J.useState)(``),
-    [C, ee] = (0, J.useState)(``),
-    [w, T] = (0, J.useState)(!1);
-  (0, J.useEffect)(() => {
+    l = O((e) => e.mode),
+    u = O((e) => e.targetVersion),
+    d = O((e) => e.decision),
+    [f, p] = (0, K.useState)(``),
+    [m, h] = (0, K.useState)(``),
+    [g, _] = (0, K.useState)(``),
+    [v, y] = (0, K.useState)(``),
+    [S, C] = (0, K.useState)(``),
+    [w, T] = (0, K.useState)(!1);
+  (0, K.useEffect)(() => {
     let e = !1;
     return (
       (async () => {
         try {
-          let [t, n] = await Promise.all([E(), S()]);
-          e || (p(t), g(n));
+          let [t, n] = await Promise.all([ee(), te()]);
+          e || (p(t), h(n));
         } catch (e) {
           R(
             `warn`,
             `Settings.BuildDetails.VersionLookupFailed`,
             `BuildDetails: failed to resolve version`,
-            { ...N(e), context: { error: String(e) } },
+            { ...P(e), context: { error: String(e) } },
           );
         }
         try {
-          let t = await L(
-            () => import(`./dist-js-TzyQPz2t.js`).then((e) => e.t),
+          let t = await ce(
+            () => import(`./dist-js-CG_FzqL8.js`).then((e) => e.t),
             __vite__mapDeps([0, 1, 2, 3]),
           );
           if (e) return;
-          v(`${t.platform()}-${t.arch()}`);
+          _(`${t.platform()}-${t.arch()}`);
           let [n, r] = await Promise.all([
             Promise.resolve(t.version()),
             Promise.resolve(t.locale()),
           ]);
-          e || (x(n), ee(r ?? ``));
+          e || (y(n), C(r ?? ``));
         } catch (e) {
           R(
             `warn`,
             `Settings.BuildDetails.PlatformLookupFailed`,
             `BuildDetails: failed to resolve platform`,
-            { ...N(e), context: { error: String(e) } },
+            { ...P(e), context: { error: String(e) } },
           );
         }
       })(),
@@ -535,35 +535,33 @@ function Be() {
       }
     );
   }, []),
-    (0, J.useEffect)(() => {
+    (0, K.useEffect)(() => {
       if (!w) return;
       let e = setTimeout(() => T(!1), 1500);
       return () => clearTimeout(e);
     }, [w]);
-  let re = r ? `${r.value} (${r.source})` : `—`,
-    ie = u ? `${l} → ${u}` : l,
-    D = c?.overlayOwner ? `${c.overlayVersion ?? `—`} (${c.overlayOwner})` : `—`,
-    O = C ? `${t.language} (OS: ${C})` : t.language,
-    k = [
+  let E = r ? `${r.value} (${r.source})` : `—`,
+    D = u ? `${l} → ${u}` : l,
+    re = c?.overlayOwner ? `${c.overlayVersion ?? `—`} (${c.overlayOwner})` : `—`,
+    k = S ? `${t.language} (OS: ${S})` : t.language,
+    A = [
       [e(`developer.buildDetails.version`), f || `—`],
       [e(`developer.buildDetails.buildType`), n],
       [e(`developer.buildDetails.launcherPath`), o || `—`],
-      [e(`developer.buildDetails.environment`), re],
+      [e(`developer.buildDetails.environment`), E],
       [e(`developer.buildDetails.releaseChannel`), a ?? `—`],
-      [e(`developer.buildDetails.selfUpdate`), ie],
+      [e(`developer.buildDetails.selfUpdate`), D],
       [e(`developer.buildDetails.decision`), d],
-      [e(`developer.buildDetails.platform`), _ || `—`],
-      [e(`developer.buildDetails.osVersion`), y || `—`],
-      [e(`developer.buildDetails.tauriVersion`), h || `—`],
+      [e(`developer.buildDetails.platform`), g || `—`],
+      [e(`developer.buildDetails.osVersion`), v || `—`],
+      [e(`developer.buildDetails.tauriVersion`), m || `—`],
       [e(`developer.buildDetails.webviewVersion`), c?.webview || `—`],
       [e(`developer.buildDetails.eosSdkVersion`), s || `—`],
-      [e(`developer.buildDetails.overlay`), D],
-      [e(`developer.buildDetails.locale`), O],
+      [e(`developer.buildDetails.overlay`), re],
+      [e(`developer.buildDetails.locale`), k],
     ],
-    A = async () => {
-      let e = k
-        .map(([e, t]) => `${e}: ${t}`)
-        .join(`
+    j = async () => {
+      let e = A.map(([e, t]) => `${e}: ${t}`).join(`
 `);
       if (!navigator.clipboard)
         R(
@@ -579,25 +577,25 @@ function Be() {
             `warn`,
             `Settings.BuildDetails.ClipboardWriteFailed`,
             `BuildDetails: clipboard write failed`,
-            { ...N(e), context: { error: String(e) } },
+            { ...P(e), context: { error: String(e) } },
           );
         }
     };
-  return (0, Y.jsxs)(`div`, {
-    className: Z.body,
+  return (0, q.jsxs)(`div`, {
+    className: X.body,
     children: [
-      (0, Y.jsx)(`dl`, {
-        className: Z.grid,
-        children: k.map(([e, t]) =>
-          (0, Y.jsxs)(
+      (0, q.jsx)(`dl`, {
+        className: X.grid,
+        children: A.map(([e, t]) =>
+          (0, q.jsxs)(
             `div`,
             {
-              className: Z.row,
+              className: X.row,
               children: [
-                (0, Y.jsx)(`dt`, { className: Z.label, children: e }),
-                (0, Y.jsx)(`dd`, {
-                  className: Z.value,
-                  children: (0, Y.jsx)(b, { dir: `ltr`, children: t }),
+                (0, q.jsx)(`dt`, { className: X.label, children: e }),
+                (0, q.jsx)(`dd`, {
+                  className: X.value,
+                  children: (0, q.jsx)(b, { dir: `ltr`, children: t }),
                 }),
               ],
             },
@@ -605,28 +603,28 @@ function Be() {
           ),
         ),
       }),
-      (0, Y.jsx)(i, {
+      (0, q.jsx)(i, {
         variant: `secondary`,
         size: `md`,
-        onClick: () => void A(),
+        onClick: () => void j(),
         children: e(w ? `developer.buildDetails.copied` : `developer.buildDetails.copy`),
       }),
     ],
   });
 }
-var Ve = { disclosure: `hxsBPzYO`, chevron: `_0a6S4pbj`, chevronOpen: `gvcvOVeL` };
-function He({ label: e, children: t, id: n, defaultOpen: r = !1, "data-testid": i }) {
-  let a = ee((e) => n !== void 0 && e.target === n),
-    [o, s] = (0, J.useState)(r || a);
-  (0, J.useEffect)(() => {
+var He = { disclosure: `hxsBPzYO`, chevron: `_0a6S4pbj`, chevronOpen: `gvcvOVeL` };
+function Ue({ label: e, children: t, id: n, defaultOpen: r = !1, "data-testid": i }) {
+  let a = d((e) => n !== void 0 && e.target === n),
+    [o, s] = (0, K.useState)(r || a);
+  (0, K.useEffect)(() => {
     a && s(!0);
   }, [a]);
-  let c = (0, J.useId)();
-  return (0, Y.jsxs)(`div`, {
-    className: Ve.disclosure,
+  let c = (0, K.useId)();
+  return (0, q.jsxs)(`div`, {
+    className: He.disclosure,
     id: n,
     children: [
-      (0, Y.jsx)(j, {
+      (0, q.jsx)(M, {
         as: `button`,
         type: `button`,
         label: e,
@@ -634,17 +632,17 @@ function He({ label: e, children: t, id: n, defaultOpen: r = !1, "data-testid": 
         "aria-controls": c,
         onClick: () => s((e) => !e),
         "data-testid": i,
-        children: (0, Y.jsx)(ge, {
+        children: (0, q.jsx)(_e, {
           width: 24,
           height: 24,
-          className: [Ve.chevron, o ? Ve.chevronOpen : ``].filter(Boolean).join(` `),
+          className: [He.chevron, o ? He.chevronOpen : ``].filter(Boolean).join(` `),
         }),
       }),
-      o && (0, Y.jsx)(`div`, { id: c, children: t }),
+      o && (0, q.jsx)(`div`, { id: c, children: t }),
     ],
   });
 }
-var Q = {
+var Z = {
     buildDetails: `wNhLlO0M`,
     disclosureBody: `WZUWXMyf`,
     stackedField: `B8vd9W-7`,
@@ -652,16 +650,16 @@ var Q = {
     stackedInput: `mHnv5FKD`,
     infoList: `XqGV2CuL`,
   },
-  Ue = [
+  We = [
     { minutes: 60, tier: `slow` },
     { minutes: 20, tier: `normal` },
     { minutes: 5, tier: `fast` },
     { minutes: 1, tier: `turbo` },
   ];
-function We(e) {
-  return Ue.find((t) => t.minutes === e) ?? null;
+function Ge(e) {
+  return We.find((t) => t.minutes === e) ?? null;
 }
-var $ = {
+var Q = {
   message: `CZ-jnbyD`,
   section: `C501C9Cr`,
   sections: `Oxqv4QN3`,
@@ -674,18 +672,18 @@ var $ = {
   codeRow: `_4GMvX7JV`,
   code: `KOCM4vnk`,
 };
-function Ge({ state: e, onClose: t }) {
-  let { t: n } = V(`settings`),
-    { t: r } = V(`errors`);
-  return (0, Y.jsx)(o, {
+function Ke({ state: e, onClose: t }) {
+  let { t: n } = B(`settings`),
+    { t: r } = B(`errors`);
+  return (0, q.jsx)(o, {
     isOpen: !0,
     onClose: t,
     title: n(`developer.installCheck.modalTitle`),
     size: `lg`,
     bodyScroll: !0,
     "data-testid": z.settingsPage.installCheckModal,
-    footer: (0, Y.jsx)(l, {
-      children: (0, Y.jsx)(i, {
+    footer: (0, q.jsx)(l, {
+      children: (0, q.jsx)(i, {
         type: `button`,
         variant: `primary`,
         onClick: t,
@@ -695,94 +693,94 @@ function Ge({ state: e, onClose: t }) {
     }),
     children:
       e.kind === `failed`
-        ? (0, Y.jsx)(Ke, {
+        ? (0, q.jsx)(qe, {
             testId: z.settingsPage.installCheckFailed,
             title: n(`developer.installCheck.failedTitle`),
-            body: P(e.error, r),
+            body: L(e.error, r),
           })
         : e.result.status === `busy`
-          ? (0, Y.jsx)(Ke, {
+          ? (0, q.jsx)(qe, {
               testId: z.settingsPage.installCheckBusy,
               title: n(`developer.installCheck.refusedTitle`),
               body: n(`developer.installCheck.refusedBody`),
             })
           : e.result.status === `clean`
-            ? (0, Y.jsx)(Ke, {
+            ? (0, q.jsx)(qe, {
                 testId: z.settingsPage.installCheckAllClear,
                 title: n(`developer.installCheck.allClearTitle`),
                 body: n(`developer.installCheck.allClearBody`),
               })
-            : (0, Y.jsx)(qe, { result: e.result }),
+            : (0, q.jsx)(Je, { result: e.result }),
   });
 }
-function Ke({ testId: e, title: t, body: r }) {
-  return (0, Y.jsxs)(`div`, {
-    className: $.message,
+function qe({ testId: e, title: t, body: r }) {
+  return (0, q.jsxs)(`div`, {
+    className: Q.message,
     "data-testid": e,
     children: [
-      (0, Y.jsx)(n, { as: `p`, variant: `heading-sm`, className: $.title, children: t }),
-      (0, Y.jsx)(n, { as: `p`, variant: `body-md`, color: `secondary`, children: r }),
+      (0, q.jsx)(n, { as: `p`, variant: `heading-sm`, className: Q.title, children: t }),
+      (0, q.jsx)(n, { as: `p`, variant: `body-md`, color: `secondary`, children: r }),
     ],
   });
 }
-function qe({ result: e }) {
-  return (0, Y.jsxs)(`div`, {
-    className: $.sections,
+function Je({ result: e }) {
+  return (0, q.jsxs)(`div`, {
+    className: Q.sections,
     children: [
-      (0, Y.jsx)(Ye, { findings: e.findings }),
-      e.gamesToRepair.length > 0 && (0, Y.jsx)(Xe, { games: e.gamesToRepair }),
-      (0, Y.jsx)(Ze, { result: e }),
+      (0, q.jsx)(Xe, { findings: e.findings }),
+      e.gamesToRepair.length > 0 && (0, q.jsx)(Ze, { games: e.gamesToRepair }),
+      (0, q.jsx)(Qe, { result: e }),
     ],
   });
 }
-function Je({ children: e }) {
-  return (0, Y.jsx)(n, { as: `h3`, variant: `heading-sm`, className: $.title, children: e });
+function Ye({ children: e }) {
+  return (0, q.jsx)(n, { as: `h3`, variant: `heading-sm`, className: Q.title, children: e });
 }
-function Ye({ findings: e }) {
-  let { t } = V(`settings`);
-  return (0, Y.jsxs)(`section`, {
-    className: $.section,
+function Xe({ findings: e }) {
+  let { t } = B(`settings`);
+  return (0, q.jsxs)(`section`, {
+    className: Q.section,
     children: [
-      (0, Y.jsx)(Je, { children: t(`developer.installCheck.problemsTitle`) }),
-      (0, Y.jsx)(`ul`, {
-        className: $.list,
-        children: e.map((e, t) => (0, Y.jsx)(Qe, { finding: e }, t)),
+      (0, q.jsx)(Ye, { children: t(`developer.installCheck.problemsTitle`) }),
+      (0, q.jsx)(`ul`, {
+        className: Q.list,
+        children: e.map((e, t) => (0, q.jsx)($e, { finding: e }, t)),
       }),
     ],
   });
 }
-function Xe({ games: e }) {
-  let { t } = V(`settings`);
-  return (0, Y.jsxs)(`section`, {
-    className: $.section,
+function Ze({ games: e }) {
+  let { t } = B(`settings`);
+  return (0, q.jsxs)(`section`, {
+    className: Q.section,
     "data-testid": z.settingsPage.installCheckRepairList,
     children: [
-      (0, Y.jsx)(Je, { children: t(`developer.installCheck.repairTitle`) }),
-      (0, Y.jsx)(n, {
+      (0, q.jsx)(Ye, { children: t(`developer.installCheck.repairTitle`) }),
+      (0, q.jsx)(n, {
         as: `p`,
         variant: `body-md`,
         color: `secondary`,
         children: t(`developer.installCheck.repairBody`),
       }),
-      (0, Y.jsx)(`ul`, {
-        className: $.list,
+      (0, q.jsx)(`ul`, {
+        className: Q.list,
         children: e.map((e) =>
-          (0, Y.jsxs)(
+          (0, q.jsxs)(
             `li`,
             {
-              className: $.repairGame,
+              className: Q.repairGame,
               "data-testid": z.settingsPage.installCheckRepairGame,
               "data-artifact-id": e.artifactId,
               children: [
-                (0, Y.jsx)(`span`, {
-                  className: $.wrap,
+                (0, q.jsx)(`span`, {
+                  className: Q.wrap,
                   children: t(`developer.installCheck.repairGame`, {
                     title: e.title,
                     artifactId: e.artifactId,
                   }),
                 }),
-                (0, Y.jsx)(`span`, {
-                  className: $.secondary,
+                (0, q.jsx)(`span`, {
+                  className: Q.secondary,
                   children: t(`developer.installCheck.repairFolder`, { dir: e.installDir }),
                 }),
               ],
@@ -794,46 +792,46 @@ function Xe({ games: e }) {
     ],
   });
 }
-function Ze({ result: e }) {
-  let { t } = V(`settings`),
-    { t: r } = V(`errors`);
-  return (0, Y.jsxs)(`section`, {
-    className: $.section,
+function Qe({ result: e }) {
+  let { t } = B(`settings`),
+    { t: r } = B(`errors`);
+  return (0, q.jsxs)(`section`, {
+    className: Q.section,
     children: [
-      (0, Y.jsx)(Je, { children: t(`developer.installCheck.uploadTitle`) }),
+      (0, q.jsx)(Ye, { children: t(`developer.installCheck.uploadTitle`) }),
       e.referenceCode
-        ? (0, Y.jsxs)(Y.Fragment, {
+        ? (0, q.jsxs)(q.Fragment, {
             children: [
-              (0, Y.jsx)(n, {
+              (0, q.jsx)(n, {
                 as: `p`,
                 variant: `body-md`,
                 color: `secondary`,
                 children: t(`developer.installCheck.uploadBody`),
               }),
-              (0, Y.jsx)($e, { code: e.referenceCode }),
+              (0, q.jsx)(et, { code: e.referenceCode }),
             ],
           })
-        : (0, Y.jsx)(n, {
+        : (0, q.jsx)(n, {
             as: `p`,
             variant: `body-md`,
             color: `critical`,
             "data-testid": z.settingsPage.installCheckUploadError,
-            children: t(`developer.installCheck.uploadFailed`, { error: P(e.uploadError, r) }),
+            children: t(`developer.installCheck.uploadFailed`, { error: L(e.uploadError, r) }),
           }),
     ],
   });
 }
-function Qe({ finding: e }) {
-  let { t } = V(`settings`),
+function $e({ finding: e }) {
+  let { t } = B(`settings`),
     n = { subject: e.subject, artifactId: e.artifactId ?? ``, detail: e.detail ?? `` };
-  return (0, Y.jsx)(`li`, {
-    className: $.finding,
+  return (0, q.jsx)(`li`, {
+    className: Q.finding,
     "data-testid": z.settingsPage.installCheckFinding,
     "data-problem": e.problem,
     "data-action": e.action,
     "data-severity": e.severity,
-    children: (0, Y.jsx)(`span`, {
-      className: $.wrap,
+    children: (0, q.jsx)(`span`, {
+      className: Q.wrap,
       children: t(`developer.installCheck.row`, {
         problem: t(`developer.installCheck.problem.${e.problem}`, n),
         action: t(`developer.installCheck.fix.${e.action}`, n),
@@ -841,18 +839,18 @@ function Qe({ finding: e }) {
     }),
   });
 }
-function $e({ code: e }) {
-  let { t } = V(`settings`),
-    [n, r] = (0, J.useState)(!1);
-  return (0, Y.jsxs)(`div`, {
-    className: $.codeRow,
+function et({ code: e }) {
+  let { t } = B(`settings`),
+    [n, r] = (0, K.useState)(!1);
+  return (0, q.jsxs)(`div`, {
+    className: Q.codeRow,
     children: [
-      (0, Y.jsx)(`code`, {
-        className: $.code,
+      (0, q.jsx)(`code`, {
+        className: Q.code,
         "data-testid": z.settingsPage.installCheckCode,
-        children: (0, Y.jsx)(b, { dir: `ltr`, children: D(e) }),
+        children: (0, q.jsx)(b, { dir: `ltr`, children: v(e) }),
       }),
-      (0, Y.jsx)(i, {
+      (0, q.jsx)(i, {
         type: `button`,
         variant: `secondary`,
         size: `sm`,
@@ -868,35 +866,35 @@ function $e({ code: e }) {
     ],
   });
 }
-function et() {
-  let { t: e, i18n: t } = V(`settings`),
-    [n, r] = (0, J.useState)(!1),
-    [a, o] = (0, J.useState)(null),
+function tt() {
+  let { t: e, i18n: t } = B(`settings`),
+    [n, r] = (0, K.useState)(!1),
+    [a, o] = (0, K.useState)(null),
     s = async () => {
       r(!0);
       try {
-        let e = await _e.runInstallCheck(t.language, w);
+        let e = await ve.runInstallCheck(t.language, T);
         e.status === `ok`
           ? o({ kind: `result`, result: e.data })
           : (R(`warn`, `Settings.Staff.InstallCheckFailed`, `install data check failed`, {
-              ...N(e.error),
+              ...P(e.error),
             }),
             o({ kind: `failed`, error: e.error }));
       } catch (e) {
-        R(`warn`, `Settings.Staff.InstallCheckFailed`, `install data check failed`, { ...N(e) }),
+        R(`warn`, `Settings.Staff.InstallCheckFailed`, `install data check failed`, { ...P(e) }),
           o({ kind: `failed`, error: e });
       } finally {
         r(!1);
       }
     };
-  return (0, Y.jsxs)(Y.Fragment, {
+  return (0, q.jsxs)(q.Fragment, {
     children: [
-      (0, Y.jsx)(j, {
+      (0, q.jsx)(M, {
         id: `install-check`,
         label: e(`developer.installCheck.title`),
         description: e(`developer.installCheck.description`),
         "data-testid": z.settingsPage.installCheckRow,
-        children: (0, Y.jsx)(i, {
+        children: (0, q.jsx)(i, {
           variant: `secondary`,
           size: `md`,
           disabled: n,
@@ -907,13 +905,13 @@ function et() {
           children: e(n ? `developer.installCheck.busy` : `developer.installCheck.action`),
         }),
       }),
-      a && (0, Y.jsx)(Ge, { state: a, onClose: () => o(null) }),
+      a && (0, q.jsx)(Ke, { state: a, onClose: () => o(null) }),
     ],
   });
 }
-var tt = `staff-cdn-mirrors`,
-  nt = `default`;
-function rt(e) {
+var nt = `staff-cdn-mirrors`,
+  rt = `default`;
+function it(e) {
   let t = e.trim();
   if (t.includes(`?`) || t.includes(`#`)) return null;
   let n;
@@ -930,30 +928,30 @@ function rt(e) {
     ? n.origin
     : null;
 }
-function it(e) {
+function at(e) {
   if (!Array.isArray(e)) return [];
   let t = [];
   for (let n of e) {
     if (typeof n != `object` || !n) continue;
     let { label: e, origin: r } = n;
     if (typeof r != `string`) continue;
-    let i = rt(r);
+    let i = it(r);
     i === null ||
       t.some((e) => e.origin === i) ||
       t.push({ origin: i, label: typeof e == `string` && e.trim() ? e : i });
   }
   return t.sort((e, t) => e.label.localeCompare(t.label));
 }
-function at() {
-  let e = q(tt, []);
-  return (0, J.useMemo)(() => it(e), [e]);
-}
 function ot() {
-  let e = at(),
-    { data: t } = G(),
-    n = O(`preferredCdnOrigin`),
+  let e = ye(nt, []);
+  return (0, K.useMemo)(() => at(e), [e]);
+}
+function st() {
+  let e = ot(),
+    { data: t } = W(),
+    n = k(`preferredCdnOrigin`),
     r = t?.preferredCdnOrigin,
-    i = r ? rt(r) : null;
+    i = r ? it(r) : null;
   return {
     mirrors: e,
     selected: e.find((e) => e.origin === i)?.origin ?? `default`,
@@ -961,14 +959,14 @@ function ot() {
     disabled: !t,
   };
 }
-function st() {
-  let { t: e } = V(`settings`),
-    t = ot(),
+function ct() {
+  let { t: e } = B(`settings`),
+    t = st(),
     n = [
       {
-        value: nt,
+        value: rt,
         label: e(`developer.preferredCdn.default`),
-        testId: `${z.settingsPage.preferredCdnOption}-${nt}`,
+        testId: `${z.settingsPage.preferredCdnOption}-${rt}`,
       },
       ...t.mirrors.map((e) => ({
         value: e.origin,
@@ -977,14 +975,14 @@ function st() {
       })),
     ],
     r = n.find((e) => e.value === t.selected)?.label ?? ``;
-  return (0, Y.jsx)(j, {
+  return (0, q.jsx)(M, {
     id: `preferred-cdn`,
     label: e(`developer.preferredCdn.label`),
     description: e(`developer.preferredCdn.description`),
     "data-testid": z.settingsPage.preferredCdnDropdown,
     children: ({ labelId: e, descriptionId: i }) =>
-      (0, Y.jsx)(H, {
-        trigger: (0, Y.jsx)(k, { label: r }),
+      (0, q.jsx)(H, {
+        trigger: (0, q.jsx)(A, { label: r }),
         items: n,
         onSelect: t.select,
         selectedValue: t.selected,
@@ -996,132 +994,132 @@ function st() {
       }),
   });
 }
-var ct = `dev-build-polling-tiers`,
-  lt = { fast: 10, turbo: 2 };
-function ut(e, t) {
+var lt = `dev-build-polling-tiers`,
+  ut = { fast: 10, turbo: 2 };
+function dt(e, t) {
   let n = (t) => {
     let n = e?.[t];
-    return typeof n == `number` && Number.isFinite(n) && n > 0 ? n : lt[t];
+    return typeof n == `number` && Number.isFinite(n) && n > 0 ? n : ut[t];
   };
   return { normal: t, fast: n(`fast`), turbo: n(`turbo`) };
 }
-var dt = [`normal`, `fast`, `turbo`];
-function ft() {
-  return M({
+var ft = [`normal`, `fast`, `turbo`];
+function pt() {
+  return I({
     queryKey: [`social-overlay-defaults`],
-    queryFn: () => K(`get_social_overlay_defaults`),
+    queryFn: () => G(`get_social_overlay_defaults`),
     staleTime: 1 / 0,
     gcTime: 1 / 0,
   });
 }
-var pt = `game-update-check-interval`,
-  mt = `game-update-check-jitter`;
-function ht() {
-  let { t: e } = V(`settings`),
-    t = I(),
-    { data: n = null } = G(),
-    r = y(),
-    [i, a] = (0, J.useState)(null),
-    [o, s] = (0, J.useState)(`idle`),
-    [c, l] = (0, J.useState)(null),
-    { data: d } = ft(),
-    f = n?.socialOverlayUrl ?? ``,
-    p = i ?? f,
-    h = (0, J.useCallback)((e) => {
+var mt = `game-update-check-interval`,
+  ht = `game-update-check-jitter`;
+function gt() {
+  let { t: e } = B(`settings`),
+    t = F(),
+    { data: n = null } = W(),
+    r = w(),
+    [i, a] = (0, K.useState)(null),
+    [o, s] = (0, K.useState)(`idle`),
+    [c, l] = (0, K.useState)(null),
+    { data: u } = pt(),
+    d = n?.socialOverlayUrl ?? ``,
+    f = i ?? d,
+    p = (0, K.useCallback)((e) => {
       a(e), s((e) => (e === `error` ? `idle` : e));
     }, []),
-    _ = (0, J.useCallback)(async () => {
-      let e = p.trim();
+    m = (0, K.useCallback)(async () => {
+      let e = f.trim();
       s(`applying`), l(null);
       try {
-        await K(`patch_settings`, { patch: { socialOverlayUrl: e === `` ? null : e } });
+        await G(`patch_settings`, { patch: { socialOverlayUrl: e === `` ? null : e } });
       } catch (e) {
         R(
           `warn`,
           `Settings.Staff.SocialOverlayUrlSaveFailed`,
           `Failed to set the social overlay URL`,
-          { ...N(e), context: { error: e } },
+          { ...P(e), context: { error: e } },
         ),
           l(e && typeof e == `object` && `message` in e ? String(e.message) : null),
           s(`error`);
         return;
       }
       try {
-        await T();
+        await E();
       } catch (e) {
         R(
           `warn`,
           `Settings.Staff.SocialOverlayRelaunchFailed`,
           `Failed to relaunch for the social overlay build`,
-          { ...N(e), context: { error: e } },
+          { ...P(e), context: { error: e } },
         ),
           s(`idle`);
       }
-    }, [p]),
-    v = u(),
-    b = v.value,
-    S = q(pt, 20),
-    C = q(mt, 1.5),
-    ee = ut(q(ct, null), S),
-    te = Number.isFinite(S) ? S : 20,
-    ne = Number.isFinite(C) && C > 0 ? C : 0,
-    w = Math.max(1, Math.round(te)),
-    re = Math.max(w, Math.round(te * (1 + ne))),
-    E = (t) =>
+    }, [f]),
+    g = y(),
+    _ = g.value,
+    v = ye(mt, 20),
+    b = ye(ht, 1.5),
+    x = dt(ye(lt, null), v),
+    S = Number.isFinite(v) ? v : 20,
+    ee = Number.isFinite(b) && b > 0 ? b : 0,
+    T = Math.max(1, Math.round(S)),
+    te = Math.max(T, Math.round(S * (1 + ee))),
+    ne = (t) =>
       t === `normal`
-        ? e(`developer.buildPolling.options.normal`, { min: w, max: re })
-        : e(`developer.buildPolling.options.${t}`, { minutes: ee[t] }),
-    D = dt.map((e) => ({ value: e, label: E(e) })),
-    O = E(n?.devBuildPollingTierChoice ?? `turbo`),
-    k = m((e) => e.cdnBaseUrls),
-    A = m((e) => e.currentVersion),
-    j = x((e) => e.version),
-    M = x((e) => e.status),
-    ae = x((e) => e.errorKind),
-    oe = x((e) => e.errorFileName),
-    P = x((e) => e.lazy),
-    F = x((e) => e.source),
-    se = x((e) => e.buildinfoPath),
-    ce = x((e) => ie(e.progress));
-  (0, J.useEffect)(() => {
-    let { source: e, status: t, setSource: n } = x.getState();
+        ? e(`developer.buildPolling.options.normal`, { min: T, max: te })
+        : e(`developer.buildPolling.options.${t}`, { minutes: x[t] }),
+    re = ft.map((e) => ({ value: e, label: ne(e) })),
+    k = ne(n?.devBuildPollingTierChoice ?? `turbo`),
+    A = O((e) => e.cdnBaseUrls),
+    j = O((e) => e.currentVersion),
+    M = D((e) => e.version),
+    N = D((e) => e.status),
+    ie = D((e) => e.errorKind),
+    ae = D((e) => e.errorFileName),
+    oe = D((e) => e.lazy),
+    I = D((e) => e.source),
+    L = D((e) => e.buildinfoPath),
+    se = D((e) => C(e.progress));
+  (0, K.useEffect)(() => {
+    let { source: e, status: t, setSource: n } = D.getState();
     e !== `version` && t !== `patching` && t !== `staged` && n(`version`);
   }, []);
-  let z = F === `version` ? j.trim() : (se ?? ``),
-    B = (0, J.useCallback)(async () => {
-      if (!z || b === null) return;
-      let e = x.getState();
+  let z = I === `version` ? M.trim() : (L ?? ``),
+    le = (0, K.useCallback)(async () => {
+      if (!z || _ === null) return;
+      let e = D.getState();
       if (e.status === `patching`) return;
-      let n = P ? `lazy` : `install`;
-      e.start(F === `version` ? z : ``, n);
+      let n = oe ? `lazy` : `install`;
+      e.start(I === `version` ? z : ``, n);
       try {
-        let e = await g({
-          source: F,
+        let e = await h({
+          source: I,
           target: z,
           mode: n,
-          currentVersion: A,
-          cdnBaseUrls: k,
-          releaseChannel: b,
+          currentVersion: j,
+          cdnBaseUrls: A,
+          releaseChannel: _,
           queryClient: t,
         });
         if (e) {
-          x.getState().finish(`error`, e.kind, e.fileName), gt(e.error);
+          D.getState().finish(`error`, e.kind, e.fileName), _t(e.error);
           return;
         }
         if (n === `lazy`) {
-          x.getState().finish(`staged`);
+          D.getState().finish(`staged`);
           return;
         }
-        await T();
+        await E();
       } catch (e) {
-        gt(e), x.getState().finish(`error`);
+        _t(e), D.getState().finish(`error`);
       }
-    }, [z, F, P, k, A, b, t]),
-    H = (0, J.useCallback)(async () => {
+    }, [z, I, oe, A, j, _, t]),
+    H = (0, K.useCallback)(async () => {
       try {
-        let { open: t } = await L(
+        let { open: t } = await ce(
             async () => {
-              let { open: e } = await import(`./dist-js-BTxg4n4W.js`);
+              let { open: e } = await import(`./dist-js-CKYiXoE2.js`);
               return { open: e };
             },
             __vite__mapDeps([4, 2, 1, 3]),
@@ -1130,34 +1128,34 @@ function ht() {
             multiple: !1,
             filters: [{ name: e(`developer.patchBuildinfoFilter`), extensions: [`json`] }],
           });
-        typeof n == `string` && n && x.getState().setBuildinfoPath(n);
+        typeof n == `string` && n && D.getState().setBuildinfoPath(n);
       } catch (e) {
         R(`warn`, `Settings.Staff.PatchBundlePickFailed`, `Patch to tag file picker failed`, {
-          ...N(e),
+          ...P(e),
           context: { error: e },
         });
       }
     }, [e]),
-    [U, de] = (0, J.useState)(`idle`),
-    W = (0, J.useCallback)(async () => {
+    [U, de] = (0, K.useState)(`idle`),
+    fe = (0, K.useCallback)(async () => {
       de(`restarting`);
       try {
-        await T();
+        await E();
       } catch (e) {
         R(`warn`, `Settings.Staff.RestartFailed`, `Restart failed`, {
-          ...N(e),
+          ...P(e),
           context: { error: e },
         }),
           de(`error`);
       }
     }, []),
-    [fe, pe] = (0, J.useState)(() => le() === `rtl`),
-    me = (0, J.useCallback)((e) => {
-      pe(e), ue(e ? `rtl` : null), window.location.reload();
+    [pe, me] = (0, K.useState)(() => V() === `rtl`),
+    he = (0, K.useCallback)((e) => {
+      me(e), ue(e ? `rtl` : null), window.location.reload();
     }, []),
-    he = x((e) => e.setVersion),
-    ge = x((e) => e.setLazy),
-    _e = x((e) => e.setSource);
+    ge = D((e) => e.setVersion),
+    _e = D((e) => e.setLazy),
+    ve = D((e) => e.setSource);
   return {
     environment: {
       label: r.label,
@@ -1167,62 +1165,62 @@ function ht() {
       locked: r.locked,
     },
     releaseChannel: {
-      label: v.label,
-      options: v.options,
-      onSelect: v.onSelect,
-      disabled: v.disabled,
-      value: b,
+      label: g.label,
+      options: g.options,
+      onSelect: g.onSelect,
+      disabled: g.disabled,
+      value: _,
     },
-    buildPolling: { label: O, options: D },
+    buildPolling: { label: k, options: re },
     socialOverlay: {
-      url: p,
-      onUrlChange: h,
-      run: _,
+      url: f,
+      onUrlChange: p,
+      run: m,
       status: o,
       errorMessage: c,
-      placeholder: d?.suggestedUrl ?? ``,
-      disabled: n === null || o === `applying` || p.trim() === f.trim(),
+      placeholder: u?.suggestedUrl ?? ``,
+      disabled: n === null || o === `applying` || f.trim() === d.trim(),
     },
     patch: {
-      version: j,
-      onVersionChange: he,
-      run: B,
-      status: M,
-      errorKind: ae,
-      errorFileName: oe,
-      percent: M === `patching` ? ce : null,
-      lazy: P,
-      onLazyChange: ge,
-      source: F,
-      onSourceChange: _e,
-      buildinfoPath: se,
+      version: M,
+      onVersionChange: ge,
+      run: le,
+      status: N,
+      errorKind: ie,
+      errorFileName: ae,
+      percent: N === `patching` ? se : null,
+      lazy: oe,
+      onLazyChange: _e,
+      source: I,
+      onSourceChange: ve,
+      buildinfoPath: L,
       browse: H,
-      disabled: !z || M === `patching` || b === null,
-      switchesToManual: b !== null && b !== `manual`,
+      disabled: !z || N === `patching` || _ === null,
+      switchesToManual: _ !== null && _ !== `manual`,
     },
-    restart: { run: W, status: U, disabled: U === `restarting` },
-    forceRtl: { enabled: fe, onChange: me },
+    restart: { run: fe, status: U, disabled: U === `restarting` },
+    forceRtl: { enabled: pe, onChange: he },
   };
 }
-function gt(e) {
+function _t(e) {
   R(`warn`, `Settings.Staff.PatchToTagFailed`, `Patch to tag failed`, {
-    ...N(e),
+    ...P(e),
     context: { error: e },
   });
 }
-var _t = [`egsZeroTrustStatus`],
-  vt = 3e5;
-function yt(e) {
-  return K(`egs_zero_trust`, { action: e });
+var vt = [`egsZeroTrustStatus`],
+  yt = 3e5;
+function $(e) {
+  return G(`egs_zero_trust`, { action: e });
 }
 function bt() {
-  let { data: e } = G(),
+  let { data: e } = W(),
     t = e?.egsZeroTrust ?? !1;
-  return M({
-    queryKey: [..._t, t],
-    queryFn: async () => (await yt({ kind: `status` })).status,
+  return I({
+    queryKey: [...vt, t],
+    queryFn: async () => (await $({ kind: `status` })).status,
     enabled: t,
-    refetchInterval: t ? vt : !1,
+    refetchInterval: t ? yt : !1,
   });
 }
 function xt(e, t = Date.now()) {
@@ -1230,25 +1228,25 @@ function xt(e, t = Date.now()) {
   return n != null && n > t;
 }
 function St() {
-  let { t: e, i18n: t } = V(`settings`),
-    n = I(),
-    { data: r = null } = G(),
-    i = O(`egsZeroTrust`),
+  let { t: e, i18n: t } = B(`settings`),
+    n = F(),
+    { data: r = null } = W(),
+    i = k(`egsZeroTrust`),
     { data: a } = bt(),
     o = r?.egsZeroTrust ?? !1,
-    [s, c] = (0, J.useState)(`idle`),
-    [l, u] = (0, J.useState)(``),
-    [d, f] = (0, J.useState)(`idle`),
-    [p, m] = (0, J.useState)(null),
-    h = (0, J.useCallback)(() => n.invalidateQueries({ queryKey: _t }), [n]),
-    g = (0, J.useCallback)(async () => {
+    [s, c] = (0, K.useState)(`idle`),
+    [l, u] = (0, K.useState)(``),
+    [d, f] = (0, K.useState)(`idle`),
+    [p, m] = (0, K.useState)(null),
+    h = (0, K.useCallback)(() => n.invalidateQueries({ queryKey: vt }), [n]),
+    g = (0, K.useCallback)(async () => {
       c(`busy`);
       try {
-        let e = (await yt({ kind: `signIn` })).signIn;
+        let e = (await $({ kind: `signIn` })).signIn;
         c(e === `cancelled` ? `cancelled` : e === `timedOut` ? `timedOut` : `idle`);
       } catch (e) {
         R(`warn`, `Settings.Staff.EgsV2SignInFailed`, `EGS Zero Trust sign-in failed`, {
-          ...N(e),
+          ...P(e),
           context: { error: e },
         }),
           c(`error`);
@@ -1256,34 +1254,34 @@ function St() {
         h();
       }
     }, [h]),
-    _ = (0, J.useCallback)(async () => {
+    _ = (0, K.useCallback)(async () => {
       try {
-        return !xt((await yt({ kind: `status` })).status);
+        return !xt((await $({ kind: `status` })).status);
       } catch (e) {
         return (
           R(
             `warn`,
             `Settings.Staff.EgsV2StatusReadFailed`,
             `EGS Zero Trust status read failed; not signing in`,
-            { ...N(e) },
+            { ...P(e) },
           ),
           !1
         );
       }
     }, []),
-    v = (0, J.useCallback)(
+    v = (0, K.useCallback)(
       async (e) => {
         (await i.setValue(e)) && (e && (await _()) ? await g() : h());
       },
       [i, h, _, g],
     ),
-    y = (0, J.useCallback)((e) => {
+    y = (0, K.useCallback)((e) => {
       u(e), f((e) => (e === `error` ? `idle` : e));
     }, []),
-    b = (0, J.useCallback)(async () => {
+    b = (0, K.useCallback)(async () => {
       f(`applying`), m(null);
       try {
-        let e = await yt({ kind: `applyToken`, paste: l });
+        let e = await $({ kind: `applyToken`, paste: l });
         if (e.tokenRejected !== null) {
           m(e.tokenRejected), f(`error`);
           return;
@@ -1291,7 +1289,7 @@ function St() {
         u(``), f(`idle`);
       } catch (e) {
         R(`warn`, `Settings.Staff.EgsV2TokenApplyFailed`, `EGS Zero Trust token was not applied`, {
-          ...N(e),
+          ...P(e),
         }),
           m(`failed`),
           f(`error`);
@@ -1299,16 +1297,16 @@ function St() {
         h();
       }
     }, [l, h]),
-    x = (0, J.useCallback)(async () => {
+    x = (0, K.useCallback)(async () => {
       if (a)
         try {
-          await K(`open_url`, { url: `https://${a.storeHost}/zerotrust` });
+          await G(`open_url`, { url: `https://${a.storeHost}/zerotrust` });
         } catch (e) {
           R(
             `warn`,
             `Settings.Staff.EgsV2OpenInBrowserFailed`,
             `failed to open the Zero Trust page`,
-            { ...N(e) },
+            { ...P(e) },
           );
         }
     }, [a]),
@@ -1361,681 +1359,709 @@ function Ct(e, t, n, r = Date.now()) {
 }
 var wt = [`default`, `lowResources`, `custom`],
   Tt = [`version`, `localFile`],
-  Et = [`stable`, `stage`, `canary`, `manual`];
-function Dt({ onViewLdFlags: e, onViewAdvancedPerformance: o, onViewV1Migration: l }) {
-  let { t: u } = V([`settings`, `app`]),
-    { data: d = null } = G(),
-    m = ht(),
-    h = f(),
-    g = St(),
-    y = at().length > 0,
-    b = kt(),
-    x = b.profile,
-    S = re(),
-    te = C(),
-    ne = se(),
-    w = O(`devBuildPollingTierChoice`),
-    T = O(`externalRescanIntervalMinutes`),
-    ie = O(`retryCanceledUpdates`),
-    E = O(`autoUpdateInactiveTitles`),
-    D = O(`showBuildBadges`),
-    M = O(`showPerformanceOverlay`),
-    N = O(`showLogConsole`),
-    oe = ae(),
-    P = O(`showDownloadDebugInfo`),
-    F = O(`hideSocialPanel`),
-    I = O(`fabStyleOverrides`),
-    { rebuildWebview: ce } = _(),
-    L = d === null,
-    R = v(),
-    B = (e) => {
-      let t = We(e);
-      return u(
+  Et = [`follow`, `on`, `off`],
+  Dt = [`stable`, `stage`, `canary`, `manual`];
+function Ot({ onViewLdFlags: e, onViewAdvancedPerformance: o, onViewV1Migration: l }) {
+  let { t: p } = B([`settings`, `app`]),
+    { data: m = null } = W(),
+    h = gt(),
+    v = u(),
+    y = St(),
+    b = ot().length > 0,
+    x = At(),
+    C = x.profile,
+    ee = S(),
+    w = _(),
+    T = ae(),
+    E = k(`devBuildPollingTierChoice`),
+    D = k(`externalRescanIntervalMinutes`),
+    te = k(`retryCanceledUpdates`),
+    ne = k(`autoUpdateInactiveTitles`),
+    O = k(`showBuildBadges`),
+    N = k(`showPerformanceOverlay`),
+    P = k(`showLogConsole`),
+    F = oe(),
+    I = k(`showDownloadDebugInfo`),
+    L = k(`hideSocialPanel`),
+    se = k(`fabStyleOverrides`),
+    ce = k(`clipsDebugOverride`),
+    R = ie(),
+    { rebuildWebview: le } = g(),
+    V = m === null,
+    ue = re(),
+    U = (e) => {
+      let t = Ge(e);
+      return p(
         t
           ? `settings:developer.externalRescan.options.${t.tier}`
           : `settings:developer.externalRescan.option`,
         { minutes: e },
       );
     };
-  return (0, Y.jsxs)(a, {
+  return (0, q.jsxs)(a, {
     gap: `48`,
     fullWidth: !0,
     "data-testid": z.settingsPage.egStaffSection,
     children: [
-      (0, Y.jsxs)(A, {
+      (0, q.jsxs)(j, {
         headingStyle: `heading`,
-        heading: u(`settings:developer.groups.build`),
+        heading: p(`settings:developer.groups.build`),
         children: [
-          (0, Y.jsx)(He, {
+          (0, q.jsx)(Ue, {
             id: `build-details`,
-            label: u(`settings:sections.developerBuild`),
-            children: (0, Y.jsx)(`div`, {
-              className: Q.buildDetails,
-              children: (0, Y.jsx)(Be, {}),
+            label: p(`settings:sections.developerBuild`),
+            children: (0, q.jsx)(`div`, {
+              className: Z.buildDetails,
+              children: (0, q.jsx)(Ve, {}),
             }),
           }),
-          R &&
-            (0, Y.jsx)(He, {
-              id: `clips-staff`,
-              label: u(`app:clips.staff.heading`),
-              "data-testid": z.clips.staffSection,
-              children: (0, Y.jsx)(Pe, {}),
+          R !== `Linux` &&
+            (0, q.jsx)(M, {
+              id: `clips-debug-override`,
+              label: p(`settings:developer.clipsDebugOverride.label`),
+              description: p(`settings:developer.clipsDebugOverride.description`),
+              "data-testid": z.settingsPage.clipsDebugOverride,
+              children: ({ labelId: e, descriptionId: t }) =>
+                (0, q.jsx)(H, {
+                  trigger: (0, q.jsx)(A, {
+                    label: p(
+                      `settings:developer.clipsDebugOverride.options.${m?.clipsDebugOverride ?? `follow`}`,
+                    ),
+                  }),
+                  items: Et.map((e) => ({
+                    value: e,
+                    label: p(`settings:developer.clipsDebugOverride.options.${e}`),
+                    testId: `${z.settingsPage.clipsDebugOverride}-${e}`,
+                  })),
+                  onSelect: (e) => void ce.setValue(e),
+                  matchTriggerWidth: !0,
+                  disabled: V,
+                  "aria-labelledby": e,
+                  "aria-describedby": t,
+                }),
             }),
-          (0, Y.jsx)(j, {
+          ue &&
+            (0, q.jsx)(Ue, {
+              id: `clips-staff`,
+              label: p(`app:clips.staff.heading`),
+              "data-testid": z.clips.staffSection,
+              children: (0, q.jsx)(Fe, {}),
+            }),
+          (0, q.jsx)(M, {
             id: `environment`,
-            label: u(`settings:developer.environment`),
+            label: p(`settings:developer.environment`),
             children: ({ labelId: e }) =>
-              (0, Y.jsx)(H, {
-                trigger: (0, Y.jsx)(k, { label: m.environment.label }),
-                items: m.environment.options,
-                onSelect: m.environment.onSelect,
+              (0, q.jsx)(H, {
+                trigger: (0, q.jsx)(A, { label: h.environment.label }),
+                items: h.environment.options,
+                onSelect: h.environment.onSelect,
                 matchTriggerWidth: !0,
-                disabled: m.environment.disabled,
+                disabled: h.environment.disabled,
                 "aria-labelledby": e,
               }),
           }),
-          (0, Y.jsx)(j, {
+          (0, q.jsx)(M, {
             id: `release-channel`,
-            label: u(`settings:releaseChannel.heading`),
-            info: (0, Y.jsx)(At, {}),
+            label: p(`settings:releaseChannel.heading`),
+            info: (0, q.jsx)(jt, {}),
             "data-testid": z.settingsPage.releaseChannelDropdown,
             children: ({ labelId: e }) =>
-              (0, Y.jsx)(H, {
-                trigger: (0, Y.jsx)(k, { label: m.releaseChannel.label }),
-                items: m.releaseChannel.options,
-                onSelect: m.releaseChannel.onSelect,
+              (0, q.jsx)(H, {
+                trigger: (0, q.jsx)(A, { label: h.releaseChannel.label }),
+                items: h.releaseChannel.options,
+                onSelect: h.releaseChannel.onSelect,
                 matchTriggerWidth: !0,
-                disabled: m.releaseChannel.disabled,
+                disabled: h.releaseChannel.disabled,
                 "aria-labelledby": e,
               }),
           }),
-          (0, Y.jsx)(j, {
+          (0, q.jsx)(M, {
             id: `patch-version`,
             layout: `stacked`,
-            label: u(`settings:developer.patchToTag`),
-            description: m.patch.switchesToManual
-              ? u(`settings:developer.patchSwitchesToManual`)
+            label: p(`settings:developer.patchToTag`),
+            description: h.patch.switchesToManual
+              ? p(`settings:developer.patchSwitchesToManual`)
               : void 0,
             children: ({ labelId: e }) =>
-              (0, Y.jsxs)(`div`, {
-                className: Q.stackedField,
+              (0, q.jsxs)(`div`, {
+                className: Z.stackedField,
                 children: [
-                  (0, Y.jsx)(t, {
-                    label: u(`settings:developer.patchSource.label`),
+                  (0, q.jsx)(t, {
+                    label: p(`settings:developer.patchSource.label`),
                     options: Tt.map((e) => ({
                       value: e,
-                      label: u(`settings:developer.patchSource.${e}`),
+                      label: p(`settings:developer.patchSource.${e}`),
                       testId: `${z.settingsPage.patchSource}-${e}`,
                     })),
-                    value: m.patch.source,
-                    onChange: (e) => m.patch.onSourceChange(e),
-                    disabled: m.patch.status === `patching`,
+                    value: h.patch.source,
+                    onChange: (e) => h.patch.onSourceChange(e),
+                    disabled: h.patch.status === `patching`,
                     "data-testid": z.settingsPage.patchSource,
                   }),
-                  (0, Y.jsxs)(`div`, {
-                    className: Q.stackedFieldControls,
+                  (0, q.jsxs)(`div`, {
+                    className: Z.stackedFieldControls,
                     children: [
-                      m.patch.source === `version`
-                        ? (0, Y.jsx)(s, {
-                            value: m.patch.version,
-                            onChange: m.patch.onVersionChange,
+                      h.patch.source === `version`
+                        ? (0, q.jsx)(s, {
+                            value: h.patch.version,
+                            onChange: h.patch.onVersionChange,
                             dir: `ltr`,
                             spellCheck: !1,
-                            placeholder: u(`settings:developer.patchPlaceholder`),
-                            disabled: m.patch.status === `patching`,
+                            placeholder: p(`settings:developer.patchPlaceholder`),
+                            disabled: h.patch.status === `patching`,
                             "aria-labelledby": e,
-                            className: Q.stackedInput,
+                            className: Z.stackedInput,
                             "data-testid": z.settingsPage.patchVersionField,
                           })
-                        : (0, Y.jsxs)(Y.Fragment, {
+                        : (0, q.jsxs)(q.Fragment, {
                             children: [
-                              (0, Y.jsx)(s, {
-                                value: m.patch.buildinfoPath ?? ``,
+                              (0, q.jsx)(s, {
+                                value: h.patch.buildinfoPath ?? ``,
                                 onChange: () => {},
                                 readOnly: !0,
                                 dir: `ltr`,
-                                placeholder: u(`settings:developer.patchLocalPlaceholder`),
-                                disabled: m.patch.status === `patching`,
+                                placeholder: p(`settings:developer.patchLocalPlaceholder`),
+                                disabled: h.patch.status === `patching`,
                                 "aria-labelledby": e,
-                                className: Q.stackedInput,
+                                className: Z.stackedInput,
                                 "data-testid": z.settingsPage.patchBuildinfoPathField,
                               }),
-                              (0, Y.jsx)(i, {
+                              (0, q.jsx)(i, {
                                 variant: `secondary`,
                                 size: `md`,
                                 "data-testid": z.settingsPage.patchBrowseButton,
-                                onClick: () => void m.patch.browse(),
-                                disabled: m.patch.status === `patching`,
-                                children: u(`settings:developer.patchBrowse`),
+                                onClick: () => void h.patch.browse(),
+                                disabled: h.patch.status === `patching`,
+                                children: p(`settings:developer.patchBrowse`),
                               }),
                             ],
                           }),
-                      (0, Y.jsx)(i, {
+                      (0, q.jsx)(i, {
                         variant: `secondary`,
                         size: `md`,
                         "data-testid": z.settingsPage.patchButton,
-                        onClick: () => void m.patch.run(),
-                        disabled: m.patch.disabled,
-                        loading: m.patch.status === `patching`,
-                        children: u(`settings:developer.patch`),
+                        onClick: () => void h.patch.run(),
+                        disabled: h.patch.disabled,
+                        loading: h.patch.status === `patching`,
+                        children: p(`settings:developer.patch`),
                       }),
                     ],
                   }),
-                  (0, Y.jsx)(r, {
-                    checked: m.patch.lazy,
-                    onClick: () => m.patch.onLazyChange(!m.patch.lazy),
-                    label: u(`settings:developer.patchLazy`),
-                    buttonProps: { disabled: m.patch.status === `patching` },
+                  (0, q.jsx)(r, {
+                    checked: h.patch.lazy,
+                    onClick: () => h.patch.onLazyChange(!h.patch.lazy),
+                    label: p(`settings:developer.patchLazy`),
+                    buttonProps: { disabled: h.patch.status === `patching` },
                     "data-testid": z.settingsPage.patchLazyCheckbox,
                   }),
-                  m.patch.percent !== null &&
-                    (0, Y.jsx)(n, {
+                  h.patch.percent !== null &&
+                    (0, q.jsx)(n, {
                       as: `p`,
                       variant: `ui-sm`,
                       "data-testid": z.settingsPage.patchProgress,
-                      children: u(`settings:developer.patchDownloading`, {
-                        percent: h(m.patch.percent),
+                      children: p(`settings:developer.patchDownloading`, {
+                        percent: v(h.patch.percent),
                       }),
                     }),
-                  m.patch.status === `staged` &&
-                    (0, Y.jsx)(n, {
+                  h.patch.status === `staged` &&
+                    (0, q.jsx)(n, {
                       as: `p`,
                       variant: `ui-sm`,
                       role: `status`,
                       "data-testid": z.settingsPage.patchLazyStaged,
-                      children: u(
-                        m.patch.source === `localFile`
+                      children: p(
+                        h.patch.source === `localFile`
                           ? `settings:developer.patchLocalStaged`
                           : `settings:developer.patchLazyStaged`,
-                        { label: u(`app:update.restartToUpdate`) },
+                        { label: p(`app:update.restartToUpdate`) },
                       ),
                     }),
-                  m.patch.status === `error` &&
-                    (0, Y.jsx)(n, {
+                  h.patch.status === `error` &&
+                    (0, q.jsx)(n, {
                       as: `p`,
                       variant: `ui-sm`,
                       color: `critical`,
                       role: `alert`,
                       "data-testid": z.settingsPage.patchError,
-                      "data-error-kind": m.patch.errorKind,
-                      children: u(`settings:developer.patchError.${m.patch.errorKind}`, {
-                        fileName: m.patch.errorFileName,
+                      "data-error-kind": h.patch.errorKind,
+                      children: p(`settings:developer.patchError.${h.patch.errorKind}`, {
+                        fileName: h.patch.errorFileName,
                       }),
                     }),
                 ],
               }),
           }),
-          (0, Y.jsx)(j, {
+          (0, q.jsx)(M, {
             id: `show-build-badges`,
-            label: u(`settings:developer.showBuildBadges`),
-            description: u(`settings:developer.showBuildBadgesDescription`),
+            label: p(`settings:developer.showBuildBadges`),
+            description: p(`settings:developer.showBuildBadgesDescription`),
             children: ({ labelId: e, descriptionId: t }) =>
-              (0, Y.jsx)(c, {
+              (0, q.jsx)(c, {
                 size: `lg`,
-                checked: d?.showBuildBadges ?? !0,
-                onChange: (e) => void D.setValue(e),
-                disabled: L,
+                checked: m?.showBuildBadges ?? !0,
+                onChange: (e) => void O.setValue(e),
+                disabled: V,
                 "aria-labelledby": e,
                 "aria-describedby": t,
               }),
           }),
-          (0, Y.jsx)(j, {
+          (0, q.jsx)(M, {
             id: `whats-new-popup`,
-            label: u(`settings:developer.whatsNewPopup.label`),
-            description: u(`settings:developer.whatsNewPopup.description`),
+            label: p(`settings:developer.whatsNewPopup.label`),
+            description: p(`settings:developer.whatsNewPopup.description`),
             children: ({ labelId: e, descriptionId: t }) =>
-              (0, Y.jsx)(i, {
+              (0, q.jsx)(i, {
                 variant: `secondary`,
                 size: `md`,
                 "data-testid": z.settingsPage.showWhatsNewPopup,
                 onClick: () => {
-                  ee.getState().close(), p.getState().openStartupPreview();
+                  d.getState().close(), f.getState().openStartupPreview();
                 },
                 "aria-labelledby": e,
                 "aria-describedby": t,
-                children: u(`settings:developer.show`),
+                children: p(`settings:developer.show`),
               }),
           }),
         ],
       }),
-      (0, Y.jsxs)(A, {
+      (0, q.jsxs)(j, {
         headingStyle: `heading`,
-        heading: u(`settings:developer.groups.downloads`),
+        heading: p(`settings:developer.groups.downloads`),
         children: [
-          y && (0, Y.jsx)(st, {}),
-          (0, Y.jsx)(j, {
+          b && (0, q.jsx)(ct, {}),
+          (0, q.jsx)(M, {
             id: `retry-canceled-updates`,
-            label: u(`settings:developer.retryCanceledUpdates.label`),
-            description: u(`settings:developer.retryCanceledUpdates.description`),
+            label: p(`settings:developer.retryCanceledUpdates.label`),
+            description: p(`settings:developer.retryCanceledUpdates.description`),
             children: ({ labelId: e, descriptionId: t }) =>
-              (0, Y.jsx)(c, {
+              (0, q.jsx)(c, {
                 size: `lg`,
-                checked: d?.retryCanceledUpdates ?? !1,
-                onChange: (e) => void ie.setValue(e),
-                disabled: L,
+                checked: m?.retryCanceledUpdates ?? !1,
+                onChange: (e) => void te.setValue(e),
+                disabled: V,
                 "aria-labelledby": e,
                 "aria-describedby": t,
               }),
           }),
-          (0, Y.jsx)(j, {
+          (0, q.jsx)(M, {
             id: `auto-update-inactive-titles`,
-            label: u(`settings:developer.autoUpdateInactiveTitles.label`),
-            description: u(`settings:developer.autoUpdateInactiveTitles.description`),
+            label: p(`settings:developer.autoUpdateInactiveTitles.label`),
+            description: p(`settings:developer.autoUpdateInactiveTitles.description`),
             children: ({ labelId: e, descriptionId: t }) =>
-              (0, Y.jsx)(c, {
+              (0, q.jsx)(c, {
                 size: `lg`,
-                checked: d?.autoUpdateInactiveTitles ?? !1,
-                onChange: (e) => void E.setValue(e),
-                disabled: L,
+                checked: m?.autoUpdateInactiveTitles ?? !1,
+                onChange: (e) => void ne.setValue(e),
+                disabled: V,
                 "aria-labelledby": e,
                 "aria-describedby": t,
               }),
           }),
-          (0, Y.jsx)(j, {
+          (0, q.jsx)(M, {
             id: `build-polling`,
-            label: u(`settings:developer.buildPolling.label`),
-            description: u(`settings:developer.buildPolling.description`),
+            label: p(`settings:developer.buildPolling.label`),
+            description: p(`settings:developer.buildPolling.description`),
             children: ({ labelId: e, descriptionId: t }) =>
-              (0, Y.jsx)(H, {
-                trigger: (0, Y.jsx)(k, { label: m.buildPolling.label }),
-                items: m.buildPolling.options,
-                onSelect: (e) => void w.setValue(e),
+              (0, q.jsx)(H, {
+                trigger: (0, q.jsx)(A, { label: h.buildPolling.label }),
+                items: h.buildPolling.options,
+                onSelect: (e) => void E.setValue(e),
                 matchTriggerWidth: !0,
-                disabled: L,
+                disabled: V,
                 "aria-labelledby": e,
                 "aria-describedby": t,
               }),
           }),
-          (0, Y.jsx)(j, {
+          (0, q.jsx)(M, {
             id: `external-rescan-interval`,
-            label: u(`settings:developer.externalRescan.label`),
-            description: u(`settings:developer.externalRescan.description`),
+            label: p(`settings:developer.externalRescan.label`),
+            description: p(`settings:developer.externalRescan.description`),
             children: ({ labelId: e, descriptionId: t }) =>
-              (0, Y.jsx)(H, {
-                trigger: (0, Y.jsx)(k, { label: B(d?.externalRescanIntervalMinutes ?? 20) }),
-                items: Ue.map(({ minutes: e }) => ({ value: String(e), label: B(e) })),
-                onSelect: (e) => void T.setValue(Number(e)),
+              (0, q.jsx)(H, {
+                trigger: (0, q.jsx)(A, { label: U(m?.externalRescanIntervalMinutes ?? 20) }),
+                items: We.map(({ minutes: e }) => ({ value: String(e), label: U(e) })),
+                onSelect: (e) => void D.setValue(Number(e)),
                 matchTriggerWidth: !0,
-                disabled: L,
+                disabled: V,
                 "aria-labelledby": e,
                 "aria-describedby": t,
               }),
           }),
-          (0, Y.jsx)(j, {
+          (0, q.jsx)(M, {
             id: `download-debug-info`,
-            label: u(`settings:developer.showDownloadDebugInfo`),
+            label: p(`settings:developer.showDownloadDebugInfo`),
             "data-testid": z.settingsPage.showDownloadDebugInfoToggle,
             children: ({ labelId: e }) =>
-              (0, Y.jsx)(c, {
+              (0, q.jsx)(c, {
                 size: `lg`,
-                checked: d?.showDownloadDebugInfo ?? !1,
-                onChange: (e) => void P.setValue(e),
-                disabled: L,
+                checked: m?.showDownloadDebugInfo ?? !1,
+                onChange: (e) => void I.setValue(e),
+                disabled: V,
                 "aria-labelledby": e,
               }),
           }),
         ],
       }),
-      (0, Y.jsxs)(A, {
+      (0, q.jsxs)(j, {
         headingStyle: `heading`,
-        heading: u(`settings:developer.groups.storeAndFab`),
+        heading: p(`settings:developer.groups.storeAndFab`),
         children: [
-          (0, Y.jsx)(j, {
+          (0, q.jsx)(M, {
             id: `egs-zero-trust`,
-            label: u(`settings:developer.egsZeroTrust.label`),
-            description: u(`settings:developer.egsZeroTrust.description`),
+            label: p(`settings:developer.egsZeroTrust.label`),
+            description: p(`settings:developer.egsZeroTrust.description`),
             children: ({ labelId: e, descriptionId: t }) =>
-              (0, Y.jsx)(c, {
+              (0, q.jsx)(c, {
                 size: `lg`,
-                checked: g.enabled,
-                onChange: (e) => void g.setEnabled(e),
-                disabled: g.disabled,
-                loading: g.signIn.status === `busy`,
+                checked: y.enabled,
+                onChange: (e) => void y.setEnabled(e),
+                disabled: y.disabled,
+                loading: y.signIn.status === `busy`,
                 "aria-labelledby": e,
                 "aria-describedby": t,
                 "data-testid": z.settingsPage.egsZeroTrustToggle,
               }),
           }),
-          g.enabled &&
-            (0, Y.jsx)(j, {
+          y.enabled &&
+            (0, q.jsx)(M, {
               id: `egs-zero-trust-sign-in`,
-              label: u(`settings:developer.egsZeroTrust.signIn.label`),
-              descriptionNode: (0, Y.jsx)(Ot, { zeroTrust: g }),
+              label: p(`settings:developer.egsZeroTrust.signIn.label`),
+              descriptionNode: (0, q.jsx)(kt, { zeroTrust: y }),
               children: ({ labelId: e, descriptionId: t }) =>
-                (0, Y.jsx)(i, {
+                (0, q.jsx)(i, {
                   variant: `secondary`,
                   size: `md`,
-                  onClick: () => void g.signIn.run(),
-                  disabled: g.signIn.status === `busy`,
-                  loading: g.signIn.status === `busy`,
+                  onClick: () => void y.signIn.run(),
+                  disabled: y.signIn.status === `busy`,
+                  loading: y.signIn.status === `busy`,
                   "aria-describedby": [e, t].filter(Boolean).join(` `),
                   "data-testid": z.settingsPage.egsZeroTrustSignInButton,
-                  children: u(`settings:developer.egsZeroTrust.signIn.action`),
+                  children: p(`settings:developer.egsZeroTrust.signIn.action`),
                 }),
             }),
-          g.enabled &&
-            (0, Y.jsx)(He, {
+          y.enabled &&
+            (0, q.jsx)(Ue, {
               id: `egs-zero-trust-paste`,
-              label: u(`settings:developer.egsZeroTrust.paste.label`),
-              children: (0, Y.jsxs)(`div`, {
-                className: `${Q.stackedField} ${Q.disclosureBody}`,
+              label: p(`settings:developer.egsZeroTrust.paste.label`),
+              children: (0, q.jsxs)(`div`, {
+                className: `${Z.stackedField} ${Z.disclosureBody}`,
                 children: [
-                  (0, Y.jsx)(n, {
+                  (0, q.jsx)(n, {
                     as: `p`,
                     variant: `ui-sm`,
                     color: `secondary`,
-                    children: u(`settings:developer.egsZeroTrust.paste.description`),
+                    children: p(`settings:developer.egsZeroTrust.paste.description`),
                   }),
-                  (0, Y.jsxs)(`div`, {
-                    className: Q.stackedFieldControls,
+                  (0, q.jsxs)(`div`, {
+                    className: Z.stackedFieldControls,
                     children: [
-                      (0, Y.jsx)(s, {
-                        value: g.paste.value,
-                        onChange: g.paste.onChange,
+                      (0, q.jsx)(s, {
+                        value: y.paste.value,
+                        onChange: y.paste.onChange,
                         dir: `ltr`,
                         spellCheck: !1,
-                        placeholder: u(`settings:developer.egsZeroTrust.paste.placeholder`),
-                        disabled: g.paste.status === `applying`,
-                        "aria-label": u(`settings:developer.egsZeroTrust.paste.label`),
-                        className: Q.stackedInput,
+                        placeholder: p(`settings:developer.egsZeroTrust.paste.placeholder`),
+                        disabled: y.paste.status === `applying`,
+                        "aria-label": p(`settings:developer.egsZeroTrust.paste.label`),
+                        className: Z.stackedInput,
                         "data-testid": z.settingsPage.egsZeroTrustPasteField,
                       }),
-                      (0, Y.jsx)(i, {
+                      (0, q.jsx)(i, {
                         variant: `secondary`,
                         size: `md`,
-                        onClick: () => void g.paste.run(),
-                        disabled: g.paste.disabled,
-                        loading: g.paste.status === `applying`,
+                        onClick: () => void y.paste.run(),
+                        disabled: y.paste.disabled,
+                        loading: y.paste.status === `applying`,
                         "data-testid": z.settingsPage.egsZeroTrustPasteApplyButton,
-                        children: u(`settings:developer.egsZeroTrust.paste.apply`),
+                        children: p(`settings:developer.egsZeroTrust.paste.apply`),
                       }),
-                      (0, Y.jsx)(i, {
+                      (0, q.jsx)(i, {
                         variant: `secondary`,
                         size: `md`,
-                        onClick: () => void g.paste.openInBrowser(),
-                        disabled: !g.paste.canOpenInBrowser,
+                        onClick: () => void y.paste.openInBrowser(),
+                        disabled: !y.paste.canOpenInBrowser,
                         "data-testid": z.settingsPage.egsZeroTrustOpenInBrowserButton,
-                        children: u(`settings:developer.egsZeroTrust.paste.openInBrowser`),
+                        children: p(`settings:developer.egsZeroTrust.paste.openInBrowser`),
                       }),
                     ],
                   }),
-                  g.paste.status === `error` &&
-                    (0, Y.jsx)(n, {
+                  y.paste.status === `error` &&
+                    (0, q.jsx)(n, {
                       as: `p`,
                       variant: `ui-sm`,
                       color: `critical`,
                       role: `alert`,
                       children:
-                        g.paste.errorMessage ?? u(`settings:developer.egsZeroTrust.paste.error`),
+                        y.paste.errorMessage ?? p(`settings:developer.egsZeroTrust.paste.error`),
                     }),
                 ],
               }),
             }),
-          (0, Y.jsx)(j, {
+          (0, q.jsx)(M, {
             id: `fab-style-overrides`,
-            label: u(`settings:developer.fabStyleOverrides`),
-            description: u(`settings:developer.fabStyleOverridesDescription`),
+            label: p(`settings:developer.fabStyleOverrides`),
+            description: p(`settings:developer.fabStyleOverridesDescription`),
             "data-testid": z.settingsPage.fabStyleOverridesToggle,
             children: ({ labelId: e }) =>
-              (0, Y.jsx)(c, {
+              (0, q.jsx)(c, {
                 size: `lg`,
-                checked: d?.fabStyleOverrides ?? !0,
+                checked: m?.fabStyleOverrides ?? !0,
                 onChange: (e) =>
-                  void I.setValue(e).then((e) => {
-                    e && ce();
+                  void se.setValue(e).then((e) => {
+                    e && le();
                   }),
-                disabled: L,
+                disabled: V,
                 "aria-labelledby": e,
               }),
           }),
         ],
       }),
-      (0, Y.jsxs)(A, {
+      (0, q.jsxs)(j, {
         headingStyle: `heading`,
-        heading: u(`settings:developer.groups.social`),
+        heading: p(`settings:developer.groups.social`),
         children: [
-          (0, Y.jsx)(j, {
+          (0, q.jsx)(M, {
             id: `hide-social-panel`,
-            label: u(`settings:developer.hideSocialPanel`),
-            description: u(`settings:developer.hideSocialPanelDescription`),
+            label: p(`settings:developer.hideSocialPanel`),
+            description: p(`settings:developer.hideSocialPanelDescription`),
             children: ({ labelId: e, descriptionId: t }) =>
-              (0, Y.jsx)(c, {
+              (0, q.jsx)(c, {
                 size: `lg`,
-                checked: d?.hideSocialPanel ?? !1,
-                onChange: (e) => void F.setValue(e),
-                disabled: L,
+                checked: m?.hideSocialPanel ?? !1,
+                onChange: (e) => void L.setValue(e),
+                disabled: V,
                 "aria-labelledby": e,
                 "aria-describedby": t,
               }),
           }),
-          (0, Y.jsx)(j, {
+          (0, q.jsx)(M, {
             id: `social-overlay-build`,
             layout: `stacked`,
-            label: u(`settings:developer.socialOverlay.build`),
-            description: u(`settings:developer.socialOverlay.description`),
+            label: p(`settings:developer.socialOverlay.build`),
+            description: p(`settings:developer.socialOverlay.description`),
             "data-testid": z.settingsPage.socialOverlayUrlField,
             children: ({ labelId: e, descriptionId: t }) =>
-              (0, Y.jsxs)(`div`, {
-                className: Q.stackedField,
+              (0, q.jsxs)(`div`, {
+                className: Z.stackedField,
                 children: [
-                  (0, Y.jsxs)(`div`, {
-                    className: Q.stackedFieldControls,
+                  (0, q.jsxs)(`div`, {
+                    className: Z.stackedFieldControls,
                     children: [
-                      (0, Y.jsx)(s, {
-                        value: m.socialOverlay.url,
-                        onChange: m.socialOverlay.onUrlChange,
+                      (0, q.jsx)(s, {
+                        value: h.socialOverlay.url,
+                        onChange: h.socialOverlay.onUrlChange,
                         dir: `ltr`,
                         spellCheck: !1,
-                        placeholder: m.socialOverlay.placeholder,
-                        disabled: m.socialOverlay.status === `applying`,
+                        placeholder: h.socialOverlay.placeholder,
+                        disabled: h.socialOverlay.status === `applying`,
                         "aria-labelledby": e,
                         "aria-describedby": t,
-                        className: Q.stackedInput,
+                        className: Z.stackedInput,
                       }),
-                      (0, Y.jsx)(i, {
+                      (0, q.jsx)(i, {
                         variant: `secondary`,
                         size: `md`,
-                        onClick: () => void m.socialOverlay.run(),
-                        disabled: m.socialOverlay.disabled,
-                        loading: m.socialOverlay.status === `applying`,
-                        children: u(`settings:developer.socialOverlay.load`),
+                        onClick: () => void h.socialOverlay.run(),
+                        disabled: h.socialOverlay.disabled,
+                        loading: h.socialOverlay.status === `applying`,
+                        children: p(`settings:developer.socialOverlay.load`),
                       }),
                     ],
                   }),
-                  m.socialOverlay.status === `error` &&
-                    (0, Y.jsx)(n, {
+                  h.socialOverlay.status === `error` &&
+                    (0, q.jsx)(n, {
                       as: `p`,
                       variant: `ui-sm`,
                       color: `critical`,
                       role: `alert`,
                       children:
-                        m.socialOverlay.errorMessage ?? u(`settings:developer.socialOverlay.error`),
+                        h.socialOverlay.errorMessage ?? p(`settings:developer.socialOverlay.error`),
                     }),
                 ],
               }),
           }),
         ],
       }),
-      (x !== null || ne) &&
-        (0, Y.jsxs)(A, {
+      (C !== null || T) &&
+        (0, q.jsxs)(j, {
           headingStyle: `heading`,
-          heading: u(`settings:developer.groups.performance`),
+          heading: p(`settings:developer.groups.performance`),
           children: [
-            x !== null &&
-              b.hasPresets &&
-              (0, Y.jsx)(j, {
+            C !== null &&
+              x.hasPresets &&
+              (0, q.jsx)(M, {
                 id: `performance`,
-                label: u(`settings:performanceProfile.preset.heading`),
-                info: (0, Y.jsx)(jt, {}),
+                label: p(`settings:performanceProfile.preset.heading`),
+                info: (0, q.jsx)(Mt, {}),
                 "data-testid": z.settingsPage.perfProfilePresetDropdown,
                 children: ({ labelId: e }) =>
-                  (0, Y.jsx)(H, {
-                    trigger: (0, Y.jsx)(k, {
-                      label: u(
-                        `settings:performanceProfile.preset.${x.pendingSettings.preset}.label`,
+                  (0, q.jsx)(H, {
+                    trigger: (0, q.jsx)(A, {
+                      label: p(
+                        `settings:performanceProfile.preset.${C.pendingSettings.preset}.label`,
                       ),
                     }),
-                    items: b.presetItems,
-                    onSelect: (e) => void x.setPreset(e),
+                    items: x.presetItems,
+                    onSelect: (e) => void C.setPreset(e),
                     matchTriggerWidth: !0,
                     "aria-labelledby": e,
-                    triggerDataValue: x.pendingSettings.preset,
+                    triggerDataValue: C.pendingSettings.preset,
                   }),
               }),
-            x !== null &&
-              b.hasPresets &&
-              (0, Y.jsx)(j, {
+            C !== null &&
+              x.hasPresets &&
+              (0, q.jsx)(M, {
                 id: `advanced-performance`,
-                label: u(`settings:performanceProfile.advancedOptions.label`),
-                description: u(`settings:performanceProfile.advancedOptions.description`),
+                label: p(`settings:performanceProfile.advancedOptions.label`),
+                description: p(`settings:performanceProfile.advancedOptions.description`),
                 children: ({ labelId: e }) =>
-                  (0, Y.jsx)(i, {
+                  (0, q.jsx)(i, {
                     variant: `secondary`,
                     size: `md`,
                     onClick: o,
                     "aria-describedby": e,
                     "data-testid": z.settingsPage.perfProfileAdvancedOptionsButton,
-                    children: u(`settings:developer.view`),
+                    children: p(`settings:developer.view`),
                   }),
               }),
-            x !== null &&
-              !b.hasPresets &&
-              (0, Y.jsx)(j, {
+            C !== null &&
+              !x.hasPresets &&
+              (0, q.jsx)(M, {
                 id: `unload-store-and-fab`,
-                label: u(`settings:performanceProfile.unloadAfter.label`),
+                label: p(`settings:performanceProfile.unloadAfter.label`),
                 "data-testid": z.settingsPage.perfProfileUnloadAfterDropdown,
                 children: ({ labelId: e }) =>
-                  (0, Y.jsx)(H, {
-                    trigger: (0, Y.jsx)(k, {
-                      label: u(
-                        `settings:performanceProfile.unloadAfter.options.${x.effectivePending.destroyBackgroundedTabs}`,
+                  (0, q.jsx)(H, {
+                    trigger: (0, q.jsx)(A, {
+                      label: p(
+                        `settings:performanceProfile.unloadAfter.options.${C.effectivePending.destroyBackgroundedTabs}`,
                       ),
                     }),
-                    items: b.unloadItems,
-                    onSelect: (e) => void x.setLiveFlag(`destroyBackgroundedTabs`, e),
+                    items: x.unloadItems,
+                    onSelect: (e) => void C.setLiveFlag(`destroyBackgroundedTabs`, e),
                     matchTriggerWidth: !0,
                     "aria-labelledby": e,
-                    triggerDataValue: x.effectivePending.destroyBackgroundedTabs,
+                    triggerDataValue: C.effectivePending.destroyBackgroundedTabs,
                   }),
               }),
-            x !== null &&
-              !b.hasPresets &&
-              (0, Y.jsx)(j, {
+            C !== null &&
+              !x.hasPresets &&
+              (0, q.jsx)(M, {
                 id: `preload-store`,
-                label: u(`settings:performanceProfile.preloadStore.label`),
+                label: p(`settings:performanceProfile.preloadStore.label`),
                 "data-testid": z.settingsPage.perfProfilePreloadStoreToggle,
                 children: ({ labelId: e }) =>
-                  (0, Y.jsx)(c, {
+                  (0, q.jsx)(c, {
                     size: `lg`,
-                    checked: x.effectivePending.prewarmStore,
-                    onChange: (e) => void x.setLiveFlag(`prewarmStore`, e),
+                    checked: C.effectivePending.prewarmStore,
+                    onChange: (e) => void C.setLiveFlag(`prewarmStore`, e),
                     "aria-labelledby": e,
                   }),
               }),
-            ne &&
-              (0, Y.jsx)(j, {
+            T &&
+              (0, q.jsx)(M, {
                 id: `show-performance-overlay`,
-                label: u(`settings:developer.showPerformanceOverlay`),
+                label: p(`settings:developer.showPerformanceOverlay`),
                 "data-testid": z.settingsPage.showPerformanceOverlayToggle,
                 children: ({ labelId: e }) =>
-                  (0, Y.jsx)(c, {
+                  (0, q.jsx)(c, {
                     size: `lg`,
-                    checked: d?.showPerformanceOverlay ?? !1,
-                    onChange: (e) => void M.setValue(e),
-                    disabled: L,
+                    checked: m?.showPerformanceOverlay ?? !1,
+                    onChange: (e) => void N.setValue(e),
+                    disabled: V,
                     "aria-labelledby": e,
                   }),
               }),
           ],
         }),
-      (0, Y.jsxs)(A, {
+      (0, q.jsxs)(j, {
         headingStyle: `heading`,
-        heading: u(`settings:developer.groups.diagnostics`),
+        heading: p(`settings:developer.groups.diagnostics`),
         children: [
-          oe &&
-            (0, Y.jsx)(j, {
+          F &&
+            (0, q.jsx)(M, {
               id: `show-log-console`,
-              label: u(`settings:developer.showLogConsole`),
-              description: u(`settings:developer.showLogConsoleDescription`),
+              label: p(`settings:developer.showLogConsole`),
+              description: p(`settings:developer.showLogConsoleDescription`),
               "data-testid": z.settingsPage.showLogConsoleToggle,
               children: ({ labelId: e }) =>
-                (0, Y.jsx)(c, {
+                (0, q.jsx)(c, {
                   size: `lg`,
-                  checked: d?.showLogConsole ?? !1,
-                  onChange: (e) => void N.setValue(e),
-                  disabled: L,
+                  checked: m?.showLogConsole ?? !1,
+                  onChange: (e) => void P.setValue(e),
+                  disabled: V,
                   "aria-labelledby": e,
                 }),
             }),
-          (0, Y.jsx)(j, {
+          (0, q.jsx)(M, {
             id: `force-rtl`,
-            label: u(`settings:developer.forceRtl`),
-            description: u(`settings:developer.forceRtlDescription`),
+            label: p(`settings:developer.forceRtl`),
+            description: p(`settings:developer.forceRtlDescription`),
             children: ({ labelId: e, descriptionId: t }) =>
-              (0, Y.jsx)(c, {
+              (0, q.jsx)(c, {
                 size: `lg`,
-                checked: m.forceRtl.enabled,
-                onChange: (e) => m.forceRtl.onChange(e),
+                checked: h.forceRtl.enabled,
+                onChange: (e) => h.forceRtl.onChange(e),
                 "aria-labelledby": e,
                 "aria-describedby": t,
               }),
           }),
-          S.active && te && (0, Y.jsx)(et, {}),
-          (0, Y.jsx)(j, {
+          ee.active && w && (0, q.jsx)(tt, {}),
+          (0, q.jsx)(M, {
             id: `launchdarkly-configs`,
-            label: u(`settings:developer.launchDarklyConfigs`),
+            label: p(`settings:developer.launchDarklyConfigs`),
             children: ({ labelId: t }) =>
-              (0, Y.jsx)(i, {
+              (0, q.jsx)(i, {
                 variant: `secondary`,
                 size: `md`,
                 onClick: e,
                 "aria-describedby": t,
-                children: u(`settings:developer.view`),
+                children: p(`settings:developer.view`),
               }),
           }),
         ],
       }),
-      (0, Y.jsxs)(A, {
+      (0, q.jsxs)(j, {
         headingStyle: `heading`,
-        heading: u(`settings:developer.groups.tools`),
+        heading: p(`settings:developer.groups.tools`),
         children: [
-          (0, Y.jsx)(j, {
+          (0, q.jsx)(M, {
             id: `v1-migration`,
-            label: u(`settings:developer.v1Migration.label`),
-            description: u(`settings:developer.v1Migration.description`),
+            label: p(`settings:developer.v1Migration.label`),
+            description: p(`settings:developer.v1Migration.description`),
             children: ({ labelId: e }) =>
-              (0, Y.jsx)(i, {
+              (0, q.jsx)(i, {
                 variant: `secondary`,
                 size: `md`,
                 onClick: l,
                 "aria-describedby": e,
-                children: u(`settings:developer.view`),
+                children: p(`settings:developer.view`),
               }),
           }),
-          (0, Y.jsx)(j, {
+          (0, q.jsx)(M, {
             id: `restart-launcher`,
-            label: u(`settings:developer.restart.label`),
+            label: p(`settings:developer.restart.label`),
             description:
-              m.restart.status === `error` ? void 0 : u(`settings:developer.restart.description`),
+              h.restart.status === `error` ? void 0 : p(`settings:developer.restart.description`),
             descriptionNode:
-              m.restart.status === `error`
-                ? (0, Y.jsx)(n, {
+              h.restart.status === `error`
+                ? (0, q.jsx)(n, {
                     as: `span`,
                     variant: `ui-sm`,
                     color: `critical`,
                     role: `alert`,
-                    children: u(`settings:developer.restart.error`),
+                    children: p(`settings:developer.restart.error`),
                   })
                 : void 0,
             children: ({ labelId: e, descriptionId: t }) =>
-              (0, Y.jsx)(i, {
+              (0, q.jsx)(i, {
                 variant: `secondary`,
                 size: `md`,
-                onClick: () => void m.restart.run(),
-                disabled: m.restart.disabled,
-                loading: m.restart.status === `restarting`,
+                onClick: () => void h.restart.run(),
+                disabled: h.restart.disabled,
+                loading: h.restart.status === `restarting`,
                 "aria-describedby": [e, t].filter(Boolean).join(` `),
-                children: u(`settings:developer.restart.action`),
+                children: p(`settings:developer.restart.action`),
               }),
           }),
         ],
@@ -2043,8 +2069,8 @@ function Dt({ onViewLdFlags: e, onViewAdvancedPerformance: o, onViewV1Migration:
     ],
   });
 }
-function Ot({ zeroTrust: e }) {
-  let { t } = V(`settings`),
+function kt({ zeroTrust: e }) {
+  let { t } = B(`settings`),
     r = e.signIn.status,
     i =
       r === `cancelled`
@@ -2054,9 +2080,9 @@ function Ot({ zeroTrust: e }) {
           : r === `error`
             ? `developer.egsZeroTrust.signIn.error`
             : null;
-  return (0, Y.jsxs)(Y.Fragment, {
+  return (0, q.jsxs)(q.Fragment, {
     children: [
-      (0, Y.jsx)(n, {
+      (0, q.jsx)(n, {
         as: `span`,
         variant: `ui-sm`,
         color: e.statusLine?.tone === `critical` ? `critical` : `secondary`,
@@ -2065,7 +2091,7 @@ function Ot({ zeroTrust: e }) {
         children: e.statusLine?.text ?? t(`developer.egsZeroTrust.signIn.description`),
       }),
       i !== null &&
-        (0, Y.jsxs)(n, {
+        (0, q.jsxs)(n, {
           as: `span`,
           variant: `ui-sm`,
           color: `critical`,
@@ -2075,15 +2101,15 @@ function Ot({ zeroTrust: e }) {
     ],
   });
 }
-function kt() {
-  let { t: e } = V(`settings`),
-    { data: t } = G(),
-    n = d(t ?? null),
-    r = F(),
+function At() {
+  let { t: e } = B(`settings`),
+    { data: t } = W(),
+    n = p(t ?? null),
+    r = ie(),
     i = r === null || r === `Windows`;
   return {
     profile: n,
-    presetItems: (0, J.useMemo)(
+    presetItems: (0, K.useMemo)(
       () =>
         wt.map((t) => ({
           label: e(`performanceProfile.preset.${t}.label`),
@@ -2092,9 +2118,9 @@ function kt() {
         })),
       [e],
     ),
-    unloadItems: (0, J.useMemo)(
+    unloadItems: (0, K.useMemo)(
       () =>
-        h.map((t) => ({
+        m.map((t) => ({
           label: e(`performanceProfile.unloadAfter.options.${t}`),
           value: t,
           testId: z.settingsPage.perfProfileUnloadAfterOption(t),
@@ -2104,21 +2130,21 @@ function kt() {
     hasPresets: i,
   };
 }
-function At() {
-  let { t: e } = V(`settings`);
-  return (0, Y.jsx)(`ul`, {
-    className: Q.infoList,
-    children: Et.map((t) =>
-      (0, Y.jsx)(`li`, { children: e(`releaseChannel.channelLines.${t}`) }, t),
+function jt() {
+  let { t: e } = B(`settings`);
+  return (0, q.jsx)(`ul`, {
+    className: Z.infoList,
+    children: Dt.map((t) =>
+      (0, q.jsx)(`li`, { children: e(`releaseChannel.channelLines.${t}`) }, t),
     ),
   });
 }
-function jt() {
-  let { t: e } = V(`settings`);
-  return (0, Y.jsx)(`ul`, {
-    className: Q.infoList,
+function Mt() {
+  let { t: e } = B(`settings`);
+  return (0, q.jsx)(`ul`, {
+    className: Z.infoList,
     children: wt.map((t) =>
-      (0, Y.jsxs)(
+      (0, q.jsxs)(
         `li`,
         {
           children: [
@@ -2133,5 +2159,5 @@ function jt() {
     ),
   });
 }
-export { Dt as default };
+export { Ot as default };
 //# sourceMappingURL=settingsPaneEgStaff.js.map

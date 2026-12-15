@@ -1,7 +1,7 @@
 import { r as e } from "./rolldown-runtime.js";
 import { S as t, i as n } from "./global.js";
 import { j as r } from "./ipc.js";
-import { j as i } from "./notificationStore.js";
+import { M as i } from "./notificationStore.js";
 var a = e(t(), 1),
   o = (e) => Symbol.iterator in e,
   s = (e) => `entries` in e,
@@ -55,73 +55,81 @@ function p(e) {
 function m(e) {
   return !e.operation && (e.status === `uninstalling` || e.status === `uninstalled`);
 }
-function h(e, t) {
-  let n = e.get(t);
-  if (n && !m(n)) return n;
-  for (let r of e.values()) if (r !== n && p(r).includes(t)) return r;
-  return n;
-}
-function g(e, t) {
-  return h(e, i(t));
+var h = new WeakMap();
+function g(e) {
+  let t = h.get(e);
+  if (!t) {
+    let n = new Map();
+    for (let [t, r] of e) for (let e of p(r)) e !== t && !n.has(e) && n.set(e, r);
+    (t = n), h.set(e, t);
+  }
+  return t;
 }
 function _(e, t) {
+  let n = e.get(t);
+  return n && !m(n) ? n : (g(e).get(t) ?? n);
+}
+function v(e, t) {
+  return _(e, i(t));
+}
+function y(e, t) {
   let n = i(t),
     { activeKey: r, active: a } = e.queueTopology,
     o = r ? e.activeDownloads.get(r) : void 0,
     s = a?.appKey === n || (o !== void 0 && p(o).includes(n));
   if (r && s) return r;
-  let c = h(e.activeDownloads, n);
-  return c?.operation ? c.operation.operationId : (b(e.queueTopology, n)?.key ?? null);
+  let c = _(e.activeDownloads, n);
+  return c?.operation ? c.operation.operationId : (S(e.queueTopology, n)?.key ?? null);
 }
-function v(e, t) {
+function b(e, t) {
   return (
     [e.active, ...e.queued, ...e.awaitingResume].find((e) => e !== null && t(e.appId))?.key ?? null
   );
 }
-function y(e, t) {
-  let n = v(e.queueTopology, t);
+function x(e, t) {
+  let n = b(e.queueTopology, t);
   return n ? e.activeDownloads.get(n) : void 0;
 }
-function b(e, t) {
+function S(e, t) {
   return e.active?.appKey === t
     ? e.active
     : (e.queued.find((e) => e.appKey === t) ??
         e.awaitingResume.find((e) => e.appKey === t) ??
         null);
 }
-function x(e, t, n) {
+function C(e, t, n) {
   if (e.operation) return { key: e.operation.operationId, frame: e };
   let r = i(e.appId);
   if (m(e)) return { key: r, frame: e };
-  let a = b(n, r);
+  let a = S(n, r);
   if (a && a.key !== r) {
     let n = t.get(a.key)?.operation,
-      r = S(n) ?? { operationId: a.key, actions: null, driveNotResponding: !1 };
+      r = w(n) ?? { operationId: a.key, actions: null, driveNotResponding: !1, retryingChunk: !1 };
     return { key: a.key, frame: { ...e, operation: r } };
   }
-  let o = h(t, r);
-  return o ? { key: f(o), frame: { ...e, operation: S(o.operation) } } : { key: r, frame: e };
+  let o = _(t, r);
+  return o ? { key: f(o), frame: { ...e, operation: w(o.operation) } } : { key: r, frame: e };
 }
-function S(e) {
-  return e ? { ...e, driveNotResponding: !1 } : void 0;
+function w(e) {
+  return e ? { ...e, driveNotResponding: !1, retryingChunk: !1 } : void 0;
 }
-function C(e, t) {
-  return x(e, t.activeDownloads, t.queueTopology).key;
+function T(e, t) {
+  return C(e, t.activeDownloads, t.queueTopology).key;
 }
-function w(e, t) {
+function E(e, t) {
   let n = i(t);
   return [...e].filter(([, e]) => p(e).includes(n)).map(([e]) => e);
 }
-function T(e, t, n) {
+function D(e, t, n) {
   let r = new Set(
     [t.activeKey, ...t.queued.map((e) => e.key)]
       .concat(t.awaitingResume.map((e) => e.key))
       .filter((e) => e !== null),
   );
-  return w(e, n).filter((e) => !r.has(e));
+  return E(e, n).filter((e) => !r.has(e));
 }
-var E = { activeKey: null, active: null, queued: [], awaitingResume: [] };
-function D(e, t) {
+var O = { activeKey: null, active: null, queued: [], awaitingResume: [] };
+function k(e, t) {
   let n = new Set([
       ...(t.activeKey === null ? [] : [t.activeKey]),
       ...t.queued.map((e) => e.key),
@@ -132,7 +140,7 @@ function D(e, t) {
     ? e
     : Object.fromEntries(r.filter((e) => n.has(e)).map((t) => [t, e[t]]));
 }
-function O(e, t) {
+function A(e, t) {
   return (
     e?.reason === t?.reason &&
     e?.drive === t?.drive &&
@@ -141,7 +149,7 @@ function O(e, t) {
     e?.manualResume === t?.manualResume
   );
 }
-function k(e, t) {
+function j(e, t) {
   let n = (e, t) =>
     e.length === t.length &&
     e.every(
@@ -149,7 +157,7 @@ function k(e, t) {
         e.key === t[n]?.key &&
         e.kind === t[n]?.kind &&
         !!e.heldForDiskSpace == !!t[n]?.heldForDiskSpace &&
-        O(e.diskWait, t[n]?.diskWait),
+        A(e.diskWait, t[n]?.diskWait),
     );
   return (
     e.activeKey === t.activeKey &&
@@ -158,7 +166,7 @@ function k(e, t) {
     n(e.awaitingResume, t.awaitingResume)
   );
 }
-function A(e, t) {
+function ee(e, t) {
   let n = (e) => [
       ...(e.activeKey ? [e.activeKey] : []),
       ...e.queued.map((e) => e.key),
@@ -167,46 +175,46 @@ function A(e, t) {
     r = new Set(n(e));
   return n(t).filter((e) => !r.has(e));
 }
-function j(e, t, n) {
-  if (t === E) return e;
-  let r = A(t, n).filter((t) => t in e);
+function M(e, t, n) {
+  if (t === O) return e;
+  let r = ee(t, n).filter((t) => t in e);
   if (r.length === 0) return e;
   let i = { ...e };
   for (let e of r) delete i[e];
   return i;
 }
-var M = new Set([`completed`, `uninstalled`, `cancelled`, `failed`]);
-function N(e, t, n) {
-  if (M.has(n)) return { ...e, [t]: Date.now() };
+var N = new Set([`completed`, `uninstalled`, `cancelled`, `failed`]);
+function P(e, t, n) {
+  if (N.has(n)) return { ...e, [t]: Date.now() };
   if (!(t in e)) return e;
   let { [t]: r, ...i } = e;
   return i;
 }
-function P(e, t) {
+function F(e, t) {
   if (!(t in e)) return e;
   let { [t]: n, ...r } = e;
   return r;
 }
-function F(e, t, n) {
+function I(e, t, n) {
   for (let r of t.values()) if (i(r.appId) === n) return e;
-  return P(e, n);
+  return F(e, n);
 }
-function ee(e, t, n) {
-  if (n.status !== `failed`) return P(e, t);
+function L(e, t, n) {
+  if (n.status !== `failed`) return F(e, t);
   let r = n.operation?.refusedBy ?? null,
     a = r && i(r) !== i(n.appId) ? r : null;
   return { ...e, [t]: { reason: n.errorReason ?? null, refusedBy: a } };
 }
-function I(e, t, n) {
-  return n ? { ...e, [t]: n } : P(e, t);
+function R(e, t, n) {
+  return n ? { ...e, [t]: n } : F(e, t);
 }
-var L = {
+var z = {
     activeDownloads: new Map(),
     completedDownloads: [],
     completedAt: {},
     endedAt: {},
     failed: {},
-    queueTopology: E,
+    queueTopology: O,
     liveStatuses: {},
     progressListeners: 0,
     fabDisplay: {},
@@ -214,13 +222,13 @@ var L = {
     completedKinds: {},
     version: 0,
   },
-  R = n()(
+  B = n()(
     r(
       (e, t) => ({
-        ...L,
+        ...z,
         updateProgress: (t) =>
           e((e) => {
-            let n = x(t, e.activeDownloads, e.queueTopology),
+            let n = C(t, e.activeDownloads, e.queueTopology),
               r = n.key,
               a = i(t.appId),
               o = r === a ? void 0 : e.activeDownloads.get(a),
@@ -235,12 +243,12 @@ var L = {
                 : {
                     activeDownloads: t,
                     completedDownloads: e.completedDownloads.filter((e) => e !== a),
-                    completedAt: P(e.completedAt, a),
-                    completedDisplay: P(e.completedDisplay, a),
-                    completedKinds: P(e.completedKinds, a),
-                    failed: P(e.failed, a),
-                    endedAt: N(e.endedAt, a, n.frame.status),
-                    fabDisplay: P(e.fabDisplay, a),
+                    completedAt: F(e.completedAt, a),
+                    completedDisplay: F(e.completedDisplay, a),
+                    completedKinds: F(e.completedKinds, a),
+                    failed: F(e.failed, a),
+                    endedAt: P(e.endedAt, a, n.frame.status),
+                    fabDisplay: F(e.fabDisplay, a),
                     version: i,
                   };
             }
@@ -254,14 +262,14 @@ var L = {
             let u = new Map(e.activeDownloads);
             s && u.delete(a), u.set(r, l);
             let d = e.version + 1,
-              f = N(e.endedAt, a, l.status),
-              p = ee(e.failed, a, l),
+              f = P(e.endedAt, a, l.status),
+              p = L(e.failed, a, l),
               h = c?.status === `uninstalling`,
               g = l.status === `uninstalled` || h;
             if (l.status === `completed` || l.status === `uninstalled`) {
               u.delete(r);
               let t = e.fabDisplay[a],
-                n = F(e.fabDisplay, u, a);
+                n = I(e.fabDisplay, u, a);
               if (g) {
                 let { [a]: t, ...r } = e.completedAt,
                   { [a]: i, ...o } = e.completedDisplay;
@@ -273,7 +281,7 @@ var L = {
                   failed: p,
                   fabDisplay: n,
                   completedDisplay: o,
-                  completedKinds: P(e.completedKinds, a),
+                  completedKinds: F(e.completedKinds, a),
                   version: d,
                 };
               }
@@ -284,7 +292,7 @@ var L = {
                 endedAt: f,
                 failed: p,
                 fabDisplay: n,
-                completedKinds: I(e.completedKinds, a, l.operationKind),
+                completedKinds: R(e.completedKinds, a, l.operationKind),
                 completedDisplay: t
                   ? {
                       ...e.completedDisplay,
@@ -301,7 +309,7 @@ var L = {
             }
             if (l.status === `cancelled` || l.status === `failed`) {
               u.delete(r);
-              let t = F(e.fabDisplay, u, a);
+              let t = I(e.fabDisplay, u, a);
               return {
                 activeDownloads: u,
                 completedDownloads: e.completedDownloads,
@@ -316,7 +324,7 @@ var L = {
               completedDownloads: e.completedDownloads.includes(a)
                 ? e.completedDownloads.filter((e) => e !== a)
                 : e.completedDownloads,
-              completedKinds: P(e.completedKinds, a),
+              completedKinds: F(e.completedKinds, a),
               endedAt: f,
               failed: p,
               version: d,
@@ -343,12 +351,12 @@ var L = {
                 queued: t.queued.map(n),
                 awaitingResume: t.awaitingResume.map(n),
               };
-            return k(e.queueTopology, o)
+            return j(e.queueTopology, o)
               ? e
               : {
                   queueTopology: o,
-                  liveStatuses: D(e.liveStatuses, o),
-                  endedAt: j(e.endedAt, e.queueTopology, o),
+                  liveStatuses: k(e.liveStatuses, o),
+                  endedAt: M(e.endedAt, e.queueTopology, o),
                   version: e.version + 1,
                 };
           }),
@@ -359,15 +367,15 @@ var L = {
         markCompleted: (t) =>
           e((e) => {
             let n = i(t),
-              r = g(e.activeDownloads, t),
+              r = v(e.activeDownloads, t),
               a = new Map(e.activeDownloads);
-            for (let n of T(e.activeDownloads, e.queueTopology, t)) a.delete(n);
+            for (let n of D(e.activeDownloads, e.queueTopology, t)) a.delete(n);
             return {
               activeDownloads: a,
               completedDownloads: [...e.completedDownloads.filter((e) => e !== n), n],
               completedAt: { ...e.completedAt, [n]: Date.now() },
               endedAt: { ...e.endedAt, [n]: Date.now() },
-              completedKinds: I(e.completedKinds, n, r?.operationKind),
+              completedKinds: R(e.completedKinds, n, r?.operationKind),
               version: e.version + 1,
             };
           }),
@@ -400,7 +408,7 @@ var L = {
           e((e) => {
             let r = i(t),
               a = new Map(e.activeDownloads),
-              o = n?.operationId ? [n.operationId] : T(e.activeDownloads, e.queueTopology, t);
+              o = n?.operationId ? [n.operationId] : D(e.activeDownloads, e.queueTopology, t);
             for (let e of o) a.delete(e);
             return {
               activeDownloads: a,
@@ -417,7 +425,7 @@ var L = {
             let a = e.fabDisplay;
             for (let t of n) {
               let n = e.activeDownloads.get(t);
-              n && (a = F(a, r, i(n.appId)));
+              n && (a = I(a, r, i(n.appId)));
             }
             return { activeDownloads: r, fabDisplay: a, version: e.version + 1 };
           }),
@@ -429,7 +437,7 @@ var L = {
         seedCompleted: (t) =>
           e((e) => {
             let n = t.completedDownloads.filter(
-                (t) => !e.completedDownloads.includes(t) && !h(e.activeDownloads, t),
+                (t) => !e.completedDownloads.includes(t) && !_(e.activeDownloads, t),
               ),
               r = Object.keys(t.fabDisplay).filter((t) => !e.fabDisplay[t]);
             if (n.length === 0 && r.length === 0) return e;
@@ -456,8 +464,8 @@ var L = {
       { name: `download-store` },
     ),
   );
-function z() {
-  let { activeDownloads: e, ...t } = R(
+function V() {
+  let { activeDownloads: e, ...t } = B(
       d((e) => ({
         activeDownloads: e.activeDownloads,
         completedDownloads: e.completedDownloads,
@@ -470,31 +478,31 @@ function z() {
     n = (0, a.useMemo)(() => Array.from(e.values()), [e]);
   return { ...t, activeDownloads: n };
 }
-function B(e) {
+function H(e) {
   return e.activeDownloads instanceof Map
     ? e.activeDownloads
     : new Map(e.activeDownloads.map((e) => [f(e), e]));
 }
-function V(e) {
+function U(e) {
   let { activeKey: t, awaitingResume: n } = e.queueTopology;
   return t ?? n[0]?.key ?? null;
 }
-function H(e) {
-  return $(e, V(e));
+function W(e) {
+  return $(e, U(e));
 }
-function U(e) {
+function G(e) {
   let { active: t, awaitingResume: n } = e.queueTopology;
   return t?.appKey ?? n[0]?.appKey ?? null;
 }
-function W(e) {
-  for (let [t, n] of B(e)) if (n.status === `uninstalling`) return t;
+function K(e) {
+  for (let [t, n] of H(e)) if (n.status === `uninstalling`) return t;
   return null;
 }
-function G(e) {
-  return V(e) ?? K(e)?.key ?? W(e);
+function q(e) {
+  return U(e) ?? J(e)?.key ?? K(e);
 }
-function K(e) {
-  let t = B(e);
+function J(e) {
+  let t = H(e);
   return (
     e.queueTopology.queued.find((e) => {
       if (e.heldForDiskSpace) return !0;
@@ -503,71 +511,71 @@ function K(e) {
     }) ?? null
   );
 }
-function q(e, t) {
+function Y(e, t) {
   return e.queueTopology.queued.find((e) => e.appKey === t && e.diskWait)?.diskWait ?? null;
 }
-function J(e) {
-  let t = G(e);
+function X(e) {
+  let t = q(e);
   return t !== null && e.queueTopology.queued.some((e) => e.key === t && e.heldForDiskSpace === !0);
 }
-function Y(e) {
-  return $(e, G(e));
+function Z(e) {
+  return $(e, q(e));
 }
-function X(e) {
-  let t = U(e) ?? K(e)?.appKey;
+function Q(e) {
+  let t = G(e) ?? J(e)?.appKey;
   if (t) return t;
-  let n = $(e, W(e));
+  let n = $(e, K(e));
   return n ? i(n.appId) : null;
 }
-function Z(e) {
-  let t = B(e),
-    n = V(e),
+function te(e) {
+  let t = H(e),
+    n = U(e),
     r = (e) => ({ key: e.key, appId: e.appId, kind: e.kind, progress: t.get(e.key) ?? null });
   return [
     ...e.queueTopology.queued.map(r),
     ...e.queueTopology.awaitingResume.filter((e) => e.key !== n).map(r),
   ];
 }
-var Q = new Set([`paused`, `waitingForExit`, `waitingForNetwork`, `waitingForDiskSpace`, ...M]);
-function te(e) {
+var ne = new Set([`paused`, `waitingForExit`, `waitingForNetwork`, `waitingForDiskSpace`, ...N]);
+function re(e) {
   let t = e.queueTopology.activeKey;
   if (t === null) return null;
   let n = $(e, t)?.status,
     r = e.progressListeners === 0 ? (e.liveStatuses?.[t] ?? n) : n;
-  return r !== void 0 && Q.has(r) ? null : t;
+  return r !== void 0 && ne.has(r) ? null : t;
 }
-function ne(e) {
-  let t = B(e);
+function ie(e) {
+  let t = H(e);
   return e.queueTopology.awaitingResume
     .filter((e) => !t.has(e.key) && !t.has(e.appKey))
     .map((e) => e.key);
 }
 function $(e, t) {
-  return t ? (B(e).get(t) ?? null) : null;
+  return t ? (H(e).get(t) ?? null) : null;
 }
 export {
   d as C,
-  z as S,
-  U as _,
-  h as a,
-  Z as b,
+  V as S,
+  G as _,
+  _ as a,
+  te as b,
   f as c,
-  te as d,
-  q as f,
-  G as g,
-  J as h,
-  g as i,
-  C as l,
-  Y as m,
+  re as d,
+  Y as f,
+  q as g,
+  X as h,
+  v as i,
+  T as l,
+  Z as m,
   p as n,
   m as o,
-  X as p,
-  y as r,
-  _ as s,
-  v as t,
-  ne as u,
-  H as v,
-  R as x,
-  V as y,
+  Q as p,
+  x as r,
+  y as s,
+  b as t,
+  ie as u,
+  W as v,
+  B as x,
+  U as y,
 };
 //# sourceMappingURL=downloadStore.js.map

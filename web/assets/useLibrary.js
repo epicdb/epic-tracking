@@ -5,30 +5,30 @@ const __vite__mapDeps = (
 ) => i.map((i) => d[i]);
 import { r as e } from "./rolldown-runtime.js";
 import { k as t, n } from "./ipc.js";
-import { $ as r, Ft as i, U as a, j as o, ut as s } from "./notificationStore.js";
+import { It as r, M as i, W as a, dt as o, et as s } from "./notificationStore.js";
 import {
-  D as ee,
-  E as te,
-  Ot as c,
-  Q as l,
-  S as u,
+  D as c,
+  E as l,
+  Q as u,
+  S as ee,
   T as d,
   Z as f,
-  dt as p,
-  pt as m,
-  w as h,
+  ft as p,
+  kt as m,
+  mt as h,
+  w as g,
 } from "./useLaunchArgsPreview.js";
-import { t as g } from "./useFeatureFlag.js";
-import { S as _, a as v, c as y } from "./global.js";
-import { i as b, n as x, r as S, t as C } from "./linux-unavailable-apps.js";
-import { o as w } from "./productStateStore.js";
-var T = {
+import { t as _ } from "./useFeatureFlag.js";
+import { S as v, a as y, c as b } from "./global.js";
+import { i as x, n as S, r as C, t as w } from "./linux-unavailable-apps.js";
+import { o as T } from "./productStateStore.js";
+var E = {
   all: [`extraLaunchOptions`],
   game: (e) => [`extraLaunchOptions`, e.namespaceId, e.itemId, e.appName],
 };
-function E(e, t) {
-  return r({
-    queryKey: T.game(e),
+function D(e, t) {
+  return s({
+    queryKey: E.game(e),
     queryFn: () => n(`get_extra_launch_options`, { appId: e }),
     staleTime: 18e5,
     gcTime: 36e5,
@@ -36,10 +36,7 @@ function E(e, t) {
     enabled: t?.enabled ?? !0,
   });
 }
-var D = new Set();
-function O(e) {
-  return e.localUrl ?? e.url;
-}
+var O = new Set();
 function k(e) {
   return { cdnUrl: e.url, localUrl: e.localUrl ?? null, md5: e.md5 ?? null };
 }
@@ -54,52 +51,48 @@ function A(e) {
 }
 function j(e) {
   let t = A(e);
-  return t ? O(t) : null;
-}
-function M(e) {
-  let t = A(e);
   return t ? k(t) : null;
 }
-var N = e(_(), 1);
-function P() {
-  let e = g(x, C);
-  return (0, N.useMemo)(() => b(e), [e]);
+var M = e(v(), 1);
+function N() {
+  let e = _(S, w);
+  return (0, M.useMemo)(() => x(e), [e]);
 }
-var F = 15e3,
-  I = 12e4,
+var P = 15e3,
+  F = 12e4,
+  I = 0,
   L = 0,
-  R = 0,
-  z = new Set();
-function B(e) {
-  z.add(e);
+  R = new Set();
+function z(e) {
+  R.add(e);
 }
-function V(e) {
-  if (z.size === 0) return !1;
+function B(e) {
+  if (R.size === 0) return !1;
   try {
-    return z.has(new URL(e).hostname);
+    return R.has(new URL(e).hostname);
   } catch {
     return !1;
   }
 }
-function H() {
-  (L = 0), (R = 0);
+function V() {
+  (I = 0), (L = 0);
+}
+function H(e = Date.now()) {
+  (I += 1), I >= 3 && (L = e + F);
 }
 function U(e = Date.now()) {
-  (L += 1), L >= 3 && (R = e + I);
+  return e < L;
 }
-function W(e = Date.now()) {
-  return e < R;
-}
-function G() {
-  let [e, t] = (0, N.useState)(!1);
+function W() {
+  let [e, t] = (0, M.useState)(!1);
   return (
-    (0, N.useEffect)(() => {
+    (0, M.useEffect)(() => {
       let e,
         n = !1;
       return (
         (async () => {
           try {
-            let { listen: t } = await v(
+            let { listen: t } = await y(
                 async () => {
                   let { listen: e } = await import(`./global.js`).then((e) => e.p);
                   return { listen: e };
@@ -110,36 +103,36 @@ function G() {
                 let { itemId: t, item: n } = e.payload;
                 p.getState().addOutOfBandItem(t, n);
               });
-            n ? c(r) : (e = r);
+            n ? m(r) : (e = r);
           } catch {}
           n || t(!0);
         })(),
         () => {
-          (n = !0), c(e);
+          (n = !0), m(e);
         }
       );
     }, []),
     e
   );
 }
-function K() {
-  let e = l((e) => e.entries),
-    t = q(),
-    n = (0, N.useMemo)(() => {
-      let n = e.length === 0 ? J : (t) => f(t.library.items, t.accountId, e);
+function G() {
+  let e = u((e) => e.entries),
+    t = K(),
+    n = (0, M.useMemo)(() => {
+      let n = e.length === 0 ? q : (t) => f(t.library.items, t.accountId, e);
       if (!t) return n;
       let r = new Set(
         t.split(`
 `),
       );
-      return (e) => n(e).filter((e) => !r.has(o(e.appId)));
+      return (e) => n(e).filter((e) => !r.has(i(e.appId)));
     }, [e, t]);
-  return r({ ...d, select: n });
+  return s({ ...d, select: n });
 }
-function q() {
+function K() {
   let e = a() === `Linux`,
-    t = P();
-  return w((n) => {
+    t = N();
+  return T((n) => {
     if (!e || t.size === 0) return ``;
     let r = new Set(
       [...t].filter((e) => {
@@ -147,19 +140,19 @@ function q() {
         return t !== void 0 && t !== `canInstall`;
       }),
     );
-    return [...S(t, r)].sort().join(`
+    return [...C(t, r)].sort().join(`
 `);
   });
 }
-function J(e) {
+function q(e) {
   return e.library.items;
 }
-function Y(e, t) {
-  let n = e.getQueryData(h)?.accountId;
-  n && l.getState().reconcile(t, n);
+function J(e, t) {
+  let n = e.getQueryData(g)?.accountId;
+  n && u.getState().reconcile(t, n);
 }
-function X() {
-  return r({
+function Y() {
+  return s({
     ...d,
     select: (e) => ({
       fromCache: e.library.fromCache,
@@ -168,10 +161,10 @@ function X() {
     }),
   });
 }
-function Z(e) {
-  return r({ ...d, select: (t) => t.library.items.find((t) => t.relationshipId === e) });
+function X(e) {
+  return s({ ...d, select: (t) => t.library.items.find((t) => t.relationshipId === e) });
 }
-function Q(e, t, n) {
+function Z(e, t, n) {
   let r = null;
   for (let i in e) {
     let a = e[i],
@@ -184,7 +177,7 @@ function Q(e, t, n) {
   }
   return r ?? e;
 }
-function ne(e, t) {
+function Q(e, t) {
   let n = null;
   for (let r in t) {
     let i = e[r];
@@ -214,7 +207,7 @@ function $(e, t, n) {
   }
   return r ?? e;
 }
-function re(e, t) {
+function te(e, t) {
   let n = new Set(t.map(({ appId: e }) => e.itemId)),
     r = {};
   for (let t of n) {
@@ -223,22 +216,22 @@ function re(e, t) {
   }
   return { entries: r, wanted: n.size };
 }
-function ie(e) {
+function ne(e) {
   for (let t in e) {
-    let n = M(e[t]);
+    let n = j(e[t]);
     if (n && n.localUrl == null) return !0;
   }
   return !1;
 }
-function ae() {
-  let e = s();
-  return (0, N.useCallback)(
+function re() {
+  let e = o();
+  return (0, M.useCallback)(
     (t, r) => {
       if (!r) return;
       n(`recache_cover`, { cdnUrl: r, md5: t }).catch(() => {});
       let i = new Set(t ? [t] : []),
         a = new Set(t ? [] : [r]);
-      e.setQueryData(h, (e) => {
+      e.setQueryData(g, (e) => {
         if (!e) return e;
         let t = $(e.catalog, i, a);
         return t === e.catalog ? e : { ...e, catalog: t };
@@ -250,120 +243,120 @@ function ae() {
     [e],
   );
 }
-function oe() {
-  let e = s();
-  G(),
-    (0, N.useEffect)(() => {
-      let r = !1,
+function ie() {
+  let e = o();
+  W(),
+    (0, M.useEffect)(() => {
+      let i = !1,
         a = null,
         o = null,
         s = null,
-        l = null,
+        u = null,
         d = null,
         f = new Map(),
-        g = new Map(),
-        _ = null,
-        b = () => {
-          if (((_ = null), f.size === 0 && g.size === 0)) return;
+        _ = new Map(),
+        v = null,
+        x = () => {
+          if (((v = null), f.size === 0 && _.size === 0)) return;
           let t = new Map(f),
-            n = new Map(g);
+            n = new Map(_);
           f.clear(),
-            g.clear(),
-            e.setQueryData(h, (e) => {
+            _.clear(),
+            e.setQueryData(g, (e) => {
               if (!e) return e;
-              let r = Q(e.catalog, t, n);
+              let r = Z(e.catalog, t, n);
               return r === e.catalog ? e : { ...e, catalog: r };
             });
           let r = p.getState(),
-            i = Q(r.catalog, t, n);
+            i = Z(r.catalog, t, n);
           i !== r.catalog && r.setCatalog(i);
         },
-        x = (n, r) => {
-          t.getState().setCatalogAuthoritativeReceived(!0), te();
-          let i = ne(p.getState().catalog, n);
+        S = (n, r) => {
+          t.getState().setCatalogAuthoritativeReceived(!0), l();
+          let i = Q(p.getState().catalog, n);
           p.getState().setCatalog(i, { partial: !0 }),
-            e.setQueryData(h, (e) => (e ? { ...e, catalog: { ...e.catalog, ...i } } : void 0)),
+            e.setQueryData(g, (e) => (e ? { ...e, catalog: { ...e.catalog, ...i } } : void 0)),
             r || t.getState().releaseColdCatalogHold(),
-            e.invalidateQueries({ queryKey: T.all });
+            e.invalidateQueries({ queryKey: E.all });
         },
-        S = () => {
+        C = () => {
           d ??= e.getQueryCache().subscribe(() => {
-            e.getQueryData(h) && (d?.(), (d = null), w());
+            e.getQueryData(g) && (d?.(), (d = null), T());
           });
         },
-        C = (e, t) => {
-          let { entries: n, wanted: r } = re(e, t),
+        w = (e, t) => {
+          let { entries: n, wanted: r } = te(e, t),
             i = Object.keys(n).length;
           i === 0
-            ? y(
+            ? b(
                 `debug`,
                 `Library.MissedCatalogPending`,
                 `cached catalog covers none of ${r} library items, waiting for the refresh`,
               )
-            : (y(
+            : (b(
                 `info`,
                 `Library.MissedCatalogRecovered`,
                 `applying a catalog cached before attach, ${i} of ${r} library items`,
                 { count: i },
               ),
-              x(n, i < r));
+              S(n, i < r));
         },
-        w = async () => {
-          let a = e.getQueryData(h);
-          if (!a) S();
+        T = async () => {
+          let a = e.getQueryData(g);
+          if (!a) C();
           else if (
             !(a.library.items.length === 0 || Object.keys(a.catalog).length > 0) &&
             !t.getState().catalogAuthoritativeReceived
           )
             try {
-              let i = await n(`get_catalog`);
-              !r &&
+              let r = await n(`get_catalog`);
+              !i &&
                 !t.getState().catalogAuthoritativeReceived &&
-                e.getQueryData(h)?.accountId === a.accountId &&
-                C(i, a.library.items);
+                e.getQueryData(g)?.accountId === a.accountId &&
+                w(r, a.library.items);
             } catch (e) {
-              y(`warn`, `Library.MissedCatalogReadFailed`, `cached catalog read failed`, {
-                ...i(e),
+              b(`warn`, `Library.MissedCatalogReadFailed`, `cached catalog read failed`, {
+                ...r(e),
               });
             }
         };
       return (
         (async () => {
           try {
-            let { listen: n } = await v(
+            let { listen: n } = await y(
               async () => {
                 let { listen: e } = await import(`./global.js`).then((e) => e.p);
                 return { listen: e };
               },
               __vite__mapDeps([0, 1, 2]),
             );
-            if (r) return;
+            if (i) return;
             if (
               ((a = await n(`library-updated-event`, (n) => {
                 if (n.payload.refreshFailed) {
-                  y(`debug`, `Library.UpdateReceived`, `library refresh failure received`, {
+                  b(`debug`, `Library.UpdateReceived`, `library refresh failure received`, {
                     context: { refreshFailed: !0 },
                   }),
                     t.getState().setLibraryRefreshFailed(!0);
                   return;
                 }
                 t.getState().setLibraryRefreshFailed(!1),
-                  y(`info`, `Library.UpdateReceived`, `library-updated-event received`, {
+                  b(`info`, `Library.UpdateReceived`, `library-updated-event received`, {
                     count: n.payload.items.length,
                     from_cache: n.payload.fromCache,
                   }),
                   t.getState().setLibraryAuthoritativeReceived(!0),
-                  ee();
+                  c();
                 let r = {
                   items: n.payload.items,
                   fromCache: n.payload.fromCache,
                   cachedAt: n.payload.cachedAt,
                 };
-                Y(e, r), e.setQueryData(h, (e) => (e ? { ...e, library: r } : void 0));
+                J(e, r), e.setQueryData(g, (e) => (e ? { ...e, library: r } : void 0));
               })),
-              r)
+              i)
             ) {
-              c(a), (a = null);
+              m(a), (a = null);
               return;
             }
             if (
@@ -374,10 +367,10 @@ function oe() {
                   for (let i in t) {
                     if (i in e.payload.catalog || i in n) continue;
                     let a = t[i];
-                    a && !m(a.namespace) && r++;
+                    a && !h(a.namespace) && r++;
                   }
                   r > 0 &&
-                    y(
+                    b(
                       `debug`,
                       `Library.CatalogSnapshotShort`,
                       `final catalog snapshot omits held entries`,
@@ -387,74 +380,73 @@ function oe() {
                       },
                     );
                 }
-                x(e.payload.catalog, e.payload.progressive === !0);
+                S(e.payload.catalog, e.payload.progressive === !0);
               })),
-              r)
+              i)
             ) {
-              c(o), (o = null);
+              m(o), (o = null);
               return;
             }
             if (
               ((s = await n(`image-cached-event`, (e) => {
                 let { md5: t, localUrl: n, url: r } = e.payload;
-                n && (t && f.set(t, n), r && g.set(r, n), _ === null && (_ = setTimeout(b, 100)));
+                n && (t && f.set(t, n), r && _.set(r, n), v === null && (v = setTimeout(x, 100)));
               })),
-              r)
+              i)
             ) {
-              c(s), (s = null);
+              m(s), (s = null);
               return;
             }
             if (
-              ((l = await n(`image-mirror-detected-event`, (e) => {
-                B(e.payload);
+              ((u = await n(`image-mirror-detected-event`, (e) => {
+                z(e.payload);
               })),
-              r)
+              i)
             ) {
-              c(l), (l = null);
+              m(u), (u = null);
               return;
             }
-            w(),
-              !u() &&
-                e.getQueryState(h)?.fetchStatus !== `fetching` &&
-                ie(p.getState().catalog) &&
-                (y(
+            T(),
+              !ee() &&
+                e.getQueryState(g)?.fetchStatus !== `fetching` &&
+                ne(p.getState().catalog) &&
+                (b(
                   `info`,
                   `Library.MissedCoversRefetched`,
                   `invalidating bundle for covers missed before attach`,
                 ),
-                e.invalidateQueries({ queryKey: h, refetchType: `active` }));
+                e.invalidateQueries({ queryKey: g, refetchType: `active` }));
           } catch (e) {
-            y(
+            b(
               `warn`,
               `Library.UpdateListenerUnavailable`,
               `library/catalog event listener unavailable`,
-              { ...i(e), context: { error: e instanceof Error ? e.message : String(e) } },
+              { ...r(e), context: { error: e instanceof Error ? e.message : String(e) } },
             );
           }
         })(),
         () => {
-          (r = !0), c(a), c(o), c(s), c(l), d?.(), _ !== null && clearTimeout(_);
+          (i = !0), m(a), m(o), m(s), m(u), d?.(), v !== null && clearTimeout(v);
         }
       );
     }, [e]);
 }
 export {
-  E as _,
-  ae as a,
-  V as c,
-  H as d,
-  W as f,
+  re as a,
+  B as c,
+  V as d,
+  U as f,
   D as g,
-  j as h,
-  X as i,
-  B as l,
-  M as m,
-  oe as n,
-  G as o,
-  P as p,
-  Z as r,
-  F as s,
-  K as t,
-  U as u,
+  O as h,
+  Y as i,
+  z as l,
+  j as m,
+  ie as n,
+  W as o,
+  N as p,
+  X as r,
+  P as s,
+  G as t,
+  H as u,
 };
 //# sourceMappingURL=useLibrary.js.map

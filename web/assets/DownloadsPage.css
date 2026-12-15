@@ -22,9 +22,7 @@
 .VB81BmM2.KturJ8Iq {
   opacity: 0;
 }
-.VB81BmM2.KturJ8Iq,
 .VB81BmM2.KturJ8Iq .kkpjb6mR,
-.VB81BmM2._7yYfp85m,
 .VB81BmM2._7yYfp85m .kkpjb6mR {
   animation-play-state: paused;
 }
@@ -45,6 +43,10 @@
 }
 .d8yd6csd {
   opacity: 0;
+}
+.lfIAF27M {
+  position: absolute;
+  inset: 0;
 }
 .kkpjb6mR {
   filter: blur(22px);
@@ -88,7 +90,7 @@
 .pifvWbr6 {
   max-height: 200px;
 }
-.pifvWbr6:before {
+.pifvWbr6 .lfIAF27M:before {
   content: "";
   background: radial-gradient(42% 60% at 16% 28%, var(--aurora-c1), transparent 70%),
     radial-gradient(46% 56% at 76% 18%, var(--aurora-c2), transparent 70%),
@@ -196,67 +198,35 @@
     transform: translate(9%) scale(1.6, 0.6);
   }
 }
-@property --c1live {
-  syntax: "<color>";
-  inherits: true;
-  initial-value: #0000;
-}
-@property --c2live {
-  syntax: "<color>";
-  inherits: true;
-  initial-value: #0000;
-}
-@property --c3live {
-  syntax: "<color>";
-  inherits: true;
-  initial-value: #0000;
+.HfJ0J36j,
+._984-74zI {
+  opacity: 0;
 }
 @media (prefers-reduced-motion: no-preference) {
-  .pifvWbr6 {
-    animation: 27s ease-in-out infinite v-c2YDXh;
+  .pifvWbr6 .lfIAF27M {
+    mix-blend-mode: plus-lighter;
+    animation: 27s ease-in-out infinite cimoYYV-;
   }
-  .pifvWbr6 ._5si9VgXU {
-    background: radial-gradient(closest-side, var(--c1live, var(--aurora-c1)), transparent 72%);
+  .pifvWbr6 .HfJ0J36j {
+    animation-delay: -18s;
   }
-  .pifvWbr6 .CAAsSeIh {
-    background: radial-gradient(closest-side, var(--c2live, var(--aurora-c2)), transparent 72%);
+  .pifvWbr6 ._984-74zI {
+    animation-delay: -9s;
   }
-  .pifvWbr6 .ziKqx7rR {
-    background: radial-gradient(closest-side, var(--c3live, var(--aurora-c3)), transparent 74%);
-  }
-  .pifvWbr6:before {
-    background: radial-gradient(
-        42% 60% at 16% 28%,
-        var(--c1live, var(--aurora-c1)),
-        transparent 70%
-      ), radial-gradient(46% 56% at 76% 18%, var(--c2live, var(--aurora-c2)), transparent 70%),
-      radial-gradient(52% 66% at 48% 82%, var(--c3live, var(--aurora-c3)), transparent 72%),
-      radial-gradient(40% 52% at 92% 72%, var(--c2live, var(--aurora-c2)), transparent 70%),
-      linear-gradient(
-        105deg,
-        var(--c1live, var(--aurora-c1)) 0%,
-        var(--c2live, var(--aurora-c2)) 50%,
-        var(--c3live, var(--aurora-c3)) 100%
-      );
-  }
-  @keyframes v-c2YDXh {
+  @keyframes cimoYYV- {
     0%,
     to {
-      --c1live: var(--aurora-c1);
-      --c2live: var(--aurora-c2);
-      --c3live: var(--aurora-c3);
+      opacity: 1;
     }
-    33% {
-      --c1live: var(--aurora-c2);
-      --c2live: var(--aurora-c3);
-      --c3live: var(--aurora-c1);
-    }
-    66% {
-      --c1live: var(--aurora-c3);
-      --c2live: var(--aurora-c1);
-      --c3live: var(--aurora-c2);
+    33.333%,
+    66.667% {
+      opacity: 0;
     }
   }
+}
+.VB81BmM2.KturJ8Iq .lfIAF27M,
+.VB81BmM2._7yYfp85m .lfIAF27M {
+  animation-play-state: paused;
 }
 .cQg79Xii {
   gap: var(--eds-spacing-8);
@@ -625,15 +595,8 @@
 .ZERt4HXZ {
   z-index: 10;
   background: color-mix(in srgb, var(--eds-color-background-default) 96%, transparent);
-  -webkit-backdrop-filter: blur(12px);
-  backdrop-filter: blur(12px);
   position: sticky;
   top: 0;
-}
-html[data-software-render="true"] .ZERt4HXZ {
-  background: var(--eds-color-background-default);
-  -webkit-backdrop-filter: none;
-  backdrop-filter: none;
 }
 .toV1Zpcl {
   padding: 0 var(--content-pad) 24px;

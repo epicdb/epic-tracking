@@ -2208,13 +2208,6 @@
 }
 .Pr-uW9v1 ._5GM300nk._5GM300nk {
   background-color: color-mix(in srgb, var(--eds-color-background-default) 96%, transparent);
-  -webkit-backdrop-filter: blur(12px);
-  backdrop-filter: blur(12px);
-}
-html[data-software-render="true"] .Pr-uW9v1 ._5GM300nk._5GM300nk {
-  background-color: var(--eds-color-background-default);
-  -webkit-backdrop-filter: none;
-  backdrop-filter: none;
 }
 ._7Xox3Qau {
   outline: none;

@@ -7,22 +7,22 @@ import { r as e } from "./rolldown-runtime.js";
 import { S as t, a as n, c as r } from "./global.js";
 import {
   $ as i,
-  Ft as a,
-  I as o,
-  P as s,
-  Pt as c,
-  Q as l,
-  g as u,
-  j as d,
-  ut as f,
+  F as a,
+  Ft as o,
+  It as s,
+  L as c,
+  M as l,
+  dt as u,
+  et as d,
+  g as f,
 } from "./notificationStore.js";
 import { n as p } from "./ipc.js";
 import { a as m, l as h, u as g, x as _ } from "./downloadStore.js";
 import { n as v, o as y } from "./productStateStore.js";
 import {
   C as b,
-  Ot as x,
-  P as S,
+  P as x,
+  kt as S,
   q as C,
   rt as w,
   tt as T,
@@ -109,25 +109,25 @@ function le(e = () => !1) {
   let t = null,
     n = null,
     i = !1,
-    o = !1,
-    s = async (n) => {
+    a = !1,
+    c = async (n) => {
       let i;
       try {
         i = await p(`get_downloads`, { paused: !0 });
       } catch (e) {
-        o ||
-          ((o = !0),
+        a ||
+          ((a = !0),
           r(`warn`, `Download.PausedHydrateFailed`, `failed to hydrate paused downloads`, {
-            ...a(e),
-            context: { error: c(e) },
+            ...s(e),
+            context: { error: o(e) },
           }));
         return;
       }
       if (e()) return;
-      (o = !1), (t = n);
-      let s = ce(i);
+      (a = !1), (t = n);
+      let c = ce(i);
       r(`debug`, `Download.PausedRowsHydrated`, `pulled rows for restored paused downloads`, {
-        count: s,
+        count: c,
         context: { missing: n, returned: i.length },
       });
     },
@@ -139,7 +139,7 @@ function le(e = () => !1) {
         ? ((t = null), Promise.resolve())
         : r === t
           ? Promise.resolve()
-          : ((n = s(r).finally(() => {
+          : ((n = c(r).finally(() => {
               (n = null), i && ((i = !1), e() || l());
             })),
             n);
@@ -243,7 +243,7 @@ function B(e, t, n) {
         `debug`,
         `Download.EndedRowSkipped`,
         `skipped a snapshot row for a download that just ended`,
-        { app_id: d(e.appId), context: { status: e.status } },
+        { app_id: l(e.appId), context: { status: e.status } },
       ),
       null)
     : me(e, t)
@@ -256,7 +256,7 @@ async function V() {
     for (let t of e) {
       let e = _.getState(),
         n = h(t, e),
-        r = B(t, e.activeDownloads.get(n), e.endedAt[d(t.appId)]);
+        r = B(t, e.activeDownloads.get(n), e.endedAt[l(t.appId)]);
       r !== null && e.updateProgress(r);
     }
 }
@@ -273,10 +273,10 @@ function ge(e) {
   (U += 1),
     U > 1 ||
       r(
-        o(e) ? `warn` : `error`,
+        c(e) ? `warn` : `error`,
         `Download.ActiveRefreshFailed`,
         `failed to refresh active downloads`,
-        { ...a(e), context: { error: c(e) } },
+        { ...s(e), context: { error: o(e) } },
       );
 }
 function _e() {
@@ -298,7 +298,7 @@ function K() {
         y.getState().setAllProductStates(e);
       } catch (e) {
         r(`debug`, `Library.ProductStateReconcileFailed`, `reconcile failed`, {
-          ...a(e),
+          ...s(e),
           context: { error: e },
         });
       } finally {
@@ -340,7 +340,7 @@ function J() {
   });
 }
 function ye() {
-  return i({
+  return d({
     queryKey: q.all,
     queryFn: async () => (await J(), p(`get_playtime`)),
     staleTime: 3e5,
@@ -348,7 +348,7 @@ function ye() {
   });
 }
 function be(e) {
-  return i({
+  return d({
     queryKey: q.all,
     queryFn: async () => (await J(), p(`get_playtime`)),
     staleTime: 3e5,
@@ -359,16 +359,16 @@ function be(e) {
 var Y = new Map(),
   X = null;
 function Z() {
-  let e = s.getState().accountId;
+  let e = a.getState().accountId;
   return e !== X && (Y.clear(), Q.clear(), (X = e)), e;
 }
 var Q = new Map();
 function xe(e) {
-  Z(), Y.set(d(e), performance.now());
+  Z(), Y.set(l(e), performance.now());
 }
 function Se(e, t) {
   Z();
-  let n = d(t),
+  let n = l(t),
     r = Y.get(n);
   if ((Y.delete(n), r === void 0)) return;
   let i = Math.floor((performance.now() - r) / 1e3);
@@ -406,24 +406,24 @@ function De(e) {
     });
 }
 function Oe({ enabled: e = !0 } = {}) {
-  return i({ queryKey: w.installed, queryFn: b, staleTime: 3e5, enabled: e });
+  return d({ queryKey: w.installed, queryFn: b, staleTime: 3e5, enabled: e });
 }
 function ke() {
-  return i({ queryKey: w.recentlyPlayed, queryFn: () => p(`get_recently_played`), staleTime: 3e5 });
+  return d({ queryKey: w.recentlyPlayed, queryFn: () => p(`get_recently_played`), staleTime: 3e5 });
 }
 function Ae() {
-  return i({
+  return d({
     queryKey: w.diskSizes,
     queryFn: async () => {
       let e = await p(`get_install_disk_sizes`);
-      return new Map(e.map((e) => [d(e.appId), e.bytes]));
+      return new Map(e.map((e) => [l(e.appId), e.bytes]));
     },
     staleTime: 3e5,
   });
 }
 function je() {
-  let e = f();
-  return l({
+  let e = u();
+  return i({
     mutationFn: (e) => p(`refresh_install_disk_size`, { appId: e.appId }),
     onSuccess: () => {
       e.invalidateQueries({ queryKey: w.diskSizes });
@@ -431,8 +431,8 @@ function je() {
   });
 }
 function Me() {
-  let e = f();
-  return l({
+  let e = u();
+  return i({
     mutationFn: (e) => p(`refresh_partner_install_disk_size`, { appId: e.appId }),
     onSuccess: () => {
       e.invalidateQueries({ queryKey: w.diskSizes });
@@ -447,7 +447,7 @@ function Ne(e, t) {
     n.add(i);
     let a = e.activeDownloads.get(i);
     if (!re(r, a, a !== void 0 && t.get(i) === a)) continue;
-    let o = B(r, a, e.endedAt[d(r.appId)]);
+    let o = B(r, a, e.endedAt[l(r.appId)]);
     o === null || (a && ae(o, a)) || e.updateProgress(o);
   }
   return n;
@@ -471,14 +471,14 @@ function Pe(e, t) {
 function Fe() {
   let e = _((e) => e.updateProgress),
     t = _((e) => e.setQueueTopology),
-    i = f(),
-    o = (0, W.useRef)(i);
-  (o.current = i),
+    i = u(),
+    a = (0, W.useRef)(i);
+  (a.current = i),
     (0, W.useEffect)(() => {
       let i = !1,
-        s = null,
-        l = null,
+        c = null,
         u = null,
+        d = null,
         f = null,
         p = null;
       _.getState().countProgressListener(1);
@@ -490,15 +490,15 @@ function Fe() {
           return n.status === `ok` && (i || (h === e && t(n.data), g()), !0);
         },
         b = new Map(),
-        S = 0,
+        x = 0,
         C = async () => {
           let [e, t] = await Promise.all([
             H(),
             v().catch(
               (e) => (
                 r(`debug`, `Download.QueueStatePullFailed`, `queue topology pull failed`, {
-                  ...a(e),
-                  context: { error: c(e) },
+                  ...s(e),
+                  context: { error: o(e) },
                 }),
                 !1
               ),
@@ -506,9 +506,9 @@ function Fe() {
           ]);
           if (i || e === null) return;
           let n = Date.now(),
-            o = n - S >= 2e3 ? b : new Map(),
-            s = Ne(e, o);
-          t && Pe(s, o), (b = new Map(_.getState().activeDownloads)), (S = n);
+            a = n - x >= 2e3 ? b : new Map(),
+            c = Ne(e, a);
+          t && Pe(c, a), (b = new Map(_.getState().activeDownloads)), (x = n);
         },
         T = null,
         E = !1,
@@ -521,7 +521,7 @@ function Fe() {
               E ||
                 ((E = !0),
                 r(`error`, `Download.ReconcileFailed`, `download reconcile pass threw`, {
-                  context: { error: c(e) },
+                  context: { error: o(e) },
                 }));
             })
             .finally(() => {
@@ -550,17 +550,17 @@ function Fe() {
               },
               __vite__mapDeps([0, 1, 2]),
             );
-            (l = await r(`download-queue-state-event`, (e) => {
+            (u = await r(`download-queue-state-event`, (e) => {
               (h += 1), t(e.payload), g();
             })),
-              (s = await r(`download-progress-event`, (t) => {
-                let n = d(t.payload.appId),
+              (c = await r(`download-progress-event`, (t) => {
+                let n = l(t.payload.appId),
                   r = m(_.getState().activeDownloads, n)?.status === `uninstalling`;
                 if ((e(t.payload), t.payload.status === `completed` && !r)) {
                   let e = y.getState();
                   e.setProductState(n, `canLaunch`),
                     e.clearOptimistic(n),
-                    o.current.invalidateQueries({ queryKey: w.installed });
+                    a.current.invalidateQueries({ queryKey: w.installed });
                 }
               }));
           } catch {
@@ -571,9 +571,9 @@ function Fe() {
             );
             return;
           }
-          if (i) x(s), x(l);
+          if (i) S(c), S(u);
           else {
-            k(), (u = se(() => void D())), (f = _.subscribe(j));
+            k(), (d = se(() => void D())), (f = _.subscribe(j));
             try {
               await V();
             } catch {}
@@ -584,9 +584,9 @@ function Fe() {
         })(),
         () => {
           (i = !0),
-            x(s),
-            x(l),
-            u?.(),
+            S(c),
+            S(u),
+            d?.(),
             f?.(),
             p && clearTimeout(p),
             _.getState().countProgressListener(-1);
@@ -595,9 +595,9 @@ function Fe() {
     }, [e, t]);
 }
 function Ie() {
-  let e = u((e) => e.setRunning),
-    t = u((e) => e.setStopped),
-    i = f();
+  let e = f((e) => e.setRunning),
+    t = f((e) => e.setStopped),
+    i = u();
   (0, W.useEffect)(() => {
     let a = !1,
       o = null;
@@ -620,7 +620,7 @@ function Ie() {
                   xe(r))
                 : (t(r), Se(i, r));
             });
-          a ? x(s) : (o = s);
+          a ? S(s) : (o = s);
         } catch {
           r(
             `debug`,
@@ -630,13 +630,13 @@ function Ie() {
         }
       })(),
       () => {
-        (a = !0), x(o);
+        (a = !0), S(o);
       }
     );
   }, [e, t, i]);
 }
 function Le() {
-  let e = f();
+  let e = u();
   (0, W.useEffect)(() => {
     let t = !1,
       r = [],
@@ -659,19 +659,19 @@ function Le() {
                 e.invalidateQueries({ queryKey: w.recentlyPlayed }), i();
               }),
             ]);
-          if (t) for (let e of o) x(e);
+          if (t) for (let e of o) S(e);
           else r.push(...o);
         } catch {}
       })(),
       () => {
         t = !0;
-        for (let e of r) x(e);
+        for (let e of r) S(e);
       }
     );
   }, [e]);
 }
 function Re() {
-  let e = f();
+  let e = u();
   (0, W.useEffect)(() => {
     let t = !1,
       n = null;
@@ -681,7 +681,7 @@ function Re() {
           let r = await D.playtimePublishedEvent.listen(() => {
             Ce(e);
           });
-          t ? x(r) : (n = r);
+          t ? S(r) : (n = r);
         } catch {
           r(
             `debug`,
@@ -691,13 +691,13 @@ function Re() {
         }
       })(),
       () => {
-        (t = !0), x(n);
+        (t = !0), S(n);
       }
     );
   }, [e]);
 }
 function ze() {
-  let e = f();
+  let e = u();
   (0, W.useEffect)(() => {
     let t = !1,
       n = null;
@@ -707,7 +707,7 @@ function ze() {
           let r = await D.installDiskSizesUpdatedEvent.listen(() => {
             e.invalidateQueries({ queryKey: w.diskSizes });
           });
-          t ? x(r) : (n = r);
+          t ? S(r) : (n = r);
         } catch {
           r(
             `debug`,
@@ -717,13 +717,13 @@ function ze() {
         }
       })(),
       () => {
-        (t = !0), x(n);
+        (t = !0), S(n);
       }
     );
   }, [e]);
 }
 function Be(e) {
-  let t = d(e.appId),
+  let t = l(e.appId),
     n = _.getState(),
     r = m(n.activeDownloads, t);
   if (r) {
@@ -742,11 +742,11 @@ function Be(e) {
 }
 function Ve(e, t) {
   if (t.state !== `canInstall`) return !1;
-  let n = d(t.appId);
-  return e.getQueryData(w.installed)?.some((e) => d(e.appId) === n) ?? !1;
+  let n = l(t.appId);
+  return e.getQueryData(w.installed)?.some((e) => l(e.appId) === n) ?? !1;
 }
 function He() {
-  let e = f();
+  let e = u();
   (0, W.useEffect)(() => {
     let t = !1,
       i = null;
@@ -761,7 +761,7 @@ function He() {
               __vite__mapDeps([0, 1, 2]),
             ),
             a = await r(`product-state-changed-event`, (t) => {
-              let n = d(t.payload.appId),
+              let n = l(t.payload.appId),
                 r = y.getState();
               r.setProductState(n, t.payload.state),
                 r.setUpdatePending(n, t.payload.updatePending),
@@ -770,7 +770,7 @@ function He() {
                 Be(t.payload),
                 Ve(e, t.payload) && e.invalidateQueries({ queryKey: w.installed });
             });
-          t ? x(a) : (i = a);
+          t ? S(a) : (i = a);
         } catch {
           r(
             `debug`,
@@ -780,7 +780,7 @@ function He() {
         }
       })(),
       () => {
-        (t = !0), x(i);
+        (t = !0), S(i);
       }
     );
   }, [e]);
@@ -800,16 +800,16 @@ function Ue() {
               __vite__mapDeps([0, 1, 2]),
             ),
             i = await r(`platform-availability-event`, (e) => {
-              S.getState().mergeEntries(e.payload.resolved);
+              x.getState().mergeEntries(e.payload.resolved);
             });
           if (e) {
-            x(i);
+            S(i);
             return;
           }
           t = i;
           try {
             let e = await p(`get_platform_availability`);
-            S.getState().mergeEntries(Object.values(e.statuses));
+            x.getState().mergeEntries(Object.values(e.statuses));
           } catch {}
         } catch {
           r(
@@ -820,7 +820,7 @@ function Ue() {
         }
       })(),
       () => {
-        (e = !0), x(t);
+        (e = !0), S(t);
       }
     );
   }, []);
@@ -838,7 +838,7 @@ async function $() {
       `warn`,
       `Library.Partner.TitleSweepFailed`,
       `title sweep read failed; resolution left stale`,
-      { ...a(e), context: { err: String(e) } },
+      { ...s(e), context: { err: String(e) } },
     );
   }
 }
@@ -849,7 +849,7 @@ function Ke(e) {
     .join(`\0`);
 }
 function qe() {
-  let e = f();
+  let e = u();
   (0, W.useEffect)(() => {
     let e = null,
       t = null,
@@ -873,7 +873,7 @@ function qe() {
           let t = await s(`partner-title-state-changed-event`, (e) => {
             C.getState().upsertTitle(e.payload.appId, e.payload.state);
           });
-          a ? x(t) : (e = t);
+          a ? S(t) : (e = t);
         } catch {
           r(
             `debug`,
@@ -885,7 +885,7 @@ function qe() {
           let e = await s(`partner-titles-stale-event`, () => {
             $();
           });
-          a ? x(e) : (t = e);
+          a ? S(e) : (t = e);
         } catch {
           r(
             `debug`,
@@ -897,7 +897,7 @@ function qe() {
           let e = await D.partnerInstallDispatchedEvent.listen((e) => {
             C.getState().beginAwaiting(e.payload.appId);
           });
-          a ? x(e) : (i = e);
+          a ? S(e) : (i = e);
         } catch {
           r(
             `debug`,
@@ -908,7 +908,7 @@ function qe() {
         a || (await $());
       })(),
       () => {
-        (a = !0), x(e), x(t), x(i);
+        (a = !0), S(e), S(t), S(i);
       }
     );
   }, []),

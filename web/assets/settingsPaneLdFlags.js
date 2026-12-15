@@ -1,6 +1,6 @@
 import { r as e } from "./rolldown-runtime.js";
 import { L as t, f as n } from "./eds.js";
-import { Ft as r, I as i, Pt as a } from "./notificationStore.js";
+import { Ft as r, It as i, L as a } from "./notificationStore.js";
 import { n as o, t as s } from "./linux-unavailable-apps.js";
 import { S as c, c as l, x as u } from "./global.js";
 import { B as d } from "./EdsViewModeSelect.js";
@@ -302,7 +302,7 @@ var g = [
       key: `clips-enabled`,
       type: `boolean`,
       defaultValue: !1,
-      description: `Whether Clips is offered on a release build. Internal (non-release) builds always offer it regardless, and Linux never does. When off, the backend refuses every postparty command and sends nothing to the Gallery service.`,
+      description: `Whether Clips is offered on a release build. Internal (non-release) builds always offer it regardless, and Linux never does. When off, the backend refuses every postparty command and sends nothing to the Gallery service. The Settings > EG Staff Clips override beats this flag on any build.`,
       owner: `backend/src/postparty/gate.rs`,
     },
     {
@@ -412,6 +412,22 @@ var g = [
         "How many HTTP/2 connections a game download in the exp-download-chunk-connections `pool` bucket opens to each CDN host. 0 is the platform default, 4, or 8 on macOS; 1 to 32 is that many. Values over 32 count as 32; anything not a whole number counts as the default. Has no effect outside the `pool` bucket. #9164, ADR-0184.",
       owner: `backend/src/download/chunk_connections.rs (backend-evaluated)`,
     },
+    {
+      key: `exp-download-adaptive-concurrency`,
+      type: `json`,
+      defaultValue: null,
+      description:
+        "A/B experiment (ADR-0155): the download manager's holdout. Bucket `adaptive` runs one app-wide manager that sets the chunk requests in flight (24 to 256) and the HTTP/2 connections per CDN host (from 4, or 8 on macOS, up to download-chunk-connections-max) from measured goodput and round trip, across every running download; `control`, and every machine not enrolled, keeps each download's own controller and the connection pool's count. Decided by the session's first chunk download and kept. #9555.",
+      owner: `backend/src/experiments (read in backend/src/download/perf_flags.rs)`,
+    },
+    {
+      key: `download-chunk-connections-max`,
+      type: `number`,
+      defaultValue: 0,
+      description:
+        "The most HTTP/2 connections per CDN host the download manager (exp-download-adaptive-concurrency bucket `adaptive`) opens: a lever for a CDN's per-address limits. 0 is 32; 1 to 32 is that many; values over 32 count as 32; anything not a whole number counts as 32. Read at each chunk download's start; has no effect outside the `adaptive` bucket. #9555.",
+      owner: `backend/src/download/chunk_connections.rs (backend-evaluated)`,
+    },
   ],
   _ = e(c(), 1),
   v = { valueLine: `H2qNxmo9`, value: `-u-aVIbP` },
@@ -497,10 +513,10 @@ function T() {
               e || (s(d), u(r.source), E(r.live));
           } catch (t) {
             l(
-              i(t) ? `warn` : `error`,
+              a(t) ? `warn` : `error`,
               `Settings.Staff.FlagViewerReadFailed`,
               `LD flag viewer: failed to read flags from backend`,
-              { ...r(t), context: { error: a(t) } },
+              { ...i(t), context: { error: r(t) } },
             ),
               e || s([]);
           } finally {
@@ -522,7 +538,7 @@ function T() {
               `warn`,
               `Settings.Staff.FlagViewerPresenceCheckFailed`,
               `LD flag presence check failed`,
-              { ...r(t), context: { error: a(t) } },
+              { ...i(t), context: { error: r(t) } },
             );
           }
         })(),

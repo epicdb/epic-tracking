@@ -1,6 +1,6 @@
 import { c as e, l as t, o as n } from "./productStateStore.js";
 import { x as r } from "./downloadStore.js";
-import { j as i } from "./notificationStore.js";
+import { M as i } from "./notificationStore.js";
 var a = 12e3,
   o = 1e3,
   s = 300,
@@ -17,6 +17,7 @@ function d(e) {
     operation: {
       operationId: i(e),
       driveNotResponding: !1,
+      retryingChunk: !1,
       actions: { primary: { appId: e, tags: null }, secondary: [], implicit: [] },
     },
   };
@@ -608,7 +609,6 @@ function N(e, t) {
     case `store_nav`:
     case `store_navigate_to`:
     case `open_account_link`:
-    case `store_set_bounds`:
       return null;
     case `store_heartbeat`:
       return !1;

@@ -13,69 +13,69 @@ import {
 } from "./eds.js";
 import { t as d } from "./PageHeader.js";
 import {
-  M as f,
-  Q as p,
-  Qr as m,
-  Xr as h,
+  $ as f,
+  $r as p,
+  M as m,
+  Qr as h,
   Zr as g,
-  ct as _,
-  dt as v,
-  ft as y,
-  lt as b,
+  dt as _,
+  ft as v,
+  lt as y,
+  pt as b,
   ut as x,
 } from "./main.js";
 import { S, c as C, l as ee, n as w, x as te } from "./global.js";
 import { B as T, r as E } from "./EdsViewModeSelect.js";
 import {
   $ as D,
-  Ft as O,
-  P as ne,
-  Q as k,
+  F as ne,
+  It as O,
+  St as k,
   d as re,
+  dt as A,
   et as ie,
-  ft as ae,
-  ut as A,
-  xt as j,
+  pt as ae,
+  tt as oe,
 } from "./notificationStore.js";
-import { a as M, i as N, n as oe, r as P, t as F } from "./usePostpartyAuth.js";
+import { a as j, i as M, n as se, r as N, t as P } from "./usePostpartyAuth.js";
 import {
-  a as se,
-  d as ce,
-  f as le,
-  h as ue,
-  i as de,
-  l as fe,
-  m as pe,
-  n as me,
-  o as I,
-  p as he,
-  u as ge,
+  a as ce,
+  d as le,
+  f as ue,
+  h as de,
+  i as fe,
+  l as pe,
+  m as me,
+  n as he,
+  o as F,
+  p as ge,
+  u as _e,
 } from "./clipsQueryKeys.js";
-import { At as _e, jt as ve, kt as ye } from "./useLaunchArgsPreview.js";
-import { n as be } from "./bindings.js";
-import { n as xe, r as Se } from "./unwrapResult.js";
+import { At as ve, Mt as ye, jt as be } from "./useLaunchArgsPreview.js";
+import { n as xe } from "./bindings.js";
+import { n as Se, r as Ce } from "./unwrapResult.js";
 import {
-  A as Ce,
-  Ct as we,
-  F as Te,
-  Lt as Ee,
-  Mt as De,
-  P as Oe,
-  Pt as ke,
-  Rt as Ae,
-  Tt as je,
-  d as Me,
-  dt as Ne,
-  jt as Pe,
-  n as Fe,
-  v as Ie,
-  wt as Le,
-  y as Re,
+  A as we,
+  Ct as Te,
+  F as Ee,
+  Lt as De,
+  Mt as Oe,
+  P as ke,
+  Pt as Ae,
+  Rt as je,
+  Tt as Me,
+  d as Ne,
+  dt as Pe,
+  jt as Fe,
+  n as Ie,
+  v as Le,
+  wt as Re,
+  y as ze,
 } from "./icons.js";
-import { t as ze } from "./clipsBanNotice.js";
-import { n as Be } from "./nativeDialog.js";
-import { r as Ve } from "./uiStore.js";
-var He = class extends ae {
+import { t as Be } from "./clipsBanNotice.js";
+import { n as Ve } from "./nativeDialog.js";
+import { r as He } from "./uiStore.js";
+var Ue = class extends ae {
   constructor(e, t) {
     super(e, t);
   }
@@ -85,10 +85,10 @@ var He = class extends ae {
       (this.fetchPreviousPage = this.fetchPreviousPage.bind(this));
   }
   setOptions(e) {
-    super.setOptions({ ...e, behavior: ve() });
+    super.setOptions({ ...e, behavior: ye() });
   }
   getOptimisticResult(e) {
-    return (e.behavior = ve()), super.getOptimisticResult(e);
+    return (e.behavior = ye()), super.getOptimisticResult(e);
   }
   fetchNextPage(e) {
     return this.fetch({ ...e, meta: { fetchMore: { direction: `forward` } } });
@@ -109,8 +109,8 @@ var He = class extends ae {
       ...r,
       fetchNextPage: this.fetchNextPage,
       fetchPreviousPage: this.fetchPreviousPage,
-      hasNextPage: ye(t, n.data),
-      hasPreviousPage: _e(t, n.data),
+      hasNextPage: ve(t, n.data),
+      hasPreviousPage: be(t, n.data),
       isFetchNextPageError: l,
       isFetchingNextPage: u,
       isFetchPreviousPageError: d,
@@ -120,52 +120,52 @@ var He = class extends ae {
     };
   }
 };
-function Ue(e, t) {
-  return ie(e, He, t);
+function We(e, t) {
+  return oe(e, Ue, t);
 }
-var L = e(S(), 1),
-  We = `/assets/fortnite_logo.png`,
-  Ge = `/assets/rocket_league_logo.png`,
-  Ke = { optionText: `AQTxiAPh`, oneColumn: `nmxLb-j5`, gameLogo: `fkHIEr-u`, count: `_0U8PWwyV` },
-  qe = `e6bcca5b37d0457ca881aec508205542`,
-  Je = `prod-fn`,
-  Ye = [`fortnite`, `rocketLeague`],
-  Xe = { favorites: !1, unseen: !1, reels: !1, games: [] },
-  Ze = (e) => (e.games.length === Ye.length ? [] : e.games),
-  Qe = (e) => [e.favorites, e.unseen, e.reels].filter(Boolean).length + e.games.length,
-  $e = (e) => [e.favorites, e.unseen, e.reels].filter(Boolean).length + Ze(e).length,
-  et = (e) => $e(e) > 0;
-function tt(e, t) {
+var I = e(S(), 1),
+  Ge = `/assets/fortnite_logo.png`,
+  Ke = `/assets/rocket_league_logo.png`,
+  qe = { optionText: `AQTxiAPh`, oneColumn: `nmxLb-j5`, gameLogo: `fkHIEr-u`, count: `_0U8PWwyV` },
+  Je = `e6bcca5b37d0457ca881aec508205542`,
+  Ye = `prod-fn`,
+  Xe = [`fortnite`, `rocketLeague`],
+  Ze = { favorites: !1, unseen: !1, reels: !1, games: [] },
+  Qe = (e) => (e.games.length === Xe.length ? [] : e.games),
+  $e = (e) => [e.favorites, e.unseen, e.reels].filter(Boolean).length + e.games.length,
+  et = (e) => [e.favorites, e.unseen, e.reels].filter(Boolean).length + Qe(e).length,
+  tt = (e) => et(e) > 0;
+function nt(e, t) {
   let n = e.games.includes(t)
     ? e.games.filter((e) => e !== t)
-    : Ye.filter((n) => n === t || e.games.includes(n));
+    : Xe.filter((n) => n === t || e.games.includes(n));
   return { ...e, games: n };
 }
-var nt = (e) => e.state === `ready` && !e.viewed && e.kind !== `composite`;
-function rt(e) {
-  let t = Ze(e);
+var rt = (e) => e.state === `ready` && !e.viewed && e.kind !== `composite`;
+function it(e) {
+  let t = Qe(e);
   return {
     favorite: e.favorites,
     unseen: e.unseen,
-    productId: t.length === 1 && t[0] === `rocketLeague` ? qe : null,
+    productId: t.length === 1 && t[0] === `rocketLeague` ? Je : null,
     reels: e.reels,
   };
 }
-function it(e, t) {
-  return e === `fortnite` ? t === `` || t === Je : t === qe;
-}
 function at(e, t) {
-  let n = Ze(e);
+  return e === `fortnite` ? t === `` || t === Ye : t === Je;
+}
+function ot(e, t) {
+  let n = Qe(e);
   return (
     (!e.favorites || t.favorite) &&
     (!e.unseen || (!t.viewed && t.kind !== `composite`)) &&
     (!e.reels || t.kind === `composite`) &&
-    (n.length === 0 || n.some((e) => it(e, t.productId)))
+    (n.length === 0 || n.some((e) => at(e, t.productId)))
   );
 }
-function ot(e) {
-  return et(e)
-    ? $e(e) > 1
+function st(e) {
+  return tt(e)
+    ? et(e) > 1
       ? `combined`
       : e.unseen
         ? `unseen`
@@ -173,24 +173,24 @@ function ot(e) {
           ? `favorites`
           : e.reels
             ? `reels`
-            : (Ze(e)[0] ?? `none`)
+            : (Qe(e)[0] ?? `none`)
     : `none`;
 }
-var st = (e) => (e > 9 ? `9+` : String(e)),
-  R = te(),
-  ct = { fortnite: `clips.gameFortnite`, rocketLeague: `clips.gameRocketLeague` },
-  lt = { fortnite: We, rocketLeague: Ge };
-function ut({ isOpen: e, onClose: t, filter: n, unseenCount: r, onChange: i }) {
+var ct = (e) => (e > 9 ? `9+` : String(e)),
+  L = te(),
+  lt = { fortnite: `clips.gameFortnite`, rocketLeague: `clips.gameRocketLeague` },
+  ut = { fortnite: Ge, rocketLeague: Ke };
+function dt({ isOpen: e, onClose: t, filter: n, unseenCount: r, onChange: i }) {
   let { t: a } = T(`app`),
-    [o, s] = (0, L.useState)(() => new Set()),
-    c = (0, L.useRef)(null),
-    l = (0, L.useRef)(null),
-    u = x({ isOpen: e, closeRef: l, panelRef: c }),
+    [o, s] = (0, I.useState)(() => new Set()),
+    c = (0, I.useRef)(null),
+    l = (0, I.useRef)(null),
+    u = _({ isOpen: e, closeRef: l, panelRef: c }),
     d = (e) => {
       u(e), t();
     };
-  b({ isOpen: e, onClose: d, panelRef: c });
-  let p = [
+  x({ isOpen: e, onClose: d, panelRef: c });
+  let f = [
     {
       id: `show`,
       title: a(`clips.filterShow`),
@@ -204,13 +204,13 @@ function ut({ isOpen: e, onClose: t, filter: n, unseenCount: r, onChange: i }) {
         },
         {
           key: `unseen`,
-          label: (0, R.jsxs)(R.Fragment, {
+          label: (0, L.jsxs)(L.Fragment, {
             children: [
               a(`clips.filterUnseen`),
-              (0, R.jsx)(`span`, {
-                className: Ke.count,
+              (0, L.jsx)(`span`, {
+                className: qe.count,
                 "data-testid": w.clips.filterUnseenCount,
-                children: st(r),
+                children: ct(r),
               }),
             ],
           }),
@@ -230,72 +230,72 @@ function ut({ isOpen: e, onClose: t, filter: n, unseenCount: r, onChange: i }) {
     {
       id: `game`,
       title: a(`clips.filterGame`),
-      options: Ye.map((e) => ({
+      options: Xe.map((e) => ({
         key: e,
         game: e,
-        label: (0, R.jsxs)(R.Fragment, {
+        label: (0, L.jsxs)(L.Fragment, {
           children: [
-            (0, R.jsx)(`span`, {
-              className: Ke.gameLogo,
-              style: { "--game-logo": `url(${lt[e]})` },
+            (0, L.jsx)(`span`, {
+              className: qe.gameLogo,
+              style: { "--game-logo": `url(${ut[e]})` },
               "data-testid": w.clips.filterGameLogo,
               "aria-hidden": !0,
             }),
-            a(ct[e]),
+            a(lt[e]),
           ],
         }),
         checked: n.games.includes(e),
-        onChange: () => i(tt(n, e)),
+        onChange: () => i(nt(n, e)),
         testId: w.clips.filterGame,
       })),
     },
   ];
-  return (0, R.jsxs)(`aside`, {
+  return (0, L.jsxs)(`aside`, {
     ref: c,
-    className: `${f.panel} ${e ? f.panelOpen : ``}`,
+    className: `${m.panel} ${e ? m.panelOpen : ``}`,
     "aria-label": a(`clips.filterPanel`),
     "aria-hidden": !e,
     inert: !e,
     "data-testid": w.clips.filterPanel,
     children: [
-      (0, R.jsxs)(`div`, {
-        className: f.header,
+      (0, L.jsxs)(`div`, {
+        className: m.header,
         children: [
-          (0, R.jsx)(`span`, { className: f.headerTitle, children: a(`clips.filters`) }),
-          (0, R.jsxs)(`div`, {
-            className: f.headerActions,
+          (0, L.jsx)(`span`, { className: m.headerTitle, children: a(`clips.filters`) }),
+          (0, L.jsxs)(`div`, {
+            className: m.headerActions,
             children: [
-              (0, R.jsx)(`button`, {
+              (0, L.jsx)(`button`, {
                 type: `button`,
-                className: f.clearButton,
+                className: m.clearButton,
                 "data-testid": w.clips.filterClear,
-                disabled: Qe(n) === 0,
-                onClick: () => i(Xe),
+                disabled: $e(n) === 0,
+                onClick: () => i(Ze),
                 children: a(`clips.filterClear`),
               }),
-              (0, R.jsx)(`button`, {
+              (0, L.jsx)(`button`, {
                 type: `button`,
                 ref: l,
-                className: f.closeButton,
+                className: m.closeButton,
                 "data-testid": w.clips.filterClose,
                 "aria-label": a(`clips.filterClose`),
                 onClick: () => d(`close`),
-                children: (0, R.jsx)(Fe, { width: 16, height: 16, "aria-hidden": `true` }),
+                children: (0, L.jsx)(Ie, { width: 16, height: 16, "aria-hidden": `true` }),
               }),
             ],
           }),
         ],
       }),
-      (0, R.jsx)(`div`, { className: f.divider }),
-      p.map((e) => {
+      (0, L.jsx)(`div`, { className: m.divider }),
+      f.map((e) => {
         let t = !o.has(e.id);
-        return (0, R.jsxs)(
+        return (0, L.jsxs)(
           `div`,
           {
             children: [
-              (0, R.jsxs)(`button`, {
+              (0, L.jsxs)(`button`, {
                 type: `button`,
-                className: f.sectionHeader,
+                className: m.sectionHeader,
                 "aria-expanded": t,
                 onClick: () =>
                   s((t) => {
@@ -303,36 +303,36 @@ function ut({ isOpen: e, onClose: t, filter: n, unseenCount: r, onChange: i }) {
                     return n.delete(e.id) || n.add(e.id), n;
                   }),
                 children: [
-                  (0, R.jsx)(`span`, { className: f.sectionLabel, children: e.title }),
-                  (0, R.jsx)(Pe, {
+                  (0, L.jsx)(`span`, { className: m.sectionLabel, children: e.title }),
+                  (0, L.jsx)(Fe, {
                     width: 20,
                     height: 20,
-                    className: `${f.sectionChevron} ${t ? `` : f.sectionChevronCollapsed}`,
+                    className: `${m.sectionChevron} ${t ? `` : m.sectionChevronCollapsed}`,
                   }),
                 ],
               }),
-              (0, R.jsx)(`div`, {
-                className: `${f.sectionContent} ${t ? f.sectionContentOpen : ``}`,
-                children: (0, R.jsx)(`div`, {
-                  className: f.sectionContentInner,
-                  children: (0, R.jsx)(`div`, {
-                    className: `${f.optionsGrid} ${t ? f.optionsGridVisible : ``} ${e.id === `game` ? Ke.oneColumn : ``}`,
+              (0, L.jsx)(`div`, {
+                className: `${m.sectionContent} ${t ? m.sectionContentOpen : ``}`,
+                children: (0, L.jsx)(`div`, {
+                  className: m.sectionContentInner,
+                  children: (0, L.jsx)(`div`, {
+                    className: `${m.optionsGrid} ${t ? m.optionsGridVisible : ``} ${e.id === `game` ? qe.oneColumn : ``}`,
                     children: e.options.map((e) =>
-                      (0, R.jsxs)(
+                      (0, L.jsxs)(
                         `label`,
                         {
-                          className: f.checkboxLabel,
+                          className: m.checkboxLabel,
                           children: [
-                            (0, R.jsx)(`input`, {
+                            (0, L.jsx)(`input`, {
                               type: `checkbox`,
-                              className: f.checkbox,
+                              className: m.checkbox,
                               checked: e.checked,
                               onChange: e.onChange,
                               "data-testid": e.testId,
                               "data-game": e.game,
                             }),
-                            (0, R.jsx)(`span`, {
-                              className: `${f.checkboxText} ${Ke.optionText}`,
+                            (0, L.jsx)(`span`, {
+                              className: `${m.checkboxText} ${qe.optionText}`,
                               children: e.label,
                             }),
                           ],
@@ -343,7 +343,7 @@ function ut({ isOpen: e, onClose: t, filter: n, unseenCount: r, onChange: i }) {
                   }),
                 }),
               }),
-              (0, R.jsx)(`div`, { className: f.divider }),
+              (0, L.jsx)(`div`, { className: m.divider }),
             ],
           },
           e.id,
@@ -352,94 +352,94 @@ function ut({ isOpen: e, onClose: t, filter: n, unseenCount: r, onChange: i }) {
     ],
   });
 }
-var dt = [
+var ft = [
     { kind: `xbox`, displayName: `MockXboxPlayer` },
     { kind: `playStation`, displayName: `MockPSNPlayer` },
     { kind: `nintendo`, displayName: null },
   ],
-  ft = (e) => [...de, e];
-function pt(e, t) {
-  return D({
-    queryKey: ft(e),
+  pt = (e) => [...fe, e];
+function mt(e, t) {
+  return ie({
+    queryKey: pt(e),
     enabled: t && e !== null,
     staleTime: 1 / 0,
     retry: !1,
     refetchOnWindowFocus: !1,
     meta: { errorReported: !0 },
     queryFn: async () => {
-      let e = await F({ kind: `onboarding` });
+      let e = await P({ kind: `onboarding` });
       if (e.kind !== `onboarding`) throw Error(`postparty onboarding answered ${e.kind}`);
       if (e.info.platforms === null) throw Error(`the linked consoles could not be read`);
       return e.info;
     },
   });
 }
-function mt({ accountId: e, shown: t, complete: n, filter: r }) {
-  let i = t === 0 && n && ot(r) === `none`,
-    a = M((e) => e.consoles),
-    o = pt(e, i && !a),
-    s = a ? dt : (o.data?.platforms ?? null);
+function ht({ accountId: e, shown: t, complete: n, filter: r }) {
+  let i = t === 0 && n && st(r) === `none`,
+    a = j((e) => e.consoles),
+    o = mt(e, i && !a),
+    s = a ? ft : (o.data?.platforms ?? null);
   return i ? s : null;
 }
-function ht(e, t) {
+function gt(e, t) {
   let n = A();
-  return () => (n.invalidateQueries({ queryKey: ft(e) }), t());
+  return () => (n.invalidateQueries({ queryKey: pt(e) }), t());
 }
-var gt = (e) => e.kind !== `composite` && e.state === `ready`;
-function _t(e, t) {
+var _t = (e) => e.kind !== `composite` && e.state === `ready`;
+function vt(e, t) {
   return e.includes(t.id)
     ? e.filter((e) => e !== t.id)
-    : !gt(t) || e.length >= 5
+    : !_t(t) || e.length >= 5
       ? e
       : [...e, t.id];
 }
-function vt(e, t, n) {
+function yt(e, t, n) {
   if (t === n || t < 0 || n < 0 || t >= e.length || n >= e.length) return e;
   let r = [...e],
     [i] = r.splice(t, 1);
   return r.splice(n, 0, i), r;
 }
-var yt = (e) => e.filter(gt).length >= 2,
-  bt = (e) => e.length >= 2 && e.length <= 5;
-function xt(e) {
-  let [t, n] = (0, L.useState)(null),
-    r = M((e) => e.ban),
+var bt = (e) => e.filter(_t).length >= 2,
+  xt = (e) => e.length >= 2 && e.length <= 5;
+function St(e) {
+  let [t, n] = (0, I.useState)(null),
+    r = j((e) => e.ban),
     i = t !== null && (t.accountId !== e || r);
   i && n(null);
-  let a = (0, L.useCallback)(
+  let a = (0, I.useCallback)(
       (t) => {
         e !== null && n({ accountId: e, clip: t });
       },
       [e],
     ),
-    o = (0, L.useCallback)(() => n(null), []);
+    o = (0, I.useCallback)(() => n(null), []);
   return { clip: i ? null : (t?.clip ?? null), open: a, close: o };
 }
-function St(e, t) {
+function Ct(e, t) {
   return e.flatMap(({ clips: e }) =>
     e.flatMap((e) => (e.originId === t && e.id !== t ? [e.id] : [])),
   );
 }
-function Ct(e, t) {
-  let n = new Set([t, ...St(e, t)]);
+function wt(e, t) {
+  let n = new Set([t, ...Ct(e, t)]);
   return e.flatMap(({ clips: e }) =>
     e.flatMap((e) => (e.kind === `composite` && e.subEntryIds.some((e) => n.has(e)) ? [e.id] : [])),
   );
 }
-var wt = (e, t) => ({ editIds: St(e, t), reelIds: Ct(e, t) }),
-  Tt = new WeakMap();
-function Et(e, t) {
-  return Tt.get(e)?.get(t);
+var Tt = (e, t) => ({ editIds: Ct(e, t), reelIds: wt(e, t) }),
+  Et = new WeakMap();
+function Dt(e, t) {
+  return Et.get(e)?.get(t);
 }
-function Dt(e, t, n) {
-  let r = ue(Tt, { queryClient: e, accountId: t, create: () => new Set() });
+function Ot(e, t, n) {
+  let r = de(Et, { queryClient: e, accountId: t, create: () => new Set() });
   for (let e of n) r.add(e);
 }
-var Ot = (e, t, n) => Et(e, t)?.has(n) ?? !1,
-  kt = (e, t) => (Et(e, t)?.size ?? 0) > 0,
-  At = (e) => [...me, e];
+var kt = (e, t, n) => Dt(e, t)?.has(n) ?? !1,
+  At = (e, t) => (Dt(e, t)?.size ?? 0) > 0,
+  R = (e) => [...he, e];
 function jt(e, t, n) {
-  for (let r of e.getQueryCache().findAll({ queryKey: At(t) })) {
+  for (let r of e.getQueryCache().findAll({ queryKey: R(t) })) {
     let t = r.state.data;
     t &&
       e.setQueryData(
@@ -465,13 +465,13 @@ function Pt(e, t, n) {
   jt(e, t, (e) => e.filter((e) => !r.has(e.originId)));
 }
 function Ft(e) {
-  return (0, L.useCallback)((t) => wt(e, t), [e]);
+  return (0, I.useCallback)((t) => Tt(e, t), [e]);
 }
 function It(e, t) {
   let n = A();
-  (0, L.useEffect)(() => {
-    if (e === null || !kt(n, e)) return;
-    let r = (t) => Ot(n, e, t),
+  (0, I.useEffect)(() => {
+    if (e === null || !At(n, e)) return;
+    let r = (t) => kt(n, e, t),
       i = new Set();
     for (let { clips: e } of t) for (let t of e) (r(t.originId) || r(t.id)) && i.add(t.originId);
     for (let t of i) Nt(n, e, t);
@@ -479,9 +479,9 @@ function It(e, t) {
 }
 function Lt(e, t) {
   let n = A();
-  (0, L.useEffect)(() => {
+  (0, I.useEffect)(() => {
     if (e === null) return;
-    let r = ce(n, e);
+    let r = le(n, e);
     if (r.size === 0) return;
     let i = (e) => {
       let t = r.get(e.originId);
@@ -508,7 +508,7 @@ function V(e) {
   return e instanceof z ? `answered ${e.kind}` : `ipc`;
 }
 async function Rt({ originId: e, favorite: t, meta: n }) {
-  let r = await F({
+  let r = await P({
     kind: `updateClip`,
     originId: e,
     favorite: t,
@@ -527,12 +527,12 @@ function zt() {
       message: `changing a clip's favorite failed`,
       toast: t(`clips.favoriteFailed`),
     };
-  return k({
+  return D({
     mutationFn: Rt,
     onSuccess: (t, r) => {
       switch (t.kind) {
         case `signedOut`:
-          return I(e);
+          return F(e);
         case `failed`:
           return B(n, t.reason);
         case `updated`:
@@ -546,20 +546,20 @@ function zt() {
 }
 function Bt(e, t) {
   let { accountId: n, originId: r, favorite: i } = t;
-  N(r) || pe(e, t), Mt(e, n, (e) => (e.originId === r ? { ...e, favorite: i } : e));
+  M(r) || me(e, t), Mt(e, n, (e) => (e.originId === r ? { ...e, favorite: i } : e));
 }
 async function Vt({ originId: e, editIds: t, reelIds: n, meta: r }) {
-  let i = await F({ kind: `deleteClip`, originId: e, editIds: t, reelIds: n, meta: r });
+  let i = await P({ kind: `deleteClip`, originId: e, editIds: t, reelIds: n, meta: r });
   if (i.kind !== `delete`) throw new z(i.kind);
   return i.result;
 }
 function Ht(e, { accountId: t, originId: n, reelIds: r }, i) {
   let a = new Set(i),
     o = [n, ...r.filter((e) => !a.has(e))];
-  Dt(
+  Ot(
     e,
     t,
-    o.filter((e) => !N(e)),
+    o.filter((e) => !M(e)),
   );
   for (let n of o) Nt(e, t, n);
 }
@@ -571,12 +571,12 @@ function Ut() {
       message: `deleting a clip failed`,
       toast: t(`clips.deleteFailed`),
     };
-  return k({
+  return D({
     mutationFn: Vt,
     onSuccess: (t, r) => {
       switch (t.kind) {
         case `signedOut`:
-          return I(e);
+          return F(e);
         case `failed`:
           return B(n, t.reason);
         case `deleted`:
@@ -589,16 +589,16 @@ function Ut() {
   });
 }
 async function Wt({ groups: e }) {
-  let t = await F({ kind: `deleteClips`, groups: e });
+  let t = await P({ kind: `deleteClips`, groups: e });
   if (t.kind !== `deleteMany`) throw new z(t.kind);
   return t.result;
 }
 function Gt(e, { accountId: t, groups: n }) {
   let r = [...new Set(n.flatMap(({ originId: e, reelIds: t }) => [e, ...t]))];
-  Dt(
+  Ot(
     e,
     t,
-    r.filter((e) => !N(e)),
+    r.filter((e) => !M(e)),
   ),
     Pt(e, t, r);
 }
@@ -610,12 +610,12 @@ function Kt() {
       message: `deleting clips together failed`,
       toast: t(`clips.deleteManyFailed`),
     };
-  return k({
+  return D({
     mutationFn: Wt,
     onSuccess: (t, r) => {
       switch (t.kind) {
         case `signedOut`:
-          return I(e);
+          return F(e);
         case `failed`:
           return B(n, t.reason);
         case `deleted`:
@@ -628,27 +628,27 @@ function Kt() {
   });
 }
 var qt = new WeakMap(),
-  Jt = (e, t) => ue(qt, { queryClient: e, accountId: t, create: () => new Set() }),
+  Jt = (e, t) => de(qt, { queryClient: e, accountId: t, create: () => new Set() }),
   Yt = (e) => !e.viewed || e.expiresAt !== null;
 function Xt(e) {
   let t = A(),
-    n = (0, L.useCallback)(
+    n = (0, I.useCallback)(
       (n) => {
         if (e === null || !Yt(n)) return;
         let r = n.originId;
-        N(r) || Jt(t, e).add(r),
-          N(r)
-            ? M.getState().patchMockClip(r, { viewed: !0, expiresAt: null })
+        M(r) || Jt(t, e).add(r),
+          M(r)
+            ? j.getState().patchMockClip(r, { viewed: !0, expiresAt: null })
             : Mt(t, e, (e) => (e.originId === r ? { ...e, viewed: !0, expiresAt: null } : e));
         let i = (e, t) =>
           C(`warn`, `Clips.MarkViewedFailed`, `marking a clip viewed failed`, {
             ...(t === void 0 ? {} : O(t)),
             context: { reason: e },
           });
-        F({ kind: `updateClip`, originId: r, favorite: null, viewed: !0, removeExpiration: !0 })
+        P({ kind: `updateClip`, originId: r, favorite: null, viewed: !0, removeExpiration: !0 })
           .then((e) => {
             if (e.kind !== `update`) return i(`answered ${e.kind}`);
-            e.result.kind === `signedOut` ? I(t) : e.result.kind === `failed` && i(e.result.reason);
+            e.result.kind === `signedOut` ? F(t) : e.result.kind === `failed` && i(e.result.reason);
           })
           .catch((e) => i(`ipc`, e));
       },
@@ -656,7 +656,7 @@ function Xt(e) {
     );
   return {
     markViewed: n,
-    reconcile: (0, L.useCallback)(
+    reconcile: (0, I.useCallback)(
       (r) => {
         if (e === null) return;
         let i = Jt(t, e);
@@ -667,7 +667,7 @@ function Xt(e) {
   };
 }
 async function Zt({ entryIds: e }) {
-  let t = await F({ kind: `createReel`, entryIds: e });
+  let t = await P({ kind: `createReel`, entryIds: e });
   if (t.kind !== `reelCreated`) throw new z(t.kind);
   return t.result;
 }
@@ -679,12 +679,12 @@ function Qt(e) {
       message: `creating a highlight reel failed`,
       toast: n(`clips.reelCreateFailed`),
     };
-  return k({
+  return D({
     mutationFn: Zt,
     onSuccess: (n, i) => {
       switch (n.kind) {
         case `signedOut`:
-          return I(t);
+          return F(t);
         case `failed`:
           return B(r, n.reason);
         case `created`:
@@ -697,9 +697,9 @@ function Qt(e) {
   });
 }
 function $t(e) {
-  let [t, n] = (0, L.useState)(!1),
-    [r, i] = (0, L.useState)(null),
-    [a, o] = (0, L.useState)(e),
+  let [t, n] = (0, I.useState)(!1),
+    [r, i] = (0, I.useState)(null),
+    [a, o] = (0, I.useState)(e),
     s = a !== e;
   return (
     s && (o(e), n(!1), i(null)),
@@ -714,10 +714,10 @@ function $t(e) {
   );
 }
 function en({ panels: e, tiles: t, refresh: n }) {
-  let [r, i] = (0, L.useState)(() => new Set()),
+  let [r, i] = (0, I.useState)(() => new Set()),
     { markViewed: a } = Xt(e.accountId),
-    o = (0, L.useRef)({ tiles: t, accountId: e.accountId });
-  (0, L.useLayoutEffect)(() => {
+    o = (0, I.useRef)({ tiles: t, accountId: e.accountId });
+  (0, I.useLayoutEffect)(() => {
     o.current = { tiles: t, accountId: e.accountId };
   }, [t, e.accountId]);
   let s = Qt((t, r) => {
@@ -735,7 +735,7 @@ function en({ panels: e, tiles: t, refresh: n }) {
         i((e) => new Set(e).add(t)), e.stopBuilding(), n();
       }
     }),
-    c = (0, L.useRef)(null),
+    c = (0, I.useRef)(null),
     l = (t) => {
       let { accountId: n } = e;
       if (n === null || c.current === n) return;
@@ -747,7 +747,7 @@ function en({ panels: e, tiles: t, refresh: n }) {
         },
       });
     },
-    u = (0, L.useCallback)(
+    u = (0, I.useCallback)(
       (e) =>
         i((t) => {
           let n = new Set(t);
@@ -756,8 +756,8 @@ function en({ panels: e, tiles: t, refresh: n }) {
       [],
     ),
     { setOpen: d } = e,
-    f = (0, L.useCallback)((e, t) => d({ id: e.id, src: t }), [d]),
-    p = (0, L.useMemo)(() => ({ autoCompose: r, onAutoComposed: u, onOpen: f }), [r, u, f]),
+    f = (0, I.useCallback)((e, t) => d({ id: e.id, src: t }), [d]),
+    p = (0, I.useMemo)(() => ({ autoCompose: r, onAutoComposed: u, onOpen: f }), [r, u, f]),
     m = tn(e.open, t);
   return (
     e.open !== null && m === null && d(null),
@@ -815,9 +815,9 @@ function dn({ accountId: e, visible: t, familyOf: n, view: r }) {
   let [i, a] = fn(e),
     o = pn(i.asked, a),
     s = i.asked !== null,
-    c = (0, L.useMemo)(() => on(i.picked, t), [i.picked, t]),
-    l = (0, L.useCallback)(() => a((e) => un(e.accountId)), [a]),
-    u = (0, L.useCallback)((e) => a((t) => ({ ...t, picked: an(t.picked, e) })), [a]);
+    c = (0, I.useMemo)(() => on(i.picked, t), [i.picked, t]),
+    l = (0, I.useCallback)(() => a((e) => un(e.accountId)), [a]),
+    u = (0, I.useCallback)((e) => a((t) => ({ ...t, picked: an(t.picked, e) })), [a]);
   mn(i.selecting && !s, l);
   let { asked: d } = i;
   return {
@@ -844,7 +844,7 @@ function dn({ accountId: e, visible: t, familyOf: n, view: r }) {
   };
 }
 function fn(e) {
-  let [t, n] = (0, L.useState)(() => un(e));
+  let [t, n] = (0, I.useState)(() => un(e));
   if (t.accountId !== e) {
     let t = un(e);
     return n(t), [t, n];
@@ -853,7 +853,7 @@ function fn(e) {
 }
 function pn(e, t) {
   let n = Kt(),
-    [r, i] = (0, L.useState)(null),
+    [r, i] = (0, I.useState)(null),
     a = n.isPending && e !== null && r === e.token;
   return {
     running: a,
@@ -877,10 +877,10 @@ function pn(e, t) {
   };
 }
 function mn(e, t) {
-  (0, L.useEffect)(() => {
+  (0, I.useEffect)(() => {
     if (!e) return;
     let n = (e) => {
-      e.key !== `Escape` || e.defaultPrevented || y() || (e.preventDefault(), t());
+      e.key !== `Escape` || e.defaultPrevented || b() || (e.preventDefault(), t());
     };
     return (
       document.addEventListener(`keydown`, n), () => document.removeEventListener(`keydown`, n)
@@ -964,8 +964,8 @@ function wn(e, t) {
   if (!n) return [];
   let r = (e, t) => ({
       ...n,
-      id: `${P}${e}`,
-      originId: `${P}${e}`,
+      id: `${N}${e}`,
+      originId: `${N}${e}`,
       viewed: !1,
       favorite: !1,
       stickersIntact: !0,
@@ -978,7 +978,7 @@ function wn(e, t) {
     ...[`new`, `ready`, `fails`].map((e, i) =>
       r(`reel-${e}`, {
         kind: `composite`,
-        subEntryIds: [n.id, `${P}unseen`, `${P}favorite`],
+        subEntryIds: [n.id, `${N}unseen`, `${N}favorite`],
         state: `processing`,
         thumbnailUrl: null,
         videoUrl: null,
@@ -1009,7 +1009,7 @@ function wn(e, t) {
     r(`favorite`, { viewed: !0, favorite: !0, createdAt: i(10) }),
     r(`edited`, { viewed: !0, createdAt: i(11) }),
     r(`edited-edit`, {
-      originId: `${P}edited`,
+      originId: `${N}edited`,
       viewed: !0,
       createdAt: i(10.5),
       trimStartMs: 0,
@@ -1059,12 +1059,12 @@ var En = {
   },
   Dn = { "expiry-warning": 10 * yn, "expiry-urgent": 10 * yn, "expiry-today": 8712e5 };
 function On(e) {
-  let t = e.id.startsWith(`mock-`) ? Dn[e.id.slice(P.length)] : void 0;
+  let t = e.id.startsWith(`mock-`) ? Dn[e.id.slice(N.length)] : void 0;
   return t === void 0 || e.expiresAt === null ? e : { ...e, createdAt: e.expiresAt - t };
 }
 function kn(e) {
   if (!e.originId.startsWith(`mock-`)) return null;
-  let t = e.originId.slice(P.length);
+  let t = e.originId.slice(N.length);
   return t in En ? En[t] : null;
 }
 function An(e) {
@@ -1082,7 +1082,7 @@ function An(e) {
   return () =>
     n || (t ? ((n = t.catch(() => !1).then((e) => ((n = null), e ? r() : void 0))), n) : r());
 }
-var jn = (e, t) => [...At(e), t],
+var jn = (e, t) => [...R(e), t],
   Mn = { favorite: !1, unseen: !1, productId: null, reels: !1 },
   Nn = { ...Mn, unseen: !0 };
 function Pn(e, t) {
@@ -1100,7 +1100,7 @@ var Fn = class extends Error {
   }
 };
 async function In(e, t) {
-  let n = await F({ kind: `listClips`, cursor: e, filter: t });
+  let n = await P({ kind: `listClips`, cursor: e, filter: t });
   if (n.kind !== `clips`)
     throw (
       (C(`error`, `Clips.UnexpectedReply`, `postparty listClips answered ${n.kind}`),
@@ -1110,11 +1110,11 @@ async function In(e, t) {
   return n.result;
 }
 async function Ln({ client: e, accountId: t, cursor: n, filter: r }) {
-  let i = le(),
+  let i = ue(),
     a = await In(n, r);
   if (t !== null && a.kind === `loaded`) {
     let n = new Set(a.page.clips.map((e) => e.originId));
-    he(e, { accountId: t, mark: i, originIds: n });
+    ge(e, { accountId: t, mark: i, originIds: n });
   }
   return a;
 }
@@ -1133,8 +1133,8 @@ function Rn(e, t) {
 }
 async function zn({ queryClient: e, shown: t, refetch: n, setRefreshFailed: r }) {
   let { accountId: i, key: a, sideKey: o } = t.current,
-    s = j(a),
-    c = j(o),
+    s = k(a),
+    c = k(o),
     l = e.getQueryData(a),
     u = e.getQueryState(a)?.dataUpdatedAt;
   r(null), Pn(e, a);
@@ -1154,26 +1154,26 @@ async function zn({ queryClient: e, shown: t, refetch: n, setRefreshFailed: r })
   ]);
   if (d.isError)
     return r({ key: s, error: d.error }), l && e.setQueryData(a, l, { updatedAt: u }), !1;
-  let f = new Set([s, c, j(t.current.key), j(t.current.sideKey)]);
-  return e.removeQueries({ queryKey: At(i ?? ``), predicate: (e) => !f.has(e.queryHash) }), !0;
+  let f = new Set([s, c, k(t.current.key), k(t.current.sideKey)]);
+  return e.removeQueries({ queryKey: R(i ?? ``), predicate: (e) => !f.has(e.queryHash) }), !0;
 }
 function Bn(e) {
   let t = A(),
-    n = (0, L.useRef)({ datas: [], entries: { pages: [], refreshAt: null } }),
-    r = (0, L.useRef)(new Map()),
-    i = (0, L.useCallback)(
+    n = (0, I.useRef)({ datas: [], entries: { pages: [], refreshAt: null } }),
+    r = (0, I.useRef)(new Map()),
+    i = (0, I.useCallback)(
       (n) => {
-        let r = j(At(e ?? ``)).slice(0, -1);
+        let r = k(R(e ?? ``)).slice(0, -1);
         return t.getQueryCache().subscribe((e) => {
           e.query.queryHash.startsWith(r) && n();
         });
       },
       [t, e],
     ),
-    a = (0, L.useCallback)(() => {
+    a = (0, I.useCallback)(() => {
       let i = t
           .getQueryCache()
-          .findAll({ queryKey: At(e ?? ``) })
+          .findAll({ queryKey: R(e ?? ``) })
           .filter((e) => e.state.data !== void 0)
           .sort((e, t) => e.state.dataUpdatedAt - t.state.dataUpdatedAt),
         a = i.map((e) => e.state.data),
@@ -1204,35 +1204,35 @@ function Bn(e) {
         n.current.entries
       );
     }, [t, e]);
-  return (0, L.useSyncExternalStore)(i, a);
+  return (0, I.useSyncExternalStore)(i, a);
 }
 function Vn(e) {
-  let t = M((e) => e.clips),
-    n = M((e) => e.clipsOnAt),
-    r = M((e) => e.mockClipState),
-    i = (0, L.useMemo)(() => (t ? Sn(e) : null), [t, e]),
-    a = (0, L.useMemo)(() => (i ? wn(i, n) : []), [i, n]),
+  let t = j((e) => e.clips),
+    n = j((e) => e.clipsOnAt),
+    r = j((e) => e.mockClipState),
+    i = (0, I.useMemo)(() => (t ? Sn(e) : null), [t, e]),
+    a = (0, I.useMemo)(() => (i ? wn(i, n) : []), [i, n]),
     o = i?.clips[0]?.videoUrl ?? null;
   return (
-    (0, L.useEffect)(() => M.setState({ reelVideoUrl: o }), [o]),
-    (0, L.useMemo)(() => (a.length > 0 ? [...Tn(a, r), ...e] : e), [a, r, e])
+    (0, I.useEffect)(() => j.setState({ reelVideoUrl: o }), [o]),
+    (0, I.useMemo)(() => (a.length > 0 ? [...Tn(a, r), ...e] : e), [a, r, e])
   );
 }
 function Hn({ refresh: e, failed: t, refreshAt: n, keyHash: r, viewerOpen: i, isFetching: a }) {
-  let o = (0, L.useRef)(a);
+  let o = (0, I.useRef)(a);
   o.current = a;
-  let s = (0, L.useRef)(e);
+  let s = (0, I.useRef)(e);
   s.current = e;
-  let c = (0, L.useRef)(t);
+  let c = (0, I.useRef)(t);
   c.current = t;
-  let l = (0, L.useRef)(n);
+  let l = (0, I.useRef)(n);
   l.current = n;
-  let u = (0, L.useRef)(r);
+  let u = (0, I.useRef)(r);
   u.current = r;
-  let d = (0, L.useRef)(i);
+  let d = (0, I.useRef)(i);
   d.current = i;
-  let f = (0, L.useRef)(null);
-  (0, L.useEffect)(() => {
+  let f = (0, I.useRef)(null);
+  (0, I.useEffect)(() => {
     if (n === null || i) return;
     let e = () => {
       Date.now() < n ||
@@ -1246,7 +1246,7 @@ function Hn({ refresh: e, failed: t, refreshAt: n, keyHash: r, viewerOpen: i, is
       }
     );
   }, [n, i]),
-    (0, L.useEffect)(() => {
+    (0, I.useEffect)(() => {
       if (a) return;
       let e = f.current;
       (f.current = null),
@@ -1262,33 +1262,33 @@ function Hn({ refresh: e, failed: t, refreshAt: n, keyHash: r, viewerOpen: i, is
 function Un(e, t = Mn, n = !1) {
   let r = A(),
     i = jn(e ?? ``, t),
-    a = Ue(Rn(e, t)),
-    o = Ue(Rn(e, Nn)),
+    a = We(Rn(e, t)),
+    o = We(Rn(e, Nn)),
     s = [a.data, o.data].some((e) => e?.pages.some((e) => e.kind === `signedOut`) ?? !1);
-  (0, L.useEffect)(() => {
-    s && I(r);
+  (0, I.useEffect)(() => {
+    s && F(r);
   }, [s, r]);
   let { pages: c, refreshAt: l } = Bn(e);
   It(e, c), Lt(e, c);
   let u = Vn(c),
-    d = fe((e) => e.byId),
-    f = (0, L.useMemo)(() => gn(ge(u, d)), [u, d]),
-    p = (0, L.useMemo)(() => f.tiles.filter(nt).length, [f]),
+    d = pe((e) => e.byId),
+    f = (0, I.useMemo)(() => gn(_e(u, d)), [u, d]),
+    p = (0, I.useMemo)(() => f.tiles.filter(rt).length, [f]),
     { refetch: m, isFetching: h } = a,
-    g = j(i),
+    g = k(i),
     _ = jn(e ?? ``, Nn),
-    v = (0, L.useRef)({ accountId: e, key: i, sideKey: _ });
+    v = (0, I.useRef)({ accountId: e, key: i, sideKey: _ });
   v.current = { accountId: e, key: i, sideKey: _ };
-  let [y, b] = (0, L.useState)(null),
-    x = (0, L.useRef)(() => zn({ queryClient: r, shown: v, refetch: m, setRefreshFailed: b }));
-  (0, L.useLayoutEffect)(() => {
+  let [y, b] = (0, I.useState)(null),
+    x = (0, I.useRef)(() => zn({ queryClient: r, shown: v, refetch: m, setRefreshFailed: b }));
+  (0, I.useLayoutEffect)(() => {
     x.current = () => zn({ queryClient: r, shown: v, refetch: m, setRefreshFailed: b });
   }, [r, m]);
-  let [S] = (0, L.useState)(() => An(() => x.current())),
+  let [S] = (0, I.useState)(() => An(() => x.current())),
     C = y?.key === g ? y.error : null;
   Hn({ refresh: S, failed: C, refreshAt: l, keyHash: g, viewerOpen: n, isFetching: h });
   let { hasNextPage: ee } = a,
-    w = (0, L.useMemo)(() => {
+    w = (0, I.useMemo)(() => {
       if (!ee || !a.data) return f.tiles;
       let e = 1 / 0;
       for (let t of a.data.pages)
@@ -1310,29 +1310,29 @@ function Un(e, t = Mn, n = !1) {
 }
 function Wn() {
   let e = A();
-  return (0, L.useCallback)(
+  return (0, I.useCallback)(
     async (t) => {
-      let n = await F({ kind: `getClip`, originId: t.originId });
+      let n = await P({ kind: `getClip`, originId: t.originId });
       if (n.kind !== `clip`) throw Error(`postparty getClip answered ${n.kind}`);
       return (
-        n.result.kind === `signedOut` && I(e), n.result.kind === `loaded` ? n.result.video : null
+        n.result.kind === `signedOut` && F(e), n.result.kind === `loaded` ? n.result.video : null
       );
     },
     [e],
   );
 }
 function Gn(e) {
-  let [t, n] = (0, L.useState)(() => ({ accountId: e, filter: Xe, open: !1 })),
+  let [t, n] = (0, I.useState)(() => ({ accountId: e, filter: Ze, open: !1 })),
     r = t;
-  r.accountId !== e && ((r = { accountId: e, filter: Xe, open: !1 }), n(r));
+  r.accountId !== e && ((r = { accountId: e, filter: Ze, open: !1 }), n(r));
   let { filter: i, open: a } = r;
   return {
     filter: i,
     setFilter: (e) => n((t) => ({ ...t, filter: e })),
     filtersOpen: a,
     setFiltersOpen: (e) => n((t) => ({ ...t, open: e })),
-    query: (0, L.useMemo)(() => rt(i), [i]),
-    activeFilters: Qe(i),
+    query: (0, I.useMemo)(() => it(i), [i]),
+    activeFilters: $e(i),
   };
 }
 var Kn = null,
@@ -1349,7 +1349,7 @@ function Xn() {
   return Yn.add(t), t.then(() => Yn.delete(t)), e;
 }
 function Zn() {
-  (0, L.useEffect)(() => {
+  (0, I.useEffect)(() => {
     qn += 1;
     let e = Qn(qn);
     return () => void e.then($n);
@@ -1357,7 +1357,7 @@ function Zn() {
 }
 async function Qn(e) {
   try {
-    let t = await Se(be.postparty({ kind: `visitStarted` }));
+    let t = await Ce(xe.postparty({ kind: `visitStarted` }));
     if (t.kind === `visit`) return e === qn && (Kn = t.id), t.id;
     C(`error`, `Clips.UnexpectedReply`, `postparty visitStarted answered ${t.kind}`);
   } catch (e) {
@@ -1369,21 +1369,21 @@ async function $n(e) {
   if (e !== null) {
     Kn === e && (Kn = null), await Promise.all(Yn);
     try {
-      await Se(be.postparty({ kind: `visitEnded`, id: e }));
+      await Ce(xe.postparty({ kind: `visitEnded`, id: e }));
     } catch (e) {
       C(`warn`, `Clips.VisitCallFailed`, `ending a Clips visit failed`, O(e));
     }
   }
 }
 function er({ accountId: e, openId: t, setOpenId: n, tiles: r, listed: i, filter: a, clips: o }) {
-  let s = (0, L.useCallback)((e) => n(e.id), [n]),
+  let s = (0, I.useCallback)((e) => n(e.id), [n]),
     c = t === null ? null : (r.find((e) => e.id === t) ?? null);
   t !== null && c === null && n(null);
   let l = tr(e, c, r),
-    u = (0, L.useMemo)(
+    u = (0, I.useMemo)(
       () =>
         i.filter(
-          (e) => e.state === `ready` && e.kind !== `composite` && (at(a, e) || l.has(e.originId)),
+          (e) => e.state === `ready` && e.kind !== `composite` && (ot(a, e) || l.has(e.originId)),
         ),
       [i, a, l],
     ),
@@ -1411,28 +1411,28 @@ function er({ accountId: e, openId: t, setOpenId: n, tiles: r, listed: i, filter
   };
 }
 function tr(e, t, n) {
-  let [r, i] = (0, L.useState)(() => new Set()),
+  let [r, i] = (0, I.useState)(() => new Set()),
     { markViewed: a, reconcile: o } = Xt(e),
-    s = (0, L.useRef)(t);
+    s = (0, I.useRef)(t);
   s.current = t;
   let c = t?.originId;
   return (
-    (0, L.useEffect)(() => {
+    (0, I.useEffect)(() => {
       c !== void 0 && s.current && a(s.current),
         i((e) =>
           c === void 0 ? (e.size === 0 ? e : new Set()) : e.has(c) ? e : new Set(e).add(c),
         );
     }, [c, a]),
-    (0, L.useEffect)(() => o(n), [n, o]),
+    (0, I.useEffect)(() => o(n), [n, o]),
     r
   );
 }
 function nr({ openId: e, setOpenId: t, at: n, next: r, clips: i }) {
   let { fetchNextPage: a } = i,
-    [o, s] = (0, L.useState)(null),
+    [o, s] = (0, I.useState)(null),
     c = o !== null && o === e,
-    l = (0, L.useRef)(!1);
-  (0, L.useEffect)(() => {
+    l = (0, I.useRef)(!1);
+  (0, I.useEffect)(() => {
     o !== null &&
       (o === e
         ? r
@@ -1455,11 +1455,11 @@ function nr({ openId: e, setOpenId: t, at: n, next: r, clips: i }) {
 var rr = 96,
   ir = 0.5;
 function ar(e, t, n) {
-  let [r, i] = (0, L.useState)(0),
-    a = (0, L.useRef)(t);
+  let [r, i] = (0, I.useState)(0),
+    a = (0, I.useRef)(t);
   return (
     (a.current = t),
-    (0, L.useEffect)(() => {
+    (0, I.useEffect)(() => {
       if ((i(0), !e || !n)) return;
       let t = 0,
         r = !1,
@@ -1496,17 +1496,17 @@ function ar(e, t, n) {
   );
 }
 function U({ viewBox: e, paths: t, evenOdd: n = !1, ...r }) {
-  return (0, R.jsx)(`svg`, {
+  return (0, L.jsx)(`svg`, {
     xmlns: `http://www.w3.org/2000/svg`,
     viewBox: e,
     "aria-hidden": `true`,
     fill: `currentColor`,
     ...r,
-    children: t.map((e) => (0, R.jsx)(`path`, { d: e, fillRule: n ? `evenodd` : void 0 }, e)),
+    children: t.map((e) => (0, L.jsx)(`path`, { d: e, fillRule: n ? `evenodd` : void 0 }, e)),
   });
 }
 var or = (e) =>
-    (0, R.jsx)(U, {
+    (0, L.jsx)(U, {
       viewBox: `0 0 20 19`,
       evenOdd: !0,
       paths: [
@@ -1515,7 +1515,7 @@ var or = (e) =>
       ...e,
     }),
   sr = (e) =>
-    (0, R.jsx)(U, {
+    (0, L.jsx)(U, {
       viewBox: `0 0 24 24`,
       paths: [
         `M3,17.25V21h3.75L17.81,9.94l-3.75,-3.75L3,17.25zM20.71,7.04c0.39,-0.39 0.39,-1.02 0,-1.41l-2.34,-2.34c-0.39,-0.39 -1.02,-0.39 -1.41,0l-1.83,1.83 3.75,3.75 1.83,-1.83z`,
@@ -1523,7 +1523,7 @@ var or = (e) =>
       ...e,
     }),
   cr = (e) =>
-    (0, R.jsx)(U, {
+    (0, L.jsx)(U, {
       viewBox: `0 0 24 24`,
       paths: [
         `M12,8c-2.21,0 -4,1.79 -4,4s1.79,4 4,4 4,-1.79 4,-4 -1.79,-4 -4,-4zM20.94,11c-0.46,-4.17 -3.77,-7.48 -7.94,-7.94L13,1h-2v2.06C6.83,3.52 3.52,6.83 3.06,11L1,11v2h2.06c0.46,4.17 3.77,7.48 7.94,7.94L11,23h2v-2.06c4.17,-0.46 7.48,-3.77 7.94,-7.94L23,13v-2h-2.06zM12,19c-3.87,0 -7,-3.13 -7,-7s3.13,-7 7,-7 7,3.13 7,7 -3.13,7 -7,7z`,
@@ -1531,9 +1531,9 @@ var or = (e) =>
       ...e,
     }),
   lr = (e) =>
-    (0, R.jsx)(U, { viewBox: `0 0 24 24`, paths: [`M14.4,6L14,4H5v17h2v-7h5.6l0.4,2h7V6z`], ...e }),
+    (0, L.jsx)(U, { viewBox: `0 0 24 24`, paths: [`M14.4,6L14,4H5v17h2v-7h5.6l0.4,2h7V6z`], ...e }),
   ur = (e) =>
-    (0, R.jsx)(U, {
+    (0, L.jsx)(U, {
       viewBox: `0 0 24 24`,
       paths: [
         `M19,5h-2V3H7v2H5C3.9,5 3,5.9 3,7v1c0,2.55 1.92,4.63 4.39,4.94c0.63,1.5 1.98,2.63 3.61,2.96V19H7v2h10v-2h-4v-3.1c1.63,-0.33 2.98,-1.46 3.61,-2.96C19.08,12.63 21,10.55 21,8V7C21,5.9 20.1,5 19,5zM5,8V7h2v3.82C5.84,10.4 5,9.3 5,8zM19,8c0,1.3 -0.84,2.4 -2,2.82V7h2V8z`,
@@ -1541,7 +1541,7 @@ var or = (e) =>
       ...e,
     }),
   dr = (e) =>
-    (0, R.jsx)(U, {
+    (0, L.jsx)(U, {
       viewBox: `0 0 30 20`,
       evenOdd: !0,
       paths: [
@@ -1551,7 +1551,7 @@ var or = (e) =>
       ...e,
     }),
   fr = (e) =>
-    (0, R.jsx)(U, {
+    (0, L.jsx)(U, {
       viewBox: `0 0 20 30`,
       evenOdd: !0,
       paths: [
@@ -1561,7 +1561,7 @@ var or = (e) =>
       ...e,
     }),
   pr = (e) =>
-    (0, R.jsx)(U, {
+    (0, L.jsx)(U, {
       viewBox: `0 0 17 17`,
       paths: [
         `M6,4C6,3.724 6.224,3.5 6.5,3.5H10.5C10.776,3.5 11,3.724 11,4V8.217C11,8.393 10.908,8.555 10.757,8.646L8.757,9.846C8.599,9.941 8.401,9.941 8.243,9.846L6.243,8.646C6.092,8.555 6,8.393 6,8.217V4Z`,
@@ -1593,16 +1593,16 @@ var or = (e) =>
 function mr({ selection: e, cancelRef: t }) {
   let { t: n } = T(`app`),
     { count: a, held: o } = e;
-  return (0, R.jsxs)(`div`, {
+  return (0, L.jsxs)(`div`, {
     className: W.selectBar,
     "data-testid": w.clips.selectBar,
     children: [
-      (0, R.jsx)(r, {
+      (0, L.jsx)(r, {
         as: `span`,
         "data-testid": w.clips.selectedCount,
         children: n(`clips.selectedCount`, { count: a }),
       }),
-      (0, R.jsx)(i, {
+      (0, L.jsx)(i, {
         type: `button`,
         variant: `danger`,
         size: `md`,
@@ -1611,7 +1611,7 @@ function mr({ selection: e, cancelRef: t }) {
         onClick: e.ask,
         children: n(`clips.deleteSelected`),
       }),
-      (0, R.jsx)(i, {
+      (0, L.jsx)(i, {
         type: `button`,
         variant: `secondary`,
         size: `md`,
@@ -1639,26 +1639,26 @@ function hr({
     l
       ? null
       : r.selecting
-        ? (0, R.jsx)(`div`, {
+        ? (0, L.jsx)(`div`, {
             className: W.actions,
             "data-testid": w.clips.signedIn,
-            children: (0, R.jsx)(mr, { selection: r, cancelRef: d.cancelRef }),
+            children: (0, L.jsx)(mr, { selection: r, cancelRef: d.cancelRef }),
           })
-        : (0, R.jsxs)(`div`, {
+        : (0, L.jsxs)(`div`, {
             className: W.actions,
             "data-testid": w.clips.signedIn,
             children: [
-              (0, R.jsx)(i, {
+              (0, L.jsx)(i, {
                 type: `button`,
                 variant: `primary`,
                 size: `md`,
-                leftIcon: (0, R.jsx)(or, { width: 20, height: 19 }),
+                leftIcon: (0, L.jsx)(or, { width: 20, height: 19 }),
                 "data-testid": w.clips.reelBuild,
                 disabled: !c.canStart,
                 onClick: c.start,
                 children: u(`clips.reelBuild`),
               }),
-              (0, R.jsx)(i, {
+              (0, L.jsx)(i, {
                 type: `button`,
                 variant: `secondary`,
                 size: `md`,
@@ -1668,18 +1668,18 @@ function hr({
                 onClick: r.start,
                 children: u(`clips.select`),
               }),
-              (0, R.jsxs)(`button`, {
+              (0, L.jsxs)(`button`, {
                 type: `button`,
-                ..._,
+                ...y,
                 className: `${W.pill} ${e ? W.pillActive : ``}`,
                 "aria-expanded": e,
                 "data-testid": w.clips.filterToggle,
                 onClick: () => t(!e),
                 children: [
-                  (0, R.jsx)(Ne, { width: 20, height: 20 }),
-                  (0, R.jsx)(`span`, { className: W.pillLabel, children: u(`clips.filters`) }),
+                  (0, L.jsx)(Pe, { width: 20, height: 20 }),
+                  (0, L.jsx)(`span`, { className: W.pillLabel, children: u(`clips.filters`) }),
                   n > 0 &&
-                    (0, R.jsx)(a, {
+                    (0, L.jsx)(a, {
                       count: n,
                       variant: `accent`,
                       size: `sm`,
@@ -1688,33 +1688,33 @@ function hr({
                     }),
                 ],
               }),
-              (0, R.jsx)(gr, { fetching: o, onRefresh: s }),
+              (0, L.jsx)(gr, { fetching: o, onRefresh: s }),
             ],
           })
   );
 }
 function gr({ fetching: e, onRefresh: t }) {
   let { t: n } = T(`app`);
-  return (0, R.jsx)(E, {
+  return (0, L.jsx)(E, {
     align: `end`,
     "aria-label": n(`clips.more`),
     items: [{ label: n(`clips.refresh`), value: `refresh`, disabled: e, testId: w.clips.refresh }],
     onSelect: (e) => {
       e === `refresh` && t();
     },
-    trigger: (0, R.jsx)(`span`, {
+    trigger: (0, L.jsx)(`span`, {
       className: W.morePill,
       "data-testid": w.clips.more,
-      children: (0, R.jsx)(we, { width: 20, height: 20 }),
+      children: (0, L.jsx)(Te, { width: 20, height: 20 }),
     }),
   });
 }
 function _r(e) {
-  let t = (0, L.useRef)(null),
-    n = (0, L.useRef)(null),
-    r = (0, L.useRef)(e);
+  let t = (0, I.useRef)(null),
+    n = (0, I.useRef)(null),
+    r = (0, I.useRef)(e);
   return (
-    (0, L.useEffect)(() => {
+    (0, I.useEffect)(() => {
       if (r.current === e) return;
       r.current = e;
       let i = e ? n : t;
@@ -1724,8 +1724,8 @@ function _r(e) {
   );
 }
 function vr(e, t) {
-  let n = (0, L.useRef)(e);
-  (0, L.useEffect)(() => {
+  let n = (0, I.useRef)(e);
+  (0, I.useEffect)(() => {
     n.current !== e && ((n.current = e), !e && v() && t.current?.focus());
   }, [e, t]);
 }
@@ -1744,10 +1744,10 @@ function xr(e, t) {
 }
 function Sr({ count: e = 1, reelCount: t, deleting: n, onCancel: a, onConfirm: c }) {
   let { t: l } = T(`app`),
-    u = (0, L.useId)(),
+    u = (0, I.useId)(),
     d = t > 0,
     f = xr(e, d);
-  return (0, R.jsxs)(o, {
+  return (0, L.jsxs)(o, {
     isOpen: !0,
     onClose: n ? yr : a,
     title: l(f.title, { count: e }),
@@ -1759,9 +1759,9 @@ function Sr({ count: e = 1, reelCount: t, deleting: n, onCancel: a, onConfirm: c
     variant: `v2`,
     titleGap: `sm`,
     size: `w472`,
-    footer: (0, R.jsxs)(s, {
+    footer: (0, L.jsxs)(s, {
       children: [
-        (0, R.jsx)(i, {
+        (0, L.jsx)(i, {
           type: `button`,
           variant: `secondary`,
           disabled: n,
@@ -1769,7 +1769,7 @@ function Sr({ count: e = 1, reelCount: t, deleting: n, onCancel: a, onConfirm: c
           "data-testid": w.clips.deleteCancel,
           children: l(`clips.deleteCancel`),
         }),
-        (0, R.jsx)(i, {
+        (0, L.jsx)(i, {
           type: `button`,
           variant: `danger`,
           loading: n,
@@ -1781,7 +1781,7 @@ function Sr({ count: e = 1, reelCount: t, deleting: n, onCancel: a, onConfirm: c
       ],
     }),
     children: [
-      (0, R.jsx)(r, {
+      (0, L.jsx)(r, {
         as: `p`,
         variant: `body-md`,
         color: `secondary`,
@@ -1789,7 +1789,7 @@ function Sr({ count: e = 1, reelCount: t, deleting: n, onCancel: a, onConfirm: c
         children: l(f.body),
       }),
       d &&
-        (0, R.jsx)(r, {
+        (0, L.jsx)(r, {
           as: `p`,
           variant: `body-md`,
           color: `secondary`,
@@ -1825,7 +1825,7 @@ var G = {
 };
 function Cr({ onKeep: e, onDiscard: t }) {
   let { t: n } = T(`app`);
-  return (0, R.jsx)(o, {
+  return (0, L.jsx)(o, {
     isOpen: !0,
     onClose: e,
     title: n(`clips.editorDiscardTitle`),
@@ -1834,16 +1834,16 @@ function Cr({ onKeep: e, onDiscard: t }) {
     titleGap: `sm`,
     size: `w472`,
     "data-testid": w.clips.editorDiscardConfirm,
-    footer: (0, R.jsxs)(s, {
+    footer: (0, L.jsxs)(s, {
       children: [
-        (0, R.jsx)(i, {
+        (0, L.jsx)(i, {
           type: `button`,
           variant: `secondary`,
           "data-testid": w.clips.editorKeep,
           onClick: e,
           children: n(`clips.editorKeep`),
         }),
-        (0, R.jsx)(i, {
+        (0, L.jsx)(i, {
           type: `button`,
           variant: `danger`,
           "data-testid": w.clips.editorDiscard,
@@ -1852,7 +1852,7 @@ function Cr({ onKeep: e, onDiscard: t }) {
         }),
       ],
     }),
-    children: (0, R.jsx)(r, {
+    children: (0, L.jsx)(r, {
       as: `p`,
       variant: `body-md`,
       color: `secondary`,
@@ -2032,21 +2032,21 @@ function Xr(e) {
 }
 function Zr({ startMs: e, endMs: t, durationMs: n, onStart: r, onEnd: i, startRef: a }) {
   let { t: o } = T(`app`),
-    s = (0, L.useRef)(null),
+    s = (0, I.useRef)(null),
     c = (e) => (n > 0 ? (e / n) * 100 : 0),
     l = { track: s, durationMs: n, pct: c },
     { startMax: u, endMin: d } = qr({ startMs: e, endMs: t, durationMs: n });
-  return (0, R.jsx)(`div`, {
+  return (0, L.jsx)(`div`, {
     className: G.trim,
-    children: (0, R.jsxs)(`div`, {
+    children: (0, L.jsxs)(`div`, {
       ref: s,
       className: G.trimTrack,
       children: [
-        (0, R.jsx)(`div`, {
+        (0, L.jsx)(`div`, {
           className: G.trimRange,
           style: { insetInlineStart: `${c(e)}%`, width: `${c(t) - c(e)}%` },
         }),
-        (0, R.jsx)(ei, {
+        (0, L.jsx)(ei, {
           ...l,
           ref: a,
           testId: w.clips.trimStart,
@@ -2055,7 +2055,7 @@ function Zr({ startMs: e, endMs: t, durationMs: n, onStart: r, onEnd: i, startRe
           value: e,
           onChange: r,
         }),
-        (0, R.jsx)(ei, {
+        (0, L.jsx)(ei, {
           ...l,
           testId: w.clips.trimEnd,
           label: o(`clips.trimEndLabel`),
@@ -2089,7 +2089,7 @@ function ei(e) {
     onChange: c,
     ref: l,
   } = e;
-  return (0, R.jsx)(`div`, {
+  return (0, L.jsx)(`div`, {
     ref: l,
     role: `slider`,
     tabIndex: 0,
@@ -2120,15 +2120,15 @@ function ei(e) {
 function ti(e) {
   let { startMs: t, endMs: n, sticker: a, canSave: o, saving: s, onCancel: c, onSave: l } = e,
     { t: u, i18n: d } = T(`app`),
-    f = (0, L.useMemo)(
+    f = (0, I.useMemo)(
       () =>
         new Intl.NumberFormat(d.language, { minimumFractionDigits: 1, maximumFractionDigits: 1 }),
       [d.language],
     );
-  return (0, R.jsxs)(`div`, {
+  return (0, L.jsxs)(`div`, {
     className: G.footer,
     children: [
-      (0, R.jsx)(r, {
+      (0, L.jsx)(r, {
         as: `span`,
         className: G.time,
         children: u(`clips.trimRange`, {
@@ -2137,9 +2137,9 @@ function ti(e) {
           length: f.format((n - t) / 1e3),
         }),
       }),
-      a && !s && (0, R.jsx)(ni, { sticker: a }),
-      (0, R.jsx)(`div`, { className: G.spacer }),
-      (0, R.jsx)(i, {
+      a && !s && (0, L.jsx)(ni, { sticker: a }),
+      (0, L.jsx)(`div`, { className: G.spacer }),
+      (0, L.jsx)(i, {
         size: `sm`,
         variant: `secondary`,
         disabled: s,
@@ -2147,7 +2147,7 @@ function ti(e) {
         onClick: c,
         children: u(`clips.editorCancel`),
       }),
-      (0, R.jsx)(i, {
+      (0, L.jsx)(i, {
         size: `sm`,
         disabled: !o || s,
         loading: s,
@@ -2160,20 +2160,20 @@ function ti(e) {
 }
 function ni({ sticker: e }) {
   let { t: n } = T(`app`);
-  return (0, R.jsxs)(R.Fragment, {
+  return (0, L.jsxs)(L.Fragment, {
     children: [
-      (0, R.jsx)(i, {
+      (0, L.jsx)(i, {
         size: `sm`,
         variant: `secondary`,
         "data-testid": w.clips.bringToFront,
         onClick: e.bringToFront,
         children: n(`clips.bringToFront`),
       }),
-      (0, R.jsx)(t, {
+      (0, L.jsx)(t, {
         "aria-label": n(`clips.removeSticker`),
         title: n(`clips.removeSticker`),
         "data-testid": w.clips.removeSticker,
-        icon: (0, R.jsx)(Me, { width: 18, height: 18 }),
+        icon: (0, L.jsx)(Ne, { width: 18, height: 18 }),
         onClick: e.remove,
       }),
     ],
@@ -2183,14 +2183,14 @@ var ri = `application/x-egl-clip-sticker`;
 function ii({ library: e, full: t, onPick: n }) {
   let { t: i } = T(`app`),
     a = e.stickers.filter((e) => e.source === `custom`),
-    o = (e) => (0, R.jsx)(oi, { sticker: e, off: t, onPick: n }, `${e.source}:${e.resourceId}`);
-  return (0, R.jsxs)(`div`, {
+    o = (e) => (0, L.jsx)(oi, { sticker: e, off: t, onPick: n }, `${e.source}:${e.resourceId}`);
+  return (0, L.jsxs)(`div`, {
     className: G.panel,
     "data-testid": w.clips.stickerPanel,
     "data-full": t,
     children: [
       t &&
-        (0, R.jsx)(r, {
+        (0, L.jsx)(r, {
           as: `p`,
           variant: `body-sm`,
           color: `secondary`,
@@ -2198,31 +2198,31 @@ function ii({ library: e, full: t, onPick: n }) {
           children: i(`clips.stickerLimit`, { count: 64 }),
         }),
       a.length > 0 &&
-        (0, R.jsxs)(R.Fragment, {
+        (0, L.jsxs)(L.Fragment, {
           children: [
-            (0, R.jsx)(r, { as: `h3`, variant: `body-sm`, children: i(`clips.stickersCustom`) }),
-            (0, R.jsx)(`div`, { className: G.customRow, children: a.map(o) }),
+            (0, L.jsx)(r, { as: `h3`, variant: `body-sm`, children: i(`clips.stickersCustom`) }),
+            (0, L.jsx)(`div`, { className: G.customRow, children: a.map(o) }),
           ],
         }),
-      (0, R.jsx)(r, { as: `h3`, variant: `body-sm`, children: i(`clips.stickersAll`) }),
-      (0, R.jsx)(ai, { library: e, option: o }),
+      (0, L.jsx)(r, { as: `h3`, variant: `body-sm`, children: i(`clips.stickersAll`) }),
+      (0, L.jsx)(ai, { library: e, option: o }),
     ],
   });
 }
 function ai({ library: e, option: t }) {
   let { t: n } = T(`app`);
   if (e.failed)
-    return (0, R.jsxs)(`div`, {
+    return (0, L.jsxs)(`div`, {
       className: G.stickerNote,
       "data-testid": w.clips.stickersFailed,
       children: [
-        (0, R.jsx)(r, {
+        (0, L.jsx)(r, {
           as: `p`,
           variant: `body-sm`,
           color: `secondary`,
           children: n(`clips.stickersFailed`),
         }),
-        (0, R.jsx)(i, {
+        (0, L.jsx)(i, {
           size: `sm`,
           variant: `secondary`,
           onClick: e.retry,
@@ -2232,7 +2232,7 @@ function ai({ library: e, option: t }) {
       ],
     });
   if (!e.isLoading && e.stickers.length === 0)
-    return (0, R.jsx)(r, {
+    return (0, L.jsx)(r, {
       as: `p`,
       variant: `body-sm`,
       color: `secondary`,
@@ -2240,12 +2240,12 @@ function ai({ library: e, option: t }) {
       children: n(`clips.stickersEmpty`),
     });
   let a = e.stickers.filter((e) => e.source !== `custom`);
-  return (0, R.jsx)(`div`, { className: G.stickerGrid, children: a.map(t) });
+  return (0, L.jsx)(`div`, { className: G.stickerGrid, children: a.map(t) });
 }
 function oi({ sticker: e, off: t, onPick: n }) {
   let { t: r } = T(`app`),
     i = { source: e.source, resourceId: e.resourceId };
-  return (0, R.jsx)(`button`, {
+  return (0, L.jsx)(`button`, {
     type: `button`,
     className: G.stickerOption,
     disabled: t,
@@ -2258,7 +2258,7 @@ function oi({ sticker: e, off: t, onPick: n }) {
     onDragStart: (e) => {
       e.dataTransfer.setData(ri, JSON.stringify(i)), (e.dataTransfer.effectAllowed = `copy`);
     },
-    children: (0, R.jsx)(`img`, { src: e.src, alt: ``, draggable: !1 }),
+    children: (0, L.jsx)(`img`, { src: e.src, alt: ``, draggable: !1 }),
   });
 }
 function si(e, t) {
@@ -2347,7 +2347,7 @@ function di({ layerRef: e, scale: t, dispatch: n }) {
 }
 var fi = [`nw`, `ne`, `sw`, `se`];
 function pi({ state: e, sourceSize: t, frame: n, library: r, dispatch: i }) {
-  let a = (0, L.useRef)(null),
+  let a = (0, I.useRef)(null),
     o = n.w / t.w,
     s = di({ layerRef: a, scale: o, dispatch: i }),
     c = ci({ offered: r.stickers, scale: o, dispatch: i }),
@@ -2357,7 +2357,7 @@ function pi({ state: e, sourceSize: t, frame: n, library: r, dispatch: i }) {
       return !n && r.isLoading ? [] : [{ sticker: e, box: { ...Or(e, t, l), src: n } }];
     }),
     d = u.find((t) => t.sticker.id === e.selectedId);
-  return (0, R.jsxs)(`div`, {
+  return (0, L.jsxs)(`div`, {
     ref: a,
     className: G.layer,
     "data-testid": w.clips.editorStickerLayer,
@@ -2365,17 +2365,17 @@ function pi({ state: e, sourceSize: t, frame: n, library: r, dispatch: i }) {
     onPointerDown: () => i({ kind: `select`, id: null }),
     ...c,
     children: [
-      (0, R.jsx)(`div`, {
+      (0, L.jsx)(`div`, {
         className: G.stickerClip,
         children: u.map(({ sticker: t, box: n }) =>
-          (0, R.jsx)(
+          (0, L.jsx)(
             gi,
             { sticker: t, box: n, selected: t.id === e.selectedId, gestures: s },
             t.id,
           ),
         ),
       }),
-      d && (0, R.jsx)(_i, { ...d, gestures: s }),
+      d && (0, L.jsx)(_i, { ...d, gestures: s }),
     ],
   });
 }
@@ -2392,7 +2392,7 @@ var mi = (e) => ({
     shortSide: Math.min(e.width, e.height),
   });
 function gi({ sticker: e, box: t, selected: n, gestures: r }) {
-  return (0, R.jsx)(`div`, {
+  return (0, L.jsx)(`div`, {
     className: G.editorSticker,
     "data-testid": w.clips.editorSticker,
     "data-sticker-id": e.id,
@@ -2401,18 +2401,18 @@ function gi({ sticker: e, box: t, selected: n, gestures: r }) {
     tabIndex: -1,
     style: mi(t),
     onPointerDown: (n) => r.startMove(n, hi(e, t)),
-    children: t.src && (0, R.jsx)(`img`, { src: t.src, alt: ``, draggable: !1 }),
+    children: t.src && (0, L.jsx)(`img`, { src: t.src, alt: ``, draggable: !1 }),
   });
 }
 function _i({ sticker: e, box: t, gestures: n }) {
   let r = hi(e, t);
-  return (0, R.jsxs)(`div`, {
+  return (0, L.jsxs)(`div`, {
     className: G.selection,
     "data-testid": w.clips.stickerSelection,
     style: mi(t),
     children: [
       fi.map((e) =>
-        (0, R.jsx)(
+        (0, L.jsx)(
           `span`,
           {
             className: G.resizeHandle,
@@ -2422,27 +2422,27 @@ function _i({ sticker: e, box: t, gestures: n }) {
           e,
         ),
       ),
-      (0, R.jsx)(`span`, { className: G.rotateHandle, onPointerDown: (e) => n.startRotate(e, r) }),
+      (0, L.jsx)(`span`, { className: G.rotateHandle, onPointerDown: (e) => n.startRotate(e, r) }),
     ],
   });
 }
 function vi(e, t) {
-  let [n, r] = (0, L.useReducer)(Jr, e, Fr),
-    i = (0, L.useRef)(t);
+  let [n, r] = (0, I.useReducer)(Jr, e, Fr),
+    i = (0, I.useRef)(t);
   return (
-    (0, L.useLayoutEffect)(() => {
+    (0, I.useLayoutEffect)(() => {
       i.current = t;
     }, [t]),
     {
       s: n,
-      dispatch: (0, L.useCallback)((e) => {
+      dispatch: (0, I.useCallback)((e) => {
         i.current || r(e);
       }, []),
     }
   );
 }
 function yi() {
-  let [e, t] = (0, L.useState)(!1);
+  let [e, t] = (0, I.useState)(!1);
   return {
     underWay: e,
     onPointerDownCapture: () => {
@@ -2457,23 +2457,23 @@ function yi() {
   };
 }
 function bi({ dirty: e, onClose: t }) {
-  let [n, r] = (0, L.useState)(!1);
+  let [n, r] = (0, I.useState)(!1);
   return { asking: n, cancel: () => (e ? r(!0) : t()), keep: () => r(!1) };
 }
 function xi() {
-  let e = (0, L.useRef)(null);
+  let e = (0, I.useRef)(null);
   return (
-    (0, L.useEffect)(() => {
+    (0, I.useEffect)(() => {
       v() && e.current?.focus();
     }, []),
     e
   );
 }
 function Si() {
-  let [e, t] = (0, L.useState)(null),
-    [n, r] = (0, L.useState)(null);
+  let [e, t] = (0, I.useState)(null),
+    [n, r] = (0, I.useState)(null);
   return (
-    (0, L.useEffect)(() => {
+    (0, I.useEffect)(() => {
       if (!e) return;
       let t = new ResizeObserver(([e]) => {
         if (!e) return;
@@ -2492,7 +2492,7 @@ function wi(e) {
   return t !== null && !t.matches(`[data-sticker-option]`);
 }
 function Ti({ selectedId: e, held: t, dispatch: n }) {
-  (0, L.useEffect)(() => {
+  (0, I.useEffect)(() => {
     if (t || !e) return;
     let r = (t) => {
       (t.key !== `Delete` && t.key !== `Backspace`) ||
@@ -2513,7 +2513,7 @@ function Oi(e, t) {
 }
 async function ki(e, t) {
   try {
-    let n = await F({ kind: `listStickers`, originId: e, gameName: t });
+    let n = await P({ kind: `listStickers`, originId: e, gameName: t });
     if (n.kind !== `stickers`) throw new z(n.kind);
     return n.result.kind === `failed` && Oi(n.result.reason), n.result;
   } catch (e) {
@@ -2528,8 +2528,8 @@ function Ai(e) {
 }
 function ji({ originId: e, gameName: t, enabled: n }) {
   let r = A(),
-    i = D({
-      queryKey: [...se, e],
+    i = ie({
+      queryKey: [...ce, e],
       queryFn: () => ki(e, t),
       staleTime: Ei,
       enabled: n && e !== ``,
@@ -2537,16 +2537,16 @@ function ji({ originId: e, gameName: t, enabled: n }) {
       meta: { errorReported: !0 },
     }),
     a = i.data?.kind === `signedOut`;
-  (0, L.useEffect)(() => {
-    a && I(r);
+  (0, I.useEffect)(() => {
+    a && F(r);
   }, [a, r]);
   let o = i.data?.kind === `loaded` ? i.data.stickers : Di;
   return {
-    stickers: (0, L.useMemo)(
+    stickers: (0, I.useMemo)(
       () => o.filter((e) => e.source !== `otherGame` && e.width > 0 && e.height > 0),
       [o],
     ),
-    images: (0, L.useMemo)(() => Ai(o), [o]),
+    images: (0, I.useMemo)(() => Ai(o), [o]),
     isLoading: i.isLoading,
     failed: i.data?.kind === `failed` || i.isError,
     retry: () => void i.refetch(),
@@ -2575,10 +2575,10 @@ function Ii(e, t) {
   return Fi(n) ? null : n;
 }
 function Li(e, t, n) {
-  let [r, i] = (0, L.useState)(() => Ii(e, t)),
-    [a, o] = (0, L.useState)(!1),
-    s = (0, L.useRef)(0),
-    c = (0, L.useCallback)(async () => {
+  let [r, i] = (0, I.useState)(() => Ii(e, t)),
+    [a, o] = (0, I.useState)(!1),
+    s = (0, I.useRef)(0),
+    c = (0, I.useCallback)(async () => {
       let t = s.current,
         r = await n(e).catch(() => null);
       if (t !== s.current) return null;
@@ -2586,7 +2586,7 @@ function Li(e, t, n) {
       let a = { url: r.videoUrl, expiresAt: r.mediaExpiresAt };
       return i(a), a;
     }, [e, n]),
-    l = (0, L.useCallback)(
+    l = (0, I.useCallback)(
       async (e) => {
         let t = e?.getAttribute(`src`),
           n = await c();
@@ -2603,7 +2603,7 @@ function Li(e, t, n) {
       [c],
     );
   return (
-    (0, L.useEffect)(() => {
+    (0, I.useEffect)(() => {
       (s.current += 1), o(!1);
       let n = Ii(e, t);
       i(n), n || c();
@@ -2620,22 +2620,22 @@ function Ri(e, t) {
   return e && t > e.start ? t : null;
 }
 function zi(e, t, n) {
-  let r = (0, L.useRef)(null),
-    i = (0, L.useRef)(0),
-    [a, o] = (0, L.useState)(null),
-    [s, c] = (0, L.useState)(0),
-    [l, u] = (0, L.useState)(!1),
-    [d, f] = (0, L.useState)(!1),
+  let r = (0, I.useRef)(null),
+    i = (0, I.useRef)(0),
+    [a, o] = (0, I.useState)(null),
+    [s, c] = (0, I.useState)(0),
+    [l, u] = (0, I.useState)(!1),
+    [d, f] = (0, I.useState)(!1),
     { source: p, failed: m, setFailed: h, refresh: g, retry: _ } = Li(e, t, n),
-    v = M((e) => e.playFailure),
-    y = (0, L.useRef)(!1),
-    b = (0, L.useRef)(0),
-    x = (0, L.useRef)(null),
+    v = j((e) => e.playFailure),
+    y = (0, I.useRef)(!1),
+    b = (0, I.useRef)(0),
+    x = (0, I.useRef)(null),
     S = v ? void 0 : (p?.url ?? void 0);
-  (0, L.useEffect)(() => {
+  (0, I.useEffect)(() => {
     S || r.current?.load();
   }, [S]),
-    (0, L.useEffect)(() => {
+    (0, I.useEffect)(() => {
       (y.current = !1),
         (b.current = 0),
         (x.current = null),
@@ -2720,10 +2720,10 @@ function zi(e, t, n) {
   };
 }
 function Bi({ clip: e, mediaExpiresAt: t, resign: n, startMs: r, endMs: i }) {
-  let a = (0, L.useRef)(null),
+  let a = (0, I.useRef)(null),
     { source: o, failed: s, retry: c } = Li(e, t, n),
-    l = (0, L.useRef)(!1),
-    u = (0, L.useRef)(!1),
+    l = (0, I.useRef)(!1),
+    u = (0, I.useRef)(!1),
     d = (e) => {
       u.current ||
         ((u.current = !0),
@@ -2731,10 +2731,10 @@ function Bi({ clip: e, mediaExpiresAt: t, resign: n, startMs: r, endMs: i }) {
           context: { code: e, retry: !1 },
         }));
     };
-  (0, L.useEffect)(() => {
+  (0, I.useEffect)(() => {
     s && d(null);
   }, [s]),
-    (0, L.useEffect)(() => {
+    (0, I.useEffect)(() => {
       let e = window.setTimeout(() => {
         let e = a.current;
         e && e.readyState > 0 && (e.currentTime = r / 1e3);
@@ -2773,25 +2773,25 @@ function Vi({ clip: e, mediaExpiresAt: t, resign: n, onClose: r, onSave: i, savi
     u = xi(),
     d = Bi({ clip: e, mediaExpiresAt: t, resign: n, startMs: o.startMs, endMs: o.endMs }),
     f = Hi({ clip: e, s: o, held: c.asking || a, dispatch: s });
-  return (0, R.jsxs)(`div`, {
+  return (0, L.jsxs)(`div`, {
     className: G.editor,
     "data-testid": w.clips.editor,
     "data-dirty": o.dirty,
     "data-saving": a,
     "data-stickers": o.sourceSize !== null,
     children: [
-      (0, R.jsxs)(`div`, {
+      (0, L.jsxs)(`div`, {
         className: G.main,
         children: [
-          (0, R.jsxs)(`div`, {
+          (0, L.jsxs)(`div`, {
             className: G.dragArea,
             onPointerDownCapture: l.onPointerDownCapture,
             children: [
-              (0, R.jsxs)(`div`, {
+              (0, L.jsxs)(`div`, {
                 ref: f.stageRef,
                 className: G.stage,
                 children: [
-                  (0, R.jsx)(`video`, {
+                  (0, L.jsx)(`video`, {
                     ref: d.videoRef,
                     className: G.video,
                     src: d.src,
@@ -2804,7 +2804,7 @@ function Vi({ clip: e, mediaExpiresAt: t, resign: n, onClose: r, onSave: i, savi
                   }),
                   o.sourceSize &&
                     f.frame &&
-                    (0, R.jsx)(pi, {
+                    (0, L.jsx)(pi, {
                       state: o,
                       sourceSize: o.sourceSize,
                       frame: f.frame,
@@ -2813,7 +2813,7 @@ function Vi({ clip: e, mediaExpiresAt: t, resign: n, onClose: r, onSave: i, savi
                     }),
                 ],
               }),
-              (0, R.jsx)(Zr, {
+              (0, L.jsx)(Zr, {
                 startMs: o.startMs,
                 endMs: o.endMs,
                 durationMs: o.durationMs,
@@ -2823,7 +2823,7 @@ function Vi({ clip: e, mediaExpiresAt: t, resign: n, onClose: r, onSave: i, savi
               }),
             ],
           }),
-          (0, R.jsx)(ti, {
+          (0, L.jsx)(ti, {
             startMs: o.startMs,
             endMs: o.endMs,
             sticker: f.selected,
@@ -2835,8 +2835,8 @@ function Vi({ clip: e, mediaExpiresAt: t, resign: n, onClose: r, onSave: i, savi
         ],
       }),
       o.sourceSize &&
-        (0, R.jsx)(ii, { library: f.library, full: o.stickers.length >= 64, onPick: f.add }),
-      c.asking && (0, R.jsx)(Cr, { onKeep: c.keep, onDiscard: r }),
+        (0, L.jsx)(ii, { library: f.library, full: o.stickers.length >= 64, onPick: f.add }),
+      c.asking && (0, L.jsx)(Cr, { onKeep: c.keep, onDiscard: r }),
     ],
   });
 }
@@ -2870,21 +2870,21 @@ var Ui = {
   Wi = `M16.5 3c-1.74 0-3.41.81-4.5 2.09C10.91 3.81 9.24 3 7.5 3 4.42 3 2 5.42 2 8.5c0 3.78 3.4 6.86 8.55 11.54L12 21.35l1.45-1.32C18.6 15.36 22 12.28 22 8.5 22 5.42 19.58 3 16.5 3zm-4.4 15.55-.1.1-.1-.1C7.14 14.24 4 11.39 4 8.5 4 6.5 5.5 5 7.5 5c1.54 0 3.04.99 3.57 2.36h1.87C13.46 5.99 14.96 5 16.5 5c2 0 3.5 1.5 3.5 3.5 0 2.89-3.14 5.74-7.9 10.05z`,
   Gi = `M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z`;
 function Ki({ filled: e, ...t }) {
-  return (0, R.jsx)(`svg`, {
+  return (0, L.jsx)(`svg`, {
     xmlns: `http://www.w3.org/2000/svg`,
     viewBox: `0 0 24 24`,
     fill: `currentColor`,
     "aria-hidden": `true`,
     ...t,
-    children: (0, R.jsx)(`path`, { d: e ? Gi : Wi }),
+    children: (0, L.jsx)(`path`, { d: e ? Gi : Wi }),
   });
 }
 function qi({ clip: e, accountId: t, placement: n }) {
   let { t: r } = T(`app`),
     i = zt(),
-    [a, o] = (0, L.useState)(null),
+    [a, o] = (0, I.useState)(null),
     s = e.favorite ? `clips.unfavoriteAria` : `clips.favoriteAria`;
-  return (0, R.jsx)(`button`, {
+  return (0, L.jsx)(`button`, {
     type: `button`,
     className: `${Ui.favorite} ${n === `tile` ? Ui.onTile : ``}`,
     "aria-label": r(s, { game: e.gameName }),
@@ -2898,7 +2898,7 @@ function qi({ clip: e, accountId: t, placement: n }) {
         i.mutate({ accountId: t, originId: e.originId, favorite: !e.favorite, meta: H(e) });
     },
     onAnimationEnd: () => o(null),
-    children: (0, R.jsx)(Ki, { filled: e.favorite, className: Ui.icon }),
+    children: (0, L.jsx)(Ki, { filled: e.favorite, className: Ui.icon }),
   });
 }
 var q = {
@@ -2937,12 +2937,12 @@ var q = {
   reelIcon: `v46kguBq`,
 };
 function Ji({ on: e }) {
-  return (0, R.jsx)(`span`, {
+  return (0, L.jsx)(`span`, {
     className: `${q.pick} ${e ? q.pickOn : ``}`,
     "data-testid": w.clips.tileCheck,
     "data-checked": e,
     "aria-hidden": !0,
-    children: e && (0, R.jsx)(Ae, { width: 14, height: 14, strokeWidth: 3 }),
+    children: e && (0, L.jsx)(je, { width: 14, height: 14, strokeWidth: 3 }),
   });
 }
 var Yi = 864e5;
@@ -2975,7 +2975,7 @@ var Qi = 18,
 function ea({ expiry: e }) {
   let { t } = T(`app`),
     n = 2 * Math.PI * 7;
-  return (0, R.jsxs)(`svg`, {
+  return (0, L.jsxs)(`svg`, {
     className: q.ring,
     width: Qi,
     height: Qi,
@@ -2985,8 +2985,8 @@ function ea({ expiry: e }) {
     "data-testid": w.clips.expiryRing,
     "data-level": e.level,
     children: [
-      (0, R.jsx)(`circle`, { className: q.ringTrack, cx: `50%`, cy: `50%`, r: 7, strokeWidth: $i }),
-      (0, R.jsx)(`circle`, {
+      (0, L.jsx)(`circle`, { className: q.ringTrack, cx: `50%`, cy: `50%`, r: 7, strokeWidth: $i }),
+      (0, L.jsx)(`circle`, {
         className: q.ringArc,
         "data-level": e.level,
         cx: `50%`,
@@ -3007,7 +3007,7 @@ var ta = {
 function na({ event: e }) {
   let { t } = T(`app`),
     [n, r] = ta[e];
-  return (0, R.jsx)(n, {
+  return (0, L.jsx)(n, {
     className: q.mark,
     role: `img`,
     "aria-hidden": !1,
@@ -3020,17 +3020,17 @@ function ra({ clip: e }) {
   let { t } = T(`app`);
   if (e.state !== `ready` || e.viewed) return null;
   let n = Xi(On(e), Date.now());
-  return (0, R.jsxs)(`span`, {
+  return (0, L.jsxs)(`span`, {
     className: q.unseenSpot,
     children: [
-      (0, R.jsx)(`span`, {
+      (0, L.jsx)(`span`, {
         className: q.newTag,
         "data-testid": w.clips.unseen,
         children: t(`clips.newTag`),
       }),
       n &&
         n.level !== `nonUrgent` &&
-        (0, R.jsx)(`span`, { className: q.ringDisc, children: (0, R.jsx)(ea, { expiry: n }) }),
+        (0, L.jsx)(`span`, { className: q.ringDisc, children: (0, L.jsx)(ea, { expiry: n }) }),
     ],
   });
 }
@@ -3040,27 +3040,27 @@ function ia({ clip: e }) {
     r = Zi(e.eventType);
   return e.state !== `ready` || (!n && !r)
     ? null
-    : (0, R.jsxs)(`span`, {
+    : (0, L.jsxs)(`span`, {
         className: q.marks,
         children: [
           n &&
-            (0, R.jsx)(sr, {
+            (0, L.jsx)(sr, {
               className: q.mark,
               role: `img`,
               "aria-hidden": !1,
               "aria-label": t(`clips.edited`),
               "data-testid": w.clips.editedMark,
             }),
-          r && (0, R.jsx)(na, { event: r }),
+          r && (0, L.jsx)(na, { event: r }),
         ],
       });
 }
 function aa({ clip: e, className: t = q.image }) {
-  let [n, r] = (0, L.useState)(null),
+  let [n, r] = (0, I.useState)(null),
     i = e.localThumbnailUrl,
     a = i !== null && i !== n ? i : e.thumbnailUrl;
   return a
-    ? (0, R.jsx)(`img`, {
+    ? (0, L.jsx)(`img`, {
         className: t,
         src: a,
         alt: ``,
@@ -3088,24 +3088,24 @@ function ca(e) {
   return [...t.values()];
 }
 async function la(e) {
-  let t = await F({ kind: `reelFile`, reelId: e });
+  let t = await P({ kind: `reelFile`, reelId: e });
   if (t.kind !== `reelFile`) throw new z(t.kind);
   return t.url;
 }
 async function ua(e, t) {
-  let n = await F({ kind: `renderReel`, reelId: e, jobId: t });
+  let n = await P({ kind: `renderReel`, reelId: e, jobId: t });
   if (n.kind !== `reel`) throw new z(n.kind);
   return n.result;
 }
 var da = (e) => (e.kind === `gallery` ? `gallery ${e.reason}` : e.kind);
 async function fa(e) {
-  let { put: t, drop: n } = m.getState(),
+  let { put: t, drop: n } = p.getState(),
     r = (n) => t(e.jobId, { kind: `compose`, percent: n, cancel: e.cancel });
   r(0);
   let i;
   try {
     return (
-      (i = await h(e.jobId, ({ fraction: e }) => r(g(e)))),
+      (i = await g(e.jobId, ({ fraction: e }) => r(h(e)))),
       e.wanted() ? await ua(e.reelId, e.jobId) : null
     );
   } finally {
@@ -3139,10 +3139,10 @@ var ma = (e) => ({
   toast: e(`clips.reelFailed`),
 });
 function ha(e) {
-  let [t, n] = (0, L.useState)(`checking`),
-    [r, i] = (0, L.useState)(null);
+  let [t, n] = (0, I.useState)(`checking`),
+    [r, i] = (0, I.useState)(null);
   return (
-    (0, L.useEffect)(() => {
+    (0, I.useEffect)(() => {
       let t = !0;
       return (
         la(e)
@@ -3165,16 +3165,16 @@ function ga(e) {
     { t: n } = T(`app`),
     r = ha(e),
     { setStatus: i, setSrc: a } = r,
-    o = (0, L.useRef)(null),
-    s = (0, L.useRef)(!1),
-    c = (0, L.useRef)(!1),
-    l = (0, L.useCallback)((e) => {
+    o = (0, I.useRef)(null),
+    s = (0, I.useRef)(!1),
+    c = (0, I.useRef)(!1),
+    l = (0, I.useCallback)((e) => {
       o.current === e && (c.current = !0),
-        F({ kind: `cancelVideoJob`, jobId: e }).catch((e) =>
+        P({ kind: `cancelVideoJob`, jobId: e }).catch((e) =>
           C(`warn`, `Clips.ReelCancelFailed`, `reel compose cancel not delivered`, O(e)),
         );
     }, []);
-  (0, L.useEffect)(
+  (0, I.useEffect)(
     () => (
       (s.current = !0),
       () => {
@@ -3183,15 +3183,15 @@ function ga(e) {
     ),
     [l],
   );
-  let u = (0, L.useCallback)(
+  let u = (0, I.useCallback)(
       (e) => {
         s.current &&
           (e?.kind === `rendered` && a(e.url), i(e?.kind === `rendered` ? `ready` : `notComposed`)),
-          pa(e, { failure: ma(n), onAccessLost: () => I(t) });
+          pa(e, { failure: ma(n), onAccessLost: () => F(t) });
       },
       [t, n, i, a],
     ),
-    d = (0, L.useCallback)(async () => {
+    d = (0, I.useCallback)(async () => {
       if (o.current) return;
       let t = crypto.randomUUID();
       (o.current = t), (c.current = !1), i(`composing`);
@@ -3215,7 +3215,7 @@ function ya(e, t) {
     } else if (!Object.is(e[n], t[n])) return !1;
   return Object.keys(e).length === Object.keys(t).length;
 }
-var ba = (0, L.memo)(function ({
+var ba = (0, I.memo)(function ({
   clip: e,
   accountId: t,
   thumbnails: n,
@@ -3230,12 +3230,12 @@ var ba = (0, L.memo)(function ({
     d = kn(e),
     f = ga(e.id),
     { status: p, start: m } = f,
-    h = (0, L.useRef)(!1);
-  (0, L.useEffect)(() => {
+    h = (0, I.useRef)(!1);
+  (0, I.useEffect)(() => {
     i && p === `notComposed` && !h.current && ((h.current = !0), a(e.id), m());
   }, [i, p, e.id, a, m]);
-  let g = (0, R.jsx)(wa, { thumbnails: n });
-  return (0, R.jsxs)(`li`, {
+  let g = (0, L.jsx)(wa, { thumbnails: n });
+  return (0, L.jsxs)(`li`, {
     className: `${q.tile} ${c ? q.picked : ``}`,
     "data-testid": w.clips.reelTile,
     "data-clip-id": e.id,
@@ -3243,12 +3243,12 @@ var ba = (0, L.memo)(function ({
     "data-selected": c || void 0,
     children: [
       s
-        ? (0, R.jsx)(Ta, { clip: e, picked: c, onToggle: l, children: g })
-        : (0, R.jsx)(xa, { clip: e, accountId: t, reel: f, onOpen: o, children: g }),
-      (0, R.jsx)(r, {
+        ? (0, L.jsx)(Ta, { clip: e, picked: c, onToggle: l, children: g })
+        : (0, L.jsx)(xa, { clip: e, accountId: t, reel: f, onOpen: o, children: g }),
+      (0, L.jsx)(r, {
         as: `p`,
         className: q.caption,
-        children: (0, R.jsx)(`span`, {
+        children: (0, L.jsx)(`span`, {
           className: q.captionText,
           "data-testid": w.clips.tileCaption,
           children: d
@@ -3262,36 +3262,36 @@ var ba = (0, L.memo)(function ({
 function xa({ clip: e, accountId: t, reel: n, onOpen: r, children: i }) {
   let { t: a } = T(`app`),
     o = n.status === `ready` ? n.src : null;
-  return (0, R.jsxs)(`div`, {
+  return (0, L.jsxs)(`div`, {
     className: q.media,
     children: [
-      (0, R.jsx)(`button`, {
+      (0, L.jsx)(`button`, {
         type: `button`,
         className: q.open,
         disabled: o === null,
         "aria-label": a(`clips.reel`),
         "data-testid": w.clips.reelOpen,
         onClick: () => o && r(e, o),
-        children: (0, R.jsxs)(`span`, {
+        children: (0, L.jsxs)(`span`, {
           className: q.thumb,
           children: [
-            o && e.localThumbnailUrl ? (0, R.jsx)(aa, { clip: e }) : i,
-            o && (0, R.jsx)(Sa, {}),
+            o && e.localThumbnailUrl ? (0, L.jsx)(aa, { clip: e }) : i,
+            o && (0, L.jsx)(Sa, {}),
           ],
         }),
       }),
       o === null &&
         n.status !== `checking` &&
-        (0, R.jsx)(Ca, { composing: n.status === `composing`, onStart: n.start }),
-      o && (0, R.jsx)(qi, { clip: e, accountId: t, placement: `tile` }),
+        (0, L.jsx)(Ca, { composing: n.status === `composing`, onStart: n.start }),
+      o && (0, L.jsx)(qi, { clip: e, accountId: t, placement: `tile` }),
     ],
   });
 }
 function Sa() {
   let { t: e } = T(`app`);
-  return (0, R.jsx)(`span`, {
+  return (0, L.jsx)(`span`, {
     className: q.marks,
-    children: (0, R.jsx)(or, {
+    children: (0, L.jsx)(or, {
       className: q.reelIcon,
       role: `img`,
       "aria-hidden": !1,
@@ -3302,9 +3302,9 @@ function Sa() {
 }
 function Ca({ composing: e, onStart: t }) {
   let { t: n } = T(`app`);
-  return (0, R.jsx)(`div`, {
+  return (0, L.jsx)(`div`, {
     className: q.reelOverlay,
-    children: (0, R.jsx)(i, {
+    children: (0, L.jsx)(i, {
       size: `sm`,
       loading: e,
       disabled: e,
@@ -3314,15 +3314,15 @@ function Ca({ composing: e, onStart: t }) {
     }),
   });
 }
-var wa = (0, L.memo)(
+var wa = (0, I.memo)(
   function ({ thumbnails: e }) {
-    return (0, R.jsx)(`span`, {
+    return (0, L.jsx)(`span`, {
       className: q.reelThumbs,
       "data-testid": w.clips.reelThumbnails,
       children: e
         .slice(0, _a)
         .map((e, t) =>
-          (0, R.jsx)(
+          (0, L.jsx)(
             `img`,
             {
               className: q.reelThumb,
@@ -3341,14 +3341,14 @@ var wa = (0, L.memo)(
 );
 function Ta({ clip: e, picked: t, onToggle: n, children: r }) {
   let { t: i } = T(`app`);
-  return (0, R.jsx)(`button`, {
+  return (0, L.jsx)(`button`, {
     type: `button`,
     className: q.open,
     "aria-pressed": t,
     "aria-label": i(`clips.reel`),
     "data-testid": w.clips.reelPick,
     onClick: () => n(e),
-    children: (0, R.jsxs)(`span`, { className: q.thumb, children: [r, (0, R.jsx)(Ji, { on: t })] }),
+    children: (0, L.jsxs)(`span`, { className: q.thumb, children: [r, (0, L.jsx)(Ji, { on: t })] }),
   });
 }
 function J(e) {
@@ -3368,31 +3368,31 @@ function Aa({
   reels: o = ka,
 }) {
   let { i18n: s } = T(`app`),
-    c = (0, L.useMemo)(() => ca(e), [e]);
-  return (0, R.jsx)(`div`, {
+    c = (0, I.useMemo)(() => ca(e), [e]);
+  return (0, L.jsx)(`div`, {
     className: q.days,
     "data-testid": w.clips.grid,
     children: c.map((e) =>
-      (0, R.jsxs)(
+      (0, L.jsxs)(
         `section`,
         {
           className: q.day,
           "data-testid": w.clips.day,
           "data-day": e.key,
           children: [
-            (0, R.jsxs)(`div`, {
+            (0, L.jsxs)(`div`, {
               className: q.dayTitle,
               children: [
-                (0, R.jsx)(r, {
+                (0, L.jsx)(r, {
                   as: `h2`,
                   className: q.dayHeader,
                   "data-testid": w.clips.dayHeader,
-                  children: p(e.at, s.language),
+                  children: f(e.at, s.language),
                 }),
-                (0, R.jsx)(ja, { clips: e.clips }),
+                (0, L.jsx)(ja, { clips: e.clips }),
               ],
             }),
-            (0, R.jsx)(`ul`, {
+            (0, L.jsx)(`ul`, {
               className: q.grid,
               children: e.clips.map((e) => {
                 let r = {
@@ -3401,7 +3401,7 @@ function Aa({
                   onToggle: a?.toggle ?? Oa,
                 };
                 return e.kind === `composite`
-                  ? (0, R.jsx)(
+                  ? (0, L.jsx)(
                       ba,
                       {
                         clip: e,
@@ -3414,7 +3414,7 @@ function Aa({
                       },
                       e.originId,
                     )
-                  : (0, R.jsx)(Pa, { clip: e, accountId: t, onOpen: n, ...r }, e.originId);
+                  : (0, L.jsx)(Pa, { clip: e, accountId: t, onOpen: n, ...r }, e.originId);
               }),
             }),
           ],
@@ -3426,10 +3426,10 @@ function Aa({
 }
 function ja({ clips: e }) {
   let { t } = T(`app`),
-    n = e.filter(nt).length;
+    n = e.filter(rt).length;
   return n === 0
     ? null
-    : (0, R.jsx)(`span`, {
+    : (0, L.jsx)(`span`, {
         className: q.unseenDot,
         role: `img`,
         "aria-label": n > 9 ? t(`clips.newCountMany`) : t(`clips.newCount`, { count: n }),
@@ -3449,23 +3449,23 @@ var Ma = {
 function Na({ clip: e }) {
   let { t } = T(`app`),
     n = t(Ma[e.uploadStatus]);
-  return (0, R.jsxs)(`span`, {
+  return (0, L.jsxs)(`span`, {
     className: q.processing,
     role: `progressbar`,
     "aria-label": n,
     children: [
-      (0, R.jsx)(`span`, {
+      (0, L.jsx)(`span`, {
         className: q.uploadStatus,
         "data-testid": w.clips.uploadStatus,
         "data-status": e.uploadStatus,
         "aria-hidden": !0,
         children: n,
       }),
-      (0, R.jsx)(`span`, { className: q.processingBar }),
+      (0, L.jsx)(`span`, { className: q.processingBar }),
     ],
   });
 }
-var Pa = (0, L.memo)(function ({
+var Pa = (0, I.memo)(function ({
     clip: e,
     accountId: t,
     onOpen: n,
@@ -3476,45 +3476,45 @@ var Pa = (0, L.memo)(function ({
     let { t: s } = T(`app`),
       c = kn(e),
       l = e.state === `ready`;
-    return (0, R.jsxs)(`li`, {
+    return (0, L.jsxs)(`li`, {
       className: `${q.tile} ${a ? q.picked : ``}`,
       "data-testid": w.clips.tile,
       "data-clip-id": e.id,
       "data-state": e.state,
       "data-selected": a || void 0,
       children: [
-        (0, R.jsxs)(`div`, {
+        (0, L.jsxs)(`div`, {
           className: q.media,
           children: [
-            (0, R.jsx)(`button`, {
+            (0, L.jsx)(`button`, {
               type: `button`,
               className: q.open,
               disabled: !i && !l,
               "aria-pressed": i ? a : void 0,
               "data-testid": w.clips.tileOpen,
               onClick: () => (i ? o(e) : n(e)),
-              children: (0, R.jsxs)(`span`, {
+              children: (0, L.jsxs)(`span`, {
                 className: q.thumb,
                 children: [
-                  (0, R.jsx)(aa, { clip: e }),
-                  i ? (0, R.jsx)(Ji, { on: a }) : (0, R.jsx)(ra, { clip: e }),
-                  (0, R.jsx)(ia, { clip: e }),
-                  !l && (0, R.jsx)(Na, { clip: e }),
+                  (0, L.jsx)(aa, { clip: e }),
+                  i ? (0, L.jsx)(Ji, { on: a }) : (0, L.jsx)(ra, { clip: e }),
+                  (0, L.jsx)(ia, { clip: e }),
+                  !l && (0, L.jsx)(Na, { clip: e }),
                   e.durationMs !== null &&
-                    (0, R.jsx)(`span`, { className: q.duration, children: J(e.durationMs) }),
+                    (0, L.jsx)(`span`, { className: q.duration, children: J(e.durationMs) }),
                 ],
               }),
             }),
-            l && !i && (0, R.jsx)(qi, { clip: e, accountId: t, placement: `tile` }),
+            l && !i && (0, L.jsx)(qi, { clip: e, accountId: t, placement: `tile` }),
           ],
         }),
-        (0, R.jsxs)(r, {
+        (0, L.jsxs)(r, {
           as: `p`,
           className: q.caption,
           "data-seen": l ? (e.viewed ? `seen` : `unseen`) : void 0,
           children: [
-            l && !e.viewed && (0, R.jsx)(`span`, { className: q.captionDot, "aria-hidden": !0 }),
-            (0, R.jsx)(`span`, {
+            l && !e.viewed && (0, L.jsx)(`span`, { className: q.captionDot, "aria-hidden": !0 }),
+            (0, L.jsx)(`span`, {
               className: q.captionText,
               "data-testid": w.clips.tileCaption,
               children: c
@@ -3537,7 +3537,7 @@ function La(e) {
 }
 async function Ra(e) {
   try {
-    xe(await be.openUrl(e));
+    Se(await xe.openUrl(e));
   } catch (e) {
     C(`warn`, `Clips.LinkOpenFailed`, `a Clips link did not open`, O(e));
   }
@@ -3555,13 +3555,13 @@ var Y = {
 };
 function za({ mock: e = !1 }) {
   let { t } = T(`app`);
-  return (0, R.jsxs)(`div`, {
+  return (0, L.jsxs)(`div`, {
     className: Y.banned,
     "data-testid": w.clips.accountBanned,
     "data-mock": e ? `true` : void 0,
     children: [
-      (0, R.jsx)(c, { title: t(`clips.accountBanned`), description: t(`clips.accountBannedBody`) }),
-      (0, R.jsx)(i, {
+      (0, L.jsx)(c, { title: t(`clips.accountBanned`), description: t(`clips.accountBannedBody`) }),
+      (0, L.jsx)(i, {
         size: `sm`,
         variant: `secondary`,
         "data-testid": w.clips.accountBannedSupport,
@@ -3575,12 +3575,12 @@ function za({ mock: e = !1 }) {
 }
 function Ba() {
   let e = ne((e) => e.accountId),
-    t = ze((t) => e !== null && t.pending === e),
-    [n, r] = (0, L.useState)(t ? e : null);
+    t = Be((t) => e !== null && t.pending === e),
+    [n, r] = (0, I.useState)(t ? e : null);
   return (
     t && n !== e && r(e),
-    (0, L.useEffect)(() => {
-      n !== null && ze.getState().markShown(n);
+    (0, I.useEffect)(() => {
+      n !== null && Be.getState().markShown(n);
     }, [n]),
     n !== null && n === e
   );
@@ -3621,7 +3621,7 @@ function Za(e, t = new Date()) {
 var X = { kind: `idle` },
   Qa = { kind: `running` };
 async function $a({ clipId: e, path: t, jobId: n }) {
-  let r = await F({ kind: `exportClip`, id: e, destPath: t, jobId: n });
+  let r = await P({ kind: `exportClip`, id: e, destPath: t, jobId: n });
   if (r.kind !== `export`) throw new z(r.kind);
   return r.result;
 }
@@ -3629,7 +3629,7 @@ var eo = (e) => (e.kind === `gallery` ? `gallery ${e.reason}` : e.kind),
   to = (e) => (/\.mp4$/i.test(e) ? e : `${e}.mp4`);
 async function no(e, t) {
   try {
-    let t = await Be({ defaultPath: Za(e), filters: [{ name: `MP4`, extensions: [`mp4`] }] });
+    let t = await Ve({ defaultPath: Za(e), filters: [{ name: `MP4`, extensions: [`mp4`] }] });
     return t && to(t);
   } catch (e) {
     return B(t, `dialog`, e), null;
@@ -3652,33 +3652,33 @@ function ro(e, { path: t, onAccessLost: n, failure: r }) {
   }
 }
 function io(e) {
-  F({ kind: `revealExport`, path: e }).catch((e) =>
+  P({ kind: `revealExport`, path: e }).catch((e) =>
     C(`warn`, `Clips.ExportRevealFailed`, `exported clip not shown`, O(e)),
   );
 }
 function ao() {
   let e = A(),
     { t } = T(`app`),
-    [n, r] = (0, L.useState)(X),
-    i = (0, L.useRef)(null),
-    a = (0, L.useRef)(!1),
-    o = (0, L.useRef)(!1),
-    s = (0, L.useRef)(!1),
+    [n, r] = (0, I.useState)(X),
+    i = (0, I.useRef)(null),
+    a = (0, I.useRef)(!1),
+    o = (0, I.useRef)(!1),
+    s = (0, I.useRef)(!1),
     c = {
       category: `Clips.ExportFailed`,
       message: `exporting a clip failed`,
       toast: t(`clips.exportFailed`),
     },
-    l = (0, L.useCallback)((e) => {
+    l = (0, I.useCallback)((e) => {
       i.current === e && (s.current = !0),
-        F({ kind: `cancelVideoJob`, jobId: e }).catch((e) =>
+        P({ kind: `cancelVideoJob`, jobId: e }).catch((e) =>
           C(`warn`, `Clips.ExportCancelFailed`, `export cancel not delivered`, O(e)),
         );
     }, []),
-    u = (0, L.useCallback)(() => {
+    u = (0, I.useCallback)(() => {
       i.current && l(i.current);
     }, [l]);
-  (0, L.useEffect)(
+  (0, I.useEffect)(
     () => (
       (o.current = !0),
       () => {
@@ -3689,14 +3689,14 @@ function ao() {
   );
   let d = async (e) => {
     (i.current = e.jobId), (s.current = !1), r(Qa);
-    let { put: t, drop: n } = m.getState(),
+    let { put: t, drop: n } = p.getState(),
       a = () => l(e.jobId),
       u = (n) => t(e.jobId, { kind: `export`, percent: n, cancel: a });
     u(0);
     let d;
     try {
       return (
-        (d = await h(e.jobId, ({ fraction: e }) => u(g(e)))),
+        (d = await g(e.jobId, ({ fraction: e }) => u(h(e)))),
         !o.current || s.current ? null : await $a(e)
       );
     } catch (e) {
@@ -3713,7 +3713,7 @@ function ao() {
           let n = await no(t, c);
           if (!n || !o.current) return;
           let i = await d({ clipId: t.id, path: n, jobId: crypto.randomUUID() }),
-            a = i ? ro(i, { path: n, onAccessLost: () => I(e), failure: c }) : X;
+            a = i ? ro(i, { path: n, onAccessLost: () => F(e), failure: c }) : X;
           o.current && r(a);
         } finally {
           a.current = !1;
@@ -3727,7 +3727,7 @@ function ao() {
 }
 function oo({ onCancel: e, focusRef: t }) {
   let { t: n } = T(`app`);
-  return (0, R.jsx)(i, {
+  return (0, L.jsx)(i, {
     size: `sm`,
     variant: `secondary`,
     ref: t,
@@ -3738,15 +3738,15 @@ function oo({ onCancel: e, focusRef: t }) {
 }
 function so({ onReveal: e, focusRef: t }) {
   let { t: n } = T(`app`);
-  return (0, R.jsxs)(R.Fragment, {
+  return (0, L.jsxs)(L.Fragment, {
     children: [
-      (0, R.jsx)(r, {
+      (0, L.jsx)(r, {
         as: `span`,
         role: `status`,
         "data-testid": w.clips.exportDone,
         children: n(`clips.exported`),
       }),
-      (0, R.jsx)(i, {
+      (0, L.jsx)(i, {
         size: `sm`,
         variant: `secondary`,
         ref: t,
@@ -3760,23 +3760,23 @@ function so({ onReveal: e, focusRef: t }) {
 function co({ clip: e, disabled: t }) {
   let { t: n } = T(`app`),
     { start: r, cancel: a, reveal: o, state: s } = ao(),
-    c = (0, L.useRef)(null),
-    l = (0, L.useRef)(s.kind);
+    c = (0, I.useRef)(null),
+    l = (0, I.useRef)(s.kind);
   return (
-    (0, L.useEffect)(() => {
+    (0, I.useEffect)(() => {
       l.current !== s.kind &&
         ((l.current = s.kind),
         (document.activeElement === null || document.activeElement === document.body) &&
           c.current?.focus());
     }, [s.kind]),
     s.kind === `running`
-      ? (0, R.jsx)(oo, { onCancel: a, focusRef: c })
+      ? (0, L.jsx)(oo, { onCancel: a, focusRef: c })
       : s.kind === `done`
-        ? (0, R.jsx)(so, { onReveal: () => o(s.path), focusRef: c })
-        : (0, R.jsx)(i, {
+        ? (0, L.jsx)(so, { onReveal: () => o(s.path), focusRef: c })
+        : (0, L.jsx)(i, {
             size: `sm`,
             variant: `secondary`,
-            leftIcon: (0, R.jsx)(je, { width: 18, height: 18 }),
+            leftIcon: (0, L.jsx)(Me, { width: 18, height: 18 }),
             disabled: t,
             ref: c,
             "data-testid": w.clips.exportButton,
@@ -3812,25 +3812,25 @@ function lo({
   onSeek: l,
 }) {
   let { t: u } = T(`app`),
-    d = e ? Ie : Re,
-    f = i ? Te : Ce;
-  return (0, R.jsxs)(`div`, {
+    d = e ? Le : ze,
+    f = i ? Ee : we;
+  return (0, L.jsxs)(`div`, {
     className: Z.controls,
     children: [
-      (0, R.jsx)(t, {
+      (0, L.jsx)(t, {
         "aria-label": u(e ? `clips.unmute` : `clips.mute`),
         "aria-pressed": e,
         "data-testid": w.clips.mute,
-        icon: (0, R.jsx)(d, { width: 20, height: 20 }),
+        icon: (0, L.jsx)(d, { width: 20, height: 20 }),
         onClick: n,
       }),
-      (0, R.jsx)(t, {
+      (0, L.jsx)(t, {
         "aria-label": u(i ? `clips.pause` : `clips.play`),
         "data-testid": w.clips.playPause,
-        icon: (0, R.jsx)(f, { width: 20, height: 20 }),
+        icon: (0, L.jsx)(f, { width: 20, height: 20 }),
         onClick: a,
       }),
-      (0, R.jsx)(`input`, {
+      (0, L.jsx)(`input`, {
         className: Z.scrubber,
         type: `range`,
         min: 0,
@@ -3842,14 +3842,14 @@ function lo({
         onChange: (e) => l(Number(e.currentTarget.value)),
         disabled: !c,
       }),
-      (0, R.jsx)(r, { as: `span`, className: Z.time, children: `${J(o * 1e3)} / ${J(s * 1e3)}` }),
+      (0, L.jsx)(r, { as: `span`, className: Z.time, children: `${J(o * 1e3)} / ${J(s * 1e3)}` }),
     ],
   });
 }
 var uo = { overlay: `k2eIFK8w`, layer: `rG82YPvI`, sticker: `JoSUIPJr` };
 function fo({ annotations: e, stickerImages: t, sourceSize: n, frame: r }) {
   let i = { x: 0, y: 0, w: r.w, h: r.h };
-  return (0, R.jsx)(`div`, {
+  return (0, L.jsx)(`div`, {
     className: uo.layer,
     style: { left: r.x, top: r.y, width: r.w, height: r.h },
     "data-testid": w.clips.stickerLayer,
@@ -3857,7 +3857,7 @@ function fo({ annotations: e, stickerImages: t, sourceSize: n, frame: r }) {
       let r = t.get(e.resourceId);
       if (!r) return null;
       let a = Or(e, n, i);
-      return (0, R.jsx)(
+      return (0, L.jsx)(
         `img`,
         {
           className: uo.sticker,
@@ -3883,21 +3883,21 @@ function po({ clip: e, fill: t, stickerImages: n }) {
     i = Tr(e);
   if (!i || e.annotations.length === 0) return null;
   let a = r.size && (t ? Dr : Er)(i, r.size);
-  return (0, R.jsx)(`div`, {
+  return (0, L.jsx)(`div`, {
     ref: r.ref,
     className: uo.overlay,
     children:
       a &&
-      (0, R.jsx)(fo, { annotations: e.annotations, stickerImages: n, sourceSize: i, frame: a }),
+      (0, L.jsx)(fo, { annotations: e.annotations, stickerImages: n, sourceSize: i, frame: a }),
   });
 }
 var mo = new WeakMap();
 function ho() {
   let e = A(),
-    [t, n] = (0, L.useState)(() => mo.get(e) ?? !1);
+    [t, n] = (0, I.useState)(() => mo.get(e) ?? !1);
   return [
     t,
-    (0, L.useCallback)(
+    (0, I.useCallback)(
       (t) => {
         mo.set(e, t), n(t);
       },
@@ -3905,13 +3905,30 @@ function ho() {
     ),
   ];
 }
-var go = {
+async function go(e) {
+  if (await _o(e)) return `island_game`;
+  let t = Ia(e);
+  return t && (await Ra(t)), `island`;
+}
+async function _o(e) {
+  try {
+    let t = await P({ kind: `playIsland`, code: e });
+    if (t.kind !== `island`) throw Error(`postparty playIsland answered ${t.kind}`);
+    return t.played;
+  } catch (e) {
+    return (
+      C(`warn`, `Clips.IslandPlayFailed`, `the island could not be played; opening its page`, O(e)),
+      !1
+    );
+  }
+}
+var vo = {
     1: `mediaErrAborted`,
     2: `mediaErrNetwork`,
     3: `mediaErrDecode`,
     4: `mediaErrSrcNotSupported`,
   },
-  _o = () => ({
+  yo = () => ({
     openedAt: performance.now(),
     startMs: null,
     playingSince: null,
@@ -3922,7 +3939,7 @@ function Q(e) {
   e.playingSince !== null &&
     ((e.watchMs += performance.now() - e.playingSince), (e.playingSince = null));
 }
-function vo(e, t) {
+function bo(e, t) {
   let n = {
     playing: () => {
       let e = performance.now();
@@ -3941,11 +3958,11 @@ function vo(e, t) {
     for (let [t, r] of Object.entries(n)) e.removeEventListener(t, r);
   };
 }
-function yo(e) {
+function xo(e) {
   let t = e?.error?.code;
-  return (t && go[t]) || `sourceFailed`;
+  return (t && vo[t]) || `sourceFailed`;
 }
-function bo(e, t, n) {
+function So(e, t, n) {
   let r = {
     createdAt: e.createdAt,
     kind: e.kind,
@@ -3954,65 +3971,65 @@ function bo(e, t, n) {
     stallCount: t.stalls,
     error: n,
   };
-  return F({ kind: `reportViewed`, originId: e.originId, meta: H(e), view: r }).catch((e) =>
+  return P({ kind: `reportViewed`, originId: e.originId, meta: H(e), view: r }).catch((e) =>
     C(`warn`, `Clips.ViewReportFailed`, `reporting a clip view failed`, O(e)),
   );
 }
-function xo(e, t) {
+function Co(e, t) {
   let n = e.current;
-  return n?.clipId === t ? (clearTimeout(n.timer), n.release(), (e.current = null), n.watch) : _o();
+  return n?.clipId === t ? (clearTimeout(n.timer), n.release(), (e.current = null), n.watch) : yo();
 }
-function So({ videoRef: e, clip: t, failed: n }) {
-  let r = (0, L.useRef)(n);
-  (0, L.useEffect)(() => {
+function wo({ videoRef: e, clip: t, failed: n }) {
+  let r = (0, I.useRef)(n);
+  (0, I.useEffect)(() => {
     r.current = n;
   }, [n]);
-  let i = (0, L.useRef)(null);
-  (0, L.useEffect)(() => {
+  let i = (0, I.useRef)(null);
+  (0, I.useEffect)(() => {
     let n = e.current,
-      a = xo(i, t.id),
-      o = n ? vo(n, a) : () => {};
+      a = Co(i, t.id),
+      o = n ? bo(n, a) : () => {};
     return () => {
-      if ((o(), Q(a), M.getState().playFailure)) return;
-      let e = r.current ? yo(n) : null,
+      if ((o(), Q(a), j.getState().playFailure)) return;
+      let e = r.current ? xo(n) : null,
         s = Xn(),
         c = setTimeout(() => {
-          i.current?.timer === c && (i.current = null), bo(t, a, e).finally(s);
+          i.current?.timer === c && (i.current = null), So(t, a, e).finally(s);
         }, 0);
       i.current = { clipId: t.id, watch: a, timer: c, release: s };
     };
   }, [t.id]);
 }
-var Co = 24,
-  wo = new Map();
-function To(e) {
+var To = 24,
+  Eo = new Map();
+function Do(e) {
   return (
     e instanceof HTMLElement &&
     (e.isContentEditable || [`INPUT`, `SELECT`, `TEXTAREA`].includes(e.tagName))
   );
 }
-var Eo = (e) => To(e) && !(e instanceof HTMLInputElement && e.type === `range`);
-function Do({ muted: e, setMuted: t, steps: n, held: r }) {
+var Oo = (e) => Do(e) && !(e instanceof HTMLInputElement && e.type === `range`);
+function ko({ muted: e, setMuted: t, steps: n, held: r }) {
   let i = n?.onPrevious,
     a = n?.onNext;
-  (0, L.useEffect)(() => {
+  (0, I.useEffect)(() => {
     if (r) return;
     let n = (n) => {
       if (n.repeat || n.defaultPrevented || n.altKey || n.ctrlKey || n.metaKey || n.shiftKey)
         return;
       if (n.key === `m` || n.key === `M`) {
-        if (Eo(n.target)) return;
+        if (Oo(n.target)) return;
         n.preventDefault(), t(!e);
         return;
       }
-      if (To(n.target)) return;
+      if (Do(n.target)) return;
       let r = n.key === `ArrowLeft` ? i : n.key === `ArrowRight` ? a : void 0;
       r && (n.preventDefault(), r());
     };
     return window.addEventListener(`keydown`, n), () => window.removeEventListener(`keydown`, n);
   }, [i, a, e, t, r]);
 }
-function Oo({
+function Ao({
   clip: e,
   mediaExpiresAt: t,
   resign: n,
@@ -4021,38 +4038,38 @@ function Oo({
   actions: c,
   onDelete: l,
   held: u = !1,
-  stickerImages: d = wo,
+  stickerImages: d = Eo,
 }) {
   let { t: f } = T(`app`),
     p = zi(e, t, n),
     { videoRef: m, range: h, stopped: g } = p;
-  So({ videoRef: m, clip: e, failed: p.failed });
+  wo({ videoRef: m, clip: e, failed: p.failed });
   let [_, v] = ho(),
-    [y, b] = (0, L.useState)(!1);
-  (0, L.useEffect)(() => {
+    [y, b] = (0, I.useState)(!1);
+  (0, I.useEffect)(() => {
     m.current && (m.current.muted = _);
   }, [_, e.id]),
-    Do({ muted: _, setMuted: v, steps: s, held: u });
+    ko({ muted: _, setMuted: v, steps: s, held: u });
   let x = y ? `fill` : `fit`;
-  return (0, R.jsxs)(o, {
+  return (0, L.jsxs)(o, {
     isOpen: !0,
     onClose: a,
     title: e.gameName,
     size: `xl`,
     "data-testid": w.clips.viewer,
-    headerActions: (0, R.jsxs)(R.Fragment, {
-      children: [(0, R.jsx)(ko, { fill: y, onToggle: () => b(!y) }), c],
+    headerActions: (0, L.jsxs)(L.Fragment, {
+      children: [(0, L.jsx)(jo, { fill: y, onToggle: () => b(!y) }), c],
     }),
     children: [
-      (0, R.jsx)(`div`, {
+      (0, L.jsx)(`div`, {
         className: Z.frame,
-        children: (0, R.jsxs)(`div`, {
+        children: (0, L.jsxs)(`div`, {
           className: Z.stage,
           "data-mode": x,
           children: [
             !y &&
               e.thumbnailUrl &&
-              (0, R.jsx)(`img`, {
+              (0, L.jsx)(`img`, {
                 className: Z.backdrop,
                 src: e.thumbnailUrl,
                 alt: ``,
@@ -4060,7 +4077,7 @@ function Oo({
                 draggable: !1,
                 "data-testid": w.clips.backdrop,
               }),
-            (0, R.jsx)(
+            (0, L.jsx)(
               `video`,
               {
                 ref: m,
@@ -4074,11 +4091,11 @@ function Oo({
               },
               e.id,
             ),
-            (0, R.jsx)(po, { clip: e, fill: y, stickerImages: d }),
+            (0, L.jsx)(po, { clip: e, fill: y, stickerImages: d }),
             g &&
-              (0, R.jsx)(`div`, {
+              (0, L.jsx)(`div`, {
                 className: Z.overlay,
-                children: (0, R.jsx)(i, {
+                children: (0, L.jsx)(i, {
                   "data-testid": w.clips.replay,
                   onClick: p.replay,
                   children: f(`clips.replay`),
@@ -4088,14 +4105,14 @@ function Oo({
         }),
       }),
       p.failed
-        ? (0, R.jsx)(r, {
+        ? (0, L.jsx)(r, {
             as: `p`,
             color: `critical`,
             className: Z.playError,
             "data-testid": w.clips.playError,
             children: f(`clips.playFailed`),
           })
-        : (0, R.jsx)(lo, {
+        : (0, L.jsx)(lo, {
             muted: _,
             onMute: () => v(!_),
             playing: p.playing,
@@ -4105,38 +4122,46 @@ function Oo({
             ready: h !== null,
             onSeek: p.seek,
           }),
-      e.islandCode && (0, R.jsx)(Ao, { code: e.islandCode, mock: N(e.originId) }),
-      (0, R.jsx)(jo, { onDelete: l, steps: s }),
+      e.islandCode && (0, L.jsx)(Mo, { code: e.islandCode, mock: M(e.originId) }),
+      (0, L.jsx)(No, { onDelete: l, steps: s }),
     ],
   });
 }
-function ko({ fill: e, onToggle: n }) {
+function jo({ fill: e, onToggle: n }) {
   let { t: r } = T(`app`),
     i = e ? dr : fr;
-  return (0, R.jsx)(t, {
+  return (0, L.jsx)(t, {
     "aria-label": r(`clips.displayMode`),
     "data-testid": w.clips.displayMode,
     "data-mode": e ? `fill` : `fit`,
-    icon: (0, R.jsx)(i, { width: Co, height: Co }),
+    icon: (0, L.jsx)(i, { width: To, height: To }),
     onClick: n,
   });
 }
-function Ao({ code: e, mock: t }) {
+function Mo({ code: e, mock: t }) {
   let { t: n } = T(`app`),
-    i = Ia(e);
-  return i
-    ? (0, R.jsxs)(r, {
+    i = (0, I.useRef)(!1);
+  return Ia(e)
+    ? (0, L.jsxs)(r, {
         as: `p`,
         className: Z.island,
         children: [
           n(`clips.island.label`),
           ` `,
-          (0, R.jsx)(`button`, {
+          (0, L.jsx)(`button`, {
             type: `button`,
             className: Z.islandLink,
             "data-testid": w.clips.islandLink,
             onClick: () => {
-              t || La(`island`), Ra(i);
+              i.current ||
+                ((i.current = !0),
+                go(e)
+                  .then((e) => {
+                    t || La(e);
+                  })
+                  .finally(() => {
+                    i.current = !1;
+                  }));
             },
             children: e,
           }),
@@ -4144,42 +4169,42 @@ function Ao({ code: e, mock: t }) {
       })
     : null;
 }
-function jo({ onDelete: e, steps: n }) {
+function No({ onDelete: e, steps: n }) {
   let { t: r } = T(`app`);
-  return (0, R.jsxs)(`div`, {
+  return (0, L.jsxs)(`div`, {
     className: Z.actions,
     children: [
       e &&
-        (0, R.jsx)(t, {
+        (0, L.jsx)(t, {
           className: Z.delete,
           "aria-label": r(`clips.delete`),
           title: r(`clips.delete`),
           "data-testid": w.clips.delete,
-          icon: (0, R.jsx)(Me, { width: 20, height: 20 }),
+          icon: (0, L.jsx)(Ne, { width: 20, height: 20 }),
           onClick: e,
         }),
-      (0, R.jsx)(`span`, { className: Z.spacer }),
-      n && (0, R.jsx)(Mo, { steps: n }),
+      (0, L.jsx)(`span`, { className: Z.spacer }),
+      n && (0, L.jsx)(Po, { steps: n }),
     ],
   });
 }
-function Mo({ steps: { onPrevious: e, onNext: t, nextLoading: n } }) {
+function Po({ steps: { onPrevious: e, onNext: t, nextLoading: n } }) {
   let { t: r } = T(`app`);
-  return (0, R.jsxs)(R.Fragment, {
+  return (0, L.jsxs)(L.Fragment, {
     children: [
-      (0, R.jsx)(i, {
+      (0, L.jsx)(i, {
         size: `sm`,
         variant: `secondary`,
-        leftIcon: (0, R.jsx)(ke, {}),
+        leftIcon: (0, L.jsx)(Ae, {}),
         "data-testid": w.clips.previous,
         disabled: !e,
         onClick: e,
         children: r(`clips.previous`),
       }),
-      (0, R.jsx)(i, {
+      (0, L.jsx)(i, {
         size: `sm`,
         variant: `secondary`,
-        rightIcon: (0, R.jsx)(De, {}),
+        rightIcon: (0, L.jsx)(Oe, {}),
         "data-testid": w.clips.next,
         disabled: !t,
         loading: n,
@@ -4189,8 +4214,8 @@ function Mo({ steps: { onPrevious: e, onNext: t, nextLoading: n } }) {
     ],
   });
 }
-function No({ accountId: e, clip: t, familyOf: n, onAsk: r, onDeleted: i }) {
-  let [a, o] = (0, L.useState)(null),
+function Fo({ accountId: e, clip: t, familyOf: n, onAsk: r, onDeleted: i }) {
+  let [a, o] = (0, I.useState)(null),
     s = Ut();
   return {
     confirming: a !== null,
@@ -4210,21 +4235,21 @@ function No({ accountId: e, clip: t, familyOf: n, onAsk: r, onDeleted: i }) {
     },
   };
 }
-function Po(e) {
-  return e.nav.open ? (0, R.jsx)(Fo, { ...e, clip: e.nav.open }) : null;
+function Io(e) {
+  return e.nav.open ? (0, L.jsx)(Lo, { ...e, clip: e.nav.open }) : null;
 }
-function Fo({ nav: e, clip: t, accountId: n, familyOf: r, videoExpiresAt: i, onEdit: a }) {
+function Lo({ nav: e, clip: t, accountId: n, familyOf: r, videoExpiresAt: i, onEdit: a }) {
   let o = Wn(),
-    s = No({ accountId: n, clip: t, familyOf: r, onAsk: e.cancelAdvance, onDeleted: e.close }),
+    s = Fo({ accountId: n, clip: t, familyOf: r, onAsk: e.cancelAdvance, onDeleted: e.close }),
     c = s.confirming,
     l = ji({
       originId: t.originId,
       gameName: t.gameName,
       enabled: t.annotations.length > 0 && Tr(t) !== null,
     });
-  return (0, R.jsxs)(R.Fragment, {
+  return (0, L.jsxs)(L.Fragment, {
     children: [
-      (0, R.jsx)(Oo, {
+      (0, L.jsx)(Ao, {
         clip: t,
         mediaExpiresAt: i.get(t.id) ?? null,
         resign: o,
@@ -4234,17 +4259,17 @@ function Fo({ nav: e, clip: t, accountId: n, familyOf: r, videoExpiresAt: i, onE
           onNext: c ? void 0 : e.onNext,
           nextLoading: e.advancing,
         },
-        actions: (0, R.jsxs)(R.Fragment, {
+        actions: (0, L.jsxs)(L.Fragment, {
           children: [
-            (0, R.jsx)(qi, { clip: t, accountId: n, placement: `viewer` }, t.id),
-            Io(t) &&
-              (0, R.jsx)(Ro, {
+            (0, L.jsx)(qi, { clip: t, accountId: n, placement: `viewer` }, t.id),
+            Ro(t) &&
+              (0, L.jsx)(Bo, {
                 disabled: c,
                 onClick: () => {
                   a(t), e.close();
                 },
               }),
-            Lo(t) && (0, R.jsx)(co, { clip: t, disabled: c }, `export-${t.id}`),
+            zo(t) && (0, L.jsx)(co, { clip: t, disabled: c }, `export-${t.id}`),
           ],
         }),
         onDelete: s.ask,
@@ -4252,7 +4277,7 @@ function Fo({ nav: e, clip: t, accountId: n, familyOf: r, videoExpiresAt: i, onE
         stickerImages: l.images,
       }),
       s.confirming &&
-        (0, R.jsx)(Sr, {
+        (0, L.jsx)(Sr, {
           reelCount: s.reelCount,
           deleting: s.deleting,
           onCancel: s.cancel,
@@ -4261,44 +4286,44 @@ function Fo({ nav: e, clip: t, accountId: n, familyOf: r, videoExpiresAt: i, onE
     ],
   });
 }
-var Io = (e) =>
+var Ro = (e) =>
     e.kind === `simple` &&
     e.state === `ready` &&
     e.stickersIntact &&
     (e.originDurationMs ?? e.durationMs ?? 0) > 0,
-  Lo = (e) => e.kind === `simple` && e.state === `ready`;
-function Ro({ disabled: e, onClick: t }) {
+  zo = (e) => e.kind === `simple` && e.state === `ready`;
+function Bo({ disabled: e, onClick: t }) {
   let { t: n } = T(`app`);
-  return (0, R.jsx)(i, {
+  return (0, L.jsx)(i, {
     size: `sm`,
     variant: `secondary`,
-    leftIcon: (0, R.jsx)(Oe, { width: 18, height: 18 }),
+    leftIcon: (0, L.jsx)(ke, { width: 18, height: 18 }),
     disabled: e,
     "data-testid": w.clips.editButton,
     onClick: t,
     children: n(`clips.edit`),
   });
 }
-var zo = () => Promise.resolve(null),
-  Bo = () => {};
-function Vo(e) {
-  return e.reel ? (0, R.jsx)(Ho, { ...e, reel: e.reel }, e.reel.id) : null;
+var Vo = () => Promise.resolve(null),
+  Ho = () => {};
+function Uo(e) {
+  return e.reel ? (0, L.jsx)(Wo, { ...e, reel: e.reel }, e.reel.id) : null;
 }
-function Ho({ reel: e, accountId: t, familyOf: n, onClose: r }) {
-  let i = No({ accountId: t, clip: e, familyOf: n, onAsk: Bo, onDeleted: r });
-  return (0, R.jsxs)(R.Fragment, {
+function Wo({ reel: e, accountId: t, familyOf: n, onClose: r }) {
+  let i = Fo({ accountId: t, clip: e, familyOf: n, onAsk: Ho, onDeleted: r });
+  return (0, L.jsxs)(L.Fragment, {
     children: [
-      (0, R.jsx)(Oo, {
+      (0, L.jsx)(Ao, {
         clip: e,
         mediaExpiresAt: null,
-        resign: zo,
+        resign: Vo,
         onClose: r,
-        actions: (0, R.jsx)(qi, { clip: e, accountId: t, placement: `viewer` }),
+        actions: (0, L.jsx)(qi, { clip: e, accountId: t, placement: `viewer` }),
         onDelete: i.ask,
         held: i.confirming,
       }),
       i.confirming &&
-        (0, R.jsx)(Sr, {
+        (0, L.jsx)(Sr, {
           reelCount: i.reelCount,
           deleting: i.deleting,
           onCancel: i.cancel,
@@ -4307,93 +4332,93 @@ function Ho({ reel: e, accountId: t, familyOf: n, onClose: r }) {
     ],
   });
 }
-var Uo = {
+var Go = {
     xbox: `data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACQAAAAkCAYAAADhAJiYAAAACXBIWXMAAAsTAAALEwEAmpwYAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAPmSURBVHgBvVhdSFNRHD/bMrFFaoIvfuRLoL34ECTRQ4IJ0luEFFn0YQ17KqJPIR2FEFKEqwgfKnqSfPCtB4uQpCgJw3Joi8lWE91kX25ufmzu9Duy1fV6du+5c+sH427n/r/O7/9xz66OaITT6aypqKhoopQ26PX6PVgyrq6uFhsMBn08Hg/j6sO6KxqNvsXvd4WFhSMkB9DNzc2djcViH6lGQOdnOBxu6+/v3yniyCAi5PP5WgsKCnZj51vgIx9XIeNgLpBIJNgmjNXV1SV1dXU/+vr6YiTbsNlstUhJDxw5OKQElpaWusHMQfK/YTabGWNnWGBgw4dPB74XkWwC6SnHDkfxmVhcXGyFU72gqk5NwGQy5a2srJxGGoeT7FYpKlit1u1QmJClwDE5ObmfbBLMOdL4QW5bMSjcfMjrFOyIIh23SYZAlx1ntcWzjdEwxFVyuVyHqQpQyPeIRoCVDqqOyxsUl5eXbQKKFLu19Pb25okEA/FOEZvIAGPvXzOAtlNUEKFQ6AERBBrjqqhd1qFSdt6IKCFl34hGQOeViG10tGdNYXp6ulxEAbUwS9XalAPoFFH+AOWhXm80Gg+JGNbpdLfwcRKNgE4QlyOok7iaLEZOI6P0iVrYYMeiZMhut5eqsYdm6FLzg9L5zCgdUpFzKDkLBoN7kzIJv9/fohQUCndUyRGay8vmhEdJyOv1Hk3nAIV4EkYiMpXOdPKwtY8FruSPUOWIX6YzHolE2hVU0waFtHRlGhDbSRXPKOruOlUHNyisFyF1/rQBobKDvBtI5R2ewYWFhWtUEOuG3Xp2L6QNCBR+ki+iRZ2Dg4OlckOY0ueoRoDNm3I7zc3NBtTfiFwWJEQZQ4/lN9A5N+RG3G53HQKN0QyAlr/IYbpRLgdGv7LnTZt0EYXsGRgYKJHlvYqKT1su2IZkMekQlFUqg1gekbGxsTJElpBE+UKqhVPets0Gw4DSmJ2ZmdkltY0ALkllkMaGtRtIxfvUosfjqZUqQeg5zRLA/rCMedZxoeRth7RY2UGdsfNLFkwLzTJgs13qg/2ZZOuY8t1/F9FRRnSDE7S+Tq2hE7bSLKSKgwB79qX8oLPus5METqxl6ypsfn6+CQzdTf1mnUZzBMyhZ5LsXEFxb+jqNYyPjzdK8uugOQKrG2y4OLnxY0QNSN8BmmMgIyd4vrl/AnGo2kJyDLwlqRQWtlgs+RgFdpojIGW/qdbjMNJWKXpA1wJ01Beci2pIpsDcOE+zU+AB9vRnD1ayWUxNTRUiMFMmgbG3IriYabbfiqQAw/V4Bj1lL6IwZQOcANxIy3dce9izCW9Tdmix/wcmhNz3RLMpZAAAAABJRU5ErkJggg==`,
     playStation: `data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAC0AAAAkCAYAAAAdFbNSAAAACXBIWXMAAAsTAAALEwEAmpwYAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAARWSURBVHgB7ZhdaFxFFMcnySbZJJvtbgIbMWmIiHkISpUIyhprQlH8wjcV9KF98KVCLCIiCMIKomAVWnwQEdSCQetDKKjFUGHTLyg0oaQNoc1u0k2bD5JssrtJyNcme/ub7W67vbk3mZs06X3oH4a5986Zuf9z5syZOSPEFhGLxX5JJpNnZ2dnj2qa1kzxCLtjbm7uLy0HKJBcXl4+FY1GPxofH39c2BF60nqgwzVkvh8dHW0UdsFGpHOxuro6SLWfbnliC8gXO4j8/PzHqH6D+CDKvic2iW0lLa1LdZQS0TXVlZWVtdEcEA8C67nHysrKMSlDhPHwGjOSmZ+f/1RYxLZauqCg4LqsvV5vHOU6jWRKSkq+DYVCDcICdsynXS5Xwqyturr6oLCAHV2IZnA6ne9bkbcF6by8PG9vb+8jqvK2IC2B3ytv/7YhXVxcvFtV1jakidspVVnbkOaUOK0qaxvS/f39YVVZW5BmY+xsamqaVZW3BelwOPydFXk7kP6yvr7+XysdHMIiMunUfg5DbxYWFr6s2o8N5MDIyEi7z+drdjgcXj4lFhcX2zl7nBHbAUl0amrqXYj+n3OCS8q2DZKAgNmYra2txbTXZcvQ0NCjQjE5MLV0Y2NjYVdX1wscKz/g9Y2KiopNJ6zT09O7sO5TZC77SktLny0qKnqSZ7ltO7MytbW1gtRsiccQszKeSCROciY5TfzunpiYEOXl5fJEaPyDmZmZF9H8SCqViq1jQWVL9/T0+MzO0iogSb46OTn58cLCgpyRe8mOjY0dROCi4lhBtD+gQlq7Pf2mIAmQeeMRNpdDzMiH1D9gkEkD0euUp9NkIboHqw5qGwC5c0zfF5ruXmMzpHGNGP2+YZ08r5/pYDDoWlpa+ttoML7/J2UcRIAT1HVGrsLgE2QfP+LXp/Dp87ltkjy+FxfqiEPyeGVl5Z+M2alvxCB7iSbvkCzIs7Xh+qHfzezPzXK33/WdAoGAMx6PvyKti9ZpwgqW9jDtr9N3zZ7Ahc5zjPMVxpnS1kcKt/kJpd3pjpFIxI8P3dRLoXmU6tfMjwMo0Zar4GZDXkdHx24s+gnjXdA2IMo/5lDqJM8vrTE7H+uGh4c/x7cvaYqwQpragzVbqYOy3zryKVlAkPoQs+o1cpN0nMY3I1Rfy9LX1/cEu5afGPkMMXIPC7CCuOrOUXCVbzd4vCwUIA0C4Sv4o0u+UxuKoUwYsm3d3d3H/X7/1WwDxpRZjbyGEDU1NXdJ56KhoSFEJcsxcZ+QJawnSoljgJ8h+w8bx9k1AsRltv63eZSz2iV1kN/vx4Hpolh7g2QKrD4P0T+w7L6WlhYfadZnRoQzaMYLdrGHyFSsJfvR8oFJD0LUYarD7FhysbwKqdekW+nEtIw/txFi29nSlUIlrlHq8XiKkF9xu913uG7p9tIMAwMD9VVVVW9BPsrrifSPrMX0NLh5cnNpuRfDJFln1zJr7yF2DLcAKP1Os+UbIRcAAAAASUVORK5CYII=`,
     nintendo: `data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABYAAAAQCAYAAAAS7Y8mAAAACXBIWXMAAAsTAAALEwEAmpwYAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAFaSURBVHgBlZQxT8MwEIUvKBA1KCETWbMyMyIhOrOws7DQFUZWZhhgQGzALyiqYG/FgPgFICY6sAQJkm6JhAjPwpHcy5G6T/pk+2y/Xlz7iJiqqkrAAGTVtPp6/s6ITcC12sN9XG6KZgi+wBH41FP7YImaCsEe2MLeruM4Y5KEyRvwBjosfgXuhYxNDcw9C8x7B5yCDhaegUsQYfxDs7VpDlw2uZKm6Xscxz30D3TsFXzTbEXUknGtF6OfkV3GU3KlIP4EdSs2lCH6T0VRrHueR/Pov4yV+aMyVf2yLKWMz0EXXJBtxlxhGPIzzvGjh7o/wtftkuUZc/GMl+tHoduIb7DKmJq3YhEMYTpCuy1taBj7vi99hXTGCf29OlHcJA+CYFVYZ3OPJ23GD6DHn7Slbs0BPwr12lQReob5CdoPHV+jdo3BcesKXTZVMcpZkamLUN+IZbrEJtznF8Ma5NyNyqB8AAAAAElFTkSuQmCC`,
   },
-  Wo = {
+  Ko = {
     xbox: `clips.banner.xbox`,
     playStation: `clips.banner.playStation`,
     nintendo: `clips.banner.nintendo`,
   };
-function Go({ platforms: e, epicDisplayName: t }) {
+function qo({ platforms: e, epicDisplayName: t }) {
   let { t: n } = T(`app`),
     i = n(`clips.banner.connectedAccount`);
-  return (0, R.jsxs)(`section`, {
+  return (0, L.jsxs)(`section`, {
     className: Y.banner,
     "data-testid": w.clips.clippingBanner,
     children: [
-      (0, R.jsx)(r, { as: `h3`, className: Y.bannerTitle, children: n(`clips.banner.title`) }),
+      (0, L.jsx)(r, { as: `h3`, className: Y.bannerTitle, children: n(`clips.banner.title`) }),
       e.length === 0 &&
-        (0, R.jsx)(r, {
+        (0, L.jsx)(r, {
           as: `p`,
           className: Y.bannerText,
           "data-testid": w.clips.clippingBannerNoLinks,
           children: n(`clips.banner.noLinks`),
         }),
-      (0, R.jsx)(r, {
+      (0, L.jsx)(r, {
         as: `p`,
         className: Y.bannerText,
         "data-testid": w.clips.clippingBannerCrossPlatform,
         children: n(`clips.banner.crossPlatform`),
       }),
-      (0, R.jsxs)(`ul`, {
+      (0, L.jsxs)(`ul`, {
         className: Y.platforms,
         children: [
           e.map((e, t) =>
-            (0, R.jsxs)(
+            (0, L.jsxs)(
               `li`,
               {
                 className: Y.platform,
                 "data-testid": w.clips.clippingBannerPlatform,
                 "data-platform": e.kind,
                 children: [
-                  (0, R.jsx)(`img`, {
+                  (0, L.jsx)(`img`, {
                     className: Y.platformIcon,
-                    src: Uo[e.kind],
-                    alt: n(Wo[e.kind]),
+                    src: Go[e.kind],
+                    alt: n(Ko[e.kind]),
                   }),
-                  (0, R.jsx)(`span`, { children: e.displayName ?? i }),
+                  (0, L.jsx)(`span`, { children: e.displayName ?? i }),
                 ],
               },
               t,
             ),
           ),
-          (0, R.jsxs)(`li`, {
+          (0, L.jsxs)(`li`, {
             className: Y.platform,
             "data-testid": w.clips.clippingBannerPlatform,
             "data-platform": `pc`,
             children: [
-              (0, R.jsx)(pr, {
+              (0, L.jsx)(pr, {
                 className: Y.platformIcon,
                 "aria-hidden": !1,
                 "aria-label": n(`clips.banner.pc`),
                 role: `img`,
               }),
-              (0, R.jsx)(`span`, { children: t ?? i }),
+              (0, L.jsx)(`span`, { children: t ?? i }),
             ],
           }),
         ],
       }),
-      (0, R.jsx)(r, { as: `span`, className: Y.hint, children: n(`clips.banner.hint`) }),
+      (0, L.jsx)(r, { as: `span`, className: Y.hint, children: n(`clips.banner.hint`) }),
     ],
   });
 }
-var Ko = 3e3,
-  qo = 30;
-function Jo({ alreadyShown: e, onShown: t }) {
+var Jo = 3e3,
+  Yo = 30;
+function Xo({ alreadyShown: e, onShown: t }) {
   let { t: n } = T(`app`),
-    [a, c] = (0, L.useState)(!1);
+    [a, c] = (0, I.useState)(!1);
   return (
-    (0, L.useEffect)(() => {
+    (0, I.useEffect)(() => {
       if (e) return;
       let n = setTimeout(() => {
         c(!0), t();
-      }, Ko);
+      }, Jo);
       return () => clearTimeout(n);
     }, [e, t]),
-    (0, R.jsx)(o, {
+    (0, L.jsx)(o, {
       isOpen: a,
       onClose: () => {},
       title: n(`clips.expiry.title`),
@@ -4402,8 +4427,8 @@ function Jo({ alreadyShown: e, onShown: t }) {
       titleGap: `sm`,
       size: `w472`,
       "data-testid": w.clips.expiryReminder,
-      footer: (0, R.jsx)(s, {
-        children: (0, R.jsx)(i, {
+      footer: (0, L.jsx)(s, {
+        children: (0, L.jsx)(i, {
           type: `button`,
           variant: `primary`,
           onClick: () => c(!1),
@@ -4411,24 +4436,24 @@ function Jo({ alreadyShown: e, onShown: t }) {
           children: n(`clips.expiry.ok`),
         }),
       }),
-      children: (0, R.jsx)(r, { as: `p`, children: n(`clips.expiry.body`, { count: qo }) }),
+      children: (0, L.jsx)(r, { as: `p`, children: n(`clips.expiry.body`, { count: Yo }) }),
     })
   );
 }
-function Yo({ count: e }) {
+function Zo({ count: e }) {
   let { t } = T(`app`);
   return e <= 0
     ? null
-    : (0, R.jsxs)(`section`, {
+    : (0, L.jsxs)(`section`, {
         className: Y.processing,
         "data-testid": w.clips.processingBanner,
         children: [
-          (0, R.jsx)(r, {
+          (0, L.jsx)(r, {
             as: `h3`,
             className: Y.bannerTitle,
             children: t(`clips.processingBanner.title`, { count: e }),
           }),
-          (0, R.jsx)(r, {
+          (0, L.jsx)(r, {
             as: `p`,
             color: `secondary`,
             children: t(`clips.processingBanner.description`),
@@ -4467,30 +4492,30 @@ var $ = {
   iconButton: `g08koNup`,
   actions: `TZxFa1I6`,
 };
-function Xo() {
+function Qo() {
   let { i18n: e } = T(`app`);
-  return (t) => `${p(t.createdAt, e.language)} · ${t.gameName}`;
+  return (t) => `${f(t.createdAt, e.language)} · ${t.gameName}`;
 }
-function Zo({ builder: e, creating: t }) {
+function $o({ builder: e, creating: t }) {
   let { t: n } = T(`app`),
-    i = Xo();
-  return (0, R.jsxs)(`div`, {
+    i = Qo();
+  return (0, L.jsxs)(`div`, {
     className: $.pick,
     children: [
-      (0, R.jsx)(r, {
+      (0, L.jsx)(r, {
         as: `p`,
         className: $.hint,
         children: n(`clips.reelHint`, { min: 2, max: 5 }),
       }),
-      (0, R.jsx)(`ul`, {
+      (0, L.jsx)(`ul`, {
         className: $.grid,
         children: e.pickable.map((r) => {
           let a = e.sel.indexOf(r.id),
             o = a < 0 && e.sel.length >= 5;
-          return (0, R.jsx)(
+          return (0, L.jsx)(
             `li`,
             {
-              children: (0, R.jsxs)(`button`, {
+              children: (0, L.jsxs)(`button`, {
                 type: `button`,
                 className: $.tile,
                 "aria-pressed": a >= 0,
@@ -4502,10 +4527,10 @@ function Zo({ builder: e, creating: t }) {
                 "data-position": a >= 0 ? a + 1 : void 0,
                 onClick: () => e.toggle(r),
                 children: [
-                  (0, R.jsx)(aa, { clip: r, className: $.image }),
-                  a >= 0 && (0, R.jsx)(`span`, { className: $.badge, children: a + 1 }),
+                  (0, L.jsx)(aa, { clip: r, className: $.image }),
+                  a >= 0 && (0, L.jsx)(`span`, { className: $.badge, children: a + 1 }),
                   r.durationMs !== null &&
-                    (0, R.jsx)(`span`, { className: $.duration, children: J(r.durationMs) }),
+                    (0, L.jsx)(`span`, { className: $.duration, children: J(r.durationMs) }),
                 ],
               }),
             },
@@ -4516,11 +4541,11 @@ function Zo({ builder: e, creating: t }) {
     ],
   });
 }
-function Qo({ builder: e, creating: t }) {
-  return (0, R.jsx)(`ol`, {
+function es({ builder: e, creating: t }) {
+  return (0, L.jsx)(`ol`, {
     className: $.list,
     children: e.picked.map((n, r) =>
-      (0, R.jsx)(
+      (0, L.jsx)(
         `li`,
         {
           className: `${$.item} ${e.dragFrom === r ? $.dragging : ``}`,
@@ -4533,77 +4558,77 @@ function Qo({ builder: e, creating: t }) {
           },
           onDrop: () => e.dropAt(r),
           onDragEnd: e.endDrag,
-          children: (0, R.jsx)($o, { clip: n, at: r, builder: e, creating: t }),
+          children: (0, L.jsx)(ts, { clip: n, at: r, builder: e, creating: t }),
         },
         n.id,
       ),
     ),
   });
 }
-function $o({ clip: e, at: t, builder: n, creating: r }) {
-  let i = Xo();
-  return (0, R.jsxs)(R.Fragment, {
+function ts({ clip: e, at: t, builder: n, creating: r }) {
+  let i = Qo();
+  return (0, L.jsxs)(L.Fragment, {
     children: [
-      (0, R.jsx)(Le, { className: $.grip, width: 16, height: 16, "aria-hidden": !0 }),
-      (0, R.jsx)(`span`, { className: $.badge, "aria-hidden": !0, children: t + 1 }),
-      (0, R.jsx)(`span`, {
+      (0, L.jsx)(Re, { className: $.grip, width: 16, height: 16, "aria-hidden": !0 }),
+      (0, L.jsx)(`span`, { className: $.badge, "aria-hidden": !0, children: t + 1 }),
+      (0, L.jsx)(`span`, {
         className: $.itemThumb,
-        children: (0, R.jsx)(aa, { clip: e, className: $.image }),
+        children: (0, L.jsx)(aa, { clip: e, className: $.image }),
       }),
-      (0, R.jsx)(`span`, { className: $.itemLabel, children: i(e) }),
+      (0, L.jsx)(`span`, { className: $.itemLabel, children: i(e) }),
       e.durationMs !== null &&
-        (0, R.jsx)(`span`, { className: $.itemDuration, children: J(e.durationMs) }),
-      (0, R.jsx)(es, { clip: e, at: t, builder: n, creating: r }),
+        (0, L.jsx)(`span`, { className: $.itemDuration, children: J(e.durationMs) }),
+      (0, L.jsx)(ns, { clip: e, at: t, builder: n, creating: r }),
     ],
   });
 }
-function es({ clip: e, at: t, builder: n, creating: r }) {
+function ns({ clip: e, at: t, builder: n, creating: r }) {
   let { t: i } = T(`app`),
     a = n.picked.length - 1;
-  return (0, R.jsxs)(`span`, {
+  return (0, L.jsxs)(`span`, {
     className: $.itemActions,
     children: [
-      (0, R.jsx)(`button`, {
+      (0, L.jsx)(`button`, {
         type: `button`,
         className: $.iconButton,
         "aria-label": i(`clips.reelMoveUp`),
         disabled: r || t === 0,
         "data-testid": w.clips.reelBuilderMoveUp,
         onClick: () => n.move(t, t - 1),
-        children: (0, R.jsx)(Pe, { width: 16, height: 16, "aria-hidden": !0 }),
+        children: (0, L.jsx)(Fe, { width: 16, height: 16, "aria-hidden": !0 }),
       }),
-      (0, R.jsx)(`button`, {
+      (0, L.jsx)(`button`, {
         type: `button`,
         className: $.iconButton,
         "aria-label": i(`clips.reelMoveDown`),
         disabled: r || t === a,
         "data-testid": w.clips.reelBuilderMoveDown,
         onClick: () => n.move(t, t + 1),
-        children: (0, R.jsx)(Ee, { width: 16, height: 16, "aria-hidden": !0 }),
+        children: (0, L.jsx)(De, { width: 16, height: 16, "aria-hidden": !0 }),
       }),
-      (0, R.jsx)(`button`, {
+      (0, L.jsx)(`button`, {
         type: `button`,
         className: $.iconButton,
         "aria-label": i(`clips.reelRemove`),
         disabled: r,
         "data-testid": w.clips.reelBuilderRemove,
         onClick: () => n.remove(e.id),
-        children: (0, R.jsx)(Fe, { width: 16, height: 16, "aria-hidden": !0 }),
+        children: (0, L.jsx)(Ie, { width: 16, height: 16, "aria-hidden": !0 }),
       }),
     ],
   });
 }
-function ts({ clips: e, media: t }) {
+function rs({ clips: e, media: t }) {
   let { t: n } = T(`app`),
-    [i, a] = (0, L.useState)(0),
-    [o, s] = (0, L.useState)(0),
+    [i, a] = (0, I.useState)(0),
+    [o, s] = (0, I.useState)(0),
     c = e.map((e) => e.id).join(`,`),
-    [l, u] = (0, L.useState)(c);
+    [l, u] = (0, I.useState)(c);
   if ((c !== l && (u(c), a(0), s(0)), e.length === 0))
-    return (0, R.jsx)(`div`, {
+    return (0, L.jsx)(`div`, {
       className: $.preview,
       "data-testid": w.clips.reelPreview,
-      children: (0, R.jsx)(r, {
+      children: (0, L.jsx)(r, {
         as: `p`,
         className: $.previewEmpty,
         children: n(`clips.reelPreviewEmpty`),
@@ -4613,11 +4638,11 @@ function ts({ clips: e, media: t }) {
     f = (e) => {
       s((e) => e + 1), a(e);
     };
-  return (0, R.jsxs)(`div`, {
+  return (0, L.jsxs)(`div`, {
     className: $.previewBlock,
     children: [
-      (0, R.jsx)(
-        os,
+      (0, L.jsx)(
+        cs,
         {
           clip: e[d],
           media: t,
@@ -4628,19 +4653,19 @@ function ts({ clips: e, media: t }) {
         },
         e[d].id,
       ),
-      (0, R.jsx)(ns, { clips: e, at: d, onPlay: f }),
+      (0, L.jsx)(is, { clips: e, at: d, onPlay: f }),
     ],
   });
 }
-function ns({ clips: e, at: t, onPlay: n }) {
+function is({ clips: e, at: t, onPlay: n }) {
   let { t: r } = T(`app`);
-  return (0, R.jsx)(`ol`, {
+  return (0, L.jsx)(`ol`, {
     className: $.segments,
     children: e.map((i, a) =>
-      (0, R.jsx)(
+      (0, L.jsx)(
         `li`,
         {
-          children: (0, R.jsx)(`button`, {
+          children: (0, L.jsx)(`button`, {
             type: `button`,
             className: $.segment,
             "aria-current": a === t,
@@ -4655,7 +4680,7 @@ function ns({ clips: e, at: t, onPlay: n }) {
     ),
   });
 }
-function rs(e, t) {
+function as(e, t) {
   let n = (e) => {
     t.done.current || ((t.done.current = !0), e.pause(), t.onEnded());
   };
@@ -4691,23 +4716,23 @@ function rs(e, t) {
     onEnded: (e) => n(e.currentTarget),
   };
 }
-function is(e, t) {
-  let n = (0, L.useRef)(null),
-    r = (0, L.useRef)(null),
-    i = (0, L.useRef)(!1),
-    a = (0, L.useRef)(!1),
-    [o, s] = (0, L.useState)(!1),
-    [c, l] = (0, L.useState)(0),
-    [u, d] = (0, L.useState)(0),
-    [f, p] = (0, L.useState)(!1),
-    m = (0, L.useCallback)(() => {
+function os(e, t) {
+  let n = (0, I.useRef)(null),
+    r = (0, I.useRef)(null),
+    i = (0, I.useRef)(!1),
+    a = (0, I.useRef)(!1),
+    [o, s] = (0, I.useState)(!1),
+    [c, l] = (0, I.useState)(0),
+    [u, d] = (0, I.useState)(0),
+    [f, p] = (0, I.useState)(!1),
+    m = (0, I.useCallback)(() => {
       (a.current = !0), n.current && K(n.current);
     }, []);
   return {
     videoRef: n,
     shown: o,
     ask: m,
-    events: rs(e, {
+    events: as(e, {
       range: r,
       done: i,
       wanted: a,
@@ -4733,9 +4758,9 @@ function is(e, t) {
     },
   };
 }
-function as(e, t) {
+function ss(e, t) {
   let { source: n, failed: r, setFailed: i, retry: a } = Li(e, t.expiresAt(e.id), t.resign),
-    o = (0, L.useRef)(!1);
+    o = (0, I.useRef)(!1);
   return {
     source: n,
     failed: r,
@@ -4752,16 +4777,16 @@ function as(e, t) {
     },
   };
 }
-function os({ clip: e, media: t, playRequest: n, onEnded: i }) {
+function cs({ clip: e, media: t, playRequest: n, onEnded: i }) {
   let { t: a } = T(`app`),
-    { source: o, failed: s, onError: c } = as(e, t),
-    l = is(e, i),
+    { source: o, failed: s, onError: c } = ss(e, t),
+    l = os(e, i),
     { ask: u } = l;
-  (0, L.useEffect)(() => {
+  (0, I.useEffect)(() => {
     n > 0 && u();
   }, [n, u]);
   let [d, f] = ho();
-  (0, L.useEffect)(() => {
+  (0, I.useEffect)(() => {
     l.videoRef.current && (l.videoRef.current.muted = d);
   }, [d, l.videoRef]);
   let p = ji({
@@ -4770,23 +4795,23 @@ function os({ clip: e, media: t, playRequest: n, onEnded: i }) {
     enabled: e.annotations.length > 0 && Tr(e) !== null,
   });
   return s
-    ? (0, R.jsx)(`div`, {
+    ? (0, L.jsx)(`div`, {
         className: $.preview,
         "data-testid": w.clips.reelPreview,
-        children: (0, R.jsx)(r, {
+        children: (0, L.jsx)(r, {
           as: `p`,
           color: `critical`,
           className: $.previewEmpty,
           children: a(`clips.playFailed`),
         }),
       })
-    : (0, R.jsxs)(`div`, {
+    : (0, L.jsxs)(`div`, {
         children: [
-          (0, R.jsxs)(`div`, {
+          (0, L.jsxs)(`div`, {
             className: $.preview,
             "data-testid": w.clips.reelPreview,
             children: [
-              (0, R.jsx)(`video`, {
+              (0, L.jsx)(`video`, {
                 ref: l.videoRef,
                 className: $.previewVideo,
                 src: o?.url,
@@ -4796,18 +4821,18 @@ function os({ clip: e, media: t, playRequest: n, onEnded: i }) {
                 "data-clip-id": e.id,
               }),
               l.shown
-                ? (0, R.jsx)(po, { clip: e, fill: !1, stickerImages: p.images })
-                : (0, R.jsx)(ss, { clip: e }),
+                ? (0, L.jsx)(po, { clip: e, fill: !1, stickerImages: p.images })
+                : (0, L.jsx)(ls, { clip: e }),
             ],
           }),
-          (0, R.jsx)(lo, { muted: d, onMute: () => f(!d), ...l.controls }),
+          (0, L.jsx)(lo, { muted: d, onMute: () => f(!d), ...l.controls }),
         ],
       });
 }
-function ss({ clip: e }) {
+function ls({ clip: e }) {
   let t = e.trimStartMs !== null || e.annotations.length > 0 ? e.localThumbnailUrl : e.thumbnailUrl;
   return t
-    ? (0, R.jsx)(`img`, {
+    ? (0, L.jsx)(`img`, {
         className: $.previewPoster,
         src: t,
         alt: ``,
@@ -4816,18 +4841,18 @@ function ss({ clip: e }) {
       })
     : null;
 }
-function cs({ clips: e, frozen: t }) {
-  let [n, r] = (0, L.useState)([]),
-    [i, a] = (0, L.useState)(null),
-    o = (0, L.useRef)(t);
-  (0, L.useLayoutEffect)(() => {
+function us({ clips: e, frozen: t }) {
+  let [n, r] = (0, I.useState)([]),
+    [i, a] = (0, I.useState)(null),
+    o = (0, I.useRef)(t);
+  (0, I.useLayoutEffect)(() => {
     o.current = t;
   }, [t]);
-  let s = e.filter(gt),
+  let s = e.filter(_t),
     c = new Map(s.map((e) => [e.id, e])),
     l = n.filter((e) => c.has(e)),
     u = (e) => e.filter((e) => c.has(e)),
-    d = (0, L.useCallback)((e) => {
+    d = (0, I.useCallback)((e) => {
       o.current || r(e);
     }, []),
     f = l.flatMap((e) => c.get(e) ?? []);
@@ -4837,32 +4862,32 @@ function cs({ clips: e, frozen: t }) {
     picked: f,
     totalMs: f.reduce((e, t) => e + (t.durationMs ?? 0), 0),
     dragFrom: i,
-    toggle: (e) => d((t) => _t(u(t), e)),
-    move: (e, t) => d((n) => vt(u(n), e, t)),
+    toggle: (e) => d((t) => vt(u(t), e)),
+    move: (e, t) => d((n) => yt(u(n), e, t)),
     remove: (e) => d((t) => u(t).filter((t) => t !== e)),
     startDrag: a,
     dropAt: (e) => {
-      i !== null && d((t) => vt(u(t), i, e)), a(null);
+      i !== null && d((t) => yt(u(t), i, e)), a(null);
     },
     endDrag: () => a(null),
   };
 }
-function ls({ clips: e, creating: t, onCancel: n, onCreate: a, media: o }) {
+function ds({ clips: e, creating: t, onCancel: n, onCreate: a, media: o }) {
   let { t: s } = T(`app`),
-    c = cs({ clips: e, frozen: t });
-  return (0, R.jsxs)(`div`, {
+    c = us({ clips: e, frozen: t });
+  return (0, L.jsxs)(`div`, {
     className: $.builder,
     "data-testid": w.clips.reelBuilder,
     children: [
-      (0, R.jsx)(Zo, { builder: c, creating: t }),
-      (0, R.jsxs)(`section`, {
+      (0, L.jsx)($o, { builder: c, creating: t }),
+      (0, L.jsxs)(`section`, {
         className: $.order,
         children: [
-          (0, R.jsxs)(`div`, {
+          (0, L.jsxs)(`div`, {
             className: $.orderHeader,
             children: [
-              (0, R.jsx)(r, { as: `h2`, className: $.orderTitle, children: s(`clips.reelOrder`) }),
-              (0, R.jsx)(r, {
+              (0, L.jsx)(r, { as: `h2`, className: $.orderTitle, children: s(`clips.reelOrder`) }),
+              (0, L.jsx)(r, {
                 as: `span`,
                 className: $.total,
                 "data-testid": w.clips.reelBuilderTotal,
@@ -4874,12 +4899,12 @@ function ls({ clips: e, creating: t, onCancel: n, onCreate: a, media: o }) {
               }),
             ],
           }),
-          (0, R.jsx)(ts, { clips: c.picked, media: o }),
-          (0, R.jsx)(Qo, { builder: c, creating: t }),
-          (0, R.jsxs)(`div`, {
+          (0, L.jsx)(rs, { clips: c.picked, media: o }),
+          (0, L.jsx)(es, { builder: c, creating: t }),
+          (0, L.jsxs)(`div`, {
             className: $.actions,
             children: [
-              (0, R.jsx)(i, {
+              (0, L.jsx)(i, {
                 size: `sm`,
                 variant: `secondary`,
                 disabled: t,
@@ -4887,9 +4912,9 @@ function ls({ clips: e, creating: t, onCancel: n, onCreate: a, media: o }) {
                 onClick: n,
                 children: s(`clips.selectCancel`),
               }),
-              (0, R.jsx)(i, {
+              (0, L.jsx)(i, {
                 size: `sm`,
-                disabled: !bt(c.sel) || t,
+                disabled: !xt(c.sel) || t,
                 loading: t,
                 "data-testid": w.clips.reelBuilderCreate,
                 onClick: () => a([...c.sel]),
@@ -4902,8 +4927,8 @@ function ls({ clips: e, creating: t, onCancel: n, onCreate: a, media: o }) {
     ],
   });
 }
-async function us({ clip: e, editor: t }) {
-  let n = await F({
+async function fs({ clip: e, editor: t }) {
+  let n = await P({
     kind: `saveEdit`,
     originId: e.originId,
     startMs: t.startMs,
@@ -4915,7 +4940,7 @@ async function us({ clip: e, editor: t }) {
   if (n.kind !== `edit`) throw new z(n.kind);
   return n.result;
 }
-function ds() {
+function ps() {
   let e = A(),
     { t } = T(`app`),
     n = {
@@ -4923,16 +4948,16 @@ function ds() {
       message: `saving a clip edit failed`,
       toast: t(`clips.editorSaveFailed`),
     };
-  return k({
-    mutationFn: us,
+  return D({
+    mutationFn: fs,
     onSuccess: (t, r) => {
       switch (t.kind) {
         case `signedOut`:
-          return I(e);
+          return F(e);
         case `failed`:
           return B(n, t.reason);
         case `saved`:
-          e.invalidateQueries({ queryKey: At(r.accountId) });
+          e.invalidateQueries({ queryKey: R(r.accountId) });
           return;
         default:
           return t;
@@ -4941,9 +4966,9 @@ function ds() {
     onError: (e) => B(n, V(e), e),
   });
 }
-var fs = (e, t) => (ps(e) === `forbidden` ? `clips.forbidden` : t),
-  ps = (e) => (e instanceof Fn ? e.reason : void 0);
-function ms({
+var ms = (e, t) => (hs(e) === `forbidden` ? `clips.forbidden` : t),
+  hs = (e) => (e instanceof Fn ? e.reason : void 0);
+function gs({
   className: e,
   title: t,
   reason: r,
@@ -4953,13 +4978,13 @@ function ms({
   onRetry: c,
 }) {
   let { t: l } = T(`app`);
-  return (0, R.jsx)(n, {
+  return (0, L.jsx)(n, {
     className: e,
     status: `warning`,
     title: t,
     "data-testid": a,
     "data-reason": r,
-    children: (0, R.jsx)(i, {
+    children: (0, L.jsx)(i, {
       size: `sm`,
       variant: `secondary`,
       "data-testid": o,
@@ -4969,7 +4994,7 @@ function ms({
     }),
   });
 }
-var hs = {
+var _s = {
   none: [`clips.empty`, `clips.emptyDescription`],
   unseen: [`clips.emptyUnseen`, `clips.emptyUnseenDescription`],
   favorites: [`clips.emptyFavorites`, `clips.emptyFavoritesDescription`],
@@ -4978,24 +5003,24 @@ var hs = {
   rocketLeague: [`clips.emptyRocketLeague`, `clips.emptyRocketLeagueDescription`],
   combined: [`clips.emptyCombined`, `clips.emptyCombinedDescription`],
 };
-function gs({ kind: e, onClear: t }) {
+function vs({ kind: e, onClear: t }) {
   let { t: n } = T(`app`),
-    [a, o] = hs[e];
-  return (0, R.jsxs)(`div`, {
+    [a, o] = _s[e];
+  return (0, L.jsxs)(`div`, {
     className: W.empty,
     "data-testid": w.clips.empty,
     "data-kind": e,
     children: [
-      (0, R.jsx)(c, { title: n(a), description: n(o) }),
+      (0, L.jsx)(c, { title: n(a), description: n(o) }),
       e === `none` &&
-        (0, R.jsx)(r, {
+        (0, L.jsx)(r, {
           as: `p`,
           className: W.emptyHint,
           "data-testid": w.clips.recordHint,
           children: n(`clips.recordHint`),
         }),
       e !== `none` &&
-        (0, R.jsx)(i, {
+        (0, L.jsx)(i, {
           size: `sm`,
           variant: `secondary`,
           "data-testid": w.clips.clearFilters,
@@ -5005,12 +5030,12 @@ function gs({ kind: e, onClear: t }) {
     ],
   });
 }
-function _s({ root: e, active: t, pages: n, onVisible: r }) {
-  let [i, a] = (0, L.useState)(null),
-    o = (0, L.useRef)(r);
+function ys({ root: e, active: t, pages: n, onVisible: r }) {
+  let [i, a] = (0, I.useState)(null),
+    o = (0, I.useRef)(r);
   return (
     (o.current = r),
-    (0, L.useEffect)(() => {
+    (0, I.useEffect)(() => {
       if (!i || !e || !t) return;
       let n = new IntersectionObserver(
         (e) => {
@@ -5020,11 +5045,11 @@ function _s({ root: e, active: t, pages: n, onVisible: r }) {
       );
       return n.observe(i), () => n.disconnect();
     }, [i, e, t, n]),
-    (0, R.jsx)(`div`, { ref: a, className: W.sentinel, "aria-hidden": !0 })
+    (0, L.jsx)(`div`, { ref: a, className: W.sentinel, "aria-hidden": !0 })
   );
 }
-var vs = () => {};
-function ys(e) {
+var bs = () => {};
+function xs(e) {
   let {
       accountId: t,
       scrollEl: n,
@@ -5036,35 +5061,35 @@ function ys(e) {
       reels: c,
     } = e,
     { t: l } = T(`app`),
-    u = M((e) => e.ban),
+    u = j((e) => e.ban),
     { clips: d, refreshFailed: f, refresh: p } = i;
   return u
-    ? (0, R.jsx)(za, { mock: !0 })
+    ? (0, L.jsx)(za, { mock: !0 })
     : s.clip
-      ? (0, R.jsx)(
-          bs,
+      ? (0, L.jsx)(
+          Ss,
           { accountId: t, clip: s.clip, onClose: s.close, videoExpiresAt: i.videoExpiresAt },
           s.clip.id,
         )
-      : (0, R.jsxs)(R.Fragment, {
+      : (0, L.jsxs)(L.Fragment, {
           children: [
             f &&
-              (0, R.jsx)(ms, {
+              (0, L.jsx)(gs, {
                 className: W.refreshNotice,
-                title: l(fs(f, `clips.refreshFailed`)),
-                reason: ps(f),
+                title: l(ms(f, `clips.refreshFailed`)),
+                reason: hs(f),
                 testId: w.clips.refreshError,
                 retryTestId: w.clips.refreshRetry,
                 disabled: d.isFetching,
                 onRetry: () => void p(),
               }),
             c.building
-              ? (0, R.jsx)(xs, { list: i, reels: c })
-              : (0, R.jsxs)(R.Fragment, {
+              ? (0, L.jsx)(Cs, { list: i, reels: c })
+              : (0, L.jsxs)(L.Fragment, {
                   children: [
-                    (0, R.jsx)(ws, { accountId: t, list: i, filter: a.filter }),
-                    (0, R.jsx)(Yo, { count: i.processingCount }),
-                    (0, R.jsx)(Ss, {
+                    (0, L.jsx)(Es, { accountId: t, list: i, filter: a.filter }),
+                    (0, L.jsx)(Zo, { count: i.processingCount }),
+                    (0, L.jsx)(ws, {
                       accountId: t,
                       list: i,
                       filter: a,
@@ -5072,25 +5097,25 @@ function ys(e) {
                       selection: o.grid,
                       reels: c.grid,
                     }),
-                    (0, R.jsx)(Cs, { list: i, scrollEl: n }),
+                    (0, L.jsx)(Ts, { list: i, scrollEl: n }),
                   ],
                 }),
-            (0, R.jsx)(Ts, { accountId: t }),
-            (0, R.jsx)(Po, {
+            (0, L.jsx)(Ds, { accountId: t }),
+            (0, L.jsx)(Io, {
               nav: r,
               accountId: t,
               familyOf: i.familyOf,
               videoExpiresAt: i.videoExpiresAt,
               onEdit: s.open,
             }),
-            (0, R.jsx)(Vo, {
+            (0, L.jsx)(Uo, {
               reel: c.openReel,
               accountId: t,
               familyOf: i.familyOf,
               onClose: c.closeReel,
             }),
             o.dialog &&
-              (0, R.jsx)(Sr, {
+              (0, L.jsx)(Sr, {
                 count: o.dialog.count,
                 reelCount: o.dialog.reelCount,
                 deleting: o.dialog.deleting,
@@ -5100,10 +5125,10 @@ function ys(e) {
           ],
         });
 }
-function bs({ accountId: e, clip: t, onClose: n, videoExpiresAt: r }) {
+function Ss({ accountId: e, clip: t, onClose: n, videoExpiresAt: r }) {
   let i = Wn(),
-    a = ds();
-  return (0, R.jsx)(Vi, {
+    a = ps();
+  return (0, L.jsx)(Vi, {
     clip: t,
     mediaExpiresAt: r.get(t.id) ?? null,
     resign: i,
@@ -5120,11 +5145,11 @@ function bs({ accountId: e, clip: t, onClose: n, videoExpiresAt: r }) {
       ),
   });
 }
-function xs({ list: e, reels: t }) {
+function Cs({ list: e, reels: t }) {
   let n = Wn(),
     { videoExpiresAt: r } = e,
-    i = (0, L.useMemo)(() => ({ expiresAt: (e) => r.get(e) ?? null, resign: n }), [r, n]);
-  return (0, R.jsx)(ls, {
+    i = (0, I.useMemo)(() => ({ expiresAt: (e) => r.get(e) ?? null, resign: n }), [r, n]);
+  return (0, L.jsx)(ds, {
     clips: e.visible,
     creating: t.creating,
     onCancel: t.stopBuilding,
@@ -5132,7 +5157,7 @@ function xs({ list: e, reels: t }) {
     media: i,
   });
 }
-function Ss({
+function ws({
   accountId: e,
   list: { clips: t, visible: n, loaded: r, reelThumbnails: i },
   filter: { filter: a, setFilter: o },
@@ -5141,15 +5166,15 @@ function Ss({
   reels: l,
 }) {
   let { t: d } = T(`app`);
-  if (M((e) => e.listLoading))
-    return (0, R.jsx)(u, { sizeVar: `135px`, "data-testid": w.clips.loading });
+  if (j((e) => e.listLoading))
+    return (0, L.jsx)(u, { sizeVar: `135px`, "data-testid": w.clips.loading });
   let f = !r && t.isError;
   return n.length === 0 && f
-    ? (0, R.jsx)(`div`, {
+    ? (0, L.jsx)(`div`, {
         className: W.pageError,
-        children: (0, R.jsx)(ms, {
-          title: d(fs(t.error, `clips.listFailed`)),
-          reason: ps(t.error),
+        children: (0, L.jsx)(gs, {
+          title: d(ms(t.error, `clips.listFailed`)),
+          reason: hs(t.error),
           testId: w.clips.listError,
           retryTestId: w.clips.listRetry,
           onRetry: () => void t.refetch(),
@@ -5157,23 +5182,23 @@ function Ss({
       })
     : n.length === 0
       ? t.isPending
-        ? (0, R.jsx)(u, { sizeVar: `135px`, "data-testid": w.clips.loading })
+        ? (0, L.jsx)(u, { sizeVar: `135px`, "data-testid": w.clips.loading })
         : !r || t.hasNextPage
           ? null
-          : (0, R.jsx)(gs, { kind: ot(a), onClear: () => o(Xe) })
-      : (0, R.jsxs)(R.Fragment, {
+          : (0, L.jsx)(vs, { kind: st(a), onClear: () => o(Ze) })
+      : (0, L.jsxs)(L.Fragment, {
           children: [
             f &&
-              (0, R.jsx)(ms, {
+              (0, L.jsx)(gs, {
                 className: W.refreshNotice,
-                title: d(fs(t.error, `clips.listFailed`)),
-                reason: ps(t.error),
+                title: d(ms(t.error, `clips.listFailed`)),
+                reason: hs(t.error),
                 testId: w.clips.listErrorInline,
                 retryTestId: w.clips.listErrorInlineRetry,
                 disabled: t.isFetching,
                 onRetry: () => void t.refetch(),
               }),
-            (0, R.jsx)(Aa, {
+            (0, L.jsx)(Aa, {
               clips: n,
               accountId: e,
               onOpen: s,
@@ -5184,35 +5209,35 @@ function Ss({
           ],
         });
 }
-function Cs({ list: { clips: e, loaded: t, loadMore: n }, scrollEl: r }) {
+function Ts({ list: { clips: e, loaded: t, loadMore: n }, scrollEl: r }) {
   let { t: i } = T(`app`),
-    a = M((e) => e.listLoading),
+    a = j((e) => e.listLoading),
     { fetchNextPage: o } = e;
-  return (0, R.jsxs)(R.Fragment, {
+  return (0, L.jsxs)(L.Fragment, {
     children: [
       t &&
         e.hasNextPage &&
         !a &&
-        (0, R.jsx)(_s, {
+        (0, L.jsx)(ys, {
           root: r,
           active: n,
           pages: e.data?.pages.length ?? 0,
           onVisible: () => void o(),
         }),
       e.isFetchingNextPage &&
-        (0, R.jsx)(`div`, {
+        (0, L.jsx)(`div`, {
           className: W.loadingMore,
           "data-testid": w.clips.loadingMore,
-          children: (0, R.jsx)(l, {
+          children: (0, L.jsx)(l, {
             className: W.pullIndicator,
             "aria-label": i(`clips.loadingMore`),
           }),
         }),
       e.isFetchNextPageError &&
-        (0, R.jsx)(ms, {
+        (0, L.jsx)(gs, {
           className: W.loadMoreNotice,
           title: i(`clips.loadMoreFailed`),
-          reason: ps(e.error),
+          reason: hs(e.error),
           testId: w.clips.loadMoreError,
           retryTestId: w.clips.loadMoreRetry,
           onRetry: () => void o(),
@@ -5220,41 +5245,41 @@ function Cs({ list: { clips: e, loaded: t, loadMore: n }, scrollEl: r }) {
     ],
   });
 }
-function ws({ accountId: e, list: { clips: t, visible: n, loaded: r }, filter: i }) {
+function Es({ accountId: e, list: { clips: t, visible: n, loaded: r }, filter: i }) {
   let a = ne((e) => e.displayName),
     o = r && !t.isError && !t.hasNextPage,
-    s = mt({ accountId: e, shown: n.length, complete: o, filter: i });
-  return s ? (0, R.jsx)(Go, { platforms: s, epicDisplayName: a }) : null;
+    s = ht({ accountId: e, shown: n.length, complete: o, filter: i });
+  return s ? (0, L.jsx)(qo, { platforms: s, epicDisplayName: a }) : null;
 }
-function Ts({ accountId: e }) {
-  let [t] = (0, L.useState)(() => M.getState().expiryReminder),
-    n = Ve((e) => e.clipsExpiryReminderShown),
-    r = Ve((e) => e.markClipsExpiryReminderShown);
-  return Ve((e) => e.preferencesAccountId) === e
-    ? (0, R.jsx)(Jo, { alreadyShown: n && !t, onShown: t ? vs : r }, e)
+function Ds({ accountId: e }) {
+  let [t] = (0, I.useState)(() => j.getState().expiryReminder),
+    n = He((e) => e.clipsExpiryReminderShown),
+    r = He((e) => e.markClipsExpiryReminderShown);
+  return He((e) => e.preferencesAccountId) === e
+    ? (0, L.jsx)(Xo, { alreadyShown: n && !t, onShown: t ? bs : r }, e)
     : null;
 }
-function Es(e) {
+function Os(e) {
   let t = e.data?.kind;
   return t === `refused` || t === `unavailable` ? t : !e.data && e.isError ? `unavailable` : null;
 }
-function Ds({ status: e }) {
+function ks({ status: e }) {
   let { t } = T(`app`);
-  if (Ba()) return (0, R.jsx)(za, {});
-  if (e.isPending) return (0, R.jsx)(u, { sizeVar: `135px`, "data-testid": w.clips.loading });
-  let n = Es(e);
+  if (Ba()) return (0, L.jsx)(za, {});
+  if (e.isPending) return (0, L.jsx)(u, { sizeVar: `135px`, "data-testid": w.clips.loading });
+  let n = Os(e);
   return n
-    ? (0, R.jsxs)(`div`, {
+    ? (0, L.jsxs)(`div`, {
         className: W.signIn,
         children: [
-          (0, R.jsx)(r, {
+          (0, L.jsx)(r, {
             as: `p`,
             "data-testid": w.clips.unavailable,
             "data-reason": n,
             children: t(n === `refused` ? `clips.unavailableRefused` : `clips.unavailable`),
           }),
           n === `unavailable` &&
-            (0, R.jsx)(i, {
+            (0, L.jsx)(i, {
               size: `sm`,
               variant: `secondary`,
               "data-testid": w.clips.retryStatus,
@@ -5267,16 +5292,16 @@ function Ds({ status: e }) {
       })
     : null;
 }
-function Os() {
+function As() {
   let { t: e } = T(`app`);
   Zn();
-  let { status: t } = oe(),
+  let { status: t } = se(),
     n = t.data?.kind === `signedIn` ? t.data : null,
     r = n?.accountId ?? null,
     i = Gn(r),
     { filter: a, setFilter: o, filtersOpen: s, setFiltersOpen: c } = i,
-    [l, u] = (0, L.useState)(null),
-    f = xt(r),
+    [l, u] = (0, I.useState)(null),
+    f = St(r),
     p = f.clip !== null,
     m = $t(r),
     h = p || m.building,
@@ -5292,68 +5317,72 @@ function Os() {
       refreshFailed: ee,
       familyOf: te,
     } = Un(r, i.query, l !== null || h || m.open !== null),
-    E = ht(r, C),
+    E = gt(r, C),
     D = en({ panels: m, tiles: v, refresh: E }),
-    O = (0, L.useMemo)(() => y.filter((e) => at(a, e)), [y, a]),
-    ne = g.data !== void 0 && !_,
-    k = dn({ accountId: r, visible: O, familyOf: te, view: i }),
+    ne = (0, I.useMemo)(() => y.filter((e) => ot(a, e)), [y, a]),
+    O = g.data !== void 0 && !_,
+    k = dn({ accountId: r, visible: ne, familyOf: te, view: i }),
     re = er({ accountId: r, openId: l, setOpenId: u, tiles: v, listed: y, filter: a, clips: g }),
-    ie = (0, L.useMemo)(
+    A = (0, I.useMemo)(
       () => v.filter((e) => e.state === `processing` && e.kind !== `composite`).length,
       [v],
     ),
-    ae = g.hasNextPage && !g.isFetching && !g.isFetchNextPageError,
-    [A, j] = (0, L.useState)(null),
-    M = {
+    ie = g.hasNextPage && !g.isFetching && !g.isFetchNextPageError,
+    [ae, oe] = (0, I.useState)(null),
+    j = {
       clips: g,
-      visible: O,
-      loaded: ne,
+      visible: ne,
+      loaded: O,
       refreshFailed: ee,
       refresh: E,
-      loadMore: ae,
-      processingCount: ie,
+      loadMore: ie,
+      processingCount: A,
       reelThumbnails: x,
       videoExpiresAt: b,
       familyOf: te,
     };
-  return (0, R.jsxs)(`div`, {
+  return (0, L.jsxs)(`div`, {
     className: W.clipsShell,
     children: [
-      (0, R.jsxs)(`div`, {
-        ref: j,
+      (0, L.jsxs)(`div`, {
+        ref: oe,
         className: W.clipsPage,
         "data-testid": w.clips.page,
         children: [
-          (0, R.jsx)(d, {
+          (0, L.jsx)(d, {
             title: e(`clips.title`),
             rightSlot:
               n &&
-              (0, R.jsx)(hr, {
+              (0, L.jsx)(hr, {
                 view: i,
                 selection: k,
                 fetching: g.isFetching,
                 onRefresh: () => void E(),
-                reelBuild: { canStart: yt(O), start: D.startBuilding },
+                reelBuild: { canStart: bt(ne), start: D.startBuilding },
                 hidden: h,
               }),
           }),
-          (0, R.jsx)(ks, { scrollEl: A, onRefresh: E, enabled: n !== null && !g.isFetching && !h }),
+          (0, L.jsx)(js, {
+            scrollEl: ae,
+            onRefresh: E,
+            enabled: n !== null && !g.isFetching && !h,
+          }),
           n
-            ? (0, R.jsx)(ys, {
+            ? (0, L.jsx)(xs, {
                 accountId: n.accountId,
-                scrollEl: A,
+                scrollEl: ae,
                 nav: re,
-                list: M,
+                list: j,
                 filter: { filter: a, setFilter: o },
                 selection: k,
                 editing: f,
                 reels: D,
               })
-            : (0, R.jsx)(Ds, { status: t }),
+            : (0, L.jsx)(ks, { status: t }),
         ],
       }),
       n &&
-        (0, R.jsx)(ut, {
+        (0, L.jsx)(dt, {
           isOpen: s && !h,
           onClose: () => c(!1),
           filter: a,
@@ -5363,9 +5392,9 @@ function Os() {
     ],
   });
 }
-function ks({ scrollEl: e, onRefresh: t, enabled: n }) {
+function js({ scrollEl: e, onRefresh: t, enabled: n }) {
   let { t: r } = T(`app`),
-    [i, a] = (0, L.useState)(!1),
+    [i, a] = (0, I.useState)(!1),
     o = ar(
       e,
       () => {
@@ -5375,17 +5404,17 @@ function ks({ scrollEl: e, onRefresh: t, enabled: n }) {
     );
   return o === 0 && !i
     ? null
-    : (0, R.jsx)(`div`, {
+    : (0, L.jsx)(`div`, {
         className: W.pull,
         style: { height: i ? 64 : o },
         "data-testid": w.clips.pullRefresh,
         "data-state": i ? `refreshing` : o >= 64 ? `ready` : `pulling`,
-        children: (0, R.jsx)(l, {
+        children: (0, L.jsx)(l, {
           className: W.pullIndicator,
           value: i ? void 0 : Math.min(100, (o / 64) * 100),
           "aria-label": r(`clips.refresh`),
         }),
       });
 }
-export { Os as ClipsPage };
+export { As as ClipsPage };
 //# sourceMappingURL=ClipsPage.js.map

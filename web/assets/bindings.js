@@ -1854,14 +1854,6 @@ var a = e({ commands: () => o }),
         return { status: `error`, error: e };
       }
     },
-    async storeSetBounds(e) {
-      try {
-        return { status: `ok`, data: await i(`store_set_bounds`, { bounds: e }) };
-      } catch (e) {
-        if (e instanceof Error) throw e;
-        return { status: `error`, error: e };
-      }
-    },
     async storeNav(e) {
       try {
         return { status: `ok`, data: await i(`store_nav`, { action: e }) };

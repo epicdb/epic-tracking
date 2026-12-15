@@ -3,7 +3,7 @@ const __vite__mapDeps = (
   m = __vite__mapDeps,
   d = m.f ||
     (m.f = [
-      "assets/dist-js-TzyQPz2t.js",
+      "assets/dist-js-CG_FzqL8.js",
       "assets/rolldown-runtime.js",
       "assets/global.js",
       "assets/global.css",
@@ -84,88 +84,131 @@ const __vite__mapDeps = (
 ) => i.map((i) => d[i]);
 import { r as e } from "./rolldown-runtime.js";
 import {
-  $ as t,
+  Ar as t,
   Ii as n,
-  Lr as r,
-  Pi as i,
-  ar as a,
-  ci as o,
-  kr as s,
-  pi as c,
-  si as l,
-  wr as u,
+  Ri as r,
+  Rr as i,
+  Tr as a,
+  Z as o,
+  ci as s,
+  et as c,
+  hi as l,
+  li as u,
+  or as d,
 } from "./main.js";
-import { A as d, L as f, _ as p, b as m, c as h, g, h as _ } from "./eds.js";
+import { A as f, L as p, _ as m, b as h, c as g, g as _, h as v } from "./eds.js";
 import {
-  J as v,
-  K as y,
-  Kt as b,
+  J as y,
+  K as b,
+  Kt as ee,
   Lt as x,
   Pt as S,
-  Q as ee,
-  S as te,
-  Vt as ne,
-  i as re,
-  zt as ie,
+  Q as te,
+  S as ne,
+  Vt as re,
+  i as ie,
+  zt as ae,
 } from "./icons.js";
 import { S as C, a as w, c as T, n as E, o as D, x as O } from "./global.js";
 import {
-  B as k,
-  F as A,
-  Ft as j,
-  I as M,
-  P as N,
-  Pt as P,
-  U as F,
-  Z as ae,
-  d as oe,
-  ut as se,
+  F as oe,
+  Ft as k,
+  I as A,
+  It as j,
+  L as M,
+  Q as se,
+  V as ce,
+  W as N,
+  d as le,
+  dt as ue,
 } from "./notificationStore.js";
-import { B as I, D as ce, L as le, O as ue, k as L, r as R } from "./EdsViewModeSelect.js";
-import { n as de } from "./ipc.js";
-import { J as z, Y as fe } from "./useLaunchArgsPreview.js";
-import { n as pe } from "./useNonCabinedAccess.js";
-var B = e(C(), 1);
+import { B as P, D as F, L as de, O as fe, k as I, r as pe } from "./EdsViewModeSelect.js";
+import { n as me } from "./ipc.js";
+import { J as L, Y as he } from "./useLaunchArgsPreview.js";
+import { n as ge } from "./useNonCabinedAccess.js";
+import { t as _e } from "./useFeatureFlag.js";
+var R = e(C(), 1),
+  ve = new WeakMap();
+function ye(e, t) {
+  let n = ve.get(e);
+  n || ((n = new Map()), ve.set(e, n));
+  let r = n.get(t);
+  return (
+    r ||
+      ((r = { before: void 0, lastShown: void 0, writes: [], listeners: new Set() }), n.set(t, r)),
+    r
+  );
+}
+var z = (e) => e.writes.some((e) => e.status === `open`);
+function B(e) {
+  for (let t of e.listeners) t();
+}
+function be(e) {
+  for (let t = e.writes.length - 1; t >= 0; t--)
+    if (e.writes[t].status !== `failed`) return e.writes[t].value;
+  return e.before;
+}
 function V(e) {
-  let { data: t } = fe(),
-    n = se(),
-    r = (0, B.useCallback)(
+  let { data: t } = he(),
+    n = ue(),
+    r = ye(n, e),
+    i = (0, R.useCallback)(
+      (e) => (
+        r.listeners.add(e),
+        () => {
+          r.listeners.delete(e);
+        }
+      ),
+      [r],
+    ),
+    a = (0, R.useSyncExternalStore)(i, () => z(r)),
+    o = (0, R.useCallback)(
       async (t) => {
-        let r = n.getQueryData(z);
-        if (!r) return !1;
-        let i = { ...r, [e]: t };
-        n.setQueryData(z, i);
+        let i = n.getQueryData(L);
+        if (!i) return !1;
+        r.writes.length === 0 && (r.before = i[e]);
+        let a = { value: t, status: `open` };
+        r.writes.push(a), (r.lastShown = t), B(r);
+        let o = { ...i, [e]: t };
+        n.setQueryData(L, o);
         try {
-          return await de(`patch_settings`, { patch: { [e]: t } }), !0;
+          return await me(`patch_settings`, { patch: { [e]: t } }), (a.status = `saved`), !0;
         } catch (t) {
+          a.status = `failed`;
+          let i = be(r),
+            o = n.getQueryData(L);
           return (
+            o &&
+              Object.is(o[e], r.lastShown) &&
+              (n.setQueryData(L, { ...o, [e]: i }), (r.lastShown = i)),
             T(
               M(t) ? `warn` : `error`,
               `Settings.SaveFailed`,
               `failed to persist a global setting`,
-              { ...j(t), setting_key: String(e), context: { error: P(t) } },
+              { ...j(t), setting_key: String(e), context: { error: k(t) } },
             ),
-            n.setQueryData(z, r),
-            oe.getState().addToast(D.t(`settings:errors.saveFailed`), `error`, void 0, { ...A(t) }),
+            le.getState().addToast(D.t(`settings:errors.saveFailed`), `error`, void 0, { ...A(t) }),
             !1
           );
+        } finally {
+          z(r) || (r.writes = []), B(r);
         }
       },
-      [e, n],
+      [e, r, n],
     );
-  return { value: t?.[e], setValue: r, isPending: t === void 0 };
+  return { value: t?.[e], setValue: o, isPending: t === void 0, isSaving: a };
 }
-function me() {
-  let [e, t] = (0, B.useState)(!1);
+function xe() {
+  let [e, t] = (0, R.useState)(!1);
   return (
-    (0, B.useEffect)(() => {
+    (0, R.useEffect)(() => {
       let e = !1;
       return (
         (async () => {
           try {
             let { platform: n } = await w(
                 async () => {
-                  let { platform: e } = await import(`./dist-js-TzyQPz2t.js`).then((e) => e.t);
+                  let { platform: e } = await import(`./dist-js-CG_FzqL8.js`).then((e) => e.t);
                   return { platform: e };
                 },
                 __vite__mapDeps([0, 1, 2, 3]),
@@ -182,9 +225,9 @@ function me() {
     e
   );
 }
-function he() {
-  let { active: e } = c();
-  return e ? L : ue;
+function Se() {
+  let { active: e } = l();
+  return e ? I : fe;
 }
 var H = { trigger: `_3ADN9lqc`, wide: `Pq9yuueh`, label: `dSDpdO-9`, chevron: `pzVwQvUs` },
   U = O();
@@ -193,7 +236,7 @@ function W({ label: e, wide: t }) {
     className: t ? `${H.trigger} ${H.wide}` : H.trigger,
     "data-component": `SettingsDropdownTrigger`,
     children: [
-      (0, U.jsx)(f, { as: `span`, variant: `ui-md`, className: H.label, children: e }),
+      (0, U.jsx)(p, { as: `span`, variant: `ui-md`, className: H.label, children: e }),
       (0, U.jsx)(x, { width: 12, height: 12, className: H.chevron }),
     ],
   });
@@ -225,12 +268,12 @@ function K({
   "data-testid": u,
   ...d
 }) {
-  let { t: p } = I(`settings`),
-    m = (0, B.useId)(),
-    g = `${m}-label`,
+  let { t: f } = P(`settings`),
+    m = (0, R.useId)(),
+    h = `${m}-label`,
     _ = n ?? t,
     v = _ ? `${m}-description` : void 0,
-    y = typeof a == `function` ? a({ labelId: g, descriptionId: v }) : a;
+    y = typeof a == `function` ? a({ labelId: h, descriptionId: v }) : a;
   return (0, U.jsxs)(o, {
     className: [
       G.row,
@@ -253,11 +296,11 @@ function K({
             ? (0, U.jsxs)(`span`, {
                 className: G.labelLine,
                 children: [
-                  (0, U.jsx)(f, {
+                  (0, U.jsx)(p, {
                     as: `span`,
                     variant: `ui-md`,
                     color: `primary`,
-                    id: g,
+                    id: h,
                     children: e,
                   }),
                   i &&
@@ -267,22 +310,22 @@ function K({
                       children: i,
                     }),
                   r &&
-                    (0, U.jsx)(h, {
+                    (0, U.jsx)(g, {
                       content: r,
                       children: (0, U.jsx)(`button`, {
                         type: `button`,
                         className: G.infoIcon,
-                        "aria-label": p(`info.moreInfo`),
-                        children: (0, U.jsx)(ee, { width: 20, height: 20 }),
+                        "aria-label": f(`info.moreInfo`),
+                        children: (0, U.jsx)(te, { width: 20, height: 20 }),
                       }),
                     }),
                 ],
               })
-            : (0, U.jsx)(f, { as: `span`, variant: `ui-md`, color: `primary`, id: g, children: e }),
+            : (0, U.jsx)(p, { as: `span`, variant: `ui-md`, color: `primary`, id: h, children: e }),
           n
             ? (0, U.jsx)(`span`, { id: v, children: n })
             : t &&
-              (0, U.jsx)(f, {
+              (0, U.jsx)(p, {
                 as: `span`,
                 variant: `ui-sm`,
                 color: `secondary`,
@@ -298,21 +341,21 @@ function K({
   });
 }
 var q = { section: `-W9ttXqr`, heading: `X0ipFPeB`, item: `_3QFsNsoB`, divider: `Y1CnOcLd` };
-function ge({
+function Ce({
   heading: e,
   headingStyle: t = `eyebrow`,
   children: n,
   className: r,
   "data-testid": i,
 }) {
-  let a = B.Children.toArray(n).filter(Boolean);
+  let a = R.Children.toArray(n).filter(Boolean);
   return (0, U.jsxs)(`div`, {
     className: [q.section, r ?? ``].filter(Boolean).join(` `),
     "data-component": `SettingsSection`,
     "data-testid": i,
     children: [
       e &&
-        (0, U.jsx)(f, {
+        (0, U.jsx)(p, {
           as: `h3`,
           variant: t === `heading` ? `heading-sm` : `eyebrow-sm`,
           color: t === `heading` ? `primary` : `secondary`,
@@ -322,36 +365,36 @@ function ge({
       a.map((e, t) =>
         (0, U.jsxs)(
           `div`,
-          { className: q.item, children: [t > 0 && (0, U.jsx)(d, { className: q.divider }), e] },
+          { className: q.item, children: [t > 0 && (0, U.jsx)(f, { className: q.divider }), e] },
           `row-${t}`,
         ),
       ),
     ],
   });
 }
-function _e() {
-  let e = F(),
-    t = ae();
+function we() {
+  let e = N(),
+    t = se();
   return (
-    (0, B.useEffect)(() => {
-      k();
+    (0, R.useEffect)(() => {
+      ce();
     }, []),
     t !== !1 || (e !== `Windows` && e !== `Linux`)
   );
 }
-var ve = `default`,
-  ye = [ve, `store`, `library`, `develop`, `fab`],
-  be = ye.filter((e) => e === "default" || u(e)),
-  xe = `store`;
-function Se(e) {
-  return e === "default" ? null : o(e);
+var Te = `default`,
+  J = [Te, `store`, `library`, `develop`, `fab`],
+  Ee = J.filter((e) => e === "default" || a(e)),
+  De = `store`;
+function Oe(e) {
+  return e === "default" ? null : u(e);
 }
-function Ce(e) {
-  return l(e) ?? `default`;
+function ke(e) {
+  return s(e) ?? `default`;
 }
-function we() {
-  let { t: e } = I([`settings`, `app`]);
-  return (0, B.useCallback)(
+function Ae() {
+  let { t: e } = P([`settings`, `app`]);
+  return (0, R.useCallback)(
     (t) => {
       switch (t) {
         case `default`:
@@ -371,32 +414,32 @@ function we() {
     [e],
   );
 }
-function Te() {
-  let { t: e, i18n: t } = I(`settings`),
-    n = me(),
-    r = we(),
-    i = he(),
-    [o, s] = (0, B.useState)(() => L.find((e) => e === t.language) ?? `en`),
-    c = (0, B.useCallback)(
+function je() {
+  let { t: e, i18n: t } = P(`settings`),
+    n = xe(),
+    r = Ae(),
+    i = Se(),
+    [a, o] = (0, R.useState)(() => I.find((e) => e === t.language) ?? `en`),
+    s = (0, R.useCallback)(
       (e) => {
         let t = i.find((t) => t === e);
-        t && (s(t), le(t));
+        t && (o(t), de(t));
       },
       [i],
     ),
-    l = V(`defaultMainTab`),
-    u = pe(),
-    d = u === `allowed` ? ye : be,
+    c = V(`defaultMainTab`),
+    l = ge(),
+    u = l === `allowed` ? J : Ee,
     f = V(`startOnBoot`),
     p = V(`minimizeToTray`),
-    m = _e(),
-    h = a(null),
+    m = we(),
+    h = d(null),
     g = V(`verboseLogs`),
-    v = (0, B.useCallback)(
+    _ = (0, R.useCallback)(
       async (e) => {
         if (await p.setValue(e))
           try {
-            await de(`set_minimize_to_tray`, { enabled: e });
+            await me(`set_minimize_to_tray`, { enabled: e });
           } catch (e) {
             T(
               `warn`,
@@ -408,9 +451,9 @@ function Te() {
       },
       [p],
     ),
-    y = Ce(l.value),
-    b = d.includes(y) ? y : ve;
-  return (0, U.jsxs)(ge, {
+    y = ke(c.value),
+    b = u.includes(y) ? y : Te;
+  return (0, U.jsxs)(Ce, {
     heading: e(`nav.general`),
     "data-testid": `settings-general-section`,
     children: [
@@ -419,11 +462,11 @@ function Te() {
         label: e(`language.title`),
         "data-testid": E.settingsPage.languageDropdown,
         children: ({ labelId: e }) =>
-          (0, U.jsx)(R, {
-            trigger: (0, U.jsx)(W, { label: ce[o] }),
+          (0, U.jsx)(pe, {
+            trigger: (0, U.jsx)(W, { label: F[a] }),
             matchTriggerWidth: !0,
-            items: i.map((e) => ({ value: e, label: ce[e] })),
-            onSelect: c,
+            items: i.map((e) => ({ value: e, label: F[e] })),
+            onSelect: s,
             "aria-labelledby": e,
           }),
       }),
@@ -433,15 +476,15 @@ function Te() {
         description: e(`general.startUpLocationDescription`),
         "data-testid": E.settingsPage.startUpLocationDropdown,
         children: ({ labelId: e, descriptionId: t }) =>
-          u === `unknown`
+          l === `unknown`
             ? null
-            : (0, U.jsx)(R, {
+            : (0, U.jsx)(pe, {
                 trigger: (0, U.jsx)(W, { label: r(b) }),
                 matchTriggerWidth: !0,
-                items: d.map((e) => ({ value: e, label: r(e), dividerBefore: e === xe })),
+                items: u.map((e) => ({ value: e, label: r(e), dividerBefore: e === De })),
                 onSelect: (e) => {
-                  let t = d.find((t) => t === e);
-                  t && l.setValue(Se(t));
+                  let t = u.find((t) => t === e);
+                  t && c.setValue(Oe(t));
                 },
                 "aria-labelledby": e,
                 "aria-describedby": t,
@@ -453,11 +496,12 @@ function Te() {
         description: e(`general.launchOnStartupDescription`),
         "data-testid": E.settingsPage.launchOnStartupToggle,
         children: ({ labelId: e, descriptionId: t }) =>
-          (0, U.jsx)(_, {
+          (0, U.jsx)(v, {
             size: `lg`,
             checked: f.value ?? !1,
             onChange: (e) => void f.setValue(e),
             disabled: f.isPending,
+            loading: f.isSaving,
             "aria-labelledby": e,
             "aria-describedby": t,
           }),
@@ -471,10 +515,10 @@ function Te() {
             ),
             "data-testid": E.settingsPage.minimizeToTrayToggle,
             children: ({ labelId: e, descriptionId: t }) =>
-              (0, U.jsx)(_, {
+              (0, U.jsx)(v, {
                 size: `lg`,
                 checked: p.value ?? !1,
-                onChange: (e) => void v(e),
+                onChange: (e) => void _(e),
                 disabled: p.isPending,
                 "aria-labelledby": e,
                 "aria-describedby": t,
@@ -488,7 +532,7 @@ function Te() {
             description: e(`general.cloudSavesDescription`),
             "data-testid": E.settingsPage.cloudSavesToggle,
             children: ({ labelId: e, descriptionId: t }) =>
-              (0, U.jsx)(_, {
+              (0, U.jsx)(v, {
                 size: `lg`,
                 checked: h.globalEnabled,
                 onChange: h.setGlobal,
@@ -504,7 +548,7 @@ function Te() {
         description: e(`general.verboseLogsDescription`),
         "data-testid": E.settingsPage.verboseLogsToggle,
         children: ({ labelId: e, descriptionId: t }) =>
-          (0, U.jsx)(_, {
+          (0, U.jsx)(v, {
             size: `lg`,
             checked: g.value ?? !0,
             onChange: (e) => void g.setValue(e),
@@ -516,7 +560,7 @@ function Te() {
     ],
   });
 }
-var Ee = s(() =>
+var Me = t(() =>
     w(
       () => import(`./settingsPaneNavigation.js`).then((e) => e.t),
       __vite__mapDeps([
@@ -526,13 +570,17 @@ var Ee = s(() =>
       ]),
     ),
   ),
-  De = s(() =>
+  Ne = t(() =>
     w(
       () => import(`./settingsPaneNotifications.js`),
-      __vite__mapDeps([55, 1, 5, 2, 3, 6, 7, 8, 9, 10, 13, 14]),
+      __vite__mapDeps([
+        55, 1, 5, 2, 3, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25,
+        26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 0, 43, 44, 45, 46, 47,
+        48, 49, 50, 51, 52, 53,
+      ]),
     ),
   ),
-  J = s(() =>
+  Pe = t(() =>
     w(
       () => import(`./settingsPaneLibrary.js`),
       __vite__mapDeps([
@@ -542,7 +590,7 @@ var Ee = s(() =>
       ]),
     ),
   ),
-  Oe = s(() =>
+  Fe = t(() =>
     w(
       () => import(`./settingsPaneDownloads.js`),
       __vite__mapDeps([
@@ -552,7 +600,7 @@ var Ee = s(() =>
       ]),
     ),
   ),
-  ke = s(() =>
+  Ie = t(() =>
     w(
       () => import(`./settingsPaneSystem.js`),
       __vite__mapDeps([
@@ -562,7 +610,7 @@ var Ee = s(() =>
       ]),
     ),
   ),
-  Ae = s(() =>
+  Le = t(() =>
     w(
       () => import(`./settingsPaneAbout.js`),
       __vite__mapDeps([
@@ -572,7 +620,7 @@ var Ee = s(() =>
       ]),
     ),
   ),
-  je = s(() =>
+  Re = t(() =>
     w(
       () => import(`./settingsPaneEgStaff.js`),
       __vite__mapDeps([
@@ -582,13 +630,13 @@ var Ee = s(() =>
       ]),
     ),
   ),
-  Me = s(() =>
+  ze = t(() =>
     w(
       () => import(`./settingsPaneLdFlags.js`),
       __vite__mapDeps([68, 1, 5, 2, 3, 6, 7, 8, 9, 10, 13, 14, 37, 20, 21, 69]),
     ),
   ),
-  Ne = s(() =>
+  Be = t(() =>
     w(
       () => import(`./settingsPaneAdvancedPerformance.js`),
       __vite__mapDeps([
@@ -598,7 +646,7 @@ var Ee = s(() =>
       ]),
     ),
   ),
-  Pe = s(() =>
+  Ve = t(() =>
     w(
       () => import(`./settingsPaneV1Migration.js`),
       __vite__mapDeps([
@@ -608,7 +656,7 @@ var Ee = s(() =>
       ]),
     ),
   ),
-  Fe = s(() =>
+  He = t(() =>
     w(
       () => import(`./settingsPaneReleaseNotes.js`),
       __vite__mapDeps([
@@ -618,7 +666,7 @@ var Ee = s(() =>
       ]),
     ),
   ),
-  Ie = s(() =>
+  Ue = t(() =>
     w(
       () => import(`./settingsPaneFeedbackHistory.js`),
       __vite__mapDeps([
@@ -628,22 +676,22 @@ var Ee = s(() =>
       ]),
     ),
   ),
-  Le = [
-    [`navigation`, Ee],
-    [`notifications`, De],
-    [`library`, J],
-    [`downloads`, Oe],
-    [`system`, ke],
-    [`about`, Ae],
-    [`egStaff`, je],
-    [`ldFlags`, Me],
-    [`advancedPerf`, Ne],
-    [`v1Migration`, Pe],
-    [`releaseNotes`, Fe],
-    [`feedbackHistory`, Ie],
+  We = [
+    [`navigation`, Me],
+    [`notifications`, Ne],
+    [`library`, Pe],
+    [`downloads`, Fe],
+    [`system`, Ie],
+    [`about`, Le],
+    [`egStaff`, Re],
+    [`ldFlags`, ze],
+    [`advancedPerf`, Be],
+    [`v1Migration`, Ve],
+    [`releaseNotes`, He],
+    [`feedbackHistory`, Ue],
   ];
-function Re() {
-  for (let [e, t] of Le)
+function Ge() {
+  for (let [e, t] of We)
     t.preload().catch((t) => {
       T(`warn`, `Settings.PanePreloadFailed`, `settings pane preload failed: ${e}`, {
         ...j(t),
@@ -651,80 +699,82 @@ function Re() {
       });
     });
 }
-function ze() {
-  return F() === `Linux`;
+function Ke() {
+  return N() === `Linux`;
 }
-function Be() {
-  return ze();
+function qe() {
+  return Ke();
 }
-function Ve({ onNavigate: e }) {
-  let { t } = I([`settings`, `whatsNew`, `feedback`, `importScan`, `externalLibrary`]),
-    [n, i] = (0, B.useState)(``),
-    [a, o] = (0, B.useState)(-1),
-    [s, l] = (0, B.useState)(null),
-    u = t,
-    { eligible: d } = c(),
-    f = Be(),
-    p = _e(),
-    m = N((e) => e.phase === `authenticated`),
-    h = (0, B.useMemo)(() => {
+function Je({ onNavigate: e }) {
+  let { t } = P([`settings`, `whatsNew`, `feedback`, `importScan`, `externalLibrary`]),
+    [n, r] = (0, R.useState)(``),
+    [a, s] = (0, R.useState)(-1),
+    [c, u] = (0, R.useState)(null),
+    d = t,
+    { eligible: f } = l(),
+    p = qe(),
+    m = we(),
+    h = oe((e) => e.phase === `authenticated`),
+    g = _e(o, !1),
+    _ = (0, R.useMemo)(() => {
       let e = new Set();
       return (
-        d || e.add(`egStaff`),
-        f || e.add(`system`),
-        r(n, u).filter(
+        f || e.add(`egStaff`),
+        p || e.add(`system`),
+        i(n, d).filter(
           (t) =>
             !e.has(t.pane) &&
-            (p || t.id !== `keep-running`) &&
-            (m || t.id !== `manual-applications`),
+            (m || t.id !== `keep-running`) &&
+            (h || t.id !== `manual-applications`) &&
+            (g || t.id !== `whats-new`),
         )
       );
-    }, [n, u, d, f, p, m]),
-    g = n.trim().length > 0;
-  (0, B.useEffect)(() => o(-1), [n]);
-  let _ = (0, B.useRef)(null);
-  (0, B.useEffect)(() => {
-    if (!g) return;
+    }, [n, d, f, p, m, h, g]),
+    v = n.trim().length > 0;
+  (0, R.useEffect)(() => s(-1), [n]);
+  let y = (0, R.useRef)(null);
+  (0, R.useEffect)(() => {
+    if (!v) return;
     let e = (e) => {
-      _.current?.contains(e.target) || i(``);
+      y.current?.contains(e.target) || r(``);
     };
     return (
       document.addEventListener(`pointerdown`, e),
       () => document.removeEventListener(`pointerdown`, e)
     );
-  }, [g]);
-  let v = (0, B.useCallback)(
+  }, [v]);
+  let b = (0, R.useCallback)(
     (t) => {
-      e(t.pane), i(``), l(t.id);
+      e(t.pane), r(``), u(t.id);
     },
     [e],
   );
   return {
-    containerRef: _,
+    containerRef: y,
     query: n,
-    setQuery: i,
-    results: h,
-    isOpen: g,
+    setQuery: r,
+    results: _,
+    isOpen: v,
     activeIndex: a,
-    setActiveIndex: o,
-    onKeyDown: (0, B.useCallback)(
+    setActiveIndex: s,
+    onKeyDown: (0, R.useCallback)(
       (e) => {
-        if (g) {
+        if (v) {
           if (e.key === `ArrowDown` || e.key === `ArrowUp`) {
-            if ((e.preventDefault(), h.length === 0)) return;
+            if ((e.preventDefault(), _.length === 0)) return;
             let t = e.key === `ArrowDown` ? 1 : -1;
-            o((e) => (e < 0 ? (t > 0 ? 0 : h.length - 1) : (e + t + h.length) % h.length));
+            s((e) => (e < 0 ? (t > 0 ? 0 : _.length - 1) : (e + t + _.length) % _.length));
           } else if (e.key === `Enter`) {
-            let t = h[a] ?? (h.length === 1 ? h[0] : void 0);
-            t && (e.preventDefault(), v(t));
-          } else e.key === `Escape` && (e.preventDefault(), e.stopPropagation(), i(``));
+            let t = _[a] ?? (_.length === 1 ? _[0] : void 0);
+            t && (e.preventDefault(), b(t));
+          } else e.key === `Escape` && (e.preventDefault(), e.stopPropagation(), r(``));
         }
       },
-      [g, h, a, v],
+      [v, _, a, b],
     ),
-    jumpTo: v,
-    pendingTarget: s,
-    clearPendingTarget: (0, B.useCallback)(() => l(null), []),
+    jumpTo: b,
+    pendingTarget: c,
+    clearPendingTarget: (0, R.useCallback)(() => u(null), []),
   };
 }
 var Y = { layout: `gmxeNcSt`, rail: `TNRxUXz3`, panel: `ZWqi88Yf MElDGyMm` },
@@ -736,8 +786,8 @@ var Y = { layout: `gmxeNcSt`, rail: `TNRxUXz3`, panel: `ZWqi88Yf MElDGyMm` },
     pane: `lmvc4pZW`,
     empty: `SbOrqMRY`,
   };
-function He({ results: e, activeIndex: t, onSelect: n, onHover: r }) {
-  let { t: i } = I(`settings`);
+function Ye({ results: e, activeIndex: t, onSelect: n, onHover: r }) {
+  let { t: i } = P(`settings`);
   return e.length === 0
     ? (0, U.jsx)(`div`, {
         className: X.results,
@@ -746,7 +796,7 @@ function He({ results: e, activeIndex: t, onSelect: n, onHover: r }) {
           className: X.empty,
           role: `status`,
           "data-testid": E.settingsPage.searchNoResults,
-          children: (0, U.jsx)(f, {
+          children: (0, U.jsx)(p, {
             as: `span`,
             variant: `ui-md`,
             color: `secondary`,
@@ -774,14 +824,14 @@ function He({ results: e, activeIndex: t, onSelect: n, onHover: r }) {
               },
               onMouseEnter: () => r(i),
               children: [
-                (0, U.jsx)(f, {
+                (0, U.jsx)(p, {
                   as: `span`,
                   variant: `ui-md`,
                   color: `primary`,
                   className: X.label,
                   children: e.label,
                 }),
-                (0, U.jsx)(f, {
+                (0, U.jsx)(p, {
                   as: `span`,
                   variant: `ui-sm`,
                   color: `secondary`,
@@ -796,8 +846,8 @@ function He({ results: e, activeIndex: t, onSelect: n, onHover: r }) {
       });
 }
 var Z = { nav: `pYXSo04i`, item: `yG2uH9Jq`, icon: `b15WQsLm`, label: `oq0PfwR5` };
-function Ue({ items: e, active: t, onSelect: n, className: r }) {
-  let i = (0, B.useRef)(null),
+function Xe({ items: e, active: t, onSelect: n, className: r }) {
+  let i = (0, R.useRef)(null),
     a = (t, r) => {
       let a = t.key === `ArrowDown` ? 1 : t.key === `ArrowUp` ? -1 : 0;
       if (a === 0) return;
@@ -814,7 +864,7 @@ function Ue({ items: e, active: t, onSelect: n, className: r }) {
     children: e.map(({ id: e, label: r, Icon: i }, o) => {
       let s = e === t;
       return (0, U.jsxs)(
-        g,
+        _,
         {
           as: `button`,
           type: `button`,
@@ -830,7 +880,7 @@ function Ue({ items: e, active: t, onSelect: n, className: r }) {
           onKeyDown: (e) => a(e, o),
           children: [
             (0, U.jsx)(i, { className: Z.icon }),
-            (0, U.jsx)(f, { as: `span`, variant: `ui-md`, className: Z.label, children: r }),
+            (0, U.jsx)(p, { as: `span`, variant: `ui-md`, className: Z.label, children: r }),
           ],
         },
         e,
@@ -838,8 +888,8 @@ function Ue({ items: e, active: t, onSelect: n, className: r }) {
     }),
   });
 }
-var We = { sidebar: `VszBkpUZ`, searchArea: `Chat2ASC` };
-function Ge({
+var Ze = { sidebar: `VszBkpUZ`, searchArea: `Chat2ASC` };
+function Qe({
   items: e,
   active: t,
   onSelect: n,
@@ -854,21 +904,21 @@ function Ge({
   searchAreaRef: d,
   className: f,
 }) {
-  let { t: m } = I(`settings`);
+  let { t: p } = P(`settings`);
   return (0, U.jsxs)(`div`, {
-    className: [We.sidebar, f ?? ``].filter(Boolean).join(` `),
+    className: [Ze.sidebar, f ?? ``].filter(Boolean).join(` `),
     children: [
       (0, U.jsxs)(`div`, {
-        className: We.searchArea,
+        className: Ze.searchArea,
         ref: d,
         children: [
-          (0, U.jsx)(p, {
+          (0, U.jsx)(m, {
             size: `md`,
             value: r,
             onChange: i,
             onKeyDown: c,
-            placeholder: m(`search.placeholder`),
-            "aria-label": m(`search.label`),
+            placeholder: p(`search.placeholder`),
+            "aria-label": p(`search.label`),
             role: `combobox`,
             "aria-expanded": o,
             "aria-controls": `settings-search-results`,
@@ -876,10 +926,10 @@ function Ge({
             "aria-autocomplete": `list`,
             "data-testid": E.settingsPage.search,
           }),
-          o && (0, U.jsx)(He, { results: a, activeIndex: s, onSelect: l, onHover: u }),
+          o && (0, U.jsx)(Ye, { results: a, activeIndex: s, onSelect: l, onHover: u }),
         ],
       }),
-      (0, U.jsx)(Ue, { items: e, active: t, onSelect: n }),
+      (0, U.jsx)(Xe, { items: e, active: t, onSelect: n }),
     ],
   });
 }
@@ -892,10 +942,10 @@ var Q = {
   content: `uFBeeV74`,
 };
 function $({ title: e, onBack: t, children: n }) {
-  let { t: r } = I(`common`),
-    i = (0, B.useRef)(null);
+  let { t: r } = P(`common`),
+    i = (0, R.useRef)(null);
   return (
-    (0, B.useEffect)(() => {
+    (0, R.useEffect)(() => {
       i.current?.focus({ preventScroll: !0 });
     }, []),
     (0, U.jsxs)(`div`, {
@@ -912,7 +962,7 @@ function $({ title: e, onBack: t, children: n }) {
             "data-testid": E.settingsPage.subviewBack,
             children: [
               (0, U.jsx)(S, { width: 12, height: 12, className: Q.chevron }),
-              (0, U.jsx)(f, {
+              (0, U.jsx)(p, {
                 as: `span`,
                 variant: `ui-md`,
                 color: `primary`,
@@ -921,7 +971,7 @@ function $({ title: e, onBack: t, children: n }) {
             ],
           }),
         }),
-        (0, U.jsx)(f, {
+        (0, U.jsx)(p, {
           as: `h3`,
           variant: `eyebrow-sm`,
           color: `secondary`,
@@ -933,67 +983,67 @@ function $({ title: e, onBack: t, children: n }) {
     })
   );
 }
-var Ke = 120,
-  qe = {
+var $e = 120,
+  et = {
     releaseNotes: `release-notes`,
     feedbackHistory: `feedback-history`,
     ldFlags: `launchdarkly-configs`,
     advancedPerformance: `advanced-performance`,
     v1Migration: `v1-migration`,
   },
-  Je = `[data-slot="control"] button`;
-function Ye({
+  tt = `[data-slot="control"] button`;
+function nt({
   isOpen: e,
-  onClose: r,
-  initialPane: a = `general`,
-  initialTarget: o = null,
-  onPaneChange: s,
+  onClose: t,
+  initialPane: i = `general`,
+  initialTarget: a = null,
+  onPaneChange: o,
 }) {
-  let { t: l } = I([`settings`, `whatsNew`, `feedback`]),
-    [u, d] = (0, B.useState)(a),
-    f = (0, B.useCallback)(
+  let { t: s } = P([`settings`, `whatsNew`, `feedback`]),
+    [u, d] = (0, R.useState)(i),
+    f = (0, R.useCallback)(
       (e) => {
-        d(e), s?.(e);
+        d(e), o?.(e);
       },
-      [s],
+      [o],
     ),
-    p = (0, B.useRef)(null),
-    [h, g] = (0, B.useState)(null),
-    _ = F(),
-    x = _ !== null && _ !== `Windows`;
-  (0, B.useEffect)(() => {
-    x && g((e) => (e === `advancedPerformance` ? null : e));
-  }, [x]);
-  let S = Ve({
+    p = (0, R.useRef)(null),
+    [m, g] = (0, R.useState)(null),
+    _ = N(),
+    v = _ !== null && _ !== `Windows`;
+  (0, R.useEffect)(() => {
+    v && g((e) => (e === `advancedPerformance` ? null : e));
+  }, [v]);
+  let x = Je({
       onNavigate: (e) => {
         g(null), f(e);
       },
     }),
-    C = (0, B.useCallback)((e) => p.current?.querySelector(`#${CSS.escape(e)}`) ?? null, []),
-    w = (0, B.useCallback)(
+    S = (0, R.useCallback)((e) => p.current?.querySelector(`#${CSS.escape(e)}`) ?? null, []),
+    C = (0, R.useCallback)(
       (e) => {
-        let t = C(e);
+        let t = S(e);
         t &&
           (t.scrollIntoView({ block: `center`, behavior: `smooth` }),
           t.classList.remove(G.flash),
           t.offsetWidth,
           t.classList.add(G.flash));
       },
-      [C],
+      [S],
     ),
-    E = (0, B.useCallback)(
+    w = (0, R.useCallback)(
       (e, t) => {
         let n = 0,
           r = 0,
           i = () => {
             (n += 1),
-              C(e)
+              S(e)
                 ? t()
-                : n >= Ke
+                : n >= $e
                   ? (T(
                       `warn`,
                       `Settings.RowWaitTimedOut`,
-                      `settings row ${e} never rendered within ${Ke} frames`,
+                      `settings row ${e} never rendered within ${$e} frames`,
                       { context: { row_id: e, frames: n } },
                     ),
                     t())
@@ -1001,32 +1051,32 @@ function Ye({
           };
         return (r = requestAnimationFrame(i)), () => cancelAnimationFrame(r);
       },
-      [C],
+      [S],
     ),
-    D = (0, B.useRef)(null),
-    O = (0, B.useCallback)(() => {
-      (D.current = h), g(null);
-    }, [h]);
-  (0, B.useEffect)(() => {
-    if (!S.pendingTarget) return;
-    let e = S.pendingTarget;
-    return E(e, () => {
-      S.clearPendingTarget(), w(e);
+    E = (0, R.useRef)(null),
+    D = (0, R.useCallback)(() => {
+      (E.current = m), g(null);
+    }, [m]);
+  (0, R.useEffect)(() => {
+    if (!x.pendingTarget) return;
+    let e = x.pendingTarget;
+    return w(e, () => {
+      x.clearPendingTarget(), C(e);
     });
-  }, [S.pendingTarget, S.clearPendingTarget, w, E]),
-    (0, B.useEffect)(() => {
-      if (e && o) return E(o, () => w(o));
-    }, [e, o, w, E]),
-    (0, B.useEffect)(() => {
-      if (e) return i(Re);
+  }, [x.pendingTarget, x.clearPendingTarget, C, w]),
+    (0, R.useEffect)(() => {
+      if (e && a) return w(a, () => C(a));
+    }, [e, a, C, w]),
+    (0, R.useEffect)(() => {
+      if (e) return n(Ge);
     }, [e]);
-  let { eligible: k, settled: A } = c(),
-    j = Be(),
-    M = k || (u === `egStaff` && !A),
-    N = u === `egStaff` && !M ? `general` : u,
-    P = k || (h !== `ldFlags` && h !== `advancedPerformance` && h !== `v1Migration`) ? h : null;
-  (0, B.useEffect)(() => {
-    if (h === P) return;
+  let { eligible: O, settled: oe } = l(),
+    k = qe(),
+    A = O || (u === `egStaff` && !oe),
+    j = u === `egStaff` && !A ? `general` : u,
+    M = O || (m !== `ldFlags` && m !== `advancedPerformance` && m !== `v1Migration`) ? m : null;
+  (0, R.useEffect)(() => {
+    if (m === M) return;
     g(null);
     let e = document.activeElement;
     (e === document.body || p.current?.contains(e)) &&
@@ -1034,120 +1084,120 @@ function Ye({
         ?.closest(`[role="dialog"]`)
         ?.querySelector(`[role="tab"][aria-selected="true"]`)
         ?.focus();
-  }, [h, P]),
-    (0, B.useEffect)(() => {
+  }, [m, M]),
+    (0, R.useEffect)(() => {
       p.current && (p.current.scrollTop = 0);
-    }, [N, P]),
-    (0, B.useEffect)(() => {
-      let e = D.current;
-      (D.current = null),
-        h === null &&
+    }, [j, M]),
+    (0, R.useEffect)(() => {
+      let e = E.current;
+      (E.current = null),
+        m === null &&
           e !== null &&
           (
-            C(qe[e])?.querySelector(Je) ??
+            S(et[e])?.querySelector(tt) ??
             p.current
               ?.closest(`[role="dialog"]`)
               ?.querySelector(`[role="tab"][aria-selected="true"]`)
           )?.focus();
-    }, [h, C]);
-  let { entries: ae, ready: oe } = t(`history`, null),
-    se = [
-      { id: `general`, label: l(`settings:nav.general`), Icon: te },
-      { id: `navigation`, label: l(`settings:nav.navigation`), Icon: v },
-      { id: `notifications`, label: l(`settings:nav.notifications`), Icon: ne },
-      { id: `library`, label: l(`settings:nav.library`), Icon: y },
-      { id: `downloads`, label: l(`settings:nav.downloads`), Icon: b },
-      ...(j ? [{ id: `system`, label: l(`settings:nav.system`), Icon: re }] : []),
-      { id: `about`, label: l(`settings:nav.about`), Icon: ee },
-      ...(M ? [{ id: `egStaff`, label: l(`settings:nav.debug`), Icon: ie }] : []),
+    }, [m, S]);
+  let { entries: se, ready: ce } = c(`history`, null),
+    le = [
+      { id: `general`, label: s(`settings:nav.general`), Icon: ne },
+      { id: `navigation`, label: s(`settings:nav.navigation`), Icon: y },
+      { id: `notifications`, label: s(`settings:nav.notifications`), Icon: re },
+      { id: `library`, label: s(`settings:nav.library`), Icon: b },
+      { id: `downloads`, label: s(`settings:nav.downloads`), Icon: ee },
+      ...(k ? [{ id: `system`, label: s(`settings:nav.system`), Icon: ie }] : []),
+      { id: `about`, label: s(`settings:nav.about`), Icon: te },
+      ...(A ? [{ id: `egStaff`, label: s(`settings:nav.debug`), Icon: ae }] : []),
     ];
-  return (0, U.jsx)(m, {
+  return (0, U.jsx)(h, {
     isOpen: e,
-    onClose: r,
-    title: l(`settings:title`),
+    onClose: t,
+    title: s(`settings:title`),
     size: `xl`,
     variant: `spacious`,
     "data-testid": `settings-modal`,
     children: (0, U.jsxs)(`div`, {
       className: Y.layout,
       children: [
-        (0, U.jsx)(Ge, {
-          items: se,
-          active: N,
+        (0, U.jsx)(Qe, {
+          items: le,
+          active: j,
           onSelect: (e) => {
             g(null), f(e);
           },
-          searchAreaRef: S.containerRef,
-          search: S.query,
-          onSearchChange: S.setQuery,
-          searchResults: S.results,
-          searchOpen: S.isOpen,
-          activeIndex: S.activeIndex,
-          onSearchKeyDown: S.onKeyDown,
-          onResultSelect: S.jumpTo,
-          onResultHover: S.setActiveIndex,
+          searchAreaRef: x.containerRef,
+          search: x.query,
+          onSearchChange: x.setQuery,
+          searchResults: x.results,
+          searchOpen: x.isOpen,
+          activeIndex: x.activeIndex,
+          onSearchKeyDown: x.onKeyDown,
+          onResultSelect: x.jumpTo,
+          onResultHover: x.setActiveIndex,
           className: Y.rail,
         }),
         (0, U.jsx)(`div`, {
           ref: p,
           className: Y.panel,
           role: `tabpanel`,
-          id: `settings-panel-${N}`,
-          "aria-labelledby": `settings-tab-${N}`,
+          id: `settings-panel-${j}`,
+          "aria-labelledby": `settings-tab-${j}`,
           children: (0, U.jsx)(
-            n,
+            r,
             {
-              children: (0, U.jsxs)(B.Suspense, {
+              children: (0, U.jsxs)(R.Suspense, {
                 fallback: null,
                 children: [
-                  P === `releaseNotes` &&
+                  M === `releaseNotes` &&
                     (0, U.jsx)($, {
-                      title: l(`whatsNew:releaseNotes`),
-                      onBack: O,
-                      children: (0, U.jsx)(Fe, { entries: ae, loading: !oe, embedded: !0 }),
+                      title: s(`whatsNew:releaseNotes`),
+                      onBack: D,
+                      children: (0, U.jsx)(He, { entries: se, loading: !ce, embedded: !0 }),
                     }),
-                  P === `feedbackHistory` &&
+                  M === `feedbackHistory` &&
                     (0, U.jsx)($, {
-                      title: l(`feedback:history.settingLabel`),
-                      onBack: O,
-                      children: (0, U.jsx)(Ie, { onClose: O, embedded: !0 }),
+                      title: s(`feedback:history.settingLabel`),
+                      onBack: D,
+                      children: (0, U.jsx)(Ue, { onClose: D, embedded: !0 }),
                     }),
-                  P === `ldFlags` &&
+                  M === `ldFlags` &&
                     (0, U.jsx)($, {
-                      title: l(`settings:developer.launchDarklyConfigs`),
-                      onBack: O,
-                      children: (0, U.jsx)(Me, {}),
+                      title: s(`settings:developer.launchDarklyConfigs`),
+                      onBack: D,
+                      children: (0, U.jsx)(ze, {}),
                     }),
-                  P === `advancedPerformance` &&
+                  M === `advancedPerformance` &&
                     (0, U.jsx)($, {
-                      title: l(`settings:performanceProfile.advancedOptions.modalTitle`),
-                      onBack: O,
-                      children: (0, U.jsx)(Ne, {}),
+                      title: s(`settings:performanceProfile.advancedOptions.modalTitle`),
+                      onBack: D,
+                      children: (0, U.jsx)(Be, {}),
                     }),
-                  P === `v1Migration` &&
+                  M === `v1Migration` &&
                     (0, U.jsx)($, {
-                      title: l(`settings:developer.v1Migration.heading`),
-                      onBack: O,
-                      children: (0, U.jsx)(Pe, {}),
+                      title: s(`settings:developer.v1Migration.heading`),
+                      onBack: D,
+                      children: (0, U.jsx)(Ve, {}),
                     }),
-                  P === null &&
+                  M === null &&
                     (0, U.jsxs)(U.Fragment, {
                       children: [
-                        N === `general` && (0, U.jsx)(Te, {}),
-                        N === `navigation` && (0, U.jsx)(Ee, {}),
-                        N === `notifications` && (0, U.jsx)(De, {}),
-                        N === `library` && (0, U.jsx)(J, {}),
-                        N === `downloads` && (0, U.jsx)(Oe, {}),
-                        N === `system` && j && (0, U.jsx)(ke, {}),
-                        N === `egStaff` &&
-                          k &&
-                          (0, U.jsx)(je, {
+                        j === `general` && (0, U.jsx)(je, {}),
+                        j === `navigation` && (0, U.jsx)(Me, {}),
+                        j === `notifications` && (0, U.jsx)(Ne, {}),
+                        j === `library` && (0, U.jsx)(Pe, {}),
+                        j === `downloads` && (0, U.jsx)(Fe, {}),
+                        j === `system` && k && (0, U.jsx)(Ie, {}),
+                        j === `egStaff` &&
+                          O &&
+                          (0, U.jsx)(Re, {
                             onViewLdFlags: () => g(`ldFlags`),
                             onViewAdvancedPerformance: () => g(`advancedPerformance`),
                             onViewV1Migration: () => g(`v1Migration`),
                           }),
-                        N === `about` &&
-                          (0, U.jsx)(Ae, {
+                        j === `about` &&
+                          (0, U.jsx)(Le, {
                             onViewReleaseNotes: () => g(`releaseNotes`),
                             onViewFeedbackHistory: () => g(`feedbackHistory`),
                           }),
@@ -1156,12 +1206,12 @@ function Ye({
                 ],
               }),
             },
-            `${N}:${P ?? ``}`,
+            `${j}:${M ?? ``}`,
           ),
         }),
       ],
     }),
   });
 }
-export { Ye as SettingsModal, V as a, W as i, ge as n, K as r, ze as t };
+export { nt as SettingsModal, V as a, W as i, Ce as n, K as r, Ke as t };
 //# sourceMappingURL=SettingsModal.js.map
