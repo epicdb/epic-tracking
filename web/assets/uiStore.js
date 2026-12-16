@@ -1,5 +1,5 @@
-import { c as e, i as t } from "./global.js";
-import { It as n } from "./notificationStore.js";
+import { i as e, l as t } from "./global.js";
+import { Lt as n } from "./notificationStore.js";
 import { j as r } from "./ipc.js";
 import { n as i } from "./bindings.js";
 import { n as a, t as o } from "./unwrapResult.js";
@@ -25,8 +25,8 @@ function c(e, t) {
   return `${e}_${t ?? `anonymous`}`;
 }
 var l = `EGS_UI_PREFS`;
-function u(t, r, i) {
-  e(i instanceof o ? `warn` : `debug`, t, r, n(i));
+function u(e, r, i) {
+  t(i instanceof o ? `warn` : `debug`, e, r, n(i));
 }
 function d(e) {
   return {
@@ -47,7 +47,7 @@ function d(e) {
     clipsExpiryReminderShown: e.clipsExpiryReminderShown,
   };
 }
-var f = t()(
+var f = e()(
   r(
     (e) => ({
       ...s,
@@ -106,23 +106,23 @@ async function p() {
   }
 }
 var m = 0;
-async function h(t) {
+async function h(e) {
   let r = ++m;
   try {
-    let n = c(l, t),
+    let n = c(l, e),
       o = a(await i.getUiPreferences(n));
     if (r !== m) {
-      e(
+      t(
         `debug`,
         `App.UiStateLoadSuperseded`,
         `dropped a UI preferences load an account switch overtook`,
       );
       return;
     }
-    f.setState({ ...s, ...o, accountId: t, preferencesLoaded: !0, preferencesAccountId: t });
+    f.setState({ ...s, ...o, accountId: e, preferencesLoaded: !0, preferencesAccountId: e });
   } catch (i) {
     if (r !== m) {
-      e(
+      t(
         `debug`,
         `App.UiStateLoadSuperseded`,
         `dropped a failed UI preferences load an account switch overtook`,
@@ -130,7 +130,7 @@ async function h(t) {
       );
       return;
     }
-    f.setState({ ...s, accountId: t, preferencesLoaded: !0, preferencesAccountId: null }),
+    f.setState({ ...s, accountId: e, preferencesLoaded: !0, preferencesAccountId: null }),
       u(`App.UiStateLoadFailed`, `Failed to load persisted UI state (expected in browser mode)`, i);
   }
 }

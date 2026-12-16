@@ -1,8 +1,8 @@
 import { r as e } from "./rolldown-runtime.js";
-import { I as t, L as n, Xn as r, _i as i } from "./main.js";
+import { I as t, L as n, Yn as r, _i as i } from "./main.js";
 import { n as a } from "./destroyFabWebview.js";
-import { S as o, c as s, n as c, x as l } from "./global.js";
-import { It as u } from "./notificationStore.js";
+import { C as o, S as s, l as c, n as l } from "./global.js";
+import { Lt as u } from "./notificationStore.js";
 import { h as d, n as f, v as p } from "./ipc.js";
 import { s as m } from "./hooks.js";
 import { a as h, t as g } from "./ContentCurtain.js";
@@ -13,7 +13,7 @@ function _(e = !0) {
 }
 var v = e(o(), 1),
   y = { revealedRoot: `hX3Jf8qV` },
-  b = l();
+  b = s();
 function x(e) {
   let t = e?.fabNavigation;
   return typeof t?.path == `string` ? t : void 0;
@@ -22,9 +22,9 @@ function S() {
   let { createWebview: e, showWebview: t } = r();
   _(), i(`fab`);
   let o = n(`fab`, a),
-    [l, S] = h(),
-    C = l.get(`listing`),
-    w = l.get(`view`) === `library`,
+    [s, S] = h(),
+    C = s.get(`listing`),
+    w = s.get(`view`) === `library`,
     T = x(m().state),
     E = a((e) => e.rebuildGeneration);
   return (
@@ -48,7 +48,7 @@ function S() {
             if (
               n ||
               (await f(`fab_webview`, { action: { navigate: T } }).catch((e) => {
-                s(`warn`, `Fab.NavigateFailed`, `open Fab route failed`, u(e));
+                c(`warn`, `Fab.NavigateFailed`, `open Fab route failed`, u(e));
               }),
               n)
             )
@@ -60,12 +60,12 @@ function S() {
               (C
                 ? (r(),
                   await f(`fab_webview`, { action: { openListing: C } }).catch((e) => {
-                    s(`warn`, `Fab.ListingOpenFailed`, `open Fab listing failed`, u(e));
+                    c(`warn`, `Fab.ListingOpenFailed`, `open Fab listing failed`, u(e));
                   }))
                 : w &&
                   (r(),
                   await f(`fab_webview`, { action: `openLibrary` }).catch((e) => {
-                    s(`warn`, `Fab.LibraryOpenFailed`, `open Fab library failed`, u(e));
+                    c(`warn`, `Fab.LibraryOpenFailed`, `open Fab library failed`, u(e));
                   })));
         })(),
         () => {
@@ -79,7 +79,7 @@ function S() {
     (0, b.jsx)(`div`, {
       className: y.revealedRoot,
       "data-component": `FabPage`,
-      "data-testid": c.pages.fab,
+      "data-testid": l.pages.fab,
       children: (0, b.jsx)(g, { visible: o, overlayId: `content-curtain-fab` }),
     })
   );

@@ -1,8 +1,8 @@
 import { r as e } from "./rolldown-runtime.js";
 import { L as t, f as n } from "./eds.js";
-import { Ft as r, It as i, L as a } from "./notificationStore.js";
+import { It as r, Lt as i, R as a } from "./notificationStore.js";
 import { n as o, t as s } from "./linux-unavailable-apps.js";
-import { S as c, c as l, x as u } from "./global.js";
+import { C as c, S as l, l as u } from "./global.js";
 import { B as d } from "./EdsViewModeSelect.js";
 import { n as f } from "./bindings.js";
 import { n as p } from "./unwrapResult.js";
@@ -67,18 +67,28 @@ var g = [
       owner: `backend/src/download/assembler.rs (disk_profile_enabled)`,
     },
     {
-      key: `download-repair-local-reuse-enabled`,
-      type: `boolean`,
-      defaultValue: !1,
-      description: `Holdout gate for local reuse in automatic repair (#9380): on, a repair after an install or update rebuilds a bad file's chunks that are still intact on disk and downloads only the rest; off, it downloads every chunk of the bad file. Read once per repair attempt.`,
-      owner: `backend/src/download/perf_flags.rs (PerfFlags::read)`,
+      key: `exp-download-repair-local-reuse`,
+      type: `json`,
+      defaultValue: null,
+      description:
+        "A/B experiment (ADR-0155): automatic repair's local reuse holdout (#9380). Bucket `on` makes a repair after an install or update rebuild a bad file's chunks that are still intact on disk and download only the rest; `control`, and every machine not enrolled, downloads every chunk of the bad file. Read once per repair attempt.",
+      owner: `backend/src/experiments (read in backend/src/download/perf_flags.rs)`,
     },
     {
-      key: `download-slot-release-enabled`,
-      type: `boolean`,
-      defaultValue: !1,
-      description: `Holdout gate for releasing a chunk request's concurrency slot when its body arrives (#9320): on, the chunk is decoded and stored after the slot goes back to the next request; off, the slot is held until the chunk is stored. Read once per download.`,
-      owner: `backend/src/download/perf_flags.rs (PerfFlags::read)`,
+      key: `exp-download-reuse-hash`,
+      type: `json`,
+      defaultValue: null,
+      description:
+        "A/B experiment (ADR-0155): the update reuse hash check's holdout (#9381). Bucket `on` hashes every chunk an update reuses from the old install before reading it into a new file, and downloads one that fails instead; `control`, and every machine not enrolled, reuses a chunk when the old file is long enough. Read once per update.",
+      owner: `backend/src/experiments (read in backend/src/download/perf_flags.rs)`,
+    },
+    {
+      key: `exp-download-slot-release`,
+      type: `json`,
+      defaultValue: null,
+      description:
+        "A/B experiment (ADR-0155): the slot release holdout (#9320). Bucket `on` gives a chunk request's concurrency slot back when its body arrives, and decodes and stores the chunk after; `control`, and every machine not enrolled, holds the slot until the chunk is stored. Read once per download.",
+      owner: `backend/src/experiments (read in backend/src/download/perf_flags.rs)`,
     },
     {
       key: `exp-h2-ping-wake-rebuild`,
@@ -86,13 +96,6 @@ var g = [
       defaultValue: null,
       description:
         "A/B experiment config (ADR-0155, #9163). Bucket `on` makes the download clients PING their HTTP/2 connections every 10 s and drop one unanswered for 5 s, and replaces the clients after the machine wakes or a network wait ends, sending the requests in flight again. Control keeps one unPINGed client. Read when a chunk download starts.",
-      owner: `backend/src/download/perf_flags.rs (PerfFlags::read)`,
-    },
-    {
-      key: `update-reuse-hash-enabled`,
-      type: `boolean`,
-      defaultValue: !1,
-      description: `Holdout gate for hashing the chunks an update reuses from the old install (#9381): on, every reused chunk is hashed before it is read into a new file, and one that fails is downloaded instead; off, reuse checks only that the old file is long enough. Read once per update.`,
       owner: `backend/src/download/perf_flags.rs (PerfFlags::read)`,
     },
     {
@@ -431,7 +434,7 @@ var g = [
   ],
   _ = e(c(), 1),
   v = { valueLine: `H2qNxmo9`, value: `-u-aVIbP` },
-  y = u();
+  y = l();
 function b(e, t, n) {
   return e.overridden
     ? `overridden`
@@ -471,7 +474,7 @@ var C = {
 function T() {
   let { t: e } = d(`settings`),
     [o, s] = (0, _.useState)(null),
-    [c, u] = (0, _.useState)(null),
+    [c, l] = (0, _.useState)(null),
     [g, x] = (0, _.useState)(null),
     [T, E] = (0, _.useState)(!1),
     [D, O] = (0, _.useState)(!0);
@@ -480,7 +483,7 @@ function T() {
       let e = !1;
       return (
         (async () => {
-          l(`info`, `Settings.Staff.FlagViewerOpened`, `user opened LD flag viewer in Settings`);
+          u(`info`, `Settings.Staff.FlagViewerOpened`, `user opened LD flag viewer in Settings`);
           try {
             let [t, n] = await Promise.all([f.getFeatureFlags(), f.getFlagOverrides()]),
               r = p(t),
@@ -499,7 +502,7 @@ function T() {
                   };
                 })
                 .sort((e, t) => e.name.localeCompare(t.name));
-            l(`info`, `Settings.Staff.FlagViewerLoaded`, `LD flag viewer populated`, {
+            u(`info`, `Settings.Staff.FlagViewerLoaded`, `LD flag viewer populated`, {
               count: d.length,
               status: r.status,
               context: {
@@ -510,9 +513,9 @@ function T() {
                 flagKeys: d.map((e) => e.name).join(`,`),
               },
             }),
-              e || (s(d), u(r.source), E(r.live));
+              e || (s(d), l(r.source), E(r.live));
           } catch (t) {
-            l(
+            u(
               a(t) ? `warn` : `error`,
               `Settings.Staff.FlagViewerReadFailed`,
               `LD flag viewer: failed to read flags from backend`,
@@ -527,14 +530,14 @@ function T() {
           try {
             let t = p(await f.getAbsentFlagKeys());
             if (e || !t) return;
-            l(`info`, `Settings.Staff.FlagViewerPresenceChecked`, `LD flag presence checked`, {
+            u(`info`, `Settings.Staff.FlagViewerPresenceChecked`, `LD flag presence checked`, {
               count: t.length,
               context: { absentKeys: t.join(`,`) },
             }),
               e || x(new Set(t));
           } catch (t) {
             if (e) return;
-            l(
+            u(
               `warn`,
               `Settings.Staff.FlagViewerPresenceCheckFailed`,
               `LD flag presence check failed`,

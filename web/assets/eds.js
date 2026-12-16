@@ -1,5 +1,5 @@
 import { r as e } from "./rolldown-runtime.js";
-import { S as t, c as n, n as r, r as i, x as a } from "./global.js";
+import { C as t, S as n, l as r, n as i, r as a } from "./global.js";
 import {
   $ as o,
   B as s,
@@ -42,7 +42,7 @@ import { B as se, E as ce, r as le } from "./EdsViewModeSelect.js";
 import { t as ue } from "./useOverlayRegion.js";
 var F = e(t(), 1),
   de = { skeleton: `_0toeyjks`, edsSkeletonPulse: `Wt6pYsEE` },
-  I = a(),
+  I = n(),
   fe = (0, F.forwardRef)(function ({ sizeVar: e, size: t, className: n, style: r, ...i }, a) {
     let o = e ?? (t === void 0 ? void 0 : `${t}px`),
       s = { ...r };
@@ -775,14 +775,14 @@ var ze = {
     current: `currentColor`,
   },
   He = new Set();
-function Ue({ name: e, size: t = `md`, color: r = `current`, className: i, style: a, ...o }) {
+function Ue({ name: e, size: t = `md`, color: n = `current`, className: i, style: a, ...o }) {
   let s = ze[e];
   if (!s)
     return (
-      He.has(e) || (He.add(e), n(`debug`, `App.IconNotFound`, `Unknown icon name: "${e}"`)), null
+      He.has(e) || (He.add(e), r(`debug`, `App.IconNotFound`, `Unknown icon name: "${e}"`)), null
     );
   let c = Be[t],
-    l = Ve[r];
+    l = Ve[n];
   return (0, I.jsx)(s, {
     "data-component": `EdsIcon`,
     "data-testid": `icon-${e}`,
@@ -929,13 +929,13 @@ function Ye({
     ],
   });
 }
-var Xe = i(),
+var Xe = a(),
   Ze = { strip: `QGRn-1eg` };
 function Qe() {
   return (0, I.jsx)(`div`, {
     className: Ze.strip,
     "data-tauri-drag-region": !0,
-    "data-testid": r.overlayDragStrip,
+    "data-testid": i.overlayDragStrip,
   });
 }
 function $e(e) {

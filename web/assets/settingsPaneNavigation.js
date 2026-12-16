@@ -45,7 +45,7 @@ const __vite__mapDeps = (
       "assets/engineInstallRoot.js",
       "assets/useEnginePlugins.js",
       "assets/useOpenInstallLocation.css",
-      "assets/dist-js-CG_FzqL8.js",
+      "assets/dist-js-DI1cNxG7.js",
       "assets/components.js",
       "assets/hooks.js",
       "assets/ContentCurtain.js",
@@ -63,26 +63,26 @@ import { n as e, r as t } from "./rolldown-runtime.js";
 import { L as n, N as r, h as i } from "./eds.js";
 import {
   Ci as a,
-  Dr as o,
-  Ei as s,
+  Ei as o,
+  Er as s,
   Mi as c,
   Ni as l,
   Oi as u,
   Si as d,
-  _r as f,
-  bi as p,
-  hr as m,
+  bi as f,
+  cr as p,
+  gr as m,
   ki as h,
   lr as g,
   mr as _,
-  ur as v,
+  pr as v,
   vi as y,
   wi as b,
   xi as x,
 } from "./main.js";
 import { n as S } from "./useNonCabinedAccess.js";
 import { r as C } from "./uiStore.js";
-import { S as w, a as T, n as E, x as D } from "./global.js";
+import { C as w, S as T, n as E, o as D } from "./global.js";
 import { B as O } from "./EdsViewModeSelect.js";
 import { n as ee, r as k } from "./SettingsModal.js";
 import {
@@ -164,10 +164,10 @@ var K = {
     game: `settings:navigation.items.game`,
     divider: `settings:navigation.items.divider`,
   },
-  q = [...a, ...d, ...x, p],
-  J = D(),
+  q = [...a, ...d, ...x, f],
+  J = T(),
   Y = (0, V.lazy)(() =>
-    T(
+    D(
       () => import(`./TopBarEditor.js`).then((e) => ({ default: e.TopBarEditor })),
       __vite__mapDeps([
         0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24,
@@ -197,7 +197,7 @@ function te({ name: e }) {
     r = c((e) => e.preset),
     i = c((e) => e.applyPreset),
     a = r === e,
-    { allowed: o } = _();
+    { allowed: o } = v();
   return (0, J.jsxs)(`button`, {
     type: `button`,
     className: a ? `${H.presetCard} ${H.presetCardSelected}` : H.presetCard,
@@ -216,7 +216,7 @@ function te({ name: e }) {
       (0, J.jsx)(`span`, {
         className: H.presetIcons,
         "aria-hidden": `true`,
-        children: f(l[e], o)
+        children: m(l[e], o)
           .filter((e) => G(e) !== null)
           .map((e) => {
             let t = G(e);
@@ -231,8 +231,8 @@ function ne() {
     t = c((e) => e.preset),
     r = c((e) => e.selectCustom),
     i = c((e) => e.items),
-    { allowed: a } = _(),
-    o = i.filter((e) => G(e.id) !== null && m(e.id, a)),
+    { allowed: a } = v(),
+    o = i.filter((e) => G(e.id) !== null && _(e.id, a)),
     s = o.slice(0, Z),
     l = o.length - s.length,
     u = t === `custom`;
@@ -277,11 +277,11 @@ function re() {
     t = c((e) => e.preset),
     i = c((e) => e.resetToDefault),
     a = c(b),
-    u = c(s),
+    u = c(o),
     [d, f] = (0, V.useState)(!1),
-    p = S(),
-    m = p === `allowed`,
-    h = (0, V.useMemo)(() => (m ? X : X.filter((e) => o(l[e]))), [m]);
+    m = S(),
+    h = m === `allowed`,
+    g = (0, V.useMemo)(() => (h ? X : X.filter((e) => s(l[e]))), [h]);
   return (0, J.jsxs)(`div`, {
     className: H.presetsBlock,
     children: [
@@ -317,13 +317,13 @@ function re() {
           }),
         ],
       }),
-      p !== `unknown` &&
+      m !== `unknown` &&
         (0, J.jsxs)(`div`, {
           className: H.presetGrid,
-          children: [h.map((e) => (0, J.jsx)(te, { name: e }, e)), (0, J.jsx)(ne, {})],
+          children: [g.map((e) => (0, J.jsx)(te, { name: e }, e)), (0, J.jsx)(ne, {})],
         }),
       t === `custom` && (0, J.jsx)(V.Suspense, { fallback: null, children: (0, J.jsx)(Y, {}) }),
-      (0, J.jsx)(g, {
+      (0, J.jsx)(p, {
         isOpen: d,
         onCancel: () => f(!1),
         onConfirm: () => {
@@ -335,7 +335,7 @@ function re() {
 }
 function $() {
   let { t: e } = O([`settings`]),
-    { markSeen: t } = v();
+    { markSeen: t } = g();
   (0, V.useEffect)(t, [t]);
   let n = c((e) => e.hideLabels),
     r = c((e) => e.setHideLabels),

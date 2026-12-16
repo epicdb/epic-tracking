@@ -1,5 +1,5 @@
 import { r as e } from "./rolldown-runtime.js";
-import { S as t } from "./global.js";
+import { C as t } from "./global.js";
 import {
   _ as n,
   c as r,

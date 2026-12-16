@@ -13,7 +13,7 @@ const __vite__mapDeps = (
     ]),
 ) => i.map((i) => d[i]);
 import { n as e, r as t } from "./rolldown-runtime.js";
-import { S as n, a as r, g as i, i as a, l as o, n as s, y as c } from "./global.js";
+import { C as n, _ as r, b as i, i as a, n as o, o as s, u as c } from "./global.js";
 var l = (e) => !!e.dispatchFromDevtools && typeof e.dispatch == `function`,
   u = new Map(),
   d = (e) => {
@@ -339,13 +339,13 @@ function te(e) {
     x = t;
   }
 }
-function ne(e) {
-  o(x === `launcher` ? `Library.SortChanged` : `User.LibrarySortChanged`, e);
-}
 function S(e) {
-  o(x === `launcher` ? `Library.FilterChanged` : `User.LibraryFilterChanged`, e);
+  c(x === `launcher` ? `Library.SortChanged` : `User.LibrarySortChanged`, e);
 }
-var C = {
+function C(e) {
+  c(x === `launcher` ? `Library.FilterChanged` : `User.LibraryFilterChanged`, e);
+}
+var ne = {
     viewMode: `grid`,
     lastChangeOrigin: `user`,
     keywordOrigin: `user`,
@@ -376,14 +376,14 @@ var C = {
   w = a()(
     h(
       (e, t) => ({
-        ...C,
+        ...ne,
         setViewMode: (n) => {
           e({ viewMode: n, lastChangeOrigin: x }, !1, `libraryUi/setViewMode`),
-            ne({ sort_order: t().sortOrder, view_mode: n });
+            S({ sort_order: t().sortOrder, view_mode: n });
         },
         setSortOrder: (n) => {
           e({ sortOrder: n, currentPage: 1, lastChangeOrigin: x }, !1, `libraryUi/setSortOrder`),
-            ne({ sort_order: n, view_mode: t().viewMode });
+            S({ sort_order: n, view_mode: t().viewMode });
         },
         setFilterPanelOpen: (t) => e({ isFilterPanelOpen: t }, !1, `libraryUi/setFilterPanelOpen`),
         toggleFilterPanel: () =>
@@ -409,7 +409,7 @@ var C = {
             !1,
             `libraryUi/setInstalledOnly`,
           ),
-            S({ filter: `installed_only`, value: n, ...T(t()) });
+            C({ filter: `installed_only`, value: n, ...T(t()) });
         },
         setPlatformFilters: (n) => {
           e(
@@ -422,7 +422,7 @@ var C = {
             !1,
             `libraryUi/setPlatformFilters`,
           ),
-            S({ filter: `platform`, values: n.join(`,`), ...T(t()) });
+            C({ filter: `platform`, values: n.join(`,`), ...T(t()) });
         },
         togglePlatformFilter: (n) => {
           e(
@@ -437,7 +437,7 @@ var C = {
             !1,
             `libraryUi/togglePlatformFilter`,
           ),
-            S({ filter: `platform`, values: t().platformFilters.join(`,`), ...T(t()) });
+            C({ filter: `platform`, values: t().platformFilters.join(`,`), ...T(t()) });
         },
         toggleGenreFilter: (n) => {
           e(
@@ -451,7 +451,7 @@ var C = {
             !1,
             `libraryUi/toggleGenreFilter`,
           ),
-            S({ filter: `genre`, values: t().genreFilters.join(`,`), ...T(t()) });
+            C({ filter: `genre`, values: t().genreFilters.join(`,`), ...T(t()) });
         },
         setGenreFilters: (t) =>
           e(
@@ -471,7 +471,7 @@ var C = {
             !1,
             `libraryUi/toggleFeatureFilter`,
           ),
-            S({ filter: `feature`, values: t().featureFilters.join(`,`), ...T(t()) });
+            C({ filter: `feature`, values: t().featureFilters.join(`,`), ...T(t()) });
         },
         toggleSourceFilter: (t) => {
           e(
@@ -502,8 +502,8 @@ var C = {
             `libraryUi/clearTagFilters`,
           );
           let i = T(t());
-          n.length > 0 && S({ filter: `genre`, values: ``, ...i }),
-            r.length > 0 && S({ filter: `feature`, values: ``, ...i });
+          n.length > 0 && C({ filter: `genre`, values: ``, ...i }),
+            r.length > 0 && C({ filter: `feature`, values: ``, ...i });
         },
         setShowHiddenItems: (n) => {
           e(
@@ -511,7 +511,7 @@ var C = {
             !1,
             `libraryUi/setShowHiddenItems`,
           ),
-            S({ filter: `show_hidden_items`, value: n, ...T(t()) });
+            C({ filter: `show_hidden_items`, value: n, ...T(t()) });
         },
         revealHiddenForSearch: () =>
           e({ hiddenRevealedForSearch: !0, currentPage: 1 }, !1, `libraryUi/revealHiddenForSearch`),
@@ -560,9 +560,9 @@ var C = {
             !1,
             `libraryUi/resetFilters`,
           ),
-            S({ filter: `reset`, ...T(t()) });
+            C({ filter: `reset`, ...T(t()) });
         },
-        resetForAccountChange: () => e({ ...C }, !1, `libraryUi/resetForAccountChange`),
+        resetForAccountChange: () => e({ ...ne }, !1, `libraryUi/resetForAccountChange`),
         resetPage: () => e({ currentPage: 1 }, !1, `libraryUi/resetPage`),
         setActiveCollection: (t) =>
           e(
@@ -656,7 +656,7 @@ function ue(e, t) {
         D.add(i);
       });
 }
-var N = [s.libraryGrid.card, s.libraryGrid.listRow]
+var N = [o.libraryGrid.card, o.libraryGrid.listRow]
   .map((e) => `[data-testid="${e}"] img`)
   .join(`, `);
 function P(e) {
@@ -670,8 +670,11 @@ function P(e) {
     t.left < window.innerWidth
   );
 }
-function de() {
+var de = 250,
+  F = new Set();
+function fe() {
   if (typeof document > `u`) return;
+  for (let e of F) e();
   let e = [...document.querySelectorAll(N)].filter((e) => !e.complete && P(e)),
     t = e.length;
   if (t === 0) {
@@ -684,28 +687,70 @@ function de() {
   for (let t of e)
     t.addEventListener(`load`, n, { once: !0 }), t.addEventListener(`error`, n, { once: !0 });
 }
-var fe = 250,
-  pe = `[data-testid="${s.libraryGrid.card}"][data-cover-pending]`;
-function me() {
+var pe = `[data-testid="${o.libraryGrid.card}"][data-cover-pending]`;
+function I() {
   return !se(`landing`) ||
     w.getState().coldCatalogHold === `holding` ||
     [...document.querySelectorAll(pe)].some(P)
     ? !1
     : [...document.querySelectorAll(N)].every((e) => e.complete || !P(e));
 }
-function he(e) {
-  return typeof document > `u`
+function me(e) {
+  return typeof document > `u` || I()
     ? Promise.resolve()
     : new Promise((t) => {
-        let n = Date.now(),
-          r = () => {
-            (me() || Date.now() - n >= e) && (clearInterval(i), t());
-          },
-          i = setInterval(r, fe);
-        r();
+        let n = he(() => a()),
+          r = ge(n.recheck),
+          i = setTimeout(a, e);
+        function a() {
+          clearTimeout(i), n.cancel(), r(), t();
+        }
       });
 }
-var ge = {
+function he(e) {
+  let t = null,
+    n = null,
+    r = -1 / 0,
+    i = () => {
+      (n = null), (r = Date.now()), I() && e();
+    };
+  return {
+    recheck: () => {
+      if (t !== null || n !== null) return;
+      let e = Math.max(0, r + de - Date.now());
+      t = setTimeout(() => {
+        (t = null), (n = requestAnimationFrame(i));
+      }, e);
+    },
+    cancel: () => {
+      t !== null && clearTimeout(t), n !== null && cancelAnimationFrame(n);
+    },
+  };
+}
+var L = [`load`, `error`, `scroll`];
+function ge(e) {
+  let t = new MutationObserver(e);
+  t.observe(document.body, {
+    subtree: !0,
+    childList: !0,
+    attributes: !0,
+    attributeFilter: [`src`, `data-cover-pending`],
+  });
+  for (let t of L) document.addEventListener(t, e, !0);
+  window.addEventListener(`resize`, e);
+  let n = w.subscribe((t, n) => {
+    t.coldCatalogHold !== n.coldCatalogHold && e();
+  });
+  return (
+    F.add(e),
+    () => {
+      t.disconnect();
+      for (let t of L) document.removeEventListener(t, e, !0);
+      window.removeEventListener(`resize`, e), n(), F.delete(e);
+    }
+  );
+}
+var _e = {
   STARTUP_PROCESS_START: `startup:process-start`,
   STARTUP_WEBVIEW_CREATED: `startup:webview-created`,
   STARTUP_FIRST_IPC: `startup:first-ipc`,
@@ -731,7 +776,7 @@ var ge = {
   BUDGET_VIOLATION_IPC: `budget:violation:ipc`,
   BUDGET_VIOLATION_MEMORY: `budget:violation:memory`,
 };
-function F(e, t) {
+function R(e, t) {
   if (typeof performance > `u` || typeof performance.mark != `function`) return !1;
   try {
     return performance.mark(e, t), !0;
@@ -739,7 +784,7 @@ function F(e, t) {
     return !1;
   }
 }
-function I(e, t, n) {
+function z(e, t, n) {
   if (typeof performance > `u` || typeof performance.measure != `function`) return null;
   try {
     return typeof t == `string` ? performance.measure(e, t, n) : performance.measure(e, t);
@@ -747,7 +792,7 @@ function I(e, t, n) {
     return null;
   }
 }
-var _e = [
+var ve = [
   `process-start`,
   `html-loaded`,
   `webview-init`,
@@ -761,20 +806,20 @@ var _e = [
   `library-data-loaded`,
   `first-grid-render`,
 ];
-function L() {
+function B() {
   return (
     typeof performance < `u` &&
     typeof performance.mark == `function` &&
     typeof performance.measure == `function`
   );
 }
-var R = null,
-  z = !1,
-  B = null;
-async function ve() {
-  if (!z) {
+var V = null,
+  H = !1,
+  U = null;
+async function ye() {
+  if (!H) {
     try {
-      let { invoke: e } = await r(
+      let { invoke: e } = await s(
           async () => {
             let { invoke: e } = await Promise.resolve().then(() => Q);
             return { invoke: e };
@@ -783,84 +828,84 @@ async function ve() {
         ),
         t = await e(`get_startup_info`),
         n = Date.now();
-      (R = performance.now() - (n - t.processStartMs)), (z = !0);
+      (V = performance.now() - (n - t.processStartMs)), (H = !0);
     } catch {
-      (R = 0), (z = !0);
+      (V = 0), (H = !0);
     }
-    Oe();
+    Ae();
   }
 }
-function ye() {
-  if (!L() || R === null) return null;
-  if (B !== null) return B;
+function be() {
+  if (!B() || V === null) return null;
+  if (U !== null) return U;
   try {
     let e = performance.now();
-    return (B = e - R), I(ge.STARTUP_COLD_START_TOTAL, { start: R, end: e }), B;
+    return (U = e - V), z(_e.STARTUP_COLD_START_TOTAL, { start: V, end: e }), U;
   } catch {
     return null;
   }
 }
-function V(e) {
-  if (!L() || R === null) return;
+function W(e) {
+  if (!B() || V === null) return;
   let t = performance.getEntriesByName(`startup:${e}`)[0];
   if (!t) return;
-  let n = t.startTime - R;
+  let n = t.startTime - V;
   return Number.isFinite(n) && n >= 0 ? n : void 0;
 }
-function be() {
-  if (R === null) return null;
+function xe() {
+  if (V === null) return null;
   let e = {},
-    t = V(`landing-content`),
-    n = V(`fmp`),
-    r = t === void 0 ? (B ?? void 0) : Math.max(t, n ?? t);
+    t = W(`landing-content`),
+    n = W(`fmp`),
+    r = t === void 0 ? (U ?? void 0) : Math.max(t, n ?? t);
   r !== void 0 && (e.cold_start_ms = Math.round(r)), n !== void 0 && (e.fmp_ms = Math.round(n));
-  let i = V(`react-render`);
+  let i = W(`react-render`);
   i !== void 0 && (e.react_render_ms = Math.round(i));
-  let a = V(`js-parse`);
+  let a = W(`js-parse`);
   return a !== void 0 && (e.js_parse_ms = Math.round(a)), e;
 }
-function H() {
-  return L() ? performance.getEntriesByName(`startup:landing-content`).length > 0 : !1;
+function G() {
+  return B() ? performance.getEntriesByName(`startup:landing-content`).length > 0 : !1;
 }
-function xe() {
-  return L() ? performance.getEntriesByName(`startup:fmp`).length > 0 : !1;
+function Se() {
+  return B() ? performance.getEntriesByName(`startup:fmp`).length > 0 : !1;
 }
-var Se = new Set([`library`, `ftue`, `sisu`, `store`, `develop`, `fab`]);
-function Ce(e) {
-  return Se.has(e);
-}
-var U = null,
-  W = !1;
+var Ce = new Set([`library`, `ftue`, `sisu`, `store`, `develop`, `fab`]);
 function we(e) {
-  U === null && !W && (U = e);
+  return Ce.has(e);
 }
-function Te() {
-  W = !0;
+var K = null,
+  q = !1;
+function Te(e) {
+  K === null && !q && (K = e);
 }
 function Ee() {
-  return U;
+  q = !0;
 }
-function De(e) {
-  U !== e || H() || Y(`landing-content`);
+function De() {
+  return K;
 }
-var G = new Set(_e.filter((e) => e !== `process-start` && e !== `webview-init`)),
-  K = [],
-  q = new Set();
-function J(e) {
-  if (!G.has(e) || q.has(e)) return;
-  if (R === null) {
-    K.push(e);
+function Oe(e) {
+  K !== e || G() || Z(`landing-content`);
+}
+var J = new Set(ve.filter((e) => e !== `process-start` && e !== `webview-init`)),
+  Y = [],
+  ke = new Set();
+function X(e) {
+  if (!J.has(e) || ke.has(e)) return;
+  if (V === null) {
+    Y.push(e);
     return;
   }
   let t = performance.getEntriesByName(`startup:${e}`)[0];
   if (!t) return;
-  let n = t.startTime - R;
+  let n = t.startTime - V;
   !Number.isFinite(n) ||
     n < 0 ||
-    (q.add(e),
+    (ke.add(e),
     (async () => {
       try {
-        let { invoke: t } = await r(
+        let { invoke: t } = await s(
           async () => {
             let { invoke: e } = await Promise.resolve().then(() => Q);
             return { invoke: e };
@@ -871,23 +916,23 @@ function J(e) {
       } catch {}
     })());
 }
-function Oe() {
-  let e = K.splice(0, K.length);
-  for (let t of e) J(t);
+function Ae() {
+  let e = Y.splice(0, Y.length);
+  for (let t of e) X(t);
   if (typeof performance < `u` && typeof performance.getEntriesByName == `function`)
-    for (let e of G) performance.getEntriesByName(`startup:${e}`).length > 0 && J(e);
-}
-function Y(e) {
-  F(`startup:${e}`),
-    e === `fmp` && ye(),
-    e === `landing-content` && Z(() => Y(`landing-painted`)),
-    J(e);
-}
-var X = !1;
-function ke() {
-  X || ((X = !0), j(`landing`), Z(de));
+    for (let e of J) performance.getEntriesByName(`startup:${e}`).length > 0 && X(e);
 }
 function Z(e) {
+  R(`startup:${e}`),
+    e === `fmp` && be(),
+    e === `landing-content` && Ne(() => Z(`landing-painted`)),
+    X(e);
+}
+var je = !1;
+function Me() {
+  je || ((je = !0), j(`landing`), Ne(fe));
+}
+function Ne(e) {
   typeof requestAnimationFrame == `function` &&
     typeof MessageChannel == `function` &&
     requestAnimationFrame(() => {
@@ -895,31 +940,31 @@ function Z(e) {
       (t.port1.onmessage = () => e()), t.port2.postMessage(null);
     });
 }
-var Ae = !1;
-function je() {
-  Ae || ((Ae = !0), Y(`react-commit`));
+var Pe = !1;
+function Fe() {
+  Pe || ((Pe = !0), Z(`react-commit`));
 }
-function Me(e) {
-  F(`nav:start:${e}`);
+function Ie(e) {
+  R(`nav:start:${e}`);
 }
-function Ne(e) {
+function Le(e) {
   let t = `nav:start:${e}`,
     n = `nav:end:${e}`,
     r = `nav:duration:${e}`;
-  F(n),
-    I(r, t, n),
-    Pe(() => {
+  R(n),
+    z(r, t, n),
+    Re(() => {
       performance.clearMarks(t), performance.clearMarks(n), performance.clearMeasures(r);
     });
 }
-function Pe(e) {
+function Re(e) {
   if (typeof performance < `u` && typeof performance.clearMarks == `function`)
     try {
       e();
     } catch {}
 }
-function Fe(e) {
-  if (!L()) return () => {};
+function ze(e) {
+  if (!B()) return () => {};
   let t = `ipc:${e}`,
     n = performance.now();
   return () => {
@@ -933,36 +978,36 @@ function Fe(e) {
     }
   };
 }
-function Ie(e) {
-  F(`render:complete:${e}`);
+function Be(e) {
+  R(`render:complete:${e}`);
 }
-function Le(e) {
-  F(`error:${e}`);
+function Ve(e) {
+  R(`error:${e}`);
 }
-var Q = e({ invoke: () => ze });
+var Q = e({ invoke: () => Ue });
 function $() {
   if (!(`__TAURI_INTERNALS__` in window)) return !1;
   let e = window.__TAURI_INTERNALS__;
   return !(typeof e == `object` && e && e.__eglMockShim === !0);
 }
-function Re(e) {
-  return $() ? new i(e) : void 0;
+function He(e) {
+  return $() ? new r(e) : void 0;
 }
-async function ze(e, t) {
-  let n = Fe(e);
+async function Ue(e, t) {
+  let n = ze(e);
   try {
     if ($()) {
-      let r = await c(e, t);
+      let r = await i(e, t);
       return n(), r;
     }
-    let { handleMockCommand: i } = await r(
+    let { handleMockCommand: r } = await s(
         async () => {
           let { handleMockCommand: e } = await import(`./tauri.js`);
           return { handleMockCommand: e };
         },
         __vite__mapDeps([0, 1, 2, 3, 4, 5, 6]),
       ),
-      a = i(e, t);
+      a = r(e, t);
     return n(), a;
   } catch (e) {
     throw (n(), e);
@@ -977,29 +1022,29 @@ export {
   re as O,
   j as S,
   ee as T,
-  je as _,
-  we as a,
-  ke as b,
-  ve as c,
-  Ce as d,
-  H as f,
-  Me as g,
-  Ne as h,
+  Fe as _,
+  Te as a,
+  Me as b,
+  ye as c,
+  we as d,
+  G as f,
+  Ie as g,
+  Le as h,
   $ as i,
   h as j,
   w as k,
-  xe as l,
-  De as m,
-  ze as n,
-  Te as o,
-  Le as p,
+  Se as l,
+  Oe as m,
+  Ue as n,
+  Ee as o,
+  Ve as p,
   Q as r,
-  be as s,
-  Re as t,
-  Ee as u,
-  Ie as v,
+  xe as s,
+  He as t,
+  De as u,
+  Be as v,
   ue as w,
-  he as x,
-  Y as y,
+  me as x,
+  Z as y,
 };
 //# sourceMappingURL=ipc.js.map

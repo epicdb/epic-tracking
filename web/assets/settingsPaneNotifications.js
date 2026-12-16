@@ -4,14 +4,14 @@ import { Z as n } from "./main.js";
 import { t as r } from "./useFeatureFlag.js";
 import { a as i, n as a, r as o } from "./SettingsModal.js";
 import { h as s } from "./notificationStore.js";
-import { S as c, n as l, x as u } from "./global.js";
+import { C as c, S as l, n as u } from "./global.js";
 import { B as d } from "./EdsViewModeSelect.js";
 var f = e(c(), 1),
-  p = u();
+  p = l();
 function m() {
   let { t: e } = d([`settings`, `whatsNew`]),
     c = i(`enableNotifications`),
-    u = i(`showWhatsNewOnStartup`),
+    l = i(`showWhatsNewOnStartup`),
     m = r(n, !1),
     h = i(`suppressNotificationsWhileGaming`),
     g = (0, f.useCallback)(
@@ -42,7 +42,7 @@ function m() {
             checked: c.value ?? !0,
             onChange: (e) => void g(e),
             disabled: c.isPending,
-            "data-testid": l.settingsPage.notificationsToggle,
+            "data-testid": u.settingsPage.notificationsToggle,
             "aria-labelledby": e,
           }),
       }),
@@ -53,10 +53,10 @@ function m() {
           children: ({ labelId: e }) =>
             (0, p.jsx)(t, {
               size: `lg`,
-              checked: u.value ?? !0,
-              onChange: (e) => void u.setValue(e),
-              disabled: u.isPending,
-              "data-testid": l.settingsPage.whatsNewOnStartupToggle,
+              checked: l.value ?? !0,
+              onChange: (e) => void l.setValue(e),
+              disabled: l.isPending,
+              "data-testid": u.settingsPage.whatsNewOnStartupToggle,
               "aria-labelledby": e,
             }),
         }),
@@ -69,7 +69,7 @@ function m() {
             checked: h.value ?? !0,
             onChange: (e) => void _(e),
             disabled: h.isPending,
-            "data-testid": l.settingsPage.silenceWhileGamingToggle,
+            "data-testid": u.settingsPage.silenceWhileGamingToggle,
             "aria-labelledby": e,
           }),
       }),

@@ -1,12 +1,12 @@
 import { r as e } from "./rolldown-runtime.js";
 import "./modulepreload-polyfill.js";
 import { B as t, N as n, j as r } from "./EdsViewModeSelect.js";
-import { S as i, n as a, o, t as s, x as c } from "./global.js";
+import { C as i, S as a, n as o, s, t as c } from "./global.js";
 import { g as l } from "./icons.js";
 import { t as u } from "./ErrorState.js";
 import "./eds.js";
 var d = e(i(), 1),
-  f = s(),
+  f = c(),
   p = {
     page: `a3HjRI1e`,
     reloadSlot: `_1YyZZ4Mc`,
@@ -14,7 +14,7 @@ var d = e(i(), 1),
     reloadSpinner: `TVrLna9s`,
     spin: `aksjYhT5`,
   },
-  m = c();
+  m = a();
 function h(e) {
   let t;
   try {
@@ -27,18 +27,18 @@ function h(e) {
 function g({ failedUrl: e }) {
   let { t: n } = t(`errors`),
     [r, i] = (0, d.useState)(!1),
-    o = e !== null && e.length > 0 && h(e);
+    a = e !== null && e.length > 0 && h(e);
   return (0, m.jsx)(`div`, {
     className: p.page,
-    "data-testid": a.navFailure.page,
+    "data-testid": o.navFailure.page,
     children: (0, m.jsx)(u, {
       fullHeight: !0,
       pageBackground: !0,
       role: `alert`,
       title: n(`navFailure.title`),
       body: n(`navFailure.body`),
-      titleTestId: a.navFailure.title,
-      bodyTestId: a.navFailure.body,
+      titleTestId: o.navFailure.title,
+      bodyTestId: o.navFailure.body,
       action: (0, m.jsx)(`div`, {
         className: p.reloadSlot,
         children: r
@@ -47,17 +47,17 @@ function g({ failedUrl: e }) {
               role: `status`,
               "aria-hidden": !1,
               "aria-label": n(`navFailure.reloading`),
-              "data-testid": a.navFailure.reloadSpinner,
+              "data-testid": o.navFailure.reloadSpinner,
             })
           : (0, m.jsx)(`button`, {
               type: `button`,
               className: p.reload,
               onClick: () => {
-                o && !r && e !== null && (i(!0), window.location.replace(e));
+                a && !r && e !== null && (i(!0), window.location.replace(e));
               },
-              disabled: !o,
-              "aria-disabled": !o || void 0,
-              "data-testid": a.navFailure.reload,
+              disabled: !a,
+              "aria-disabled": !a || void 0,
+              "data-testid": o.navFailure.reload,
               children: n(`navFailure.reload`),
             }),
       }),
@@ -82,7 +82,7 @@ function v(e) {
   return { failedUrl: a, lang: o && n(o) ? o : `en` };
 }
 var { failedUrl: y, lang: b } = v(window.location.hash);
-o.language !== b && o.changeLanguage(b), r(b);
+s.language !== b && s.changeLanguage(b), r(b);
 var x = document.getElementById(`root`);
 if (!x) throw Error(`Root element not found`);
 (0, f.createRoot)(x).render(

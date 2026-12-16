@@ -8,16 +8,16 @@ const __vite__mapDeps = (
       "assets/global.js",
       "assets/global.css",
       "assets/image.js",
-      "assets/dist-js-CG_FzqL8.js",
+      "assets/dist-js-DI1cNxG7.js",
     ]),
 ) => i.map((i) => d[i]);
 import { r as e } from "./rolldown-runtime.js";
 import { t } from "./useEnginePlugins.js";
 import { ft as n, gt as r, w as i } from "./useLaunchArgsPreview.js";
-import { In as a, Li as o, Yn as s, pr as c } from "./main.js";
+import { Fn as a, Jn as o, Li as s, fr as c } from "./main.js";
 import { B as l, L as u, P as d, k as f } from "./EdsViewModeSelect.js";
-import { S as p, a as m, c as h, o as g, x as _ } from "./global.js";
-import { D as v, It as y, M as b, d as x } from "./notificationStore.js";
+import { C as p, S as m, l as h, o as g, s as _ } from "./global.js";
+import { Lt as v, N as y, O as b, d as x } from "./notificationStore.js";
 import { o as S } from "./productStateStore.js";
 import { t as C } from "./useOverlayRegion.js";
 import { n as w } from "./bindings.js";
@@ -42,7 +42,7 @@ var T = e(p(), 1),
     mixed: `_0SUe-0LU`,
     subGroup: `mgdQxwmv`,
   },
-  D = _(),
+  D = m(),
   O = [`en`, `ja`, `ko`, `zh-Hant`, `zh-CN`],
   k = `dev-panel`,
   A = 6,
@@ -53,7 +53,7 @@ var T = e(p(), 1),
 function F() {
   let e = n.getState().catalog;
   for (let t of Object.values(e)) {
-    let e = v(t);
+    let e = b(t);
     if (e) return e;
   }
 }
@@ -65,12 +65,12 @@ function I() {
       {
         label: `Success (install complete)`,
         onClick: () =>
-          e(g.t(`games:toasts.installFinished`, { title: j }), `success`, 5e3, {
+          e(_.t(`games:toasts.installFinished`, { title: j }), `success`, 5e3, {
             gameName: j,
             imageUrl: F(),
-            actionLabel: g.t(`games:actions.launch`),
+            actionLabel: _.t(`games:actions.launch`),
             actionHandler: () => {},
-            secondaryActionLabel: g.t(`games:actions.view`),
+            secondaryActionLabel: _.t(`games:actions.view`),
             secondaryActionHandler: () => {},
             targetRoute: `/downloads`,
           }),
@@ -107,9 +107,9 @@ function I() {
               gameName: `${N} (${t + 1})`,
               titleLayout: `above`,
               avatar: { layout: `single`, discs: [{ gradient: a[t % a.length] }] },
-              actionLabel: g.t(`social:gameInvites.accept`),
+              actionLabel: _.t(`social:gameInvites.accept`),
               actionHandler: () => {},
-              secondaryActionLabel: g.t(`social:gameInvites.decline`),
+              secondaryActionLabel: _.t(`social:gameInvites.decline`),
               secondaryActionHandler: () => {},
             });
         },
@@ -119,7 +119,7 @@ function I() {
         onClick: async () => {
           await (
             await (
-              await m(
+              await g(
                 () => import(`./window.js`).then((e) => e.r),
                 __vite__mapDeps([0, 1, 2, 3, 4]),
               )
@@ -156,7 +156,7 @@ function R() {
     .getQueriesData({ queryKey: t.all })
     .flatMap(([, e]) => (Array.isArray(e) ? e : []))
     .filter((e) => e.recordState === `installed`)
-    .map((e) => b(e.appId));
+    .map((e) => y(e.appId));
 }
 function z() {
   return [I(), L()];
@@ -288,9 +288,9 @@ function U() {
       let e = x.getState().addToast,
         n = null;
       try {
-        let { locale: e } = await m(
+        let { locale: e } = await g(
           async () => {
-            let { locale: e } = await import(`./dist-js-CG_FzqL8.js`).then((e) => e.t);
+            let { locale: e } = await import(`./dist-js-DI1cNxG7.js`).then((e) => e.t);
             return { locale: e };
           },
           __vite__mapDeps([5, 1, 2, 3]),
@@ -357,7 +357,7 @@ function K() {
             `warn`,
             `Library.ProductStateLoadFailed`,
             `dev panel: could not restore faked plugin updates`,
-            { ...y(e.error), context: { error: e.error } },
+            { ...v(e.error), context: { error: e.error } },
           ),
             r(`Could not read the real plugin states — the fake is still on`, `error`, 6e3);
           return;
@@ -385,10 +385,10 @@ function K() {
   });
 }
 function q() {
-  let e = s((e) => e.placeholderContent),
-    t = s((e) => e.setPlaceholderContent),
-    n = s((e) => e.forceEula),
-    r = s((e) => e.setForceEula);
+  let e = o((e) => e.placeholderContent),
+    t = o((e) => e.setPlaceholderContent),
+    n = o((e) => e.forceEula),
+    r = o((e) => e.setForceEula);
   return (0, D.jsxs)(`div`, {
     className: E.section,
     children: [
@@ -465,8 +465,8 @@ function q() {
   });
 }
 function J() {
-  let e = o((e) => e.socialPanelOpen),
-    t = o((e) => e.toggleSocialPanel);
+  let e = s((e) => e.socialPanelOpen),
+    t = s((e) => e.toggleSocialPanel);
   return (0, D.jsxs)(`div`, {
     className: E.section,
     children: [

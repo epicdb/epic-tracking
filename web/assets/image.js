@@ -1,22 +1,22 @@
-import { _ as e, y as t } from "./global.js";
-var n = class n extends e {
+import { b as e, v as t } from "./global.js";
+var n = class n extends t {
   constructor(e) {
     super(e);
   }
-  static async new(e, r, i) {
-    return t(`plugin:image|new`, { rgba: e, width: r, height: i }).then((e) => new n(e));
+  static async new(t, r, i) {
+    return e(`plugin:image|new`, { rgba: t, width: r, height: i }).then((e) => new n(e));
   }
-  static async fromBytes(e) {
-    return t(`plugin:image|from_bytes`, { bytes: e }).then((e) => new n(e));
+  static async fromBytes(t) {
+    return e(`plugin:image|from_bytes`, { bytes: t }).then((e) => new n(e));
   }
-  static async fromPath(e) {
-    return t(`plugin:image|from_path`, { path: e }).then((e) => new n(e));
+  static async fromPath(t) {
+    return e(`plugin:image|from_path`, { path: t }).then((e) => new n(e));
   }
   async rgba() {
-    return t(`plugin:image|rgba`, { rid: this.rid }).then((e) => new Uint8Array(e));
+    return e(`plugin:image|rgba`, { rid: this.rid }).then((e) => new Uint8Array(e));
   }
   async size() {
-    return t(`plugin:image|size`, { rid: this.rid });
+    return e(`plugin:image|size`, { rid: this.rid });
   }
 };
 function r(e) {

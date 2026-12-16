@@ -1,7 +1,7 @@
 import { r as e } from "./rolldown-runtime.js";
-import { S as t, i as n } from "./global.js";
+import { C as t, i as n } from "./global.js";
 import { j as r } from "./ipc.js";
-import { M as i } from "./notificationStore.js";
+import { N as i } from "./notificationStore.js";
 var a = e(t(), 1),
   o = (e) => Symbol.iterator in e,
   s = (e) => `entries` in e,

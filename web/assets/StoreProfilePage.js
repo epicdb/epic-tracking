@@ -1,16 +1,16 @@
 import { t as e } from "./useStoreRouteWebview.js";
 import { p as t } from "./hooks.js";
-import { n, x as r } from "./global.js";
+import { S as n, n as r } from "./global.js";
 import { n as i } from "./main.js";
-var a = r();
+var a = n();
 function o() {
-  let { accountId: r } = t();
+  let { accountId: n } = t();
   return (
-    e(r ? { kind: `profile`, value: r } : null, `store-profile`),
+    e(n ? { kind: `profile`, value: n } : null, `store-profile`),
     (0, a.jsx)(`div`, {
       className: i.storePage,
       "data-component": `StoreProfilePage`,
-      "data-testid": n.pages.storeProfile,
+      "data-testid": r.pages.storeProfile,
     })
   );
 }

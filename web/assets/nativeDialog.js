@@ -9,44 +9,44 @@ const __vite__mapDeps = (
       "assets/global.js",
       "assets/global.css",
       "assets/image.js",
-      "assets/dist-js-CKYiXoE2.js",
+      "assets/dist-js-lxlCytvP.js",
     ]),
 ) => i.map((i) => d[i]);
-import { a as e, c as t } from "./global.js";
-import { It as n } from "./notificationStore.js";
+import { l as e, o as t } from "./global.js";
+import { Lt as n } from "./notificationStore.js";
 import { i as r } from "./ipc.js";
 async function i() {
   try {
-    let { getCurrentWebview: t } = await e(
+    let { getCurrentWebview: e } = await t(
       async () => {
         let { getCurrentWebview: e } = await import(`./webview.js`).then((e) => e.r);
         return { getCurrentWebview: e };
       },
       __vite__mapDeps([0, 1, 2, 3, 4, 5]),
     );
-    await t().setFocus();
-  } catch (e) {
-    t(`warn`, `App.DialogFocusRestoreFailed`, `could not refocus the webview after a dialog`, {
-      ...n(e),
-      context: { error: e },
+    await e().setFocus();
+  } catch (t) {
+    e(`warn`, `App.DialogFocusRestoreFailed`, `could not refocus the webview after a dialog`, {
+      ...n(t),
+      context: { error: t },
     });
   }
 }
 async function a() {
   try {
-    let { getCurrentWindow: t } = await e(
+    let { getCurrentWindow: e } = await t(
       async () => {
         let { getCurrentWindow: e } = await import(`./window.js`).then((e) => e.r);
         return { getCurrentWindow: e };
       },
       __vite__mapDeps([2, 1, 3, 4, 5]),
     );
-    return await t().isFocused();
-  } catch (e) {
+    return await e().isFocused();
+  } catch (t) {
     return (
-      t(`warn`, `App.DialogFocusRestoreFailed`, `could not read window focus after a dialog`, {
-        ...n(e),
-        context: { error: e },
+      e(`warn`, `App.DialogFocusRestoreFailed`, `could not read window focus after a dialog`, {
+        ...n(t),
+        context: { error: t },
       }),
       !1
     );
@@ -55,7 +55,7 @@ async function a() {
 function o(e) {
   e?.isConnected && document.activeElement !== e && e.focus({ preventScroll: !0 });
 }
-async function s(e) {
+async function s(t) {
   try {
     r() &&
       (await i(),
@@ -63,28 +63,28 @@ async function s(e) {
         document.hasFocus() ||
           a().then(async (n) => {
             n &&
-              (t(
+              (e(
                 `debug`,
                 `App.DialogFocusRestoreRetried`,
                 `webview still lacked focus after the dialog closed; refocusing`,
               ),
               await i(),
-              o(e));
+              o(t));
           });
       }, 100)),
-      o(e);
-  } catch (e) {
-    t(`warn`, `App.DialogFocusRestoreFailed`, `could not restore focus after a dialog`, {
-      ...n(e),
-      context: { error: e },
+      o(t);
+  } catch (t) {
+    e(`warn`, `App.DialogFocusRestoreFailed`, `could not restore focus after a dialog`, {
+      ...n(t),
+      context: { error: t },
     });
   }
 }
-async function c(t) {
+async function c(e) {
   let n = document.activeElement instanceof HTMLElement ? document.activeElement : null,
-    r = await e(() => import(`./dist-js-CKYiXoE2.js`), __vite__mapDeps([6, 3, 1, 4]));
+    r = await t(() => import(`./dist-js-lxlCytvP.js`), __vite__mapDeps([6, 3, 1, 4]));
   try {
-    return await t(r);
+    return await e(r);
   } finally {
     await s(n);
   }

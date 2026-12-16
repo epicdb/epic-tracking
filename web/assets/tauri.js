@@ -1,6 +1,6 @@
 import { c as e, l as t, o as n } from "./productStateStore.js";
 import { x as r } from "./downloadStore.js";
-import { M as i } from "./notificationStore.js";
+import { N as i } from "./notificationStore.js";
 var a = 12e3,
   o = 1e3,
   s = 300,

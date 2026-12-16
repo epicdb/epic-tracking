@@ -1,8 +1,8 @@
-import { c as e, i as t } from "./global.js";
-import { It as n } from "./notificationStore.js";
+import { i as e, l as t } from "./global.js";
+import { Lt as n } from "./notificationStore.js";
 import { j as r, n as i } from "./ipc.js";
 var a = { revealedThisSession: !1, warmedThisSession: !1, paintedThisSession: !1 },
-  o = t()(
+  o = e()(
     r(
       (e) => ({
         ...a,
@@ -25,10 +25,10 @@ var a = { revealedThisSession: !1, warmedThisSession: !1, paintedThisSession: !1
 async function s() {
   try {
     await i(`fab_webview`, { action: `destroy` }), o.getState().reset();
-  } catch (t) {
-    e(`warn`, `Fab.WebviewDestroyFailed`, `Failed to destroy webview`, {
-      ...n(t),
-      context: { error: t },
+  } catch (e) {
+    t(`warn`, `Fab.WebviewDestroyFailed`, `Failed to destroy webview`, {
+      ...n(e),
+      context: { error: e },
     });
   }
 }

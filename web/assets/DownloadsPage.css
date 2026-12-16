@@ -1322,6 +1322,11 @@ html[data-software-render="true"] .IY7dyPi5 {
 ._9TvMqe-g:active {
   cursor: grabbing;
 }
+html[data-download-drag] * {
+  cursor: grabbing;
+  -webkit-user-select: none;
+  user-select: none;
+}
 .NvzjjOAv {
   position: relative;
 }
@@ -1354,6 +1359,24 @@ html[data-software-render="true"] .IY7dyPi5 {
 .CnhoHvPx .YZK7InS6,
 .CnhoHvPx:hover .YZK7InS6 {
   opacity: 0;
+}
+.IuE5j9XN {
+  max-width: 320px;
+  padding: var(--eds-spacing-4) var(--eds-spacing-12);
+  border-radius: var(--eds-border-radius-4);
+  background: var(--eds-color-background-menu);
+  color: #fffffff2;
+  font-size: var(--eds-font-size-14);
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  pointer-events: none;
+  z-index: var(--z-index-dropdown);
+  border: 1px solid #33bfff;
+  line-height: 1.43;
+  position: fixed;
+  top: 12px;
+  left: 12px;
+  overflow: hidden;
 }
 .knxaBxEw {
   inset-inline: -16px;

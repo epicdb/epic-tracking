@@ -1,7 +1,7 @@
 import { r as e } from "./rolldown-runtime.js";
 import { N as t } from "./eds.js";
 import { D as n, n as r } from "./icons.js";
-import { S as i, i as a, m as o, x as s, y as c } from "./global.js";
+import { C as i, S as a, b as o, h as s, i as c } from "./global.js";
 import { t as l } from "./useOverlayRegion.js";
 import { t as u } from "./PerfOverlay.module.js";
 import { usePerfOverlayStore as d } from "./perfOverlayStore.js";
@@ -65,7 +65,7 @@ function b(e) {
   return e >= 1024 ? `${(e / 1024).toFixed(2)} GB` : `${e.toFixed(0)} MB`;
 }
 var x = `perf-snapshot-event`,
-  S = a((e) => ({
+  S = c((e) => ({
     samples: [],
     pushSample: (t) =>
       e((e) => {
@@ -74,7 +74,7 @@ var x = `perf-snapshot-event`,
       }),
     setHistory: (t) => e(() => ({ samples: t.slice(-600) })),
   })),
-  C = s(),
+  C = a(),
   w = 38,
   T = 12,
   E = 4;
@@ -339,7 +339,7 @@ function M({ onTotalChange: e } = {}) {
     let e = !1,
       t = async () => {
         try {
-          let t = await c(`get_startup_info`);
+          let t = await o(`get_startup_info`);
           if (e) return;
           (r.current = t), n(t);
         } catch (e) {
@@ -371,14 +371,14 @@ function M({ onTotalChange: e } = {}) {
     !t)
   )
     return (0, C.jsx)(`div`, { className: u.empty, children: `Loading startup timings…` });
-  let o = Math.max(a ?? 1, 1);
+  let s = Math.max(a ?? 1, 1);
   return (0, C.jsx)(`div`, {
     className: u.waterfall,
     children: i.map((e, t) => {
       let n = t === 0 ? 0 : i[t - 1].cumulative,
         r = Math.max(0, e.cumulative - n),
-        a = (n / o) * 100,
-        s = Math.max(0.5, (r / o) * 100),
+        a = (n / s) * 100,
+        o = Math.max(0.5, (r / s) * 100),
         c = e.side === `frontend` && (t === 0 || i[t - 1].side === `backend`);
       return (0, C.jsxs)(
         `div`,
@@ -392,7 +392,7 @@ function M({ onTotalChange: e } = {}) {
                 (0, C.jsx)(`div`, { className: u.waterfallBarPrev, style: { width: `${a}%` } }),
                 (0, C.jsx)(`div`, {
                   className: `${u.waterfallBarDelta} ${e.side === `frontend` ? u.waterfallBarDeltaFrontend : ``}`,
-                  style: { left: `${a}%`, width: `${s}%` },
+                  style: { left: `${a}%`, width: `${o}%` },
                 }),
               ],
             }),
@@ -419,18 +419,18 @@ function F() {
     return (
       (async () => {
         try {
-          await c(`perf_monitor_set`, { enabled: !0 });
+          await o(`perf_monitor_set`, { enabled: !0 });
         } catch (e) {
           console.warn(`[perfmon] perf_monitor_start failed:`, e);
         }
         try {
-          let e = await c(`perf_monitor_get_history`);
+          let e = await o(`perf_monitor_get_history`);
           i || t(e.map(P));
         } catch (e) {
           console.warn(`[perfmon] perf_monitor_get_history failed:`, e);
         }
         try {
-          let t = await o(x, (t) => {
+          let t = await s(x, (t) => {
             let n = t.payload,
               r = Array.isArray(n) ? n[0] : n;
             r && e(P(r));
@@ -445,7 +445,7 @@ function F() {
           r?.(),
           setTimeout(() => {
             N === n &&
-              c(`perf_monitor_set`, { enabled: !1 }).catch((e) => {
+              o(`perf_monitor_set`, { enabled: !1 }).catch((e) => {
                 console.warn(`[perfmon] perf_monitor_stop failed:`, e);
               });
           }, 0);

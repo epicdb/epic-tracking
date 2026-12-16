@@ -1,5 +1,5 @@
 import { n as e } from "./rolldown-runtime.js";
-import { y as t } from "./global.js";
+import { b as t } from "./global.js";
 var n = e({
   arch: () => c,
   eol: () => r,
@@ -39,4 +39,4 @@ async function d() {
   return await t(`plugin:os|hostname`);
 }
 export { i as n, n as t };
-//# sourceMappingURL=dist-js-CG_FzqL8.js.map
+//# sourceMappingURL=dist-js-DI1cNxG7.js.map

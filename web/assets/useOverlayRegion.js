@@ -1,5 +1,5 @@
 import { r as e } from "./rolldown-runtime.js";
-import { S as t } from "./global.js";
+import { C as t } from "./global.js";
 import { w as n } from "./EdsViewModeSelect.js";
 var r = e(t(), 1);
 function i(e) {

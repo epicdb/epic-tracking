@@ -1,5 +1,5 @@
 import { FabPage as e } from "./FabPage.js";
-import { x as t } from "./global.js";
+import { S as t } from "./global.js";
 var n = t();
 function r() {
   return (0, n.jsx)(e, {});

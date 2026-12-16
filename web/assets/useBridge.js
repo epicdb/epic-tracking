@@ -4,17 +4,17 @@ const __vite__mapDeps = (
   d = m.f || (m.f = ["assets/global.js", "assets/rolldown-runtime.js", "assets/global.css"]),
 ) => i.map((i) => d[i]);
 import { r as e } from "./rolldown-runtime.js";
-import { S as t, a as n, c as r } from "./global.js";
+import { C as t, l as n, o as r } from "./global.js";
 import {
-  $ as i,
-  F as a,
-  Ft as o,
-  It as s,
-  L as c,
-  M as l,
-  dt as u,
-  et as d,
-  g as f,
+  I as i,
+  It as a,
+  Lt as o,
+  N as s,
+  R as c,
+  et as l,
+  ft as u,
+  g as d,
+  tt as f,
 } from "./notificationStore.js";
 import { n as p } from "./ipc.js";
 import { a as m, l as h, u as g, x as _ } from "./downloadStore.js";
@@ -107,42 +107,42 @@ function ce(e) {
 }
 function le(e = () => !1) {
   let t = null,
-    n = null,
+    r = null,
     i = !1,
-    a = !1,
-    c = async (n) => {
+    s = !1,
+    c = async (r) => {
       let i;
       try {
         i = await p(`get_downloads`, { paused: !0 });
       } catch (e) {
-        a ||
-          ((a = !0),
-          r(`warn`, `Download.PausedHydrateFailed`, `failed to hydrate paused downloads`, {
-            ...s(e),
-            context: { error: o(e) },
+        s ||
+          ((s = !0),
+          n(`warn`, `Download.PausedHydrateFailed`, `failed to hydrate paused downloads`, {
+            ...o(e),
+            context: { error: a(e) },
           }));
         return;
       }
       if (e()) return;
-      (a = !1), (t = n);
+      (s = !1), (t = r);
       let c = ce(i);
-      r(`debug`, `Download.PausedRowsHydrated`, `pulled rows for restored paused downloads`, {
+      n(`debug`, `Download.PausedRowsHydrated`, `pulled rows for restored paused downloads`, {
         count: c,
-        context: { missing: n, returned: i.length },
+        context: { missing: r, returned: i.length },
       });
     },
     l = () => {
       if (e()) return Promise.resolve();
-      if (n) return (i = !0), n;
-      let r = g(_.getState()).join(`,`);
-      return r === ``
+      if (r) return (i = !0), r;
+      let n = g(_.getState()).join(`,`);
+      return n === ``
         ? ((t = null), Promise.resolve())
-        : r === t
+        : n === t
           ? Promise.resolve()
-          : ((n = c(r).finally(() => {
-              (n = null), i && ((i = !1), e() || l());
+          : ((r = c(n).finally(() => {
+              (r = null), i && ((i = !1), e() || l());
             })),
-            n);
+            r);
     };
   return l;
 }
@@ -237,13 +237,13 @@ function he(e, t) {
       }
     : e;
 }
-function B(e, t, n) {
-  return ie(t, n, Date.now())
-    ? (r(
+function B(e, t, r) {
+  return ie(t, r, Date.now())
+    ? (n(
         `debug`,
         `Download.EndedRowSkipped`,
         `skipped a snapshot row for a download that just ended`,
-        { app_id: l(e.appId), context: { status: e.status } },
+        { app_id: s(e.appId), context: { status: e.status } },
       ),
       null)
     : me(e, t)
@@ -256,7 +256,7 @@ async function V() {
     for (let t of e) {
       let e = _.getState(),
         n = h(t, e),
-        r = B(t, e.activeDownloads.get(n), e.endedAt[l(t.appId)]);
+        r = B(t, e.activeDownloads.get(n), e.endedAt[s(t.appId)]);
       r !== null && e.updateProgress(r);
     }
 }
@@ -272,18 +272,18 @@ var U = 0;
 function ge(e) {
   (U += 1),
     U > 1 ||
-      r(
+      n(
         c(e) ? `warn` : `error`,
         `Download.ActiveRefreshFailed`,
         `failed to refresh active downloads`,
-        { ...s(e), context: { error: o(e) } },
+        { ...o(e), context: { error: a(e) } },
       );
 }
 function _e() {
   if (U === 0) return;
   let e = U;
   (U = 0),
-    r(`debug`, `Download.ActiveRefreshRecovered`, `active downloads refresh recovered`, {
+    n(`debug`, `Download.ActiveRefreshRecovered`, `active downloads refresh recovered`, {
       failure_count: e,
     });
 }
@@ -297,8 +297,8 @@ function K() {
         let e = await p(`get_all_product_states`);
         y.getState().setAllProductStates(e);
       } catch (e) {
-        r(`debug`, `Library.ProductStateReconcileFailed`, `reconcile failed`, {
-          ...s(e),
+        n(`debug`, `Library.ProductStateReconcileFailed`, `reconcile failed`, {
+          ...o(e),
           context: { error: e },
         });
       } finally {
@@ -340,7 +340,7 @@ function J() {
   });
 }
 function ye() {
-  return d({
+  return f({
     queryKey: q.all,
     queryFn: async () => (await J(), p(`get_playtime`)),
     staleTime: 3e5,
@@ -348,7 +348,7 @@ function ye() {
   });
 }
 function be(e) {
-  return d({
+  return f({
     queryKey: q.all,
     queryFn: async () => (await J(), p(`get_playtime`)),
     staleTime: 3e5,
@@ -359,16 +359,16 @@ function be(e) {
 var Y = new Map(),
   X = null;
 function Z() {
-  let e = a.getState().accountId;
+  let e = i.getState().accountId;
   return e !== X && (Y.clear(), Q.clear(), (X = e)), e;
 }
 var Q = new Map();
 function xe(e) {
-  Z(), Y.set(l(e), performance.now());
+  Z(), Y.set(s(e), performance.now());
 }
 function Se(e, t) {
   Z();
-  let n = l(t),
+  let n = s(t),
     r = Y.get(n);
   if ((Y.delete(n), r === void 0)) return;
   let i = Math.floor((performance.now() - r) / 1e3);
@@ -406,24 +406,24 @@ function De(e) {
     });
 }
 function Oe({ enabled: e = !0 } = {}) {
-  return d({ queryKey: w.installed, queryFn: b, staleTime: 3e5, enabled: e });
+  return f({ queryKey: w.installed, queryFn: b, staleTime: 3e5, enabled: e });
 }
 function ke() {
-  return d({ queryKey: w.recentlyPlayed, queryFn: () => p(`get_recently_played`), staleTime: 3e5 });
+  return f({ queryKey: w.recentlyPlayed, queryFn: () => p(`get_recently_played`), staleTime: 3e5 });
 }
 function Ae() {
-  return d({
+  return f({
     queryKey: w.diskSizes,
     queryFn: async () => {
       let e = await p(`get_install_disk_sizes`);
-      return new Map(e.map((e) => [l(e.appId), e.bytes]));
+      return new Map(e.map((e) => [s(e.appId), e.bytes]));
     },
     staleTime: 3e5,
   });
 }
 function je() {
   let e = u();
-  return i({
+  return l({
     mutationFn: (e) => p(`refresh_install_disk_size`, { appId: e.appId }),
     onSuccess: () => {
       e.invalidateQueries({ queryKey: w.diskSizes });
@@ -432,7 +432,7 @@ function je() {
 }
 function Me() {
   let e = u();
-  return i({
+  return l({
     mutationFn: (e) => p(`refresh_partner_install_disk_size`, { appId: e.appId }),
     onSuccess: () => {
       e.invalidateQueries({ queryKey: w.diskSizes });
@@ -447,36 +447,36 @@ function Ne(e, t) {
     n.add(i);
     let a = e.activeDownloads.get(i);
     if (!re(r, a, a !== void 0 && t.get(i) === a)) continue;
-    let o = B(r, a, e.endedAt[l(r.appId)]);
+    let o = B(r, a, e.endedAt[s(r.appId)]);
     o === null || (a && ae(o, a)) || e.updateProgress(o);
   }
   return n;
 }
 function Pe(e, t) {
-  let n = _.getState(),
+  let r = _.getState(),
     i = te({
-      rows: n.activeDownloads,
+      rows: r.activeDownloads,
       snapshotKeys: e,
-      topology: n.queueTopology,
+      topology: r.queueTopology,
       previousRows: t,
     });
   i.length !== 0 &&
-    (r(`warn`, `Download.StaleRowsDropped`, `dropped progress rows the backend no longer reports`, {
+    (n(`warn`, `Download.StaleRowsDropped`, `dropped progress rows the backend no longer reports`, {
       count: i.length,
       context: { keys: i.join(`,`) },
     }),
-    n.pruneActiveDownloads(i),
+    r.pruneActiveDownloads(i),
     K());
 }
 function Fe() {
   let e = _((e) => e.updateProgress),
     t = _((e) => e.setQueueTopology),
     i = u(),
-    a = (0, W.useRef)(i);
-  (a.current = i),
+    c = (0, W.useRef)(i);
+  (c.current = i),
     (0, W.useEffect)(() => {
       let i = !1,
-        c = null,
+        l = null,
         u = null,
         d = null,
         f = null,
@@ -496,19 +496,19 @@ function Fe() {
             H(),
             v().catch(
               (e) => (
-                r(`debug`, `Download.QueueStatePullFailed`, `queue topology pull failed`, {
-                  ...s(e),
-                  context: { error: o(e) },
+                n(`debug`, `Download.QueueStatePullFailed`, `queue topology pull failed`, {
+                  ...o(e),
+                  context: { error: a(e) },
                 }),
                 !1
               ),
             ),
           ]);
           if (i || e === null) return;
-          let n = Date.now(),
-            a = n - x >= 2e3 ? b : new Map(),
-            c = Ne(e, a);
-          t && Pe(c, a), (b = new Map(_.getState().activeDownloads)), (x = n);
+          let r = Date.now(),
+            s = r - x >= 2e3 ? b : new Map(),
+            c = Ne(e, s);
+          t && Pe(c, s), (b = new Map(_.getState().activeDownloads)), (x = r);
         },
         T = null,
         E = !1,
@@ -520,8 +520,8 @@ function Fe() {
             .catch((e) => {
               E ||
                 ((E = !0),
-                r(`error`, `Download.ReconcileFailed`, `download reconcile pass threw`, {
-                  context: { error: o(e) },
+                n(`error`, `Download.ReconcileFailed`, `download reconcile pass threw`, {
+                  context: { error: a(e) },
                 }));
             })
             .finally(() => {
@@ -543,35 +543,35 @@ function Fe() {
       return (
         (async () => {
           try {
-            let { listen: r } = await n(
+            let { listen: n } = await r(
               async () => {
-                let { listen: e } = await import(`./global.js`).then((e) => e.p);
+                let { listen: e } = await import(`./global.js`).then((e) => e.m);
                 return { listen: e };
               },
               __vite__mapDeps([0, 1, 2]),
             );
-            (u = await r(`download-queue-state-event`, (e) => {
+            (u = await n(`download-queue-state-event`, (e) => {
               (h += 1), t(e.payload), g();
             })),
-              (c = await r(`download-progress-event`, (t) => {
-                let n = l(t.payload.appId),
+              (l = await n(`download-progress-event`, (t) => {
+                let n = s(t.payload.appId),
                   r = m(_.getState().activeDownloads, n)?.status === `uninstalling`;
                 if ((e(t.payload), t.payload.status === `completed` && !r)) {
                   let e = y.getState();
                   e.setProductState(n, `canLaunch`),
                     e.clearOptimistic(n),
-                    a.current.invalidateQueries({ queryKey: w.installed });
+                    c.current.invalidateQueries({ queryKey: w.installed });
                 }
               }));
           } catch {
-            r(
+            n(
               `debug`,
               `Download.ProgressListenerUnavailable`,
               `Download progress listener not available (browser mode)`,
             );
             return;
           }
-          if (i) S(c), S(u);
+          if (i) S(l), S(u);
           else {
             k(), (d = se(() => void D())), (f = _.subscribe(j));
             try {
@@ -584,7 +584,7 @@ function Fe() {
         })(),
         () => {
           (i = !0),
-            S(c),
+            S(l),
             S(u),
             d?.(),
             f?.(),
@@ -595,8 +595,8 @@ function Fe() {
     }, [e, t]);
 }
 function Ie() {
-  let e = f((e) => e.setRunning),
-    t = f((e) => e.setStopped),
+  let e = d((e) => e.setRunning),
+    t = d((e) => e.setStopped),
     i = u();
   (0, W.useEffect)(() => {
     let a = !1,
@@ -604,14 +604,14 @@ function Ie() {
     return (
       (async () => {
         try {
-          let { listen: r } = await n(
+          let { listen: n } = await r(
               async () => {
-                let { listen: e } = await import(`./global.js`).then((e) => e.p);
+                let { listen: e } = await import(`./global.js`).then((e) => e.m);
                 return { listen: e };
               },
               __vite__mapDeps([0, 1, 2]),
             ),
-            s = await r(`game-state-changed-event`, (n) => {
+            s = await n(`game-state-changed-event`, (n) => {
               let { appId: r, state: a } = n.payload;
               a === `running`
                 ? (e(r),
@@ -622,7 +622,7 @@ function Ie() {
             });
           a ? S(s) : (o = s);
         } catch {
-          r(
+          n(
             `debug`,
             `Library.GameStateListenerUnavailable`,
             `Game state listener not available (browser mode)`,
@@ -639,16 +639,16 @@ function Le() {
   let e = u();
   (0, W.useEffect)(() => {
     let t = !1,
-      r = [],
+      n = [],
       i = () => {
         e.invalidateQueries({ queryKey: T.all }), e.invalidateQueries({ queryKey: E, exact: !0 });
       };
     return (
       (async () => {
         try {
-          let { listen: a } = await n(
+          let { listen: a } = await r(
               async () => {
-                let { listen: e } = await import(`./global.js`).then((e) => e.p);
+                let { listen: e } = await import(`./global.js`).then((e) => e.m);
                 return { listen: e };
               },
               __vite__mapDeps([0, 1, 2]),
@@ -660,12 +660,12 @@ function Le() {
               }),
             ]);
           if (t) for (let e of o) S(e);
-          else r.push(...o);
+          else n.push(...o);
         } catch {}
       })(),
       () => {
         t = !0;
-        for (let e of r) S(e);
+        for (let e of n) S(e);
       }
     );
   }, [e]);
@@ -674,16 +674,16 @@ function Re() {
   let e = u();
   (0, W.useEffect)(() => {
     let t = !1,
-      n = null;
+      r = null;
     return (
       (async () => {
         try {
-          let r = await D.playtimePublishedEvent.listen(() => {
+          let n = await D.playtimePublishedEvent.listen(() => {
             Ce(e);
           });
-          t ? S(r) : (n = r);
+          t ? S(n) : (r = n);
         } catch {
-          r(
+          n(
             `debug`,
             `Library.PlaytimeListenerUnavailable`,
             `Playtime published listener not available (browser mode)`,
@@ -691,7 +691,7 @@ function Re() {
         }
       })(),
       () => {
-        (t = !0), S(n);
+        (t = !0), S(r);
       }
     );
   }, [e]);
@@ -700,16 +700,16 @@ function ze() {
   let e = u();
   (0, W.useEffect)(() => {
     let t = !1,
-      n = null;
+      r = null;
     return (
       (async () => {
         try {
-          let r = await D.installDiskSizesUpdatedEvent.listen(() => {
+          let n = await D.installDiskSizesUpdatedEvent.listen(() => {
             e.invalidateQueries({ queryKey: w.diskSizes });
           });
-          t ? S(r) : (n = r);
+          t ? S(n) : (r = n);
         } catch {
-          r(
+          n(
             `debug`,
             `Install.DiskSizesListenerUnavailable`,
             `Install disk sizes listener not available (browser mode)`,
@@ -717,13 +717,13 @@ function ze() {
         }
       })(),
       () => {
-        (t = !0), S(n);
+        (t = !0), S(r);
       }
     );
   }, [e]);
 }
 function Be(e) {
-  let t = l(e.appId),
+  let t = s(e.appId),
     n = _.getState(),
     r = m(n.activeDownloads, t);
   if (r) {
@@ -742,8 +742,8 @@ function Be(e) {
 }
 function Ve(e, t) {
   if (t.state !== `canInstall`) return !1;
-  let n = l(t.appId);
-  return e.getQueryData(w.installed)?.some((e) => l(e.appId) === n) ?? !1;
+  let n = s(t.appId);
+  return e.getQueryData(w.installed)?.some((e) => s(e.appId) === n) ?? !1;
 }
 function He() {
   let e = u();
@@ -753,15 +753,15 @@ function He() {
     return (
       (async () => {
         try {
-          let { listen: r } = await n(
+          let { listen: n } = await r(
               async () => {
-                let { listen: e } = await import(`./global.js`).then((e) => e.p);
+                let { listen: e } = await import(`./global.js`).then((e) => e.m);
                 return { listen: e };
               },
               __vite__mapDeps([0, 1, 2]),
             ),
-            a = await r(`product-state-changed-event`, (t) => {
-              let n = l(t.payload.appId),
+            a = await n(`product-state-changed-event`, (t) => {
+              let n = s(t.payload.appId),
                 r = y.getState();
               r.setProductState(n, t.payload.state),
                 r.setUpdatePending(n, t.payload.updatePending),
@@ -772,7 +772,7 @@ function He() {
             });
           t ? S(a) : (i = a);
         } catch {
-          r(
+          n(
             `debug`,
             `Library.ProductStateListenerUnavailable`,
             `Product state listener not available (browser mode)`,
@@ -792,14 +792,14 @@ function Ue() {
     return (
       (async () => {
         try {
-          let { listen: r } = await n(
+          let { listen: n } = await r(
               async () => {
-                let { listen: e } = await import(`./global.js`).then((e) => e.p);
+                let { listen: e } = await import(`./global.js`).then((e) => e.m);
                 return { listen: e };
               },
               __vite__mapDeps([0, 1, 2]),
             ),
-            i = await r(`platform-availability-event`, (e) => {
+            i = await n(`platform-availability-event`, (e) => {
               x.getState().mergeEntries(e.payload.resolved);
             });
           if (e) {
@@ -812,7 +812,7 @@ function Ue() {
             x.getState().mergeEntries(Object.values(e.statuses));
           } catch {}
         } catch {
-          r(
+          n(
             `debug`,
             `Library.PlatformListenerUnavailable`,
             `Platform availability listener not available (browser mode)`,
@@ -834,11 +834,11 @@ async function $() {
     if (e < Ge) return;
     (Ge = e), C.getState().setTitles(t);
   } catch (e) {
-    r(
+    n(
       `warn`,
       `Library.Partner.TitleSweepFailed`,
       `title sweep read failed; resolution left stale`,
-      { ...s(e), context: { err: String(e) } },
+      { ...o(e), context: { err: String(e) } },
     );
   }
 }
@@ -859,9 +859,9 @@ function qe() {
       (async () => {
         let o;
         try {
-          o = await n(() => import(`./global.js`).then((e) => e.p), __vite__mapDeps([0, 1, 2]));
+          o = await r(() => import(`./global.js`).then((e) => e.m), __vite__mapDeps([0, 1, 2]));
         } catch {
-          r(
+          n(
             `debug`,
             `Library.Partner.EventModuleLoadFailed`,
             `Partner title listener: event module failed to load`,
@@ -875,7 +875,7 @@ function qe() {
           });
           a ? S(t) : (e = t);
         } catch {
-          r(
+          n(
             `debug`,
             `Library.Partner.PresenceListenerUnavailable`,
             `Partner presence listener did not subscribe (browser mode, or the event plugin refused)`,
@@ -887,7 +887,7 @@ function qe() {
           });
           a ? S(e) : (t = e);
         } catch {
-          r(
+          n(
             `debug`,
             `Library.Partner.StaleListenerUnavailable`,
             `Partner stale listener did not subscribe (browser mode, or the event plugin refused)`,
@@ -899,7 +899,7 @@ function qe() {
           });
           a ? S(e) : (i = e);
         } catch {
-          r(
+          n(
             `debug`,
             `Library.Partner.DispatchListenerUnavailable`,
             `Partner install-dispatched listener did not subscribe (browser mode, or the event plugin refused)`,

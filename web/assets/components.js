@@ -32,7 +32,7 @@ import {
   u as D,
   x as O,
 } from "./EdsViewModeSelect.js";
-import { S as k } from "./global.js";
+import { C as k } from "./global.js";
 function A(e, t) {
   if (e === !1 || e == null) throw Error(t);
 }

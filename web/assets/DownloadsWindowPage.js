@@ -3,7 +3,7 @@ const __vite__mapDeps = (
   m = __vite__mapDeps,
   d = m.f ||
     (m.f = [
-      "assets/dist-js-CG_FzqL8.js",
+      "assets/dist-js-DI1cNxG7.js",
       "assets/rolldown-runtime.js",
       "assets/global.js",
       "assets/global.css",
@@ -14,10 +14,10 @@ const __vite__mapDeps = (
     ]),
 ) => i.map((i) => d[i]);
 import { r as e } from "./rolldown-runtime.js";
-import { Bn as t, Or as n, ir as r } from "./main.js";
-import { S as i, a, c as o, x as s } from "./global.js";
+import { Dr as t, rr as n, zn as r } from "./main.js";
+import { C as i, S as a, l as o, o as s } from "./global.js";
 import { n as c } from "./authApi.js";
-import { F as l, Ft as u, It as d } from "./notificationStore.js";
+import { I as l, It as u, Lt as d } from "./notificationStore.js";
 import { o as f } from "./useLibrary.js";
 import { Dt as p, Et as m, Xt as h, cn as g, en as _ } from "./useOpenInstallLocation.js";
 import { x as v } from "./downloadStore.js";
@@ -32,16 +32,16 @@ var C = e(i(), 1),
     spacer: `_8k-kiPE-`,
     windowSurface: `bPVDiRmB`,
   },
-  T = s();
-function E({ onClose: e, children: t }) {
+  T = a();
+function E({ onClose: e, children: n }) {
   let [r, i] = (0, C.useState)(!1);
   return (
     (0, C.useEffect)(() => {
       let e = !1;
       return (
-        a(
+        s(
           () =>
-            import(`./dist-js-CG_FzqL8.js`)
+            import(`./dist-js-DI1cNxG7.js`)
               .then((e) => e.t)
               .then((t) => {
                 e || i(t.platform() === `windows`);
@@ -72,10 +72,10 @@ function E({ onClose: e, children: t }) {
             "data-tauri-drag-region": !0,
             children: [
               (0, T.jsx)(`div`, { className: w.spacer, "data-tauri-drag-region": !0 }),
-              (0, T.jsx)(n, { target: `current`, onClose: e }),
+              (0, T.jsx)(t, { target: `current`, onClose: e }),
             ],
           }),
-        (0, T.jsx)(`div`, { className: w.windowSurface, children: t }),
+        (0, T.jsx)(`div`, { className: w.windowSurface, children: n }),
       ],
     })
   );
@@ -123,17 +123,17 @@ function D() {
     }, []),
     p(),
     m(),
-    t(),
+    r(),
     f();
 }
 function O() {
-  y(), r(), D(), b();
+  y(), n(), D(), b();
   let { t: e } = x(`downloads`);
   return (
     (0, C.useEffect)(() => {
       let t = !1;
       return (
-        a(
+        s(
           () =>
             import(`./webviewWindow.js`).then((t) =>
               t.getCurrentWebviewWindow().setTitle(e(`pageTitle`)),

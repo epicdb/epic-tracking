@@ -1,14 +1,14 @@
 import { t as e } from "./useStoreRouteWebview.js";
-import { n as t, x as n } from "./global.js";
+import { S as t, n } from "./global.js";
 import { n as r } from "./main.js";
-var i = n();
-function a({ section: n }) {
+var i = t();
+function a({ section: t }) {
   return (
-    e({ kind: n }, `store-section`),
+    e({ kind: t }, `store-section`),
     (0, i.jsx)(`div`, {
       className: r.storePage,
       "data-component": `StoreSectionPage`,
-      "data-testid": t.pages.storeSection,
+      "data-testid": n.pages.storeSection,
     })
   );
 }

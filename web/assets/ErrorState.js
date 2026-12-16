@@ -1,6 +1,6 @@
 import { L as e } from "./eds.js";
 import { U as t, Z as n, bt as r } from "./icons.js";
-import { x as i } from "./global.js";
+import { S as i } from "./global.js";
 var a = {
     container: `q-9nrit9`,
     fullHeight: `KMTf-y52`,

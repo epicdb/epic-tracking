@@ -1,6 +1,6 @@
 import { r as e } from "./rolldown-runtime.js";
 import { n as t } from "./ipc.js";
-import { S as n } from "./global.js";
+import { C as n } from "./global.js";
 var r = `release`,
   i = !1,
   a = new Set();

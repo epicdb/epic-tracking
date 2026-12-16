@@ -24,17 +24,17 @@ import {
   pt as b,
   ut as x,
 } from "./main.js";
-import { S, c as C, l as ee, n as w, x as te } from "./global.js";
+import { C as S, S as ee, l as C, n as w, u as te } from "./global.js";
 import { B as T, r as E } from "./EdsViewModeSelect.js";
 import {
-  $ as D,
-  F as ne,
-  It as O,
-  St as k,
+  Ct as D,
+  I as ne,
+  Lt as O,
   d as re,
-  dt as A,
-  et as ie,
-  pt as ae,
+  et as k,
+  ft as A,
+  mt as ie,
+  nt as ae,
   tt as oe,
 } from "./notificationStore.js";
 import { a as j, i as M, n as se, r as N, t as P } from "./usePostpartyAuth.js";
@@ -75,7 +75,7 @@ import {
 import { t as Be } from "./clipsBanNotice.js";
 import { n as Ve } from "./nativeDialog.js";
 import { r as He } from "./uiStore.js";
-var Ue = class extends ae {
+var Ue = class extends ie {
   constructor(e, t) {
     super(e, t);
   }
@@ -121,7 +121,7 @@ var Ue = class extends ae {
   }
 };
 function We(e, t) {
-  return oe(e, Ue, t);
+  return ae(e, Ue, t);
 }
 var I = e(S(), 1),
   Ge = `/assets/fortnite_logo.png`,
@@ -177,7 +177,7 @@ function st(e) {
     : `none`;
 }
 var ct = (e) => (e > 9 ? `9+` : String(e)),
-  L = te(),
+  L = ee(),
   lt = { fortnite: `clips.gameFortnite`, rocketLeague: `clips.gameRocketLeague` },
   ut = { fortnite: Ge, rocketLeague: Ke };
 function dt({ isOpen: e, onClose: t, filter: n, unseenCount: r, onChange: i }) {
@@ -359,7 +359,7 @@ var ft = [
   ],
   pt = (e) => [...fe, e];
 function mt(e, t) {
-  return ie({
+  return oe({
     queryKey: pt(e),
     enabled: t && e !== null,
     staleTime: 1 / 0,
@@ -527,7 +527,7 @@ function zt() {
       message: `changing a clip's favorite failed`,
       toast: t(`clips.favoriteFailed`),
     };
-  return D({
+  return k({
     mutationFn: Rt,
     onSuccess: (t, r) => {
       switch (t.kind) {
@@ -571,7 +571,7 @@ function Ut() {
       message: `deleting a clip failed`,
       toast: t(`clips.deleteFailed`),
     };
-  return D({
+  return k({
     mutationFn: Vt,
     onSuccess: (t, r) => {
       switch (t.kind) {
@@ -610,7 +610,7 @@ function Kt() {
       message: `deleting clips together failed`,
       toast: t(`clips.deleteManyFailed`),
     };
-  return D({
+  return k({
     mutationFn: Wt,
     onSuccess: (t, r) => {
       switch (t.kind) {
@@ -679,7 +679,7 @@ function Qt(e) {
       message: `creating a highlight reel failed`,
       toast: n(`clips.reelCreateFailed`),
     };
-  return D({
+  return k({
     mutationFn: Zt,
     onSuccess: (n, i) => {
       switch (n.kind) {
@@ -1133,8 +1133,8 @@ function Rn(e, t) {
 }
 async function zn({ queryClient: e, shown: t, refetch: n, setRefreshFailed: r }) {
   let { accountId: i, key: a, sideKey: o } = t.current,
-    s = k(a),
-    c = k(o),
+    s = D(a),
+    c = D(o),
     l = e.getQueryData(a),
     u = e.getQueryState(a)?.dataUpdatedAt;
   r(null), Pn(e, a);
@@ -1154,7 +1154,7 @@ async function zn({ queryClient: e, shown: t, refetch: n, setRefreshFailed: r })
   ]);
   if (d.isError)
     return r({ key: s, error: d.error }), l && e.setQueryData(a, l, { updatedAt: u }), !1;
-  let f = new Set([s, c, k(t.current.key), k(t.current.sideKey)]);
+  let f = new Set([s, c, D(t.current.key), D(t.current.sideKey)]);
   return e.removeQueries({ queryKey: R(i ?? ``), predicate: (e) => !f.has(e.queryHash) }), !0;
 }
 function Bn(e) {
@@ -1163,7 +1163,7 @@ function Bn(e) {
     r = (0, I.useRef)(new Map()),
     i = (0, I.useCallback)(
       (n) => {
-        let r = k(R(e ?? ``)).slice(0, -1);
+        let r = D(R(e ?? ``)).slice(0, -1);
         return t.getQueryCache().subscribe((e) => {
           e.query.queryHash.startsWith(r) && n();
         });
@@ -1275,7 +1275,7 @@ function Un(e, t = Mn, n = !1) {
     f = (0, I.useMemo)(() => gn(_e(u, d)), [u, d]),
     p = (0, I.useMemo)(() => f.tiles.filter(rt).length, [f]),
     { refetch: m, isFetching: h } = a,
-    g = k(i),
+    g = D(i),
     _ = jn(e ?? ``, Nn),
     v = (0, I.useRef)({ accountId: e, key: i, sideKey: _ });
   v.current = { accountId: e, key: i, sideKey: _ };
@@ -1285,16 +1285,16 @@ function Un(e, t = Mn, n = !1) {
     x.current = () => zn({ queryClient: r, shown: v, refetch: m, setRefreshFailed: b });
   }, [r, m]);
   let [S] = (0, I.useState)(() => An(() => x.current())),
-    C = y?.key === g ? y.error : null;
-  Hn({ refresh: S, failed: C, refreshAt: l, keyHash: g, viewerOpen: n, isFetching: h });
-  let { hasNextPage: ee } = a,
+    ee = y?.key === g ? y.error : null;
+  Hn({ refresh: S, failed: ee, refreshAt: l, keyHash: g, viewerOpen: n, isFetching: h });
+  let { hasNextPage: C } = a,
     w = (0, I.useMemo)(() => {
-      if (!ee || !a.data) return f.tiles;
+      if (!C || !a.data) return f.tiles;
       let e = 1 / 0;
       for (let t of a.data.pages)
         if (t.kind === `loaded`) for (let n of t.page.clips) n.createdAt < e && (e = n.createdAt);
       return f.tiles.filter((t) => t.createdAt >= e);
-    }, [ee, a.data, f]);
+    }, [C, a.data, f]);
   return {
     query: a,
     signedOut: s,
@@ -1304,7 +1304,7 @@ function Un(e, t = Mn, n = !1) {
     reelThumbnails: f.reelThumbnails,
     unseenCount: p,
     refresh: S,
-    refreshFailed: C,
+    refreshFailed: ee,
     familyOf: Ft(u),
   };
 }
@@ -2528,7 +2528,7 @@ function Ai(e) {
 }
 function ji({ originId: e, gameName: t, enabled: n }) {
   let r = A(),
-    i = ie({
+    i = oe({
       queryKey: [...ce, e],
       queryFn: () => ki(e, t),
       staleTime: Ei,
@@ -3533,7 +3533,7 @@ function Ia(e) {
     : `https://www.fortnite.com/creative/island-codes/${encodeURIComponent(e)}`;
 }
 function La(e) {
-  ee(`User.ClipsLinkOpened`, { link: e, clips_session_id: Jn() });
+  te(`User.ClipsLinkOpened`, { link: e, clips_session_id: Jn() });
 }
 async function Ra(e) {
   try {
@@ -4948,7 +4948,7 @@ function ps() {
       message: `saving a clip edit failed`,
       toast: t(`clips.editorSaveFailed`),
     };
-  return D({
+  return k({
     mutationFn: fs,
     onSuccess: (t, r) => {
       switch (t.kind) {
@@ -5313,16 +5313,16 @@ function As() {
       videoExpiresAt: b,
       reelThumbnails: x,
       unseenCount: S,
-      refresh: C,
-      refreshFailed: ee,
+      refresh: ee,
+      refreshFailed: C,
       familyOf: te,
     } = Un(r, i.query, l !== null || h || m.open !== null),
-    E = gt(r, C),
+    E = gt(r, ee),
     D = en({ panels: m, tiles: v, refresh: E }),
     ne = (0, I.useMemo)(() => y.filter((e) => ot(a, e)), [y, a]),
     O = g.data !== void 0 && !_,
-    k = dn({ accountId: r, visible: ne, familyOf: te, view: i }),
-    re = er({ accountId: r, openId: l, setOpenId: u, tiles: v, listed: y, filter: a, clips: g }),
+    re = dn({ accountId: r, visible: ne, familyOf: te, view: i }),
+    k = er({ accountId: r, openId: l, setOpenId: u, tiles: v, listed: y, filter: a, clips: g }),
     A = (0, I.useMemo)(
       () => v.filter((e) => e.state === `processing` && e.kind !== `composite`).length,
       [v],
@@ -5333,7 +5333,7 @@ function As() {
       clips: g,
       visible: ne,
       loaded: O,
-      refreshFailed: ee,
+      refreshFailed: C,
       refresh: E,
       loadMore: ie,
       processingCount: A,
@@ -5355,7 +5355,7 @@ function As() {
               n &&
               (0, L.jsx)(hr, {
                 view: i,
-                selection: k,
+                selection: re,
                 fetching: g.isFetching,
                 onRefresh: () => void E(),
                 reelBuild: { canStart: bt(ne), start: D.startBuilding },
@@ -5371,10 +5371,10 @@ function As() {
             ? (0, L.jsx)(xs, {
                 accountId: n.accountId,
                 scrollEl: ae,
-                nav: re,
+                nav: k,
                 list: j,
                 filter: { filter: a, setFilter: o },
-                selection: k,
+                selection: re,
                 editing: f,
                 reels: D,
               })

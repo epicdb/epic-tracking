@@ -1,5 +1,5 @@
 import { i as e } from "./global.js";
-import { M as t } from "./notificationStore.js";
+import { N as t } from "./notificationStore.js";
 var n = { needsEula: !1, entitled: !0, eulaBody: null, eulaTitle: null, eulaLocale: null },
   r = e((e, r) => ({
     gates: {},

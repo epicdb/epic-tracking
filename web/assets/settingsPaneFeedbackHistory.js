@@ -1,17 +1,17 @@
 import { r as e } from "./rolldown-runtime.js";
-import { $ as t, ai as n, dr as r, fr as i } from "./main.js";
+import { $ as t, ai as n, dr as r, ur as i } from "./main.js";
 import { D as a, L as o, N as s, b as c, c as l, j as u, k as d } from "./eds.js";
 import { Et as f, I as p, Rt as m } from "./icons.js";
 import { n as h } from "./SettingsModal.js";
-import { S as g, n as _, x as v } from "./global.js";
+import { C as g, S as _, n as v } from "./global.js";
 import { B as y } from "./EdsViewModeSelect.js";
-import { $ as b, dt as x } from "./notificationStore.js";
+import { et as b, ft as x } from "./notificationStore.js";
 import { n as S } from "./bindings.js";
 import { n as C } from "./unwrapResult.js";
 import { n as w, t as T } from "./useFeedbackHistory.js";
 var E = e(g(), 1),
   D = { body: `OFIN1BJT` },
-  O = v();
+  O = _();
 function k({ isOpen: e, pending: t, onCancel: n, onConfirm: r }) {
   let { t: i } = y([`feedback`, `common`]),
     a = (0, E.useId)();
@@ -27,7 +27,7 @@ function k({ isOpen: e, pending: t, onCancel: n, onConfirm: r }) {
       title: i(`history.clearConfirmTitle`),
       showCloseButton: !1,
       "aria-describedby": a,
-      "data-testid": _.feedbackHistory.clearDialog,
+      "data-testid": v.feedbackHistory.clearDialog,
       variant: `v2`,
       titleGap: `sm`,
       size: `w472`,
@@ -38,7 +38,7 @@ function k({ isOpen: e, pending: t, onCancel: n, onConfirm: r }) {
             variant: `secondary`,
             disabled: t,
             onClick: n,
-            "data-testid": _.feedbackHistory.clearCancel,
+            "data-testid": v.feedbackHistory.clearCancel,
             children: i(`common:actions.cancel`),
           }),
           (0, O.jsx)(s, {
@@ -46,7 +46,7 @@ function k({ isOpen: e, pending: t, onCancel: n, onConfirm: r }) {
             variant: `danger`,
             loading: t,
             onClick: r,
-            "data-testid": _.feedbackHistory.clearConfirm,
+            "data-testid": v.feedbackHistory.clearConfirm,
             children: i(`history.clearConfirmAction`),
           }),
         ],
@@ -156,14 +156,14 @@ function I({ onClose: e, embedded: t = !1 }) {
     } = w(),
     [f, m] = (0, E.useState)(null),
     g = i || (a && !c),
-    v = !g && !o && r !== void 0,
-    b = v && r.length === 0,
+    _ = !g && !o && r !== void 0,
+    b = _ && r.length === 0,
     {
       emptyState: x,
       loadError: S,
       staleAfterClear: C,
       markCleared: T,
-    } = N({ ready: v, isError: o, isEmpty: b, dataUpdatedAt: l, errorUpdatedAt: u }),
+    } = N({ ready: _, isError: o, isEmpty: b, dataUpdatedAt: l, errorUpdatedAt: u }),
     D = !g && !C && r !== void 0 && r.length > 0,
     k = (0, E.useCallback)((e) => {
       let t = navigator.clipboard;
@@ -176,12 +176,12 @@ function I({ onClose: e, embedded: t = !1 }) {
     }, []);
   return (0, O.jsxs)(`div`, {
     className: A.body,
-    "data-testid": _.feedbackHistory.root,
+    "data-testid": v.feedbackHistory.root,
     children: [
       g &&
         (0, O.jsx)(`p`, {
           className: A.empty,
-          "data-testid": _.feedbackHistory.loading,
+          "data-testid": v.feedbackHistory.loading,
           children: n(`common:states.loading`),
         }),
       o &&
@@ -190,7 +190,7 @@ function I({ onClose: e, embedded: t = !1 }) {
           tabIndex: -1,
           className: `${A.error} ${A.focusTarget}`,
           role: `alert`,
-          "data-testid": _.feedbackHistory.loadError,
+          "data-testid": v.feedbackHistory.loadError,
           children: n(`history.loadFailed`),
         }),
       b &&
@@ -198,7 +198,7 @@ function I({ onClose: e, embedded: t = !1 }) {
           ref: x,
           tabIndex: -1,
           className: A.emptyState,
-          "data-testid": _.feedbackHistory.empty,
+          "data-testid": v.feedbackHistory.empty,
           children: (0, O.jsx)(d, {
             icon: (0, O.jsx)(p, { width: 32, height: 32 }),
             title: n(`history.emptyTitle`),
@@ -233,7 +233,7 @@ function I({ onClose: e, embedded: t = !1 }) {
         (0, O.jsx)(`p`, {
           className: A.error,
           role: `alert`,
-          "data-testid": _.feedbackHistory.copyFailed,
+          "data-testid": v.feedbackHistory.copyFailed,
           children: n(`history.copyFailed`, { code: f.code }),
         }),
       !t &&
@@ -250,7 +250,7 @@ function L({ entry: e, copied: t, onCopy: n }) {
     d = s(t ? `success.copied` : `success.copy`);
   return (0, O.jsxs)(`div`, {
     className: A.row,
-    "data-testid": _.feedbackHistory.row,
+    "data-testid": v.feedbackHistory.row,
     children: [
       (0, O.jsxs)(`div`, {
         className: A.meta,
@@ -264,7 +264,7 @@ function L({ entry: e, copied: t, onCopy: n }) {
                 color: `primary`,
                 id: u,
                 className: A.code,
-                children: (0, O.jsx)(i, { dir: `ltr`, children: r(e.code) }),
+                children: (0, O.jsx)(r, { dir: `ltr`, children: i(e.code) }),
               }),
               (0, O.jsx)(l, {
                 content: d,
@@ -277,7 +277,7 @@ function L({ entry: e, copied: t, onCopy: n }) {
                   onClick: () => n(e.code),
                   "aria-label": d,
                   "aria-describedby": u,
-                  "data-testid": _.feedbackHistory.copy,
+                  "data-testid": v.feedbackHistory.copy,
                 }),
               }),
             ],
@@ -310,7 +310,7 @@ function R({ text: e }) {
         id: c,
         dir: `auto`,
         className: n ? A.description : `${A.description} ${A.clamped}`,
-        "data-testid": _.feedbackHistory.description,
+        "data-testid": v.feedbackHistory.description,
         "data-expanded": n,
         children: e,
       }),
@@ -321,7 +321,7 @@ function R({ text: e }) {
           "aria-expanded": n,
           "aria-controls": c,
           onClick: () => r((e) => !e),
-          "data-testid": _.feedbackHistory.descriptionToggle,
+          "data-testid": v.feedbackHistory.descriptionToggle,
           children: t(n ? `history.showLess` : `history.showMore`),
         }),
     ],
@@ -343,7 +343,7 @@ function z({ onCleared: e }) {
         onClick: (e) => {
           e.currentTarget.focus(), a.reset(), r(!0);
         },
-        "data-testid": _.feedbackHistory.clear,
+        "data-testid": v.feedbackHistory.clear,
         children: t(`history.clear`),
       }),
       a.isError &&
@@ -351,7 +351,7 @@ function z({ onCleared: e }) {
         (0, O.jsx)(`p`, {
           className: A.error,
           role: `alert`,
-          "data-testid": _.feedbackHistory.clearFailed,
+          "data-testid": v.feedbackHistory.clearFailed,
           children: t(`history.clearFailed`),
         }),
       (0, O.jsx)(k, {

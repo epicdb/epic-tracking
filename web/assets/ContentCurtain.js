@@ -1,5 +1,5 @@
 import { r as e } from "./rolldown-runtime.js";
-import { S as t, x as n } from "./global.js";
+import { C as t, S as n } from "./global.js";
 import { B as r, _ as i, b as a, h as o, u as s, w as c } from "./EdsViewModeSelect.js";
 import {
   A as l,

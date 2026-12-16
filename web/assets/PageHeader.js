@@ -1,6 +1,6 @@
 import { _ as e } from "./eds.js";
 import { Pt as t } from "./icons.js";
-import { x as n } from "./global.js";
+import { S as n } from "./global.js";
 var r = {
     pageHeader: `NOWkwziw`,
     row: `eYwNu1ZD`,
@@ -14,16 +14,17 @@ var r = {
     rightItemsWithSearch: `eG2YRL6Z`,
   },
   i = n();
-function a({ title: n, backButton: a, search: o, rightSlot: s, className: c }) {
-  let l = !!o;
+function a({ title: n, backButton: a, search: o, rightSlot: s, className: c, ref: l }) {
+  let u = !!o;
   return (0, i.jsx)(`header`, {
+    ref: l,
     className: `${r.pageHeader}${c ? ` ${c}` : ``}`,
     "data-component": `PageHeader`,
     children: (0, i.jsxs)(`div`, {
-      className: `${r.row} ${l ? r.rowWithSearch : ``}`,
+      className: `${r.row} ${u ? r.rowWithSearch : ``}`,
       children: [
         (0, i.jsxs)(`div`, {
-          className: `${r.titleGroup} ${l ? r.titleGroupWithSearch : ``}`,
+          className: `${r.titleGroup} ${u ? r.titleGroupWithSearch : ``}`,
           children: [
             a &&
               (0, i.jsx)(`button`, {
@@ -47,7 +48,7 @@ function a({ title: n, backButton: a, search: o, rightSlot: s, className: c }) {
             className: r.search,
           }),
         (0, i.jsx)(`div`, {
-          className: `${r.rightItems} ${l ? r.rightItemsWithSearch : ``}`,
+          className: `${r.rightItems} ${u ? r.rightItemsWithSearch : ``}`,
           children: s,
         }),
       ],

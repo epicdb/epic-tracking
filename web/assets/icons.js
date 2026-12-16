@@ -1,5 +1,5 @@
 import { r as e } from "./rolldown-runtime.js";
-import { S as t, x as n } from "./global.js";
+import { C as t, S as n } from "./global.js";
 function r(...e) {
   return e.filter(Boolean).join(` `);
 }

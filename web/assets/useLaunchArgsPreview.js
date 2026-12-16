@@ -1,44 +1,44 @@
 import { r as e } from "./rolldown-runtime.js";
-import { S as t, c as n, i as r, o as i } from "./global.js";
+import { C as t, i as n, l as r, s as i } from "./global.js";
 import { B as a, n as o } from "./EdsViewModeSelect.js";
 import {
-  At as s,
-  C as c,
-  Ct as l,
-  Dt as u,
-  Et as d,
-  F as f,
-  Ft as p,
-  It as m,
-  L as ee,
-  M as h,
-  Mt as te,
-  Nt as ne,
-  Ot as re,
-  Pt as ie,
-  St as ae,
-  T as oe,
-  Tt as se,
-  _t as ce,
-  bt as le,
-  d as ue,
-  dt as de,
-  et as g,
-  ft as fe,
-  gt as _,
-  ht as pe,
-  j as me,
-  mt as he,
-  vt as ge,
+  Ct as s,
+  Dt as c,
+  E as l,
+  Et as u,
+  Ft as d,
+  I as f,
+  It as p,
+  Lt as m,
+  M as ee,
+  N as h,
+  Nt as te,
+  Ot as g,
+  Pt as ne,
+  R as re,
+  St as ie,
+  _t as _,
+  b as ae,
+  bt as oe,
+  d as se,
+  ft as ce,
+  gt as le,
+  ht as ue,
+  jt as de,
+  kt as fe,
+  pt as pe,
+  tt as v,
+  vt as me,
+  w as he,
+  wt as ge,
   xt as _e,
-  y as ve,
-  yt as ye,
+  yt as ve,
 } from "./notificationStore.js";
-import { T as be, j as xe, k as v, n as y, y as Se } from "./ipc.js";
-import { o as Ce, u as we } from "./productStateStore.js";
-import { n as b, r as Te } from "./bindings.js";
-import { n as x } from "./unwrapResult.js";
-function S(e) {
+import { T as ye, j as be, k as y, n as b, y as xe } from "./ipc.js";
+import { o as Se, u as Ce } from "./productStateStore.js";
+import { n as x, r as we } from "./bindings.js";
+import { n as S } from "./unwrapResult.js";
+function C(e) {
   return {
     onFetch: (t, n) => {
       let r = t.options,
@@ -50,13 +50,13 @@ function S(e) {
         l = async () => {
           let n = !1,
             l = (e) => {
-              ce(
+              me(
                 e,
                 () => t.signal,
                 () => (n = !0),
               );
             },
-            u = le(t.options, t.fetchOptions),
+            u = _e(t.options, t.fetchOptions),
             d = async (e, r, i) => {
               if (n) return Promise.reject();
               if (r == null && e.pages.length) return Promise.resolve(e);
@@ -72,18 +72,18 @@ function S(e) {
                 })(),
                 o = await u(a),
                 { maxPages: s } = t.options,
-                c = i ? ye : ge;
+                c = i ? oe : ve;
               return { pages: c(e.pages, o, s), pageParams: c(e.pageParams, r, s) };
             };
           if (i && a.length) {
             let e = i === `backward`,
-              t = e ? Ee : C,
+              t = e ? Te : w,
               n = { pages: a, pageParams: o };
             s = await d(n, t(r, n), e);
           } else {
             let t = e ?? a.length;
             do {
-              let e = c === 0 ? (o[0] ?? r.initialPageParam) : C(r, s);
+              let e = c === 0 ? (o[0] ?? r.initialPageParam) : w(r, s);
               if (c > 0 && e == null) break;
               (s = await d(s, e)), c++;
             } while (c < t);
@@ -101,20 +101,20 @@ function S(e) {
     },
   };
 }
-function C(e, { pages: t, pageParams: n }) {
+function w(e, { pages: t, pageParams: n }) {
   let r = t.length - 1;
   return t.length > 0 ? e.getNextPageParam(t[r], t, n[r], n) : void 0;
 }
-function Ee(e, { pages: t, pageParams: n }) {
+function Te(e, { pages: t, pageParams: n }) {
   return t.length > 0 ? e.getPreviousPageParam?.(t[0], t, n[0], n) : void 0;
 }
+function Ee(e, t) {
+  return t ? w(e, t) != null : !1;
+}
 function De(e, t) {
-  return t ? C(e, t) != null : !1;
+  return !t || !e.getPreviousPageParam ? !1 : Te(e, t) != null;
 }
-function Oe(e, t) {
-  return !t || !e.getPreviousPageParam ? !1 : Ee(e, t) != null;
-}
-var ke = class extends ie {
+var Oe = class extends d {
   constructor(e = {}) {
     super(), (this.config = e), (this.#e = new Set()), (this.#t = new Map()), (this.#n = 0);
   }
@@ -122,7 +122,7 @@ var ke = class extends ie {
   #t;
   #n;
   build(e, t, n) {
-    let r = new fe({
+    let r = new pe({
       client: e,
       mutationCache: this,
       mutationId: ++this.#n,
@@ -133,7 +133,7 @@ var ke = class extends ie {
   }
   add(e) {
     this.#e.add(e);
-    let t = w(e);
+    let t = T(e);
     if (typeof t == `string`) {
       let n = this.#t.get(t);
       n ? n.push(e) : this.#t.set(t, [e]);
@@ -142,7 +142,7 @@ var ke = class extends ie {
   }
   remove(e) {
     if (this.#e.delete(e)) {
-      let t = w(e);
+      let t = T(e);
       if (typeof t == `string`) {
         let n = this.#t.get(t);
         if (n) {
@@ -156,7 +156,7 @@ var ke = class extends ie {
     this.notify({ type: `removed`, mutation: e });
   }
   canRun(e) {
-    let t = w(e);
+    let t = T(e);
     if (typeof t == `string`) {
       let n = this.#t.get(t)?.find((e) => e.state.status === `pending`);
       return !n || n === e;
@@ -164,7 +164,7 @@ var ke = class extends ie {
     return !0;
   }
   runNext(e) {
-    let t = w(e);
+    let t = T(e);
     return typeof t == `string`
       ? (this.#t
           .get(t)
@@ -186,10 +186,10 @@ var ke = class extends ie {
   }
   find(e) {
     let t = { exact: !0, ...e };
-    return this.getAll().find((e) => se(t, e));
+    return this.getAll().find((e) => u(t, e));
   }
   findAll(e = {}) {
-    return this.getAll().filter((t) => se(e, t));
+    return this.getAll().filter((t) => u(e, t));
   }
   notify(e) {
     _.batch(() => {
@@ -200,24 +200,24 @@ var ke = class extends ie {
   }
   resumePausedMutations() {
     let e = this.getAll().filter((e) => e.state.isPaused);
-    return _.batch(() => Promise.all(e.map((e) => e.continue().catch(u))));
+    return _.batch(() => Promise.all(e.map((e) => e.continue().catch(g))));
   }
 };
-function w(e) {
+function T(e) {
   return e.options.scope?.id;
 }
-var Ae = class extends ie {
+var ke = class extends d {
     constructor(e = {}) {
       super(), (this.config = e), (this.#e = new Map());
     }
     #e;
     build(e, t, n) {
       let r = t.queryKey,
-        i = t.queryHash ?? l(r, t),
+        i = t.queryHash ?? ge(r, t),
         a = this.get(i);
       return (
         a ||
-          ((a = new he({
+          ((a = new ue({
             client: e,
             queryKey: r,
             queryHash: i,
@@ -255,11 +255,11 @@ var Ae = class extends ie {
     }
     find(e) {
       let t = { exact: !0, ...e };
-      return this.getAll().find((e) => d(t, e));
+      return this.getAll().find((e) => c(t, e));
     }
     findAll(e = {}) {
       let t = this.getAll();
-      return Object.keys(e).length > 0 ? t.filter((t) => d(e, t)) : t;
+      return Object.keys(e).length > 0 ? t.filter((t) => c(e, t)) : t;
     }
     notify(e) {
       _.batch(() => {
@@ -283,7 +283,7 @@ var Ae = class extends ie {
       });
     }
   },
-  je = class {
+  Ae = class {
     #e;
     #t;
     #n;
@@ -293,8 +293,8 @@ var Ae = class extends ie {
     #o;
     #s;
     constructor(e = {}) {
-      (this.#e = e.queryCache || new Ae()),
-        (this.#t = e.mutationCache || new ke()),
+      (this.#e = e.queryCache || new ke()),
+        (this.#t = e.mutationCache || new Oe()),
         (this.#n = e.defaultOptions || {}),
         (this.#r = new Map()),
         (this.#i = new Map()),
@@ -306,7 +306,7 @@ var Ae = class extends ie {
           ((this.#o = ne.subscribe(async (e) => {
             e && (await this.resumePausedMutations(), this.#e.onFocus());
           })),
-          (this.#s = pe.subscribe(async (e) => {
+          (this.#s = le.subscribe(async (e) => {
             e && (await this.resumePausedMutations(), this.#e.onOnline());
           })));
     }
@@ -330,7 +330,7 @@ var Ae = class extends ie {
         r = n.state.data;
       return r === void 0
         ? this.fetchQuery(e)
-        : (e.revalidateIfStale && n.isStaleByTime(s(t.staleTime, n)) && this.prefetchQuery(t),
+        : (e.revalidateIfStale && n.isStaleByTime(de(t.staleTime, n)) && this.prefetchQuery(t),
           Promise.resolve(r));
     }
     getQueriesData(e) {
@@ -339,7 +339,7 @@ var Ae = class extends ie {
     setQueryData(e, t, n) {
       let r = this.defaultQueryOptions({ queryKey: e }),
         i = this.#e.get(r.queryHash)?.state.data,
-        a = _e(t, i);
+        a = ie(t, i);
       if (a !== void 0) return this.#e.build(this, r).setData(a, { ...n, manual: !0 });
     }
     setQueriesData(e, t, n) {
@@ -373,7 +373,7 @@ var Ae = class extends ie {
     cancelQueries(e, t = {}) {
       let n = { revert: !0, ...t },
         r = _.batch(() => this.#e.findAll(e).map((e) => e.cancel(n)));
-      return Promise.all(r).then(u).catch(u);
+      return Promise.all(r).then(g).catch(g);
     }
     invalidateQueries(e, t = {}) {
       return _.batch(
@@ -396,33 +396,33 @@ var Ae = class extends ie {
             .map((e) => {
               let t = e.fetch(void 0, n);
               return (
-                n.throwOnError || (t = t.catch(u)),
+                n.throwOnError || (t = t.catch(g)),
                 e.state.fetchStatus === `paused` ? Promise.resolve() : t
               );
             }),
         );
-      return Promise.all(r).then(u);
+      return Promise.all(r).then(g);
     }
     fetchQuery(e) {
       let t = this.defaultQueryOptions(e);
       t.retry === void 0 && (t.retry = !1);
       let n = this.#e.build(this, t);
-      return n.isStaleByTime(s(t.staleTime, n)) ? n.fetch(t) : Promise.resolve(n.state.data);
+      return n.isStaleByTime(de(t.staleTime, n)) ? n.fetch(t) : Promise.resolve(n.state.data);
     }
     prefetchQuery(e) {
-      return this.fetchQuery(e).then(u).catch(u);
+      return this.fetchQuery(e).then(g).catch(g);
     }
     fetchInfiniteQuery(e) {
-      return (e.behavior = S(e.pages)), this.fetchQuery(e);
+      return (e.behavior = C(e.pages)), this.fetchQuery(e);
     }
     prefetchInfiniteQuery(e) {
-      return this.fetchInfiniteQuery(e).then(u).catch(u);
+      return this.fetchInfiniteQuery(e).then(g).catch(g);
     }
     ensureInfiniteQueryData(e) {
-      return (e.behavior = S(e.pages)), this.ensureQueryData(e);
+      return (e.behavior = C(e.pages)), this.ensureQueryData(e);
     }
     resumePausedMutations() {
-      return pe.isOnline() ? this.#t.resumePausedMutations() : Promise.resolve();
+      return le.isOnline() ? this.#t.resumePausedMutations() : Promise.resolve();
     }
     getQueryCache() {
       return this.#e;
@@ -437,27 +437,27 @@ var Ae = class extends ie {
       this.#n = e;
     }
     setQueryDefaults(e, t) {
-      this.#r.set(ae(e), { queryKey: e, defaultOptions: t });
+      this.#r.set(s(e), { queryKey: e, defaultOptions: t });
     }
     getQueryDefaults(e) {
       let t = [...this.#r.values()],
         n = {};
       return (
         t.forEach((t) => {
-          re(e, t.queryKey) && Object.assign(n, t.defaultOptions);
+          fe(e, t.queryKey) && Object.assign(n, t.defaultOptions);
         }),
         n
       );
     }
     setMutationDefaults(e, t) {
-      this.#i.set(ae(e), { mutationKey: e, defaultOptions: t });
+      this.#i.set(s(e), { mutationKey: e, defaultOptions: t });
     }
     getMutationDefaults(e) {
       let t = [...this.#i.values()],
         n = {};
       return (
         t.forEach((t) => {
-          re(e, t.mutationKey) && Object.assign(n, t.defaultOptions);
+          fe(e, t.mutationKey) && Object.assign(n, t.defaultOptions);
         }),
         n
       );
@@ -466,7 +466,7 @@ var Ae = class extends ie {
       if (e._defaulted) return e;
       let t = { ...this.#n.queries, ...this.getQueryDefaults(e.queryKey), ...e, _defaulted: !0 };
       return (
-        (t.queryHash ||= l(t.queryKey, t)),
+        (t.queryHash ||= ge(t.queryKey, t)),
         t.refetchOnReconnect === void 0 && (t.refetchOnReconnect = t.networkMode !== `always`),
         t.throwOnError === void 0 && (t.throwOnError = !!t.suspense),
         !t.networkMode && t.persister && (t.networkMode = `offlineFirst`),
@@ -488,36 +488,36 @@ var Ae = class extends ie {
       this.#e.clear(), this.#t.clear();
     }
   };
-function T(e) {
+function je(e) {
   let t = e?.();
   t instanceof Promise &&
     t.then(void 0, (e) => {
-      n(`debug`, `App.EventUnlistenFailed`, `unlisten failed: ${p(e)}`, m(e));
+      r(`debug`, `App.EventUnlistenFailed`, `unlisten failed: ${p(e)}`, m(e));
     });
 }
 async function Me() {
-  return x(await b.getExternalLibrary());
+  return S(await x.getExternalLibrary());
 }
 async function Ne() {
-  return x(await b.getExternalSourceStates());
+  return S(await x.getExternalSourceStates());
 }
 async function Pe(e, t) {
-  return x(await b.setExternalSourceEnabled(e, t));
+  return S(await x.setExternalSourceEnabled(e, t));
 }
 async function Fe(e) {
-  x(await b.launchExternalGame(e));
+  S(await x.launchExternalGame(e));
 }
 async function Ie(e) {
-  return x(await b.hideExternalItem(e));
+  return S(await x.hideExternalItem(e));
 }
 async function Le(e) {
-  return x(await b.unhideExternalItem(e));
+  return S(await x.unhideExternalItem(e));
 }
 async function Re(e) {
-  return x(await b.addManualApplication(e));
+  return S(await x.addManualApplication(e));
 }
 async function ze(e) {
-  x(await b.removeManualApplication(e));
+  S(await x.removeManualApplication(e));
 }
 var Be = new Map([
   [`MANUAL_APP_NOT_AN_APPLICATION`, `notAnApplication`],
@@ -530,13 +530,13 @@ var Be = new Map([
   [`MANUAL_APP_START_FAILED`, `startFailed`],
 ]);
 function Ve(e) {
-  return ee(e) ? (Be.get(e.code) ?? null) : null;
+  return re(e) ? (Be.get(e.code) ?? null) : null;
 }
 async function He(e, t) {
-  return x(await b.getExternalGameMetadata(e, t));
+  return S(await x.getExternalGameMetadata(e, t));
 }
 function Ue(e) {
-  return Te.externalLibraryUpdatedEvent.listen(() => e());
+  return we.externalLibraryUpdatedEvent.listen(() => e());
 }
 var E = e(t(), 1),
   D = {
@@ -545,7 +545,7 @@ var E = e(t(), 1),
     sourceStates: [`externalLibrary`, `sourceStates`],
   };
 function We() {
-  let e = de();
+  let e = ce();
   (0, E.useEffect)(() => {
     let t,
       n = !1,
@@ -554,16 +554,16 @@ function We() {
       };
     return (
       Ue(r).then((e) => {
-        n ? T(e) : ((t = e), r());
+        n ? je(e) : ((t = e), r());
       }),
       () => {
-        (n = !0), T(t);
+        (n = !0), je(t);
       }
     );
   }, [e]);
 }
 function Ge() {
-  return g({ queryKey: D.games, queryFn: Me, staleTime: 1 / 0 });
+  return v({ queryKey: D.games, queryFn: Me, staleTime: 1 / 0 });
 }
 function Ke(e) {
   if (!Array.isArray(e)) return typeof e == `string` ? qe(e) : `<unkeyed>`;
@@ -584,19 +584,19 @@ function qe(e) {
 function Je(e) {
   return e?.errorReported === !0;
 }
-function Ye(e, t, r, i) {
-  let a = { key: r, error: p(i) };
-  ee(i)
-    ? n(`warn`, e, `${t} failed (backend already reported it)`, { ...m(i), context: a })
-    : n(`error`, e, `${t} failed`, { context: a });
+function Ye(e, t, n, i) {
+  let a = { key: n, error: p(i) };
+  re(i)
+    ? r(`warn`, e, `${t} failed (backend already reported it)`, { ...m(i), context: a })
+    : r(`error`, e, `${t} failed`, { context: a });
 }
-var Xe = new je({
-    queryCache: new Ae({
+var O = new Ae({
+    queryCache: new ke({
       onError: (e, t) => {
         Je(t.meta) || Ye(`Query.FetchFailed`, `query`, Ke(t.queryKey), e);
       },
     }),
-    mutationCache: new ke({
+    mutationCache: new Oe({
       onError: (e, t, n, r) => {
         Je(r.meta) || Ye(`Query.MutationFailed`, `mutation`, Ke(r.options.mutationKey), e);
       },
@@ -605,17 +605,17 @@ var Xe = new je({
       queries: { staleTime: 0, gcTime: 864e5, retry: 2, refetchOnWindowFocus: !0 },
     },
   }),
-  Ze = { poodle: `Twinmotion`, ecc92c9d225843f5827847052fb9f5f3: `RealityScan` };
+  Xe = { poodle: `Twinmotion`, ecc92c9d225843f5827847052fb9f5f3: `RealityScan` };
+function Ze(e) {
+  return e in Xe;
+}
 function Qe(e) {
-  return e in Ze;
+  return Xe[e] ?? null;
 }
-function $e(e) {
-  return Ze[e] ?? null;
+function k(e) {
+  return e === `ue` || Ze(e);
 }
-function et(e) {
-  return e === `ue` || Qe(e);
-}
-var O = r((e) => ({
+var A = n((e) => ({
   catalog: {},
   outOfBand: {},
   setCatalog: (t, n) =>
@@ -624,7 +624,7 @@ var O = r((e) => ({
       let r = {};
       for (let t in e.catalog) {
         let n = e.catalog[t];
-        n && et(n.namespace) && (r[t] = n);
+        n && k(n.namespace) && (r[t] = n);
       }
       return { catalog: { ...e.outOfBand, ...t, ...r } };
     }),
@@ -637,69 +637,69 @@ var O = r((e) => ({
       return { outOfBand: {}, catalog: t };
     }),
 }));
-function tt() {
-  return g({ ..._n, select: (e) => e.catalog });
+function $e() {
+  return v({ ..._n, select: (e) => e.catalog });
 }
-function nt(e, t, n, r) {
+function et(e, t, n, r) {
   let i = Object.keys(e);
   if (i.length !== Object.keys(t).length) return !1;
   for (let a of i) if (e[a] !== t[a] && (a !== n || !r(e[n], t[n]))) return !1;
   return !0;
 }
-var rt = () => !0;
-function it(e, t) {
-  return e.length === t.length && e.every((e, n) => nt(e, t[n], `localUrl`, rt));
+var tt = () => !0;
+function nt(e, t) {
+  return e.length === t.length && e.every((e, n) => et(e, t[n], `localUrl`, tt));
 }
-function at(e, t) {
+function rt(e, t) {
   let n = 0;
   for (let r in t) {
     n++;
     let i = e[r],
       a = t[r];
-    if (i !== a && (!i || !a || !nt(i, a, `keyImages`, it))) return !1;
+    if (i !== a && (!i || !a || !et(i, a, `keyImages`, nt))) return !1;
   }
   for (let t in e) n--;
   return n === 0;
 }
-function ot() {
+function it() {
   let e = (0, E.useRef)(null),
     t = (0, E.useRef)(null);
-  return O((n) => {
+  return A((n) => {
     let r = n.catalog;
     return (
       (r === e.current && t.current) ||
-        ((e.current = r), (t.current && at(t.current, r)) || (t.current = r)),
+        ((e.current = r), (t.current && rt(t.current, r)) || (t.current = r)),
       t.current
     );
   });
 }
-function st(e) {
-  return O((t) => t.catalog[e]);
+function at(e) {
+  return A((t) => t.catalog[e]);
 }
-var ct = [`librarySettings`],
-  k = !1,
-  lt = 0,
-  A = new Map();
-function ut() {
-  return k;
+var ot = [`librarySettings`],
+  j = !1,
+  st = 0,
+  M = new Map();
+function ct() {
+  return j;
 }
-function dt() {
-  (k = !1), A.clear();
+function lt() {
+  (j = !1), M.clear();
 }
-function j(e, t) {
-  e(t), Xe.setQueryData(ct, (e) => e && { ...e, hiddenItems: t });
+function ut(e, t) {
+  e(t), O.setQueryData(ot, (e) => e && { ...e, hiddenItems: t });
 }
-function ft(e, t) {
+function dt(e, t) {
   f.getState().accountId === e.account &&
-    ((k = !0),
+    ((j = !0),
     (e.inFlight.confirmed = t.includes(e.appId)),
-    e.seq === lt && j(e.setHiddenItems, t));
+    e.seq === st && ut(e.setHiddenItems, t));
 }
-function pt(e) {
+function ft(e) {
   if (f.getState().accountId !== e.account) return;
-  let t = v.getState().hiddenItems;
+  let t = y.getState().hiddenItems;
   if (
-    (j(
+    (ut(
       e.setHiddenItems,
       e.inFlight.confirmed
         ? t.includes(e.appId)
@@ -710,7 +710,7 @@ function pt(e) {
     e.inFlight.latestSeq !== e.seq)
   )
     return;
-  let n = oe(e.game, O.getState().catalog[e.game.appId.itemId]);
+  let n = l(e.game, A.getState().catalog[e.game.appId.itemId]);
   e.addToast(
     e.wasHidden
       ? e.t(`hidden.errors.unhideFailed`, { title: n })
@@ -718,28 +718,28 @@ function pt(e) {
     `error`,
   );
 }
-function mt(e) {
+function pt(e) {
   e.inFlight.pending--,
-    e.inFlight.pending === 0 && A.get(e.appId) === e.inFlight && A.delete(e.appId);
+    e.inFlight.pending === 0 && M.get(e.appId) === e.inFlight && M.delete(e.appId);
 }
-function ht() {
+function mt() {
   let { t: e } = a(`library`),
-    t = ue((e) => e.addToast);
+    t = se((e) => e.addToast);
   return (0, E.useCallback)(
     (n, r) => {
       let i = h(n.appId);
-      r && v.getState().endHiddenReveal();
-      let { hiddenItems: a, setHiddenItems: o } = v.getState(),
+      r && y.getState().endHiddenReveal();
+      let { hiddenItems: a, setHiddenItems: o } = y.getState(),
         s = !r;
-      j(o, r ? (a.includes(i) ? a : [...a, i]) : a.filter((e) => e !== i));
-      let c = ++lt,
+      ut(o, r ? (a.includes(i) ? a : [...a, i]) : a.filter((e) => e !== i));
+      let c = ++st,
         l = f.getState().accountId,
-        u = A.get(i),
+        u = M.get(i),
         d =
           u !== void 0 && u.account === l
             ? u
             : { account: l, pending: 0, latestSeq: c, confirmed: s };
-      A.set(i, d), d.pending++, (d.latestSeq = c);
+      M.set(i, d), d.pending++, (d.latestSeq = c);
       let p = {
         appId: i,
         game: n,
@@ -751,40 +751,40 @@ function ht() {
         addToast: t,
         t: e,
       };
-      y(`set_library_item_hidden`, { hidden: r, appId: i })
-        .then((e) => ft(p, e))
-        .catch(() => pt(p))
-        .finally(() => mt(p));
+      b(`set_library_item_hidden`, { hidden: r, appId: i })
+        .then((e) => dt(p, e))
+        .catch(() => ft(p))
+        .finally(() => pt(p));
     },
     [t, e],
   );
 }
-function gt() {
-  let e = ht();
+function ht() {
+  let e = mt();
   return (0, E.useCallback)(
     (t) => {
       let n = h(t.appId);
-      e(t, !v.getState().hiddenItems.includes(n));
+      e(t, !y.getState().hiddenItems.includes(n));
     },
     [e],
   );
 }
-function _t() {
+function gt() {
   return (
-    (0, E.useEffect)(() => () => v.getState().endHiddenReveal(), []),
-    v((e) => e.revealHiddenForSearch)
+    (0, E.useEffect)(() => () => y.getState().endHiddenReveal(), []),
+    y((e) => e.revealHiddenForSearch)
   );
 }
-var vt = 500;
-function yt(e) {
-  return e in be;
+var _t = 500;
+function vt(e) {
+  return e in ye;
 }
-async function bt() {
+async function yt() {
   try {
-    return { ok: !0, settings: Ct(await y(`get_library_settings`)) };
+    return { ok: !0, settings: Ct(await b(`get_library_settings`)) };
   } catch (e) {
     return (
-      n(`warn`, `Library.SettingsLoadFailed`, `get_library_settings failed`, {
+      r(`warn`, `Library.SettingsLoadFailed`, `get_library_settings failed`, {
         ...m(e),
         context: { error: p(e) },
       }),
@@ -792,7 +792,7 @@ async function bt() {
     );
   }
 }
-function M(e) {
+function bt(e) {
   return {
     installedOnly: e.installedOnly,
     keywordFilter: ``,
@@ -807,18 +807,18 @@ function M(e) {
 function xt(e, t) {
   return (
     e.librarySettingsHydrated !== t.librarySettingsHydrated ||
-    JSON.stringify(M(e)) !== JSON.stringify(M(t))
+    JSON.stringify(bt(e)) !== JSON.stringify(bt(t))
   );
 }
 async function St(e) {
-  let t = M(e);
+  let t = bt(e);
   try {
-    await y(`set_library_settings`, {
+    await b(`set_library_settings`, {
       settings: t,
       userInitiated: e.lastChangeOrigin !== `launcher`,
     });
   } catch (e) {
-    n(`warn`, `Library.SettingsSaveFailed`, `set_library_settings failed`, {
+    r(`warn`, `Library.SettingsSaveFailed`, `set_library_settings failed`, {
       ...m(e),
       context: { error: p(e) },
     });
@@ -828,7 +828,7 @@ function Ct(e) {
   let t = {};
   return (
     o(e.viewMode) && (t.viewMode = e.viewMode),
-    yt(e.sortOrder) && (t.sortOrder = e.sortOrder),
+    vt(e.sortOrder) && (t.sortOrder = e.sortOrder),
     typeof e.installedOnly == `boolean` && (t.installedOnly = e.installedOnly),
     Array.isArray(e.platformFilters) &&
       e.platformFilters.every((e) => typeof e == `string`) &&
@@ -839,7 +839,7 @@ function Ct(e) {
     Array.isArray(e.featureFilters) &&
       e.featureFilters.every((e) => typeof e == `string`) &&
       (t.featureFilters = e.featureFilters),
-    !ut() &&
+    !ct() &&
       Array.isArray(e.hiddenItems) &&
       e.hiddenItems.every((e) => typeof e == `string`) &&
       (t.hiddenItems = e.hiddenItems),
@@ -856,15 +856,15 @@ function wt() {
     n = (0, E.useRef)(null),
     r = (0, E.useRef)(!1);
   (0, E.useEffect)(() => {
-    dt(),
-      v.getState().librarySettingsHydrated ||
+    lt(),
+      y.getState().librarySettingsHydrated ||
         ((r.current = !0),
-        bt().then((e) => {
-          e.ok && v.setState({ ...e.settings, librarySettingsHydrated: !0 }), (r.current = !1);
+        yt().then((e) => {
+          e.ok && y.setState({ ...e.settings, librarySettingsHydrated: !0 }), (r.current = !1);
         }));
   }, [e]),
     (0, E.useEffect)(() => {
-      let i = v.subscribe((e, i) => {
+      let i = y.subscribe((e, i) => {
         xt(e, i) &&
           (t.current && (clearTimeout(t.current), (t.current = null), (n.current = null)),
           r.current ||
@@ -872,7 +872,7 @@ function wt() {
               ((n.current = e),
               (t.current = setTimeout(() => {
                 (t.current = null), (n.current = null), St(e);
-              }, vt)))));
+              }, _t)))));
       });
       return () => {
         i(), (t.current &&= (clearTimeout(t.current), null));
@@ -896,9 +896,9 @@ function Tt() {
   });
 }
 function Et() {
-  let { data: e } = g({
+  let { data: e } = v({
     queryKey: P.all,
-    queryFn: async () => (await Tt(), y(`get_last_played`)),
+    queryFn: async () => (await Tt(), b(`get_last_played`)),
     staleTime: 3e5,
     gcTime: 36e5,
   });
@@ -916,14 +916,14 @@ function I(e) {
     acquisition: e.acquisition,
   };
 }
-var At = r((e, t) => ({
+var At = n((e, t) => ({
   ...F,
   filterSnapshot: null,
-  requestFocus: (r) => {
+  requestFocus: (n) => {
     let i = t();
     i.request &&
       (i.phase === `pending` || i.phase === `timedOut`) &&
-      n(`debug`, `Library.Focus.Cancelled`, `focus request replaced by a newer one`, {
+      r(`debug`, `Library.Focus.Cancelled`, `focus request replaced by a newer one`, {
         reason: `replaced`,
         trigger: i.request.trigger,
         context: I(i.request),
@@ -931,41 +931,41 @@ var At = r((e, t) => ({
     let a = Date.now(),
       o = {
         id: kt++,
-        target: r.target,
-        preview: r.preview ?? null,
-        trigger: r.trigger,
-        acquisition: r.acquisition,
+        target: n.target,
+        preview: n.preview ?? null,
+        trigger: n.trigger,
+        acquisition: n.acquisition,
         requestedAt: a,
-        deadline: a + (r.acquisition ? Dt : Ot),
+        deadline: a + (n.acquisition ? Dt : Ot),
       };
     return (
       e({ request: o, phase: `pending`, resolvedRelationshipId: null, dismissed: !1 }),
-      n(`debug`, `Library.Focus.Requested`, `library focus requested`, {
+      r(`debug`, `Library.Focus.Requested`, `library focus requested`, {
         trigger: o.trigger,
         context: { ...I(o), hasPreview: o.preview !== null },
       }),
       o.id
     );
   },
-  resolve: (r, i) => {
+  resolve: (n, i) => {
     let { request: a, phase: o, resolvedRelationshipId: s, dismissed: c } = t();
-    if (!a || a.id !== r || o === `idle` || (o === `resolved` && s === i)) return;
+    if (!a || a.id !== n || o === `idle` || (o === `resolved` && s === i)) return;
     let l = o === `timedOut`;
     e({ phase: `resolved`, resolvedRelationshipId: i }),
-      n(`info`, `Library.Focus.Resolved`, `library focus resolved`, {
+      r(`info`, `Library.Focus.Resolved`, `library focus resolved`, {
         trigger: a.trigger,
         duration_ms: Date.now() - a.requestedAt,
         result: l ? `late` : `ok`,
         context: { ...I(a), relationshipId: i, dismissed: c },
       });
   },
-  timeout: (r) => {
+  timeout: (n) => {
     let { request: i, phase: a, dismissed: o } = t();
-    if (!i || i.id !== r || a !== `pending`) return;
+    if (!i || i.id !== n || a !== `pending`) return;
     let s = Date.now() - i.requestedAt;
     i.acquisition && o
       ? (e(F),
-        n(`warn`, `Library.Focus.NotFound`, `acquired game did not arrive; giving up`, {
+        r(`warn`, `Library.Focus.NotFound`, `acquired game did not arrive; giving up`, {
           trigger: i.trigger,
           duration_ms: s,
           reason: `no_arrival`,
@@ -973,40 +973,40 @@ var At = r((e, t) => ({
         }))
       : i.acquisition
         ? (e({ phase: `timedOut` }),
-          n(`warn`, `Library.Focus.TimedOut`, `acquired game not in the library yet`, {
+          r(`warn`, `Library.Focus.TimedOut`, `acquired game not in the library yet`, {
             trigger: i.trigger,
             duration_ms: s,
             context: I(i),
           }))
         : (e(F),
-          n(`warn`, `Library.Focus.NotFound`, `focused game not found in the library`, {
+          r(`warn`, `Library.Focus.NotFound`, `focused game not found in the library`, {
             trigger: i.trigger,
             duration_ms: s,
             reason: `deadline`,
             context: I(i),
           }));
   },
-  cancel: (r) => {
+  cancel: (n) => {
     let { request: i, phase: a, dismissed: o } = t();
     i &&
       ((a !== `pending` && a !== `timedOut`) ||
         o ||
-        n(`debug`, `Library.Focus.Cancelled`, `library focus cancelled`, {
-          reason: r,
+        r(`debug`, `Library.Focus.Cancelled`, `library focus cancelled`, {
+          reason: n,
           trigger: i.trigger,
           duration_ms: Date.now() - i.requestedAt,
           context: { ...I(i), phase: a },
         }),
       e(F));
   },
-  dismiss: (r) => {
+  dismiss: (n) => {
     let { request: i, phase: a, dismissed: o } = t();
     !i?.acquisition || a !== `pending`
-      ? t().cancel(r)
+      ? t().cancel(n)
       : o ||
         (e({ dismissed: !0 }),
-        n(`debug`, `Library.Focus.Cancelled`, `library focus dismissed; the game still lands`, {
-          reason: r,
+        r(`debug`, `Library.Focus.Cancelled`, `library focus dismissed; the game still lands`, {
+          reason: n,
           trigger: i.trigger,
           duration_ms: Date.now() - i.requestedAt,
           context: { ...I(i), phase: a, dismissed: !0 },
@@ -1015,12 +1015,12 @@ var At = r((e, t) => ({
   clear: () => {
     t().request && e(F);
   },
-  notShown: (r) => {
+  notShown: (n) => {
     let { request: i, resolvedRelationshipId: a } = t();
     i &&
-      i.id === r &&
+      i.id === n &&
       (e(F),
-      n(`warn`, `Library.Focus.NotFound`, `focused game has no row in the list; giving up`, {
+      r(`warn`, `Library.Focus.NotFound`, `focused game has no row in the list; giving up`, {
         trigger: i.trigger,
         duration_ms: Date.now() - i.requestedAt,
         reason: `no_row`,
@@ -1040,37 +1040,37 @@ function jt(e) {
   return e === `pending` || e === `timedOut`;
 }
 var L = Dt;
-function Mt(e, t, r) {
-  n(`warn`, `Library.Focus.OptimisticDropped`, `authoritative library lacks the bought game`, {
+function Mt(e, t, n) {
+  r(`warn`, `Library.Focus.OptimisticDropped`, `authoritative library lacks the bought game`, {
     reason: t,
-    duration_ms: r - e.insertedAt,
+    duration_ms: n - e.insertedAt,
     context: { relationshipId: e.item.relationshipId },
   });
 }
-var Nt = r((e, t) => ({
+var Nt = n((e, t) => ({
   entries: [],
   lastReconciled: null,
-  insert: (r) => {
-    r.baseline?.items.some((e) => e.relationshipId === r.item.relationshipId) ||
+  insert: (n) => {
+    n.baseline?.items.some((e) => e.relationshipId === n.item.relationshipId) ||
       (e((e) => ({
         entries: [
-          ...e.entries.filter((e) => e.item.relationshipId !== r.item.relationshipId),
-          { ...r, insertedAt: Date.now(), heldAbsent: !1 },
+          ...e.entries.filter((e) => e.item.relationshipId !== n.item.relationshipId),
+          { ...n, insertedAt: Date.now(), heldAbsent: !1 },
         ],
       })),
       setTimeout(() => t().settleHeld(), L),
-      n(`debug`, `Library.Focus.OptimisticInserted`, `optimistic library entry inserted`, {
-        context: { relationshipId: r.item.relationshipId },
+      r(`debug`, `Library.Focus.OptimisticInserted`, `optimistic library entry inserted`, {
+        context: { relationshipId: n.item.relationshipId },
       }));
   },
-  reconcile: (r, i, a = Date.now()) => {
+  reconcile: (n, i, a = Date.now()) => {
     let { entries: o, lastReconciled: s } = t();
-    if (r === s || (e({ lastReconciled: r }), o.length === 0)) return;
-    let c = new Set(r.items.map((e) => e.relationshipId)),
+    if (n === s || (e({ lastReconciled: n }), o.length === 0)) return;
+    let c = new Set(n.items.map((e) => e.relationshipId)),
       l = [];
     for (let e of o) {
       if (e.accountId !== i) continue;
-      if (r.fromCache || r === e.baseline) {
+      if (n.fromCache || n === e.baseline) {
         l.push(e);
         continue;
       }
@@ -1078,7 +1078,7 @@ var Nt = r((e, t) => ({
       if (c.has(t)) continue;
       let o = a - e.insertedAt;
       o < L
-        ? (n(`debug`, `Library.Focus.OptimisticHeld`, `refresh lacks the bought game; held`, {
+        ? (r(`debug`, `Library.Focus.OptimisticHeld`, `refresh lacks the bought game; held`, {
             reason: `within_hold_window`,
             duration_ms: o,
             context: { relationshipId: t },
@@ -1110,39 +1110,39 @@ function Pt(e, t, n) {
 }
 var R = [`globalAppSettings`];
 function Ft() {
-  return g({ queryKey: R, queryFn: () => y(`get_settings`), staleTime: 1 / 0, gcTime: 1 / 0 });
+  return v({ queryKey: R, queryFn: () => b(`get_settings`), staleTime: 1 / 0, gcTime: 1 / 0 });
 }
 function It() {
-  let e = de();
+  let e = ce();
   (0, E.useEffect)(() => {
     let t = null,
-      r = !1,
+      n = !1,
       i = () => void e.invalidateQueries({ queryKey: R });
     return (
       (async () => {
         try {
-          let e = await Te.globalSettingsChangedEvent.listen(() => {
-            n(`debug`, `Settings.SavedReread`, `settings saved, re-reading`), i();
+          let e = await we.globalSettingsChangedEvent.listen(() => {
+            r(`debug`, `Settings.SavedReread`, `settings saved, re-reading`), i();
           });
-          if (r) {
+          if (n) {
             e();
             return;
           }
           (t = e), i();
         } catch (e) {
-          n(`warn`, `Settings.ChangedListenerUnavailable`, `settings change listener unavailable`, {
+          r(`warn`, `Settings.ChangedListenerUnavailable`, `settings change listener unavailable`, {
             ...m(e),
           });
         }
       })(),
       () => {
-        (r = !0), t?.();
+        (n = !0), t?.();
       }
     );
   }, [e]);
 }
-var z = r()(
-  xe(
+var z = n()(
+  be(
     (e, t) => ({
       titles: new Map(),
       busy: new Set(),
@@ -1237,8 +1237,8 @@ var Xt = [`refused`, `unauthorized`];
 function Zt(e) {
   return Xt.includes(e);
 }
-var V = r()(
-    xe(
+var V = n()(
+    be(
       (e) => ({
         statuses: new Map(),
         failureReasons: new Map(),
@@ -1322,17 +1322,17 @@ function an(e, t) {
     });
 }
 function on(e, t) {
-  let r = e.getQueryState(G);
-  r?.status !== `error` || r.data !== void 0 || r.fetchStatus === `fetching`
-    ? n(`debug`, `Library.RecoveryRefetchSkipped`, `library bundle recovery refetch skipped`, {
+  let n = e.getQueryState(G);
+  n?.status !== `error` || n.data !== void 0 || n.fetchStatus === `fetching`
+    ? r(`debug`, `Library.RecoveryRefetchSkipped`, `library bundle recovery refetch skipped`, {
         context: {
           trigger: t,
-          status: r?.status ?? `missing`,
-          hasData: r?.data !== void 0,
-          fetchStatus: r?.fetchStatus ?? `idle`,
+          status: n?.status ?? `missing`,
+          hasData: n?.data !== void 0,
+          fetchStatus: n?.fetchStatus ?? `idle`,
         },
       })
-    : (n(
+    : (r(
         `info`,
         `Library.RecoveryRefetchTriggered`,
         `library bundle recovery refetch triggered after slow restore`,
@@ -1341,7 +1341,7 @@ function on(e, t) {
       e.refetchQueries({ queryKey: G, exact: !0 }));
 }
 var G = [`library-bundle`],
-  sn = () => y(`get_installed_games`),
+  sn = () => b(`get_installed_games`),
   cn = new WeakSet();
 function ln(e) {
   cn.has(e) ||
@@ -1356,11 +1356,11 @@ function un(e, t) {
   return n.length === 0 ? r : r.length < n.length ? n : r;
 }
 function dn(e) {
-  let { catalog: t, outOfBand: n } = O.getState(),
+  let { catalog: t, outOfBand: n } = A.getState(),
     r = {};
   for (let { appId: i } of e) {
     let e = t[i.itemId];
-    e && !(i.itemId in n) && !et(e.namespace) && (r[i.itemId] = e);
+    e && !(i.itemId in n) && !k(e.namespace) && (r[i.itemId] = e);
   }
   return r;
 }
@@ -1378,10 +1378,10 @@ function mn(e, t) {
   let n = e.getQueryData(G);
   n !== void 0 &&
     n.accountId !== t.accountId &&
-    (v.getState().setLibraryAuthoritativeReceived(!1),
-    v.getState().setLibraryRefreshFailed(!1),
-    v.getState().setCatalogAuthoritativeReceived(!1),
-    v.getState().resetColdCatalogHold(),
+    (y.getState().setLibraryAuthoritativeReceived(!1),
+    y.getState().setLibraryRefreshFailed(!1),
+    y.getState().setCatalogAuthoritativeReceived(!1),
+    y.getState().resetColdCatalogHold(),
     z.getState().reset());
   let r = un(n, t),
     a = n !== void 0 && r === n.library.items,
@@ -1402,7 +1402,7 @@ function mn(e, t) {
       : { ...t, catalog: o };
   a || Nt.getState().reconcile(t.library, t.accountId), e.setQueryData(G, s);
   let c = e.getQueryData(G)?.catalog ?? o;
-  O.getState().setCatalog(c), Ce.getState().setAllProductStates(t.productStates);
+  A.getState().setCatalog(c), Se.getState().setAllProductStates(t.productStates);
   let l = V.getState();
   if (
     (t.accountId !== pn && (l.reset(), (pn = t.accountId)),
@@ -1411,12 +1411,12 @@ function mn(e, t) {
     l.setAvailabilityFailures(
       (t.availabilityFailures ?? []).map(({ appId: e, reason: t }) => ({ key: h(e), reason: t })),
     ),
-    !v.getState().librarySettingsHydrated)
+    !y.getState().librarySettingsHydrated)
   ) {
     let e = Ct(t.librarySettings);
-    v.setState({ ...e, librarySettingsHydrated: !0 });
+    y.setState({ ...e, librarySettingsHydrated: !0 });
   }
-  t.collections.length > 0 && e.setQueryData(we.all(t.accountId), t.collections),
+  t.collections.length > 0 && e.setQueryData(Ce.all(t.accountId), t.collections),
     t.externalGames?.length &&
       e.getQueryData(D.games) === void 0 &&
       (e.setQueryData(D.games, t.externalGames),
@@ -1425,10 +1425,10 @@ function mn(e, t) {
     e.getQueryData(R) === void 0 && e.setQueryData(R, t.globalAppSettings);
   let u = n === void 0 || n.accountId !== t.accountId;
   return (
-    u && Se(`library-data-loaded`),
+    u && xe(`library-data-loaded`),
     u && t.recentlyPlayed && e.setQueryData(N.recentlyPlayed, t.recentlyPlayed),
     u && t.lastPlayed && e.setQueryData(P.all, t.lastPlayed),
-    fn(n, t, r, o, i.language ?? ``) && v.getState().armColdCatalogHold(),
+    fn(n, t, r, o, i.language ?? ``) && y.getState().armColdCatalogHold(),
     s
   );
 }
@@ -1441,10 +1441,10 @@ async function hn() {
     try {
       n = await t;
     } catch {
-      n = await y(`get_library_full_bundle`);
+      n = await b(`get_library_full_bundle`);
     }
-  } else n = await y(`get_library_full_bundle`);
-  return mn(Xe, n);
+  } else n = await b(`get_library_full_bundle`);
+  return mn(O, n);
 }
 var gn = 18e5,
   _n = {
@@ -1458,7 +1458,7 @@ var gn = 18e5,
   vn = `4fe75bbc5a674f4f9b356b5c90567da5`,
   yn = `egs.library.internal_backend`;
 function K(e) {
-  return c(e, yn)?.toLowerCase() === `false`;
+  return he(e, yn)?.toLowerCase() === `false`;
 }
 function q(e, t) {
   return e.namespaceId !== `fn` ||
@@ -1469,7 +1469,7 @@ function q(e, t) {
     : t.categories.some((e) => e.path === `games`) && !K(t);
 }
 function bn(e, t) {
-  return !t || !me(e) ? !1 : q({ namespaceId: t.namespace, itemId: t.id, appName: `` }, t);
+  return !t || !ee(e) ? !1 : q({ namespaceId: t.namespace, itemId: t.id, appName: `` }, t);
 }
 function xn(e, t) {
   return q(e, t[e.itemId]);
@@ -1504,9 +1504,9 @@ var J = {
   Tn = 36e5;
 function En(e, t) {
   let { purpose: n } = t;
-  return g({
+  return v({
     queryKey: J.game(e),
-    queryFn: () => y(`get_selective_download_info`, { appId: e, purpose: n }),
+    queryFn: () => b(`get_selective_download_info`, { appId: e, purpose: n }),
     staleTime: X,
     gcTime: Tn,
     networkMode: `offlineFirst`,
@@ -1517,10 +1517,10 @@ function En(e, t) {
 var Z = !1;
 function Dn(e, t) {
   let { selectedTags: n, purpose: r } = t;
-  return g({
+  return v({
     queryKey: Y.game(e, n),
     queryFn: () =>
-      y(`get_manifest_info`, {
+      b(`get_manifest_info`, {
         appId: e,
         selectedTags: n && n.length > 0 ? [...n] : null,
         purpose: r,
@@ -1536,7 +1536,7 @@ var Q = new Set();
 function On(e, t, n) {
   let r = h(t);
   if (Q.has(r)) return;
-  let i = An(e, J.game(t), () => y(`get_selective_download_info`, { appId: t, purpose: n }));
+  let i = An(e, J.game(t), () => b(`get_selective_download_info`, { appId: t, purpose: n }));
   i !== null &&
     (Q.add(r),
     e
@@ -1555,7 +1555,7 @@ function kn(e, t, n) {
   let r = h(t);
   if ($.has(r)) return;
   let i = An(e, Y.game(t), () =>
-    y(`get_manifest_info`, { appId: t, selectedTags: null, purpose: n }),
+    b(`get_manifest_info`, { appId: t, selectedTags: null, purpose: n }),
   );
   i !== null &&
     ($.add(r),
@@ -1592,12 +1592,12 @@ function Fn(e, t, n) {
   let r = t?.namespace ?? e.namespaceId;
   if (r !== `fn` || e.itemId === `4fe75bbc5a674f4f9b356b5c90567da5`) return r;
   if (!t || q(e, t) || K(t)) return null;
-  if (!me(t)) return r;
+  if (!ee(t)) return r;
   let i = t.mainGameItem?.id;
   return !i || i === `4fe75bbc5a674f4f9b356b5c90567da5` ? r : !n || bn(t, n) || K(n) ? null : r;
 }
 function In(e, t, n) {
-  let r = ve(e);
+  let r = ae(e);
   if (r && (r.width ?? 0) >= 1920) return Pn(r.url, r.heroCopy);
   if (!n)
     return t?.landscapeUrl
@@ -1610,18 +1610,18 @@ function Ln(e) {
   Mn.has(e) ||
     Nn.has(e) ||
     (Nn.add(e),
-    b
+    x
       .cacheDetailHero(e)
       .then((t) => {
         t.status === `ok`
           ? Mn.set(e, t.data)
-          : n(`debug`, `Library.DetailHeroStoreFailed`, `detail hero store failed`, {
+          : r(`debug`, `Library.DetailHeroStoreFailed`, `detail hero store failed`, {
               ...m(t.error),
               context: { error: p(t.error) },
             });
       })
       .catch((e) =>
-        n(`debug`, `Library.DetailHeroStoreFailed`, `detail hero store failed`, {
+        r(`debug`, `Library.DetailHeroStoreFailed`, `detail hero store failed`, {
           ...m(e),
           context: { error: p(e) },
         }),
@@ -1648,9 +1648,9 @@ function Vn(e, t) {
   return {
     queryKey: zn.namespace(e, t ?? ``),
     queryFn: async () => {
-      let e = await b.getStoreProductArt(t);
+      let e = await x.getStoreProductArt(t);
       return e.status === `error`
-        ? (n(`warn`, `Library.StoreArtReadFailed`, `read failed; art will be omitted`, {
+        ? (r(`warn`, `Library.StoreArtReadFailed`, `read failed; art will be omitted`, {
             ...m(e.error),
             context: { err: p(e.error) },
           }),
@@ -1665,7 +1665,7 @@ function Vn(e, t) {
 }
 function Hn(e) {
   let { i18n: t } = a();
-  return g({ ...Vn(t.language, e), enabled: !!e });
+  return v({ ...Vn(t.language, e), enabled: !!e });
 }
 async function Un(e, t, n, r, i) {
   let a = Fn(n, r, i),
@@ -1673,26 +1673,26 @@ async function Un(e, t, n, r, i) {
   o && !o.localUrl && Ln(o.sourceUrl);
 }
 var Wn = { all: [`launchArgsPreview`] };
-function Gn(e, t, r) {
-  return g({
+function Gn(e, t, n) {
+  return v({
     queryKey: [...Wn.all, h(e), ...t],
     queryFn: async () => {
-      let t = await b.previewLaunchArgs(e);
+      let t = await x.previewLaunchArgs(e);
       return t.status === `error`
-        ? (n(`warn`, `Library.LaunchArgsPreviewFailed`, `preview failed; hiding it`, {
+        ? (r(`warn`, `Library.LaunchArgsPreviewFailed`, `preview failed; hiding it`, {
             ...m(t.error),
             context: { err: p(t.error) },
           }),
           null)
         : t.data;
     },
-    enabled: r,
+    enabled: n,
   });
 }
 export {
   jt as $,
   mn as A,
-  De as At,
+  Ee as At,
   Yt as B,
   sn as C,
   Ie as Ct,
@@ -1708,7 +1708,7 @@ export {
   Lt as K,
   Wt as L,
   en as M,
-  S as Mt,
+  C as Mt,
   tn as N,
   on as O,
   Le as Ot,
@@ -1728,45 +1728,45 @@ export {
   Sn as _,
   D as _t,
   Hn as a,
-  ct as at,
+  ot as at,
   q as b,
   Re as bt,
   Rn as c,
-  gt as ct,
+  ht as ct,
   On as d,
-  ot as dt,
+  it as dt,
   At as et,
   jn as f,
-  O as ft,
+  A as ft,
   vn as g,
-  Xe as gt,
+  O as gt,
   En as h,
-  $e as ht,
+  Qe as ht,
   zn as i,
   wt as it,
   $t as j,
-  Oe as jt,
+  De as jt,
   an as k,
-  T as kt,
+  je as kt,
   X as l,
-  tt as lt,
+  $e as lt,
   Dn as m,
-  et as mt,
+  k as mt,
   Gn as n,
   Et as nt,
   In as o,
-  _t as ot,
+  gt as ot,
   J as p,
-  Qe as pt,
+  Ze as pt,
   z as q,
   Un as r,
   N as rt,
   Fn as s,
-  ht as st,
+  mt as st,
   Wn as t,
   P as tt,
   Y as u,
-  st as ut,
+  at as ut,
   bn as v,
   Ge as vt,
   G as w,

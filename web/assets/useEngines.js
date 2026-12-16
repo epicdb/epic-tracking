@@ -4,8 +4,8 @@ const __vite__mapDeps = (
   d = m.f || (m.f = ["assets/global.js", "assets/rolldown-runtime.js", "assets/global.css"]),
 ) => i.map((i) => d[i]);
 import { n as e, r as t } from "./rolldown-runtime.js";
-import { S as n, a as r, c as i } from "./global.js";
-import { It as a, dt as o, et as s } from "./notificationStore.js";
+import { C as n, l as r, o as i } from "./global.js";
+import { Lt as a, ft as o, tt as s } from "./notificationStore.js";
 import { n as c } from "./ipc.js";
 import { ft as l, kt as u } from "./useLaunchArgsPreview.js";
 import { B as d } from "./EdsViewModeSelect.js";
@@ -64,9 +64,9 @@ function F(e) {
   let t = new Set();
   return {
     handlers: t,
-    registration: r(
+    registration: i(
       async () => {
-        let { listen: e } = await import(`./global.js`).then((e) => e.p);
+        let { listen: e } = await import(`./global.js`).then((e) => e.m);
         return { listen: e };
       },
       __vite__mapDeps([0, 1, 2]),
@@ -163,7 +163,7 @@ async function K(e) {
     );
   } catch (e) {
     return (
-      i(`warn`, `Engines.EngineListUnavailable`, `engine list unavailable for an install path`, {
+      r(`warn`, `Engines.EngineListUnavailable`, `engine list unavailable for an install path`, {
         ...a(e),
       }),
       []
@@ -215,7 +215,7 @@ function Y() {
           });
           t ? u(r) : (n = r);
         } catch {
-          i(
+          r(
             `debug`,
             `Engines.DiskSizesListenerUnavailable`,
             `Install disk sizes listener not available (browser mode)`,

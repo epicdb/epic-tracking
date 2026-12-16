@@ -1,9 +1,9 @@
 import { r as e } from "./rolldown-runtime.js";
-import { Jr as t, fr as n } from "./main.js";
+import { Jr as t, dr as n } from "./main.js";
 import { L as r, N as i, P as a } from "./eds.js";
 import { n as o } from "./useInstallScanEntryPoint.js";
-import { Ft as s, It as c, L as l } from "./notificationStore.js";
-import { S as u, c as d, x as f } from "./global.js";
+import { It as s, Lt as c, R as l } from "./notificationStore.js";
+import { C as u, S as d, l as f } from "./global.js";
 import { B as p } from "./EdsViewModeSelect.js";
 import { n as m } from "./bindings.js";
 import { n as h } from "./unwrapResult.js";
@@ -22,7 +22,7 @@ function S() {
           await b(`patch_settings`, { patch: { ftueSeen: !1 } }),
           await b(`relaunch`);
       } catch (e) {
-        d(`warn`, `Settings.Staff.FirstRunReplayFailed`, `Failed to replay first-run`, {
+        f(`warn`, `Settings.Staff.FirstRunReplayFailed`, `Failed to replay first-run`, {
           ...c(e),
           context: { error: e },
         }),
@@ -48,7 +48,7 @@ var w = {
     entry: `V5RlTO0N`,
     key: `SYpzTTk5`,
   },
-  T = f();
+  T = d();
 async function E() {
   return h(await m.runV1SettingsMigration());
 }
@@ -72,7 +72,7 @@ function k() {
     r = t.kind === `running`;
   async function a(e, t) {
     n({ kind: `running` }),
-      d(
+      f(
         `info`,
         `Settings.Staff.MigrationStarted`,
         `staff triggered the previous-launcher settings migration`,
@@ -81,7 +81,7 @@ function k() {
     try {
       n({ kind: `done`, report: await e(), previewed: t });
     } catch (e) {
-      d(
+      f(
         l(e) ? `warn` : `error`,
         `Settings.Staff.MigrationFailed`,
         `previous-launcher migration failed`,

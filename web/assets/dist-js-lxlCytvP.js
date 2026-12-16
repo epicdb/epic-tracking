@@ -1,4 +1,4 @@
-import { y as e } from "./global.js";
+import { b as e } from "./global.js";
 function t(e) {
   if (e !== void 0) {
     if (typeof e == `string`) return e;
@@ -51,4 +51,4 @@ async function s(e, t) {
   );
 }
 export { o as ask, s as confirm, a as message, n as open, r as save };
-//# sourceMappingURL=dist-js-CKYiXoE2.js.map
+//# sourceMappingURL=dist-js-lxlCytvP.js.map

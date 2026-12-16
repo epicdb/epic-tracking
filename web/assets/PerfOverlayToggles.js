@@ -2,7 +2,7 @@ import { r as e } from "./rolldown-runtime.js";
 import { D as t } from "./icons.js";
 import { t as n } from "./PerfOverlay.module.js";
 import { usePerfOverlayStore as r } from "./perfOverlayStore.js";
-import { S as i, x as a } from "./global.js";
+import { C as i, S as a } from "./global.js";
 var o = e(i(), 1);
 function s(e = 250) {
   let [t, n] = (0, o.useState)(0),

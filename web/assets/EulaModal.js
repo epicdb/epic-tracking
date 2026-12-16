@@ -1,8 +1,8 @@
 import { r as e } from "./rolldown-runtime.js";
 import { L as t, N as n, b as r } from "./eds.js";
-import { S as i, c as a, n as o, x as s } from "./global.js";
-import { Ft as c, It as l } from "./notificationStore.js";
-import { Rn as u, zn as d } from "./main.js";
+import { C as i, S as a, l as o, n as s } from "./global.js";
+import { It as c, Lt as l } from "./notificationStore.js";
+import { Ln as u, Rn as d } from "./main.js";
 import { n as f, r as p, t as m } from "./purify.es.js";
 import { B as h } from "./EdsViewModeSelect.js";
 import { n as g } from "./bindings.js";
@@ -16,12 +16,12 @@ var _ = e(i(), 1),
     agreeInput: `_8mtme43w`,
     actions: `_4QYDQOP6`,
   },
-  y = s(),
+  y = a(),
   b = () => {};
 function x() {
   let { t: e } = h(`eula`),
     i = u(),
-    s = d((e) => e.isBusy),
+    a = d((e) => e.isBusy),
     x = d((e) => e.setBusy),
     S = d((e) => e.dropPrompt),
     [C, w] = (0, _.useState)(!1),
@@ -47,7 +47,7 @@ function x() {
         let r = n.replace(/^http:\/\//i, `https://`);
         g.openUrl(r).then((e) => {
           e.status === `error` &&
-            a(`warn`, `Eula.LinkOpenFailed`, `Failed to open EULA link in browser`, {
+            o(`warn`, `Eula.LinkOpenFailed`, `Failed to open EULA link in browser`, {
               ...l(e.error),
               context: { url: r, error: c(e.error) },
             });
@@ -65,13 +65,13 @@ function x() {
         try {
           let t = e === `accept` ? await g.acceptEula(i.promptId) : await g.dismissEula(i.promptId);
           t.status === `error` &&
-            a(`warn`, `Eula.DecisionFailed`, `Failed to ${e} EULA prompt`, {
+            o(`warn`, `Eula.DecisionFailed`, `Failed to ${e} EULA prompt`, {
               ...l(t.error),
               operation_kind: e,
               context: { error: c(t.error) },
             });
         } catch (t) {
-          a(`error`, `Eula.DecisionFailed`, `Failed to ${e} EULA prompt`, {
+          o(`error`, `Eula.DecisionFailed`, `Failed to ${e} EULA prompt`, {
             ...l(t),
             operation_kind: e,
             context: { error: c(t) },
@@ -87,14 +87,14 @@ function x() {
     showCloseButton: !1,
     title: e(`title`),
     size: `lg`,
-    "data-testid": o.eulaModal.root,
+    "data-testid": s.eulaModal.root,
     children: (0, y.jsxs)(`div`, {
       className: v.body,
       children: [
         (0, y.jsx)(t, { variant: `body-md`, as: `p`, children: e(`intro`) }),
         (0, y.jsxs)(`section`, {
           className: v.agreement,
-          "data-testid": o.eulaModal.body,
+          "data-testid": s.eulaModal.body,
           tabIndex: 0,
           "aria-label": e(`title`),
           children: [
@@ -126,8 +126,8 @@ function x() {
               className: v.agreeInput,
               checked: C,
               onChange: (e) => w(e.target.checked),
-              disabled: s,
-              "data-testid": o.eulaModal.agreeCheckbox,
+              disabled: a,
+              "data-testid": s.eulaModal.agreeCheckbox,
             }),
             (0, y.jsx)(t, { variant: `body-md`, as: `span`, children: e(`readAndAgree`) }),
           ],
@@ -139,17 +139,17 @@ function x() {
               variant: `secondary`,
               size: `md`,
               onClick: () => void M(`dismiss`),
-              disabled: s,
-              "data-testid": o.eulaModal.dismiss,
+              disabled: a,
+              "data-testid": s.eulaModal.dismiss,
               children: e(`dismiss`),
             }),
             (0, y.jsx)(n, {
               variant: `primary`,
               size: `md`,
               onClick: () => void M(`accept`),
-              disabled: s || !C,
-              "data-testid": o.eulaModal.accept,
-              children: e(s ? `accepting` : `accept`),
+              disabled: a || !C,
+              "data-testid": s.eulaModal.accept,
+              children: e(a ? `accepting` : `accept`),
             }),
           ],
         }),

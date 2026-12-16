@@ -1,4 +1,4 @@
-import { c as e, i as t } from "./global.js";
+import { i as e, l as t } from "./global.js";
 import { j as n } from "./ipc.js";
 var r = {
     isAuthInjected: !1,
@@ -6,7 +6,7 @@ var r = {
     warmedThisSession: !1,
     paintedThisSession: !1,
   },
-  i = t()(
+  i = e()(
     n(
       (e) => ({
         ...r,
@@ -36,9 +36,9 @@ var r = {
     }
   },
   o = { social: `social`, store: `store-webview`, fab: `fab-webview` };
-function s(t, n, r) {
-  let i = o[t] ?? t;
-  e(`info`, `Webview.CurtainLifted`, `${i} curtain lifted (${n})`, {
+function s(e, n, r) {
+  let i = o[e] ?? e;
+  t(`info`, `Webview.CurtainLifted`, `${i} curtain lifted (${n})`, {
     webview_label: i,
     reason: n,
     duration_ms: Math.round(r),

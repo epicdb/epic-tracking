@@ -1,13 +1,13 @@
 import { r as e } from "./rolldown-runtime.js";
-import { N as t, W as n, q as r } from "./notificationStore.js";
-import { S as i } from "./global.js";
+import { G as t, J as n, P as r } from "./notificationStore.js";
+import { C as i } from "./global.js";
 import { B as a } from "./EdsViewModeSelect.js";
 var o = e(i(), 1);
 function s(e) {
   return e === `Mac` ? 1e3 : 1024;
 }
 function c() {
-  return s(r.getState().hostPlatform);
+  return s(n.getState().hostPlatform);
 }
 var l = 1e3;
 function u(e) {
@@ -149,21 +149,21 @@ function S(e, t) {
         .formatToParts(1)
         .find((e) => e.type === `unit`)?.value ?? ``);
 }
-function C(e, n, r) {
-  if (e == null || e < 0) return r.calculating;
-  if (e === 0) return r.complete;
-  if (e < 1) return t(1, `second`, n);
+function C(e, t, n) {
+  if (e == null || e < 0) return n.calculating;
+  if (e === 0) return n.complete;
+  if (e < 1) return r(1, `second`, t);
   let i = Math.floor(e / 3600),
     a = Math.floor((e % 3600) / 60),
     o = Math.floor(e % 60);
   return i > 0
-    ? `${t(i, `hour`, n)} ${t(a, `minute`, n)}`
+    ? `${r(i, `hour`, t)} ${r(a, `minute`, t)}`
     : a > 0
-      ? `${t(a, `minute`, n)} ${t(o, `second`, n)}`
-      : t(o, `second`, n);
+      ? `${r(a, `minute`, t)} ${r(o, `second`, t)}`
+      : r(o, `second`, t);
 }
 function w() {
-  return s(n());
+  return s(t());
 }
 function T() {
   let { i18n: e } = a(),

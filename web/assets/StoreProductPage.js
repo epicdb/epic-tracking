@@ -1,17 +1,17 @@
 import { t as e } from "./useStoreRouteWebview.js";
 import { p as t, s as n } from "./hooks.js";
-import { n as r, x as i } from "./global.js";
+import { S as r, n as i } from "./global.js";
 import { n as a } from "./main.js";
-var o = i();
+var o = r();
 function s() {
-  let { productSlug: i } = t(),
+  let { productSlug: r } = t(),
     s = new URLSearchParams(n().search).get(`sandboxPreview`);
   return (
-    e(c(i, s), `store-pdp`),
+    e(c(r, s), `store-pdp`),
     (0, o.jsx)(`div`, {
       className: a.storePage,
       "data-component": `StoreProductPage`,
-      "data-testid": r.pages.storeProduct,
+      "data-testid": i.pages.storeProduct,
     })
   );
 }

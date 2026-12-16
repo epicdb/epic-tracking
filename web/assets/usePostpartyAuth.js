@@ -1,7 +1,7 @@
-import { et as e } from "./notificationStore.js";
+import { tt as e } from "./notificationStore.js";
 import { n as t } from "./bindings.js";
 import { r as n } from "./unwrapResult.js";
-import { c as r, i } from "./global.js";
+import { i as r, l as i } from "./global.js";
 import { t as a } from "./clipsQueryKeys.js";
 var o = `mock-`,
   s = (e) => e.startsWith(o),
@@ -23,7 +23,7 @@ var o = `mock-`,
     mockClipState: {},
     reelVideoUrl: null,
   },
-  l = i()((e) => ({
+  l = r()((e) => ({
     ...c,
     setClips: (t) =>
       e((e) =>
@@ -234,13 +234,13 @@ async function O(e, t) {
   let n = l.getState().stickers;
   if (n === `empty`)
     return (
-      r(`debug`, `Clips.MockAnswered`, `mock answered listStickers`, {
+      i(`debug`, `Clips.MockAnswered`, `mock answered listStickers`, {
         context: { action: e.kind, mock: `stickers` },
       }),
       { kind: `stickers`, result: { kind: `loaded`, stickers: [] } }
     );
-  let i = await t(e);
-  return n === `custom` ? D(i) : i;
+  let r = await t(e);
+  return n === `custom` ? D(r) : r;
 }
 function k(e, t) {
   return e.kind === `deleteClip`
@@ -255,21 +255,21 @@ async function A(e, t) {
   let n = b(e) ?? y(e);
   if (n) return n;
   if (!u.has(e.kind)) return t(e);
-  let i = v(e),
+  let r = v(e),
     { latencyMs: a } = l.getState();
   a > 0 && (await new Promise((e) => setTimeout(e, a)));
   let o = h(e);
   if (o)
     return (
       e.kind === `renderReel` && _.delete(e.jobId),
-      r(`debug`, `Clips.MockAnswered`, `mock failed ${e.kind}`, {
+      i(`debug`, `Clips.MockAnswered`, `mock failed ${e.kind}`, {
         context: { action: e.kind, mock: `failure` },
       }),
       o
     );
-  let s = g(e) ?? (await i);
+  let s = g(e) ?? (await r);
   return s
-    ? (r(`debug`, `Clips.MockAnswered`, `mock clip answered ${e.kind}`, {
+    ? (i(`debug`, `Clips.MockAnswered`, `mock clip answered ${e.kind}`, {
         context: { action: e.kind, mock: `clip` },
       }),
       s)

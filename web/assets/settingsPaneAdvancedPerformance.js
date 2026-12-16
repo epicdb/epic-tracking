@@ -1,38 +1,38 @@
 import { r as e } from "./rolldown-runtime.js";
 import { Y as t } from "./useLaunchArgsPreview.js";
 import { F as n, N as r, c as i, h as a } from "./eds.js";
-import { S as o, c as s, n as c, x as l } from "./global.js";
-import { It as u } from "./notificationStore.js";
+import { C as o, S as s, l as c, n as l } from "./global.js";
+import { Lt as u } from "./notificationStore.js";
 import { n as d } from "./ipc.js";
 import { B as f, r as p } from "./EdsViewModeSelect.js";
 import { i as m, n as h, r as g } from "./SettingsModal.js";
-import { Gr as _, Ur as v, Wr as y } from "./main.js";
+import { Hr as _, Ur as v, Wr as y } from "./main.js";
 var b = e(o(), 1),
   x = { warning: `I65TJJXz` },
-  S = l(),
+  S = s(),
   C = [`default`, `lowResources`, `custom`],
   w = [`disableBackgroundNetworking`, `capV8Heap128Mb`, `jitless`];
 function T(e) {
   return w.includes(e);
 }
-var E = _.flatMap((e) => e.keys);
+var E = y.flatMap((e) => e.keys);
 function D({ profile: e }) {
   let { t } = f(`settings`),
     i = e.pendingSettings.preset === `custom`,
     a = e.effectivePending,
     o = e.pendingSettings.preset,
-    l = (0, b.useMemo)(
+    s = (0, b.useMemo)(
       () => C.map((e) => ({ label: t(`performanceProfile.preset.${e}.label`), value: e })),
       [t],
     ),
     _ = (0, b.useMemo)(
-      () => y.map((e) => ({ label: t(`performanceProfile.destroyMode.${e}`), value: e })),
+      () => v.map((e) => ({ label: t(`performanceProfile.destroyMode.${e}`), value: e })),
       [t],
     );
   return (0, S.jsxs)(S.Fragment, {
     children: [
       (0, S.jsxs)(h, {
-        "data-testid": c.settingsPage.perfProfileAdvancedOptionsModal,
+        "data-testid": l.settingsPage.perfProfileAdvancedOptionsModal,
         children: [
           (0, S.jsx)(g, {
             label: t(`performanceProfile.preset.heading`),
@@ -40,7 +40,7 @@ function D({ profile: e }) {
             children: ({ labelId: n, descriptionId: r }) =>
               (0, S.jsx)(p, {
                 trigger: (0, S.jsx)(m, { label: t(`performanceProfile.preset.${o}.label`) }),
-                items: l,
+                items: s,
                 onSelect: (t) => void e.setPreset(t),
                 matchTriggerWidth: !0,
                 "aria-labelledby": n,
@@ -57,7 +57,7 @@ function D({ profile: e }) {
                 "aria-describedby": e,
                 onClick: () => {
                   d(`open_windows_graphics_settings`).catch((e) => {
-                    s(
+                    c(
                       `warn`,
                       `Settings.Performance.GraphicsSettingsOpenFailed`,
                       `open_windows_graphics_settings failed`,
@@ -71,7 +71,7 @@ function D({ profile: e }) {
           (0, S.jsx)(g, {
             label: t(`performanceProfile.destroyBackgroundedTabs.label`),
             description: t(`performanceProfile.destroyBackgroundedTabs.description`),
-            "data-testid": c.settingsPage.perfProfileDestroyModeDropdown,
+            "data-testid": l.settingsPage.perfProfileDestroyModeDropdown,
             children: ({ labelId: n, descriptionId: r }) =>
               (0, S.jsx)(k, {
                 locked: !i,
@@ -133,7 +133,7 @@ function k({ locked: e, children: t }) {
 }
 function A() {
   let { data: e } = t(),
-    n = v(e ?? null);
+    n = _(e ?? null);
   return n ? (0, S.jsx)(D, { profile: n }) : null;
 }
 export { A as default };

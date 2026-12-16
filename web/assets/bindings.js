@@ -1,10 +1,10 @@
 import { n as e } from "./rolldown-runtime.js";
-import { d as t, h as n, m as r, y as i } from "./global.js";
+import { b as t, f as n, g as r, h as i } from "./global.js";
 var a = e({ commands: () => o }),
   o = {
     async startInstallScan(e) {
       try {
-        return { status: `ok`, data: await i(`start_install_scan`, { origin: e }) };
+        return { status: `ok`, data: await t(`start_install_scan`, { origin: e }) };
       } catch (e) {
         if (e instanceof Error) throw e;
         return { status: `error`, error: e };
@@ -12,7 +12,7 @@ var a = e({ commands: () => o }),
     },
     async getInstallScanState() {
       try {
-        return { status: `ok`, data: await i(`get_install_scan_state`) };
+        return { status: `ok`, data: await t(`get_install_scan_state`) };
       } catch (e) {
         if (e instanceof Error) throw e;
         return { status: `error`, error: e };
@@ -20,7 +20,7 @@ var a = e({ commands: () => o }),
     },
     async cancelInstallScan() {
       try {
-        return { status: `ok`, data: await i(`cancel_install_scan`) };
+        return { status: `ok`, data: await t(`cancel_install_scan`) };
       } catch (e) {
         if (e instanceof Error) throw e;
         return { status: `error`, error: e };
@@ -28,7 +28,7 @@ var a = e({ commands: () => o }),
     },
     async installScanHasCompleted() {
       try {
-        return { status: `ok`, data: await i(`install_scan_has_completed`) };
+        return { status: `ok`, data: await t(`install_scan_has_completed`) };
       } catch (e) {
         if (e instanceof Error) throw e;
         return { status: `error`, error: e };
@@ -36,7 +36,7 @@ var a = e({ commands: () => o }),
     },
     async installScanOwed() {
       try {
-        return { status: `ok`, data: await i(`install_scan_owed`) };
+        return { status: `ok`, data: await t(`install_scan_owed`) };
       } catch (e) {
         if (e instanceof Error) throw e;
         return { status: `error`, error: e };
@@ -44,7 +44,7 @@ var a = e({ commands: () => o }),
     },
     async v1UninstallOffer(e) {
       try {
-        return { status: `ok`, data: await i(`v1_uninstall_offer`, { surface: e }) };
+        return { status: `ok`, data: await t(`v1_uninstall_offer`, { surface: e }) };
       } catch (e) {
         if (e instanceof Error) throw e;
         return { status: `error`, error: e };
@@ -52,7 +52,7 @@ var a = e({ commands: () => o }),
     },
     async prepareV1Removal() {
       try {
-        return { status: `ok`, data: await i(`prepare_v1_removal`) };
+        return { status: `ok`, data: await t(`prepare_v1_removal`) };
       } catch (e) {
         if (e instanceof Error) throw e;
         return { status: `error`, error: e };
@@ -60,7 +60,7 @@ var a = e({ commands: () => o }),
     },
     async runV1Uninstall(e) {
       try {
-        return { status: `ok`, data: await i(`run_v1_uninstall`, { surface: e }) };
+        return { status: `ok`, data: await t(`run_v1_uninstall`, { surface: e }) };
       } catch (e) {
         if (e instanceof Error) throw e;
         return { status: `error`, error: e };
@@ -68,7 +68,7 @@ var a = e({ commands: () => o }),
     },
     async declineV1Uninstall(e) {
       try {
-        return { status: `ok`, data: await i(`decline_v1_uninstall`, { exitRoute: e }) };
+        return { status: `ok`, data: await t(`decline_v1_uninstall`, { exitRoute: e }) };
       } catch (e) {
         if (e instanceof Error) throw e;
         return { status: `error`, error: e };
@@ -76,7 +76,7 @@ var a = e({ commands: () => o }),
     },
     async dismissV1OutOfTries() {
       try {
-        return { status: `ok`, data: await i(`dismiss_v1_out_of_tries`) };
+        return { status: `ok`, data: await t(`dismiss_v1_out_of_tries`) };
       } catch (e) {
         if (e instanceof Error) throw e;
         return { status: `error`, error: e };
@@ -84,7 +84,7 @@ var a = e({ commands: () => o }),
     },
     async revealPreviousLauncher() {
       try {
-        return { status: `ok`, data: await i(`reveal_previous_launcher`) };
+        return { status: `ok`, data: await t(`reveal_previous_launcher`) };
       } catch (e) {
         if (e instanceof Error) throw e;
         return { status: `error`, error: e };
@@ -92,7 +92,7 @@ var a = e({ commands: () => o }),
     },
     async getExternalLibrary() {
       try {
-        return { status: `ok`, data: await i(`get_external_library`) };
+        return { status: `ok`, data: await t(`get_external_library`) };
       } catch (e) {
         if (e instanceof Error) throw e;
         return { status: `error`, error: e };
@@ -100,17 +100,17 @@ var a = e({ commands: () => o }),
     },
     async getExternalSourceStates() {
       try {
-        return { status: `ok`, data: await i(`get_external_source_states`) };
+        return { status: `ok`, data: await t(`get_external_source_states`) };
       } catch (e) {
         if (e instanceof Error) throw e;
         return { status: `error`, error: e };
       }
     },
-    async setExternalSourceEnabled(e, t) {
+    async setExternalSourceEnabled(e, n) {
       try {
         return {
           status: `ok`,
-          data: await i(`set_external_source_enabled`, { source: e, enabled: t }),
+          data: await t(`set_external_source_enabled`, { source: e, enabled: n }),
         };
       } catch (e) {
         if (e instanceof Error) throw e;
@@ -119,7 +119,7 @@ var a = e({ commands: () => o }),
     },
     async startExternalDiscovery(e) {
       try {
-        return { status: `ok`, data: await i(`start_external_discovery`, { source: e }) };
+        return { status: `ok`, data: await t(`start_external_discovery`, { source: e }) };
       } catch (e) {
         if (e instanceof Error) throw e;
         return { status: `error`, error: e };
@@ -127,7 +127,7 @@ var a = e({ commands: () => o }),
     },
     async launchExternalGame(e) {
       try {
-        return { status: `ok`, data: await i(`launch_external_game`, { id: e }) };
+        return { status: `ok`, data: await t(`launch_external_game`, { id: e }) };
       } catch (e) {
         if (e instanceof Error) throw e;
         return { status: `error`, error: e };
@@ -135,7 +135,7 @@ var a = e({ commands: () => o }),
     },
     async hideExternalItem(e) {
       try {
-        return { status: `ok`, data: await i(`hide_external_item`, { id: e }) };
+        return { status: `ok`, data: await t(`hide_external_item`, { id: e }) };
       } catch (e) {
         if (e instanceof Error) throw e;
         return { status: `error`, error: e };
@@ -143,17 +143,17 @@ var a = e({ commands: () => o }),
     },
     async unhideExternalItem(e) {
       try {
-        return { status: `ok`, data: await i(`unhide_external_item`, { id: e }) };
+        return { status: `ok`, data: await t(`unhide_external_item`, { id: e }) };
       } catch (e) {
         if (e instanceof Error) throw e;
         return { status: `error`, error: e };
       }
     },
-    async getExternalGameMetadata(e, t) {
+    async getExternalGameMetadata(e, n) {
       try {
         return {
           status: `ok`,
-          data: await i(`get_external_game_metadata`, { source: e, title: t }),
+          data: await t(`get_external_game_metadata`, { source: e, title: n }),
         };
       } catch (e) {
         if (e instanceof Error) throw e;
@@ -162,7 +162,7 @@ var a = e({ commands: () => o }),
     },
     async addManualApplication(e) {
       try {
-        return { status: `ok`, data: await i(`add_manual_application`, { path: e }) };
+        return { status: `ok`, data: await t(`add_manual_application`, { path: e }) };
       } catch (e) {
         if (e instanceof Error) throw e;
         return { status: `error`, error: e };
@@ -170,7 +170,7 @@ var a = e({ commands: () => o }),
     },
     async removeManualApplication(e) {
       try {
-        return { status: `ok`, data: await i(`remove_manual_application`, { id: e }) };
+        return { status: `ok`, data: await t(`remove_manual_application`, { id: e }) };
       } catch (e) {
         if (e instanceof Error) throw e;
         return { status: `error`, error: e };
@@ -178,28 +178,28 @@ var a = e({ commands: () => o }),
     },
     async getPartnerTitles() {
       try {
-        return { status: `ok`, data: await i(`get_partner_titles`) };
+        return { status: `ok`, data: await t(`get_partner_titles`) };
       } catch (e) {
         if (e instanceof Error) throw e;
         return { status: `error`, error: e };
       }
     },
-    async openPartnerAccountLink(e, t) {
+    async openPartnerAccountLink(e, n) {
       try {
         return {
           status: `ok`,
-          data: await i(`open_partner_account_link`, { provider: e, pageStrings: t }),
+          data: await t(`open_partner_account_link`, { provider: e, pageStrings: n }),
         };
       } catch (e) {
         if (e instanceof Error) throw e;
         return { status: `error`, error: e };
       }
     },
-    async beginPartnerClientAcquisition(e, t) {
+    async beginPartnerClientAcquisition(e, n) {
       try {
         return {
           status: `ok`,
-          data: await i(`begin_partner_client_acquisition`, { appId: e, action: t }),
+          data: await t(`begin_partner_client_acquisition`, { appId: e, action: n }),
         };
       } catch (e) {
         if (e instanceof Error) throw e;
@@ -208,7 +208,7 @@ var a = e({ commands: () => o }),
     },
     async cancelPartnerClientAcquisition(e) {
       try {
-        return { status: `ok`, data: await i(`cancel_partner_client_acquisition`, { appId: e }) };
+        return { status: `ok`, data: await t(`cancel_partner_client_acquisition`, { appId: e }) };
       } catch (e) {
         if (e instanceof Error) throw e;
         return { status: `error`, error: e };
@@ -216,7 +216,7 @@ var a = e({ commands: () => o }),
     },
     async endPartnerInstallWait(e) {
       try {
-        return { status: `ok`, data: await i(`end_partner_install_wait`, { appId: e }) };
+        return { status: `ok`, data: await t(`end_partner_install_wait`, { appId: e }) };
       } catch (e) {
         if (e instanceof Error) throw e;
         return { status: `error`, error: e };
@@ -224,20 +224,20 @@ var a = e({ commands: () => o }),
     },
     async redeemPartnerCodes(e) {
       try {
-        return { status: `ok`, data: await i(`redeem_partner_codes`, { appId: e }) };
+        return { status: `ok`, data: await t(`redeem_partner_codes`, { appId: e }) };
       } catch (e) {
         if (e instanceof Error) throw e;
         return { status: `error`, error: e };
       }
     },
-    async authSignInBrowser(e, t, n) {
+    async authSignInBrowser(e, n, r) {
       try {
         return {
           status: `ok`,
-          data: await i(`auth_sign_in_browser`, {
+          data: await t(`auth_sign_in_browser`, {
             pageStrings: e,
-            createAccount: t,
-            signInLink: n,
+            createAccount: n,
+            signInLink: r,
           }),
         };
       } catch (e) {
@@ -247,7 +247,7 @@ var a = e({ commands: () => o }),
     },
     async authChangeAccount() {
       try {
-        return { status: `ok`, data: await i(`auth_change_account`) };
+        return { status: `ok`, data: await t(`auth_change_account`) };
       } catch (e) {
         if (e instanceof Error) throw e;
         return { status: `error`, error: e };
@@ -255,7 +255,7 @@ var a = e({ commands: () => o }),
     },
     async authCancelBrowserSignIn(e) {
       try {
-        return { status: `ok`, data: await i(`auth_cancel_browser_sign_in`, { source: e }) };
+        return { status: `ok`, data: await t(`auth_cancel_browser_sign_in`, { source: e }) };
       } catch (e) {
         if (e instanceof Error) throw e;
         return { status: `error`, error: e };
@@ -263,7 +263,7 @@ var a = e({ commands: () => o }),
     },
     async authForceRefresh() {
       try {
-        return { status: `ok`, data: await i(`auth_force_refresh`) };
+        return { status: `ok`, data: await t(`auth_force_refresh`) };
       } catch (e) {
         if (e instanceof Error) throw e;
         return { status: `error`, error: e };
@@ -271,7 +271,7 @@ var a = e({ commands: () => o }),
     },
     async authSignOut() {
       try {
-        return { status: `ok`, data: await i(`auth_sign_out`) };
+        return { status: `ok`, data: await t(`auth_sign_out`) };
       } catch (e) {
         if (e instanceof Error) throw e;
         return { status: `error`, error: e };
@@ -279,7 +279,7 @@ var a = e({ commands: () => o }),
     },
     async authGetState() {
       try {
-        return { status: `ok`, data: await i(`auth_get_state`) };
+        return { status: `ok`, data: await t(`auth_get_state`) };
       } catch (e) {
         if (e instanceof Error) throw e;
         return { status: `error`, error: e };
@@ -287,7 +287,7 @@ var a = e({ commands: () => o }),
     },
     async authHasCachedSession() {
       try {
-        return { status: `ok`, data: await i(`auth_has_cached_session`) };
+        return { status: `ok`, data: await t(`auth_has_cached_session`) };
       } catch (e) {
         if (e instanceof Error) throw e;
         return { status: `error`, error: e };
@@ -295,7 +295,7 @@ var a = e({ commands: () => o }),
     },
     async authRecheckCabinedMode() {
       try {
-        return { status: `ok`, data: await i(`auth_recheck_cabined_mode`) };
+        return { status: `ok`, data: await t(`auth_recheck_cabined_mode`) };
       } catch (e) {
         if (e instanceof Error) throw e;
         return { status: `error`, error: e };
@@ -303,18 +303,18 @@ var a = e({ commands: () => o }),
     },
     async authOpenParentalConsent() {
       try {
-        return { status: `ok`, data: await i(`auth_open_parental_consent`) };
+        return { status: `ok`, data: await t(`auth_open_parental_consent`) };
       } catch (e) {
         if (e instanceof Error) throw e;
         return { status: `error`, error: e };
       }
     },
     async getBuildBranch() {
-      return await i(`get_build_branch`);
+      return await t(`get_build_branch`);
     },
     async setWindowSnapBounds(e) {
       try {
-        return { status: `ok`, data: await i(`set_window_snap_bounds`, { bounds: e }) };
+        return { status: `ok`, data: await t(`set_window_snap_bounds`, { bounds: e }) };
       } catch (e) {
         if (e instanceof Error) throw e;
         return { status: `error`, error: e };
@@ -322,7 +322,7 @@ var a = e({ commands: () => o }),
     },
     async listCollections() {
       try {
-        return { status: `ok`, data: await i(`list_collections`) };
+        return { status: `ok`, data: await t(`list_collections`) };
       } catch (e) {
         if (e instanceof Error) throw e;
         return { status: `error`, error: e };
@@ -330,7 +330,7 @@ var a = e({ commands: () => o }),
     },
     async listCollectionItems(e) {
       try {
-        return { status: `ok`, data: await i(`list_collection_items`, { collectionId: e }) };
+        return { status: `ok`, data: await t(`list_collection_items`, { collectionId: e }) };
       } catch (e) {
         if (e instanceof Error) throw e;
         return { status: `error`, error: e };
@@ -338,15 +338,15 @@ var a = e({ commands: () => o }),
     },
     async createCollection(e) {
       try {
-        return { status: `ok`, data: await i(`create_collection`, { name: e }) };
+        return { status: `ok`, data: await t(`create_collection`, { name: e }) };
       } catch (e) {
         if (e instanceof Error) throw e;
         return { status: `error`, error: e };
       }
     },
-    async renameCollection(e, t) {
+    async renameCollection(e, n) {
       try {
-        return { status: `ok`, data: await i(`rename_collection`, { collectionId: e, name: t }) };
+        return { status: `ok`, data: await t(`rename_collection`, { collectionId: e, name: n }) };
       } catch (e) {
         if (e instanceof Error) throw e;
         return { status: `error`, error: e };
@@ -354,7 +354,7 @@ var a = e({ commands: () => o }),
     },
     async deleteCollection(e) {
       try {
-        return { status: `ok`, data: await i(`delete_collection`, { collectionId: e }) };
+        return { status: `ok`, data: await t(`delete_collection`, { collectionId: e }) };
       } catch (e) {
         if (e instanceof Error) throw e;
         return { status: `error`, error: e };
@@ -362,21 +362,21 @@ var a = e({ commands: () => o }),
     },
     async reorderCollections(e) {
       try {
-        return { status: `ok`, data: await i(`reorder_collections`, { orderedCollectionIds: e }) };
+        return { status: `ok`, data: await t(`reorder_collections`, { orderedCollectionIds: e }) };
       } catch (e) {
         if (e instanceof Error) throw e;
         return { status: `error`, error: e };
       }
     },
-    async setCollectionItem(e, t, n, r) {
+    async setCollectionItem(e, n, r, i) {
       try {
         return {
           status: `ok`,
-          data: await i(`set_collection_item`, {
+          data: await t(`set_collection_item`, {
             collectionId: e,
-            sandbox: t,
-            catalogId: n,
-            member: r,
+            sandbox: n,
+            catalogId: r,
+            member: i,
           }),
         };
       } catch (e) {
@@ -386,7 +386,7 @@ var a = e({ commands: () => o }),
     },
     async getAppConfiguration(e) {
       try {
-        return { status: `ok`, data: await i(`get_app_configuration`, { parentAppId: e }) };
+        return { status: `ok`, data: await t(`get_app_configuration`, { parentAppId: e }) };
       } catch (e) {
         if (e instanceof Error) throw e;
         return { status: `error`, error: e };
@@ -394,7 +394,7 @@ var a = e({ commands: () => o }),
     },
     async getCatalog() {
       try {
-        return { status: `ok`, data: await i(`get_catalog`) };
+        return { status: `ok`, data: await t(`get_catalog`) };
       } catch (e) {
         if (e instanceof Error) throw e;
         return { status: `error`, error: e };
@@ -402,7 +402,7 @@ var a = e({ commands: () => o }),
     },
     async refreshCatalogFromServer() {
       try {
-        return { status: `ok`, data: await i(`refresh_catalog_from_server`) };
+        return { status: `ok`, data: await t(`refresh_catalog_from_server`) };
       } catch (e) {
         if (e instanceof Error) throw e;
         return { status: `error`, error: e };
@@ -410,39 +410,39 @@ var a = e({ commands: () => o }),
     },
     async refreshCatalogItem(e) {
       try {
-        return { status: `ok`, data: await i(`refresh_catalog_item`, { appId: e }) };
+        return { status: `ok`, data: await t(`refresh_catalog_item`, { appId: e }) };
       } catch (e) {
         if (e instanceof Error) throw e;
         return { status: `error`, error: e };
       }
     },
-    async setAppConfiguration(e, t, n) {
+    async setAppConfiguration(e, n, r) {
       try {
         return {
           status: `ok`,
-          data: await i(`set_app_configuration`, { parentAppId: e, configs: t, allowUninstall: n }),
+          data: await t(`set_app_configuration`, { parentAppId: e, configs: n, allowUninstall: r }),
         };
       } catch (e) {
         if (e instanceof Error) throw e;
         return { status: `error`, error: e };
       }
     },
-    async getDlcInstallationPools(e, t) {
+    async getDlcInstallationPools(e, n) {
       try {
         return {
           status: `ok`,
-          data: await i(`get_dlc_installation_pools`, { parentAppId: e, items: t }),
+          data: await t(`get_dlc_installation_pools`, { parentAppId: e, items: n }),
         };
       } catch (e) {
         if (e instanceof Error) throw e;
         return { status: `error`, error: e };
       }
     },
-    async getDlcManifestSizes(e, t) {
+    async getDlcManifestSizes(e, n) {
       try {
         return {
           status: `ok`,
-          data: await i(`get_dlc_manifest_sizes`, { parentAppId: e, items: t }),
+          data: await t(`get_dlc_manifest_sizes`, { parentAppId: e, items: n }),
         };
       } catch (e) {
         if (e instanceof Error) throw e;
@@ -451,7 +451,7 @@ var a = e({ commands: () => o }),
     },
     async getInstalledGames() {
       try {
-        return { status: `ok`, data: await i(`get_installed_games`) };
+        return { status: `ok`, data: await t(`get_installed_games`) };
       } catch (e) {
         if (e instanceof Error) throw e;
         return { status: `error`, error: e };
@@ -459,7 +459,7 @@ var a = e({ commands: () => o }),
     },
     async getLibrary(e) {
       try {
-        return { status: `ok`, data: await i(`get_library`, { forceRefresh: e }) };
+        return { status: `ok`, data: await t(`get_library`, { forceRefresh: e }) };
       } catch (e) {
         if (e instanceof Error) throw e;
         return { status: `error`, error: e };
@@ -467,7 +467,7 @@ var a = e({ commands: () => o }),
     },
     async getLibraryBootBundle() {
       try {
-        return { status: `ok`, data: await i(`get_library_boot_bundle`) };
+        return { status: `ok`, data: await t(`get_library_boot_bundle`) };
       } catch (e) {
         if (e instanceof Error) throw e;
         return { status: `error`, error: e };
@@ -475,7 +475,7 @@ var a = e({ commands: () => o }),
     },
     async getLibraryFullBundle() {
       try {
-        return { status: `ok`, data: await i(`get_library_full_bundle`) };
+        return { status: `ok`, data: await t(`get_library_full_bundle`) };
       } catch (e) {
         if (e instanceof Error) throw e;
         return { status: `error`, error: e };
@@ -483,7 +483,7 @@ var a = e({ commands: () => o }),
     },
     async getStoreProductArt(e) {
       try {
-        return { status: `ok`, data: await i(`get_store_product_art`, { namespace: e }) };
+        return { status: `ok`, data: await t(`get_store_product_art`, { namespace: e }) };
       } catch (e) {
         if (e instanceof Error) throw e;
         return { status: `error`, error: e };
@@ -491,7 +491,7 @@ var a = e({ commands: () => o }),
     },
     async getStorePageSlug(e) {
       try {
-        return { status: `ok`, data: await i(`get_store_page_slug`, { namespace: e }) };
+        return { status: `ok`, data: await t(`get_store_page_slug`, { namespace: e }) };
       } catch (e) {
         if (e instanceof Error) throw e;
         return { status: `error`, error: e };
@@ -499,15 +499,15 @@ var a = e({ commands: () => o }),
     },
     async getFnDeploymentInfo(e) {
       try {
-        return { status: `ok`, data: await i(`get_fn_deployment_info`, { catalogItemId: e }) };
+        return { status: `ok`, data: await t(`get_fn_deployment_info`, { catalogItemId: e }) };
       } catch (e) {
         if (e instanceof Error) throw e;
         return { status: `error`, error: e };
       }
     },
-    async getStoreTags(e, t) {
+    async getStoreTags(e, n) {
       try {
-        return { status: `ok`, data: await i(`get_store_tags`, { groupName: e, locale: t }) };
+        return { status: `ok`, data: await t(`get_store_tags`, { groupName: e, locale: n }) };
       } catch (e) {
         if (e instanceof Error) throw e;
         return { status: `error`, error: e };
@@ -515,7 +515,7 @@ var a = e({ commands: () => o }),
     },
     async listEngineVersions() {
       try {
-        return { status: `ok`, data: await i(`list_engine_versions`) };
+        return { status: `ok`, data: await t(`list_engine_versions`) };
       } catch (e) {
         if (e instanceof Error) throw e;
         return { status: `error`, error: e };
@@ -523,7 +523,7 @@ var a = e({ commands: () => o }),
     },
     async checkEngineInstallRequirements(e) {
       try {
-        return { status: `ok`, data: await i(`check_engine_install_requirements`, { appId: e }) };
+        return { status: `ok`, data: await t(`check_engine_install_requirements`, { appId: e }) };
       } catch (e) {
         if (e instanceof Error) throw e;
         return { status: `error`, error: e };
@@ -533,7 +533,7 @@ var a = e({ commands: () => o }),
       try {
         return {
           status: `ok`,
-          data: await i(`check_engine_install_requirements_bulk`, { appIds: e }),
+          data: await t(`check_engine_install_requirements_bulk`, { appIds: e }),
         };
       } catch (e) {
         if (e instanceof Error) throw e;
@@ -542,20 +542,20 @@ var a = e({ commands: () => o }),
     },
     async listEnginePlugins(e) {
       try {
-        return { status: `ok`, data: await i(`list_engine_plugins`, { engineAppId: e }) };
+        return { status: `ok`, data: await t(`list_engine_plugins`, { engineAppId: e }) };
       } catch (e) {
         if (e instanceof Error) throw e;
         return { status: `error`, error: e };
       }
     },
-    async setEnginePluginInstalled(e, t, n) {
+    async setEnginePluginInstalled(e, n, r) {
       try {
         return {
           status: `ok`,
-          data: await i(`set_engine_plugin_installed`, {
+          data: await t(`set_engine_plugin_installed`, {
             engineAppId: e,
-            pluginAppId: t,
-            shouldBeInstalled: n,
+            pluginAppId: n,
+            shouldBeInstalled: r,
           }),
         };
       } catch (e) {
@@ -563,11 +563,11 @@ var a = e({ commands: () => o }),
         return { status: `error`, error: e };
       }
     },
-    async acquireEngineEntitlement(e, t) {
+    async acquireEngineEntitlement(e, n) {
       try {
         return {
           status: `ok`,
-          data: await i(`acquire_engine_entitlement`, { appId: e, eulaKey: t }),
+          data: await t(`acquire_engine_entitlement`, { appId: e, eulaKey: n }),
         };
       } catch (e) {
         if (e instanceof Error) throw e;
@@ -576,7 +576,7 @@ var a = e({ commands: () => o }),
     },
     async listUeTools() {
       try {
-        return { status: `ok`, data: await i(`list_ue_tools`) };
+        return { status: `ok`, data: await t(`list_ue_tools`) };
       } catch (e) {
         if (e instanceof Error) throw e;
         return { status: `error`, error: e };
@@ -586,18 +586,18 @@ var a = e({ commands: () => o }),
       try {
         return {
           status: `ok`,
-          data: await i(`check_tool_install_requirements_bulk`, { appIds: e }),
+          data: await t(`check_tool_install_requirements_bulk`, { appIds: e }),
         };
       } catch (e) {
         if (e instanceof Error) throw e;
         return { status: `error`, error: e };
       }
     },
-    async acquireToolEntitlement(e, t) {
+    async acquireToolEntitlement(e, n) {
       try {
         return {
           status: `ok`,
-          data: await i(`acquire_tool_entitlement`, { appId: e, eulaKey: t }),
+          data: await t(`acquire_tool_entitlement`, { appId: e, eulaKey: n }),
         };
       } catch (e) {
         if (e instanceof Error) throw e;
@@ -606,21 +606,21 @@ var a = e({ commands: () => o }),
     },
     async acquireUefnEntitlement() {
       try {
-        return { status: `ok`, data: await i(`acquire_uefn_entitlement`) };
+        return { status: `ok`, data: await t(`acquire_uefn_entitlement`) };
       } catch (e) {
         if (e instanceof Error) throw e;
         return { status: `error`, error: e };
       }
     },
-    async launchUefnProject(e, t, n, r, a) {
+    async launchUefnProject(e, n, r, i, a) {
       try {
         return {
           status: `ok`,
-          data: await i(`launch_uefn_project`, {
+          data: await t(`launch_uefn_project`, {
             appId: e,
-            descriptorPath: t,
-            source: n,
-            catalogRefresh: r,
+            descriptorPath: n,
+            source: r,
+            catalogRefresh: i,
             prereqChoice: a,
           }),
         };
@@ -631,7 +631,7 @@ var a = e({ commands: () => o }),
     },
     async getUeNewsFeed(e) {
       try {
-        return { status: `ok`, data: await i(`get_ue_news_feed`, { query: e }) };
+        return { status: `ok`, data: await t(`get_ue_news_feed`, { query: e }) };
       } catch (e) {
         if (e instanceof Error) throw e;
         return { status: `error`, error: e };
@@ -639,17 +639,17 @@ var a = e({ commands: () => o }),
     },
     async submitFeedback(e) {
       try {
-        return { status: `ok`, data: await i(`submit_feedback`, { input: e }) };
+        return { status: `ok`, data: await t(`submit_feedback`, { input: e }) };
       } catch (e) {
         if (e instanceof Error) throw e;
         return { status: `error`, error: e };
       }
     },
-    async runInstallCheck(e, t) {
+    async runInstallCheck(e, n) {
       try {
         return {
           status: `ok`,
-          data: await i(`run_install_check`, { locale: e, consentVersion: t }),
+          data: await t(`run_install_check`, { locale: e, consentVersion: n }),
         };
       } catch (e) {
         if (e instanceof Error) throw e;
@@ -658,7 +658,7 @@ var a = e({ commands: () => o }),
     },
     async downloadDebug(e) {
       try {
-        return { status: `ok`, data: await i(`download_debug`, { request: e }) };
+        return { status: `ok`, data: await t(`download_debug`, { request: e }) };
       } catch (e) {
         if (e instanceof Error) throw e;
         return { status: `error`, error: e };
@@ -666,7 +666,7 @@ var a = e({ commands: () => o }),
     },
     async getFeedbackHistory() {
       try {
-        return { status: `ok`, data: await i(`get_feedback_history`) };
+        return { status: `ok`, data: await t(`get_feedback_history`) };
       } catch (e) {
         if (e instanceof Error) throw e;
         return { status: `error`, error: e };
@@ -674,7 +674,7 @@ var a = e({ commands: () => o }),
     },
     async clearFeedbackHistory() {
       try {
-        return { status: `ok`, data: await i(`clear_feedback_history`) };
+        return { status: `ok`, data: await t(`clear_feedback_history`) };
       } catch (e) {
         if (e instanceof Error) throw e;
         return { status: `error`, error: e };
@@ -682,7 +682,7 @@ var a = e({ commands: () => o }),
     },
     async getPlatformAvailability() {
       try {
-        return { status: `ok`, data: await i(`get_platform_availability`) };
+        return { status: `ok`, data: await t(`get_platform_availability`) };
       } catch (e) {
         if (e instanceof Error) throw e;
         return { status: `error`, error: e };
@@ -690,7 +690,7 @@ var a = e({ commands: () => o }),
     },
     async probePlatformAvailability(e) {
       try {
-        return { status: `ok`, data: await i(`probe_platform_availability`, { appIds: e }) };
+        return { status: `ok`, data: await t(`probe_platform_availability`, { appIds: e }) };
       } catch (e) {
         if (e instanceof Error) throw e;
         return { status: `error`, error: e };
@@ -698,7 +698,7 @@ var a = e({ commands: () => o }),
     },
     async getPlaytime() {
       try {
-        return { status: `ok`, data: await i(`get_playtime`) };
+        return { status: `ok`, data: await t(`get_playtime`) };
       } catch (e) {
         if (e instanceof Error) throw e;
         return { status: `error`, error: e };
@@ -706,7 +706,7 @@ var a = e({ commands: () => o }),
     },
     async getLastPlayed() {
       try {
-        return { status: `ok`, data: await i(`get_last_played`) };
+        return { status: `ok`, data: await t(`get_last_played`) };
       } catch (e) {
         if (e instanceof Error) throw e;
         return { status: `error`, error: e };
@@ -714,7 +714,7 @@ var a = e({ commands: () => o }),
     },
     async getRecentlyPlayed() {
       try {
-        return { status: `ok`, data: await i(`get_recently_played`) };
+        return { status: `ok`, data: await t(`get_recently_played`) };
       } catch (e) {
         if (e instanceof Error) throw e;
         return { status: `error`, error: e };
@@ -722,7 +722,7 @@ var a = e({ commands: () => o }),
     },
     async getRunningGames() {
       try {
-        return { status: `ok`, data: await i(`get_running_games`) };
+        return { status: `ok`, data: await t(`get_running_games`) };
       } catch (e) {
         if (e instanceof Error) throw e;
         return { status: `error`, error: e };
@@ -730,7 +730,7 @@ var a = e({ commands: () => o }),
     },
     async getSettings() {
       try {
-        return { status: `ok`, data: await i(`get_settings`) };
+        return { status: `ok`, data: await t(`get_settings`) };
       } catch (e) {
         if (e instanceof Error) throw e;
         return { status: `error`, error: e };
@@ -738,15 +738,15 @@ var a = e({ commands: () => o }),
     },
     async getUiPreferences(e) {
       try {
-        return { status: `ok`, data: await i(`get_ui_preferences`, { key: e }) };
+        return { status: `ok`, data: await t(`get_ui_preferences`, { key: e }) };
       } catch (e) {
         if (e instanceof Error) throw e;
         return { status: `error`, error: e };
       }
     },
-    async setUiPreferences(e, t) {
+    async setUiPreferences(e, n) {
       try {
-        return { status: `ok`, data: await i(`set_ui_preferences`, { key: e, preferences: t }) };
+        return { status: `ok`, data: await t(`set_ui_preferences`, { key: e, preferences: n }) };
       } catch (e) {
         if (e instanceof Error) throw e;
         return { status: `error`, error: e };
@@ -754,7 +754,7 @@ var a = e({ commands: () => o }),
     },
     async getStaffEligibility() {
       try {
-        return { status: `ok`, data: await i(`get_staff_eligibility`) };
+        return { status: `ok`, data: await t(`get_staff_eligibility`) };
       } catch (e) {
         if (e instanceof Error) throw e;
         return { status: `error`, error: e };
@@ -762,7 +762,7 @@ var a = e({ commands: () => o }),
     },
     async getTopBar() {
       try {
-        return { status: `ok`, data: await i(`get_top_bar`) };
+        return { status: `ok`, data: await t(`get_top_bar`) };
       } catch (e) {
         if (e instanceof Error) throw e;
         return { status: `error`, error: e };
@@ -770,7 +770,7 @@ var a = e({ commands: () => o }),
     },
     async patchSettings(e) {
       try {
-        return { status: `ok`, data: await i(`patch_settings`, { patch: e }) };
+        return { status: `ok`, data: await t(`patch_settings`, { patch: e }) };
       } catch (e) {
         if (e instanceof Error) throw e;
         return { status: `error`, error: e };
@@ -778,7 +778,7 @@ var a = e({ commands: () => o }),
     },
     async getEnvironmentConfig() {
       try {
-        return { status: `ok`, data: await i(`get_environment_config`) };
+        return { status: `ok`, data: await t(`get_environment_config`) };
       } catch (e) {
         if (e instanceof Error) throw e;
         return { status: `error`, error: e };
@@ -786,7 +786,7 @@ var a = e({ commands: () => o }),
     },
     async setEnvironment(e) {
       try {
-        return { status: `ok`, data: await i(`set_environment`, { env: e }) };
+        return { status: `ok`, data: await t(`set_environment`, { env: e }) };
       } catch (e) {
         if (e instanceof Error) throw e;
         return { status: `error`, error: e };
@@ -794,21 +794,21 @@ var a = e({ commands: () => o }),
     },
     async getSocialOverlayDefaults() {
       try {
-        return { status: `ok`, data: await i(`get_social_overlay_defaults`) };
+        return { status: `ok`, data: await t(`get_social_overlay_defaults`) };
       } catch (e) {
         if (e instanceof Error) throw e;
         return { status: `error`, error: e };
       }
     },
-    async installGame(e, t, n, r, a, o) {
+    async installGame(e, n, r, i, a, o) {
       try {
         return {
           status: `ok`,
-          data: await i(`install_game`, {
+          data: await t(`install_game`, {
             appId: e,
-            installPath: t,
-            selectedTags: n,
-            secondaryActions: r,
+            installPath: n,
+            selectedTags: r,
+            secondaryActions: i,
             operationId: a,
             surface: o,
           }),
@@ -818,9 +818,9 @@ var a = e({ commands: () => o }),
         return { status: `error`, error: e };
       }
     },
-    async modifyInstall(e, t) {
+    async modifyInstall(e, n) {
       try {
-        return { status: `ok`, data: await i(`modify_install`, { appId: e, newTags: t }) };
+        return { status: `ok`, data: await t(`modify_install`, { appId: e, newTags: n }) };
       } catch (e) {
         if (e instanceof Error) throw e;
         return { status: `error`, error: e };
@@ -828,7 +828,7 @@ var a = e({ commands: () => o }),
     },
     async checkForUpdates(e) {
       try {
-        return { status: `ok`, data: await i(`check_for_updates`, { appIds: e }) };
+        return { status: `ok`, data: await t(`check_for_updates`, { appIds: e }) };
       } catch (e) {
         if (e instanceof Error) throw e;
         return { status: `error`, error: e };
@@ -836,7 +836,7 @@ var a = e({ commands: () => o }),
     },
     async updateGame(e) {
       try {
-        return { status: `ok`, data: await i(`update_game`, { appId: e }) };
+        return { status: `ok`, data: await t(`update_game`, { appId: e }) };
       } catch (e) {
         if (e instanceof Error) throw e;
         return { status: `error`, error: e };
@@ -844,23 +844,23 @@ var a = e({ commands: () => o }),
     },
     async pauseDownload(e) {
       try {
-        return { status: `ok`, data: await i(`pause_download`, { operationId: e }) };
+        return { status: `ok`, data: await t(`pause_download`, { operationId: e }) };
       } catch (e) {
         if (e instanceof Error) throw e;
         return { status: `error`, error: e };
       }
     },
-    async cancelDownload(e, t) {
+    async cancelDownload(e, n) {
       try {
-        return { status: `ok`, data: await i(`cancel_download`, { operationId: e, surface: t }) };
+        return { status: `ok`, data: await t(`cancel_download`, { operationId: e, surface: n }) };
       } catch (e) {
         if (e instanceof Error) throw e;
         return { status: `error`, error: e };
       }
     },
-    async cancelAppDownloads(e, t) {
+    async cancelAppDownloads(e, n) {
       try {
-        return { status: `ok`, data: await i(`cancel_app_downloads`, { appId: e, surface: t }) };
+        return { status: `ok`, data: await t(`cancel_app_downloads`, { appId: e, surface: n }) };
       } catch (e) {
         if (e instanceof Error) throw e;
         return { status: `error`, error: e };
@@ -868,7 +868,7 @@ var a = e({ commands: () => o }),
     },
     async setRetryCanceledUpdates(e) {
       try {
-        return { status: `ok`, data: await i(`set_retry_canceled_updates`, { enabled: e }) };
+        return { status: `ok`, data: await t(`set_retry_canceled_updates`, { enabled: e }) };
       } catch (e) {
         if (e instanceof Error) throw e;
         return { status: `error`, error: e };
@@ -876,7 +876,7 @@ var a = e({ commands: () => o }),
     },
     async getBuildLabel() {
       try {
-        return { status: `ok`, data: await i(`get_build_label`) };
+        return { status: `ok`, data: await t(`get_build_label`) };
       } catch (e) {
         if (e instanceof Error) throw e;
         return { status: `error`, error: e };
@@ -884,7 +884,7 @@ var a = e({ commands: () => o }),
     },
     async setBuildLabel(e) {
       try {
-        return { status: `ok`, data: await i(`set_build_label`, { label: e }) };
+        return { status: `ok`, data: await t(`set_build_label`, { label: e }) };
       } catch (e) {
         if (e instanceof Error) throw e;
         return { status: `error`, error: e };
@@ -892,7 +892,7 @@ var a = e({ commands: () => o }),
     },
     async triggerUpdateCheck() {
       try {
-        return { status: `ok`, data: await i(`trigger_update_check`) };
+        return { status: `ok`, data: await t(`trigger_update_check`) };
       } catch (e) {
         if (e instanceof Error) throw e;
         return { status: `error`, error: e };
@@ -900,17 +900,17 @@ var a = e({ commands: () => o }),
     },
     async prioritizeDownload(e) {
       try {
-        return { status: `ok`, data: await i(`prioritize_download`, { operationId: e }) };
+        return { status: `ok`, data: await t(`prioritize_download`, { operationId: e }) };
       } catch (e) {
         if (e instanceof Error) throw e;
         return { status: `error`, error: e };
       }
     },
-    async reorderDownload(e, t) {
+    async reorderDownload(e, n) {
       try {
         return {
           status: `ok`,
-          data: await i(`reorder_download`, { operationId: e, targetIndex: t }),
+          data: await t(`reorder_download`, { operationId: e, targetIndex: n }),
         };
       } catch (e) {
         if (e instanceof Error) throw e;
@@ -919,7 +919,7 @@ var a = e({ commands: () => o }),
     },
     async deprioritizeDownload(e) {
       try {
-        return { status: `ok`, data: await i(`deprioritize_download`, { operationId: e }) };
+        return { status: `ok`, data: await t(`deprioritize_download`, { operationId: e }) };
       } catch (e) {
         if (e instanceof Error) throw e;
         return { status: `error`, error: e };
@@ -927,7 +927,7 @@ var a = e({ commands: () => o }),
     },
     async resumeDownload(e) {
       try {
-        return { status: `ok`, data: await i(`resume_download`, { operationId: e }) };
+        return { status: `ok`, data: await t(`resume_download`, { operationId: e }) };
       } catch (e) {
         if (e instanceof Error) throw e;
         return { status: `error`, error: e };
@@ -935,7 +935,7 @@ var a = e({ commands: () => o }),
     },
     async resumeIncompleteInstall(e) {
       try {
-        return { status: `ok`, data: await i(`resume_incomplete_install`, { appId: e }) };
+        return { status: `ok`, data: await t(`resume_incomplete_install`, { appId: e }) };
       } catch (e) {
         if (e instanceof Error) throw e;
         return { status: `error`, error: e };
@@ -943,7 +943,7 @@ var a = e({ commands: () => o }),
     },
     async getDownloads(e) {
       try {
-        return { status: `ok`, data: await i(`get_downloads`, { paused: e }) };
+        return { status: `ok`, data: await t(`get_downloads`, { paused: e }) };
       } catch (e) {
         if (e instanceof Error) throw e;
         return { status: `error`, error: e };
@@ -951,7 +951,7 @@ var a = e({ commands: () => o }),
     },
     async getDownloadQueueState() {
       try {
-        return { status: `ok`, data: await i(`get_download_queue_state`) };
+        return { status: `ok`, data: await t(`get_download_queue_state`) };
       } catch (e) {
         if (e instanceof Error) throw e;
         return { status: `error`, error: e };
@@ -959,92 +959,92 @@ var a = e({ commands: () => o }),
     },
     async isSignedOutInstall(e) {
       try {
-        return { status: `ok`, data: await i(`is_signed_out_install`, { appId: e }) };
+        return { status: `ok`, data: await t(`is_signed_out_install`, { appId: e }) };
       } catch (e) {
         if (e instanceof Error) throw e;
         return { status: `error`, error: e };
       }
     },
-    async preauthInstallRequested() {
+    async preauthSkipsWelcome() {
       try {
-        return { status: `ok`, data: await i(`preauth_install_requested`) };
+        return { status: `ok`, data: await t(`preauth_skips_welcome`) };
       } catch (e) {
         if (e instanceof Error) throw e;
         return { status: `error`, error: e };
       }
     },
     async pendingInstallDrivePrompt() {
-      return await i(`pending_install_drive_prompt`);
+      return await t(`pending_install_drive_prompt`);
     },
-    async answerInstallDrivePrompt(e, t) {
+    async answerInstallDrivePrompt(e, n) {
       try {
         return {
           status: `ok`,
-          data: await i(`answer_install_drive_prompt`, { promptId: e, root: t }),
+          data: await t(`answer_install_drive_prompt`, { promptId: e, root: n }),
         };
       } catch (e) {
         if (e instanceof Error) throw e;
         return { status: `error`, error: e };
       }
     },
-    async getManifestInfo(e, t, n) {
+    async getManifestInfo(e, n, r) {
       try {
         return {
           status: `ok`,
-          data: await i(`get_manifest_info`, { appId: e, selectedTags: t, purpose: n }),
+          data: await t(`get_manifest_info`, { appId: e, selectedTags: n, purpose: r }),
         };
       } catch (e) {
         if (e instanceof Error) throw e;
         return { status: `error`, error: e };
       }
     },
-    async getInstallPathDepth(e, t) {
+    async getInstallPathDepth(e, n) {
       try {
         return {
           status: `ok`,
-          data: await i(`get_install_path_depth`, { appId: e, selectedTags: t }),
+          data: await t(`get_install_path_depth`, { appId: e, selectedTags: n }),
         };
       } catch (e) {
         if (e instanceof Error) throw e;
         return { status: `error`, error: e };
       }
     },
-    async prefetchManifest(e, t) {
+    async prefetchManifest(e, n) {
       try {
-        return { status: `ok`, data: await i(`prefetch_manifest`, { appId: e, hold: t }) };
+        return { status: `ok`, data: await t(`prefetch_manifest`, { appId: e, hold: n }) };
       } catch (e) {
         if (e instanceof Error) throw e;
         return { status: `error`, error: e };
       }
     },
-    async getSelectiveDownloadInfo(e, t) {
+    async getSelectiveDownloadInfo(e, n) {
       try {
         return {
           status: `ok`,
-          data: await i(`get_selective_download_info`, { appId: e, purpose: t }),
+          data: await t(`get_selective_download_info`, { appId: e, purpose: n }),
         };
       } catch (e) {
         if (e instanceof Error) throw e;
         return { status: `error`, error: e };
       }
     },
-    async resolveSdSelection(e, t) {
+    async resolveSdSelection(e, n) {
       try {
-        return { status: `ok`, data: await i(`resolve_sd_selection`, { appId: e, requested: t }) };
+        return { status: `ok`, data: await t(`resolve_sd_selection`, { appId: e, requested: n }) };
       } catch (e) {
         if (e instanceof Error) throw e;
         return { status: `error`, error: e };
       }
     },
-    async launchGame(e, t, n, r, a, o) {
+    async launchGame(e, n, r, i, a, o) {
       try {
         return {
           status: `ok`,
-          data: await i(`launch_game`, {
+          data: await t(`launch_game`, {
             appId: e,
-            extraLaunchOptionId: t,
-            source: n,
-            catalogRefresh: r,
+            extraLaunchOptionId: n,
+            source: r,
+            catalogRefresh: i,
             prereqChoice: a,
             playOffline: o,
           }),
@@ -1056,7 +1056,7 @@ var a = e({ commands: () => o }),
     },
     async openFortniteLogs(e) {
       try {
-        return { status: `ok`, data: await i(`open_fortnite_logs`, { appId: e }) };
+        return { status: `ok`, data: await t(`open_fortnite_logs`, { appId: e }) };
       } catch (e) {
         if (e instanceof Error) throw e;
         return { status: `error`, error: e };
@@ -1064,17 +1064,17 @@ var a = e({ commands: () => o }),
     },
     async cabinedGateAcknowledge(e) {
       try {
-        return { status: `ok`, data: await i(`cabined_gate_acknowledge`, { appId: e }) };
+        return { status: `ok`, data: await t(`cabined_gate_acknowledge`, { appId: e }) };
       } catch (e) {
         if (e instanceof Error) throw e;
         return { status: `error`, error: e };
       }
     },
-    async cloudSaveResolve(e, t, n) {
+    async cloudSaveResolve(e, n, r) {
       try {
         return {
           status: `ok`,
-          data: await i(`cloud_save_resolve`, { appId: e, questionId: t, choice: n }),
+          data: await t(`cloud_save_resolve`, { appId: e, questionId: n, choice: r }),
         };
       } catch (e) {
         if (e instanceof Error) throw e;
@@ -1083,7 +1083,7 @@ var a = e({ commands: () => o }),
     },
     async cloudSaveProbe(e) {
       try {
-        return { status: `ok`, data: await i(`cloud_save_probe`, { appId: e }) };
+        return { status: `ok`, data: await t(`cloud_save_probe`, { appId: e }) };
       } catch (e) {
         if (e instanceof Error) throw e;
         return { status: `error`, error: e };
@@ -1091,7 +1091,7 @@ var a = e({ commands: () => o }),
     },
     async cloudSaveDebugUpload(e) {
       try {
-        return { status: `ok`, data: await i(`cloud_save_debug_upload`, { appId: e }) };
+        return { status: `ok`, data: await t(`cloud_save_debug_upload`, { appId: e }) };
       } catch (e) {
         if (e instanceof Error) throw e;
         return { status: `error`, error: e };
@@ -1099,7 +1099,7 @@ var a = e({ commands: () => o }),
     },
     async cloudSaveState(e) {
       try {
-        return { status: `ok`, data: await i(`cloud_save_state`, { appId: e }) };
+        return { status: `ok`, data: await t(`cloud_save_state`, { appId: e }) };
       } catch (e) {
         if (e instanceof Error) throw e;
         return { status: `error`, error: e };
@@ -1107,7 +1107,7 @@ var a = e({ commands: () => o }),
     },
     async cloudSaveSyncNow(e) {
       try {
-        return { status: `ok`, data: await i(`cloud_save_sync_now`, { appId: e }) };
+        return { status: `ok`, data: await t(`cloud_save_sync_now`, { appId: e }) };
       } catch (e) {
         if (e instanceof Error) throw e;
         return { status: `error`, error: e };
@@ -1115,7 +1115,7 @@ var a = e({ commands: () => o }),
     },
     async cloudSaveStopDownload(e) {
       try {
-        return { status: `ok`, data: await i(`cloud_save_stop_download`, { appId: e }) };
+        return { status: `ok`, data: await t(`cloud_save_stop_download`, { appId: e }) };
       } catch (e) {
         if (e instanceof Error) throw e;
         return { status: `error`, error: e };
@@ -1123,15 +1123,15 @@ var a = e({ commands: () => o }),
     },
     async cloudSaveOpenFolder(e) {
       try {
-        return { status: `ok`, data: await i(`cloud_save_open_folder`, { appId: e }) };
+        return { status: `ok`, data: await t(`cloud_save_open_folder`, { appId: e }) };
       } catch (e) {
         if (e instanceof Error) throw e;
         return { status: `error`, error: e };
       }
     },
-    async setCloudSaveEnabled(e, t) {
+    async setCloudSaveEnabled(e, n) {
       try {
-        return { status: `ok`, data: await i(`set_cloud_save_enabled`, { appId: e, enabled: t }) };
+        return { status: `ok`, data: await t(`set_cloud_save_enabled`, { appId: e, enabled: n }) };
       } catch (e) {
         if (e instanceof Error) throw e;
         return { status: `error`, error: e };
@@ -1139,7 +1139,7 @@ var a = e({ commands: () => o }),
     },
     async openInstallLocation(e) {
       try {
-        return { status: `ok`, data: await i(`open_install_location`, { appId: e }) };
+        return { status: `ok`, data: await t(`open_install_location`, { appId: e }) };
       } catch (e) {
         if (e instanceof Error) throw e;
         return { status: `error`, error: e };
@@ -1147,18 +1147,18 @@ var a = e({ commands: () => o }),
     },
     async prefetchExchangeCode() {
       try {
-        return { status: `ok`, data: await i(`prefetch_exchange_code`) };
+        return { status: `ok`, data: await t(`prefetch_exchange_code`) };
       } catch (e) {
         if (e instanceof Error) throw e;
         return { status: `error`, error: e };
       }
     },
     async setNetworkReachable(e) {
-      await i(`set_network_reachable`, { reachable: e });
+      await t(`set_network_reachable`, { reachable: e });
     },
-    async uninstallGame(e, t) {
+    async uninstallGame(e, n) {
       try {
-        return { status: `ok`, data: await i(`uninstall_game`, { appId: e, deleteCompatData: t }) };
+        return { status: `ok`, data: await t(`uninstall_game`, { appId: e, deleteCompatData: n }) };
       } catch (e) {
         if (e instanceof Error) throw e;
         return { status: `error`, error: e };
@@ -1166,7 +1166,7 @@ var a = e({ commands: () => o }),
     },
     async getInstallDiskSizes() {
       try {
-        return { status: `ok`, data: await i(`get_install_disk_sizes`) };
+        return { status: `ok`, data: await t(`get_install_disk_sizes`) };
       } catch (e) {
         if (e instanceof Error) throw e;
         return { status: `error`, error: e };
@@ -1174,7 +1174,7 @@ var a = e({ commands: () => o }),
     },
     async getInstallStateHealth() {
       try {
-        return { status: `ok`, data: await i(`get_install_state_health`) };
+        return { status: `ok`, data: await t(`get_install_state_health`) };
       } catch (e) {
         if (e instanceof Error) throw e;
         return { status: `error`, error: e };
@@ -1182,7 +1182,7 @@ var a = e({ commands: () => o }),
     },
     async getKeptContentNotice() {
       try {
-        return { status: `ok`, data: await i(`get_kept_content_notice`) };
+        return { status: `ok`, data: await t(`get_kept_content_notice`) };
       } catch (e) {
         if (e instanceof Error) throw e;
         return { status: `error`, error: e };
@@ -1190,7 +1190,7 @@ var a = e({ commands: () => o }),
     },
     async dismissKeptContentNotice() {
       try {
-        return { status: `ok`, data: await i(`dismiss_kept_content_notice`) };
+        return { status: `ok`, data: await t(`dismiss_kept_content_notice`) };
       } catch (e) {
         if (e instanceof Error) throw e;
         return { status: `error`, error: e };
@@ -1198,7 +1198,7 @@ var a = e({ commands: () => o }),
     },
     async refreshInstallDiskSize(e) {
       try {
-        return { status: `ok`, data: await i(`refresh_install_disk_size`, { appId: e }) };
+        return { status: `ok`, data: await t(`refresh_install_disk_size`, { appId: e }) };
       } catch (e) {
         if (e instanceof Error) throw e;
         return { status: `error`, error: e };
@@ -1206,7 +1206,7 @@ var a = e({ commands: () => o }),
     },
     async refreshPartnerInstallDiskSize(e) {
       try {
-        return { status: `ok`, data: await i(`refresh_partner_install_disk_size`, { appId: e }) };
+        return { status: `ok`, data: await t(`refresh_partner_install_disk_size`, { appId: e }) };
       } catch (e) {
         if (e instanceof Error) throw e;
         return { status: `error`, error: e };
@@ -1214,17 +1214,17 @@ var a = e({ commands: () => o }),
     },
     async getStartupInfo() {
       try {
-        return { status: `ok`, data: await i(`get_startup_info`) };
+        return { status: `ok`, data: await t(`get_startup_info`) };
       } catch (e) {
         if (e instanceof Error) throw e;
         return { status: `error`, error: e };
       }
     },
-    async recordFrontendStartupPhase(e, t) {
+    async recordFrontendStartupPhase(e, n) {
       try {
         return {
           status: `ok`,
-          data: await i(`record_frontend_startup_phase`, { phase: e, ms: t }),
+          data: await t(`record_frontend_startup_phase`, { phase: e, ms: n }),
         };
       } catch (e) {
         if (e instanceof Error) throw e;
@@ -1233,7 +1233,7 @@ var a = e({ commands: () => o }),
     },
     async getApplabel() {
       try {
-        return { status: `ok`, data: await i(`get_applabel`) };
+        return { status: `ok`, data: await t(`get_applabel`) };
       } catch (e) {
         if (e instanceof Error) throw e;
         return { status: `error`, error: e };
@@ -1241,7 +1241,7 @@ var a = e({ commands: () => o }),
     },
     async perfMonitorSet(e) {
       try {
-        return { status: `ok`, data: await i(`perf_monitor_set`, { enabled: e }) };
+        return { status: `ok`, data: await t(`perf_monitor_set`, { enabled: e }) };
       } catch (e) {
         if (e instanceof Error) throw e;
         return { status: `error`, error: e };
@@ -1249,7 +1249,7 @@ var a = e({ commands: () => o }),
     },
     async perfMonitorGetHistory() {
       try {
-        return { status: `ok`, data: await i(`perf_monitor_get_history`) };
+        return { status: `ok`, data: await t(`perf_monitor_get_history`) };
       } catch (e) {
         if (e instanceof Error) throw e;
         return { status: `error`, error: e };
@@ -1257,7 +1257,7 @@ var a = e({ commands: () => o }),
     },
     async bridgeGetSignedInUser() {
       try {
-        return { status: `ok`, data: await i(`bridge_get_signed_in_user`) };
+        return { status: `ok`, data: await t(`bridge_get_signed_in_user`) };
       } catch (e) {
         if (e instanceof Error) throw e;
         return { status: `error`, error: e };
@@ -1265,7 +1265,7 @@ var a = e({ commands: () => o }),
     },
     async bridgeGetSocialUser() {
       try {
-        return { status: `ok`, data: await i(`bridge_get_social_user`) };
+        return { status: `ok`, data: await t(`bridge_get_social_user`) };
       } catch (e) {
         if (e instanceof Error) throw e;
         return { status: `error`, error: e };
@@ -1273,7 +1273,7 @@ var a = e({ commands: () => o }),
     },
     async bridgeGetAccessToken() {
       try {
-        return { status: `ok`, data: await i(`bridge_get_access_token`) };
+        return { status: `ok`, data: await t(`bridge_get_access_token`) };
       } catch (e) {
         if (e instanceof Error) throw e;
         return { status: `error`, error: e };
@@ -1281,7 +1281,7 @@ var a = e({ commands: () => o }),
     },
     async bridgeGetClientVersion() {
       try {
-        return { status: `ok`, data: await i(`bridge_get_client_version`) };
+        return { status: `ok`, data: await t(`bridge_get_client_version`) };
       } catch (e) {
         if (e instanceof Error) throw e;
         return { status: `error`, error: e };
@@ -1289,7 +1289,7 @@ var a = e({ commands: () => o }),
     },
     async bridgeRequestPurchase(e) {
       try {
-        return { status: `ok`, data: await i(`bridge_request_purchase`, { offers: e }) };
+        return { status: `ok`, data: await t(`bridge_request_purchase`, { offers: e }) };
       } catch (e) {
         if (e instanceof Error) throw e;
         return { status: `error`, error: e };
@@ -1297,7 +1297,7 @@ var a = e({ commands: () => o }),
     },
     async bridgeRequestPurchaseCart(e) {
       try {
-        return { status: `ok`, data: await i(`bridge_request_purchase_cart`, { cart: e }) };
+        return { status: `ok`, data: await t(`bridge_request_purchase_cart`, { cart: e }) };
       } catch (e) {
         if (e instanceof Error) throw e;
         return { status: `error`, error: e };
@@ -1305,7 +1305,7 @@ var a = e({ commands: () => o }),
     },
     async bridgeCheckoutComplete(e) {
       try {
-        return { status: `ok`, data: await i(`bridge_checkout_complete`, { reason: e }) };
+        return { status: `ok`, data: await t(`bridge_checkout_complete`, { reason: e }) };
       } catch (e) {
         if (e instanceof Error) throw e;
         return { status: `error`, error: e };
@@ -1313,17 +1313,17 @@ var a = e({ commands: () => o }),
     },
     async bridgeCheckoutReceipt(e) {
       try {
-        return { status: `ok`, data: await i(`bridge_checkout_receipt`, { receipt: e }) };
+        return { status: `ok`, data: await t(`bridge_checkout_receipt`, { receipt: e }) };
       } catch (e) {
         if (e instanceof Error) throw e;
         return { status: `error`, error: e };
       }
     },
-    async bridgeLogWebPerf(e, t, n) {
+    async bridgeLogWebPerf(e, n, r) {
       try {
         return {
           status: `ok`,
-          data: await i(`bridge_log_web_perf`, { label: e, metric: t, ms: n }),
+          data: await t(`bridge_log_web_perf`, { label: e, metric: n, ms: r }),
         };
       } catch (e) {
         if (e instanceof Error) throw e;
@@ -1332,7 +1332,7 @@ var a = e({ commands: () => o }),
     },
     async bridgeNotifyContentLoad(e) {
       try {
-        return { status: `ok`, data: await i(`bridge_notify_content_load`, { started: e }) };
+        return { status: `ok`, data: await t(`bridge_notify_content_load`, { started: e }) };
       } catch (e) {
         if (e instanceof Error) throw e;
         return { status: `error`, error: e };
@@ -1340,7 +1340,7 @@ var a = e({ commands: () => o }),
     },
     async bridgeNotifyContentPainted(e) {
       try {
-        return { status: `ok`, data: await i(`bridge_notify_content_painted`, { label: e }) };
+        return { status: `ok`, data: await t(`bridge_notify_content_painted`, { label: e }) };
       } catch (e) {
         if (e instanceof Error) throw e;
         return { status: `error`, error: e };
@@ -1348,7 +1348,7 @@ var a = e({ commands: () => o }),
     },
     async bridgeNotifyStoreFirstPaint(e) {
       try {
-        return { status: `ok`, data: await i(`bridge_notify_store_first_paint`, { url: e }) };
+        return { status: `ok`, data: await t(`bridge_notify_store_first_paint`, { url: e }) };
       } catch (e) {
         if (e instanceof Error) throw e;
         return { status: `error`, error: e };
@@ -1356,21 +1356,21 @@ var a = e({ commands: () => o }),
     },
     async bridgeOpenExternalUrl(e) {
       try {
-        return { status: `ok`, data: await i(`bridge_open_external_url`, { url: e }) };
+        return { status: `ok`, data: await t(`bridge_open_external_url`, { url: e }) };
       } catch (e) {
         if (e instanceof Error) throw e;
         return { status: `error`, error: e };
       }
     },
-    async bridgeOpenNativeLibrary(e, t, n, r) {
+    async bridgeOpenNativeLibrary(e, n, r, i) {
       try {
         return {
           status: `ok`,
-          data: await i(`bridge_open_native_library`, {
+          data: await t(`bridge_open_native_library`, {
             offerId: e,
-            sandboxId: t,
-            sort: n,
-            url: r,
+            sandboxId: n,
+            sort: r,
+            url: i,
           }),
         };
       } catch (e) {
@@ -1378,11 +1378,11 @@ var a = e({ commands: () => o }),
         return { status: `error`, error: e };
       }
     },
-    async fabCreateWebview(e, t) {
+    async fabCreateWebview(e, n) {
       try {
         return {
           status: `ok`,
-          data: await i(`fab_create_webview`, { bounds: e, revealOnLoad: t }),
+          data: await t(`fab_create_webview`, { bounds: e, revealOnLoad: n }),
         };
       } catch (e) {
         if (e instanceof Error) throw e;
@@ -1391,7 +1391,7 @@ var a = e({ commands: () => o }),
     },
     async fabWebview(e) {
       try {
-        return { status: `ok`, data: await i(`fab_webview`, { action: e }) };
+        return { status: `ok`, data: await t(`fab_webview`, { action: e }) };
       } catch (e) {
         if (e instanceof Error) throw e;
         return { status: `error`, error: e };
@@ -1399,7 +1399,7 @@ var a = e({ commands: () => o }),
     },
     async fabGetStatus() {
       try {
-        return { status: `ok`, data: await i(`fab_get_status`) };
+        return { status: `ok`, data: await t(`fab_get_status`) };
       } catch (e) {
         if (e instanceof Error) throw e;
         return { status: `error`, error: e };
@@ -1407,7 +1407,7 @@ var a = e({ commands: () => o }),
     },
     async fabGetNavigationState() {
       try {
-        return { status: `ok`, data: await i(`fab_get_navigation_state`) };
+        return { status: `ok`, data: await t(`fab_get_navigation_state`) };
       } catch (e) {
         if (e instanceof Error) throw e;
         return { status: `error`, error: e };
@@ -1415,7 +1415,7 @@ var a = e({ commands: () => o }),
     },
     async fabEglGetApiVersion() {
       try {
-        return { status: `ok`, data: await i(`fab_egl_get_api_version`) };
+        return { status: `ok`, data: await t(`fab_egl_get_api_version`) };
       } catch (e) {
         if (e instanceof Error) throw e;
         return { status: `error`, error: e };
@@ -1423,51 +1423,51 @@ var a = e({ commands: () => o }),
     },
     async fabEglShowListingOnDisk(e) {
       try {
-        return { status: `ok`, data: await i(`fab_egl_show_listing_on_disk`, { path: e }) };
+        return { status: `ok`, data: await t(`fab_egl_show_listing_on_disk`, { path: e }) };
       } catch (e) {
         if (e instanceof Error) throw e;
         return { status: `error`, error: e };
       }
     },
-    async fabEglDownloadOndemand(e, t) {
+    async fabEglDownloadOndemand(e, n) {
       try {
         return {
           status: `ok`,
-          data: await i(`fab_egl_download_ondemand`, { url: e, metadata: t }),
+          data: await t(`fab_egl_download_ondemand`, { url: e, metadata: n }),
         };
       } catch (e) {
         if (e instanceof Error) throw e;
         return { status: `error`, error: e };
       }
     },
-    async fabEglDownloadUnrealListings(e, t) {
+    async fabEglDownloadUnrealListings(e, n) {
       try {
         return {
           status: `ok`,
-          data: await i(`fab_egl_download_unreal_listings`, { listings: e, metadata: t }),
+          data: await t(`fab_egl_download_unreal_listings`, { listings: e, metadata: n }),
         };
       } catch (e) {
         if (e instanceof Error) throw e;
         return { status: `error`, error: e };
       }
     },
-    async fabEglGetListings(e, t) {
+    async fabEglGetListings(e, n) {
       try {
-        return { status: `ok`, data: await i(`fab_egl_get_listings`, { userid: e, listings: t }) };
+        return { status: `ok`, data: await t(`fab_egl_get_listings`, { userid: e, listings: n }) };
       } catch (e) {
         if (e instanceof Error) throw e;
         return { status: `error`, error: e };
       }
     },
-    async fabEglSearchLocalListings(e, t, n, r, a, o) {
+    async fabEglSearchLocalListings(e, n, r, i, a, o) {
       try {
         return {
           status: `ok`,
-          data: await i(`fab_egl_search_local_listings`, {
+          data: await t(`fab_egl_search_local_listings`, {
             userid: e,
-            q: t,
-            page: n,
-            itemperpage: r,
+            q: n,
+            page: r,
+            itemperpage: i,
             formats: a,
             sortby: o,
           }),
@@ -1477,11 +1477,11 @@ var a = e({ commands: () => o }),
         return { status: `error`, error: e };
       }
     },
-    async fabEglExportAsset(e, t) {
+    async fabEglExportAsset(e, n) {
       try {
         return {
           status: `ok`,
-          data: await i(`fab_egl_export_asset`, { listinguid: e, metadata: t }),
+          data: await t(`fab_egl_export_asset`, { listinguid: e, metadata: n }),
         };
       } catch (e) {
         if (e instanceof Error) throw e;
@@ -1490,7 +1490,7 @@ var a = e({ commands: () => o }),
     },
     async fabEglExportBulk(e) {
       try {
-        return { status: `ok`, data: await i(`fab_egl_export_bulk`, { params: e }) };
+        return { status: `ok`, data: await t(`fab_egl_export_bulk`, { params: e }) };
       } catch (e) {
         if (e instanceof Error) throw e;
         return { status: `error`, error: e };
@@ -1498,7 +1498,7 @@ var a = e({ commands: () => o }),
     },
     async fabEglGetSettings() {
       try {
-        return { status: `ok`, data: await i(`fab_egl_get_settings`) };
+        return { status: `ok`, data: await t(`fab_egl_get_settings`) };
       } catch (e) {
         if (e instanceof Error) throw e;
         return { status: `error`, error: e };
@@ -1506,7 +1506,7 @@ var a = e({ commands: () => o }),
     },
     async fabEglSaveSettings(e) {
       try {
-        return { status: `ok`, data: await i(`fab_egl_save_settings`, { settings: e }) };
+        return { status: `ok`, data: await t(`fab_egl_save_settings`, { settings: e }) };
       } catch (e) {
         if (e instanceof Error) throw e;
         return { status: `error`, error: e };
@@ -1514,7 +1514,7 @@ var a = e({ commands: () => o }),
     },
     async fabEglShowLogs() {
       try {
-        return { status: `ok`, data: await i(`fab_egl_show_logs`) };
+        return { status: `ok`, data: await t(`fab_egl_show_logs`) };
       } catch (e) {
         if (e instanceof Error) throw e;
         return { status: `error`, error: e };
@@ -1522,7 +1522,7 @@ var a = e({ commands: () => o }),
     },
     async fabEglRemoveLocalListing(e) {
       try {
-        return { status: `ok`, data: await i(`fab_egl_remove_local_listing`, { id: e }) };
+        return { status: `ok`, data: await t(`fab_egl_remove_local_listing`, { id: e }) };
       } catch (e) {
         if (e instanceof Error) throw e;
         return { status: `error`, error: e };
@@ -1530,7 +1530,7 @@ var a = e({ commands: () => o }),
     },
     async fabListLeftovers(e) {
       try {
-        return { status: `ok`, data: await i(`fab_list_leftovers`, { sizes: e }) };
+        return { status: `ok`, data: await t(`fab_list_leftovers`, { sizes: e }) };
       } catch (e) {
         if (e instanceof Error) throw e;
         return { status: `error`, error: e };
@@ -1538,17 +1538,17 @@ var a = e({ commands: () => o }),
     },
     async fabRemoveLeftover(e) {
       try {
-        return { status: `ok`, data: await i(`fab_remove_leftover`, { listingUid: e }) };
+        return { status: `ok`, data: await t(`fab_remove_leftover`, { listingUid: e }) };
       } catch (e) {
         if (e instanceof Error) throw e;
         return { status: `error`, error: e };
       }
     },
-    async fabEglPrepareAddToProject(e, t) {
+    async fabEglPrepareAddToProject(e, n) {
       try {
         return {
           status: `ok`,
-          data: await i(`fab_egl_prepare_add_to_project`, { listings: e, metadata: t }),
+          data: await t(`fab_egl_prepare_add_to_project`, { listings: e, metadata: n }),
         };
       } catch (e) {
         if (e instanceof Error) throw e;
@@ -1557,7 +1557,7 @@ var a = e({ commands: () => o }),
     },
     async fabEglRevealListingByUid(e) {
       try {
-        return { status: `ok`, data: await i(`fab_egl_reveal_listing_by_uid`, { uid: e }) };
+        return { status: `ok`, data: await t(`fab_egl_reveal_listing_by_uid`, { uid: e }) };
       } catch (e) {
         if (e instanceof Error) throw e;
         return { status: `error`, error: e };
@@ -1565,28 +1565,28 @@ var a = e({ commands: () => o }),
     },
     async fabEglPickFolder() {
       try {
-        return { status: `ok`, data: await i(`fab_egl_pick_folder`) };
+        return { status: `ok`, data: await t(`fab_egl_pick_folder`) };
       } catch (e) {
         if (e instanceof Error) throw e;
         return { status: `error`, error: e };
       }
     },
-    async fabEglPlugin(e, t) {
+    async fabEglPlugin(e, n) {
       try {
-        return { status: `ok`, data: await i(`fab_egl_plugin`, { target: e, action: t }) };
+        return { status: `ok`, data: await t(`fab_egl_plugin`, { target: e, action: n }) };
       } catch (e) {
         if (e instanceof Error) throw e;
         return { status: `error`, error: e };
       }
     },
-    async fabUeCompatibleTargets(e, t, n) {
+    async fabUeCompatibleTargets(e, n, r) {
       try {
         return {
           status: `ok`,
-          data: await i(`fab_ue_compatible_targets`, {
+          data: await t(`fab_ue_compatible_targets`, {
             listingUid: e,
-            compatibility: t,
-            distributionMethod: n,
+            compatibility: n,
+            distributionMethod: r,
           }),
         };
       } catch (e) {
@@ -1596,7 +1596,7 @@ var a = e({ commands: () => o }),
     },
     async fabPlacementsForTarget(e) {
       try {
-        return { status: `ok`, data: await i(`fab_placements_for_target`, { target: e }) };
+        return { status: `ok`, data: await t(`fab_placements_for_target`, { target: e }) };
       } catch (e) {
         if (e instanceof Error) throw e;
         return { status: `error`, error: e };
@@ -1604,7 +1604,7 @@ var a = e({ commands: () => o }),
     },
     async fabCheckUpdates(e) {
       try {
-        return { status: `ok`, data: await i(`fab_check_updates`, { force: e }) };
+        return { status: `ok`, data: await t(`fab_check_updates`, { force: e }) };
       } catch (e) {
         if (e instanceof Error) throw e;
         return { status: `error`, error: e };
@@ -1612,7 +1612,7 @@ var a = e({ commands: () => o }),
     },
     async fabPlacementAction(e) {
       try {
-        return { status: `ok`, data: await i(`fab_placement_action`, { action: e }) };
+        return { status: `ok`, data: await t(`fab_placement_action`, { action: e }) };
       } catch (e) {
         if (e instanceof Error) throw e;
         return { status: `error`, error: e };
@@ -1620,43 +1620,43 @@ var a = e({ commands: () => o }),
     },
     async fabDetectScan(e) {
       try {
-        return { status: `ok`, data: await i(`fab_detect_scan`, { action: e }) };
+        return { status: `ok`, data: await t(`fab_detect_scan`, { action: e }) };
       } catch (e) {
         if (e instanceof Error) throw e;
         return { status: `error`, error: e };
       }
     },
-    async fabUeInstallCodePluginToEngine(e, t) {
+    async fabUeInstallCodePluginToEngine(e, n) {
       try {
         return {
           status: `ok`,
-          data: await i(`fab_ue_install_code_plugin_to_engine`, { listingUid: e, enginePath: t }),
+          data: await t(`fab_ue_install_code_plugin_to_engine`, { listingUid: e, enginePath: n }),
         };
       } catch (e) {
         if (e instanceof Error) throw e;
         return { status: `error`, error: e };
       }
     },
-    async fabUeInstallCodePluginToProject(e, t) {
+    async fabUeInstallCodePluginToProject(e, n) {
       try {
         return {
           status: `ok`,
-          data: await i(`fab_ue_install_code_plugin_to_project`, { listingUid: e, projectPath: t }),
+          data: await t(`fab_ue_install_code_plugin_to_project`, { listingUid: e, projectPath: n }),
         };
       } catch (e) {
         if (e instanceof Error) throw e;
         return { status: `error`, error: e };
       }
     },
-    async fabUeAddToProject(e, t, n, r) {
+    async fabUeAddToProject(e, n, r, i) {
       try {
         return {
           status: `ok`,
-          data: await i(`fab_ue_add_to_project`, {
+          data: await t(`fab_ue_add_to_project`, {
             listingUid: e,
-            targetKind: t,
-            targetPath: n,
-            options: r,
+            targetKind: n,
+            targetPath: r,
+            options: i,
           }),
         };
       } catch (e) {
@@ -1666,7 +1666,7 @@ var a = e({ commands: () => o }),
     },
     async fabUeProjectThumbnail(e) {
       try {
-        return { status: `ok`, data: await i(`fab_ue_project_thumbnail`, { projectDir: e }) };
+        return { status: `ok`, data: await t(`fab_ue_project_thumbnail`, { projectDir: e }) };
       } catch (e) {
         if (e instanceof Error) throw e;
         return { status: `error`, error: e };
@@ -1674,7 +1674,7 @@ var a = e({ commands: () => o }),
     },
     async listUeProjects() {
       try {
-        return { status: `ok`, data: await i(`list_ue_projects`) };
+        return { status: `ok`, data: await t(`list_ue_projects`) };
       } catch (e) {
         if (e instanceof Error) throw e;
         return { status: `error`, error: e };
@@ -1682,7 +1682,7 @@ var a = e({ commands: () => o }),
     },
     async addUeProjectLocation(e) {
       try {
-        return { status: `ok`, data: await i(`add_ue_project_location`, { path: e }) };
+        return { status: `ok`, data: await t(`add_ue_project_location`, { path: e }) };
       } catch (e) {
         if (e instanceof Error) throw e;
         return { status: `error`, error: e };
@@ -1690,7 +1690,7 @@ var a = e({ commands: () => o }),
     },
     async listUeProjectLocations() {
       try {
-        return { status: `ok`, data: await i(`list_ue_project_locations`) };
+        return { status: `ok`, data: await t(`list_ue_project_locations`) };
       } catch (e) {
         if (e instanceof Error) throw e;
         return { status: `error`, error: e };
@@ -1698,21 +1698,21 @@ var a = e({ commands: () => o }),
     },
     async removeUeProjectLocation(e) {
       try {
-        return { status: `ok`, data: await i(`remove_ue_project_location`, { path: e }) };
+        return { status: `ok`, data: await t(`remove_ue_project_location`, { path: e }) };
       } catch (e) {
         if (e instanceof Error) throw e;
         return { status: `error`, error: e };
       }
     },
-    async launchUeProject(e, t, n, r) {
+    async launchUeProject(e, n, r, i) {
       try {
         return {
           status: `ok`,
-          data: await i(`launch_ue_project`, {
+          data: await t(`launch_ue_project`, {
             uprojectPath: e,
-            engineVersion: t,
-            enginePath: n,
-            source: r,
+            engineVersion: n,
+            enginePath: r,
+            source: i,
           }),
         };
       } catch (e) {
@@ -1722,17 +1722,17 @@ var a = e({ commands: () => o }),
     },
     async revealUeProject(e) {
       try {
-        return { status: `ok`, data: await i(`reveal_ue_project`, { uprojectPath: e }) };
+        return { status: `ok`, data: await t(`reveal_ue_project`, { uprojectPath: e }) };
       } catch (e) {
         if (e instanceof Error) throw e;
         return { status: `error`, error: e };
       }
     },
-    async setUeProjectEngine(e, t) {
+    async setUeProjectEngine(e, n) {
       try {
         return {
           status: `ok`,
-          data: await i(`set_ue_project_engine`, { uprojectPath: e, engineAssociation: t }),
+          data: await t(`set_ue_project_engine`, { uprojectPath: e, engineAssociation: n }),
         };
       } catch (e) {
         if (e instanceof Error) throw e;
@@ -1741,7 +1741,7 @@ var a = e({ commands: () => o }),
     },
     async deleteUeProject(e) {
       try {
-        return { status: `ok`, data: await i(`delete_ue_project`, { projectDir: e }) };
+        return { status: `ok`, data: await t(`delete_ue_project`, { projectDir: e }) };
       } catch (e) {
         if (e instanceof Error) throw e;
         return { status: `error`, error: e };
@@ -1749,7 +1749,7 @@ var a = e({ commands: () => o }),
     },
     async revealUeEngine(e) {
       try {
-        return { status: `ok`, data: await i(`reveal_ue_engine`, { version: e }) };
+        return { status: `ok`, data: await t(`reveal_ue_engine`, { version: e }) };
       } catch (e) {
         if (e instanceof Error) throw e;
         return { status: `error`, error: e };
@@ -1757,7 +1757,7 @@ var a = e({ commands: () => o }),
     },
     async listUeLaunchEngines() {
       try {
-        return { status: `ok`, data: await i(`list_ue_launch_engines`) };
+        return { status: `ok`, data: await t(`list_ue_launch_engines`) };
       } catch (e) {
         if (e instanceof Error) throw e;
         return { status: `error`, error: e };
@@ -1765,7 +1765,7 @@ var a = e({ commands: () => o }),
     },
     async ueProjectsTotalSize(e) {
       try {
-        return { status: `ok`, data: await i(`ue_projects_total_size`, { projectDirs: e }) };
+        return { status: `ok`, data: await t(`ue_projects_total_size`, { projectDirs: e }) };
       } catch (e) {
         if (e instanceof Error) throw e;
         return { status: `error`, error: e };
@@ -1773,7 +1773,7 @@ var a = e({ commands: () => o }),
     },
     async ueMissingProjectFiles(e) {
       try {
-        return { status: `ok`, data: await i(`ue_missing_project_files`, { descriptorPaths: e }) };
+        return { status: `ok`, data: await t(`ue_missing_project_files`, { descriptorPaths: e }) };
       } catch (e) {
         if (e instanceof Error) throw e;
         return { status: `error`, error: e };
@@ -1781,7 +1781,7 @@ var a = e({ commands: () => o }),
     },
     async addCustomUeEngine(e) {
       try {
-        return { status: `ok`, data: await i(`add_custom_ue_engine`, { path: e }) };
+        return { status: `ok`, data: await t(`add_custom_ue_engine`, { path: e }) };
       } catch (e) {
         if (e instanceof Error) throw e;
         return { status: `error`, error: e };
@@ -1789,7 +1789,7 @@ var a = e({ commands: () => o }),
     },
     async listCustomUeEngines() {
       try {
-        return { status: `ok`, data: await i(`list_custom_ue_engines`) };
+        return { status: `ok`, data: await t(`list_custom_ue_engines`) };
       } catch (e) {
         if (e instanceof Error) throw e;
         return { status: `error`, error: e };
@@ -1797,15 +1797,15 @@ var a = e({ commands: () => o }),
     },
     async removeCustomUeEngine(e) {
       try {
-        return { status: `ok`, data: await i(`remove_custom_ue_engine`, { path: e }) };
+        return { status: `ok`, data: await t(`remove_custom_ue_engine`, { path: e }) };
       } catch (e) {
         if (e instanceof Error) throw e;
         return { status: `error`, error: e };
       }
     },
-    async launchUeEngine(e, t) {
+    async launchUeEngine(e, n) {
       try {
-        return { status: `ok`, data: await i(`launch_ue_engine`, { path: e, source: t }) };
+        return { status: `ok`, data: await t(`launch_ue_engine`, { path: e, source: n }) };
       } catch (e) {
         if (e instanceof Error) throw e;
         return { status: `error`, error: e };
@@ -1813,7 +1813,7 @@ var a = e({ commands: () => o }),
     },
     async scanLocalUeEngines() {
       try {
-        return { status: `ok`, data: await i(`scan_local_ue_engines`) };
+        return { status: `ok`, data: await t(`scan_local_ue_engines`) };
       } catch (e) {
         if (e instanceof Error) throw e;
         return { status: `error`, error: e };
@@ -1821,17 +1821,17 @@ var a = e({ commands: () => o }),
     },
     async openUeEngineDir(e) {
       try {
-        return { status: `ok`, data: await i(`open_ue_engine_dir`, { path: e }) };
+        return { status: `ok`, data: await t(`open_ue_engine_dir`, { path: e }) };
       } catch (e) {
         if (e instanceof Error) throw e;
         return { status: `error`, error: e };
       }
     },
-    async storeCreateWebview(e, t, n) {
+    async storeCreateWebview(e, n, r) {
       try {
         return {
           status: `ok`,
-          data: await i(`store_create_webview`, { route: e, bounds: t, revealOnLoad: n }),
+          data: await t(`store_create_webview`, { route: e, bounds: n, revealOnLoad: r }),
         };
       } catch (e) {
         if (e instanceof Error) throw e;
@@ -1840,7 +1840,7 @@ var a = e({ commands: () => o }),
     },
     async storeWebview(e) {
       try {
-        return { status: `ok`, data: await i(`store_webview`, { action: e }) };
+        return { status: `ok`, data: await t(`store_webview`, { action: e }) };
       } catch (e) {
         if (e instanceof Error) throw e;
         return { status: `error`, error: e };
@@ -1848,7 +1848,7 @@ var a = e({ commands: () => o }),
     },
     async storeNavigateTo(e) {
       try {
-        return { status: `ok`, data: await i(`store_navigate_to`, { route: e }) };
+        return { status: `ok`, data: await t(`store_navigate_to`, { route: e }) };
       } catch (e) {
         if (e instanceof Error) throw e;
         return { status: `error`, error: e };
@@ -1856,7 +1856,7 @@ var a = e({ commands: () => o }),
     },
     async storeNav(e) {
       try {
-        return { status: `ok`, data: await i(`store_nav`, { action: e }) };
+        return { status: `ok`, data: await t(`store_nav`, { action: e }) };
       } catch (e) {
         if (e instanceof Error) throw e;
         return { status: `error`, error: e };
@@ -1864,7 +1864,7 @@ var a = e({ commands: () => o }),
     },
     async storeGetNavigationState() {
       try {
-        return { status: `ok`, data: await i(`store_get_navigation_state`) };
+        return { status: `ok`, data: await t(`store_get_navigation_state`) };
       } catch (e) {
         if (e instanceof Error) throw e;
         return { status: `error`, error: e };
@@ -1872,7 +1872,7 @@ var a = e({ commands: () => o }),
     },
     async storeGetStatus() {
       try {
-        return { status: `ok`, data: await i(`store_get_status`) };
+        return { status: `ok`, data: await t(`store_get_status`) };
       } catch (e) {
         if (e instanceof Error) throw e;
         return { status: `error`, error: e };
@@ -1880,7 +1880,7 @@ var a = e({ commands: () => o }),
     },
     async storeHeartbeat() {
       try {
-        return { status: `ok`, data: await i(`store_heartbeat`) };
+        return { status: `ok`, data: await t(`store_heartbeat`) };
       } catch (e) {
         if (e instanceof Error) throw e;
         return { status: `error`, error: e };
@@ -1888,7 +1888,7 @@ var a = e({ commands: () => o }),
     },
     async egsZeroTrust(e) {
       try {
-        return { status: `ok`, data: await i(`egs_zero_trust`, { action: e }) };
+        return { status: `ok`, data: await t(`egs_zero_trust`, { action: e }) };
       } catch (e) {
         if (e instanceof Error) throw e;
         return { status: `error`, error: e };
@@ -1896,7 +1896,7 @@ var a = e({ commands: () => o }),
     },
     async postparty(e) {
       try {
-        return { status: `ok`, data: await i(`postparty`, { action: e }) };
+        return { status: `ok`, data: await t(`postparty`, { action: e }) };
       } catch (e) {
         if (e instanceof Error) throw e;
         return { status: `error`, error: e };
@@ -1904,7 +1904,7 @@ var a = e({ commands: () => o }),
     },
     async shellNav(e) {
       try {
-        return { status: `ok`, data: await i(`shell_nav`, { action: e }) };
+        return { status: `ok`, data: await t(`shell_nav`, { action: e }) };
       } catch (e) {
         if (e instanceof Error) throw e;
         return { status: `error`, error: e };
@@ -1912,7 +1912,7 @@ var a = e({ commands: () => o }),
     },
     async openUrl(e) {
       try {
-        return { status: `ok`, data: await i(`open_url`, { url: e }) };
+        return { status: `ok`, data: await t(`open_url`, { url: e }) };
       } catch (e) {
         if (e instanceof Error) throw e;
         return { status: `error`, error: e };
@@ -1920,27 +1920,27 @@ var a = e({ commands: () => o }),
     },
     async openAccountLink(e) {
       try {
-        return { status: `ok`, data: await i(`open_account_link`, { link: e }) };
+        return { status: `ok`, data: await t(`open_account_link`, { link: e }) };
       } catch (e) {
         if (e instanceof Error) throw e;
         return { status: `error`, error: e };
       }
     },
     async quitApp() {
-      await i(`quit_app`);
+      await t(`quit_app`);
     },
     async relaunch() {
-      await i(`relaunch`);
+      await t(`relaunch`);
     },
     async isTrayAvailable() {
-      return await i(`is_tray_available`);
+      return await t(`is_tray_available`);
     },
-    async updateTrayMenu(e, t) {
-      await i(`update_tray_menu`, { games: e, authenticated: t });
+    async updateTrayMenu(e, n) {
+      await t(`update_tray_menu`, { games: e, authenticated: n });
     },
     async setMinimizeToTray(e) {
       try {
-        return { status: `ok`, data: await i(`set_minimize_to_tray`, { enabled: e }) };
+        return { status: `ok`, data: await t(`set_minimize_to_tray`, { enabled: e }) };
       } catch (e) {
         if (e instanceof Error) throw e;
         return { status: `error`, error: e };
@@ -1948,7 +1948,7 @@ var a = e({ commands: () => o }),
     },
     async setBackendLocale(e) {
       try {
-        return { status: `ok`, data: await i(`set_backend_locale`, { locale: e }) };
+        return { status: `ok`, data: await t(`set_backend_locale`, { locale: e }) };
       } catch (e) {
         if (e instanceof Error) throw e;
         return { status: `error`, error: e };
@@ -1956,49 +1956,49 @@ var a = e({ commands: () => o }),
     },
     async getDiskFreeSpace(e) {
       try {
-        return { status: `ok`, data: await i(`get_disk_free_space`, { path: e }) };
+        return { status: `ok`, data: await t(`get_disk_free_space`, { path: e }) };
       } catch (e) {
         if (e instanceof Error) throw e;
         return { status: `error`, error: e };
       }
     },
     async getDisplayPath(e) {
-      return await i(`get_display_path`, { path: e });
+      return await t(`get_display_path`, { path: e });
     },
     async checkInstallLocationWritable(e) {
       try {
-        return { status: `ok`, data: await i(`check_install_location_writable`, { path: e }) };
+        return { status: `ok`, data: await t(`check_install_location_writable`, { path: e }) };
       } catch (e) {
         if (e instanceof Error) throw e;
         return { status: `error`, error: e };
       }
     },
-    async listenDiskSpace(e, t) {
+    async listenDiskSpace(e, n) {
       try {
-        return { status: `ok`, data: await i(`listen_disk_space`, { action: e, onReading: t }) };
+        return { status: `ok`, data: await t(`listen_disk_space`, { action: e, onReading: n }) };
       } catch (e) {
         if (e instanceof Error) throw e;
         return { status: `error`, error: e };
       }
     },
     async getPlatformCapabilities() {
-      return await i(`get_platform_capabilities`);
+      return await t(`get_platform_capabilities`);
     },
     async getEosSdkVersion() {
-      return await i(`get_eos_sdk_version`);
+      return await t(`get_eos_sdk_version`);
     },
     async getLauncherPath() {
-      return await i(`get_launcher_path`);
+      return await t(`get_launcher_path`);
     },
     async getProcessMemory() {
-      return await i(`get_process_memory`);
+      return await t(`get_process_memory`);
     },
     async getRuntimeVersions() {
-      return await i(`get_runtime_versions`);
+      return await t(`get_runtime_versions`);
     },
     async openThirdPartyNotices() {
       try {
-        return { status: `ok`, data: await i(`open_third_party_notices`) };
+        return { status: `ok`, data: await t(`open_third_party_notices`) };
       } catch (e) {
         if (e instanceof Error) throw e;
         return { status: `error`, error: e };
@@ -2006,15 +2006,15 @@ var a = e({ commands: () => o }),
     },
     async getGameSettings(e) {
       try {
-        return { status: `ok`, data: await i(`get_game_settings`, { appId: e }) };
+        return { status: `ok`, data: await t(`get_game_settings`, { appId: e }) };
       } catch (e) {
         if (e instanceof Error) throw e;
         return { status: `error`, error: e };
       }
     },
-    async setGameSettings(e, t) {
+    async setGameSettings(e, n) {
       try {
-        return { status: `ok`, data: await i(`set_game_settings`, { appId: e, settings: t }) };
+        return { status: `ok`, data: await t(`set_game_settings`, { appId: e, settings: n }) };
       } catch (e) {
         if (e instanceof Error) throw e;
         return { status: `error`, error: e };
@@ -2022,63 +2022,63 @@ var a = e({ commands: () => o }),
     },
     async getRememberedLaunchChoices(e) {
       try {
-        return { status: `ok`, data: await i(`get_remembered_launch_choices`, { appId: e }) };
+        return { status: `ok`, data: await t(`get_remembered_launch_choices`, { appId: e }) };
       } catch (e) {
         if (e instanceof Error) throw e;
         return { status: `error`, error: e };
       }
     },
-    async setRememberedLaunchChoice(e, t, n) {
+    async setRememberedLaunchChoice(e, n, r) {
       try {
         return {
           status: `ok`,
-          data: await i(`set_remembered_launch_choice`, { appId: e, choice: t, remembered: n }),
+          data: await t(`set_remembered_launch_choice`, { appId: e, choice: n, remembered: r }),
         };
       } catch (e) {
         if (e instanceof Error) throw e;
         return { status: `error`, error: e };
       }
     },
-    async createDesktopShortcut(e, t) {
+    async createDesktopShortcut(e, n) {
       try {
-        return { status: `ok`, data: await i(`create_desktop_shortcut`, { appId: e, title: t }) };
+        return { status: `ok`, data: await t(`create_desktop_shortcut`, { appId: e, title: n }) };
       } catch (e) {
         if (e instanceof Error) throw e;
         return { status: `error`, error: e };
       }
     },
-    async planGameMove(e, t) {
+    async planGameMove(e, n) {
       try {
-        return { status: `ok`, data: await i(`plan_game_move`, { appId: e, destination: t }) };
+        return { status: `ok`, data: await t(`plan_game_move`, { appId: e, destination: n }) };
       } catch (e) {
         if (e instanceof Error) throw e;
         return { status: `error`, error: e };
       }
     },
-    async moveGame(e, t) {
+    async moveGame(e, n) {
       try {
-        return { status: `ok`, data: await i(`move_game`, { appId: e, destination: t }) };
+        return { status: `ok`, data: await t(`move_game`, { appId: e, destination: n }) };
       } catch (e) {
         if (e instanceof Error) throw e;
         return { status: `error`, error: e };
       }
     },
     async cancelGameMove(e) {
-      return await i(`cancel_game_move`, { appId: e });
+      return await t(`cancel_game_move`, { appId: e });
     },
     async describeGameFolder(e) {
       try {
-        return { status: `ok`, data: await i(`describe_game_folder`, { appId: e }) };
+        return { status: `ok`, data: await t(`describe_game_folder`, { appId: e }) };
       } catch (e) {
         if (e instanceof Error) throw e;
         return { status: `error`, error: e };
       }
     },
-    async fixGameFolderPermissions(e, t) {
+    async fixGameFolderPermissions(e, n) {
       try {
         return {
           status: `ok`,
-          data: await i(`fix_game_folder_permissions`, { appId: e, action: t }),
+          data: await t(`fix_game_folder_permissions`, { appId: e, action: n }),
         };
       } catch (e) {
         if (e instanceof Error) throw e;
@@ -2087,26 +2087,26 @@ var a = e({ commands: () => o }),
     },
     async getLibrarySettings() {
       try {
-        return { status: `ok`, data: await i(`get_library_settings`) };
+        return { status: `ok`, data: await t(`get_library_settings`) };
       } catch (e) {
         if (e instanceof Error) throw e;
         return { status: `error`, error: e };
       }
     },
-    async setLibrarySettings(e, t) {
+    async setLibrarySettings(e, n) {
       try {
         return {
           status: `ok`,
-          data: await i(`set_library_settings`, { settings: e, userInitiated: t }),
+          data: await t(`set_library_settings`, { settings: e, userInitiated: n }),
         };
       } catch (e) {
         if (e instanceof Error) throw e;
         return { status: `error`, error: e };
       }
     },
-    async setLibraryItemHidden(e, t) {
+    async setLibraryItemHidden(e, n) {
       try {
-        return { status: `ok`, data: await i(`set_library_item_hidden`, { appId: e, hidden: t }) };
+        return { status: `ok`, data: await t(`set_library_item_hidden`, { appId: e, hidden: n }) };
       } catch (e) {
         if (e instanceof Error) throw e;
         return { status: `error`, error: e };
@@ -2114,7 +2114,7 @@ var a = e({ commands: () => o }),
     },
     async getAllProductStates() {
       try {
-        return { status: `ok`, data: await i(`get_all_product_states`) };
+        return { status: `ok`, data: await t(`get_all_product_states`) };
       } catch (e) {
         if (e instanceof Error) throw e;
         return { status: `error`, error: e };
@@ -2122,7 +2122,7 @@ var a = e({ commands: () => o }),
     },
     async getPreloads() {
       try {
-        return { status: `ok`, data: await i(`get_preloads`) };
+        return { status: `ok`, data: await t(`get_preloads`) };
       } catch (e) {
         if (e instanceof Error) throw e;
         return { status: `error`, error: e };
@@ -2130,7 +2130,7 @@ var a = e({ commands: () => o }),
     },
     async getIncompleteInstallTrees() {
       try {
-        return { status: `ok`, data: await i(`get_incomplete_install_trees`) };
+        return { status: `ok`, data: await t(`get_incomplete_install_trees`) };
       } catch (e) {
         if (e instanceof Error) throw e;
         return { status: `error`, error: e };
@@ -2138,7 +2138,7 @@ var a = e({ commands: () => o }),
     },
     async getExtraLaunchOptions(e) {
       try {
-        return { status: `ok`, data: await i(`get_extra_launch_options`, { appId: e }) };
+        return { status: `ok`, data: await t(`get_extra_launch_options`, { appId: e }) };
       } catch (e) {
         if (e instanceof Error) throw e;
         return { status: `error`, error: e };
@@ -2146,21 +2146,21 @@ var a = e({ commands: () => o }),
     },
     async previewLaunchArgs(e) {
       try {
-        return { status: `ok`, data: await i(`preview_launch_args`, { appId: e }) };
+        return { status: `ok`, data: await t(`preview_launch_args`, { appId: e }) };
       } catch (e) {
         if (e instanceof Error) throw e;
         return { status: `error`, error: e };
       }
     },
     async debugSentryLog(e) {
-      await i(`debug_sentry_log`, { message: e });
+      await t(`debug_sentry_log`, { message: e });
     },
     async debugSentryTestMode() {
-      return await i(`debug_sentry_test_mode`);
+      return await t(`debug_sentry_test_mode`);
     },
     async debugSentryTriggerIpcError() {
       try {
-        return { status: `ok`, data: await i(`debug_sentry_trigger_ipc_error`) };
+        return { status: `ok`, data: await t(`debug_sentry_trigger_ipc_error`) };
       } catch (e) {
         if (e instanceof Error) throw e;
         return { status: `error`, error: e };
@@ -2168,17 +2168,17 @@ var a = e({ commands: () => o }),
     },
     async mockReset() {
       try {
-        return { status: `ok`, data: await i(`mock_reset`) };
+        return { status: `ok`, data: await t(`mock_reset`) };
       } catch (e) {
         if (e instanceof Error) throw e;
         return { status: `error`, error: e };
       }
     },
-    async downloadAndInstallUpdate(e, t) {
+    async downloadAndInstallUpdate(e, n) {
       try {
         return {
           status: `ok`,
-          data: await i(`download_and_install_update`, { targetVersion: e, cdnBaseUrls: t }),
+          data: await t(`download_and_install_update`, { targetVersion: e, cdnBaseUrls: n }),
         };
       } catch (e) {
         if (e instanceof Error) throw e;
@@ -2187,21 +2187,21 @@ var a = e({ commands: () => o }),
     },
     async checkLocalUpdateBundle(e) {
       try {
-        return { status: `ok`, data: await i(`check_local_update_bundle`, { buildinfoPath: e }) };
+        return { status: `ok`, data: await t(`check_local_update_bundle`, { buildinfoPath: e }) };
       } catch (e) {
         if (e instanceof Error) throw e;
         return { status: `error`, error: e };
       }
     },
-    async patchToLocalBundle(e, t, n, r) {
+    async patchToLocalBundle(e, n, r, i) {
       try {
         return {
           status: `ok`,
-          data: await i(`patch_to_local_bundle`, {
+          data: await t(`patch_to_local_bundle`, {
             buildinfoPath: e,
-            expectedVersion: t,
-            lazy: n,
-            run: r,
+            expectedVersion: n,
+            lazy: r,
+            run: i,
           }),
         };
       } catch (e) {
@@ -2211,21 +2211,21 @@ var a = e({ commands: () => o }),
     },
     async takeLaunchPatchVersion() {
       try {
-        return { status: `ok`, data: await i(`take_launch_patch_version`) };
+        return { status: `ok`, data: await t(`take_launch_patch_version`) };
       } catch (e) {
         if (e instanceof Error) throw e;
         return { status: `error`, error: e };
       }
     },
-    async downloadForcedOnly(e, t, n, r) {
+    async downloadForcedOnly(e, n, r, i) {
       try {
         return {
           status: `ok`,
-          data: await i(`download_forced_only`, {
+          data: await t(`download_forced_only`, {
             targetVersion: e,
-            cdnBaseUrls: t,
-            userInitiated: n,
-            run: r,
+            cdnBaseUrls: n,
+            userInitiated: r,
+            run: i,
           }),
         };
       } catch (e) {
@@ -2233,15 +2233,15 @@ var a = e({ commands: () => o }),
         return { status: `error`, error: e };
       }
     },
-    async downloadUpdateOnly(e, t, n, r, a) {
+    async downloadUpdateOnly(e, n, r, i, a) {
       try {
         return {
           status: `ok`,
-          data: await i(`download_update_only`, {
+          data: await t(`download_update_only`, {
             targetVersion: e,
-            cdnBaseUrls: t,
-            userInitiated: n,
-            staffPatch: r,
+            cdnBaseUrls: n,
+            userInitiated: r,
+            staffPatch: i,
             run: a,
           }),
         };
@@ -2252,15 +2252,15 @@ var a = e({ commands: () => o }),
     },
     async installPendingUpdate(e) {
       try {
-        return { status: `ok`, data: await i(`install_pending_update`, { expectedFlow: e }) };
+        return { status: `ok`, data: await t(`install_pending_update`, { expectedFlow: e }) };
       } catch (e) {
         if (e instanceof Error) throw e;
         return { status: `error`, error: e };
       }
     },
-    async discardPendingUpdate(e, t) {
+    async discardPendingUpdate(e, n) {
       try {
-        return { status: `ok`, data: await i(`discard_pending_update`, { target: e, run: t }) };
+        return { status: `ok`, data: await t(`discard_pending_update`, { target: e, run: n }) };
       } catch (e) {
         if (e instanceof Error) throw e;
         return { status: `error`, error: e };
@@ -2268,15 +2268,15 @@ var a = e({ commands: () => o }),
     },
     async beginSelfUpdateSession() {
       try {
-        return { status: `ok`, data: await i(`begin_self_update_session`) };
+        return { status: `ok`, data: await t(`begin_self_update_session`) };
       } catch (e) {
         if (e instanceof Error) throw e;
         return { status: `error`, error: e };
       }
     },
-    async setSelfUpdateTarget(e, t) {
+    async setSelfUpdateTarget(e, n) {
       try {
-        return { status: `ok`, data: await i(`set_self_update_target`, { run: e, wanted: t }) };
+        return { status: `ok`, data: await t(`set_self_update_target`, { run: e, wanted: n }) };
       } catch (e) {
         if (e instanceof Error) throw e;
         return { status: `error`, error: e };
@@ -2284,19 +2284,19 @@ var a = e({ commands: () => o }),
     },
     async getPendingUpdateInfo() {
       try {
-        return { status: `ok`, data: await i(`get_pending_update_info`) };
+        return { status: `ok`, data: await t(`get_pending_update_info`) };
       } catch (e) {
         if (e instanceof Error) throw e;
         return { status: `error`, error: e };
       }
     },
-    async applyPendingUpdateAtStartup(e, t) {
+    async applyPendingUpdateAtStartup(e, n) {
       try {
         return {
           status: `ok`,
-          data: await i(`apply_pending_update_at_startup`, {
+          data: await t(`apply_pending_update_at_startup`, {
             expectedTargetVersion: e,
-            expectedCdnBaseUrls: t,
+            expectedCdnBaseUrls: n,
           }),
         };
       } catch (e) {
@@ -2306,7 +2306,7 @@ var a = e({ commands: () => o }),
     },
     async getSelfUpdateDevOverride() {
       try {
-        return { status: `ok`, data: await i(`get_self_update_dev_override`) };
+        return { status: `ok`, data: await t(`get_self_update_dev_override`) };
       } catch (e) {
         if (e instanceof Error) throw e;
         return { status: `error`, error: e };
@@ -2314,7 +2314,7 @@ var a = e({ commands: () => o }),
     },
     async getSelfUpdateDisabled() {
       try {
-        return { status: `ok`, data: await i(`get_self_update_disabled`) };
+        return { status: `ok`, data: await t(`get_self_update_disabled`) };
       } catch (e) {
         if (e instanceof Error) throw e;
         return { status: `error`, error: e };
@@ -2322,7 +2322,7 @@ var a = e({ commands: () => o }),
     },
     async getStableTarget() {
       try {
-        return { status: `ok`, data: await i(`get_stable_target`) };
+        return { status: `ok`, data: await t(`get_stable_target`) };
       } catch (e) {
         if (e instanceof Error) throw e;
         return { status: `error`, error: e };
@@ -2330,7 +2330,7 @@ var a = e({ commands: () => o }),
     },
     async checkForLauncherUpdate() {
       try {
-        return { status: `ok`, data: await i(`check_for_launcher_update`) };
+        return { status: `ok`, data: await t(`check_for_launcher_update`) };
       } catch (e) {
         if (e instanceof Error) throw e;
         return { status: `error`, error: e };
@@ -2338,7 +2338,7 @@ var a = e({ commands: () => o }),
     },
     async relaunchInstalledApp() {
       try {
-        return { status: `ok`, data: await i(`relaunch_installed_app`) };
+        return { status: `ok`, data: await t(`relaunch_installed_app`) };
       } catch (e) {
         if (e instanceof Error) throw e;
         return { status: `error`, error: e };
@@ -2346,7 +2346,7 @@ var a = e({ commands: () => o }),
     },
     async getReleaseChannel() {
       try {
-        return { status: `ok`, data: await i(`get_release_channel`) };
+        return { status: `ok`, data: await t(`get_release_channel`) };
       } catch (e) {
         if (e instanceof Error) throw e;
         return { status: `error`, error: e };
@@ -2354,7 +2354,7 @@ var a = e({ commands: () => o }),
     },
     async setReleaseChannel(e) {
       try {
-        return { status: `ok`, data: await i(`set_release_channel`, { channel: e }) };
+        return { status: `ok`, data: await t(`set_release_channel`, { channel: e }) };
       } catch (e) {
         if (e instanceof Error) throw e;
         return { status: `error`, error: e };
@@ -2362,7 +2362,7 @@ var a = e({ commands: () => o }),
     },
     async installProtonRuntime(e) {
       try {
-        return { status: `ok`, data: await i(`install_proton_runtime`, { appId: e }) };
+        return { status: `ok`, data: await t(`install_proton_runtime`, { appId: e }) };
       } catch (e) {
         if (e instanceof Error) throw e;
         return { status: `error`, error: e };
@@ -2370,7 +2370,7 @@ var a = e({ commands: () => o }),
     },
     async cancelProtonInstall() {
       try {
-        return { status: `ok`, data: await i(`cancel_proton_install`) };
+        return { status: `ok`, data: await t(`cancel_proton_install`) };
       } catch (e) {
         if (e instanceof Error) throw e;
         return { status: `error`, error: e };
@@ -2378,7 +2378,7 @@ var a = e({ commands: () => o }),
     },
     async getFortniteEacReadiness() {
       try {
-        return { status: `ok`, data: await i(`get_fortnite_eac_readiness`) };
+        return { status: `ok`, data: await t(`get_fortnite_eac_readiness`) };
       } catch (e) {
         if (e instanceof Error) throw e;
         return { status: `error`, error: e };
@@ -2386,7 +2386,7 @@ var a = e({ commands: () => o }),
     },
     async acknowledgeFortniteEacWarning() {
       try {
-        return { status: `ok`, data: await i(`acknowledge_fortnite_eac_warning`) };
+        return { status: `ok`, data: await t(`acknowledge_fortnite_eac_warning`) };
       } catch (e) {
         if (e instanceof Error) throw e;
         return { status: `error`, error: e };
@@ -2394,7 +2394,7 @@ var a = e({ commands: () => o }),
     },
     async getCompatPrefixSize(e) {
       try {
-        return { status: `ok`, data: await i(`get_compat_prefix_size`, { appId: e }) };
+        return { status: `ok`, data: await t(`get_compat_prefix_size`, { appId: e }) };
       } catch (e) {
         if (e instanceof Error) throw e;
         return { status: `error`, error: e };
@@ -2402,17 +2402,17 @@ var a = e({ commands: () => o }),
     },
     async getDownloadHistory(e) {
       try {
-        return { status: `ok`, data: await i(`get_download_history`, { accountId: e }) };
+        return { status: `ok`, data: await t(`get_download_history`, { accountId: e }) };
       } catch (e) {
         if (e instanceof Error) throw e;
         return { status: `error`, error: e };
       }
     },
-    async archiveDownloadHistory(e, t) {
+    async archiveDownloadHistory(e, n) {
       try {
         return {
           status: `ok`,
-          data: await i(`archive_download_history`, { accountId: e, entries: t }),
+          data: await t(`archive_download_history`, { accountId: e, entries: n }),
         };
       } catch (e) {
         if (e instanceof Error) throw e;
@@ -2421,7 +2421,7 @@ var a = e({ commands: () => o }),
     },
     async clearDownloadHistory(e) {
       try {
-        return { status: `ok`, data: await i(`clear_download_history`, { accountId: e }) };
+        return { status: `ok`, data: await t(`clear_download_history`, { accountId: e }) };
       } catch (e) {
         if (e instanceof Error) throw e;
         return { status: `error`, error: e };
@@ -2429,7 +2429,7 @@ var a = e({ commands: () => o }),
     },
     async getInstallActivity(e) {
       try {
-        return { status: `ok`, data: await i(`get_install_activity`, { accountId: e }) };
+        return { status: `ok`, data: await t(`get_install_activity`, { accountId: e }) };
       } catch (e) {
         if (e instanceof Error) throw e;
         return { status: `error`, error: e };
@@ -2437,7 +2437,7 @@ var a = e({ commands: () => o }),
     },
     async openLogsFolder() {
       try {
-        return { status: `ok`, data: await i(`open_logs_folder`) };
+        return { status: `ok`, data: await t(`open_logs_folder`) };
       } catch (e) {
         if (e instanceof Error) throw e;
         return { status: `error`, error: e };
@@ -2445,7 +2445,7 @@ var a = e({ commands: () => o }),
     },
     async clearCaches() {
       try {
-        return { status: `ok`, data: await i(`clear_caches`) };
+        return { status: `ok`, data: await t(`clear_caches`) };
       } catch (e) {
         if (e instanceof Error) throw e;
         return { status: `error`, error: e };
@@ -2453,7 +2453,7 @@ var a = e({ commands: () => o }),
     },
     async getCacheSize() {
       try {
-        return { status: `ok`, data: await i(`get_cache_size`) };
+        return { status: `ok`, data: await t(`get_cache_size`) };
       } catch (e) {
         if (e instanceof Error) throw e;
         return { status: `error`, error: e };
@@ -2461,17 +2461,17 @@ var a = e({ commands: () => o }),
     },
     async getLauncherDataRemovalPreview() {
       try {
-        return { status: `ok`, data: await i(`get_launcher_data_removal_preview`) };
+        return { status: `ok`, data: await t(`get_launcher_data_removal_preview`) };
       } catch (e) {
         if (e instanceof Error) throw e;
         return { status: `error`, error: e };
       }
     },
-    async removeLauncherData(e, t) {
+    async removeLauncherData(e, n) {
       try {
         return {
           status: `ok`,
-          data: await i(`remove_launcher_data`, { deleteContent: e, surface: t }),
+          data: await t(`remove_launcher_data`, { deleteContent: e, surface: n }),
         };
       } catch (e) {
         if (e instanceof Error) throw e;
@@ -2480,7 +2480,7 @@ var a = e({ commands: () => o }),
     },
     async verifyGameFiles(e) {
       try {
-        return { status: `ok`, data: await i(`verify_game_files`, { appId: e }) };
+        return { status: `ok`, data: await t(`verify_game_files`, { appId: e }) };
       } catch (e) {
         if (e instanceof Error) throw e;
         return { status: `error`, error: e };
@@ -2488,30 +2488,30 @@ var a = e({ commands: () => o }),
     },
     async cancelVerify(e) {
       try {
-        return { status: `ok`, data: await i(`cancel_verify`, { appId: e }) };
+        return { status: `ok`, data: await t(`cancel_verify`, { appId: e }) };
       } catch (e) {
         if (e instanceof Error) throw e;
         return { status: `error`, error: e };
       }
     },
     async deeplinkTakePending() {
-      return await i(`deeplink_take_pending`);
+      return await t(`deeplink_take_pending`);
     },
     async deeplinkTakePendingUninstall() {
-      return await i(`deeplink_take_pending_uninstall`);
+      return await t(`deeplink_take_pending_uninstall`);
     },
     async deeplinkTakePendingInstall() {
-      return await i(`deeplink_take_pending_install`);
+      return await t(`deeplink_take_pending_install`);
     },
     async deeplinkCancelPendingLaunch(e) {
-      await i(`deeplink_cancel_pending_launch`, { appId: e });
+      await t(`deeplink_cancel_pending_launch`, { appId: e });
     },
     async deeplinkLaunchHeld(e) {
-      return await i(`deeplink_launch_held`, { appId: e });
+      return await t(`deeplink_launch_held`, { appId: e });
     },
-    async fetchWhatsNew(e, t) {
+    async fetchWhatsNew(e, n) {
       try {
-        return { status: `ok`, data: await i(`fetch_whats_new`, { cdnBase: e, locale: t }) };
+        return { status: `ok`, data: await t(`fetch_whats_new`, { cdnBase: e, locale: n }) };
       } catch (e) {
         if (e instanceof Error) throw e;
         return { status: `error`, error: e };
@@ -2519,7 +2519,7 @@ var a = e({ commands: () => o }),
     },
     async detectPreviousLauncher() {
       try {
-        return { status: `ok`, data: await i(`detect_previous_launcher`) };
+        return { status: `ok`, data: await t(`detect_previous_launcher`) };
       } catch (e) {
         if (e instanceof Error) throw e;
         return { status: `error`, error: e };
@@ -2527,7 +2527,7 @@ var a = e({ commands: () => o }),
     },
     async runV1Migration() {
       try {
-        return { status: `ok`, data: await i(`run_v1_migration`) };
+        return { status: `ok`, data: await t(`run_v1_migration`) };
       } catch (e) {
         if (e instanceof Error) throw e;
         return { status: `error`, error: e };
@@ -2535,7 +2535,7 @@ var a = e({ commands: () => o }),
     },
     async previewV1SettingsMigration() {
       try {
-        return { status: `ok`, data: await i(`preview_v1_settings_migration`) };
+        return { status: `ok`, data: await t(`preview_v1_settings_migration`) };
       } catch (e) {
         if (e instanceof Error) throw e;
         return { status: `error`, error: e };
@@ -2543,7 +2543,7 @@ var a = e({ commands: () => o }),
     },
     async runV1SettingsMigration() {
       try {
-        return { status: `ok`, data: await i(`run_v1_settings_migration`) };
+        return { status: `ok`, data: await t(`run_v1_settings_migration`) };
       } catch (e) {
         if (e instanceof Error) throw e;
         return { status: `error`, error: e };
@@ -2551,21 +2551,21 @@ var a = e({ commands: () => o }),
     },
     async getLaunchLocale() {
       try {
-        return { status: `ok`, data: await i(`get_launch_locale`) };
+        return { status: `ok`, data: await t(`get_launch_locale`) };
       } catch (e) {
         if (e instanceof Error) throw e;
         return { status: `error`, error: e };
       }
     },
-    async logEmit(e, t, n, r, a) {
+    async logEmit(e, n, r, i, a) {
       try {
         return {
           status: `ok`,
-          data: await i(`log_emit`, {
+          data: await t(`log_emit`, {
             level: e,
-            category: t,
-            message: n,
-            metadataJson: r,
+            category: n,
+            message: r,
+            metadataJson: i,
             callSite: a,
           }),
         };
@@ -2576,15 +2576,15 @@ var a = e({ commands: () => o }),
     },
     async setPriorityCovers(e) {
       try {
-        return { status: `ok`, data: await i(`set_priority_covers`, { items: e }) };
+        return { status: `ok`, data: await t(`set_priority_covers`, { items: e }) };
       } catch (e) {
         if (e instanceof Error) throw e;
         return { status: `error`, error: e };
       }
     },
-    async recacheCover(e, t) {
+    async recacheCover(e, n) {
       try {
-        return { status: `ok`, data: await i(`recache_cover`, { cdnUrl: e, md5: t }) };
+        return { status: `ok`, data: await t(`recache_cover`, { cdnUrl: e, md5: n }) };
       } catch (e) {
         if (e instanceof Error) throw e;
         return { status: `error`, error: e };
@@ -2592,7 +2592,7 @@ var a = e({ commands: () => o }),
     },
     async cacheDetailHero(e) {
       try {
-        return { status: `ok`, data: await i(`cache_detail_hero`, { sourceUrl: e }) };
+        return { status: `ok`, data: await t(`cache_detail_hero`, { sourceUrl: e }) };
       } catch (e) {
         if (e instanceof Error) throw e;
         return { status: `error`, error: e };
@@ -2600,7 +2600,7 @@ var a = e({ commands: () => o }),
     },
     async prefetchHero(e) {
       try {
-        return { status: `ok`, data: await i(`prefetch_hero`, { hero: e }) };
+        return { status: `ok`, data: await t(`prefetch_hero`, { hero: e }) };
       } catch (e) {
         if (e instanceof Error) throw e;
         return { status: `error`, error: e };
@@ -2608,17 +2608,17 @@ var a = e({ commands: () => o }),
     },
     async getHero(e) {
       try {
-        return { status: `ok`, data: await i(`get_hero`, { hero: e }) };
+        return { status: `ok`, data: await t(`get_hero`, { hero: e }) };
       } catch (e) {
         if (e instanceof Error) throw e;
         return { status: `error`, error: e };
       }
     },
-    async openShellWindow(e, t, n, r, a) {
+    async openShellWindow(e, n, r, i, a) {
       try {
         return {
           status: `ok`,
-          data: await i(`open_shell_window`, { label: e, route: t, title: n, size: r, minSize: a }),
+          data: await t(`open_shell_window`, { label: e, route: n, title: r, size: i, minSize: a }),
         };
       } catch (e) {
         if (e instanceof Error) throw e;
@@ -2627,7 +2627,7 @@ var a = e({ commands: () => o }),
     },
     async openWindowsGraphicsSettings() {
       try {
-        return { status: `ok`, data: await i(`open_windows_graphics_settings`) };
+        return { status: `ok`, data: await t(`open_windows_graphics_settings`) };
       } catch (e) {
         if (e instanceof Error) throw e;
         return { status: `error`, error: e };
@@ -2635,7 +2635,7 @@ var a = e({ commands: () => o }),
     },
     async socialOverlay(e) {
       try {
-        return { status: `ok`, data: await i(`social_overlay`, { action: e }) };
+        return { status: `ok`, data: await t(`social_overlay`, { action: e }) };
       } catch (e) {
         if (e instanceof Error) throw e;
         return { status: `error`, error: e };
@@ -2643,30 +2643,30 @@ var a = e({ commands: () => o }),
     },
     async socialPanelDisabled() {
       try {
-        return { status: `ok`, data: await i(`social_panel_disabled`) };
+        return { status: `ok`, data: await t(`social_panel_disabled`) };
       } catch (e) {
         if (e instanceof Error) throw e;
         return { status: `error`, error: e };
       }
     },
     async socialDockState() {
-      return await i(`social_dock_state`);
+      return await t(`social_dock_state`);
     },
     async socialFocusUndockedPanel() {
-      return await i(`social_focus_undocked_panel`);
+      return await t(`social_focus_undocked_panel`);
     },
-    async socialPanelSizeSettled(e, t) {
-      await i(`social_panel_size_settled`, { width: e, reason: t });
+    async socialPanelSizeSettled(e, n) {
+      await t(`social_panel_size_settled`, { width: e, reason: n });
     },
-    async socialAvatarStart(e, t) {
-      await i(`social_avatar_start`, { requestId: e, toastId: t });
+    async socialAvatarStart(e, n) {
+      await t(`social_avatar_start`, { requestId: e, toastId: n });
     },
     async socialLauncherWindowState() {
-      return await i(`social_launcher_window_state`);
+      return await t(`social_launcher_window_state`);
     },
     async socialPanelFocus(e) {
       try {
-        return { status: `ok`, data: await i(`social_panel_focus`, { entry: e }) };
+        return { status: `ok`, data: await t(`social_panel_focus`, { entry: e }) };
       } catch (e) {
         if (e instanceof Error) throw e;
         return { status: `error`, error: e };
@@ -2674,26 +2674,26 @@ var a = e({ commands: () => o }),
     },
     async socialGetBadgeCount() {
       try {
-        return { status: `ok`, data: await i(`social_get_badge_count`) };
+        return { status: `ok`, data: await t(`social_get_badge_count`) };
       } catch (e) {
         if (e instanceof Error) throw e;
         return { status: `error`, error: e };
       }
     },
-    async socialWebviewConsoleLog(e, t) {
-      await i(`social_webview_console_log`, { level: e, message: t });
+    async socialWebviewConsoleLog(e, n) {
+      await t(`social_webview_console_log`, { level: e, message: n });
     },
     async socialChatFocusSelf(e) {
       try {
-        return { status: `ok`, data: await i(`social_chat_focus_self`, { signal: e }) };
+        return { status: `ok`, data: await t(`social_chat_focus_self`, { signal: e }) };
       } catch (e) {
         if (e instanceof Error) throw e;
         return { status: `error`, error: e };
       }
     },
-    async gameInviteRespond(e, t) {
+    async gameInviteRespond(e, n) {
       try {
-        return { status: `ok`, data: await i(`game_invite_respond`, { senderId: e, accept: t }) };
+        return { status: `ok`, data: await t(`game_invite_respond`, { senderId: e, accept: n }) };
       } catch (e) {
         if (e instanceof Error) throw e;
         return { status: `error`, error: e };
@@ -2701,7 +2701,7 @@ var a = e({ commands: () => o }),
     },
     async debugSimulateInvite(e) {
       try {
-        return { status: `ok`, data: await i(`debug_simulate_invite`, { invite: e }) };
+        return { status: `ok`, data: await t(`debug_simulate_invite`, { invite: e }) };
       } catch (e) {
         if (e instanceof Error) throw e;
         return { status: `error`, error: e };
@@ -2709,20 +2709,20 @@ var a = e({ commands: () => o }),
     },
     async socialNotificationActioned(e) {
       try {
-        return { status: `ok`, data: await i(`social_notification_actioned`, { query: e }) };
+        return { status: `ok`, data: await t(`social_notification_actioned`, { query: e }) };
       } catch (e) {
         if (e instanceof Error) throw e;
         return { status: `error`, error: e };
       }
     },
-    async socialReportNotificationOutcome(e, t, n) {
+    async socialReportNotificationOutcome(e, n, r) {
       try {
         return {
           status: `ok`,
-          data: await i(`social_report_notification_outcome`, {
+          data: await t(`social_report_notification_outcome`, {
             notificationId: e,
-            action: t,
-            reason: n,
+            action: n,
+            reason: r,
           }),
         };
       } catch (e) {
@@ -2732,18 +2732,18 @@ var a = e({ commands: () => o }),
     },
     async acknowledgePermissionPrealert(e) {
       try {
-        return { status: `ok`, data: await i(`acknowledge_permission_prealert`, { eventId: e }) };
+        return { status: `ok`, data: await t(`acknowledge_permission_prealert`, { eventId: e }) };
       } catch (e) {
         if (e instanceof Error) throw e;
         return { status: `error`, error: e };
       }
     },
     async pendingPermissionPrealerts() {
-      return await i(`pending_permission_prealerts`);
+      return await t(`pending_permission_prealerts`);
     },
     async socialBridgeGetClientToken() {
       try {
-        return { status: `ok`, data: await i(`social_bridge_get_client_token`) };
+        return { status: `ok`, data: await t(`social_bridge_get_client_token`) };
       } catch (e) {
         if (e instanceof Error) throw e;
         return { status: `error`, error: e };
@@ -2751,7 +2751,7 @@ var a = e({ commands: () => o }),
     },
     async socialBridgeGetVersion() {
       try {
-        return { status: `ok`, data: await i(`social_bridge_get_version`) };
+        return { status: `ok`, data: await t(`social_bridge_get_version`) };
       } catch (e) {
         if (e instanceof Error) throw e;
         return { status: `error`, error: e };
@@ -2759,7 +2759,7 @@ var a = e({ commands: () => o }),
     },
     async socialBridgeGetFriendsList() {
       try {
-        return { status: `ok`, data: await i(`social_bridge_get_friends_list`) };
+        return { status: `ok`, data: await t(`social_bridge_get_friends_list`) };
       } catch (e) {
         if (e instanceof Error) throw e;
         return { status: `error`, error: e };
@@ -2767,7 +2767,7 @@ var a = e({ commands: () => o }),
     },
     async socialBridgeGetFriendStatus(e) {
       try {
-        return { status: `ok`, data: await i(`social_bridge_get_friend_status`, { args: e }) };
+        return { status: `ok`, data: await t(`social_bridge_get_friend_status`, { args: e }) };
       } catch (e) {
         if (e instanceof Error) throw e;
         return { status: `error`, error: e };
@@ -2777,7 +2777,7 @@ var a = e({ commands: () => o }),
       try {
         return {
           status: `ok`,
-          data: await i(`social_bridge_has_third_party_accounts`, { args: e }),
+          data: await t(`social_bridge_has_third_party_accounts`, { args: e }),
         };
       } catch (e) {
         if (e instanceof Error) throw e;
@@ -2788,7 +2788,7 @@ var a = e({ commands: () => o }),
       try {
         return {
           status: `ok`,
-          data: await i(`social_bridge_get_third_party_accounts`, { args: e }),
+          data: await t(`social_bridge_get_third_party_accounts`, { args: e }),
         };
       } catch (e) {
         if (e instanceof Error) throw e;
@@ -2799,7 +2799,7 @@ var a = e({ commands: () => o }),
       try {
         return {
           status: `ok`,
-          data: await i(`social_bridge_get_third_party_friends`, { args: e }),
+          data: await t(`social_bridge_get_third_party_friends`, { args: e }),
         };
       } catch (e) {
         if (e instanceof Error) throw e;
@@ -2808,7 +2808,7 @@ var a = e({ commands: () => o }),
     },
     async socialBridgeOpenFriendLinking() {
       try {
-        return { status: `ok`, data: await i(`social_bridge_open_friend_linking`) };
+        return { status: `ok`, data: await t(`social_bridge_open_friend_linking`) };
       } catch (e) {
         if (e instanceof Error) throw e;
         return { status: `error`, error: e };
@@ -2816,7 +2816,7 @@ var a = e({ commands: () => o }),
     },
     async socialBridgeJoinGame(e) {
       try {
-        return { status: `ok`, data: await i(`social_bridge_join_game`, { args: e }) };
+        return { status: `ok`, data: await t(`social_bridge_join_game`, { args: e }) };
       } catch (e) {
         if (e instanceof Error) throw e;
         return { status: `error`, error: e };
@@ -2824,7 +2824,7 @@ var a = e({ commands: () => o }),
     },
     async socialBridgeDeclineGame(e) {
       try {
-        return { status: `ok`, data: await i(`social_bridge_decline_game`, { args: e }) };
+        return { status: `ok`, data: await t(`social_bridge_decline_game`, { args: e }) };
       } catch (e) {
         if (e instanceof Error) throw e;
         return { status: `error`, error: e };
@@ -2832,7 +2832,7 @@ var a = e({ commands: () => o }),
     },
     async socialBridgeSetAway() {
       try {
-        return { status: `ok`, data: await i(`social_bridge_set_away`) };
+        return { status: `ok`, data: await t(`social_bridge_set_away`) };
       } catch (e) {
         if (e instanceof Error) throw e;
         return { status: `error`, error: e };
@@ -2840,7 +2840,7 @@ var a = e({ commands: () => o }),
     },
     async socialBridgeSetOnline() {
       try {
-        return { status: `ok`, data: await i(`social_bridge_set_online`) };
+        return { status: `ok`, data: await t(`social_bridge_set_online`) };
       } catch (e) {
         if (e instanceof Error) throw e;
         return { status: `error`, error: e };
@@ -2848,7 +2848,7 @@ var a = e({ commands: () => o }),
     },
     async socialBridgeGetOnlineStatus() {
       try {
-        return { status: `ok`, data: await i(`social_bridge_get_online_status`) };
+        return { status: `ok`, data: await t(`social_bridge_get_online_status`) };
       } catch (e) {
         if (e instanceof Error) throw e;
         return { status: `error`, error: e };
@@ -2858,7 +2858,7 @@ var a = e({ commands: () => o }),
       try {
         return {
           status: `ok`,
-          data: await i(`social_bridge_set_show_notifications_enabled`, { args: e }),
+          data: await t(`social_bridge_set_show_notifications_enabled`, { args: e }),
         };
       } catch (e) {
         if (e instanceof Error) throw e;
@@ -2867,7 +2867,7 @@ var a = e({ commands: () => o }),
     },
     async socialBridgeIsShowNotificationsEnabled() {
       try {
-        return { status: `ok`, data: await i(`social_bridge_is_show_notifications_enabled`) };
+        return { status: `ok`, data: await t(`social_bridge_is_show_notifications_enabled`) };
       } catch (e) {
         if (e instanceof Error) throw e;
         return { status: `error`, error: e };
@@ -2875,7 +2875,7 @@ var a = e({ commands: () => o }),
     },
     async socialBridgeGetFeatures() {
       try {
-        return { status: `ok`, data: await i(`social_bridge_get_features`) };
+        return { status: `ok`, data: await t(`social_bridge_get_features`) };
       } catch (e) {
         if (e instanceof Error) throw e;
         return { status: `error`, error: e };
@@ -2883,7 +2883,7 @@ var a = e({ commands: () => o }),
     },
     async socialBridgeSendIntent(e) {
       try {
-        return { status: `ok`, data: await i(`social_bridge_send_intent`, { args: e }) };
+        return { status: `ok`, data: await t(`social_bridge_send_intent`, { args: e }) };
       } catch (e) {
         if (e instanceof Error) throw e;
         return { status: `error`, error: e };
@@ -2891,7 +2891,7 @@ var a = e({ commands: () => o }),
     },
     async socialBridgeNotify(e) {
       try {
-        return { status: `ok`, data: await i(`social_bridge_notify`, { notification: e }) };
+        return { status: `ok`, data: await t(`social_bridge_notify`, { notification: e }) };
       } catch (e) {
         if (e instanceof Error) throw e;
         return { status: `error`, error: e };
@@ -2899,7 +2899,7 @@ var a = e({ commands: () => o }),
     },
     async socialBridgeSetBadgeCounter(e) {
       try {
-        return { status: `ok`, data: await i(`social_bridge_set_badge_counter`, { args: e }) };
+        return { status: `ok`, data: await t(`social_bridge_set_badge_counter`, { args: e }) };
       } catch (e) {
         if (e instanceof Error) throw e;
         return { status: `error`, error: e };
@@ -2907,7 +2907,7 @@ var a = e({ commands: () => o }),
     },
     async socialBridgeGetBadgeCounter() {
       try {
-        return { status: `ok`, data: await i(`social_bridge_get_badge_counter`) };
+        return { status: `ok`, data: await t(`social_bridge_get_badge_counter`) };
       } catch (e) {
         if (e instanceof Error) throw e;
         return { status: `error`, error: e };
@@ -2915,7 +2915,7 @@ var a = e({ commands: () => o }),
     },
     async socialBridgeRegisterResponseCallback() {
       try {
-        return { status: `ok`, data: await i(`social_bridge_register_response_callback`) };
+        return { status: `ok`, data: await t(`social_bridge_register_response_callback`) };
       } catch (e) {
         if (e instanceof Error) throw e;
         return { status: `error`, error: e };
@@ -2925,7 +2925,7 @@ var a = e({ commands: () => o }),
       try {
         return {
           status: `ok`,
-          data: await i(`social_bridge_register_states_listener`, { args: e }),
+          data: await t(`social_bridge_register_states_listener`, { args: e }),
         };
       } catch (e) {
         if (e instanceof Error) throw e;
@@ -2934,7 +2934,7 @@ var a = e({ commands: () => o }),
     },
     async socialBridgeRegisterNotificationActioned() {
       try {
-        return { status: `ok`, data: await i(`social_bridge_register_notification_actioned`) };
+        return { status: `ok`, data: await t(`social_bridge_register_notification_actioned`) };
       } catch (e) {
         if (e instanceof Error) throw e;
         return { status: `error`, error: e };
@@ -2944,7 +2944,7 @@ var a = e({ commands: () => o }),
       try {
         return {
           status: `ok`,
-          data: await i(`social_bridge_register_badge_counter_update_actioned`),
+          data: await t(`social_bridge_register_badge_counter_update_actioned`),
         };
       } catch (e) {
         if (e instanceof Error) throw e;
@@ -2953,7 +2953,7 @@ var a = e({ commands: () => o }),
     },
     async socialBridgeShowSocial() {
       try {
-        return { status: `ok`, data: await i(`social_bridge_show_social`) };
+        return { status: `ok`, data: await t(`social_bridge_show_social`) };
       } catch (e) {
         if (e instanceof Error) throw e;
         return { status: `error`, error: e };
@@ -2961,7 +2961,7 @@ var a = e({ commands: () => o }),
     },
     async socialBridgeHideSocial() {
       try {
-        return { status: `ok`, data: await i(`social_bridge_hide_social`) };
+        return { status: `ok`, data: await t(`social_bridge_hide_social`) };
       } catch (e) {
         if (e instanceof Error) throw e;
         return { status: `error`, error: e };
@@ -2969,7 +2969,7 @@ var a = e({ commands: () => o }),
     },
     async socialBridgeIsSocialVisible() {
       try {
-        return { status: `ok`, data: await i(`social_bridge_is_social_visible`) };
+        return { status: `ok`, data: await t(`social_bridge_is_social_visible`) };
       } catch (e) {
         if (e instanceof Error) throw e;
         return { status: `error`, error: e };
@@ -2977,7 +2977,7 @@ var a = e({ commands: () => o }),
     },
     async socialBridgeFocusLauncher(e) {
       try {
-        return { status: `ok`, data: await i(`social_bridge_focus_launcher`, { direction: e }) };
+        return { status: `ok`, data: await t(`social_bridge_focus_launcher`, { direction: e }) };
       } catch (e) {
         if (e instanceof Error) throw e;
         return { status: `error`, error: e };
@@ -2985,7 +2985,7 @@ var a = e({ commands: () => o }),
     },
     async socialBridgePanelCloseRequested() {
       try {
-        return { status: `ok`, data: await i(`social_bridge_panel_close_requested`) };
+        return { status: `ok`, data: await t(`social_bridge_panel_close_requested`) };
       } catch (e) {
         if (e instanceof Error) throw e;
         return { status: `error`, error: e };
@@ -2993,7 +2993,7 @@ var a = e({ commands: () => o }),
     },
     async bridgeTakePendingFocusEntry() {
       try {
-        return { status: `ok`, data: await i(`bridge_take_pending_focus_entry`) };
+        return { status: `ok`, data: await t(`bridge_take_pending_focus_entry`) };
       } catch (e) {
         if (e instanceof Error) throw e;
         return { status: `error`, error: e };
@@ -3001,7 +3001,7 @@ var a = e({ commands: () => o }),
     },
     async storeWebviewFocus(e) {
       try {
-        return { status: `ok`, data: await i(`store_webview_focus`, { entry: e }) };
+        return { status: `ok`, data: await t(`store_webview_focus`, { entry: e }) };
       } catch (e) {
         if (e instanceof Error) throw e;
         return { status: `error`, error: e };
@@ -3009,7 +3009,7 @@ var a = e({ commands: () => o }),
     },
     async storeBridgeFocusLauncher(e) {
       try {
-        return { status: `ok`, data: await i(`store_bridge_focus_launcher`, { direction: e }) };
+        return { status: `ok`, data: await t(`store_bridge_focus_launcher`, { direction: e }) };
       } catch (e) {
         if (e instanceof Error) throw e;
         return { status: `error`, error: e };
@@ -3017,7 +3017,7 @@ var a = e({ commands: () => o }),
     },
     async fabWebviewFocus(e) {
       try {
-        return { status: `ok`, data: await i(`fab_webview_focus`, { entry: e }) };
+        return { status: `ok`, data: await t(`fab_webview_focus`, { entry: e }) };
       } catch (e) {
         if (e instanceof Error) throw e;
         return { status: `error`, error: e };
@@ -3025,7 +3025,7 @@ var a = e({ commands: () => o }),
     },
     async fabBridgeFocusLauncher(e) {
       try {
-        return { status: `ok`, data: await i(`fab_bridge_focus_launcher`, { direction: e }) };
+        return { status: `ok`, data: await t(`fab_bridge_focus_launcher`, { direction: e }) };
       } catch (e) {
         if (e instanceof Error) throw e;
         return { status: `error`, error: e };
@@ -3033,21 +3033,21 @@ var a = e({ commands: () => o }),
     },
     async shellReclaimFocus() {
       try {
-        return { status: `ok`, data: await i(`shell_reclaim_focus`) };
+        return { status: `ok`, data: await t(`shell_reclaim_focus`) };
       } catch (e) {
         if (e instanceof Error) throw e;
         return { status: `error`, error: e };
       }
     },
-    async setLayout(e, t, n, r, a, o) {
+    async setLayout(e, n, r, i, a, o) {
       try {
         return {
           status: `ok`,
-          data: await i(`set_layout`, {
+          data: await t(`set_layout`, {
             contentHole: e,
-            socialHole: t,
-            interactive: n,
-            devicePixelRatio: r,
+            socialHole: n,
+            interactive: r,
+            devicePixelRatio: i,
             cssViewportWidth: a,
             cssViewportHeight: o,
           }),
@@ -3058,33 +3058,33 @@ var a = e({ commands: () => o }),
       }
     },
     async raiseShell() {
-      await i(`raise_shell`);
+      await t(`raise_shell`);
     },
     async toastHardenWindow() {
       try {
-        return { status: `ok`, data: await i(`toast_harden_window`) };
+        return { status: `ok`, data: await t(`toast_harden_window`) };
       } catch (e) {
         if (e instanceof Error) throw e;
         return { status: `error`, error: e };
       }
     },
-    async toastReposition(e, t) {
+    async toastReposition(e, n) {
       try {
-        return { status: `ok`, data: await i(`toast_reposition`, { width: e, height: t }) };
+        return { status: `ok`, data: await t(`toast_reposition`, { width: e, height: n }) };
       } catch (e) {
         if (e instanceof Error) throw e;
         return { status: `error`, error: e };
       }
     },
     async toastFocusLauncher() {
-      await i(`toast_focus_launcher`);
+      await t(`toast_focus_launcher`);
     },
     async getOsDoNotDisturb() {
-      return await i(`get_os_do_not_disturb`);
+      return await t(`get_os_do_not_disturb`);
     },
     async getFeatureFlags() {
       try {
-        return { status: `ok`, data: await i(`get_feature_flags`) };
+        return { status: `ok`, data: await t(`get_feature_flags`) };
       } catch (e) {
         if (e instanceof Error) throw e;
         return { status: `error`, error: e };
@@ -3092,7 +3092,7 @@ var a = e({ commands: () => o }),
     },
     async getFlagOverrides() {
       try {
-        return { status: `ok`, data: await i(`get_flag_overrides`) };
+        return { status: `ok`, data: await t(`get_flag_overrides`) };
       } catch (e) {
         if (e instanceof Error) throw e;
         return { status: `error`, error: e };
@@ -3100,7 +3100,7 @@ var a = e({ commands: () => o }),
     },
     async getAbsentFlagKeys() {
       try {
-        return { status: `ok`, data: await i(`get_absent_flag_keys`) };
+        return { status: `ok`, data: await t(`get_absent_flag_keys`) };
       } catch (e) {
         if (e instanceof Error) throw e;
         return { status: `error`, error: e };
@@ -3108,7 +3108,7 @@ var a = e({ commands: () => o }),
     },
     async getExperimentAssignments() {
       try {
-        return { status: `ok`, data: await i(`get_experiment_assignments`) };
+        return { status: `ok`, data: await t(`get_experiment_assignments`) };
       } catch (e) {
         if (e instanceof Error) throw e;
         return { status: `error`, error: e };
@@ -3116,7 +3116,7 @@ var a = e({ commands: () => o }),
     },
     async acceptEula(e) {
       try {
-        return { status: `ok`, data: await i(`accept_eula`, { promptId: e }) };
+        return { status: `ok`, data: await t(`accept_eula`, { promptId: e }) };
       } catch (e) {
         if (e instanceof Error) throw e;
         return { status: `error`, error: e };
@@ -3124,7 +3124,7 @@ var a = e({ commands: () => o }),
     },
     async dismissEula(e) {
       try {
-        return { status: `ok`, data: await i(`dismiss_eula`, { promptId: e }) };
+        return { status: `ok`, data: await t(`dismiss_eula`, { promptId: e }) };
       } catch (e) {
         if (e instanceof Error) throw e;
         return { status: `error`, error: e };
@@ -3209,7 +3209,7 @@ function c(e) {
   return new Proxy(
     {},
     {
-      get: (i, a) => {
+      get: (t, a) => {
         let o = e[a];
         return new Proxy(() => {}, {
           apply: (e, t, [n]) => ({
@@ -3217,14 +3217,14 @@ function c(e) {
             once: (e) => n.once(o, e),
             emit: (e) => n.emit(o, e),
           }),
-          get: (e, i) => {
-            switch (i) {
+          get: (e, t) => {
+            switch (t) {
               case `listen`:
-                return (e) => r(o, e);
+                return (e) => i(o, e);
               case `once`:
-                return (e) => n(o, e);
+                return (e) => r(o, e);
               case `emit`:
-                return (e) => t(o, e);
+                return (e) => n(o, e);
             }
           },
         });

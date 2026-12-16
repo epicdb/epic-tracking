@@ -1,9 +1,9 @@
 import { r as e } from "./rolldown-runtime.js";
 import { N as t, h as n } from "./eds.js";
 import { B as r } from "./EdsViewModeSelect.js";
-import { S as i, c as a, n as o, x as s } from "./global.js";
+import { C as i, S as a, l as o, n as s } from "./global.js";
 import { a as c, n as l, r as u, t as d } from "./SettingsModal.js";
-import { It as f, U as p } from "./notificationStore.js";
+import { Lt as f, W as p } from "./notificationStore.js";
 import { si as m } from "./main.js";
 var h = e(i(), 1);
 function g() {
@@ -11,12 +11,12 @@ function g() {
     t = e.value ?? !1,
     n = p(),
     [r, i] = (0, h.useState)(!1),
-    o = (0, h.useCallback)(async () => {
+    a = (0, h.useCallback)(async () => {
       i(!0);
       try {
         await m();
       } catch (e) {
-        a(`warn`, `Settings.System.RelaunchFailed`, `relaunch for CPU rendering failed`, {
+        o(`warn`, `Settings.System.RelaunchFailed`, `relaunch for CPU rendering failed`, {
           ...f(e),
           context: { error: e },
         }),
@@ -29,18 +29,18 @@ function g() {
     isPending: e.isPending,
     restartRequired: typeof n == `boolean` && t !== n,
     overridden: n === null,
-    restart: o,
+    restart: a,
     restarting: r,
   };
 }
-var _ = s();
+var _ = a();
 function v() {
   let { t: e } = r(`settings`),
     i = d(),
     a = g();
   return (0, _.jsx)(l, {
     heading: e(`system.rendering`),
-    "data-testid": o.settingsPage.systemSection,
+    "data-testid": s.settingsPage.systemSection,
     children:
       i &&
       (0, _.jsx)(u, {
@@ -49,7 +49,7 @@ function v() {
         description: a.overridden
           ? e(`system.cpuRenderingDescriptionOverridden`)
           : e(`system.cpuRenderingDescription`),
-        "data-testid": o.settingsPage.cpuRenderingToggle,
+        "data-testid": s.settingsPage.cpuRenderingToggle,
         children: ({ labelId: r, descriptionId: i }) =>
           (0, _.jsxs)(_.Fragment, {
             children: [
@@ -59,7 +59,7 @@ function v() {
                   size: `md`,
                   onClick: () => void a.restart(),
                   loading: a.restarting,
-                  "data-testid": o.settingsPage.cpuRenderingRestart,
+                  "data-testid": s.settingsPage.cpuRenderingRestart,
                   children: a.restarting ? e(`system.restarting`) : e(`system.restartNow`),
                 }),
               (0, _.jsx)(n, {

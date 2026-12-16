@@ -1,5 +1,5 @@
 import { n as e } from "./rolldown-runtime.js";
-import { d as t, f as n, h as r, m as i, u as a, v as o, y as s } from "./global.js";
+import { b as t, d as n, f as r, g as i, h as a, p as o, y as s } from "./global.js";
 import { t as c } from "./image.js";
 var l = class {
     constructor(...e) {
@@ -13,11 +13,11 @@ var l = class {
     toPhysical(e) {
       return new u(this.width * e, this.height * e);
     }
-    [o]() {
+    [s]() {
       return { width: this.width, height: this.height };
     }
     toJSON() {
-      return this[o]();
+      return this[s]();
     }
   },
   u = class {
@@ -32,11 +32,11 @@ var l = class {
     toLogical(e) {
       return new l(this.width / e, this.height / e);
     }
-    [o]() {
+    [s]() {
       return { width: this.width, height: this.height };
     }
     toJSON() {
-      return this[o]();
+      return this[s]();
     }
   },
   d = class {
@@ -49,11 +49,11 @@ var l = class {
     toPhysical(e) {
       return this.size instanceof u ? this.size : this.size.toPhysical(e);
     }
-    [o]() {
+    [s]() {
       return { [`${this.size.type}`]: { width: this.size.width, height: this.size.height } };
     }
     toJSON() {
-      return this[o]();
+      return this[s]();
     }
   },
   f = class {
@@ -68,11 +68,11 @@ var l = class {
     toPhysical(e) {
       return new p(this.x * e, this.y * e);
     }
-    [o]() {
+    [s]() {
       return { x: this.x, y: this.y };
     }
     toJSON() {
-      return this[o]();
+      return this[s]();
     }
   },
   p = class {
@@ -87,11 +87,11 @@ var l = class {
     toLogical(e) {
       return new f(this.x / e, this.y / e);
     }
-    [o]() {
+    [s]() {
       return { x: this.x, y: this.y };
     }
     toJSON() {
-      return this[o]();
+      return this[s]();
     }
   },
   m = class {
@@ -104,11 +104,11 @@ var l = class {
     toPhysical(e) {
       return this.position instanceof p ? this.position : this.position.toPhysical(e);
     }
-    [o]() {
+    [s]() {
       return { [`${this.position.type}`]: { x: this.position.x, y: this.position.y } };
     }
     toJSON() {
-      return this[o]();
+      return this[s]();
     }
   },
   h = e({
@@ -157,18 +157,18 @@ function y() {
   return new S(window.__TAURI_INTERNALS__.metadata.currentWindow.label, { skip: !0 });
 }
 async function b() {
-  return s(`plugin:window|get_all_windows`).then((e) => e.map((e) => new S(e, { skip: !0 })));
+  return t(`plugin:window|get_all_windows`).then((e) => e.map((e) => new S(e, { skip: !0 })));
 }
 var x = [`tauri://created`, `tauri://error`],
   S = class {
-    constructor(e, t = {}) {
+    constructor(e, n = {}) {
       (this.label = e),
         (this.listeners = Object.create(null)),
-        t?.skip ||
-          s(`plugin:window|create`, {
+        n?.skip ||
+          t(`plugin:window|create`, {
             options: {
-              ...t,
-              parent: typeof t.parent == `string` ? t.parent : t.parent?.label,
+              ...n,
+              parent: typeof n.parent == `string` ? n.parent : n.parent?.label,
               label: e,
             },
           })
@@ -194,7 +194,7 @@ var x = [`tauri://created`, `tauri://error`],
             let n = this.listeners[e];
             n.splice(n.indexOf(t), 1);
           }
-        : i(e, t, { target: { kind: `Window`, label: this.label } });
+        : a(e, t, { target: { kind: `Window`, label: this.label } });
     }
     async once(e, t) {
       return this._handleTauriEvent(e, t)
@@ -202,15 +202,15 @@ var x = [`tauri://created`, `tauri://error`],
             let n = this.listeners[e];
             n.splice(n.indexOf(t), 1);
           }
-        : r(e, t, { target: { kind: `Window`, label: this.label } });
+        : i(e, t, { target: { kind: `Window`, label: this.label } });
     }
-    async emit(e, n) {
-      if (x.includes(e)) for (let t of this.listeners[e] || []) t({ event: e, id: -1, payload: n });
-      else return t(e, n);
+    async emit(e, t) {
+      if (x.includes(e)) for (let n of this.listeners[e] || []) n({ event: e, id: -1, payload: t });
+      else return r(e, t);
     }
-    async emitTo(e, t, r) {
-      if (x.includes(t)) for (let e of this.listeners[t] || []) e({ event: t, id: -1, payload: r });
-      else return n(e, t, r);
+    async emitTo(e, t, n) {
+      if (x.includes(t)) for (let e of this.listeners[t] || []) e({ event: t, id: -1, payload: n });
+      else return o(e, t, n);
     }
     _handleTauriEvent(e, t) {
       return x.includes(e)
@@ -218,306 +218,306 @@ var x = [`tauri://created`, `tauri://error`],
         : !1;
     }
     async scaleFactor() {
-      return s(`plugin:window|scale_factor`, { label: this.label });
+      return t(`plugin:window|scale_factor`, { label: this.label });
     }
     async innerPosition() {
-      return s(`plugin:window|inner_position`, { label: this.label }).then((e) => new p(e));
+      return t(`plugin:window|inner_position`, { label: this.label }).then((e) => new p(e));
     }
     async outerPosition() {
-      return s(`plugin:window|outer_position`, { label: this.label }).then((e) => new p(e));
+      return t(`plugin:window|outer_position`, { label: this.label }).then((e) => new p(e));
     }
     async innerSize() {
-      return s(`plugin:window|inner_size`, { label: this.label }).then((e) => new u(e));
+      return t(`plugin:window|inner_size`, { label: this.label }).then((e) => new u(e));
     }
     async outerSize() {
-      return s(`plugin:window|outer_size`, { label: this.label }).then((e) => new u(e));
+      return t(`plugin:window|outer_size`, { label: this.label }).then((e) => new u(e));
     }
     async isFullscreen() {
-      return s(`plugin:window|is_fullscreen`, { label: this.label });
+      return t(`plugin:window|is_fullscreen`, { label: this.label });
     }
     async isMinimized() {
-      return s(`plugin:window|is_minimized`, { label: this.label });
+      return t(`plugin:window|is_minimized`, { label: this.label });
     }
     async isMaximized() {
-      return s(`plugin:window|is_maximized`, { label: this.label });
+      return t(`plugin:window|is_maximized`, { label: this.label });
     }
     async isFocused() {
-      return s(`plugin:window|is_focused`, { label: this.label });
+      return t(`plugin:window|is_focused`, { label: this.label });
     }
     async isDecorated() {
-      return s(`plugin:window|is_decorated`, { label: this.label });
+      return t(`plugin:window|is_decorated`, { label: this.label });
     }
     async isResizable() {
-      return s(`plugin:window|is_resizable`, { label: this.label });
+      return t(`plugin:window|is_resizable`, { label: this.label });
     }
     async isMaximizable() {
-      return s(`plugin:window|is_maximizable`, { label: this.label });
+      return t(`plugin:window|is_maximizable`, { label: this.label });
     }
     async isMinimizable() {
-      return s(`plugin:window|is_minimizable`, { label: this.label });
+      return t(`plugin:window|is_minimizable`, { label: this.label });
     }
     async isClosable() {
-      return s(`plugin:window|is_closable`, { label: this.label });
+      return t(`plugin:window|is_closable`, { label: this.label });
     }
     async isVisible() {
-      return s(`plugin:window|is_visible`, { label: this.label });
+      return t(`plugin:window|is_visible`, { label: this.label });
     }
     async title() {
-      return s(`plugin:window|title`, { label: this.label });
+      return t(`plugin:window|title`, { label: this.label });
     }
     async theme() {
-      return s(`plugin:window|theme`, { label: this.label });
+      return t(`plugin:window|theme`, { label: this.label });
     }
     async isAlwaysOnTop() {
-      return s(`plugin:window|is_always_on_top`, { label: this.label });
+      return t(`plugin:window|is_always_on_top`, { label: this.label });
     }
     async activityName() {
-      return s(`plugin:window|activity_name`, { label: this.label });
+      return t(`plugin:window|activity_name`, { label: this.label });
     }
     async sceneIdentifier() {
-      return s(`plugin:window|scene_identifier`, { label: this.label });
+      return t(`plugin:window|scene_identifier`, { label: this.label });
     }
     async center() {
-      return s(`plugin:window|center`, { label: this.label });
+      return t(`plugin:window|center`, { label: this.label });
     }
     async requestUserAttention(e) {
-      let t = null;
+      let n = null;
       return (
-        e && (t = e === g.Critical ? { type: `Critical` } : { type: `Informational` }),
-        s(`plugin:window|request_user_attention`, { label: this.label, value: t })
+        e && (n = e === g.Critical ? { type: `Critical` } : { type: `Informational` }),
+        t(`plugin:window|request_user_attention`, { label: this.label, value: n })
       );
     }
     async setResizable(e) {
-      return s(`plugin:window|set_resizable`, { label: this.label, value: e });
+      return t(`plugin:window|set_resizable`, { label: this.label, value: e });
     }
     async setEnabled(e) {
-      return s(`plugin:window|set_enabled`, { label: this.label, value: e });
+      return t(`plugin:window|set_enabled`, { label: this.label, value: e });
     }
     async isEnabled() {
-      return s(`plugin:window|is_enabled`, { label: this.label });
+      return t(`plugin:window|is_enabled`, { label: this.label });
     }
     async setMaximizable(e) {
-      return s(`plugin:window|set_maximizable`, { label: this.label, value: e });
+      return t(`plugin:window|set_maximizable`, { label: this.label, value: e });
     }
     async setMinimizable(e) {
-      return s(`plugin:window|set_minimizable`, { label: this.label, value: e });
+      return t(`plugin:window|set_minimizable`, { label: this.label, value: e });
     }
     async setClosable(e) {
-      return s(`plugin:window|set_closable`, { label: this.label, value: e });
+      return t(`plugin:window|set_closable`, { label: this.label, value: e });
     }
     async setTitle(e) {
-      return s(`plugin:window|set_title`, { label: this.label, value: e });
+      return t(`plugin:window|set_title`, { label: this.label, value: e });
     }
     async maximize() {
-      return s(`plugin:window|maximize`, { label: this.label });
+      return t(`plugin:window|maximize`, { label: this.label });
     }
     async unmaximize() {
-      return s(`plugin:window|unmaximize`, { label: this.label });
+      return t(`plugin:window|unmaximize`, { label: this.label });
     }
     async toggleMaximize() {
-      return s(`plugin:window|toggle_maximize`, { label: this.label });
+      return t(`plugin:window|toggle_maximize`, { label: this.label });
     }
     async minimize() {
-      return s(`plugin:window|minimize`, { label: this.label });
+      return t(`plugin:window|minimize`, { label: this.label });
     }
     async unminimize() {
-      return s(`plugin:window|unminimize`, { label: this.label });
+      return t(`plugin:window|unminimize`, { label: this.label });
     }
     async show() {
-      return s(`plugin:window|show`, { label: this.label });
+      return t(`plugin:window|show`, { label: this.label });
     }
     async hide() {
-      return s(`plugin:window|hide`, { label: this.label });
+      return t(`plugin:window|hide`, { label: this.label });
     }
     async close() {
-      return s(`plugin:window|close`, { label: this.label });
+      return t(`plugin:window|close`, { label: this.label });
     }
     async destroy() {
-      return s(`plugin:window|destroy`, { label: this.label });
+      return t(`plugin:window|destroy`, { label: this.label });
     }
     async setDecorations(e) {
-      return s(`plugin:window|set_decorations`, { label: this.label, value: e });
+      return t(`plugin:window|set_decorations`, { label: this.label, value: e });
     }
     async setShadow(e) {
-      return s(`plugin:window|set_shadow`, { label: this.label, value: e });
+      return t(`plugin:window|set_shadow`, { label: this.label, value: e });
     }
     async setEffects(e) {
-      return s(`plugin:window|set_effects`, { label: this.label, value: e });
+      return t(`plugin:window|set_effects`, { label: this.label, value: e });
     }
     async clearEffects() {
-      return s(`plugin:window|set_effects`, { label: this.label, value: null });
+      return t(`plugin:window|set_effects`, { label: this.label, value: null });
     }
     async setAlwaysOnTop(e) {
-      return s(`plugin:window|set_always_on_top`, { label: this.label, value: e });
+      return t(`plugin:window|set_always_on_top`, { label: this.label, value: e });
     }
     async setAlwaysOnBottom(e) {
-      return s(`plugin:window|set_always_on_bottom`, { label: this.label, value: e });
+      return t(`plugin:window|set_always_on_bottom`, { label: this.label, value: e });
     }
     async setContentProtected(e) {
-      return s(`plugin:window|set_content_protected`, { label: this.label, value: e });
+      return t(`plugin:window|set_content_protected`, { label: this.label, value: e });
     }
     async setSize(e) {
-      return s(`plugin:window|set_size`, {
+      return t(`plugin:window|set_size`, {
         label: this.label,
         value: e instanceof d ? e : new d(e),
       });
     }
     async setMinSize(e) {
-      return s(`plugin:window|set_min_size`, {
+      return t(`plugin:window|set_min_size`, {
         label: this.label,
         value: e instanceof d ? e : e ? new d(e) : null,
       });
     }
     async setMaxSize(e) {
-      return s(`plugin:window|set_max_size`, {
+      return t(`plugin:window|set_max_size`, {
         label: this.label,
         value: e instanceof d ? e : e ? new d(e) : null,
       });
     }
     async setSizeConstraints(e) {
-      function t(e) {
+      function n(e) {
         return e ? { Logical: e } : null;
       }
-      return s(`plugin:window|set_size_constraints`, {
+      return t(`plugin:window|set_size_constraints`, {
         label: this.label,
         value: {
-          minWidth: t(e?.minWidth),
-          minHeight: t(e?.minHeight),
-          maxWidth: t(e?.maxWidth),
-          maxHeight: t(e?.maxHeight),
+          minWidth: n(e?.minWidth),
+          minHeight: n(e?.minHeight),
+          maxWidth: n(e?.maxWidth),
+          maxHeight: n(e?.maxHeight),
         },
       });
     }
     async setPosition(e) {
-      return s(`plugin:window|set_position`, {
+      return t(`plugin:window|set_position`, {
         label: this.label,
         value: e instanceof m ? e : new m(e),
       });
     }
     async setFullscreen(e) {
-      return s(`plugin:window|set_fullscreen`, { label: this.label, value: e });
+      return t(`plugin:window|set_fullscreen`, { label: this.label, value: e });
     }
     async setFullscreenOnMonitor(e) {
-      return s(`plugin:window|set_fullscreen_on_monitor`, { label: this.label, value: e });
+      return t(`plugin:window|set_fullscreen_on_monitor`, { label: this.label, value: e });
     }
     async setSimpleFullscreen(e) {
-      return s(`plugin:window|set_simple_fullscreen`, { label: this.label, value: e });
+      return t(`plugin:window|set_simple_fullscreen`, { label: this.label, value: e });
     }
     async setFocus() {
-      return s(`plugin:window|set_focus`, { label: this.label });
+      return t(`plugin:window|set_focus`, { label: this.label });
     }
     async setFocusable(e) {
-      return s(`plugin:window|set_focusable`, { label: this.label, value: e });
+      return t(`plugin:window|set_focusable`, { label: this.label, value: e });
     }
     async setIcon(e) {
-      return s(`plugin:window|set_icon`, { label: this.label, value: c(e) });
+      return t(`plugin:window|set_icon`, { label: this.label, value: c(e) });
     }
     async setSkipTaskbar(e) {
-      return s(`plugin:window|set_skip_taskbar`, { label: this.label, value: e });
+      return t(`plugin:window|set_skip_taskbar`, { label: this.label, value: e });
     }
     async setCursorGrab(e) {
-      return s(`plugin:window|set_cursor_grab`, { label: this.label, value: e });
+      return t(`plugin:window|set_cursor_grab`, { label: this.label, value: e });
     }
     async setCursorVisible(e) {
-      return s(`plugin:window|set_cursor_visible`, { label: this.label, value: e });
+      return t(`plugin:window|set_cursor_visible`, { label: this.label, value: e });
     }
     async setCursorIcon(e) {
-      return s(`plugin:window|set_cursor_icon`, { label: this.label, value: e });
+      return t(`plugin:window|set_cursor_icon`, { label: this.label, value: e });
     }
     async setBackgroundColor(e) {
-      return s(`plugin:window|set_background_color`, { label: this.label, value: e });
+      return t(`plugin:window|set_background_color`, { label: this.label, value: e });
     }
     async setCursorPosition(e) {
-      return s(`plugin:window|set_cursor_position`, {
+      return t(`plugin:window|set_cursor_position`, {
         label: this.label,
         value: e instanceof m ? e : new m(e),
       });
     }
     async setIgnoreCursorEvents(e) {
-      return s(`plugin:window|set_ignore_cursor_events`, { label: this.label, value: e });
+      return t(`plugin:window|set_ignore_cursor_events`, { label: this.label, value: e });
     }
     async startDragging() {
-      return s(`plugin:window|start_dragging`, { label: this.label });
+      return t(`plugin:window|start_dragging`, { label: this.label });
     }
     async startResizeDragging(e) {
-      return s(`plugin:window|start_resize_dragging`, { label: this.label, value: e });
+      return t(`plugin:window|start_resize_dragging`, { label: this.label, value: e });
     }
     async setBadgeCount(e) {
-      return s(`plugin:window|set_badge_count`, { label: this.label, value: e });
+      return t(`plugin:window|set_badge_count`, { label: this.label, value: e });
     }
     async setBadgeLabel(e) {
-      return s(`plugin:window|set_badge_label`, { label: this.label, value: e });
+      return t(`plugin:window|set_badge_label`, { label: this.label, value: e });
     }
     async setOverlayIcon(e) {
-      return s(`plugin:window|set_overlay_icon`, { label: this.label, value: e ? c(e) : void 0 });
+      return t(`plugin:window|set_overlay_icon`, { label: this.label, value: e ? c(e) : void 0 });
     }
     async setProgressBar(e) {
-      return s(`plugin:window|set_progress_bar`, { label: this.label, value: e });
+      return t(`plugin:window|set_progress_bar`, { label: this.label, value: e });
     }
     async setVisibleOnAllWorkspaces(e) {
-      return s(`plugin:window|set_visible_on_all_workspaces`, { label: this.label, value: e });
+      return t(`plugin:window|set_visible_on_all_workspaces`, { label: this.label, value: e });
     }
     async setTitleBarStyle(e) {
-      return s(`plugin:window|set_title_bar_style`, { label: this.label, value: e });
+      return t(`plugin:window|set_title_bar_style`, { label: this.label, value: e });
     }
     async setTheme(e) {
-      return s(`plugin:window|set_theme`, { label: this.label, value: e });
+      return t(`plugin:window|set_theme`, { label: this.label, value: e });
     }
     async onResized(e) {
-      return this.listen(a.WINDOW_RESIZED, (t) => {
+      return this.listen(n.WINDOW_RESIZED, (t) => {
         (t.payload = new u(t.payload)), e(t);
       });
     }
     async onMoved(e) {
-      return this.listen(a.WINDOW_MOVED, (t) => {
+      return this.listen(n.WINDOW_MOVED, (t) => {
         (t.payload = new p(t.payload)), e(t);
       });
     }
     async onCloseRequested(e) {
-      return this.listen(a.WINDOW_CLOSE_REQUESTED, async (t) => {
+      return this.listen(n.WINDOW_CLOSE_REQUESTED, async (t) => {
         let n = new _(t);
         await e(n), n.isPreventDefault() || (await this.destroy());
       });
     }
     async onDragDropEvent(e) {
-      let t = await this.listen(a.DRAG_ENTER, (t) => {
+      let t = await this.listen(n.DRAG_ENTER, (t) => {
           e({
             ...t,
             payload: { type: `enter`, paths: t.payload.paths, position: new p(t.payload.position) },
           });
         }),
-        n = await this.listen(a.DRAG_OVER, (t) => {
+        r = await this.listen(n.DRAG_OVER, (t) => {
           e({ ...t, payload: { type: `over`, position: new p(t.payload.position) } });
         }),
-        r = await this.listen(a.DRAG_DROP, (t) => {
+        i = await this.listen(n.DRAG_DROP, (t) => {
           e({
             ...t,
             payload: { type: `drop`, paths: t.payload.paths, position: new p(t.payload.position) },
           });
         }),
-        i = await this.listen(a.DRAG_LEAVE, (t) => {
+        a = await this.listen(n.DRAG_LEAVE, (t) => {
           e({ ...t, payload: { type: `leave` } });
         });
       return async () => {
-        await Promise.all([t(), r(), n(), i()]);
+        await Promise.all([t(), i(), r(), a()]);
       };
     }
     async onFocusChanged(e) {
-      let t = await this.listen(a.WINDOW_FOCUS, (t) => {
+      let t = await this.listen(n.WINDOW_FOCUS, (t) => {
           e({ ...t, payload: !0 });
         }),
-        n = await this.listen(a.WINDOW_BLUR, (t) => {
+        r = await this.listen(n.WINDOW_BLUR, (t) => {
           e({ ...t, payload: !1 });
         });
       return async () => {
-        await Promise.all([t(), n()]);
+        await Promise.all([t(), r()]);
       };
     }
     async onScaleChanged(e) {
-      return this.listen(a.WINDOW_SCALE_FACTOR_CHANGED, e);
+      return this.listen(n.WINDOW_SCALE_FACTOR_CHANGED, e);
     }
     async onThemeChanged(e) {
-      return this.listen(a.WINDOW_THEME_CHANGED, e);
+      return this.listen(n.WINDOW_THEME_CHANGED, e);
     }
   },
   C;
@@ -576,19 +576,19 @@ function D(e) {
       };
 }
 async function O() {
-  return s(`plugin:window|current_monitor`).then(D);
+  return t(`plugin:window|current_monitor`).then(D);
 }
 async function k() {
-  return s(`plugin:window|primary_monitor`).then(D);
+  return t(`plugin:window|primary_monitor`).then(D);
 }
-async function A(e, t) {
-  return s(`plugin:window|monitor_from_point`, { x: e, y: t }).then(D);
+async function A(e, n) {
+  return t(`plugin:window|monitor_from_point`, { x: e, y: n }).then(D);
 }
 async function j() {
-  return s(`plugin:window|available_monitors`).then((e) => e.map(D));
+  return t(`plugin:window|available_monitors`).then((e) => e.map(D));
 }
 async function M() {
-  return s(`plugin:window|cursor_position`).then((e) => new p(e));
+  return t(`plugin:window|cursor_position`).then((e) => new p(e));
 }
 export { u as a, p as i, y as n, m as o, h as r, d as s, S as t };
 //# sourceMappingURL=window.js.map

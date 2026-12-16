@@ -1,18 +1,18 @@
 import { n as e, t } from "./webview.js";
 import { t as n } from "./window.js";
-import { h as r, m as i, y as a } from "./global.js";
+import { b as r, g as i, h as a } from "./global.js";
 function o() {
   return new c(e().label, { skip: !0 });
 }
 async function s() {
-  return a(`plugin:window|get_all_windows`).then((e) => e.map((e) => new c(e, { skip: !0 })));
+  return r(`plugin:window|get_all_windows`).then((e) => e.map((e) => new c(e, { skip: !0 })));
 }
 var c = class e {
   constructor(e, t = {}) {
     (this.label = e),
       (this.listeners = Object.create(null)),
       t?.skip ||
-        a(`plugin:webview|create_webview_window`, {
+        r(`plugin:webview|create_webview_window`, {
           options: {
             ...t,
             parent: typeof t.parent == `string` ? t.parent : t.parent?.label,
@@ -38,7 +38,7 @@ var c = class e {
           let n = this.listeners[e];
           n.splice(n.indexOf(t), 1);
         }
-      : i(e, t, { target: { kind: `WebviewWindow`, label: this.label } });
+      : a(e, t, { target: { kind: `WebviewWindow`, label: this.label } });
   }
   async once(e, t) {
     return this._handleTauriEvent(e, t)
@@ -46,11 +46,11 @@ var c = class e {
           let n = this.listeners[e];
           n.splice(n.indexOf(t), 1);
         }
-      : r(e, t, { target: { kind: `WebviewWindow`, label: this.label } });
+      : i(e, t, { target: { kind: `WebviewWindow`, label: this.label } });
   }
   async setBackgroundColor(e) {
-    return a(`plugin:window|set_background_color`, { label: this.label, value: e }).then(() =>
-      a(`plugin:webview|set_webview_background_color`, { label: this.label, value: e }),
+    return r(`plugin:window|set_background_color`, { label: this.label, value: e }).then(() =>
+      r(`plugin:webview|set_webview_background_color`, { label: this.label, value: e }),
     );
   }
 };
