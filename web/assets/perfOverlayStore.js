@@ -1,8 +1,8 @@
 import { i as e } from "./global.js";
-import { A as t, M as n } from "./ipc.js";
+import { N as t, j as n } from "./ipc.js";
 var r = (e) => e === `resources` || e === `waterfall`,
   i = e()(
-    n(
+    t(
       (e) => ({
         open: !1,
         view: `resources`,
@@ -13,7 +13,7 @@ var r = (e) => e === `resources` || e === `waterfall`,
       {
         name: `perfmon-overlay`,
         version: 1,
-        storage: t(() => localStorage),
+        storage: n(() => localStorage),
         merge: (e, t) => {
           let n = e ?? {};
           return {

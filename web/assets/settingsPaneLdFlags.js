@@ -1,12 +1,12 @@
 import { r as e } from "./rolldown-runtime.js";
-import { L as t, f as n } from "./eds.js";
-import { It as r, Lt as i, R as a } from "./notificationStore.js";
+import { R as t, f as n } from "./eds.js";
+import { Lt as r, R as i, Rt as a } from "./notificationStore.js";
 import { n as o, t as s } from "./linux-unavailable-apps.js";
 import { C as c, S as l, l as u } from "./global.js";
 import { B as d } from "./EdsViewModeSelect.js";
 import { n as f } from "./bindings.js";
 import { n as p } from "./unwrapResult.js";
-import { n as m, r as h } from "./SettingsModal.js";
+import { a as m, i as h } from "./SettingsModal.js";
 var g = [
     {
       key: `developer-mode`,
@@ -116,7 +116,7 @@ var g = [
       key: `social-panel`,
       type: `boolean`,
       defaultValue: !0,
-      description: `Master gate for the docked social panel feature. Default on. Set false to disable it: the native panel never opens (Windows/macOS/Linux). Distinct from the per-session -disable-social-panel CLI/env kill switch.`,
+      description: `Master gate for the docked social panel feature. Default on. Set false to disable it: the native panel is never shown and the column says Epic Social is down for maintenance (Windows/macOS/Linux). Distinct from the per-session -disable-social-panel CLI/env kill switch.`,
       owner: `features/social/socialPanel.ts`,
     },
     {
@@ -358,6 +358,13 @@ var g = [
       owner: `hooks/useQuietHoursAccountSync.ts and backend/src/quiet_hours.rs`,
     },
     {
+      key: `library-home-enabled`,
+      type: `boolean`,
+      defaultValue: !0,
+      description: `Kill switch for the Library Home tab. Default on. Set false to hide the Home tab and its blade pages; the Library then opens on Games. Takes effect without a relaunch.`,
+      owner: `features/library/home/libraryHomeFlag.ts`,
+    },
+    {
       key: `social-avatars`,
       type: `json`,
       defaultValue: { enabled: !1 },
@@ -368,7 +375,14 @@ var g = [
       key: `social-avatars-backend`,
       type: `json`,
       defaultValue: {},
-      description: `Where the Avatar Service is, for the avatar lookups (REQ-AVATAR-060..064): host (a host name under .epicgames.com, .epicgames.net or .epicgames.dev, never the launcher service's own host; https only), deploymentId (32 hex) and an optional assignmentsRoute (default /epic/avatar/v1/{deploymentId}/assignments/friends). The default names no host, so the lookups are dormant; anything unusable is dormant too, its reason logged once (Social.Avatar.BackendDormant). Re-read at most every 60 s.`,
+      description: `Where the Avatar Service is, for the avatar lookups on Prod (REQ-AVATAR-060..064); GameDev and CI read social-avatars-backend.gamedev instead, never this key. host (a host name under .epicgames.com, .epicgames.net or .epicgames.dev, never the launcher service's own host; https only), deploymentId (32 hex) and an optional assignmentsRoute (default /epic/avatar/v1/{deploymentId}/assignments/friends). The default names no host, so the lookups are dormant; anything unusable is dormant too, its reason logged once with the key read (Social.Avatar.BackendDormant). Re-read at most every 60 s.`,
+      owner: `backend/src/social/avatars/backend.rs (backend-evaluated)`,
+    },
+    {
+      key: `social-avatars-backend.gamedev`,
+      type: `json`,
+      defaultValue: {},
+      description: `Where the Avatar Service is, for the avatar lookups on GameDev and CI (-epicenv=gamedev or ci; REQ-AVATAR-060..064, #7844). Same shape and checks as social-avatars-backend, which only Prod reads: one key per backend environment, because the GameDev flag relay serves LaunchDarkly's Prod values, and no fallback between them. GameDev's value: host api-gamedev.ol.epicgames.net, deploymentId 2f04ae9bce2d4165b39e219aaaa75114 (Fortnite ReleaseTesting). The default names no host, so the lookups are dormant (Social.Avatar.BackendDormant names the key). Re-read at most every 60 s.`,
       owner: `backend/src/social/avatars/backend.rs (backend-evaluated)`,
     },
     {
@@ -391,6 +405,20 @@ var g = [
       defaultValue: [],
       description: `The CDN mirrors the EG Staff "Preferred CDN" picker offers, as an array of {"label": "...", "origin": "https://host"}. A picked mirror is asked first by new and resumed game downloads, ahead of the CDN order the service returns; a saved pick no longer in this list is ignored. Entries that are not an http(s) origin with no path are dropped. Staff only; builds that use signed chunk URLs ignore the pick. Empty offers none. Every launcher receives this value: the flag relay sends no identity, so it cannot be targeted to staff. List public CDN hosts only, never the internal patcher caches. #8250.`,
       owner: `backend/src/download/preferred_cdn.rs (backend-evaluated)`,
+    },
+    {
+      key: `epicinput-disabled-products`,
+      type: `json`,
+      defaultValue: [],
+      description: `Kill switch for EpicInput, the controller-settings DLL the launcher injects into a game: an array of Epic product ids (from the EpicInput product table) that are launched with nothing injected, or ["*"] for every product. A value that is not an array of strings stops every product. Empty stops none. Takes effect on the next Play once the launcher has the value. #8177.`,
+      owner: `backend/src/child_launch/input_kill_switch.rs (backend-evaluated)`,
+    },
+    {
+      key: `epicinput-player-products`,
+      type: `json`,
+      defaultValue: {},
+      description: `Controller settings for players: an object mapping an Epic product id to the percent (0 to 100) of machines whose players get controller settings for that game, e.g. {"e6bcca5b37d0457ca881aec508205542": 10} for Rocket League. Only a product the EpicInput product table marks for players counts (Rocket League only); anything else, or a value that does not read, gives nothing. The launcher places itself in the share from its device id, which is not sent. Empty gives no player anything; staff keep the Debug switch. Takes effect at once. #8183.`,
+      owner: `backend/src/settings/controller_settings/players.rs (backend-evaluated)`,
     },
     {
       key: `preauth-free-claim-offers`,
@@ -516,10 +544,10 @@ function T() {
               e || (s(d), l(r.source), E(r.live));
           } catch (t) {
             u(
-              a(t) ? `warn` : `error`,
+              i(t) ? `warn` : `error`,
               `Settings.Staff.FlagViewerReadFailed`,
               `LD flag viewer: failed to read flags from backend`,
-              { ...i(t), context: { error: r(t) } },
+              { ...a(t), context: { error: r(t) } },
             ),
               e || s([]);
           } finally {
@@ -541,7 +569,7 @@ function T() {
               `warn`,
               `Settings.Staff.FlagViewerPresenceCheckFailed`,
               `LD flag presence check failed`,
-              { ...i(t), context: { error: r(t) } },
+              { ...a(t), context: { error: r(t) } },
             );
           }
         })(),
@@ -564,11 +592,11 @@ function T() {
             color: `secondary`,
             children: e(`developer.noFlagsFound`),
           })
-        : (0, y.jsxs)(m, {
+        : (0, y.jsxs)(h, {
             "data-testid": `ld-flags-list`,
             children: [
               c &&
-                (0, y.jsx)(h, {
+                (0, y.jsx)(m, {
                   "data-testid": `ld-flags-source`,
                   label: e(`developer.flagSourceLabel`),
                   description: e(w[c].description),
@@ -580,7 +608,7 @@ function T() {
               o.map((r) => {
                 let i = b(r, g, T);
                 return (0, y.jsx)(
-                  h,
+                  m,
                   {
                     label: r.name,
                     descriptionNode: (0, y.jsxs)(`span`, {

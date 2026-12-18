@@ -333,13 +333,13 @@
   transition: background-color .15s;
   display: inline-flex;
 }
-.P-ce4MK-:hover:not(:disabled) {
+.P-ce4MK-:hover:not([aria-disabled="true"]) {
   background: linear-gradient(
       var(--eds-color-fill-secondary-hover),
       var(--eds-color-fill-secondary-hover)
     ), #00000073;
 }
-.P-ce4MK-:disabled {
+.P-ce4MK-[aria-disabled="true"] {
   cursor: default;
 }
 .P-ce4MK-:focus-visible {

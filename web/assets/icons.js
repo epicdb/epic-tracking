@@ -1326,7 +1326,7 @@ function Ve(e) {
     }),
   });
 }
-function $(e) {
+function He(e) {
   return (0, i.jsx)(`svg`, {
     xmlns: `http://www.w3.org/2000/svg`,
     viewBox: `0 0 24 24`,
@@ -1340,7 +1340,7 @@ function $(e) {
     children: (0, i.jsx)(`path`, { d: `M21 12a9 9 0 1 1-6.219-8.56` }),
   });
 }
-function He(e) {
+function Ue(e) {
   return (0, i.jsx)(`svg`, {
     xmlns: `http://www.w3.org/2000/svg`,
     viewBox: `0 0 24 24`,
@@ -1355,7 +1355,7 @@ function He(e) {
     }),
   });
 }
-function Ue(e) {
+function We(e) {
   return (0, i.jsx)(`svg`, {
     xmlns: `http://www.w3.org/2000/svg`,
     viewBox: `0 0 24 24`,
@@ -1370,7 +1370,7 @@ function Ue(e) {
     }),
   });
 }
-function We(e) {
+function Ge(e) {
   return (0, i.jsxs)(`svg`, {
     xmlns: `http://www.w3.org/2000/svg`,
     viewBox: `0 0 24 24`,
@@ -1392,7 +1392,7 @@ function We(e) {
     ],
   });
 }
-function Ge(e) {
+function Ke(e) {
   return (0, i.jsx)(`svg`, {
     xmlns: `http://www.w3.org/2000/svg`,
     viewBox: `0 0 24 24`,
@@ -1408,7 +1408,7 @@ function Ge(e) {
     }),
   });
 }
-function Ke(e) {
+function qe(e) {
   return (0, i.jsx)(`svg`, {
     xmlns: `http://www.w3.org/2000/svg`,
     viewBox: `0 0 20 20`,
@@ -1420,7 +1420,7 @@ function Ke(e) {
     }),
   });
 }
-function qe(e) {
+function Je(e) {
   return (0, i.jsx)(`svg`, {
     xmlns: `http://www.w3.org/2000/svg`,
     viewBox: `0 0 24 24`,
@@ -1433,7 +1433,7 @@ function qe(e) {
     }),
   });
 }
-function Je(e) {
+function $(e) {
   return (0, i.jsx)(`svg`, {
     xmlns: `http://www.w3.org/2000/svg`,
     viewBox: `0 0 24 24`,
@@ -1539,6 +1539,18 @@ function et(e) {
   });
 }
 function tt(e) {
+  return (0, i.jsx)(`svg`, {
+    xmlns: `http://www.w3.org/2000/svg`,
+    viewBox: `0 0 28 28`,
+    fill: `currentColor`,
+    "aria-hidden": `true`,
+    ...e,
+    children: (0, i.jsx)(`path`, {
+      d: `M14 2.625C20.2822 2.625 25.375 7.71776 25.375 14C25.375 20.2822 20.2822 25.375 14 25.375C7.71776 25.375 2.625 20.2822 2.625 14C2.625 7.71776 7.71776 2.625 14 2.625ZM18.1187 9.88135C17.7769 9.53964 17.2231 9.53964 16.8813 9.88135L14 12.7627L11.1187 9.88135C10.7769 9.53964 10.2231 9.53964 9.88135 9.88135C9.53964 10.2231 9.53964 10.7769 9.88135 11.1187L12.7627 14L9.88135 16.8813C9.53964 17.2231 9.53964 17.7769 9.88135 18.1187C10.2231 18.4604 10.7769 18.4604 11.1187 18.1187L14 15.2373L16.8813 18.1187C17.2231 18.4604 17.7769 18.4604 18.1187 18.1187C18.4604 17.7769 18.4604 17.2231 18.1187 16.8813L15.2373 14L18.1187 11.1187C18.4604 10.7769 18.4604 10.2231 18.1187 9.88135Z`,
+    }),
+  });
+}
+function nt(e) {
   return (0, i.jsxs)(`svg`, {
     xmlns: `http://www.w3.org/2000/svg`,
     viewBox: `0 0 24 24`,
@@ -1552,7 +1564,7 @@ function tt(e) {
     children: [(0, i.jsx)(`path`, { d: `M3 3 21 21` }), (0, i.jsx)(`path`, { d: `M21 3 3 21` })],
   });
 }
-function nt(e) {
+function rt(e) {
   return (0, i.jsx)(`svg`, {
     xmlns: `http://www.w3.org/2000/svg`,
     viewBox: `0 0 24 24`,
@@ -1566,109 +1578,110 @@ function nt(e) {
   });
 }
 export {
-  ae as $,
-  Oe as A,
-  w as At,
-  ve as B,
-  m as Bt,
-  Fe as C,
-  j as Ct,
-  je as D,
-  D as Dt,
-  Me as E,
-  O as Et,
-  Ce as F,
-  y as Ft,
-  pe as G,
-  l as Gt,
-  ge as H,
-  f as Ht,
-  Se as I,
-  v as It,
-  ue as J,
-  te as Jt,
-  fe as K,
-  c as Kt,
-  xe as L,
-  _ as Lt,
-  Ee as M,
-  S as Mt,
-  Te as N,
-  x as Nt,
-  Ae as O,
-  E as Ot,
-  we as P,
-  b as Pt,
-  oe as Q,
-  be as R,
-  g as Rt,
-  Ie as S,
-  M as St,
-  Ne as T,
-  k as Tt,
-  he as U,
-  d as Ut,
-  _e as V,
-  p as Vt,
-  me as W,
-  u as Wt,
-  ce as X,
-  r as Xt,
-  le as Y,
-  ee as Yt,
-  se as Z,
-  Ve as _,
-  R as _t,
-  Qe as a,
-  X as at,
-  Re as b,
-  F as bt,
-  Ye as c,
-  q as ct,
-  Ke as d,
-  W as dt,
-  ie as et,
-  Ge as f,
-  U as ft,
-  $ as g,
-  z as gt,
-  He as h,
-  B as ht,
-  $e as i,
-  Z as it,
-  De as j,
-  C as jt,
-  ke as k,
-  T as kt,
-  Je as l,
-  K as lt,
-  Ue as m,
-  V as mt,
-  tt as n,
-  ne as nt,
-  Ze as o,
-  Y as ot,
-  We as p,
-  H as pt,
-  de as q,
-  s as qt,
-  et as r,
-  Q as rt,
-  Xe as s,
-  J as st,
-  nt as t,
-  re as tt,
-  qe as u,
-  G as ut,
-  Be as v,
-  L as vt,
-  Pe as w,
-  A as wt,
-  Le as x,
-  N as xt,
-  ze as y,
-  I as yt,
-  ye as z,
-  h as zt,
+  oe as $,
+  ke as A,
+  T as At,
+  ye as B,
+  h as Bt,
+  Ie as C,
+  M as Ct,
+  Me as D,
+  O as Dt,
+  Ne as E,
+  k as Et,
+  we as F,
+  b as Ft,
+  me as G,
+  u as Gt,
+  _e as H,
+  p as Ht,
+  Ce as I,
+  y as It,
+  de as J,
+  s as Jt,
+  pe as K,
+  l as Kt,
+  Se as L,
+  v as Lt,
+  De as M,
+  C as Mt,
+  Ee as N,
+  S as Nt,
+  je as O,
+  D as Ot,
+  Te as P,
+  x as Pt,
+  se as Q,
+  xe as R,
+  _ as Rt,
+  Le as S,
+  N as St,
+  Pe as T,
+  A as Tt,
+  ge as U,
+  f as Ut,
+  ve as V,
+  m as Vt,
+  he as W,
+  d as Wt,
+  le as X,
+  ee as Xt,
+  ue as Y,
+  te as Yt,
+  ce as Z,
+  r as Zt,
+  He as _,
+  z as _t,
+  $e as a,
+  Z as at,
+  ze as b,
+  I as bt,
+  Xe as c,
+  J as ct,
+  Je as d,
+  G as dt,
+  ae as et,
+  qe as f,
+  W as ft,
+  Ue as g,
+  B as gt,
+  We as h,
+  V as ht,
+  et as i,
+  Q as it,
+  Oe as j,
+  w as jt,
+  Ae as k,
+  E as kt,
+  Ye as l,
+  q as lt,
+  Ge as m,
+  H as mt,
+  nt as n,
+  re as nt,
+  Qe as o,
+  X as ot,
+  Ke as p,
+  U as pt,
+  fe as q,
+  c as qt,
+  tt as r,
+  ne as rt,
+  Ze as s,
+  Y as st,
+  rt as t,
+  ie as tt,
+  $ as u,
+  K as ut,
+  Ve as v,
+  R as vt,
+  Fe as w,
+  j as wt,
+  Re as x,
+  F as xt,
+  Be as y,
+  L as yt,
+  be as z,
+  g as zt,
 };
 //# sourceMappingURL=icons.js.map

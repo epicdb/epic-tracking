@@ -1,6 +1,6 @@
 import { r as e } from "./rolldown-runtime.js";
 import { C as t, i as n } from "./global.js";
-import { j as r } from "./ipc.js";
+import { M as r } from "./ipc.js";
 import { N as i } from "./notificationStore.js";
 var a = e(t(), 1),
   o = (e) => Symbol.iterator in e,
@@ -554,8 +554,8 @@ function $(e, t) {
   return t ? (H(e).get(t) ?? null) : null;
 }
 export {
-  d as C,
-  V as S,
+  V as C,
+  B as S,
   G as _,
   _ as a,
   te as b,
@@ -575,7 +575,8 @@ export {
   b as t,
   ie as u,
   W as v,
-  B as x,
+  d as w,
+  S as x,
   U as y,
 };
 //# sourceMappingURL=downloadStore.js.map

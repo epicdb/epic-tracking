@@ -39,7 +39,7 @@ const __vite__mapDeps = (
       "assets/global.js",
       "assets/global.css",
       "assets/ipc.js",
-      "assets/dist-js-DI1cNxG7.js",
+      "assets/dist-js-BnJI2btA.js",
       "assets/refetchForLocaleChange.js",
       "assets/useLaunchArgsPreview.js",
       "assets/notificationStore.js",
@@ -49,7 +49,7 @@ const __vite__mapDeps = (
 ) => i.map((i) => d[i]);
 import { r as e } from "./rolldown-runtime.js";
 import { C as t, S as n, c as r, i, l as a, n as o, o as s, r as c, s as l } from "./global.js";
-import { Lt as u, Rt as d, W as f, rt as p } from "./icons.js";
+import { G as u, Rt as d, it as f, zt as p } from "./icons.js";
 var m = e(t()),
   h = (e, t, n, r) => {
     let i = [n, { code: t, ...(r || {}) }];
@@ -516,7 +516,7 @@ var m = e(t()),
       retry: `Retry`,
       save: `Save`,
       view: `View`,
-      back: `Back`,
+      backTo: `Back to {{parent}}`,
     },
     badges: {
       giveFeedback: `Give feedback`,
@@ -557,6 +557,600 @@ var m = e(t()),
     punctuation: { colon: `:` },
   },
   me = {
+    page: {
+      loadError: `Couldn't load controller settings. Try again in a moment.`,
+      resetAll: `Reset to defaults`,
+      resetDone: `Controller settings for {{game}} are back to their defaults.`,
+      undo: `Undo`,
+      projectionNotice: `Saved, but {{game}} hasn't received this change yet. The launcher will try again.`,
+      unconfiguredPad: `The connected controller isn't calibrated, so {{game}} gets it unchanged. Calibrate it in Controllers to use these settings.`,
+      noControllerSetUp: `No controller is calibrated yet, so these settings have nothing to apply to. Calibrate one in Controllers: the launcher remembers it.`,
+      openControllerSetup: `Go to Controllers`,
+      tryAgain: `Try again`,
+      dismiss: `Dismiss`,
+      controllerStatus: {
+        unread: `{{name}} is connected, but the launcher can't read it yet. Press a button on it with the launcher in front. If it still isn't read, turn the controller off and on again.`,
+      },
+    },
+    status: {
+      live: `Running`,
+      liveNoController: `Running (no controller)`,
+      off: `Running (settings off)`,
+      runningNotInEffect: `Running (not applied)`,
+      notRunning: `Not running`,
+      notRunningInfo: `Changes reach {{game}} within a quarter of a second, even mid-match.`,
+    },
+    game: {
+      enabled: `Use these settings in {{game}}`,
+      enabledDescription: `When off, {{game}} gets your controller exactly as it is.`,
+      enabledInfo: `While this is off, {{game}} gets your controller unchanged. Changes you make here are still saved, and apply when you turn it on.`,
+      autoEnabled: `Turned on for {{game}} because you changed a setting.`,
+    },
+    tabs: {
+      label: `Controller settings sections`,
+      triggers: `Triggers`,
+      buttons: `Buttons`,
+      rumble: `Rumble`,
+    },
+    side: {
+      leftStick: `Left stick`,
+      rightStick: `Right stick`,
+      leftTrigger: `Left trigger`,
+      rightTrigger: `Right trigger`,
+    },
+    stick: {
+      gameDeadzoneHint: `Set {{game}}'s in-game controller deadzone to 0 so these settings are what you feel.`,
+      preset: `Preset`,
+      presetDescription: `A starting point. Change anything below to fine-tune it.`,
+      presets: {
+        default: `Default`,
+        squarePro: `Square output (pro)`,
+        wornStick: `Worn stick (reach the edge)`,
+        custom: `Custom`,
+      },
+      innerDeadzone: `Inner deadzone`,
+      innerDeadzoneDescription: `Movement inside this ring is ignored. Raise it if your stick drifts. A game whose own deadzone uses a 0–1 scale reads 0.07 as 7% here.`,
+      outerDeadzone: `Outer deadzone`,
+      outerDeadzoneDescription: `Pushing this far counts as full. Lower it if a worn stick can't reach the edge.`,
+      shape: `Deadzone shape`,
+      shapeDescription: `Shapes only the dead area in the middle. Circle ignores small pushes in every direction, Cross ignores small sideways drift on straight pushes, Square ignores each axis on its own. For full diagonals, turn on Square output.`,
+      shapeSquareWarning: `Square shape doesn't reach the corners on its own. Turn on Square output for full diagonals.`,
+      turnOnSquareOutput: `Turn on Square output`,
+      shapes: { circle: `Circle`, cross: `Cross`, square: `Square` },
+      output: `Square output`,
+      outputDescription: `Stretches diagonals to the corners, so a full diagonal reads 100% on both axes instead of about 71%. Players often call this a square deadzone.`,
+      outputs: { native: `Off`, square: `On` },
+      antiDeadzone: `Anti-deadzone`,
+      antiDeadzoneDescription: `The smallest output once you leave the deadzone. Use it to get past a game's own deadzone.`,
+      curve: `Response curve`,
+      curveDescription: `How output grows as you push. Aggressive reacts sooner; relaxed and wide give finer control near the centre.`,
+      curves: {
+        linear: `Linear`,
+        aggressive: `Aggressive`,
+        relaxed: `Relaxed`,
+        wide: `Wide`,
+        extraWide: `Extra wide`,
+        custom: `Custom`,
+      },
+      exponent: `Curve strength`,
+      exponentDescription: `Below 1 reacts sooner, above 1 gives more control near the centre.`,
+      curveStyle: `Curve applies`,
+      curveStyleDescription: `Circular keeps your direction. Per axis shapes each axis on its own, like older Steam configs.`,
+      curveStyles: { circular: `Circular`, perAxis: `Per axis` },
+      invertX: `Invert horizontal`,
+      invertY: `Invert vertical`,
+    },
+    visualizer: {
+      label: `Live preview of the {{side}}`,
+      raw: `Your stick`,
+      output: `Game sees`,
+      diagonalReach: `Diagonal reach`,
+      diagonalReachDescription: `How far a full diagonal push goes on each axis.`,
+      furthestHint: `Furthest push since you opened this page: {{raw}}, game sees {{out}}.`,
+      dragHint: `No controller? Drag the white dot.`,
+    },
+    trigger: {
+      deadzone: `Deadzone`,
+      deadzoneDescription: `Light pulls below this are ignored.`,
+      maxThreshold: `Full pull at`,
+      maxThresholdDescription: `Pulling this far counts as fully pressed. Lower it for a shorter trigger.`,
+      mode: `Mode`,
+      modeDescription: `Digital makes the trigger a plain on/off button, like a hair trigger.`,
+      modes: { analog: `Analog`, digital: `Digital` },
+      digitalThreshold: `Fires at`,
+      digitalThresholdDescription: `How far you pull before a digital trigger counts as pressed.`,
+      preview: `Pull`,
+      previewOutput: `Game sees`,
+    },
+    rumble: {
+      enabled: `Rumble`,
+      enabledDescription: `Lets the game vibrate your controller.`,
+      intensity: `Intensity`,
+      intensityDescription: `Scales every vibration. Rumble works on Xbox-style (XInput) controllers only.`,
+    },
+    entry: {
+      manageRow: `Controller settings`,
+      manageRowDescription: `Deadzones, square output, curves, remaps and rumble for this game.`,
+      open: `Open`,
+      actionRowLabel: `Controller settings for {{game}}`,
+    },
+    calibration: {
+      stepCount: `Step {{current}} of {{total}}`,
+      advanceHint: `When this step is done, press {{button}} on your controller to go on, or choose Next.`,
+      finishHint: `Press {{button}} on your controller to finish, or choose Done.`,
+      aGoesOnHint: `Press {{button}} on your controller to go on, or choose {{next}}.`,
+      aSkipsHint: `Press {{button}} on your controller to skip this step, or choose {{skip}}.`,
+      aUsesReadingHint: `Press {{button}} on your controller to use this reading, or choose {{use}}.`,
+      steps: {
+        connect: `Connect`,
+        buttons: `Buttons`,
+        rest: `Hands off`,
+        leftStick: `Left stick`,
+        rightStick: `Right stick`,
+        leftTrigger: `Left trigger`,
+        rightTrigger: `Right trigger`,
+        review: `Review`,
+      },
+      back: `Back`,
+      next: `Next`,
+      skip: `Skip`,
+      discard: {
+        title: `Discard this calibration?`,
+        body: `What you've measured so far won't be saved. Your controller keeps its last calibration.`,
+        keep: `Keep calibrating`,
+        confirm: `Discard`,
+      },
+      connectBody: `Press any button on {{name}}.`,
+      connectWaiting: `Waiting for a button press.`,
+      connectFound: `Found it. This is the controller being calibrated.`,
+      lost: `The controller disconnected. Reconnect it and press any button.`,
+      buttonsBody: `Press each button when it's asked for. To skip a button your controller doesn't have, such as a paddle, press {{skipButton}} again or choose Skip.`,
+      buttonPrompt: `Press {{button}}`,
+      buttonSkipHint: `Don't have this button? Press {{skipButton}} to skip it.`,
+      buttonProgress: `Button {{current}} of {{total}}`,
+      buttonsComplete: `Every button is checked.`,
+      learningNote: `This controller doesn't report a standard layout, so its buttons, sticks and triggers are learned as you go. Use the one each step asks for.`,
+      restBody: `Put the controller down and let go of both sticks and both triggers. This measures where they rest.`,
+      restWaitingTitle: `Waiting for a controller`,
+      restWaitingBody: `Connect or wake the controller to measure where it rests.`,
+      restMeasuringTitle: `Measuring where everything rests`,
+      restMeasuringBody: `Keep your hands off for {{seconds}} seconds.`,
+      restMovedTitle: `Something moved`,
+      restMovedBody: `Let go of the controller and the measurement starts again.`,
+      restDoneTitle: `Rest points measured`,
+      restDoneBody: `Everything sits inside the at-rest ring.`,
+      restOffCentre: `{{value}} off centre`,
+      restAt: `At {{value}}`,
+      restUnknown: `—`,
+      restStuckHint: `Hands off but still moving? A worn stick or trigger can drift on its own. You can take where it sits now as the reading and go on.`,
+      restUseReading: `Use this reading`,
+      stickBodyLeft: `Rotate the left stick slowly around its edge, pushed all the way out, two or three times.`,
+      stickBodyRight: `Rotate the right stick slowly around its edge, pushed all the way out, two or three times.`,
+      stickFinding: `Push the stick all the way out in a few directions so it can be found.`,
+      stickReachedOf: `of {{total}} directions reached`,
+      legendReached: `Direction reached`,
+      legendUnreached: `Not reached yet`,
+      legendFurthest: `Furthest your stick has gone`,
+      startOver: `Start this stick again`,
+      unreachedHint: `Not reached yet: {{directions}}. You can skip this step and go on without them.`,
+      directions: {
+        right: `right`,
+        "up-right": `up-right`,
+        up: `up`,
+        "up-left": `up-left`,
+        left: `left`,
+        "down-left": `down-left`,
+        down: `down`,
+        "down-right": `down-right`,
+      },
+      triggerBodyLeft: `Pull the left trigger all the way, then let go.`,
+      triggerBodyRight: `Pull the right trigger all the way, then let go.`,
+      triggerKeepPulling: `Keep pulling until it stops`,
+      triggerFull: `Full pull reached`,
+      legendPulled: `Pulled now`,
+      legendFurthestPull: `Furthest: {{value}}`,
+      legendFullPull: `Counts as a full pull`,
+      legendRest: `Rests at {{value}}`,
+      unpulledHint: `You can skip this step and go on without measuring this trigger.`,
+      findingsHeading: `What was measured`,
+      resultRestOffCentre: `Rests {{value}} off centre`,
+      resultReach: `Reaches {{value}}`,
+      resultReachNotMeasured: `Reach not measured`,
+      resultRestAt: `Rests at {{value}}`,
+      resultPull: `Pulls to {{value}}`,
+      resultPullNotMeasured: `Pull not measured`,
+      buttonsResponded: `{{responded}} of {{total}} buttons responded.`,
+      buttonsSkippedList: `Skipped: {{buttons}}.`,
+      stepsSkipped: `{count, plural, one {# step was skipped: {steps}.} other {# steps were skipped: {steps}.}}`,
+      unreachedLeftStick: `The left stick didn't reach: {{directions}}.`,
+      unreachedRightStick: `The right stick didn't reach: {{directions}}.`,
+      layout: {
+        willSave: `Saving also keeps this controller's layout, so every screen names its buttons, sticks and triggers correctly. You can forget it from Settings ▸ Controllers ▸ Test.`,
+        unidentified: `This controller doesn't report its model, so its layout can't be saved.`,
+      },
+      saveError: `Couldn't save the calibration. Try again.`,
+      reviewBody: `Done saves this calibration for {{name}}, so it is ready every time the launcher starts. A game whose controller settings are on corrects this controller for what was measured the next time the game starts.`,
+      done: `Done`,
+      nameLabel: `Name`,
+      labelStyle: `Button labels`,
+      labelStyles: { xbox: `Xbox`, playstation: `PlayStation` },
+    },
+  },
+  he = {
+    buttons: {
+      description: `Remap any button to another button, a key or a mouse button.`,
+      jumpHint: `Press a button on your controller to jump to it.`,
+      paddlesNotReported: `Your {{pad}} doesn't send its back paddles to games. Map each paddle to a spare button in the Xbox Accessories app, then remap that button here.`,
+      paddleNotSent: `Not sent by {{pad}}`,
+      paddleNotSentTooltip: `Map this paddle to a spare button in Xbox Accessories, then remap that button.`,
+      groups: {
+        paddles: `Paddles and extra buttons`,
+        face: `Face buttons`,
+        bumpers: `Bumpers and stick clicks`,
+        dpad: `D-pad`,
+        system: `System`,
+      },
+      unchanged: `Unchanged`,
+      disabled: `Disabled`,
+      change: `Change`,
+      sendNothing: `Send nothing`,
+      restore: `Reset {{button}}`,
+      restoreShort: `Reset`,
+      activatorFor: `Activation for {{button}}`,
+      activators: {
+        regular: `Regular`,
+        toggle: `Toggle`,
+        turbo: `Turbo`,
+        longPress: `Long press`,
+        startPress: `Start press`,
+        releasePress: `Release press`,
+      },
+      activatorsInline: {
+        regular: `regular`,
+        toggle: `toggle`,
+        turbo: `turbo`,
+        longPress: `long press`,
+        startPress: `start press`,
+        releasePress: `release press`,
+      },
+      turboRate: `Turbo rate`,
+      turboRateValue: `{{rate}} per second`,
+      longPressTime: `Hold for`,
+      longPressOutput: `Long press sends`,
+      bindingGamepad: `{{button}} button`,
+      bindingKey: `Key {{key}}`,
+      bindingMouse: `{{button}} mouse button`,
+      mouse: { Left: `Left`, Right: `Right`, Middle: `Middle`, X1: `Back`, X2: `Forward` },
+    },
+    buttonNames: {
+      A: `A`,
+      B: `B`,
+      X: `X`,
+      Y: `Y`,
+      LB: `LB`,
+      RB: `RB`,
+      LS: `Left stick click`,
+      RS: `Right stick click`,
+      DUp: `D-pad up`,
+      DDown: `D-pad down`,
+      DLeft: `D-pad left`,
+      DRight: `D-pad right`,
+      Back: `View`,
+      Start: `Menu`,
+      Guide: `Guide`,
+      P1: `Paddle 1`,
+      P2: `Paddle 2`,
+      P3: `Paddle 3`,
+      P4: `Paddle 4`,
+    },
+    playstationButtonNames: {
+      A: `Cross`,
+      B: `Circle`,
+      X: `Square`,
+      Y: `Triangle`,
+      LB: `L1`,
+      RB: `R1`,
+      LS: `L3`,
+      RS: `R3`,
+      DUp: `D-pad up`,
+      DDown: `D-pad down`,
+      DLeft: `D-pad left`,
+      DRight: `D-pad right`,
+      Back: `Create`,
+      Start: `Options`,
+      Guide: `PS`,
+      P1: `Touchpad click`,
+      P2: `Mute`,
+      P3: `Left back button`,
+      P4: `Right back button`,
+    },
+    inputView: {
+      diagramLabel: `The controller, with each button, stick and trigger lit as you use it`,
+      diagramLabels: {
+        xbox: { A: `A`, B: `B`, X: `X`, Y: `Y`, LB: `LB`, RB: `RB`, LT: `LT`, RT: `RT` },
+        playstation: { A: `✕`, B: `○`, X: `□`, Y: `△`, LB: `L1`, RB: `R1`, LT: `L2`, RT: `R2` },
+      },
+      leftStick: `Left stick`,
+      rightStick: `Right stick`,
+      stickReadout: `{{x}}, {{y}}`,
+      layoutStandard: `Standard layout`,
+      layoutDevice: `Device's own layout`,
+      layoutSaved: `Layout saved from calibration`,
+      layoutBuiltin: `Known controller layout`,
+      forgetLayout: `Forget saved layout`,
+      deviceLayoutNote: `This controller doesn't report a standard layout, so its sticks and triggers are placed by a best guess, and its buttons may light under the wrong names until calibration learns them. The raw inputs below show exactly what it sends.`,
+      rawHeading: `Raw input`,
+      rawDescription: `Every button and axis exactly as the controller reports it, by number.`,
+      rawButton: `B{{index}}`,
+      rawAxis: `Axis {{index}}`,
+      rawDrift: `Off centre`,
+      driftLeft: `The left stick rests {{value}} off centre, so a game sees it pushed when you let go. Calibrate controller sets an inner deadzone that hides it.`,
+      driftRight: `The right stick rests {{value}} off centre, so a game sees it pushed when you let go. Calibrate controller sets an inner deadzone that hides it.`,
+    },
+    listen: {
+      waiting: `Waiting for a button or key…`,
+      capturePrompt: `Press a button or key…`,
+      instructions: `Press a controller button or a keyboard key to send it when you press {{button}}. Tab moves to the options below. Press Esc to cancel.`,
+      instructionsLongPress: `Press a controller button or a keyboard key to send it when you hold {{button}}. Tab moves to the options below. Press Esc to cancel.`,
+      unsupportedKey: `That key can't be sent. Try a letter, number, F-key, arrow, Space, Enter, Tab, left Shift, left Ctrl or left Alt.`,
+      sendTab: `Send Tab`,
+      sendEsc: `Send Esc`,
+      sendMouse: `Send a mouse button`,
+      sendButton: `Send a controller button`,
+      cancel: `Cancel`,
+    },
+    keys: {
+      numpadDigit: `Num {{digit}}`,
+      Space: `Space`,
+      Enter: `Enter`,
+      Tab: `Tab`,
+      Escape: `Esc`,
+      Backspace: `Backspace`,
+      LShift: `Left Shift`,
+      RShift: `Right Shift`,
+      LCtrl: `Left Ctrl`,
+      RCtrl: `Right Ctrl`,
+      LAlt: `Left Alt`,
+      RAlt: `Right Alt`,
+      CapsLock: `Caps Lock`,
+      Up: `Up arrow`,
+      Down: `Down arrow`,
+      Left: `Left arrow`,
+      Right: `Right arrow`,
+      Insert: `Insert`,
+      Delete: `Delete`,
+      Home: `Home`,
+      End: `End`,
+      PageUp: `Page Up`,
+      PageDown: `Page Down`,
+      NumAdd: `Num +`,
+      NumSubtract: `Num -`,
+      NumMultiply: `Num *`,
+      NumDivide: `Num /`,
+      NumDecimal: `Num .`,
+      IntlBackslash: `ISO \\ (beside Left Shift)`,
+    },
+  },
+  ge = {
+    rowLabel: `Import from Steam`,
+    rowDescription: `Bring your {{game}} Steam Input stick, trigger and button settings across. You see every change before anything is saved.`,
+    open: `Import`,
+    title: `Import from Steam`,
+    loading: `Looking for your Steam Input settings`,
+    loadingDescription: `This takes a few seconds.`,
+    loadError: `Couldn't read your Steam settings`,
+    loadErrorDescription: `Try again in a moment.`,
+    notFoundTitle: `No Steam Input settings found`,
+    notFound: `No Steam Input settings for {{game}} were found on this PC. Set up {{game}}'s controller in Steam, then check again.`,
+    notFoundNoSteamTitle: `Steam isn't installed`,
+    notFoundNoSteam: `Steam isn't installed on this PC, so there's nothing to import.`,
+    notOnSteamTitle: `{{game}} isn't on Steam`,
+    notOnSteam: `{{game}} has no Steam version to import settings from.`,
+    unreadable: `{count, plural, one {# Steam config file couldn't be read.} other {# Steam config files couldn't be read.}}`,
+    retry: `Try again`,
+    checks: { steam: `Steam`, game: `{{game}} on Steam`, settings: `Steam Input settings` },
+    checkStates: {
+      installed: `Installed`,
+      notInstalled: `Not installed on this PC`,
+      checking: `Checking…`,
+      waiting: `Waiting`,
+      found: `Found`,
+      noSteamVersion: `No Steam version`,
+      notChecked: `Not checked`,
+      noneOnPc: `None on this PC`,
+      couldntRead: `Couldn't be read`,
+    },
+    layoutLabel: `Steam layout`,
+    layoutYours: `Yours for {{game}}, last changed {{date}}`,
+    layoutYoursUndated: `Yours for {{game}}`,
+    layoutTemplate: `Steam's defaults for {{controller}} controllers`,
+    layoutTemplateGeneric: `Steam's defaults for other controllers`,
+    templateNoteTitle: `These are Steam's defaults`,
+    templateNoteBody: `Steam has no settings of your own for {{game}}. Applying this replaces your current values with Steam's defaults, including any paddle binds you set here.`,
+    controllerTypes: {
+      controller_xboxone: `Xbox`,
+      controller_xbox360: `Xbox 360`,
+      controller_ps4: `PlayStation 4`,
+      controller_ps5: `PlayStation 5`,
+      controller_switch_pro: `Switch Pro`,
+      controller_generic: `Other controllers`,
+      other: `{{type}}`,
+    },
+    countChanges: `{count, plural, one {<n>#</n> will change} other {<n>#</n> will change}}`,
+    countApproximated: `{count, plural, one {<n>#</n> approximated} other {<n>#</n> approximated}}`,
+    countSkipped: `{count, plural, one {<n>#</n> not imported} other {<n>#</n> not imported}}`,
+    noChangesCount: `No changes`,
+    changesHeading: `Changes to your settings`,
+    noChanges: `Your settings already match Steam's, so nothing would change.`,
+    skippedHeading: `Not imported`,
+    skippedDescription: `Steam has these, but they have no equivalent here. Your current values stay.`,
+    notSetNote: `Anything your Steam config doesn't set keeps its current value. Rumble isn't part of a Steam game config, so it stays as it is.`,
+    sendsItself: `{count, plural, one {# button sends itself in Steam and stays as it is.} other {# buttons send themselves in Steam and stay as they are.}}`,
+    apply: `Apply`,
+    applyDefaults: `Use Steam's defaults`,
+    appliedToast: `{count, plural, one {Imported # setting from Steam.} other {Imported # settings from Steam.}}`,
+    approximatedReason: `Approximated: {{reason}}`,
+    activatorRemovedReason: `{{activator}} removed: {{reason}}`,
+    cancel: `Cancel`,
+    close: `Close`,
+    applyError: `Couldn't save the imported settings. Try again.`,
+    groups: {
+      stickLeft: `Left stick`,
+      stickRight: `Right stick`,
+      triggers: `Triggers`,
+      buttons: `Buttons`,
+      config: `Whole config`,
+    },
+    fields: {
+      mode: `Input`,
+      innerDeadzone: `Inner deadzone`,
+      outerDeadzone: `Outer deadzone`,
+      deadzoneShape: `Deadzone shape`,
+      outputMapping: `Square output`,
+      antiDeadzone: `Anti-deadzone`,
+      curve: `Response curve`,
+      curveStyle: `Curve applies`,
+      invertX: `Invert horizontal`,
+      invertY: `Invert vertical`,
+    },
+    triggerRows: {
+      left: {
+        mode: `Left trigger mode`,
+        deadzone: `Left trigger deadzone`,
+        maxThreshold: `Left trigger full pull at`,
+        digitalThreshold: `Left trigger fires at`,
+      },
+      right: {
+        mode: `Right trigger mode`,
+        deadzone: `Right trigger deadzone`,
+        maxThreshold: `Right trigger full pull at`,
+        digitalThreshold: `Right trigger fires at`,
+      },
+    },
+    values: {
+      on: `On`,
+      off: `Off`,
+      curveCustom: `Custom ({{exponent}})`,
+      bindingWithActivator: `{{binding}}, {{activator}}`,
+    },
+    activators: {
+      turbo: `turbo`,
+      toggle: `toggle`,
+      delay: `a delay`,
+      long_press: `long press`,
+      double_press: `double press`,
+      start_press: `start press`,
+      release: `release`,
+      chord: `a chord`,
+      soft_press: `soft press`,
+      other: `{{activator}}`,
+    },
+    reasons: {
+      scaledFromShort: `Steam stores this from 0 to 32,767, so it's divided by 32,767.`,
+      sameChoice: `The same setting in Steam.`,
+      deadzoneDisabled: `Steam's deadzone is off, so there's none here either.`,
+      calibrationDeadzone: `Steam uses your controller's calibration deadzone, which isn't part of the game's config.`,
+      curveByName: `Steam doesn't publish its curve shapes, so this uses the curve of the same name here (strength {{exponent}}).`,
+      customCurveScaleUnknown: `Steam's custom curve slider has no published scale, so it can't be converted.`,
+      antiDeadzoneScaleAssumed: `Steam doesn't document this setting's scale. It's read from 0 to 32,767, like Steam's deadzones.`,
+      antiDeadzoneBuffer: `Steam's anti-deadzone buffer has no equivalent here.`,
+      noSquareOutput: `Steam has no square output setting. Players get full diagonals in Steam by lowering the outer deadzone, which does import.`,
+      axisScale: `Separate horizontal and vertical sensitivity has no equivalent here.`,
+      singleAxisOutput: `Steam sends only one axis of this stick, which has no equivalent here.`,
+      outerRingCommand: `Steam's outer ring command has no equivalent here.`,
+      inputStyleUnsupported: `Steam uses this as “{{mode}}”, which has no equivalent here.`,
+      outputSwapped: `Steam sends this to the other side. Swapping sides isn't supported here.`,
+      outputMouse: `Steam turns this stick into a mouse, which isn't supported here.`,
+      analogOutputOff: `Steam's analog output is off, so this becomes a digital trigger.`,
+      fullPullOnly: `Steam fires it only at a full pull, so it fires at 100%.`,
+      hairTrigger: `Steam's hair trigger fires again on any extra pull. Here it fires at one point.`,
+      hipFire: `Steam's hip fire treats short and long pulls differently. Here it fires at one point.`,
+      softPullWithAnalogOutput: `This only changes Steam's soft pull command. {{game}} reads the analog trigger, which it doesn't affect.`,
+      triggerCurve: `Steam's trigger response curve has no equivalent here.`,
+      triggerRemapped: `Steam sends something other than the trigger. Triggers can't be remapped here.`,
+      remapped: `A one-to-one remap.`,
+      sendsItself: `Sends itself.`,
+      disabled: `Steam sends nothing for this button.`,
+      macroActivator: `Steam fires this with {{activator}}, not a plain press. Only plain presses import.`,
+      multipleBindings: `One press sends several things in Steam, so it doesn't import.`,
+      unsupportedCommand: `Steam binds a Steam action ({{command}}) that has no equivalent here.`,
+      unsupportedKey: `Steam sends the {{key}} key, which can't be sent here.`,
+      buttonToTrigger: `Steam sends a trigger from this button. Buttons can't send triggers here.`,
+      unknownValue: `This version doesn't understand Steam's value.`,
+      notInSteamConfig: `Your Steam config doesn't set this.`,
+      actionSets: `{count, plural, one {Your Steam config has # more action set. Only the default one imports.} other {Your Steam config has # more action sets. Only the default one imports.}}`,
+      actionLayers: `{count, plural, one {# action layer doesn't import.} other {# action layers don't import.}}`,
+      modeShifts: `{count, plural, one {# mode shift doesn't import.} other {# mode shifts don't import.}}`,
+      gyro: `Gyro doesn't import.`,
+      trackpad: `Touchpad and trackpad modes don't import.`,
+    },
+  },
+  _e = {
+    connected: {
+      heading: `Connected controllers`,
+      description: `Controllers plugged in or paired with this PC. Calibrate one to check its buttons, sticks and triggers.`,
+      empty: `No controller connected. Plug one in or pair it over Bluetooth.`,
+      error: `Couldn't list your controllers. Try again in a moment.`,
+      kinds: {
+        xbox: `Xbox-style`,
+        microsoftXbox: `Xbox`,
+        playstation: `PlayStation`,
+        nintendo: `Nintendo`,
+        unsupported: `Other`,
+      },
+      genericName: {
+        xbox: `Xbox-style controller`,
+        microsoftXbox: `Xbox controller`,
+        playstation: `PlayStation controller`,
+        nintendo: `Nintendo controller`,
+        unsupported: `Game controller`,
+      },
+      connections: { usb: `USB`, bluetooth: `Bluetooth`, unknown: `Connected` },
+      statuses: {
+        calibrated: `Calibrated`,
+        needsRecalibrating: `Needs recalibrating`,
+        notCalibrated: `Not calibrated`,
+      },
+      needsRecalibratingInfo: `Added before calibration was available. Recalibrate it to use it.`,
+      calibrate: `Calibrate`,
+      calibrateLabel: `Calibrate {{name}}`,
+      test: `Test`,
+      testLabel: `Test {{name}}`,
+      moreLabel: `More actions for {{name}}`,
+      rename: `Rename`,
+      recalibrate: `Recalibrate`,
+      rowDescription: `{{status}}, {{kind}}, {{connection}}`,
+    },
+    games: {
+      heading: `Games with controller settings`,
+      description: `Deadzones, square output, remaps, paddles, turbo and rumble for each game.`,
+      empty: `No game has controller settings yet. In your Library, open a game's menu and choose Controller settings.`,
+      projectionFailed: `Saved, but your games haven't received this change yet. The launcher will try again.`,
+      open: `Open`,
+      openLabel: `Open controller settings for {{game}}`,
+      delete: `Delete`,
+      deleteLabel: `Delete controller settings for {{game}}`,
+    },
+    deleteGame: {
+      title: `Delete controller settings?`,
+      body: `This deletes your custom sticks, triggers, buttons, and rumble settings for {{game}}. Your controller will still work, but you'll need to set up these settings again from your Library. You can't undo this action.`,
+      cancel: `Cancel`,
+      confirm: `Delete`,
+      error: `Couldn't delete these settings. Try again in a moment.`,
+    },
+    wizard: { title: `Calibrate {{name}}` },
+    testView: {
+      title: `Test {{name}}`,
+      pressAnyButton: `Press any button on {{name}} to start the test.`,
+    },
+    rename: {
+      label: `Rename {{name}}`,
+      save: `Save`,
+      cancel: `Cancel`,
+      error: `Couldn't rename the controller. Try again.`,
+    },
+  },
+  ve = {
     actions: {
       cancel: `Cancel`,
       launch: `Launch`,
@@ -717,12 +1311,14 @@ var m = e(t()),
       },
     },
   },
-  he = {
+  ye = {
     byCode: {
       ADDON_NOT_READY: `Part of this game isn't installed or up to date yet. Resume or update the game, or turn off the add-on under {{label}}, then try again.`,
       ALREADY_INSTALLING: `This is already installing or installed.`,
       ARTIFACT_NOT_RELEASED: `This title isn't available yet. Check back closer to its release date.`,
       AUTH_ERROR: `Sign-in failed. Please sign in again.`,
+      BUILD_NEEDS_NEWER_LAUNCHER: `This version of the game needs a newer version of the launcher. Update the launcher, then try again.`,
+      BUILD_TOO_OLD: `This version of the game is too old for this launcher. Its publisher needs to release it again.`,
       CACHE_CORRUPTED: `Local data was corrupted and has been reset.`,
       COMPONENT_LIST_UNAVAILABLE: `Couldn't read this game's install options. Check your connection and try again.`,
       DOWNLOAD_ERROR: `The download could not be completed.`,
@@ -744,11 +1340,13 @@ var m = e(t()),
       FILES_STAY_DAMAGED: `Some of this game's files were still damaged after being downloaded again several times. That usually means something on this computer is changing them, such as antivirus, memory or the drive. Check those, or install the game to a different drive.`,
       INSTALLATION_NEEDS_REPAIR: `This game needs a required component installed, and its installation data is incomplete. Repair the installation, then try again.`,
       INSTALL_DRIVE_CORRUPT: `The drive this game is installed on has errors. Check the drive for errors, or install the game to a different drive.`,
+      INSTALL_DRIVE_NO_SYMLINKS: `This game can't be installed on this drive because the drive's format doesn't support the links the game needs. Install it to a different drive.`,
       INSTALL_FOLDER_NOT_WRITABLE: `The launcher doesn't have permission to change files in this game's folder because it's read-only or protected.`,
       INSTALL_FOLDER_REMOVED: `This game's install folder is gone. Install it again to play.`,
       INSTALL_LOCATION_OCCUPIED: `Another installation is already in that folder. Choose a different location.`,
       INSTALL_LOCATION_NOT_RESPONDING: `The install drive stopped responding. Check that it's connected and working, then try again.`,
       INSTALL_LOCATION_UNAVAILABLE: `The install location isn't available. Reconnect the drive, or choose a different location, and try again.`,
+      INSTALL_PATH_IS_LINK: `This game's folder is a link to another location, and the launcher can't write through a link. Move the files back into the folder, or uninstall and install again at the new location.`,
       INSUFFICIENT_DISK_SPACE: `Not enough disk space. Free up space, then try again.`,
       DATA_DRIVE_FULL: `The drive with the launcher's data is full. Free up space there, then try again.`,
       LAUNCHER_DATA_ACCESS_DENIED: `The launcher can't write to its own data folder. Check that folder's permissions, then try again.`,
@@ -807,7 +1405,7 @@ var m = e(t()),
     },
     unknown: `Something went wrong. Please try again.`,
   },
-  ge = {
+  be = {
     title: `End User License Agreement`,
     intro: `Review and accept the agreement below to continue.`,
     placeholder: `The full agreement is available on the Epic Games website. Continuing means you accept its terms.`,
@@ -816,7 +1414,7 @@ var m = e(t()),
     accepting: `Accepting…`,
     dismiss: `Dismiss`,
   },
-  _e = {
+  xe = {
     badge: { aria: `Managed by {{store}}. Updates are not managed by Epic Games.` },
     unavailable: {
       note: `Manage in {{store}}`,
@@ -890,7 +1488,7 @@ var m = e(t()),
       fileSize: `File size`,
     },
   },
-  ve = {
+  Se = {
     addToProject: {
       title: `Add to project`,
       filterPlaceholder: `Filter projects`,
@@ -977,7 +1575,7 @@ var m = e(t()),
       bulkNone: `Couldn't export to {{app}}`,
     },
   },
-  ye = {
+  Ce = {
     modalTitle: `Give feedback`,
     description: {
       label: `Tell us what's on your mind`,
@@ -1028,7 +1626,7 @@ var m = e(t()),
       clearFailed: `Couldn't clear your feedback history.`,
     },
   },
-  be = {
+  we = {
     welcome: {
       title: `The Epic Games Launcher has evolved`,
       body: `Faster performance, smoother navigation, and a redesigned experience for how you play and create.`,
@@ -1141,7 +1739,7 @@ var m = e(t()),
       },
     },
   },
-  xe = {
+  Te = {
     actions: {
       addToCollection: `Add to collection`,
       addToFavorites: `Add to favorites`,
@@ -1157,6 +1755,7 @@ var m = e(t()),
       exploreAddons: `Explore add-ons`,
       gameAchievements: `Game achievements`,
       goToStorePage: `Go to store page`,
+      signInWithAnotherAccount: `Sign in with another account`,
       hideFromLibrary: `Hide from library`,
       install: `Install`,
       launch: `Launch`,
@@ -1174,6 +1773,7 @@ var m = e(t()),
       removeFromFavorites: `Remove from favorites`,
       repair: `Repair`,
       resume: `Resume`,
+      resumeUpdate: `Resume update`,
       seeAvailableAddons: `See available add-ons`,
       showFortniteLogs: `Show Fortnite logs`,
       unhide: `Unhide`,
@@ -1238,6 +1838,7 @@ var m = e(t()),
       optionsTitle: `Install options`,
       requiredSpace: `Required space`,
       requiredTag: `Required`,
+      serversUnavailable: `Epic's servers aren't responding right now. Your installed games aren't affected. Try again in a few minutes.`,
       tightSpace: `Only {{available}} free — install will use most of the available space.`,
       title: `Install {{title}}`,
       titleWithAddon: `Install {{addon}} and {{title}}`,
@@ -1394,6 +1995,16 @@ var m = e(t()),
       pressAgain: `Okay. Press the button for {{title}} again to continue.`,
     },
     prereqFailure: { tryAgain: `Try again`, launchAnyway: `Launch anyway` },
+    gameNotOwned: {
+      title: `Application Not Owned`,
+      body: `This account does not have ownership of {{title}}. If you wish to play this game please purchase it in the store or log in with an account that does have ownership.`,
+      cantVerifyTitle: `Can't verify ownership`,
+      cantVerifyBody: `We can't seem to verify the game entitlement for your account. Please try again later, make sure that you are connected to the internet and contact the Support team if the problem persists.`,
+      get: `Get`,
+      dismiss: `Dismiss`,
+      checking: `Checking your library…`,
+      claimFailed: `Couldn't get {{title}}. Try again later.`,
+    },
     launchAuthUnavailable: {
       title: `Can't reach Epic's servers`,
       body: `The launcher couldn't connect to Epic to sign you in to {{title}}. Check your internet connection and try again, or play offline. Some games don't work offline.`,
@@ -1424,6 +2035,7 @@ var m = e(t()),
       addonsDispatched: `Add-on changes applied for {{title}}. New add-ons are queued on the Downloads page.`,
       addonsDispatchFailed: `Some add-ons for {{title}} couldn't be queued. Your selections were saved — try applying again.`,
       addonsPersistedOnly: `Your add-on selections for {{title}} were saved, but nothing could be queued. Make sure {{title}} is installed, then try again.`,
+      closedBesideRunningGame: `{count, plural, one {{title} closed right after it started. {others} is still running, and some games can't run at the same time. Close it, then start {title} again.} other {{title} closed right after it started. {others} are still running, and some games can't run at the same time. Close them, then start {title} again.}}`,
       alreadyInstalling: `{{title}} is already installing or installed. Check the Downloads page for its status.`,
       downloadCancelled: `Download cancelled for {{title}}`,
       downloadFailed: `Download failed for {{title}}. Check your connection and try again.`,
@@ -1513,6 +2125,8 @@ var m = e(t()),
       clickToPause: `Click to pause`,
       clickToResumeDownload: `Click to resume download`,
       clickToResumeInstall: `This install was interrupted — click to continue it`,
+      clickToResumeUpdate: `This update was interrupted. Your game is still installed at its previous version — click to continue the update`,
+      clickToResumeUpdateSize: `This update was interrupted. Your game is still installed at its previous version — click to continue the update ({{size}} left)`,
       installTreeInProgress: `Can't launch until this game and its add-ons finish installing or updating`,
       clickToResumePreload: `Click to resume the preload`,
       clickToResumeRepair: `Click to resume repair`,
@@ -1620,8 +2234,12 @@ var m = e(t()),
 {{date}}`,
       preloadOpensOnDate: `Preload opens {{date}}`,
       updatePreloaded: `Update preloaded`,
+      ownedByAnotherAccount: `Owned by another Epic account`,
+      ownedByAnotherAccountAria: `{{label}}. {{note}}`,
       updateNeedsAttention: `Folder is read-only or protected`,
       updateNeedsAttentionAria: `Update. {{note}}`,
+      updateSizeLeft: `{{size}} left to update`,
+      resumeUpdateAria: `{{action}}. {{note}}`,
     },
     moveDialog: {
       title: `Move {{title}}`,
@@ -1672,7 +2290,7 @@ var m = e(t()),
       },
     },
   },
-  Se = {
+  Ee = {
     toast: {
       imported: `{count, plural, =0 {No items imported} one {# item imported} other {# items imported}}`,
       failed: `{count, plural, one {# item failed to import.} other {# items failed to import.}}`,
@@ -1702,7 +2320,7 @@ var m = e(t()),
       scanningAria: `Scanning for installed games, {{count}} found so far. Opens Settings.`,
     },
   },
-  Ce = {
+  De = {
     installRecords: {
       recovered: {
         title: `Your library has been restored`,
@@ -1934,23 +2552,37 @@ var m = e(t()),
         unhideFailed: `Couldn't unhide {{title}}. Please try again.`,
       },
     },
-    lastPlayed: { justNow: `Just now` },
-    list: {
-      railAria: `Library games`,
-      cardAria: `{{title}} - {{status}}`,
-      colAchievements: `Achievements`,
-      colAddons: `Add-ons`,
-      colLastPlayed: `Last played`,
-      colSize: `Size`,
-      colStatus: `Status`,
-      colTimePlayed: `Time played`,
-      colTitle: `Title`,
-      downloadProgressAria: `{{title}} download progress`,
-      installed: `Installed`,
-      running: `Running`,
-      settingsAria: `{{title}} settings`,
-      titleHeader: `Title`,
+    home: {
+      blade: { next: `Next`, previous: `Previous`, viewAll: `View all` },
+      bladePage: {
+        backAria: `Back to Home`,
+        searchAria: `Search {{blade}}`,
+        searchPlaceholder: `Search {{blade}}`,
+      },
+      blades: {
+        jumpBackIn: `Jump back in`,
+        newsAndUpdates: `News and updates`,
+        recentlyUpdated: `Recently updated`,
+        recentlyAdded: `Recently added`,
+        heavyRotation: `Heavy rotation`,
+        rediscoverYourLibrary: `Rediscover your library`,
+        freeToPlay: `Free to play`,
+      },
+      emptyLibrary: {
+        title: `Every library starts somewhere`,
+        message: `Find something you love and it'll show up here.`,
+        exploreStore: `Explore the store`,
+        freeToPlay: `Start playing for free`,
+      },
+      mostPlayed: { hours: `{count, plural, one {# hr} other {# hrs}}` },
+      freeToPlay: { viewGame: `View game` },
+      tile: {
+        lastPlayed: `<label>Last played</label> {{when}}`,
+        totalPlayed: `Total {{duration}}`,
+      },
     },
+    lastPlayed: { justNow: `Just now` },
+    list: { railAria: `Library games` },
     search: {
       aria: `Search library by name`,
       clearAria: `Clear search`,
@@ -2005,6 +2637,7 @@ var m = e(t()),
       favorites: `Favorites`,
       filteredCount: `{{filtered}} of {{total}} match your filters`,
       games: `Games`,
+      home: `Home`,
       moreAria: `More collections`,
       myContent: `My content`,
       viewModeAria: `View mode`,
@@ -2067,7 +2700,7 @@ var m = e(t()),
       },
     },
   },
-  we = {
+  Oe = {
     state: {
       waitingForClient: `Waiting for {{client}}…`,
       awaitingInstall: `Waiting for install…`,
@@ -2106,6 +2739,8 @@ var m = e(t()),
       authFailed: `Couldn't verify your Epic account with {{client}}. Try again in a moment.`,
       inviteUnsupported: `{{title}} runs through {{client}}, so game invites can't be joined from here. Start the game in {{client}} and join from there.`,
       waitEnded: `Stopped waiting for {{title}}. Any install in {{client}} keeps going.`,
+      waitTimedOut: `{{client}} hasn't reported installing {{title}}. If the install didn't start, open {{client}} to check its downloads, then try again.`,
+      waitTimedOutUnknownClient: `The partner app hasn't reported installing {{title}}. If the install didn't start, open it to check its downloads, then try again.`,
       accountNotLinked: `Your Epic account isn't linked to {{client}}. Link it once, then try again.`,
       accountNotLinkedUnknownClient: `Your Epic account isn't linked to the partner account this game needs. Link your accounts once, then try again.`,
       accountLinkUndetermined: `We couldn't check whether your Epic account is linked to {{client}}. Opening it anyway — you may be asked to sign in there.`,
@@ -2125,7 +2760,7 @@ var m = e(t()),
       errorBody: `Your accounts weren't linked. Head back to the Epic Games Launcher and try again.`,
     },
   },
-  Te = {
+  ke = {
     about: {
       cachedData: {
         title: `Cached data`,
@@ -2214,7 +2849,7 @@ var m = e(t()),
       },
     },
     developer: JSON.parse(
-      `{"buildDetails":{"version":"Version","buildType":"Build type","launcherPath":"Launcher path","environment":"Environment","releaseChannel":"Release channel","selfUpdate":"Self-update","decision":"Update decision","platform":"Platform","osVersion":"OS version","tauriVersion":"Tauri version","webviewVersion":"WebView version","eosSdkVersion":"EOS SDK version","overlay":"EOS overlay","locale":"Locale","copy":"Copy details","copied":"Copied"},"buildPolling":{"label":"Update checks","description":"How often we check for new game builds","options":{"normal":"Normal (every {{min}}–{{max}} min)","fast":"Fast (every {{minutes}} min)","turbo":"Turbo (every {{minutes}} min)"}},"cliOverride":"(Set via command-line argument)","environment":"Environment","environmentOptions":{"gamedev":"Gamedev","prod":"Production","ci":"CI"},"socialOverlay":{"build":"Social overlay build","description":"Load the overlay from this URL instead of the build hosted for your environment. Epic hosts only (*.epicgames.dev, *.ol.epicgames.net) or localhost, and the launcher must be running with -debugtools. Leave it blank to use the hosted build. The launcher restarts when you apply a change.","load":"Load","error":"That URL was refused. Use an absolute https URL on an Epic host (*.epicgames.dev or *.ol.epicgames.net), or localhost."},"launchDarklyConfigs":"LaunchDarkly config","loadingFlags":"Loading flags...","noFlagsFound":"No flags found.","flagOverridden":"Overridden","flagFromSource":"From LaunchDarkly","flagFromSourceSameAsDefault":"From LaunchDarkly, same as default","flagNotInSource":"Not in LaunchDarkly","flagMatchesDefault":"Matches default","flagLdValueLabel":"LD value: {{value}}","flagLdValueAbsent":"Not set in LaunchDarkly","flagSourceLabel":"Source","flagSourceRelay":"Relay","flagSourceRelayDescription":"Polled from the flag relay we run, which holds the one connection to LaunchDarkly.","flagSourceDirect":"Direct","flagSourceDirectDescription":"Read straight from LaunchDarkly by the in-process SDK.","flagSourceDefaults":"Defaults only","flagSourceDefaultsDescription":"Nothing was fetched. These are the values compiled into this build, plus any overrides.","patch":"Patch","patchBrowse":"Browse…","patchBuildinfoFilter":"Launcher build info","patchError":{"alreadyCurrent":"You're already running that version.","failed":"Patch failed. Check your connection and the logs for details.","input":"Enter a published build version — a release build like 0.40.0+gf18ca21, or a dev build like 0.40.1-RC.393.","localFailed":"Couldn't patch from that file. Check the logs for details.","invalidBuildinfo":"That file isn't the build info of a published launcher build. Pick the platform's buildinfo JSON.","bundleMissing":"Couldn't find {{fileName}} next to the build info. Put that file in the same folder.","notFound":"Couldn't fetch that version. Check the version string and your connection, then try again.","noPlatformEntry":"That build info has no launcher update for this platform.","signatureMismatch":"The update file's signature doesn't match this launcher's update key.","unavailableThisSession":"Self-update isn't available this session. Restart the launcher and try again.","versionMismatch":"The update file is signed for a different version than the build info names."},"patchDownloading":"Downloading {{percent}}","patchLazy":"Install as a lazy update","patchLazyStaged":"Downloaded. Click {{label}} in the bottom bar to install it, or it installs the next time the launcher starts.","patchLocalPlaceholder":"No file chosen","patchLocalStaged":"Ready. Click {{label}} in the bottom bar to install it.","patchPlaceholder":"e.g. 0.40.0+gf18ca21 or 0.40.1-RC.393","patchSource":{"label":"Patch from","localFile":"Local buildinfo","version":"Cloud version"},"patchSwitchesToManual":"Switches the release channel to Manual","patchToTag":"Switch to specific build","whatsNewPopup":{"label":"Show 'What's New' popup","description":"Opens the popup people see after an update, with the newest release notes. Doesn't change what they'll see next time."},"retryCanceledUpdates":{"label":"Retry cancelled updates","description":"Retry when a different build is available"},"autoUpdateInactiveTitles":{"label":"Keep titles you haven't played up to date","description":"By default, titles you haven't played recently don't update automatically. They update the next time you launch them. Turn this on to keep every installed title up to date. Your other automatic update settings still apply."},"show":"Show","developerModeEnabled":"Show advanced tools","developerModeEnabledDescription":"Advanced tools for Epic Games staff. Turn it off to hide the build badges, overlays, and the rest of this section.","externalRescan":{"label":"Check other stores","description":"How often we look for new games from other stores","options":{"slow":"Slow (every {{minutes}} min)","normal":"Normal (every {{minutes}} min)","fast":"Fast (every {{minutes}} min)","turbo":"Turbo (every {{minutes}} min)"},"option":"Every {{minutes}} min"},"groups":{"build":"Launcher build","downloads":"Downloads","storeAndFab":"Store and Fab","social":"Social","performance":"Performance","diagnostics":"Diagnostics","tools":"Tools"},"forceRtl":"Flip the UI for RTL","forceRtlDescription":"Mirror the launcher UI right-to-left while keeping the current language, to test RTL without reading Arabic. Only the launcher UI flips. Embedded webviews like the store and Fab keep their own direction unless a true RTL locale is selected. Reloads the window.","showBuildBadges":"Show build badges","showBuildBadgesDescription":"Show build, channel, and environment","showPerformanceOverlay":"Show performance overlay","showDownloadDebugInfo":"Enable download debug info","preferredCdn":{"label":"Preferred CDN","description":"New and resumed downloads try this CDN first. For builds that need signed download links, the download service still picks the CDN.","default":"Automatic"},"showLogConsole":"Show log console","showLogConsoleDescription":"Open a separate window that shows the launcher log as it's written. Closing the window doesn't close the launcher.","clipsDebugOverride":{"label":"Clips","description":"Force Clips on or off on this build, whatever the clips-enabled flag says. Show Clips in Navigation still decides whether the Clips tab shows.","options":{"follow":"Follow flag","on":"On","off":"Off"}},"fabStyleOverrides":"Fab style overrides","fabStyleOverridesDescription":"Match Fab's look to the launcher. Turn off to see Fab's own styling.","hideSocialPanel":"Hide social panel","hideSocialPanelDescription":"Hide the docked friends and chat panel","egsZeroTrust":{"label":"Use EGS Zero Trust","description":"Signs you in to Epic Zero Trust, which the store needs to show EGS v2","status":{"active":"Active for {{env}} until {{time}}","expired":"Expired. Sign in again.","none":"No token for {{env}}","audMismatch":"This token is for another environment. Sign in again for {{env}}."},"signIn":{"label":"Zero Trust sign-in","description":"Opens a sign-in window that closes itself once you're signed in","action":"Sign in with Zero Trust","cancelled":"The sign-in window was closed before sign-in finished.","timedOut":"Sign-in timed out. Try again.","error":"Couldn't sign in. Check the logs and try again."},"paste":{"label":"Paste a token instead","description":"Sign in to the Zero Trust page in your browser, then paste the page's JSON or the token here.","placeholder":"Paste the JSON or token","apply":"Apply","openInBrowser":"Open in browser","error":"That token couldn't be applied.","errors":{"empty":"Paste the Zero Trust page's JSON or its token.","notAToken":"That isn't a Zero Trust token. Paste the whole Zero Trust page or its token.","wrongIssuer":"That token wasn't issued by Epic's Zero Trust sign-in.","noExpiry":"That token has no expiry date, so it can't be used.","expired":"That token has expired. Get a new one from the Zero Trust page."}}},"view":"View","replayFirstRun":{"heading":"Start over","label":"Reset and trigger FTUE","description":"Sign out, turn off every other store and drop the games it brought in, and restart so the first-time experience (FTUE) — the previous-launcher migration and sign-in — runs again from the top.","action":"Reset and restart","error":"Couldn't reset the FTUE. Check the logs and try again."},"restart":{"label":"Restart the launcher","description":"Close and reopen the launcher","action":"Restart","error":"Couldn't restart. Check the logs and try again."},"v1Migration":{"label":"Migrate from the previous launcher","description":"Run the previous-launcher migration by hand, one step at a time","heading":"Migrate from the previous launcher","run":"Run migration","preview":"Preview changes","noConfigFound":"No previous launcher found on this machine, so nothing was changed.","nothingToCarry":"The previous launcher's settings were readable but held nothing we carry over.","saveFailed":"The previous launcher's settings were read, but saving them failed. Nothing was changed.","previewSummary":"{count, plural, one {# setting would come across.} other {# settings would come across.}}","appliedSummary":"{count, plural, one {# setting came across.} other {# settings came across.}}","severalAccounts":"This machine has more than one previous-launcher account and nothing says which one signs in here, so account-specific settings were skipped.","failed":"The migration could not run: {{error}}","status":{"carried":"Carried over","noEquivalent":"No equivalent here","notSet":"Never set","unreadable":"Could not be read","accountUnknown":"Account unknown","declined":"Kept our default"},"steps":{"settings":{"label":"Settings","description":"Install location, language, notifications, download limits and auto-update"},"games":{"label":"Installed games","description":"Bring the previous launcher's installed games across without re-downloading","start":"Import games","disabledReason":"Turn on the previous-launcher content setting to import games.","scanning":"Scanning for installed games…","importedSummary":"{count, plural, one {# game imported.} other {# games imported.}}","noneImported":"No previous-launcher games were found to import.","failed":"The import could not run: {{error}}"}}},"installCheck":{"title":"Check install data","description":"Checks the launcher's install records, fixes what's inconsistent, and uploads the evidence when it finds anything. Game files are never read or changed.","action":"Check","busy":"Checking…","busyAria":"Checking install data","modalTitle":"Install data check","allClearTitle":"Install data is consistent","allClearBody":"Nothing needed fixing, so nothing was uploaded.","refusedTitle":"Can't check right now","refusedBody":"A download, update, or uninstall is in progress. Finish or cancel it, then try again.","failedTitle":"The check didn't run","problemsTitle":"Problems and fixes","row":"{{problem}} → {{action}}","repairTitle":"Games to repair","repairBody":"Run Repair on each of these games so their files match the fixed records.","repairGame":"{{title}} ({{artifactId}})","repairFolder":"Folder: {{dir}}","uploadTitle":"Upload code","uploadBody":"Give this code to support. The logs, the install records before and after the fixes, and the check report were uploaded with it.","uploadFailed":"The evidence wasn't uploaded, but the fixes were kept. {{error}}","copy":"Copy","copied":"Copied","close":"Close","problem":{"fileHeaderUnreadable":"{{subject}}: header unreadable at startup ({{detail}})","fileUnparsableLines":"{{subject}}: {{detail}} lines don't parse","fileLeftover":"Leftover file {{subject}}","missingField":"Installation {{subject}} ({{artifactId}}) is missing {{detail}}","duplicateAppId":"Installation {{subject}} ({{artifactId}}) duplicates {{detail}}","folderMissing":"Installation {{subject}} ({{artifactId}}) folder is missing","manifestMissing":"Installation {{subject}} ({{artifactId}}) missing manifest","manifestUnreadable":"Installation {{subject}} ({{artifactId}}) manifest unreadable","manifestVersionMismatch":"Installation {{subject}} ({{artifactId}}) version differs from its manifest","stuckIncomplete":"Installation {{subject}} ({{artifactId}}) stuck incomplete","parentMissing":"Installation {{subject}} ({{artifactId}}) parent doesn't exist","parentInOtherFolder":"Installation {{subject}} ({{artifactId}}) parent is in another folder","parentInvalid":"Installation {{subject}} ({{artifactId}}) has an invalid parent link","missingParentLink":"Installation {{subject}} ({{artifactId}}) missing parent link","orphanAddOn":"Installation {{subject}} ({{artifactId}}) is an add-on with no base game in its folder","twoBaseGamesInFolder":"Two base games in {{subject}}: {{detail}}","addOnNotOnLatestBuild":"Installation {{subject}} ({{artifactId}}) is not on its latest build","folderSpelledDifferently":"Folder written more than one way: {{detail}}","unownedManifest":"Manifest {{subject}} in {{detail}} has no record","staleQueueEntry":"Download queue entry for {{subject}} has no record","stalePendingUninstall":"Pending uninstall {{subject}} no longer exists","staleManifestSummary":"Manifest summary {{subject}} has no record","arpEntryWithoutRecord":"Add/Remove Programs entry {{subject}} has no record","recordWithoutArpEntry":"Installation {{subject}} ({{artifactId}}) has no Add/Remove Programs entry","fabPluginWithoutEngine":"Fab plugin {{subject}} ({{artifactId}}) engine isn't installed","sdmetaFetchFailed":"Installation {{subject}} ({{artifactId}}) couldn't get the latest component list ({{detail}})","componentSelectionMissing":"Installation {{subject}} ({{artifactId}}) has no component selection","componentSelectionStale":"Installation {{subject}} ({{artifactId}}) component selection is out of date","componentsNoLongerExist":"Installation {{subject}} ({{artifactId}}) selects removed components: {{detail}}","requiredComponentsMissing":"Installation {{subject}} ({{artifactId}}) is missing required components: {{detail}}","unexplainedTags":"Installation {{subject}} ({{artifactId}}) has tags no component explains: {{detail}}","noSdmetaForTags":"Installation {{subject}} ({{artifactId}}) has tags but its build has no component list","pendingTagsDisagree":"Installation {{subject}} ({{artifactId}}) pending components differ from the current list"},"fix":{"reportOnly":"reported only","recordDeleted":"record deleted","recordAndAddOnsDeleted":"record and add-on records deleted","linkedToParent":"linked to {{detail}}","versionSet":"version set to {{detail}}","fileRewritten":"file rewritten","entryDropped":"entry dropped","cacheRemoved":"removed","arpEntryRemoved":"entry removed","arpEntryAdded":"entry added","componentsUpdated":"components updated","keptNewest":"kept {{detail}}","addedToRepair":"added to Games to repair","notChanged":"not changed"}}}`,
+      `{"buildDetails":{"version":"Version","buildType":"Build type","launcherPath":"Launcher path","environment":"Environment","releaseChannel":"Release channel","selfUpdate":"Self-update","decision":"Update decision","platform":"Platform","osVersion":"OS version","tauriVersion":"Tauri version","webviewVersion":"WebView version","eosSdkVersion":"EOS SDK version","overlay":"EOS overlay","locale":"Locale","copy":"Copy details","copied":"Copied"},"buildPolling":{"label":"Update checks","description":"How often we check for new game builds","options":{"normal":"Normal (every {{min}}–{{max}} min)","fast":"Fast (every {{minutes}} min)","turbo":"Turbo (every {{minutes}} min)"}},"cliOverride":"(Set via command-line argument)","environment":"Environment","environmentOptions":{"gamedev":"Gamedev","prod":"Production","ci":"CI"},"socialOverlay":{"build":"Social overlay build","description":"Load the overlay from this URL instead of the build hosted for your environment. Epic hosts only (*.epicgames.dev, *.ol.epicgames.net) or localhost, and the launcher must be running with -debugtools. Leave it blank to use the hosted build. The launcher restarts when you apply a change.","load":"Load","error":"That URL was refused. Use an absolute https URL on an Epic host (*.epicgames.dev or *.ol.epicgames.net), or localhost."},"launchDarklyConfigs":"LaunchDarkly config","loadingFlags":"Loading flags...","noFlagsFound":"No flags found.","flagOverridden":"Overridden","flagFromSource":"From LaunchDarkly","flagFromSourceSameAsDefault":"From LaunchDarkly, same as default","flagNotInSource":"Not in LaunchDarkly","flagMatchesDefault":"Matches default","flagLdValueLabel":"LD value: {{value}}","flagLdValueAbsent":"Not set in LaunchDarkly","flagSourceLabel":"Source","flagSourceRelay":"Relay","flagSourceRelayDescription":"Polled from the flag relay we run, which holds the one connection to LaunchDarkly.","flagSourceDirect":"Direct","flagSourceDirectDescription":"Read straight from LaunchDarkly by the in-process SDK.","flagSourceDefaults":"Defaults only","flagSourceDefaultsDescription":"Nothing was fetched. These are the values compiled into this build, plus any overrides.","patch":"Patch","patchBrowse":"Browse…","patchBuildinfoFilter":"Launcher build info","patchError":{"alreadyCurrent":"You're already running that version.","failed":"Patch failed. Check your connection and the logs for details.","input":"Enter a published build version — a release build like 0.40.0+gf18ca21, or a dev build like 0.40.1-RC.393.","localFailed":"Couldn't patch from that file. Check the logs for details.","invalidBuildinfo":"That file isn't the build info of a published launcher build. Pick the platform's buildinfo JSON.","bundleMissing":"Couldn't find {{fileName}} next to the build info. Put that file in the same folder.","notFound":"Couldn't fetch that version. Check the version string and your connection, then try again.","noPlatformEntry":"That build info has no launcher update for this platform.","signatureMismatch":"The update file's signature doesn't match this launcher's update key.","unavailableThisSession":"Self-update isn't available this session. Restart the launcher and try again.","versionMismatch":"The update file is signed for a different version than the build info names."},"patchDownloading":"Downloading {{percent}}","patchLazy":"Install as a lazy update","patchLazyStaged":"Downloaded. Click {{label}} in the bottom bar to install it, or it installs the next time the launcher starts.","patchLocalPlaceholder":"No file chosen","patchLocalStaged":"Ready. Click {{label}} in the bottom bar to install it.","patchPlaceholder":"e.g. 0.40.0+gf18ca21 or 0.40.1-RC.393","patchSource":{"label":"Patch from","localFile":"Local buildinfo","version":"Cloud version"},"patchSwitchesToManual":"Switches the release channel to Manual","patchToTag":"Switch to specific build","whatsNewPopup":{"label":"Show 'What's New' popup","description":"Opens the popup people see after an update, with the newest release notes. Doesn't change what they'll see next time."},"retryCanceledUpdates":{"label":"Retry cancelled updates","description":"Retry when a different build is available"},"autoUpdateInactiveTitles":{"label":"Keep titles you haven't played up to date","description":"By default, titles you haven't played recently don't update automatically. They update the next time you launch them. Turn this on to keep every installed title up to date. Your other automatic update settings still apply."},"show":"Show","developerModeEnabled":"Show advanced tools","developerModeEnabledDescription":"Advanced tools for Epic Games staff. Turn it off to hide the build badges, overlays, and the rest of this section.","externalRescan":{"label":"Check other stores","description":"How often we look for new games from other stores","options":{"slow":"Slow (every {{minutes}} min)","normal":"Normal (every {{minutes}} min)","fast":"Fast (every {{minutes}} min)","turbo":"Turbo (every {{minutes}} min)"},"option":"Every {{minutes}} min"},"groups":{"build":"Launcher build","downloads":"Downloads","storeAndFab":"Store and Fab","social":"Social","controllers":"Controllers","performance":"Performance","diagnostics":"Diagnostics","tools":"Tools"},"forceRtl":"Flip the UI for RTL","forceRtlDescription":"Mirror the launcher UI right-to-left while keeping the current language, to test RTL without reading Arabic. Only the launcher UI flips. Embedded webviews like the store and Fab keep their own direction unless a true RTL locale is selected. Reloads the window.","showBuildBadges":"Show build badges","showBuildBadgesDescription":"Show build, channel, and environment","showPerformanceOverlay":"Show performance overlay","showDownloadDebugInfo":"Enable download debug info","preferredCdn":{"label":"Preferred CDN","description":"New and resumed downloads try this CDN first. For builds that need signed download links, the download service still picks the CDN.","default":"Automatic"},"showLogConsole":"Show log console","showLogConsoleDescription":"Open a separate window that shows the launcher log as it's written. Closing the window doesn't close the launcher.","clipsDebugOverride":{"label":"Clips","description":"Force Clips on or off on this build, whatever the clips-enabled flag says. Show Clips in Navigation still decides whether the Clips tab shows.","options":{"follow":"Follow flag","on":"On","off":"Off"}},"fabStyleOverrides":"Fab style overrides","fabStyleOverridesDescription":"Match Fab's look to the launcher. Turn off to see Fab's own styling.","hideSocialPanel":"Hide social panel","hideSocialPanelDescription":"Hide the docked friends and chat panel","controllerSupport":"Controller support","controllerSupportDescription":"Shows Controllers in Settings and controller settings for each installed game in the Library. When off, every game gets your controller unchanged.","controllerAllGames":"Enable controllers for all games","controllerAllGamesDescription":"Applies controller settings to any game with its controller settings on, including games not yet tested with them. Takes effect the next time you launch a game.","egsZeroTrust":{"label":"Use EGS Zero Trust","description":"Signs you in to Epic Zero Trust, which the store needs to show EGS v2","status":{"active":"Active for {{env}} until {{time}}","expired":"Expired. Sign in again.","none":"No token for {{env}}","audMismatch":"This token is for another environment. Sign in again for {{env}}."},"signIn":{"label":"Zero Trust sign-in","description":"Opens a sign-in window that closes itself once you're signed in","action":"Sign in with Zero Trust","cancelled":"The sign-in window was closed before sign-in finished.","timedOut":"Sign-in timed out. Try again.","error":"Couldn't sign in. Check the logs and try again."},"paste":{"label":"Paste a token instead","description":"Sign in to the Zero Trust page in your browser, then paste the page's JSON or the token here.","placeholder":"Paste the JSON or token","apply":"Apply","openInBrowser":"Open in browser","error":"That token couldn't be applied.","errors":{"empty":"Paste the Zero Trust page's JSON or its token.","notAToken":"That isn't a Zero Trust token. Paste the whole Zero Trust page or its token.","wrongIssuer":"That token wasn't issued by Epic's Zero Trust sign-in.","noExpiry":"That token has no expiry date, so it can't be used.","expired":"That token has expired. Get a new one from the Zero Trust page."}}},"view":"View","replayFirstRun":{"heading":"Start over","label":"Reset and trigger FTUE","description":"Sign out, turn off every other store and drop the games it brought in, and restart so the first-time experience (FTUE) — the previous-launcher migration and sign-in — runs again from the top.","action":"Reset and restart","error":"Couldn't reset the FTUE. Check the logs and try again."},"restart":{"label":"Restart the launcher","description":"Close and reopen the launcher","action":"Restart","error":"Couldn't restart. Check the logs and try again."},"v1Migration":{"label":"Migrate from the previous launcher","description":"Run the previous-launcher migration by hand, one step at a time","heading":"Migrate from the previous launcher","run":"Run migration","preview":"Preview changes","noConfigFound":"No previous launcher found on this machine, so nothing was changed.","nothingToCarry":"The previous launcher's settings were readable but held nothing we carry over.","saveFailed":"The previous launcher's settings were read, but saving them failed. Nothing was changed.","previewSummary":"{count, plural, one {# setting would come across.} other {# settings would come across.}}","appliedSummary":"{count, plural, one {# setting came across.} other {# settings came across.}}","severalAccounts":"This machine has more than one previous-launcher account and nothing says which one signs in here, so account-specific settings were skipped.","failed":"The migration could not run: {{error}}","status":{"carried":"Carried over","noEquivalent":"No equivalent here","notSet":"Never set","unreadable":"Could not be read","accountUnknown":"Account unknown","declined":"Kept our default"},"steps":{"settings":{"label":"Settings","description":"Install location, language, notifications, download limits and auto-update"},"games":{"label":"Installed games","description":"Bring the previous launcher's installed games across without re-downloading","start":"Import games","disabledReason":"Turn on the previous-launcher content setting to import games.","scanning":"Scanning for installed games…","importedSummary":"{count, plural, one {# game imported.} other {# games imported.}}","noneImported":"No previous-launcher games were found to import.","failed":"The import could not run: {{error}}"}}},"installCheck":{"title":"Check install data","description":"Checks the launcher's install records, fixes what's inconsistent, and uploads the evidence when it finds anything. Game files are never read or changed.","action":"Check","busy":"Checking…","busyAria":"Checking install data","modalTitle":"Install data check","allClearTitle":"Install data is consistent","allClearBody":"Nothing needed fixing, so nothing was uploaded.","refusedTitle":"Can't check right now","refusedBody":"A download, update, or uninstall is in progress. Finish or cancel it, then try again.","failedTitle":"The check didn't run","problemsTitle":"Problems and fixes","row":"{{problem}} → {{action}}","repairTitle":"Games to repair","repairBody":"Run Repair on each of these games so their files match the fixed records.","repairGame":"{{title}} ({{artifactId}})","repairFolder":"Folder: {{dir}}","uploadTitle":"Upload code","uploadBody":"Give this code to support. The logs, the install records before and after the fixes, and the check report were uploaded with it.","uploadFailed":"The evidence wasn't uploaded, but the fixes were kept. {{error}}","copy":"Copy","copied":"Copied","close":"Close","problem":{"fileHeaderUnreadable":"{{subject}}: header unreadable at startup ({{detail}})","fileUnparsableLines":"{{subject}}: {{detail}} lines don't parse","fileLeftover":"Leftover file {{subject}}","missingField":"Installation {{subject}} ({{artifactId}}) is missing {{detail}}","duplicateAppId":"Installation {{subject}} ({{artifactId}}) duplicates {{detail}}","folderMissing":"Installation {{subject}} ({{artifactId}}) folder is missing","manifestMissing":"Installation {{subject}} ({{artifactId}}) missing manifest","manifestUnreadable":"Installation {{subject}} ({{artifactId}}) manifest unreadable","manifestVersionMismatch":"Installation {{subject}} ({{artifactId}}) version differs from its manifest","stuckIncomplete":"Installation {{subject}} ({{artifactId}}) stuck incomplete","parentMissing":"Installation {{subject}} ({{artifactId}}) parent doesn't exist","parentInOtherFolder":"Installation {{subject}} ({{artifactId}}) parent is in another folder","parentInvalid":"Installation {{subject}} ({{artifactId}}) has an invalid parent link","missingParentLink":"Installation {{subject}} ({{artifactId}}) missing parent link","orphanAddOn":"Installation {{subject}} ({{artifactId}}) is an add-on with no base game in its folder","twoBaseGamesInFolder":"Two base games in {{subject}}: {{detail}}","addOnNotOnLatestBuild":"Installation {{subject}} ({{artifactId}}) is not on its latest build","folderSpelledDifferently":"Folder written more than one way: {{detail}}","unownedManifest":"Manifest {{subject}} in {{detail}} has no record","staleQueueEntry":"Download queue entry for {{subject}} has no record","stalePendingUninstall":"Pending uninstall {{subject}} no longer exists","staleManifestSummary":"Manifest summary {{subject}} has no record","arpEntryWithoutRecord":"Add/Remove Programs entry {{subject}} has no record","recordWithoutArpEntry":"Installation {{subject}} ({{artifactId}}) has no Add/Remove Programs entry","fabPluginWithoutEngine":"Fab plugin {{subject}} ({{artifactId}}) engine isn't installed","sdmetaFetchFailed":"Installation {{subject}} ({{artifactId}}) couldn't get the latest component list ({{detail}})","componentSelectionMissing":"Installation {{subject}} ({{artifactId}}) has no component selection","componentSelectionStale":"Installation {{subject}} ({{artifactId}}) component selection is out of date","componentsNoLongerExist":"Installation {{subject}} ({{artifactId}}) selects removed components: {{detail}}","requiredComponentsMissing":"Installation {{subject}} ({{artifactId}}) is missing required components: {{detail}}","unexplainedTags":"Installation {{subject}} ({{artifactId}}) has tags no component explains: {{detail}}","noSdmetaForTags":"Installation {{subject}} ({{artifactId}}) has tags but its build has no component list","pendingTagsDisagree":"Installation {{subject}} ({{artifactId}}) pending components differ from the current list"},"fix":{"reportOnly":"reported only","recordDeleted":"record deleted","recordAndAddOnsDeleted":"record and add-on records deleted","linkedToParent":"linked to {{detail}}","versionSet":"version set to {{detail}}","fileRewritten":"file rewritten","entryDropped":"entry dropped","cacheRemoved":"removed","arpEntryRemoved":"entry removed","arpEntryAdded":"entry added","componentsUpdated":"components updated","keptNewest":"kept {{detail}}","addedToRepair":"added to Games to repair","notChanged":"not changed"}}}`,
     ),
     downloads: {
       defaultInstallDirectory: `Install location for games`,
@@ -2559,6 +3194,7 @@ var m = e(t()),
       navigation: `Navigation`,
       notifications: `Notifications`,
       library: `Library`,
+      controllers: `Controllers`,
       downloads: `Downloads`,
       system: `System`,
       about: `About`,
@@ -2566,6 +3202,17 @@ var m = e(t()),
     },
     search: { placeholder: `Search`, label: `Search settings`, noResults: `No results found` },
     system: {
+      network: `Network`,
+      proxy: `Use proxy`,
+      proxyDescription: `Route launcher pages and downloads through a proxy. Your external browser uses its own settings.`,
+      proxyAddress: `Proxy address`,
+      proxyPlaceholder: `http://proxy.example.com:8080`,
+      proxyInvalid: `Enter an HTTP proxy host and port without a username or password, for example proxy.example.com:8080.`,
+      proxySavedInvalid: `The saved proxy address is invalid and isn’t in use. Enter an HTTP proxy host and port or turn off Use proxy.`,
+      proxyApply: `Save and restart`,
+      proxyRestartHint: `Restart the launcher to apply changes.`,
+      proxySaveFailed: `We couldn't save your proxy settings. Try again.`,
+      proxyRestartFailed: `Your proxy settings were saved. Restart the launcher to apply them.`,
       rendering: `Rendering`,
       cpuRendering: `Use CPU rendering`,
       cpuRenderingDescription: `Renders the launcher on your processor instead of your graphics card. Try this if pages in the launcher show up blank, black or garbled. Takes effect after a restart.`,
@@ -2575,7 +3222,7 @@ var m = e(t()),
     },
     info: { moreInfo: `More information` },
   },
-  Ee = {
+  Ae = {
     gameInvites: {
       toastMessage: `Game invite from {{name}}`,
       accept: `Accept`,
@@ -2589,6 +3236,7 @@ var m = e(t()),
       keyboardEntry: `Social panel`,
       keyboardEntryEnd: `End of social panel`,
       loading: `Loading social panel`,
+      maintenance: `Epic Social is currently down for maintenance`,
       loadError: {
         title: `Couldn't load the social panel`,
         message: `Check your connection and try again.`,
@@ -2596,7 +3244,7 @@ var m = e(t()),
       },
     },
   },
-  De = {
+  je = {
     achievements_19847: `trophies, trophy, achievments, acheivements`,
     action_1216: `actions, aciton, actoin, hackandslash`,
     actionadventure_1336: `adventureaction, actionadventures`,
@@ -2647,7 +3295,7 @@ var m = e(t()),
     turnbasedstrategy_1088: `tbs, turnbasedstrategies, srpg`,
     vr_1179: `virtualreality, pcvr`,
   },
-  Oe = {
+  Me = {
     back: `Back to tools`,
     heading: {
       media: `Media`,
@@ -2834,7 +3482,7 @@ var m = e(t()),
       },
     },
   },
-  ke = {
+  Ne = {
     develop: {
       navAria: `Develop sections`,
       tabs: { engines: `Tools`, projects: `Projects`, fab: `Fab`, news: `News`, learn: `Learn` },
@@ -3389,7 +4037,7 @@ var m = e(t()),
       removeAria: `Remove {{plugin}}`,
     },
   },
-  Ae = {
+  Pe = {
     releaseHeading: `<version>Version {{version}}</version><date>{{date}}</date>`,
     category: { update: `Update`, fix: `Bug fix` },
     doNotShowAgain: `Don't show again`,
@@ -3400,20 +4048,20 @@ var m = e(t()),
     releaseNotes: `Release notes`,
     versionRail: `Versions`,
   },
-  je = /\{\s*[A-Za-z_]\w*\s*,\s*plural\s*,/,
-  Me = /^\s*\{\s*([A-Za-z_]\w*)\s*,\s*plural\s*,/,
+  Fe = /\{\s*[A-Za-z_]\w*\s*,\s*plural\s*,/,
+  Ie = /^\s*\{\s*([A-Za-z_]\w*)\s*,\s*plural\s*,/,
   L = /=\d+|zero|one|two|few|many|other/y,
   R = /\{\s*([A-Za-z_]\w*)\s*(?:,\s*number\s*)?\}/y,
   z = 1e3,
-  Ne = /^(.*)_(zero|one|two|few|many|other)$/;
-function Pe(e) {
-  return typeof e == `string` && je.test(e);
+  Le = /^(.*)_(zero|one|two|few|many|other)$/;
+function Re(e) {
+  return typeof e == `string` && Fe.test(e);
 }
 function B(e, t) {
   for (; t < e.length && /\s/.test(e[t]); ) t++;
   return t;
 }
-function Fe(e, t) {
+function ze(e, t) {
   let n = ``,
     r = t;
   for (; r < e.length; ) {
@@ -3438,8 +4086,8 @@ function Fe(e, t) {
   }
   return null;
 }
-function Ie(e) {
-  let t = Me.exec(e);
+function Be(e) {
+  let t = Ie.exec(e);
   if (!t || t[1] !== `count`) return null;
   let n = {},
     r = t[0].length;
@@ -3447,15 +4095,15 @@ function Ie(e) {
     L.lastIndex = r;
     let t = L.exec(e);
     if (!t || ((r = B(e, L.lastIndex)), e[r] !== `{`)) return null;
-    let i = Fe(e, r + 1);
+    let i = ze(e, r + 1);
     if (!i) return null;
     (n[t[0]] = i.text), (r = i.end);
   }
   return B(e, r + 1) !== e.length || n.other === void 0 ? null : n;
 }
-var Le = new Map();
-function Re(e) {
-  let t = Le.get(e);
+var Ve = new Map();
+function He(e) {
+  let t = Ve.get(e);
   if (t) return t;
   let n = null;
   try {
@@ -3476,12 +4124,12 @@ function Re(e) {
       return i.get(t) === 1 ? t : null;
     },
   };
-  return Le.set(e, a), a;
+  return Ve.set(e, a), a;
 }
-function ze(e, t, n) {
-  let r = Re(e),
+function Ue(e, t, n) {
+  let r = He(e),
     i = [],
-    a = t === void 0 ? null : Ie(t);
+    a = t === void 0 ? null : Be(t);
   if (a) {
     let e = {};
     for (let t of r.categories) e[t] = a[t] ?? a.other;
@@ -3497,7 +4145,7 @@ function ze(e, t, n) {
   if (n.other !== void 0) for (let e of r.categories) o[e] ??= n.other;
   return { forms: o, problems: i };
 }
-function Be(e, t) {
+function We(e, t) {
   let n = {},
     r = new Map(),
     i = (e) => {
@@ -3507,35 +4155,35 @@ function Be(e, t) {
       return r.set(e, n), n;
     };
   for (let [e, r] of t) {
-    if (Pe(r)) {
+    if (Re(r)) {
       i(e).icu = r;
       continue;
     }
-    let t = typeof r == `string` ? Ne.exec(e) : null;
+    let t = typeof r == `string` ? Le.exec(e) : null;
     t ? (i(t[1]).suffixes[t[2]] = r) : (n[e] = r);
   }
   let a = [];
   for (let [t, { icu: i, suffixes: o }] of r) {
-    let r = ze(e, i, o);
+    let r = Ue(e, i, o);
     for (let [e, i] of Object.entries(r.forms)) n[`${t}_${e}`] = i;
     for (let e of r.problems) a.push({ base: t, problem: e });
   }
   return { out: n, problems: a };
 }
-function Ve(e, t, n = ``, r = []) {
+function Ge(e, t, n = ``, r = []) {
   let i = {},
     a = [];
   for (let [o, s] of Object.entries(t))
     typeof s == `object` && s && !Array.isArray(s)
-      ? (i[o] = Ve(e, s, `${n}${o}.`, r).catalog)
+      ? (i[o] = Ge(e, s, `${n}${o}.`, r).catalog)
       : a.push([o, s]);
-  let o = Be(e, a);
+  let o = We(e, a);
   for (let { base: e, problem: t } of o.problems)
     r.push(t === `unreadable` ? `${n}${e}` : `${n}${e} ${t}`);
   return { catalog: { ...i, ...o.out }, problems: r };
 }
-function He(e, t, n) {
-  let { catalog: r, problems: i } = Ve(e, n);
+function Ke(e, t, n) {
+  let { catalog: r, problems: i } = Ge(e, n);
   return (
     i.length > 0 &&
       a(`warn`, `I18n.PluralUnreadable`, `unusable plural strings or branches in ${e}/${t}`, {
@@ -3545,38 +4193,46 @@ function He(e, t, n) {
     r
   );
 }
-var Ue = [],
-  We = `common`,
-  Ge = {
+var qe = [],
+  Je = `common`,
+  Ye = {
     en: Object.fromEntries(
       Object.entries({
         app: de,
         auth: fe,
         common: pe,
-        downloads: me,
-        errors: he,
-        eula: ge,
-        externalLibrary: _e,
-        fab: ve,
-        feedback: ye,
-        ftue: be,
-        games: xe,
-        importScan: Se,
-        library: Ce,
-        partner: we,
-        settings: Te,
-        social: Ee,
-        tagSynonyms: De,
-        uePdp: Oe,
-        unrealEngine: ke,
-        whatsNew: Ae,
-      }).map(([e, t]) => [e, He(`en`, e, t)]),
+        controller: me,
+        controllerButtons: he,
+        controllerImport: ge,
+        controllerPane: _e,
+        downloads: ve,
+        errors: ye,
+        eula: be,
+        externalLibrary: xe,
+        fab: Se,
+        feedback: Ce,
+        ftue: we,
+        games: Te,
+        importScan: Ee,
+        library: De,
+        partner: Oe,
+        settings: ke,
+        social: Ae,
+        tagSynonyms: je,
+        uePdp: Me,
+        unrealEngine: Ne,
+        whatsNew: Pe,
+      }).map(([e, t]) => [e, Ke(`en`, e, t)]),
     ),
   },
-  Ke = [
+  Xe = [
     `app`,
     `auth`,
     `common`,
+    `controller`,
+    `controllerButtons`,
+    `controllerImport`,
+    `controllerPane`,
     `downloads`,
     `errors`,
     `eula`,
@@ -3599,15 +4255,15 @@ var Ue = [],
     `ar.bg.cs.da.de.en.es.es-MX.fi.fil.fr.hi.hu.id.it.ja.ko.ms.nl.no.pl.pt.pt-BR.ro.ru.sv.th.tr.uk.vi.zh-CN.zh-Hant`.split(
       `.`,
     );
-function qe(e) {
+function Ze(e) {
   return V.includes(e);
 }
-var Je = V.filter((e) => Ue.includes(e));
-function Ye(e) {
-  return !Je.includes(e);
+var Qe = V.filter((e) => qe.includes(e));
+function $e(e) {
+  return !Qe.includes(e);
 }
-var Xe = V.filter(Ye),
-  Ze = {
+var et = V.filter($e),
+  tt = {
     ar: `rtl`,
     bg: `ltr`,
     cs: `ltr`,
@@ -3641,16 +4297,16 @@ var Xe = V.filter(Ye),
     "zh-CN": `ltr`,
     "zh-Hant": `ltr`,
   };
-V.filter((e) => Ze[e] === `rtl`);
-function Qe(e) {
+V.filter((e) => tt[e] === `rtl`);
+function nt(e) {
   let t = G(e);
-  return t ? Ze[t] : `ltr`;
+  return t ? tt[t] : `ltr`;
 }
-function $e() {
+function rt() {
   return typeof document > `u` ? null : document.documentElement.dir === `rtl` ? `rtl` : `ltr`;
 }
 var H = `debug.forceDirection`;
-function et() {
+function it() {
   try {
     let e = localStorage.getItem(H);
     return e === `rtl` || e === `ltr` ? e : null;
@@ -3658,13 +4314,13 @@ function et() {
     return null;
   }
 }
-function tt(e) {
+function at(e) {
   try {
     e === null ? localStorage.removeItem(H) : localStorage.setItem(H, e);
   } catch {}
 }
 function U(e) {
-  return et() ?? Qe(e);
+  return it() ?? nt(e);
 }
 function W(e) {
   let t = U(e);
@@ -3673,7 +4329,7 @@ function W(e) {
     r = G(e) ?? `en`;
   return n.lang !== r && (n.lang = r), n.dir !== t && (n.dir = t), t;
 }
-var nt = {
+var ot = {
     ar: `العربية`,
     bg: `Български`,
     cs: `Čeština`,
@@ -3707,99 +4363,124 @@ var nt = {
     "zh-CN": `简体中文`,
     "zh-Hant": `繁體中文`,
   },
-  rt = `i18n.lastApplied`,
-  it = Object.assign({
+  st = `i18n.lastApplied`,
+  ct = Object.assign({
     "./locales/ar/app.json": () =>
       s(
-        () => import(`./locale-ar.js`).then((e) => e.S).then((e) => e.default),
+        () => import(`./locale-ar.js`).then((e) => e.D).then((e) => e.default),
         __vite__mapDeps([0, 1]),
       ),
     "./locales/ar/auth.json": () =>
       s(
-        () => import(`./locale-ar.js`).then((e) => e.x).then((e) => e.default),
+        () => import(`./locale-ar.js`).then((e) => e.E).then((e) => e.default),
         __vite__mapDeps([0, 1]),
       ),
     "./locales/ar/common.json": () =>
       s(
-        () => import(`./locale-ar.js`).then((e) => e.b).then((e) => e.default),
+        () => import(`./locale-ar.js`).then((e) => e.T).then((e) => e.default),
+        __vite__mapDeps([0, 1]),
+      ),
+    "./locales/ar/controller.json": () =>
+      s(
+        () => import(`./locale-ar.js`).then((e) => e.w).then((e) => e.default),
+        __vite__mapDeps([0, 1]),
+      ),
+    "./locales/ar/controllerButtons.json": () =>
+      s(
+        () => import(`./locale-ar.js`).then((e) => e.C).then((e) => e.default),
+        __vite__mapDeps([0, 1]),
+      ),
+    "./locales/ar/controllerImport.json": () =>
+      s(
+        () => import(`./locale-ar.js`).then((e) => e.S).then((e) => e.default),
+        __vite__mapDeps([0, 1]),
+      ),
+    "./locales/ar/controllerPane.json": () =>
+      s(
+        () => import(`./locale-ar.js`).then((e) => e.x).then((e) => e.default),
         __vite__mapDeps([0, 1]),
       ),
     "./locales/ar/downloads.json": () =>
       s(
-        () => import(`./locale-ar.js`).then((e) => e.y).then((e) => e.default),
+        () => import(`./locale-ar.js`).then((e) => e.b).then((e) => e.default),
         __vite__mapDeps([0, 1]),
       ),
     "./locales/ar/errors.json": () =>
       s(
-        () => import(`./locale-ar.js`).then((e) => e.v).then((e) => e.default),
+        () => import(`./locale-ar.js`).then((e) => e.y).then((e) => e.default),
         __vite__mapDeps([0, 1]),
       ),
     "./locales/ar/eula.json": () =>
       s(
-        () => import(`./locale-ar.js`).then((e) => e._).then((e) => e.default),
+        () => import(`./locale-ar.js`).then((e) => e.v).then((e) => e.default),
         __vite__mapDeps([0, 1]),
       ),
     "./locales/ar/externalLibrary.json": () =>
       s(
-        () => import(`./locale-ar.js`).then((e) => e.g).then((e) => e.default),
+        () => import(`./locale-ar.js`).then((e) => e._).then((e) => e.default),
         __vite__mapDeps([0, 1]),
       ),
     "./locales/ar/fab.json": () =>
       s(
-        () => import(`./locale-ar.js`).then((e) => e.h).then((e) => e.default),
+        () => import(`./locale-ar.js`).then((e) => e.g).then((e) => e.default),
         __vite__mapDeps([0, 1]),
       ),
     "./locales/ar/feedback.json": () =>
       s(
-        () => import(`./locale-ar.js`).then((e) => e.m).then((e) => e.default),
+        () => import(`./locale-ar.js`).then((e) => e.h).then((e) => e.default),
         __vite__mapDeps([0, 1]),
       ),
     "./locales/ar/ftue.json": () =>
       s(
-        () => import(`./locale-ar.js`).then((e) => e.p).then((e) => e.default),
+        () => import(`./locale-ar.js`).then((e) => e.m).then((e) => e.default),
         __vite__mapDeps([0, 1]),
       ),
     "./locales/ar/games.json": () =>
       s(
-        () => import(`./locale-ar.js`).then((e) => e.f).then((e) => e.default),
+        () => import(`./locale-ar.js`).then((e) => e.p).then((e) => e.default),
         __vite__mapDeps([0, 1]),
       ),
     "./locales/ar/importScan.json": () =>
       s(
-        () => import(`./locale-ar.js`).then((e) => e.d).then((e) => e.default),
+        () => import(`./locale-ar.js`).then((e) => e.f).then((e) => e.default),
         __vite__mapDeps([0, 1]),
       ),
     "./locales/ar/installer.json": () =>
       s(
-        () => import(`./locale-ar.js`).then((e) => e.u).then((e) => e.default),
+        () => import(`./locale-ar.js`).then((e) => e.d).then((e) => e.default),
         __vite__mapDeps([0, 1]),
       ),
     "./locales/ar/library.json": () =>
       s(
-        () => import(`./locale-ar.js`).then((e) => e.l).then((e) => e.default),
+        () => import(`./locale-ar.js`).then((e) => e.u).then((e) => e.default),
         __vite__mapDeps([0, 1]),
       ),
     "./locales/ar/macos.json": () =>
       s(
-        () => import(`./locale-ar.js`).then((e) => e.c).then((e) => e.default),
+        () => import(`./locale-ar.js`).then((e) => e.l).then((e) => e.default),
         __vite__mapDeps([0, 1]),
       ),
     "./locales/ar/partner.json": () =>
       s(
-        () => import(`./locale-ar.js`).then((e) => e.s).then((e) => e.default),
+        () => import(`./locale-ar.js`).then((e) => e.c).then((e) => e.default),
         __vite__mapDeps([0, 1]),
       ),
     "./locales/ar/settings.json": () =>
       s(
-        () => import(`./locale-ar.js`).then((e) => e.o).then((e) => e.default),
+        () => import(`./locale-ar.js`).then((e) => e.s).then((e) => e.default),
         __vite__mapDeps([0, 1]),
       ),
     "./locales/ar/social.json": () =>
       s(
-        () => import(`./locale-ar.js`).then((e) => e.a).then((e) => e.default),
+        () => import(`./locale-ar.js`).then((e) => e.o).then((e) => e.default),
         __vite__mapDeps([0, 1]),
       ),
     "./locales/ar/system.json": () =>
+      s(
+        () => import(`./locale-ar.js`).then((e) => e.a).then((e) => e.default),
+        __vite__mapDeps([0, 1]),
+      ),
+    "./locales/ar/tagSynonyms.json": () =>
       s(
         () => import(`./locale-ar.js`).then((e) => e.i).then((e) => e.default),
         __vite__mapDeps([0, 1]),
@@ -3821,95 +4502,120 @@ var nt = {
       ),
     "./locales/bg/app.json": () =>
       s(
-        () => import(`./locale-bg.js`).then((e) => e.S).then((e) => e.default),
+        () => import(`./locale-bg.js`).then((e) => e.D).then((e) => e.default),
         __vite__mapDeps([2, 1]),
       ),
     "./locales/bg/auth.json": () =>
       s(
-        () => import(`./locale-bg.js`).then((e) => e.x).then((e) => e.default),
+        () => import(`./locale-bg.js`).then((e) => e.E).then((e) => e.default),
         __vite__mapDeps([2, 1]),
       ),
     "./locales/bg/common.json": () =>
       s(
-        () => import(`./locale-bg.js`).then((e) => e.b).then((e) => e.default),
+        () => import(`./locale-bg.js`).then((e) => e.T).then((e) => e.default),
+        __vite__mapDeps([2, 1]),
+      ),
+    "./locales/bg/controller.json": () =>
+      s(
+        () => import(`./locale-bg.js`).then((e) => e.w).then((e) => e.default),
+        __vite__mapDeps([2, 1]),
+      ),
+    "./locales/bg/controllerButtons.json": () =>
+      s(
+        () => import(`./locale-bg.js`).then((e) => e.C).then((e) => e.default),
+        __vite__mapDeps([2, 1]),
+      ),
+    "./locales/bg/controllerImport.json": () =>
+      s(
+        () => import(`./locale-bg.js`).then((e) => e.S).then((e) => e.default),
+        __vite__mapDeps([2, 1]),
+      ),
+    "./locales/bg/controllerPane.json": () =>
+      s(
+        () => import(`./locale-bg.js`).then((e) => e.x).then((e) => e.default),
         __vite__mapDeps([2, 1]),
       ),
     "./locales/bg/downloads.json": () =>
       s(
-        () => import(`./locale-bg.js`).then((e) => e.y).then((e) => e.default),
+        () => import(`./locale-bg.js`).then((e) => e.b).then((e) => e.default),
         __vite__mapDeps([2, 1]),
       ),
     "./locales/bg/errors.json": () =>
       s(
-        () => import(`./locale-bg.js`).then((e) => e.v).then((e) => e.default),
+        () => import(`./locale-bg.js`).then((e) => e.y).then((e) => e.default),
         __vite__mapDeps([2, 1]),
       ),
     "./locales/bg/eula.json": () =>
       s(
-        () => import(`./locale-bg.js`).then((e) => e._).then((e) => e.default),
+        () => import(`./locale-bg.js`).then((e) => e.v).then((e) => e.default),
         __vite__mapDeps([2, 1]),
       ),
     "./locales/bg/externalLibrary.json": () =>
       s(
-        () => import(`./locale-bg.js`).then((e) => e.g).then((e) => e.default),
+        () => import(`./locale-bg.js`).then((e) => e._).then((e) => e.default),
         __vite__mapDeps([2, 1]),
       ),
     "./locales/bg/fab.json": () =>
       s(
-        () => import(`./locale-bg.js`).then((e) => e.h).then((e) => e.default),
+        () => import(`./locale-bg.js`).then((e) => e.g).then((e) => e.default),
         __vite__mapDeps([2, 1]),
       ),
     "./locales/bg/feedback.json": () =>
       s(
-        () => import(`./locale-bg.js`).then((e) => e.m).then((e) => e.default),
+        () => import(`./locale-bg.js`).then((e) => e.h).then((e) => e.default),
         __vite__mapDeps([2, 1]),
       ),
     "./locales/bg/ftue.json": () =>
       s(
-        () => import(`./locale-bg.js`).then((e) => e.p).then((e) => e.default),
+        () => import(`./locale-bg.js`).then((e) => e.m).then((e) => e.default),
         __vite__mapDeps([2, 1]),
       ),
     "./locales/bg/games.json": () =>
       s(
-        () => import(`./locale-bg.js`).then((e) => e.f).then((e) => e.default),
+        () => import(`./locale-bg.js`).then((e) => e.p).then((e) => e.default),
         __vite__mapDeps([2, 1]),
       ),
     "./locales/bg/importScan.json": () =>
       s(
-        () => import(`./locale-bg.js`).then((e) => e.d).then((e) => e.default),
+        () => import(`./locale-bg.js`).then((e) => e.f).then((e) => e.default),
         __vite__mapDeps([2, 1]),
       ),
     "./locales/bg/installer.json": () =>
       s(
-        () => import(`./locale-bg.js`).then((e) => e.u).then((e) => e.default),
+        () => import(`./locale-bg.js`).then((e) => e.d).then((e) => e.default),
         __vite__mapDeps([2, 1]),
       ),
     "./locales/bg/library.json": () =>
       s(
-        () => import(`./locale-bg.js`).then((e) => e.l).then((e) => e.default),
+        () => import(`./locale-bg.js`).then((e) => e.u).then((e) => e.default),
         __vite__mapDeps([2, 1]),
       ),
     "./locales/bg/macos.json": () =>
       s(
-        () => import(`./locale-bg.js`).then((e) => e.c).then((e) => e.default),
+        () => import(`./locale-bg.js`).then((e) => e.l).then((e) => e.default),
         __vite__mapDeps([2, 1]),
       ),
     "./locales/bg/partner.json": () =>
       s(
-        () => import(`./locale-bg.js`).then((e) => e.s).then((e) => e.default),
+        () => import(`./locale-bg.js`).then((e) => e.c).then((e) => e.default),
         __vite__mapDeps([2, 1]),
       ),
     "./locales/bg/settings.json": () =>
       s(
-        () => import(`./locale-bg.js`).then((e) => e.o).then((e) => e.default),
+        () => import(`./locale-bg.js`).then((e) => e.s).then((e) => e.default),
         __vite__mapDeps([2, 1]),
       ),
     "./locales/bg/social.json": () =>
       s(
-        () => import(`./locale-bg.js`).then((e) => e.a).then((e) => e.default),
+        () => import(`./locale-bg.js`).then((e) => e.o).then((e) => e.default),
         __vite__mapDeps([2, 1]),
       ),
     "./locales/bg/system.json": () =>
+      s(
+        () => import(`./locale-bg.js`).then((e) => e.a).then((e) => e.default),
+        __vite__mapDeps([2, 1]),
+      ),
+    "./locales/bg/tagSynonyms.json": () =>
       s(
         () => import(`./locale-bg.js`).then((e) => e.i).then((e) => e.default),
         __vite__mapDeps([2, 1]),
@@ -3931,95 +4637,120 @@ var nt = {
       ),
     "./locales/cs/app.json": () =>
       s(
-        () => import(`./locale-cs.js`).then((e) => e.S).then((e) => e.default),
+        () => import(`./locale-cs.js`).then((e) => e.D).then((e) => e.default),
         __vite__mapDeps([3, 1]),
       ),
     "./locales/cs/auth.json": () =>
       s(
-        () => import(`./locale-cs.js`).then((e) => e.x).then((e) => e.default),
+        () => import(`./locale-cs.js`).then((e) => e.E).then((e) => e.default),
         __vite__mapDeps([3, 1]),
       ),
     "./locales/cs/common.json": () =>
       s(
-        () => import(`./locale-cs.js`).then((e) => e.b).then((e) => e.default),
+        () => import(`./locale-cs.js`).then((e) => e.T).then((e) => e.default),
+        __vite__mapDeps([3, 1]),
+      ),
+    "./locales/cs/controller.json": () =>
+      s(
+        () => import(`./locale-cs.js`).then((e) => e.w).then((e) => e.default),
+        __vite__mapDeps([3, 1]),
+      ),
+    "./locales/cs/controllerButtons.json": () =>
+      s(
+        () => import(`./locale-cs.js`).then((e) => e.C).then((e) => e.default),
+        __vite__mapDeps([3, 1]),
+      ),
+    "./locales/cs/controllerImport.json": () =>
+      s(
+        () => import(`./locale-cs.js`).then((e) => e.S).then((e) => e.default),
+        __vite__mapDeps([3, 1]),
+      ),
+    "./locales/cs/controllerPane.json": () =>
+      s(
+        () => import(`./locale-cs.js`).then((e) => e.x).then((e) => e.default),
         __vite__mapDeps([3, 1]),
       ),
     "./locales/cs/downloads.json": () =>
       s(
-        () => import(`./locale-cs.js`).then((e) => e.y).then((e) => e.default),
+        () => import(`./locale-cs.js`).then((e) => e.b).then((e) => e.default),
         __vite__mapDeps([3, 1]),
       ),
     "./locales/cs/errors.json": () =>
       s(
-        () => import(`./locale-cs.js`).then((e) => e.v).then((e) => e.default),
+        () => import(`./locale-cs.js`).then((e) => e.y).then((e) => e.default),
         __vite__mapDeps([3, 1]),
       ),
     "./locales/cs/eula.json": () =>
       s(
-        () => import(`./locale-cs.js`).then((e) => e._).then((e) => e.default),
+        () => import(`./locale-cs.js`).then((e) => e.v).then((e) => e.default),
         __vite__mapDeps([3, 1]),
       ),
     "./locales/cs/externalLibrary.json": () =>
       s(
-        () => import(`./locale-cs.js`).then((e) => e.g).then((e) => e.default),
+        () => import(`./locale-cs.js`).then((e) => e._).then((e) => e.default),
         __vite__mapDeps([3, 1]),
       ),
     "./locales/cs/fab.json": () =>
       s(
-        () => import(`./locale-cs.js`).then((e) => e.h).then((e) => e.default),
+        () => import(`./locale-cs.js`).then((e) => e.g).then((e) => e.default),
         __vite__mapDeps([3, 1]),
       ),
     "./locales/cs/feedback.json": () =>
       s(
-        () => import(`./locale-cs.js`).then((e) => e.m).then((e) => e.default),
+        () => import(`./locale-cs.js`).then((e) => e.h).then((e) => e.default),
         __vite__mapDeps([3, 1]),
       ),
     "./locales/cs/ftue.json": () =>
       s(
-        () => import(`./locale-cs.js`).then((e) => e.p).then((e) => e.default),
+        () => import(`./locale-cs.js`).then((e) => e.m).then((e) => e.default),
         __vite__mapDeps([3, 1]),
       ),
     "./locales/cs/games.json": () =>
       s(
-        () => import(`./locale-cs.js`).then((e) => e.f).then((e) => e.default),
+        () => import(`./locale-cs.js`).then((e) => e.p).then((e) => e.default),
         __vite__mapDeps([3, 1]),
       ),
     "./locales/cs/importScan.json": () =>
       s(
-        () => import(`./locale-cs.js`).then((e) => e.d).then((e) => e.default),
+        () => import(`./locale-cs.js`).then((e) => e.f).then((e) => e.default),
         __vite__mapDeps([3, 1]),
       ),
     "./locales/cs/installer.json": () =>
       s(
-        () => import(`./locale-cs.js`).then((e) => e.u).then((e) => e.default),
+        () => import(`./locale-cs.js`).then((e) => e.d).then((e) => e.default),
         __vite__mapDeps([3, 1]),
       ),
     "./locales/cs/library.json": () =>
       s(
-        () => import(`./locale-cs.js`).then((e) => e.l).then((e) => e.default),
+        () => import(`./locale-cs.js`).then((e) => e.u).then((e) => e.default),
         __vite__mapDeps([3, 1]),
       ),
     "./locales/cs/macos.json": () =>
       s(
-        () => import(`./locale-cs.js`).then((e) => e.c).then((e) => e.default),
+        () => import(`./locale-cs.js`).then((e) => e.l).then((e) => e.default),
         __vite__mapDeps([3, 1]),
       ),
     "./locales/cs/partner.json": () =>
       s(
-        () => import(`./locale-cs.js`).then((e) => e.s).then((e) => e.default),
+        () => import(`./locale-cs.js`).then((e) => e.c).then((e) => e.default),
         __vite__mapDeps([3, 1]),
       ),
     "./locales/cs/settings.json": () =>
       s(
-        () => import(`./locale-cs.js`).then((e) => e.o).then((e) => e.default),
+        () => import(`./locale-cs.js`).then((e) => e.s).then((e) => e.default),
         __vite__mapDeps([3, 1]),
       ),
     "./locales/cs/social.json": () =>
       s(
-        () => import(`./locale-cs.js`).then((e) => e.a).then((e) => e.default),
+        () => import(`./locale-cs.js`).then((e) => e.o).then((e) => e.default),
         __vite__mapDeps([3, 1]),
       ),
     "./locales/cs/system.json": () =>
+      s(
+        () => import(`./locale-cs.js`).then((e) => e.a).then((e) => e.default),
+        __vite__mapDeps([3, 1]),
+      ),
+    "./locales/cs/tagSynonyms.json": () =>
       s(
         () => import(`./locale-cs.js`).then((e) => e.i).then((e) => e.default),
         __vite__mapDeps([3, 1]),
@@ -4041,95 +4772,120 @@ var nt = {
       ),
     "./locales/da/app.json": () =>
       s(
-        () => import(`./locale-da.js`).then((e) => e.S).then((e) => e.default),
+        () => import(`./locale-da.js`).then((e) => e.D).then((e) => e.default),
         __vite__mapDeps([4, 1]),
       ),
     "./locales/da/auth.json": () =>
       s(
-        () => import(`./locale-da.js`).then((e) => e.x).then((e) => e.default),
+        () => import(`./locale-da.js`).then((e) => e.E).then((e) => e.default),
         __vite__mapDeps([4, 1]),
       ),
     "./locales/da/common.json": () =>
       s(
-        () => import(`./locale-da.js`).then((e) => e.b).then((e) => e.default),
+        () => import(`./locale-da.js`).then((e) => e.T).then((e) => e.default),
+        __vite__mapDeps([4, 1]),
+      ),
+    "./locales/da/controller.json": () =>
+      s(
+        () => import(`./locale-da.js`).then((e) => e.w).then((e) => e.default),
+        __vite__mapDeps([4, 1]),
+      ),
+    "./locales/da/controllerButtons.json": () =>
+      s(
+        () => import(`./locale-da.js`).then((e) => e.C).then((e) => e.default),
+        __vite__mapDeps([4, 1]),
+      ),
+    "./locales/da/controllerImport.json": () =>
+      s(
+        () => import(`./locale-da.js`).then((e) => e.S).then((e) => e.default),
+        __vite__mapDeps([4, 1]),
+      ),
+    "./locales/da/controllerPane.json": () =>
+      s(
+        () => import(`./locale-da.js`).then((e) => e.x).then((e) => e.default),
         __vite__mapDeps([4, 1]),
       ),
     "./locales/da/downloads.json": () =>
       s(
-        () => import(`./locale-da.js`).then((e) => e.y).then((e) => e.default),
+        () => import(`./locale-da.js`).then((e) => e.b).then((e) => e.default),
         __vite__mapDeps([4, 1]),
       ),
     "./locales/da/errors.json": () =>
       s(
-        () => import(`./locale-da.js`).then((e) => e.v).then((e) => e.default),
+        () => import(`./locale-da.js`).then((e) => e.y).then((e) => e.default),
         __vite__mapDeps([4, 1]),
       ),
     "./locales/da/eula.json": () =>
       s(
-        () => import(`./locale-da.js`).then((e) => e._).then((e) => e.default),
+        () => import(`./locale-da.js`).then((e) => e.v).then((e) => e.default),
         __vite__mapDeps([4, 1]),
       ),
     "./locales/da/externalLibrary.json": () =>
       s(
-        () => import(`./locale-da.js`).then((e) => e.g).then((e) => e.default),
+        () => import(`./locale-da.js`).then((e) => e._).then((e) => e.default),
         __vite__mapDeps([4, 1]),
       ),
     "./locales/da/fab.json": () =>
       s(
-        () => import(`./locale-da.js`).then((e) => e.h).then((e) => e.default),
+        () => import(`./locale-da.js`).then((e) => e.g).then((e) => e.default),
         __vite__mapDeps([4, 1]),
       ),
     "./locales/da/feedback.json": () =>
       s(
-        () => import(`./locale-da.js`).then((e) => e.m).then((e) => e.default),
+        () => import(`./locale-da.js`).then((e) => e.h).then((e) => e.default),
         __vite__mapDeps([4, 1]),
       ),
     "./locales/da/ftue.json": () =>
       s(
-        () => import(`./locale-da.js`).then((e) => e.p).then((e) => e.default),
+        () => import(`./locale-da.js`).then((e) => e.m).then((e) => e.default),
         __vite__mapDeps([4, 1]),
       ),
     "./locales/da/games.json": () =>
       s(
-        () => import(`./locale-da.js`).then((e) => e.f).then((e) => e.default),
+        () => import(`./locale-da.js`).then((e) => e.p).then((e) => e.default),
         __vite__mapDeps([4, 1]),
       ),
     "./locales/da/importScan.json": () =>
       s(
-        () => import(`./locale-da.js`).then((e) => e.d).then((e) => e.default),
+        () => import(`./locale-da.js`).then((e) => e.f).then((e) => e.default),
         __vite__mapDeps([4, 1]),
       ),
     "./locales/da/installer.json": () =>
       s(
-        () => import(`./locale-da.js`).then((e) => e.u).then((e) => e.default),
+        () => import(`./locale-da.js`).then((e) => e.d).then((e) => e.default),
         __vite__mapDeps([4, 1]),
       ),
     "./locales/da/library.json": () =>
       s(
-        () => import(`./locale-da.js`).then((e) => e.l).then((e) => e.default),
+        () => import(`./locale-da.js`).then((e) => e.u).then((e) => e.default),
         __vite__mapDeps([4, 1]),
       ),
     "./locales/da/macos.json": () =>
       s(
-        () => import(`./locale-da.js`).then((e) => e.c).then((e) => e.default),
+        () => import(`./locale-da.js`).then((e) => e.l).then((e) => e.default),
         __vite__mapDeps([4, 1]),
       ),
     "./locales/da/partner.json": () =>
       s(
-        () => import(`./locale-da.js`).then((e) => e.s).then((e) => e.default),
+        () => import(`./locale-da.js`).then((e) => e.c).then((e) => e.default),
         __vite__mapDeps([4, 1]),
       ),
     "./locales/da/settings.json": () =>
       s(
-        () => import(`./locale-da.js`).then((e) => e.o).then((e) => e.default),
+        () => import(`./locale-da.js`).then((e) => e.s).then((e) => e.default),
         __vite__mapDeps([4, 1]),
       ),
     "./locales/da/social.json": () =>
       s(
-        () => import(`./locale-da.js`).then((e) => e.a).then((e) => e.default),
+        () => import(`./locale-da.js`).then((e) => e.o).then((e) => e.default),
         __vite__mapDeps([4, 1]),
       ),
     "./locales/da/system.json": () =>
+      s(
+        () => import(`./locale-da.js`).then((e) => e.a).then((e) => e.default),
+        __vite__mapDeps([4, 1]),
+      ),
+    "./locales/da/tagSynonyms.json": () =>
       s(
         () => import(`./locale-da.js`).then((e) => e.i).then((e) => e.default),
         __vite__mapDeps([4, 1]),
@@ -4151,95 +4907,120 @@ var nt = {
       ),
     "./locales/de/app.json": () =>
       s(
-        () => import(`./locale-de.js`).then((e) => e.S).then((e) => e.default),
+        () => import(`./locale-de.js`).then((e) => e.D).then((e) => e.default),
         __vite__mapDeps([5, 1]),
       ),
     "./locales/de/auth.json": () =>
       s(
-        () => import(`./locale-de.js`).then((e) => e.x).then((e) => e.default),
+        () => import(`./locale-de.js`).then((e) => e.E).then((e) => e.default),
         __vite__mapDeps([5, 1]),
       ),
     "./locales/de/common.json": () =>
       s(
-        () => import(`./locale-de.js`).then((e) => e.b).then((e) => e.default),
+        () => import(`./locale-de.js`).then((e) => e.T).then((e) => e.default),
+        __vite__mapDeps([5, 1]),
+      ),
+    "./locales/de/controller.json": () =>
+      s(
+        () => import(`./locale-de.js`).then((e) => e.w).then((e) => e.default),
+        __vite__mapDeps([5, 1]),
+      ),
+    "./locales/de/controllerButtons.json": () =>
+      s(
+        () => import(`./locale-de.js`).then((e) => e.C).then((e) => e.default),
+        __vite__mapDeps([5, 1]),
+      ),
+    "./locales/de/controllerImport.json": () =>
+      s(
+        () => import(`./locale-de.js`).then((e) => e.S).then((e) => e.default),
+        __vite__mapDeps([5, 1]),
+      ),
+    "./locales/de/controllerPane.json": () =>
+      s(
+        () => import(`./locale-de.js`).then((e) => e.x).then((e) => e.default),
         __vite__mapDeps([5, 1]),
       ),
     "./locales/de/downloads.json": () =>
       s(
-        () => import(`./locale-de.js`).then((e) => e.y).then((e) => e.default),
+        () => import(`./locale-de.js`).then((e) => e.b).then((e) => e.default),
         __vite__mapDeps([5, 1]),
       ),
     "./locales/de/errors.json": () =>
       s(
-        () => import(`./locale-de.js`).then((e) => e.v).then((e) => e.default),
+        () => import(`./locale-de.js`).then((e) => e.y).then((e) => e.default),
         __vite__mapDeps([5, 1]),
       ),
     "./locales/de/eula.json": () =>
       s(
-        () => import(`./locale-de.js`).then((e) => e._).then((e) => e.default),
+        () => import(`./locale-de.js`).then((e) => e.v).then((e) => e.default),
         __vite__mapDeps([5, 1]),
       ),
     "./locales/de/externalLibrary.json": () =>
       s(
-        () => import(`./locale-de.js`).then((e) => e.g).then((e) => e.default),
+        () => import(`./locale-de.js`).then((e) => e._).then((e) => e.default),
         __vite__mapDeps([5, 1]),
       ),
     "./locales/de/fab.json": () =>
       s(
-        () => import(`./locale-de.js`).then((e) => e.h).then((e) => e.default),
+        () => import(`./locale-de.js`).then((e) => e.g).then((e) => e.default),
         __vite__mapDeps([5, 1]),
       ),
     "./locales/de/feedback.json": () =>
       s(
-        () => import(`./locale-de.js`).then((e) => e.m).then((e) => e.default),
+        () => import(`./locale-de.js`).then((e) => e.h).then((e) => e.default),
         __vite__mapDeps([5, 1]),
       ),
     "./locales/de/ftue.json": () =>
       s(
-        () => import(`./locale-de.js`).then((e) => e.p).then((e) => e.default),
+        () => import(`./locale-de.js`).then((e) => e.m).then((e) => e.default),
         __vite__mapDeps([5, 1]),
       ),
     "./locales/de/games.json": () =>
       s(
-        () => import(`./locale-de.js`).then((e) => e.f).then((e) => e.default),
+        () => import(`./locale-de.js`).then((e) => e.p).then((e) => e.default),
         __vite__mapDeps([5, 1]),
       ),
     "./locales/de/importScan.json": () =>
       s(
-        () => import(`./locale-de.js`).then((e) => e.d).then((e) => e.default),
+        () => import(`./locale-de.js`).then((e) => e.f).then((e) => e.default),
         __vite__mapDeps([5, 1]),
       ),
     "./locales/de/installer.json": () =>
       s(
-        () => import(`./locale-de.js`).then((e) => e.u).then((e) => e.default),
+        () => import(`./locale-de.js`).then((e) => e.d).then((e) => e.default),
         __vite__mapDeps([5, 1]),
       ),
     "./locales/de/library.json": () =>
       s(
-        () => import(`./locale-de.js`).then((e) => e.l).then((e) => e.default),
+        () => import(`./locale-de.js`).then((e) => e.u).then((e) => e.default),
         __vite__mapDeps([5, 1]),
       ),
     "./locales/de/macos.json": () =>
       s(
-        () => import(`./locale-de.js`).then((e) => e.c).then((e) => e.default),
+        () => import(`./locale-de.js`).then((e) => e.l).then((e) => e.default),
         __vite__mapDeps([5, 1]),
       ),
     "./locales/de/partner.json": () =>
       s(
-        () => import(`./locale-de.js`).then((e) => e.s).then((e) => e.default),
+        () => import(`./locale-de.js`).then((e) => e.c).then((e) => e.default),
         __vite__mapDeps([5, 1]),
       ),
     "./locales/de/settings.json": () =>
       s(
-        () => import(`./locale-de.js`).then((e) => e.o).then((e) => e.default),
+        () => import(`./locale-de.js`).then((e) => e.s).then((e) => e.default),
         __vite__mapDeps([5, 1]),
       ),
     "./locales/de/social.json": () =>
       s(
-        () => import(`./locale-de.js`).then((e) => e.a).then((e) => e.default),
+        () => import(`./locale-de.js`).then((e) => e.o).then((e) => e.default),
         __vite__mapDeps([5, 1]),
       ),
     "./locales/de/system.json": () =>
+      s(
+        () => import(`./locale-de.js`).then((e) => e.a).then((e) => e.default),
+        __vite__mapDeps([5, 1]),
+      ),
+    "./locales/de/tagSynonyms.json": () =>
       s(
         () => import(`./locale-de.js`).then((e) => e.i).then((e) => e.default),
         __vite__mapDeps([5, 1]),
@@ -4261,95 +5042,120 @@ var nt = {
       ),
     "./locales/es/app.json": () =>
       s(
-        () => import(`./locale-es.js`).then((e) => e.S).then((e) => e.default),
+        () => import(`./locale-es.js`).then((e) => e.D).then((e) => e.default),
         __vite__mapDeps([6, 1]),
       ),
     "./locales/es/auth.json": () =>
       s(
-        () => import(`./locale-es.js`).then((e) => e.x).then((e) => e.default),
+        () => import(`./locale-es.js`).then((e) => e.E).then((e) => e.default),
         __vite__mapDeps([6, 1]),
       ),
     "./locales/es/common.json": () =>
       s(
-        () => import(`./locale-es.js`).then((e) => e.b).then((e) => e.default),
+        () => import(`./locale-es.js`).then((e) => e.T).then((e) => e.default),
+        __vite__mapDeps([6, 1]),
+      ),
+    "./locales/es/controller.json": () =>
+      s(
+        () => import(`./locale-es.js`).then((e) => e.w).then((e) => e.default),
+        __vite__mapDeps([6, 1]),
+      ),
+    "./locales/es/controllerButtons.json": () =>
+      s(
+        () => import(`./locale-es.js`).then((e) => e.C).then((e) => e.default),
+        __vite__mapDeps([6, 1]),
+      ),
+    "./locales/es/controllerImport.json": () =>
+      s(
+        () => import(`./locale-es.js`).then((e) => e.S).then((e) => e.default),
+        __vite__mapDeps([6, 1]),
+      ),
+    "./locales/es/controllerPane.json": () =>
+      s(
+        () => import(`./locale-es.js`).then((e) => e.x).then((e) => e.default),
         __vite__mapDeps([6, 1]),
       ),
     "./locales/es/downloads.json": () =>
       s(
-        () => import(`./locale-es.js`).then((e) => e.y).then((e) => e.default),
+        () => import(`./locale-es.js`).then((e) => e.b).then((e) => e.default),
         __vite__mapDeps([6, 1]),
       ),
     "./locales/es/errors.json": () =>
       s(
-        () => import(`./locale-es.js`).then((e) => e.v).then((e) => e.default),
+        () => import(`./locale-es.js`).then((e) => e.y).then((e) => e.default),
         __vite__mapDeps([6, 1]),
       ),
     "./locales/es/eula.json": () =>
       s(
-        () => import(`./locale-es.js`).then((e) => e._).then((e) => e.default),
+        () => import(`./locale-es.js`).then((e) => e.v).then((e) => e.default),
         __vite__mapDeps([6, 1]),
       ),
     "./locales/es/externalLibrary.json": () =>
       s(
-        () => import(`./locale-es.js`).then((e) => e.g).then((e) => e.default),
+        () => import(`./locale-es.js`).then((e) => e._).then((e) => e.default),
         __vite__mapDeps([6, 1]),
       ),
     "./locales/es/fab.json": () =>
       s(
-        () => import(`./locale-es.js`).then((e) => e.h).then((e) => e.default),
+        () => import(`./locale-es.js`).then((e) => e.g).then((e) => e.default),
         __vite__mapDeps([6, 1]),
       ),
     "./locales/es/feedback.json": () =>
       s(
-        () => import(`./locale-es.js`).then((e) => e.m).then((e) => e.default),
+        () => import(`./locale-es.js`).then((e) => e.h).then((e) => e.default),
         __vite__mapDeps([6, 1]),
       ),
     "./locales/es/ftue.json": () =>
       s(
-        () => import(`./locale-es.js`).then((e) => e.p).then((e) => e.default),
+        () => import(`./locale-es.js`).then((e) => e.m).then((e) => e.default),
         __vite__mapDeps([6, 1]),
       ),
     "./locales/es/games.json": () =>
       s(
-        () => import(`./locale-es.js`).then((e) => e.f).then((e) => e.default),
+        () => import(`./locale-es.js`).then((e) => e.p).then((e) => e.default),
         __vite__mapDeps([6, 1]),
       ),
     "./locales/es/importScan.json": () =>
       s(
-        () => import(`./locale-es.js`).then((e) => e.d).then((e) => e.default),
+        () => import(`./locale-es.js`).then((e) => e.f).then((e) => e.default),
         __vite__mapDeps([6, 1]),
       ),
     "./locales/es/installer.json": () =>
       s(
-        () => import(`./locale-es.js`).then((e) => e.u).then((e) => e.default),
+        () => import(`./locale-es.js`).then((e) => e.d).then((e) => e.default),
         __vite__mapDeps([6, 1]),
       ),
     "./locales/es/library.json": () =>
       s(
-        () => import(`./locale-es.js`).then((e) => e.l).then((e) => e.default),
+        () => import(`./locale-es.js`).then((e) => e.u).then((e) => e.default),
         __vite__mapDeps([6, 1]),
       ),
     "./locales/es/macos.json": () =>
       s(
-        () => import(`./locale-es.js`).then((e) => e.c).then((e) => e.default),
+        () => import(`./locale-es.js`).then((e) => e.l).then((e) => e.default),
         __vite__mapDeps([6, 1]),
       ),
     "./locales/es/partner.json": () =>
       s(
-        () => import(`./locale-es.js`).then((e) => e.s).then((e) => e.default),
+        () => import(`./locale-es.js`).then((e) => e.c).then((e) => e.default),
         __vite__mapDeps([6, 1]),
       ),
     "./locales/es/settings.json": () =>
       s(
-        () => import(`./locale-es.js`).then((e) => e.o).then((e) => e.default),
+        () => import(`./locale-es.js`).then((e) => e.s).then((e) => e.default),
         __vite__mapDeps([6, 1]),
       ),
     "./locales/es/social.json": () =>
       s(
-        () => import(`./locale-es.js`).then((e) => e.a).then((e) => e.default),
+        () => import(`./locale-es.js`).then((e) => e.o).then((e) => e.default),
         __vite__mapDeps([6, 1]),
       ),
     "./locales/es/system.json": () =>
+      s(
+        () => import(`./locale-es.js`).then((e) => e.a).then((e) => e.default),
+        __vite__mapDeps([6, 1]),
+      ),
+    "./locales/es/tagSynonyms.json": () =>
       s(
         () => import(`./locale-es.js`).then((e) => e.i).then((e) => e.default),
         __vite__mapDeps([6, 1]),
@@ -4371,95 +5177,120 @@ var nt = {
       ),
     "./locales/es-MX/app.json": () =>
       s(
-        () => import(`./locale-es-MX.js`).then((e) => e.S).then((e) => e.default),
+        () => import(`./locale-es-MX.js`).then((e) => e.D).then((e) => e.default),
         __vite__mapDeps([7, 1]),
       ),
     "./locales/es-MX/auth.json": () =>
       s(
-        () => import(`./locale-es-MX.js`).then((e) => e.x).then((e) => e.default),
+        () => import(`./locale-es-MX.js`).then((e) => e.E).then((e) => e.default),
         __vite__mapDeps([7, 1]),
       ),
     "./locales/es-MX/common.json": () =>
       s(
-        () => import(`./locale-es-MX.js`).then((e) => e.b).then((e) => e.default),
+        () => import(`./locale-es-MX.js`).then((e) => e.T).then((e) => e.default),
+        __vite__mapDeps([7, 1]),
+      ),
+    "./locales/es-MX/controller.json": () =>
+      s(
+        () => import(`./locale-es-MX.js`).then((e) => e.w).then((e) => e.default),
+        __vite__mapDeps([7, 1]),
+      ),
+    "./locales/es-MX/controllerButtons.json": () =>
+      s(
+        () => import(`./locale-es-MX.js`).then((e) => e.C).then((e) => e.default),
+        __vite__mapDeps([7, 1]),
+      ),
+    "./locales/es-MX/controllerImport.json": () =>
+      s(
+        () => import(`./locale-es-MX.js`).then((e) => e.S).then((e) => e.default),
+        __vite__mapDeps([7, 1]),
+      ),
+    "./locales/es-MX/controllerPane.json": () =>
+      s(
+        () => import(`./locale-es-MX.js`).then((e) => e.x).then((e) => e.default),
         __vite__mapDeps([7, 1]),
       ),
     "./locales/es-MX/downloads.json": () =>
       s(
-        () => import(`./locale-es-MX.js`).then((e) => e.y).then((e) => e.default),
+        () => import(`./locale-es-MX.js`).then((e) => e.b).then((e) => e.default),
         __vite__mapDeps([7, 1]),
       ),
     "./locales/es-MX/errors.json": () =>
       s(
-        () => import(`./locale-es-MX.js`).then((e) => e.v).then((e) => e.default),
+        () => import(`./locale-es-MX.js`).then((e) => e.y).then((e) => e.default),
         __vite__mapDeps([7, 1]),
       ),
     "./locales/es-MX/eula.json": () =>
       s(
-        () => import(`./locale-es-MX.js`).then((e) => e._).then((e) => e.default),
+        () => import(`./locale-es-MX.js`).then((e) => e.v).then((e) => e.default),
         __vite__mapDeps([7, 1]),
       ),
     "./locales/es-MX/externalLibrary.json": () =>
       s(
-        () => import(`./locale-es-MX.js`).then((e) => e.g).then((e) => e.default),
+        () => import(`./locale-es-MX.js`).then((e) => e._).then((e) => e.default),
         __vite__mapDeps([7, 1]),
       ),
     "./locales/es-MX/fab.json": () =>
       s(
-        () => import(`./locale-es-MX.js`).then((e) => e.h).then((e) => e.default),
+        () => import(`./locale-es-MX.js`).then((e) => e.g).then((e) => e.default),
         __vite__mapDeps([7, 1]),
       ),
     "./locales/es-MX/feedback.json": () =>
       s(
-        () => import(`./locale-es-MX.js`).then((e) => e.m).then((e) => e.default),
+        () => import(`./locale-es-MX.js`).then((e) => e.h).then((e) => e.default),
         __vite__mapDeps([7, 1]),
       ),
     "./locales/es-MX/ftue.json": () =>
       s(
-        () => import(`./locale-es-MX.js`).then((e) => e.p).then((e) => e.default),
+        () => import(`./locale-es-MX.js`).then((e) => e.m).then((e) => e.default),
         __vite__mapDeps([7, 1]),
       ),
     "./locales/es-MX/games.json": () =>
       s(
-        () => import(`./locale-es-MX.js`).then((e) => e.f).then((e) => e.default),
+        () => import(`./locale-es-MX.js`).then((e) => e.p).then((e) => e.default),
         __vite__mapDeps([7, 1]),
       ),
     "./locales/es-MX/importScan.json": () =>
       s(
-        () => import(`./locale-es-MX.js`).then((e) => e.d).then((e) => e.default),
+        () => import(`./locale-es-MX.js`).then((e) => e.f).then((e) => e.default),
         __vite__mapDeps([7, 1]),
       ),
     "./locales/es-MX/installer.json": () =>
       s(
-        () => import(`./locale-es-MX.js`).then((e) => e.u).then((e) => e.default),
+        () => import(`./locale-es-MX.js`).then((e) => e.d).then((e) => e.default),
         __vite__mapDeps([7, 1]),
       ),
     "./locales/es-MX/library.json": () =>
       s(
-        () => import(`./locale-es-MX.js`).then((e) => e.l).then((e) => e.default),
+        () => import(`./locale-es-MX.js`).then((e) => e.u).then((e) => e.default),
         __vite__mapDeps([7, 1]),
       ),
     "./locales/es-MX/macos.json": () =>
       s(
-        () => import(`./locale-es-MX.js`).then((e) => e.c).then((e) => e.default),
+        () => import(`./locale-es-MX.js`).then((e) => e.l).then((e) => e.default),
         __vite__mapDeps([7, 1]),
       ),
     "./locales/es-MX/partner.json": () =>
       s(
-        () => import(`./locale-es-MX.js`).then((e) => e.s).then((e) => e.default),
+        () => import(`./locale-es-MX.js`).then((e) => e.c).then((e) => e.default),
         __vite__mapDeps([7, 1]),
       ),
     "./locales/es-MX/settings.json": () =>
       s(
-        () => import(`./locale-es-MX.js`).then((e) => e.o).then((e) => e.default),
+        () => import(`./locale-es-MX.js`).then((e) => e.s).then((e) => e.default),
         __vite__mapDeps([7, 1]),
       ),
     "./locales/es-MX/social.json": () =>
       s(
-        () => import(`./locale-es-MX.js`).then((e) => e.a).then((e) => e.default),
+        () => import(`./locale-es-MX.js`).then((e) => e.o).then((e) => e.default),
         __vite__mapDeps([7, 1]),
       ),
     "./locales/es-MX/system.json": () =>
+      s(
+        () => import(`./locale-es-MX.js`).then((e) => e.a).then((e) => e.default),
+        __vite__mapDeps([7, 1]),
+      ),
+    "./locales/es-MX/tagSynonyms.json": () =>
       s(
         () => import(`./locale-es-MX.js`).then((e) => e.i).then((e) => e.default),
         __vite__mapDeps([7, 1]),
@@ -4481,95 +5312,120 @@ var nt = {
       ),
     "./locales/fi/app.json": () =>
       s(
-        () => import(`./locale-fi.js`).then((e) => e.S).then((e) => e.default),
+        () => import(`./locale-fi.js`).then((e) => e.D).then((e) => e.default),
         __vite__mapDeps([8, 1]),
       ),
     "./locales/fi/auth.json": () =>
       s(
-        () => import(`./locale-fi.js`).then((e) => e.x).then((e) => e.default),
+        () => import(`./locale-fi.js`).then((e) => e.E).then((e) => e.default),
         __vite__mapDeps([8, 1]),
       ),
     "./locales/fi/common.json": () =>
       s(
-        () => import(`./locale-fi.js`).then((e) => e.b).then((e) => e.default),
+        () => import(`./locale-fi.js`).then((e) => e.T).then((e) => e.default),
+        __vite__mapDeps([8, 1]),
+      ),
+    "./locales/fi/controller.json": () =>
+      s(
+        () => import(`./locale-fi.js`).then((e) => e.w).then((e) => e.default),
+        __vite__mapDeps([8, 1]),
+      ),
+    "./locales/fi/controllerButtons.json": () =>
+      s(
+        () => import(`./locale-fi.js`).then((e) => e.C).then((e) => e.default),
+        __vite__mapDeps([8, 1]),
+      ),
+    "./locales/fi/controllerImport.json": () =>
+      s(
+        () => import(`./locale-fi.js`).then((e) => e.S).then((e) => e.default),
+        __vite__mapDeps([8, 1]),
+      ),
+    "./locales/fi/controllerPane.json": () =>
+      s(
+        () => import(`./locale-fi.js`).then((e) => e.x).then((e) => e.default),
         __vite__mapDeps([8, 1]),
       ),
     "./locales/fi/downloads.json": () =>
       s(
-        () => import(`./locale-fi.js`).then((e) => e.y).then((e) => e.default),
+        () => import(`./locale-fi.js`).then((e) => e.b).then((e) => e.default),
         __vite__mapDeps([8, 1]),
       ),
     "./locales/fi/errors.json": () =>
       s(
-        () => import(`./locale-fi.js`).then((e) => e.v).then((e) => e.default),
+        () => import(`./locale-fi.js`).then((e) => e.y).then((e) => e.default),
         __vite__mapDeps([8, 1]),
       ),
     "./locales/fi/eula.json": () =>
       s(
-        () => import(`./locale-fi.js`).then((e) => e._).then((e) => e.default),
+        () => import(`./locale-fi.js`).then((e) => e.v).then((e) => e.default),
         __vite__mapDeps([8, 1]),
       ),
     "./locales/fi/externalLibrary.json": () =>
       s(
-        () => import(`./locale-fi.js`).then((e) => e.g).then((e) => e.default),
+        () => import(`./locale-fi.js`).then((e) => e._).then((e) => e.default),
         __vite__mapDeps([8, 1]),
       ),
     "./locales/fi/fab.json": () =>
       s(
-        () => import(`./locale-fi.js`).then((e) => e.h).then((e) => e.default),
+        () => import(`./locale-fi.js`).then((e) => e.g).then((e) => e.default),
         __vite__mapDeps([8, 1]),
       ),
     "./locales/fi/feedback.json": () =>
       s(
-        () => import(`./locale-fi.js`).then((e) => e.m).then((e) => e.default),
+        () => import(`./locale-fi.js`).then((e) => e.h).then((e) => e.default),
         __vite__mapDeps([8, 1]),
       ),
     "./locales/fi/ftue.json": () =>
       s(
-        () => import(`./locale-fi.js`).then((e) => e.p).then((e) => e.default),
+        () => import(`./locale-fi.js`).then((e) => e.m).then((e) => e.default),
         __vite__mapDeps([8, 1]),
       ),
     "./locales/fi/games.json": () =>
       s(
-        () => import(`./locale-fi.js`).then((e) => e.f).then((e) => e.default),
+        () => import(`./locale-fi.js`).then((e) => e.p).then((e) => e.default),
         __vite__mapDeps([8, 1]),
       ),
     "./locales/fi/importScan.json": () =>
       s(
-        () => import(`./locale-fi.js`).then((e) => e.d).then((e) => e.default),
+        () => import(`./locale-fi.js`).then((e) => e.f).then((e) => e.default),
         __vite__mapDeps([8, 1]),
       ),
     "./locales/fi/installer.json": () =>
       s(
-        () => import(`./locale-fi.js`).then((e) => e.u).then((e) => e.default),
+        () => import(`./locale-fi.js`).then((e) => e.d).then((e) => e.default),
         __vite__mapDeps([8, 1]),
       ),
     "./locales/fi/library.json": () =>
       s(
-        () => import(`./locale-fi.js`).then((e) => e.l).then((e) => e.default),
+        () => import(`./locale-fi.js`).then((e) => e.u).then((e) => e.default),
         __vite__mapDeps([8, 1]),
       ),
     "./locales/fi/macos.json": () =>
       s(
-        () => import(`./locale-fi.js`).then((e) => e.c).then((e) => e.default),
+        () => import(`./locale-fi.js`).then((e) => e.l).then((e) => e.default),
         __vite__mapDeps([8, 1]),
       ),
     "./locales/fi/partner.json": () =>
       s(
-        () => import(`./locale-fi.js`).then((e) => e.s).then((e) => e.default),
+        () => import(`./locale-fi.js`).then((e) => e.c).then((e) => e.default),
         __vite__mapDeps([8, 1]),
       ),
     "./locales/fi/settings.json": () =>
       s(
-        () => import(`./locale-fi.js`).then((e) => e.o).then((e) => e.default),
+        () => import(`./locale-fi.js`).then((e) => e.s).then((e) => e.default),
         __vite__mapDeps([8, 1]),
       ),
     "./locales/fi/social.json": () =>
       s(
-        () => import(`./locale-fi.js`).then((e) => e.a).then((e) => e.default),
+        () => import(`./locale-fi.js`).then((e) => e.o).then((e) => e.default),
         __vite__mapDeps([8, 1]),
       ),
     "./locales/fi/system.json": () =>
+      s(
+        () => import(`./locale-fi.js`).then((e) => e.a).then((e) => e.default),
+        __vite__mapDeps([8, 1]),
+      ),
+    "./locales/fi/tagSynonyms.json": () =>
       s(
         () => import(`./locale-fi.js`).then((e) => e.i).then((e) => e.default),
         __vite__mapDeps([8, 1]),
@@ -4591,95 +5447,120 @@ var nt = {
       ),
     "./locales/fil/app.json": () =>
       s(
-        () => import(`./locale-fil.js`).then((e) => e.S).then((e) => e.default),
+        () => import(`./locale-fil.js`).then((e) => e.D).then((e) => e.default),
         __vite__mapDeps([9, 1]),
       ),
     "./locales/fil/auth.json": () =>
       s(
-        () => import(`./locale-fil.js`).then((e) => e.x).then((e) => e.default),
+        () => import(`./locale-fil.js`).then((e) => e.E).then((e) => e.default),
         __vite__mapDeps([9, 1]),
       ),
     "./locales/fil/common.json": () =>
       s(
-        () => import(`./locale-fil.js`).then((e) => e.b).then((e) => e.default),
+        () => import(`./locale-fil.js`).then((e) => e.T).then((e) => e.default),
+        __vite__mapDeps([9, 1]),
+      ),
+    "./locales/fil/controller.json": () =>
+      s(
+        () => import(`./locale-fil.js`).then((e) => e.w).then((e) => e.default),
+        __vite__mapDeps([9, 1]),
+      ),
+    "./locales/fil/controllerButtons.json": () =>
+      s(
+        () => import(`./locale-fil.js`).then((e) => e.C).then((e) => e.default),
+        __vite__mapDeps([9, 1]),
+      ),
+    "./locales/fil/controllerImport.json": () =>
+      s(
+        () => import(`./locale-fil.js`).then((e) => e.S).then((e) => e.default),
+        __vite__mapDeps([9, 1]),
+      ),
+    "./locales/fil/controllerPane.json": () =>
+      s(
+        () => import(`./locale-fil.js`).then((e) => e.x).then((e) => e.default),
         __vite__mapDeps([9, 1]),
       ),
     "./locales/fil/downloads.json": () =>
       s(
-        () => import(`./locale-fil.js`).then((e) => e.y).then((e) => e.default),
+        () => import(`./locale-fil.js`).then((e) => e.b).then((e) => e.default),
         __vite__mapDeps([9, 1]),
       ),
     "./locales/fil/errors.json": () =>
       s(
-        () => import(`./locale-fil.js`).then((e) => e.v).then((e) => e.default),
+        () => import(`./locale-fil.js`).then((e) => e.y).then((e) => e.default),
         __vite__mapDeps([9, 1]),
       ),
     "./locales/fil/eula.json": () =>
       s(
-        () => import(`./locale-fil.js`).then((e) => e._).then((e) => e.default),
+        () => import(`./locale-fil.js`).then((e) => e.v).then((e) => e.default),
         __vite__mapDeps([9, 1]),
       ),
     "./locales/fil/externalLibrary.json": () =>
       s(
-        () => import(`./locale-fil.js`).then((e) => e.g).then((e) => e.default),
+        () => import(`./locale-fil.js`).then((e) => e._).then((e) => e.default),
         __vite__mapDeps([9, 1]),
       ),
     "./locales/fil/fab.json": () =>
       s(
-        () => import(`./locale-fil.js`).then((e) => e.h).then((e) => e.default),
+        () => import(`./locale-fil.js`).then((e) => e.g).then((e) => e.default),
         __vite__mapDeps([9, 1]),
       ),
     "./locales/fil/feedback.json": () =>
       s(
-        () => import(`./locale-fil.js`).then((e) => e.m).then((e) => e.default),
+        () => import(`./locale-fil.js`).then((e) => e.h).then((e) => e.default),
         __vite__mapDeps([9, 1]),
       ),
     "./locales/fil/ftue.json": () =>
       s(
-        () => import(`./locale-fil.js`).then((e) => e.p).then((e) => e.default),
+        () => import(`./locale-fil.js`).then((e) => e.m).then((e) => e.default),
         __vite__mapDeps([9, 1]),
       ),
     "./locales/fil/games.json": () =>
       s(
-        () => import(`./locale-fil.js`).then((e) => e.f).then((e) => e.default),
+        () => import(`./locale-fil.js`).then((e) => e.p).then((e) => e.default),
         __vite__mapDeps([9, 1]),
       ),
     "./locales/fil/importScan.json": () =>
       s(
-        () => import(`./locale-fil.js`).then((e) => e.d).then((e) => e.default),
+        () => import(`./locale-fil.js`).then((e) => e.f).then((e) => e.default),
         __vite__mapDeps([9, 1]),
       ),
     "./locales/fil/installer.json": () =>
       s(
-        () => import(`./locale-fil.js`).then((e) => e.u).then((e) => e.default),
+        () => import(`./locale-fil.js`).then((e) => e.d).then((e) => e.default),
         __vite__mapDeps([9, 1]),
       ),
     "./locales/fil/library.json": () =>
       s(
-        () => import(`./locale-fil.js`).then((e) => e.l).then((e) => e.default),
+        () => import(`./locale-fil.js`).then((e) => e.u).then((e) => e.default),
         __vite__mapDeps([9, 1]),
       ),
     "./locales/fil/macos.json": () =>
       s(
-        () => import(`./locale-fil.js`).then((e) => e.c).then((e) => e.default),
+        () => import(`./locale-fil.js`).then((e) => e.l).then((e) => e.default),
         __vite__mapDeps([9, 1]),
       ),
     "./locales/fil/partner.json": () =>
       s(
-        () => import(`./locale-fil.js`).then((e) => e.s).then((e) => e.default),
+        () => import(`./locale-fil.js`).then((e) => e.c).then((e) => e.default),
         __vite__mapDeps([9, 1]),
       ),
     "./locales/fil/settings.json": () =>
       s(
-        () => import(`./locale-fil.js`).then((e) => e.o).then((e) => e.default),
+        () => import(`./locale-fil.js`).then((e) => e.s).then((e) => e.default),
         __vite__mapDeps([9, 1]),
       ),
     "./locales/fil/social.json": () =>
       s(
-        () => import(`./locale-fil.js`).then((e) => e.a).then((e) => e.default),
+        () => import(`./locale-fil.js`).then((e) => e.o).then((e) => e.default),
         __vite__mapDeps([9, 1]),
       ),
     "./locales/fil/system.json": () =>
+      s(
+        () => import(`./locale-fil.js`).then((e) => e.a).then((e) => e.default),
+        __vite__mapDeps([9, 1]),
+      ),
+    "./locales/fil/tagSynonyms.json": () =>
       s(
         () => import(`./locale-fil.js`).then((e) => e.i).then((e) => e.default),
         __vite__mapDeps([9, 1]),
@@ -4701,95 +5582,120 @@ var nt = {
       ),
     "./locales/fr/app.json": () =>
       s(
-        () => import(`./locale-fr.js`).then((e) => e.S).then((e) => e.default),
+        () => import(`./locale-fr.js`).then((e) => e.D).then((e) => e.default),
         __vite__mapDeps([10, 1]),
       ),
     "./locales/fr/auth.json": () =>
       s(
-        () => import(`./locale-fr.js`).then((e) => e.x).then((e) => e.default),
+        () => import(`./locale-fr.js`).then((e) => e.E).then((e) => e.default),
         __vite__mapDeps([10, 1]),
       ),
     "./locales/fr/common.json": () =>
       s(
-        () => import(`./locale-fr.js`).then((e) => e.b).then((e) => e.default),
+        () => import(`./locale-fr.js`).then((e) => e.T).then((e) => e.default),
+        __vite__mapDeps([10, 1]),
+      ),
+    "./locales/fr/controller.json": () =>
+      s(
+        () => import(`./locale-fr.js`).then((e) => e.w).then((e) => e.default),
+        __vite__mapDeps([10, 1]),
+      ),
+    "./locales/fr/controllerButtons.json": () =>
+      s(
+        () => import(`./locale-fr.js`).then((e) => e.C).then((e) => e.default),
+        __vite__mapDeps([10, 1]),
+      ),
+    "./locales/fr/controllerImport.json": () =>
+      s(
+        () => import(`./locale-fr.js`).then((e) => e.S).then((e) => e.default),
+        __vite__mapDeps([10, 1]),
+      ),
+    "./locales/fr/controllerPane.json": () =>
+      s(
+        () => import(`./locale-fr.js`).then((e) => e.x).then((e) => e.default),
         __vite__mapDeps([10, 1]),
       ),
     "./locales/fr/downloads.json": () =>
       s(
-        () => import(`./locale-fr.js`).then((e) => e.y).then((e) => e.default),
+        () => import(`./locale-fr.js`).then((e) => e.b).then((e) => e.default),
         __vite__mapDeps([10, 1]),
       ),
     "./locales/fr/errors.json": () =>
       s(
-        () => import(`./locale-fr.js`).then((e) => e.v).then((e) => e.default),
+        () => import(`./locale-fr.js`).then((e) => e.y).then((e) => e.default),
         __vite__mapDeps([10, 1]),
       ),
     "./locales/fr/eula.json": () =>
       s(
-        () => import(`./locale-fr.js`).then((e) => e._).then((e) => e.default),
+        () => import(`./locale-fr.js`).then((e) => e.v).then((e) => e.default),
         __vite__mapDeps([10, 1]),
       ),
     "./locales/fr/externalLibrary.json": () =>
       s(
-        () => import(`./locale-fr.js`).then((e) => e.g).then((e) => e.default),
+        () => import(`./locale-fr.js`).then((e) => e._).then((e) => e.default),
         __vite__mapDeps([10, 1]),
       ),
     "./locales/fr/fab.json": () =>
       s(
-        () => import(`./locale-fr.js`).then((e) => e.h).then((e) => e.default),
+        () => import(`./locale-fr.js`).then((e) => e.g).then((e) => e.default),
         __vite__mapDeps([10, 1]),
       ),
     "./locales/fr/feedback.json": () =>
       s(
-        () => import(`./locale-fr.js`).then((e) => e.m).then((e) => e.default),
+        () => import(`./locale-fr.js`).then((e) => e.h).then((e) => e.default),
         __vite__mapDeps([10, 1]),
       ),
     "./locales/fr/ftue.json": () =>
       s(
-        () => import(`./locale-fr.js`).then((e) => e.p).then((e) => e.default),
+        () => import(`./locale-fr.js`).then((e) => e.m).then((e) => e.default),
         __vite__mapDeps([10, 1]),
       ),
     "./locales/fr/games.json": () =>
       s(
-        () => import(`./locale-fr.js`).then((e) => e.f).then((e) => e.default),
+        () => import(`./locale-fr.js`).then((e) => e.p).then((e) => e.default),
         __vite__mapDeps([10, 1]),
       ),
     "./locales/fr/importScan.json": () =>
       s(
-        () => import(`./locale-fr.js`).then((e) => e.d).then((e) => e.default),
+        () => import(`./locale-fr.js`).then((e) => e.f).then((e) => e.default),
         __vite__mapDeps([10, 1]),
       ),
     "./locales/fr/installer.json": () =>
       s(
-        () => import(`./locale-fr.js`).then((e) => e.u).then((e) => e.default),
+        () => import(`./locale-fr.js`).then((e) => e.d).then((e) => e.default),
         __vite__mapDeps([10, 1]),
       ),
     "./locales/fr/library.json": () =>
       s(
-        () => import(`./locale-fr.js`).then((e) => e.l).then((e) => e.default),
+        () => import(`./locale-fr.js`).then((e) => e.u).then((e) => e.default),
         __vite__mapDeps([10, 1]),
       ),
     "./locales/fr/macos.json": () =>
       s(
-        () => import(`./locale-fr.js`).then((e) => e.c).then((e) => e.default),
+        () => import(`./locale-fr.js`).then((e) => e.l).then((e) => e.default),
         __vite__mapDeps([10, 1]),
       ),
     "./locales/fr/partner.json": () =>
       s(
-        () => import(`./locale-fr.js`).then((e) => e.s).then((e) => e.default),
+        () => import(`./locale-fr.js`).then((e) => e.c).then((e) => e.default),
         __vite__mapDeps([10, 1]),
       ),
     "./locales/fr/settings.json": () =>
       s(
-        () => import(`./locale-fr.js`).then((e) => e.o).then((e) => e.default),
+        () => import(`./locale-fr.js`).then((e) => e.s).then((e) => e.default),
         __vite__mapDeps([10, 1]),
       ),
     "./locales/fr/social.json": () =>
       s(
-        () => import(`./locale-fr.js`).then((e) => e.a).then((e) => e.default),
+        () => import(`./locale-fr.js`).then((e) => e.o).then((e) => e.default),
         __vite__mapDeps([10, 1]),
       ),
     "./locales/fr/system.json": () =>
+      s(
+        () => import(`./locale-fr.js`).then((e) => e.a).then((e) => e.default),
+        __vite__mapDeps([10, 1]),
+      ),
+    "./locales/fr/tagSynonyms.json": () =>
       s(
         () => import(`./locale-fr.js`).then((e) => e.i).then((e) => e.default),
         __vite__mapDeps([10, 1]),
@@ -4811,95 +5717,120 @@ var nt = {
       ),
     "./locales/hi/app.json": () =>
       s(
-        () => import(`./locale-hi.js`).then((e) => e.S).then((e) => e.default),
+        () => import(`./locale-hi.js`).then((e) => e.D).then((e) => e.default),
         __vite__mapDeps([11, 1]),
       ),
     "./locales/hi/auth.json": () =>
       s(
-        () => import(`./locale-hi.js`).then((e) => e.x).then((e) => e.default),
+        () => import(`./locale-hi.js`).then((e) => e.E).then((e) => e.default),
         __vite__mapDeps([11, 1]),
       ),
     "./locales/hi/common.json": () =>
       s(
-        () => import(`./locale-hi.js`).then((e) => e.b).then((e) => e.default),
+        () => import(`./locale-hi.js`).then((e) => e.T).then((e) => e.default),
+        __vite__mapDeps([11, 1]),
+      ),
+    "./locales/hi/controller.json": () =>
+      s(
+        () => import(`./locale-hi.js`).then((e) => e.w).then((e) => e.default),
+        __vite__mapDeps([11, 1]),
+      ),
+    "./locales/hi/controllerButtons.json": () =>
+      s(
+        () => import(`./locale-hi.js`).then((e) => e.C).then((e) => e.default),
+        __vite__mapDeps([11, 1]),
+      ),
+    "./locales/hi/controllerImport.json": () =>
+      s(
+        () => import(`./locale-hi.js`).then((e) => e.S).then((e) => e.default),
+        __vite__mapDeps([11, 1]),
+      ),
+    "./locales/hi/controllerPane.json": () =>
+      s(
+        () => import(`./locale-hi.js`).then((e) => e.x).then((e) => e.default),
         __vite__mapDeps([11, 1]),
       ),
     "./locales/hi/downloads.json": () =>
       s(
-        () => import(`./locale-hi.js`).then((e) => e.y).then((e) => e.default),
+        () => import(`./locale-hi.js`).then((e) => e.b).then((e) => e.default),
         __vite__mapDeps([11, 1]),
       ),
     "./locales/hi/errors.json": () =>
       s(
-        () => import(`./locale-hi.js`).then((e) => e.v).then((e) => e.default),
+        () => import(`./locale-hi.js`).then((e) => e.y).then((e) => e.default),
         __vite__mapDeps([11, 1]),
       ),
     "./locales/hi/eula.json": () =>
       s(
-        () => import(`./locale-hi.js`).then((e) => e._).then((e) => e.default),
+        () => import(`./locale-hi.js`).then((e) => e.v).then((e) => e.default),
         __vite__mapDeps([11, 1]),
       ),
     "./locales/hi/externalLibrary.json": () =>
       s(
-        () => import(`./locale-hi.js`).then((e) => e.g).then((e) => e.default),
+        () => import(`./locale-hi.js`).then((e) => e._).then((e) => e.default),
         __vite__mapDeps([11, 1]),
       ),
     "./locales/hi/fab.json": () =>
       s(
-        () => import(`./locale-hi.js`).then((e) => e.h).then((e) => e.default),
+        () => import(`./locale-hi.js`).then((e) => e.g).then((e) => e.default),
         __vite__mapDeps([11, 1]),
       ),
     "./locales/hi/feedback.json": () =>
       s(
-        () => import(`./locale-hi.js`).then((e) => e.m).then((e) => e.default),
+        () => import(`./locale-hi.js`).then((e) => e.h).then((e) => e.default),
         __vite__mapDeps([11, 1]),
       ),
     "./locales/hi/ftue.json": () =>
       s(
-        () => import(`./locale-hi.js`).then((e) => e.p).then((e) => e.default),
+        () => import(`./locale-hi.js`).then((e) => e.m).then((e) => e.default),
         __vite__mapDeps([11, 1]),
       ),
     "./locales/hi/games.json": () =>
       s(
-        () => import(`./locale-hi.js`).then((e) => e.f).then((e) => e.default),
+        () => import(`./locale-hi.js`).then((e) => e.p).then((e) => e.default),
         __vite__mapDeps([11, 1]),
       ),
     "./locales/hi/importScan.json": () =>
       s(
-        () => import(`./locale-hi.js`).then((e) => e.d).then((e) => e.default),
+        () => import(`./locale-hi.js`).then((e) => e.f).then((e) => e.default),
         __vite__mapDeps([11, 1]),
       ),
     "./locales/hi/installer.json": () =>
       s(
-        () => import(`./locale-hi.js`).then((e) => e.u).then((e) => e.default),
+        () => import(`./locale-hi.js`).then((e) => e.d).then((e) => e.default),
         __vite__mapDeps([11, 1]),
       ),
     "./locales/hi/library.json": () =>
       s(
-        () => import(`./locale-hi.js`).then((e) => e.l).then((e) => e.default),
+        () => import(`./locale-hi.js`).then((e) => e.u).then((e) => e.default),
         __vite__mapDeps([11, 1]),
       ),
     "./locales/hi/macos.json": () =>
       s(
-        () => import(`./locale-hi.js`).then((e) => e.c).then((e) => e.default),
+        () => import(`./locale-hi.js`).then((e) => e.l).then((e) => e.default),
         __vite__mapDeps([11, 1]),
       ),
     "./locales/hi/partner.json": () =>
       s(
-        () => import(`./locale-hi.js`).then((e) => e.s).then((e) => e.default),
+        () => import(`./locale-hi.js`).then((e) => e.c).then((e) => e.default),
         __vite__mapDeps([11, 1]),
       ),
     "./locales/hi/settings.json": () =>
       s(
-        () => import(`./locale-hi.js`).then((e) => e.o).then((e) => e.default),
+        () => import(`./locale-hi.js`).then((e) => e.s).then((e) => e.default),
         __vite__mapDeps([11, 1]),
       ),
     "./locales/hi/social.json": () =>
       s(
-        () => import(`./locale-hi.js`).then((e) => e.a).then((e) => e.default),
+        () => import(`./locale-hi.js`).then((e) => e.o).then((e) => e.default),
         __vite__mapDeps([11, 1]),
       ),
     "./locales/hi/system.json": () =>
+      s(
+        () => import(`./locale-hi.js`).then((e) => e.a).then((e) => e.default),
+        __vite__mapDeps([11, 1]),
+      ),
+    "./locales/hi/tagSynonyms.json": () =>
       s(
         () => import(`./locale-hi.js`).then((e) => e.i).then((e) => e.default),
         __vite__mapDeps([11, 1]),
@@ -4921,95 +5852,120 @@ var nt = {
       ),
     "./locales/hu/app.json": () =>
       s(
-        () => import(`./locale-hu.js`).then((e) => e.S).then((e) => e.default),
+        () => import(`./locale-hu.js`).then((e) => e.D).then((e) => e.default),
         __vite__mapDeps([12, 1]),
       ),
     "./locales/hu/auth.json": () =>
       s(
-        () => import(`./locale-hu.js`).then((e) => e.x).then((e) => e.default),
+        () => import(`./locale-hu.js`).then((e) => e.E).then((e) => e.default),
         __vite__mapDeps([12, 1]),
       ),
     "./locales/hu/common.json": () =>
       s(
-        () => import(`./locale-hu.js`).then((e) => e.b).then((e) => e.default),
+        () => import(`./locale-hu.js`).then((e) => e.T).then((e) => e.default),
+        __vite__mapDeps([12, 1]),
+      ),
+    "./locales/hu/controller.json": () =>
+      s(
+        () => import(`./locale-hu.js`).then((e) => e.w).then((e) => e.default),
+        __vite__mapDeps([12, 1]),
+      ),
+    "./locales/hu/controllerButtons.json": () =>
+      s(
+        () => import(`./locale-hu.js`).then((e) => e.C).then((e) => e.default),
+        __vite__mapDeps([12, 1]),
+      ),
+    "./locales/hu/controllerImport.json": () =>
+      s(
+        () => import(`./locale-hu.js`).then((e) => e.S).then((e) => e.default),
+        __vite__mapDeps([12, 1]),
+      ),
+    "./locales/hu/controllerPane.json": () =>
+      s(
+        () => import(`./locale-hu.js`).then((e) => e.x).then((e) => e.default),
         __vite__mapDeps([12, 1]),
       ),
     "./locales/hu/downloads.json": () =>
       s(
-        () => import(`./locale-hu.js`).then((e) => e.y).then((e) => e.default),
+        () => import(`./locale-hu.js`).then((e) => e.b).then((e) => e.default),
         __vite__mapDeps([12, 1]),
       ),
     "./locales/hu/errors.json": () =>
       s(
-        () => import(`./locale-hu.js`).then((e) => e.v).then((e) => e.default),
+        () => import(`./locale-hu.js`).then((e) => e.y).then((e) => e.default),
         __vite__mapDeps([12, 1]),
       ),
     "./locales/hu/eula.json": () =>
       s(
-        () => import(`./locale-hu.js`).then((e) => e._).then((e) => e.default),
+        () => import(`./locale-hu.js`).then((e) => e.v).then((e) => e.default),
         __vite__mapDeps([12, 1]),
       ),
     "./locales/hu/externalLibrary.json": () =>
       s(
-        () => import(`./locale-hu.js`).then((e) => e.g).then((e) => e.default),
+        () => import(`./locale-hu.js`).then((e) => e._).then((e) => e.default),
         __vite__mapDeps([12, 1]),
       ),
     "./locales/hu/fab.json": () =>
       s(
-        () => import(`./locale-hu.js`).then((e) => e.h).then((e) => e.default),
+        () => import(`./locale-hu.js`).then((e) => e.g).then((e) => e.default),
         __vite__mapDeps([12, 1]),
       ),
     "./locales/hu/feedback.json": () =>
       s(
-        () => import(`./locale-hu.js`).then((e) => e.m).then((e) => e.default),
+        () => import(`./locale-hu.js`).then((e) => e.h).then((e) => e.default),
         __vite__mapDeps([12, 1]),
       ),
     "./locales/hu/ftue.json": () =>
       s(
-        () => import(`./locale-hu.js`).then((e) => e.p).then((e) => e.default),
+        () => import(`./locale-hu.js`).then((e) => e.m).then((e) => e.default),
         __vite__mapDeps([12, 1]),
       ),
     "./locales/hu/games.json": () =>
       s(
-        () => import(`./locale-hu.js`).then((e) => e.f).then((e) => e.default),
+        () => import(`./locale-hu.js`).then((e) => e.p).then((e) => e.default),
         __vite__mapDeps([12, 1]),
       ),
     "./locales/hu/importScan.json": () =>
       s(
-        () => import(`./locale-hu.js`).then((e) => e.d).then((e) => e.default),
+        () => import(`./locale-hu.js`).then((e) => e.f).then((e) => e.default),
         __vite__mapDeps([12, 1]),
       ),
     "./locales/hu/installer.json": () =>
       s(
-        () => import(`./locale-hu.js`).then((e) => e.u).then((e) => e.default),
+        () => import(`./locale-hu.js`).then((e) => e.d).then((e) => e.default),
         __vite__mapDeps([12, 1]),
       ),
     "./locales/hu/library.json": () =>
       s(
-        () => import(`./locale-hu.js`).then((e) => e.l).then((e) => e.default),
+        () => import(`./locale-hu.js`).then((e) => e.u).then((e) => e.default),
         __vite__mapDeps([12, 1]),
       ),
     "./locales/hu/macos.json": () =>
       s(
-        () => import(`./locale-hu.js`).then((e) => e.c).then((e) => e.default),
+        () => import(`./locale-hu.js`).then((e) => e.l).then((e) => e.default),
         __vite__mapDeps([12, 1]),
       ),
     "./locales/hu/partner.json": () =>
       s(
-        () => import(`./locale-hu.js`).then((e) => e.s).then((e) => e.default),
+        () => import(`./locale-hu.js`).then((e) => e.c).then((e) => e.default),
         __vite__mapDeps([12, 1]),
       ),
     "./locales/hu/settings.json": () =>
       s(
-        () => import(`./locale-hu.js`).then((e) => e.o).then((e) => e.default),
+        () => import(`./locale-hu.js`).then((e) => e.s).then((e) => e.default),
         __vite__mapDeps([12, 1]),
       ),
     "./locales/hu/social.json": () =>
       s(
-        () => import(`./locale-hu.js`).then((e) => e.a).then((e) => e.default),
+        () => import(`./locale-hu.js`).then((e) => e.o).then((e) => e.default),
         __vite__mapDeps([12, 1]),
       ),
     "./locales/hu/system.json": () =>
+      s(
+        () => import(`./locale-hu.js`).then((e) => e.a).then((e) => e.default),
+        __vite__mapDeps([12, 1]),
+      ),
+    "./locales/hu/tagSynonyms.json": () =>
       s(
         () => import(`./locale-hu.js`).then((e) => e.i).then((e) => e.default),
         __vite__mapDeps([12, 1]),
@@ -5031,95 +5987,120 @@ var nt = {
       ),
     "./locales/id/app.json": () =>
       s(
-        () => import(`./locale-id.js`).then((e) => e.S).then((e) => e.default),
+        () => import(`./locale-id.js`).then((e) => e.D).then((e) => e.default),
         __vite__mapDeps([13, 1]),
       ),
     "./locales/id/auth.json": () =>
       s(
-        () => import(`./locale-id.js`).then((e) => e.x).then((e) => e.default),
+        () => import(`./locale-id.js`).then((e) => e.E).then((e) => e.default),
         __vite__mapDeps([13, 1]),
       ),
     "./locales/id/common.json": () =>
       s(
-        () => import(`./locale-id.js`).then((e) => e.b).then((e) => e.default),
+        () => import(`./locale-id.js`).then((e) => e.T).then((e) => e.default),
+        __vite__mapDeps([13, 1]),
+      ),
+    "./locales/id/controller.json": () =>
+      s(
+        () => import(`./locale-id.js`).then((e) => e.w).then((e) => e.default),
+        __vite__mapDeps([13, 1]),
+      ),
+    "./locales/id/controllerButtons.json": () =>
+      s(
+        () => import(`./locale-id.js`).then((e) => e.C).then((e) => e.default),
+        __vite__mapDeps([13, 1]),
+      ),
+    "./locales/id/controllerImport.json": () =>
+      s(
+        () => import(`./locale-id.js`).then((e) => e.S).then((e) => e.default),
+        __vite__mapDeps([13, 1]),
+      ),
+    "./locales/id/controllerPane.json": () =>
+      s(
+        () => import(`./locale-id.js`).then((e) => e.x).then((e) => e.default),
         __vite__mapDeps([13, 1]),
       ),
     "./locales/id/downloads.json": () =>
       s(
-        () => import(`./locale-id.js`).then((e) => e.y).then((e) => e.default),
+        () => import(`./locale-id.js`).then((e) => e.b).then((e) => e.default),
         __vite__mapDeps([13, 1]),
       ),
     "./locales/id/errors.json": () =>
       s(
-        () => import(`./locale-id.js`).then((e) => e.v).then((e) => e.default),
+        () => import(`./locale-id.js`).then((e) => e.y).then((e) => e.default),
         __vite__mapDeps([13, 1]),
       ),
     "./locales/id/eula.json": () =>
       s(
-        () => import(`./locale-id.js`).then((e) => e._).then((e) => e.default),
+        () => import(`./locale-id.js`).then((e) => e.v).then((e) => e.default),
         __vite__mapDeps([13, 1]),
       ),
     "./locales/id/externalLibrary.json": () =>
       s(
-        () => import(`./locale-id.js`).then((e) => e.g).then((e) => e.default),
+        () => import(`./locale-id.js`).then((e) => e._).then((e) => e.default),
         __vite__mapDeps([13, 1]),
       ),
     "./locales/id/fab.json": () =>
       s(
-        () => import(`./locale-id.js`).then((e) => e.h).then((e) => e.default),
+        () => import(`./locale-id.js`).then((e) => e.g).then((e) => e.default),
         __vite__mapDeps([13, 1]),
       ),
     "./locales/id/feedback.json": () =>
       s(
-        () => import(`./locale-id.js`).then((e) => e.m).then((e) => e.default),
+        () => import(`./locale-id.js`).then((e) => e.h).then((e) => e.default),
         __vite__mapDeps([13, 1]),
       ),
     "./locales/id/ftue.json": () =>
       s(
-        () => import(`./locale-id.js`).then((e) => e.p).then((e) => e.default),
+        () => import(`./locale-id.js`).then((e) => e.m).then((e) => e.default),
         __vite__mapDeps([13, 1]),
       ),
     "./locales/id/games.json": () =>
       s(
-        () => import(`./locale-id.js`).then((e) => e.f).then((e) => e.default),
+        () => import(`./locale-id.js`).then((e) => e.p).then((e) => e.default),
         __vite__mapDeps([13, 1]),
       ),
     "./locales/id/importScan.json": () =>
       s(
-        () => import(`./locale-id.js`).then((e) => e.d).then((e) => e.default),
+        () => import(`./locale-id.js`).then((e) => e.f).then((e) => e.default),
         __vite__mapDeps([13, 1]),
       ),
     "./locales/id/installer.json": () =>
       s(
-        () => import(`./locale-id.js`).then((e) => e.u).then((e) => e.default),
+        () => import(`./locale-id.js`).then((e) => e.d).then((e) => e.default),
         __vite__mapDeps([13, 1]),
       ),
     "./locales/id/library.json": () =>
       s(
-        () => import(`./locale-id.js`).then((e) => e.l).then((e) => e.default),
+        () => import(`./locale-id.js`).then((e) => e.u).then((e) => e.default),
         __vite__mapDeps([13, 1]),
       ),
     "./locales/id/macos.json": () =>
       s(
-        () => import(`./locale-id.js`).then((e) => e.c).then((e) => e.default),
+        () => import(`./locale-id.js`).then((e) => e.l).then((e) => e.default),
         __vite__mapDeps([13, 1]),
       ),
     "./locales/id/partner.json": () =>
       s(
-        () => import(`./locale-id.js`).then((e) => e.s).then((e) => e.default),
+        () => import(`./locale-id.js`).then((e) => e.c).then((e) => e.default),
         __vite__mapDeps([13, 1]),
       ),
     "./locales/id/settings.json": () =>
       s(
-        () => import(`./locale-id.js`).then((e) => e.o).then((e) => e.default),
+        () => import(`./locale-id.js`).then((e) => e.s).then((e) => e.default),
         __vite__mapDeps([13, 1]),
       ),
     "./locales/id/social.json": () =>
       s(
-        () => import(`./locale-id.js`).then((e) => e.a).then((e) => e.default),
+        () => import(`./locale-id.js`).then((e) => e.o).then((e) => e.default),
         __vite__mapDeps([13, 1]),
       ),
     "./locales/id/system.json": () =>
+      s(
+        () => import(`./locale-id.js`).then((e) => e.a).then((e) => e.default),
+        __vite__mapDeps([13, 1]),
+      ),
+    "./locales/id/tagSynonyms.json": () =>
       s(
         () => import(`./locale-id.js`).then((e) => e.i).then((e) => e.default),
         __vite__mapDeps([13, 1]),
@@ -5141,95 +6122,120 @@ var nt = {
       ),
     "./locales/it/app.json": () =>
       s(
-        () => import(`./locale-it.js`).then((e) => e.S).then((e) => e.default),
+        () => import(`./locale-it.js`).then((e) => e.D).then((e) => e.default),
         __vite__mapDeps([14, 1]),
       ),
     "./locales/it/auth.json": () =>
       s(
-        () => import(`./locale-it.js`).then((e) => e.x).then((e) => e.default),
+        () => import(`./locale-it.js`).then((e) => e.E).then((e) => e.default),
         __vite__mapDeps([14, 1]),
       ),
     "./locales/it/common.json": () =>
       s(
-        () => import(`./locale-it.js`).then((e) => e.b).then((e) => e.default),
+        () => import(`./locale-it.js`).then((e) => e.T).then((e) => e.default),
+        __vite__mapDeps([14, 1]),
+      ),
+    "./locales/it/controller.json": () =>
+      s(
+        () => import(`./locale-it.js`).then((e) => e.w).then((e) => e.default),
+        __vite__mapDeps([14, 1]),
+      ),
+    "./locales/it/controllerButtons.json": () =>
+      s(
+        () => import(`./locale-it.js`).then((e) => e.C).then((e) => e.default),
+        __vite__mapDeps([14, 1]),
+      ),
+    "./locales/it/controllerImport.json": () =>
+      s(
+        () => import(`./locale-it.js`).then((e) => e.S).then((e) => e.default),
+        __vite__mapDeps([14, 1]),
+      ),
+    "./locales/it/controllerPane.json": () =>
+      s(
+        () => import(`./locale-it.js`).then((e) => e.x).then((e) => e.default),
         __vite__mapDeps([14, 1]),
       ),
     "./locales/it/downloads.json": () =>
       s(
-        () => import(`./locale-it.js`).then((e) => e.y).then((e) => e.default),
+        () => import(`./locale-it.js`).then((e) => e.b).then((e) => e.default),
         __vite__mapDeps([14, 1]),
       ),
     "./locales/it/errors.json": () =>
       s(
-        () => import(`./locale-it.js`).then((e) => e.v).then((e) => e.default),
+        () => import(`./locale-it.js`).then((e) => e.y).then((e) => e.default),
         __vite__mapDeps([14, 1]),
       ),
     "./locales/it/eula.json": () =>
       s(
-        () => import(`./locale-it.js`).then((e) => e._).then((e) => e.default),
+        () => import(`./locale-it.js`).then((e) => e.v).then((e) => e.default),
         __vite__mapDeps([14, 1]),
       ),
     "./locales/it/externalLibrary.json": () =>
       s(
-        () => import(`./locale-it.js`).then((e) => e.g).then((e) => e.default),
+        () => import(`./locale-it.js`).then((e) => e._).then((e) => e.default),
         __vite__mapDeps([14, 1]),
       ),
     "./locales/it/fab.json": () =>
       s(
-        () => import(`./locale-it.js`).then((e) => e.h).then((e) => e.default),
+        () => import(`./locale-it.js`).then((e) => e.g).then((e) => e.default),
         __vite__mapDeps([14, 1]),
       ),
     "./locales/it/feedback.json": () =>
       s(
-        () => import(`./locale-it.js`).then((e) => e.m).then((e) => e.default),
+        () => import(`./locale-it.js`).then((e) => e.h).then((e) => e.default),
         __vite__mapDeps([14, 1]),
       ),
     "./locales/it/ftue.json": () =>
       s(
-        () => import(`./locale-it.js`).then((e) => e.p).then((e) => e.default),
+        () => import(`./locale-it.js`).then((e) => e.m).then((e) => e.default),
         __vite__mapDeps([14, 1]),
       ),
     "./locales/it/games.json": () =>
       s(
-        () => import(`./locale-it.js`).then((e) => e.f).then((e) => e.default),
+        () => import(`./locale-it.js`).then((e) => e.p).then((e) => e.default),
         __vite__mapDeps([14, 1]),
       ),
     "./locales/it/importScan.json": () =>
       s(
-        () => import(`./locale-it.js`).then((e) => e.d).then((e) => e.default),
+        () => import(`./locale-it.js`).then((e) => e.f).then((e) => e.default),
         __vite__mapDeps([14, 1]),
       ),
     "./locales/it/installer.json": () =>
       s(
-        () => import(`./locale-it.js`).then((e) => e.u).then((e) => e.default),
+        () => import(`./locale-it.js`).then((e) => e.d).then((e) => e.default),
         __vite__mapDeps([14, 1]),
       ),
     "./locales/it/library.json": () =>
       s(
-        () => import(`./locale-it.js`).then((e) => e.l).then((e) => e.default),
+        () => import(`./locale-it.js`).then((e) => e.u).then((e) => e.default),
         __vite__mapDeps([14, 1]),
       ),
     "./locales/it/macos.json": () =>
       s(
-        () => import(`./locale-it.js`).then((e) => e.c).then((e) => e.default),
+        () => import(`./locale-it.js`).then((e) => e.l).then((e) => e.default),
         __vite__mapDeps([14, 1]),
       ),
     "./locales/it/partner.json": () =>
       s(
-        () => import(`./locale-it.js`).then((e) => e.s).then((e) => e.default),
+        () => import(`./locale-it.js`).then((e) => e.c).then((e) => e.default),
         __vite__mapDeps([14, 1]),
       ),
     "./locales/it/settings.json": () =>
       s(
-        () => import(`./locale-it.js`).then((e) => e.o).then((e) => e.default),
+        () => import(`./locale-it.js`).then((e) => e.s).then((e) => e.default),
         __vite__mapDeps([14, 1]),
       ),
     "./locales/it/social.json": () =>
       s(
-        () => import(`./locale-it.js`).then((e) => e.a).then((e) => e.default),
+        () => import(`./locale-it.js`).then((e) => e.o).then((e) => e.default),
         __vite__mapDeps([14, 1]),
       ),
     "./locales/it/system.json": () =>
+      s(
+        () => import(`./locale-it.js`).then((e) => e.a).then((e) => e.default),
+        __vite__mapDeps([14, 1]),
+      ),
+    "./locales/it/tagSynonyms.json": () =>
       s(
         () => import(`./locale-it.js`).then((e) => e.i).then((e) => e.default),
         __vite__mapDeps([14, 1]),
@@ -5251,95 +6257,120 @@ var nt = {
       ),
     "./locales/ja/app.json": () =>
       s(
-        () => import(`./locale-ja.js`).then((e) => e.S).then((e) => e.default),
+        () => import(`./locale-ja.js`).then((e) => e.D).then((e) => e.default),
         __vite__mapDeps([15, 1]),
       ),
     "./locales/ja/auth.json": () =>
       s(
-        () => import(`./locale-ja.js`).then((e) => e.x).then((e) => e.default),
+        () => import(`./locale-ja.js`).then((e) => e.E).then((e) => e.default),
         __vite__mapDeps([15, 1]),
       ),
     "./locales/ja/common.json": () =>
       s(
-        () => import(`./locale-ja.js`).then((e) => e.b).then((e) => e.default),
+        () => import(`./locale-ja.js`).then((e) => e.T).then((e) => e.default),
+        __vite__mapDeps([15, 1]),
+      ),
+    "./locales/ja/controller.json": () =>
+      s(
+        () => import(`./locale-ja.js`).then((e) => e.w).then((e) => e.default),
+        __vite__mapDeps([15, 1]),
+      ),
+    "./locales/ja/controllerButtons.json": () =>
+      s(
+        () => import(`./locale-ja.js`).then((e) => e.C).then((e) => e.default),
+        __vite__mapDeps([15, 1]),
+      ),
+    "./locales/ja/controllerImport.json": () =>
+      s(
+        () => import(`./locale-ja.js`).then((e) => e.S).then((e) => e.default),
+        __vite__mapDeps([15, 1]),
+      ),
+    "./locales/ja/controllerPane.json": () =>
+      s(
+        () => import(`./locale-ja.js`).then((e) => e.x).then((e) => e.default),
         __vite__mapDeps([15, 1]),
       ),
     "./locales/ja/downloads.json": () =>
       s(
-        () => import(`./locale-ja.js`).then((e) => e.y).then((e) => e.default),
+        () => import(`./locale-ja.js`).then((e) => e.b).then((e) => e.default),
         __vite__mapDeps([15, 1]),
       ),
     "./locales/ja/errors.json": () =>
       s(
-        () => import(`./locale-ja.js`).then((e) => e.v).then((e) => e.default),
+        () => import(`./locale-ja.js`).then((e) => e.y).then((e) => e.default),
         __vite__mapDeps([15, 1]),
       ),
     "./locales/ja/eula.json": () =>
       s(
-        () => import(`./locale-ja.js`).then((e) => e._).then((e) => e.default),
+        () => import(`./locale-ja.js`).then((e) => e.v).then((e) => e.default),
         __vite__mapDeps([15, 1]),
       ),
     "./locales/ja/externalLibrary.json": () =>
       s(
-        () => import(`./locale-ja.js`).then((e) => e.g).then((e) => e.default),
+        () => import(`./locale-ja.js`).then((e) => e._).then((e) => e.default),
         __vite__mapDeps([15, 1]),
       ),
     "./locales/ja/fab.json": () =>
       s(
-        () => import(`./locale-ja.js`).then((e) => e.h).then((e) => e.default),
+        () => import(`./locale-ja.js`).then((e) => e.g).then((e) => e.default),
         __vite__mapDeps([15, 1]),
       ),
     "./locales/ja/feedback.json": () =>
       s(
-        () => import(`./locale-ja.js`).then((e) => e.m).then((e) => e.default),
+        () => import(`./locale-ja.js`).then((e) => e.h).then((e) => e.default),
         __vite__mapDeps([15, 1]),
       ),
     "./locales/ja/ftue.json": () =>
       s(
-        () => import(`./locale-ja.js`).then((e) => e.p).then((e) => e.default),
+        () => import(`./locale-ja.js`).then((e) => e.m).then((e) => e.default),
         __vite__mapDeps([15, 1]),
       ),
     "./locales/ja/games.json": () =>
       s(
-        () => import(`./locale-ja.js`).then((e) => e.f).then((e) => e.default),
+        () => import(`./locale-ja.js`).then((e) => e.p).then((e) => e.default),
         __vite__mapDeps([15, 1]),
       ),
     "./locales/ja/importScan.json": () =>
       s(
-        () => import(`./locale-ja.js`).then((e) => e.d).then((e) => e.default),
+        () => import(`./locale-ja.js`).then((e) => e.f).then((e) => e.default),
         __vite__mapDeps([15, 1]),
       ),
     "./locales/ja/installer.json": () =>
       s(
-        () => import(`./locale-ja.js`).then((e) => e.u).then((e) => e.default),
+        () => import(`./locale-ja.js`).then((e) => e.d).then((e) => e.default),
         __vite__mapDeps([15, 1]),
       ),
     "./locales/ja/library.json": () =>
       s(
-        () => import(`./locale-ja.js`).then((e) => e.l).then((e) => e.default),
+        () => import(`./locale-ja.js`).then((e) => e.u).then((e) => e.default),
         __vite__mapDeps([15, 1]),
       ),
     "./locales/ja/macos.json": () =>
       s(
-        () => import(`./locale-ja.js`).then((e) => e.c).then((e) => e.default),
+        () => import(`./locale-ja.js`).then((e) => e.l).then((e) => e.default),
         __vite__mapDeps([15, 1]),
       ),
     "./locales/ja/partner.json": () =>
       s(
-        () => import(`./locale-ja.js`).then((e) => e.s).then((e) => e.default),
+        () => import(`./locale-ja.js`).then((e) => e.c).then((e) => e.default),
         __vite__mapDeps([15, 1]),
       ),
     "./locales/ja/settings.json": () =>
       s(
-        () => import(`./locale-ja.js`).then((e) => e.o).then((e) => e.default),
+        () => import(`./locale-ja.js`).then((e) => e.s).then((e) => e.default),
         __vite__mapDeps([15, 1]),
       ),
     "./locales/ja/social.json": () =>
       s(
-        () => import(`./locale-ja.js`).then((e) => e.a).then((e) => e.default),
+        () => import(`./locale-ja.js`).then((e) => e.o).then((e) => e.default),
         __vite__mapDeps([15, 1]),
       ),
     "./locales/ja/system.json": () =>
+      s(
+        () => import(`./locale-ja.js`).then((e) => e.a).then((e) => e.default),
+        __vite__mapDeps([15, 1]),
+      ),
+    "./locales/ja/tagSynonyms.json": () =>
       s(
         () => import(`./locale-ja.js`).then((e) => e.i).then((e) => e.default),
         __vite__mapDeps([15, 1]),
@@ -5361,95 +6392,120 @@ var nt = {
       ),
     "./locales/ko/app.json": () =>
       s(
-        () => import(`./locale-ko.js`).then((e) => e.S).then((e) => e.default),
+        () => import(`./locale-ko.js`).then((e) => e.D).then((e) => e.default),
         __vite__mapDeps([16, 1]),
       ),
     "./locales/ko/auth.json": () =>
       s(
-        () => import(`./locale-ko.js`).then((e) => e.x).then((e) => e.default),
+        () => import(`./locale-ko.js`).then((e) => e.E).then((e) => e.default),
         __vite__mapDeps([16, 1]),
       ),
     "./locales/ko/common.json": () =>
       s(
-        () => import(`./locale-ko.js`).then((e) => e.b).then((e) => e.default),
+        () => import(`./locale-ko.js`).then((e) => e.T).then((e) => e.default),
+        __vite__mapDeps([16, 1]),
+      ),
+    "./locales/ko/controller.json": () =>
+      s(
+        () => import(`./locale-ko.js`).then((e) => e.w).then((e) => e.default),
+        __vite__mapDeps([16, 1]),
+      ),
+    "./locales/ko/controllerButtons.json": () =>
+      s(
+        () => import(`./locale-ko.js`).then((e) => e.C).then((e) => e.default),
+        __vite__mapDeps([16, 1]),
+      ),
+    "./locales/ko/controllerImport.json": () =>
+      s(
+        () => import(`./locale-ko.js`).then((e) => e.S).then((e) => e.default),
+        __vite__mapDeps([16, 1]),
+      ),
+    "./locales/ko/controllerPane.json": () =>
+      s(
+        () => import(`./locale-ko.js`).then((e) => e.x).then((e) => e.default),
         __vite__mapDeps([16, 1]),
       ),
     "./locales/ko/downloads.json": () =>
       s(
-        () => import(`./locale-ko.js`).then((e) => e.y).then((e) => e.default),
+        () => import(`./locale-ko.js`).then((e) => e.b).then((e) => e.default),
         __vite__mapDeps([16, 1]),
       ),
     "./locales/ko/errors.json": () =>
       s(
-        () => import(`./locale-ko.js`).then((e) => e.v).then((e) => e.default),
+        () => import(`./locale-ko.js`).then((e) => e.y).then((e) => e.default),
         __vite__mapDeps([16, 1]),
       ),
     "./locales/ko/eula.json": () =>
       s(
-        () => import(`./locale-ko.js`).then((e) => e._).then((e) => e.default),
+        () => import(`./locale-ko.js`).then((e) => e.v).then((e) => e.default),
         __vite__mapDeps([16, 1]),
       ),
     "./locales/ko/externalLibrary.json": () =>
       s(
-        () => import(`./locale-ko.js`).then((e) => e.g).then((e) => e.default),
+        () => import(`./locale-ko.js`).then((e) => e._).then((e) => e.default),
         __vite__mapDeps([16, 1]),
       ),
     "./locales/ko/fab.json": () =>
       s(
-        () => import(`./locale-ko.js`).then((e) => e.h).then((e) => e.default),
+        () => import(`./locale-ko.js`).then((e) => e.g).then((e) => e.default),
         __vite__mapDeps([16, 1]),
       ),
     "./locales/ko/feedback.json": () =>
       s(
-        () => import(`./locale-ko.js`).then((e) => e.m).then((e) => e.default),
+        () => import(`./locale-ko.js`).then((e) => e.h).then((e) => e.default),
         __vite__mapDeps([16, 1]),
       ),
     "./locales/ko/ftue.json": () =>
       s(
-        () => import(`./locale-ko.js`).then((e) => e.p).then((e) => e.default),
+        () => import(`./locale-ko.js`).then((e) => e.m).then((e) => e.default),
         __vite__mapDeps([16, 1]),
       ),
     "./locales/ko/games.json": () =>
       s(
-        () => import(`./locale-ko.js`).then((e) => e.f).then((e) => e.default),
+        () => import(`./locale-ko.js`).then((e) => e.p).then((e) => e.default),
         __vite__mapDeps([16, 1]),
       ),
     "./locales/ko/importScan.json": () =>
       s(
-        () => import(`./locale-ko.js`).then((e) => e.d).then((e) => e.default),
+        () => import(`./locale-ko.js`).then((e) => e.f).then((e) => e.default),
         __vite__mapDeps([16, 1]),
       ),
     "./locales/ko/installer.json": () =>
       s(
-        () => import(`./locale-ko.js`).then((e) => e.u).then((e) => e.default),
+        () => import(`./locale-ko.js`).then((e) => e.d).then((e) => e.default),
         __vite__mapDeps([16, 1]),
       ),
     "./locales/ko/library.json": () =>
       s(
-        () => import(`./locale-ko.js`).then((e) => e.l).then((e) => e.default),
+        () => import(`./locale-ko.js`).then((e) => e.u).then((e) => e.default),
         __vite__mapDeps([16, 1]),
       ),
     "./locales/ko/macos.json": () =>
       s(
-        () => import(`./locale-ko.js`).then((e) => e.c).then((e) => e.default),
+        () => import(`./locale-ko.js`).then((e) => e.l).then((e) => e.default),
         __vite__mapDeps([16, 1]),
       ),
     "./locales/ko/partner.json": () =>
       s(
-        () => import(`./locale-ko.js`).then((e) => e.s).then((e) => e.default),
+        () => import(`./locale-ko.js`).then((e) => e.c).then((e) => e.default),
         __vite__mapDeps([16, 1]),
       ),
     "./locales/ko/settings.json": () =>
       s(
-        () => import(`./locale-ko.js`).then((e) => e.o).then((e) => e.default),
+        () => import(`./locale-ko.js`).then((e) => e.s).then((e) => e.default),
         __vite__mapDeps([16, 1]),
       ),
     "./locales/ko/social.json": () =>
       s(
-        () => import(`./locale-ko.js`).then((e) => e.a).then((e) => e.default),
+        () => import(`./locale-ko.js`).then((e) => e.o).then((e) => e.default),
         __vite__mapDeps([16, 1]),
       ),
     "./locales/ko/system.json": () =>
+      s(
+        () => import(`./locale-ko.js`).then((e) => e.a).then((e) => e.default),
+        __vite__mapDeps([16, 1]),
+      ),
+    "./locales/ko/tagSynonyms.json": () =>
       s(
         () => import(`./locale-ko.js`).then((e) => e.i).then((e) => e.default),
         __vite__mapDeps([16, 1]),
@@ -5471,95 +6527,120 @@ var nt = {
       ),
     "./locales/ms/app.json": () =>
       s(
-        () => import(`./locale-ms.js`).then((e) => e.S).then((e) => e.default),
+        () => import(`./locale-ms.js`).then((e) => e.D).then((e) => e.default),
         __vite__mapDeps([17, 1]),
       ),
     "./locales/ms/auth.json": () =>
       s(
-        () => import(`./locale-ms.js`).then((e) => e.x).then((e) => e.default),
+        () => import(`./locale-ms.js`).then((e) => e.E).then((e) => e.default),
         __vite__mapDeps([17, 1]),
       ),
     "./locales/ms/common.json": () =>
       s(
-        () => import(`./locale-ms.js`).then((e) => e.b).then((e) => e.default),
+        () => import(`./locale-ms.js`).then((e) => e.T).then((e) => e.default),
+        __vite__mapDeps([17, 1]),
+      ),
+    "./locales/ms/controller.json": () =>
+      s(
+        () => import(`./locale-ms.js`).then((e) => e.w).then((e) => e.default),
+        __vite__mapDeps([17, 1]),
+      ),
+    "./locales/ms/controllerButtons.json": () =>
+      s(
+        () => import(`./locale-ms.js`).then((e) => e.C).then((e) => e.default),
+        __vite__mapDeps([17, 1]),
+      ),
+    "./locales/ms/controllerImport.json": () =>
+      s(
+        () => import(`./locale-ms.js`).then((e) => e.S).then((e) => e.default),
+        __vite__mapDeps([17, 1]),
+      ),
+    "./locales/ms/controllerPane.json": () =>
+      s(
+        () => import(`./locale-ms.js`).then((e) => e.x).then((e) => e.default),
         __vite__mapDeps([17, 1]),
       ),
     "./locales/ms/downloads.json": () =>
       s(
-        () => import(`./locale-ms.js`).then((e) => e.y).then((e) => e.default),
+        () => import(`./locale-ms.js`).then((e) => e.b).then((e) => e.default),
         __vite__mapDeps([17, 1]),
       ),
     "./locales/ms/errors.json": () =>
       s(
-        () => import(`./locale-ms.js`).then((e) => e.v).then((e) => e.default),
+        () => import(`./locale-ms.js`).then((e) => e.y).then((e) => e.default),
         __vite__mapDeps([17, 1]),
       ),
     "./locales/ms/eula.json": () =>
       s(
-        () => import(`./locale-ms.js`).then((e) => e._).then((e) => e.default),
+        () => import(`./locale-ms.js`).then((e) => e.v).then((e) => e.default),
         __vite__mapDeps([17, 1]),
       ),
     "./locales/ms/externalLibrary.json": () =>
       s(
-        () => import(`./locale-ms.js`).then((e) => e.g).then((e) => e.default),
+        () => import(`./locale-ms.js`).then((e) => e._).then((e) => e.default),
         __vite__mapDeps([17, 1]),
       ),
     "./locales/ms/fab.json": () =>
       s(
-        () => import(`./locale-ms.js`).then((e) => e.h).then((e) => e.default),
+        () => import(`./locale-ms.js`).then((e) => e.g).then((e) => e.default),
         __vite__mapDeps([17, 1]),
       ),
     "./locales/ms/feedback.json": () =>
       s(
-        () => import(`./locale-ms.js`).then((e) => e.m).then((e) => e.default),
+        () => import(`./locale-ms.js`).then((e) => e.h).then((e) => e.default),
         __vite__mapDeps([17, 1]),
       ),
     "./locales/ms/ftue.json": () =>
       s(
-        () => import(`./locale-ms.js`).then((e) => e.p).then((e) => e.default),
+        () => import(`./locale-ms.js`).then((e) => e.m).then((e) => e.default),
         __vite__mapDeps([17, 1]),
       ),
     "./locales/ms/games.json": () =>
       s(
-        () => import(`./locale-ms.js`).then((e) => e.f).then((e) => e.default),
+        () => import(`./locale-ms.js`).then((e) => e.p).then((e) => e.default),
         __vite__mapDeps([17, 1]),
       ),
     "./locales/ms/importScan.json": () =>
       s(
-        () => import(`./locale-ms.js`).then((e) => e.d).then((e) => e.default),
+        () => import(`./locale-ms.js`).then((e) => e.f).then((e) => e.default),
         __vite__mapDeps([17, 1]),
       ),
     "./locales/ms/installer.json": () =>
       s(
-        () => import(`./locale-ms.js`).then((e) => e.u).then((e) => e.default),
+        () => import(`./locale-ms.js`).then((e) => e.d).then((e) => e.default),
         __vite__mapDeps([17, 1]),
       ),
     "./locales/ms/library.json": () =>
       s(
-        () => import(`./locale-ms.js`).then((e) => e.l).then((e) => e.default),
+        () => import(`./locale-ms.js`).then((e) => e.u).then((e) => e.default),
         __vite__mapDeps([17, 1]),
       ),
     "./locales/ms/macos.json": () =>
       s(
-        () => import(`./locale-ms.js`).then((e) => e.c).then((e) => e.default),
+        () => import(`./locale-ms.js`).then((e) => e.l).then((e) => e.default),
         __vite__mapDeps([17, 1]),
       ),
     "./locales/ms/partner.json": () =>
       s(
-        () => import(`./locale-ms.js`).then((e) => e.s).then((e) => e.default),
+        () => import(`./locale-ms.js`).then((e) => e.c).then((e) => e.default),
         __vite__mapDeps([17, 1]),
       ),
     "./locales/ms/settings.json": () =>
       s(
-        () => import(`./locale-ms.js`).then((e) => e.o).then((e) => e.default),
+        () => import(`./locale-ms.js`).then((e) => e.s).then((e) => e.default),
         __vite__mapDeps([17, 1]),
       ),
     "./locales/ms/social.json": () =>
       s(
-        () => import(`./locale-ms.js`).then((e) => e.a).then((e) => e.default),
+        () => import(`./locale-ms.js`).then((e) => e.o).then((e) => e.default),
         __vite__mapDeps([17, 1]),
       ),
     "./locales/ms/system.json": () =>
+      s(
+        () => import(`./locale-ms.js`).then((e) => e.a).then((e) => e.default),
+        __vite__mapDeps([17, 1]),
+      ),
+    "./locales/ms/tagSynonyms.json": () =>
       s(
         () => import(`./locale-ms.js`).then((e) => e.i).then((e) => e.default),
         __vite__mapDeps([17, 1]),
@@ -5581,95 +6662,120 @@ var nt = {
       ),
     "./locales/nl/app.json": () =>
       s(
-        () => import(`./locale-nl.js`).then((e) => e.S).then((e) => e.default),
+        () => import(`./locale-nl.js`).then((e) => e.D).then((e) => e.default),
         __vite__mapDeps([18, 1]),
       ),
     "./locales/nl/auth.json": () =>
       s(
-        () => import(`./locale-nl.js`).then((e) => e.x).then((e) => e.default),
+        () => import(`./locale-nl.js`).then((e) => e.E).then((e) => e.default),
         __vite__mapDeps([18, 1]),
       ),
     "./locales/nl/common.json": () =>
       s(
-        () => import(`./locale-nl.js`).then((e) => e.b).then((e) => e.default),
+        () => import(`./locale-nl.js`).then((e) => e.T).then((e) => e.default),
+        __vite__mapDeps([18, 1]),
+      ),
+    "./locales/nl/controller.json": () =>
+      s(
+        () => import(`./locale-nl.js`).then((e) => e.w).then((e) => e.default),
+        __vite__mapDeps([18, 1]),
+      ),
+    "./locales/nl/controllerButtons.json": () =>
+      s(
+        () => import(`./locale-nl.js`).then((e) => e.C).then((e) => e.default),
+        __vite__mapDeps([18, 1]),
+      ),
+    "./locales/nl/controllerImport.json": () =>
+      s(
+        () => import(`./locale-nl.js`).then((e) => e.S).then((e) => e.default),
+        __vite__mapDeps([18, 1]),
+      ),
+    "./locales/nl/controllerPane.json": () =>
+      s(
+        () => import(`./locale-nl.js`).then((e) => e.x).then((e) => e.default),
         __vite__mapDeps([18, 1]),
       ),
     "./locales/nl/downloads.json": () =>
       s(
-        () => import(`./locale-nl.js`).then((e) => e.y).then((e) => e.default),
+        () => import(`./locale-nl.js`).then((e) => e.b).then((e) => e.default),
         __vite__mapDeps([18, 1]),
       ),
     "./locales/nl/errors.json": () =>
       s(
-        () => import(`./locale-nl.js`).then((e) => e.v).then((e) => e.default),
+        () => import(`./locale-nl.js`).then((e) => e.y).then((e) => e.default),
         __vite__mapDeps([18, 1]),
       ),
     "./locales/nl/eula.json": () =>
       s(
-        () => import(`./locale-nl.js`).then((e) => e._).then((e) => e.default),
+        () => import(`./locale-nl.js`).then((e) => e.v).then((e) => e.default),
         __vite__mapDeps([18, 1]),
       ),
     "./locales/nl/externalLibrary.json": () =>
       s(
-        () => import(`./locale-nl.js`).then((e) => e.g).then((e) => e.default),
+        () => import(`./locale-nl.js`).then((e) => e._).then((e) => e.default),
         __vite__mapDeps([18, 1]),
       ),
     "./locales/nl/fab.json": () =>
       s(
-        () => import(`./locale-nl.js`).then((e) => e.h).then((e) => e.default),
+        () => import(`./locale-nl.js`).then((e) => e.g).then((e) => e.default),
         __vite__mapDeps([18, 1]),
       ),
     "./locales/nl/feedback.json": () =>
       s(
-        () => import(`./locale-nl.js`).then((e) => e.m).then((e) => e.default),
+        () => import(`./locale-nl.js`).then((e) => e.h).then((e) => e.default),
         __vite__mapDeps([18, 1]),
       ),
     "./locales/nl/ftue.json": () =>
       s(
-        () => import(`./locale-nl.js`).then((e) => e.p).then((e) => e.default),
+        () => import(`./locale-nl.js`).then((e) => e.m).then((e) => e.default),
         __vite__mapDeps([18, 1]),
       ),
     "./locales/nl/games.json": () =>
       s(
-        () => import(`./locale-nl.js`).then((e) => e.f).then((e) => e.default),
+        () => import(`./locale-nl.js`).then((e) => e.p).then((e) => e.default),
         __vite__mapDeps([18, 1]),
       ),
     "./locales/nl/importScan.json": () =>
       s(
-        () => import(`./locale-nl.js`).then((e) => e.d).then((e) => e.default),
+        () => import(`./locale-nl.js`).then((e) => e.f).then((e) => e.default),
         __vite__mapDeps([18, 1]),
       ),
     "./locales/nl/installer.json": () =>
       s(
-        () => import(`./locale-nl.js`).then((e) => e.u).then((e) => e.default),
+        () => import(`./locale-nl.js`).then((e) => e.d).then((e) => e.default),
         __vite__mapDeps([18, 1]),
       ),
     "./locales/nl/library.json": () =>
       s(
-        () => import(`./locale-nl.js`).then((e) => e.l).then((e) => e.default),
+        () => import(`./locale-nl.js`).then((e) => e.u).then((e) => e.default),
         __vite__mapDeps([18, 1]),
       ),
     "./locales/nl/macos.json": () =>
       s(
-        () => import(`./locale-nl.js`).then((e) => e.c).then((e) => e.default),
+        () => import(`./locale-nl.js`).then((e) => e.l).then((e) => e.default),
         __vite__mapDeps([18, 1]),
       ),
     "./locales/nl/partner.json": () =>
       s(
-        () => import(`./locale-nl.js`).then((e) => e.s).then((e) => e.default),
+        () => import(`./locale-nl.js`).then((e) => e.c).then((e) => e.default),
         __vite__mapDeps([18, 1]),
       ),
     "./locales/nl/settings.json": () =>
       s(
-        () => import(`./locale-nl.js`).then((e) => e.o).then((e) => e.default),
+        () => import(`./locale-nl.js`).then((e) => e.s).then((e) => e.default),
         __vite__mapDeps([18, 1]),
       ),
     "./locales/nl/social.json": () =>
       s(
-        () => import(`./locale-nl.js`).then((e) => e.a).then((e) => e.default),
+        () => import(`./locale-nl.js`).then((e) => e.o).then((e) => e.default),
         __vite__mapDeps([18, 1]),
       ),
     "./locales/nl/system.json": () =>
+      s(
+        () => import(`./locale-nl.js`).then((e) => e.a).then((e) => e.default),
+        __vite__mapDeps([18, 1]),
+      ),
+    "./locales/nl/tagSynonyms.json": () =>
       s(
         () => import(`./locale-nl.js`).then((e) => e.i).then((e) => e.default),
         __vite__mapDeps([18, 1]),
@@ -5691,95 +6797,120 @@ var nt = {
       ),
     "./locales/no/app.json": () =>
       s(
-        () => import(`./locale-no.js`).then((e) => e.S).then((e) => e.default),
+        () => import(`./locale-no.js`).then((e) => e.D).then((e) => e.default),
         __vite__mapDeps([19, 1]),
       ),
     "./locales/no/auth.json": () =>
       s(
-        () => import(`./locale-no.js`).then((e) => e.x).then((e) => e.default),
+        () => import(`./locale-no.js`).then((e) => e.E).then((e) => e.default),
         __vite__mapDeps([19, 1]),
       ),
     "./locales/no/common.json": () =>
       s(
-        () => import(`./locale-no.js`).then((e) => e.b).then((e) => e.default),
+        () => import(`./locale-no.js`).then((e) => e.T).then((e) => e.default),
+        __vite__mapDeps([19, 1]),
+      ),
+    "./locales/no/controller.json": () =>
+      s(
+        () => import(`./locale-no.js`).then((e) => e.w).then((e) => e.default),
+        __vite__mapDeps([19, 1]),
+      ),
+    "./locales/no/controllerButtons.json": () =>
+      s(
+        () => import(`./locale-no.js`).then((e) => e.C).then((e) => e.default),
+        __vite__mapDeps([19, 1]),
+      ),
+    "./locales/no/controllerImport.json": () =>
+      s(
+        () => import(`./locale-no.js`).then((e) => e.S).then((e) => e.default),
+        __vite__mapDeps([19, 1]),
+      ),
+    "./locales/no/controllerPane.json": () =>
+      s(
+        () => import(`./locale-no.js`).then((e) => e.x).then((e) => e.default),
         __vite__mapDeps([19, 1]),
       ),
     "./locales/no/downloads.json": () =>
       s(
-        () => import(`./locale-no.js`).then((e) => e.y).then((e) => e.default),
+        () => import(`./locale-no.js`).then((e) => e.b).then((e) => e.default),
         __vite__mapDeps([19, 1]),
       ),
     "./locales/no/errors.json": () =>
       s(
-        () => import(`./locale-no.js`).then((e) => e.v).then((e) => e.default),
+        () => import(`./locale-no.js`).then((e) => e.y).then((e) => e.default),
         __vite__mapDeps([19, 1]),
       ),
     "./locales/no/eula.json": () =>
       s(
-        () => import(`./locale-no.js`).then((e) => e._).then((e) => e.default),
+        () => import(`./locale-no.js`).then((e) => e.v).then((e) => e.default),
         __vite__mapDeps([19, 1]),
       ),
     "./locales/no/externalLibrary.json": () =>
       s(
-        () => import(`./locale-no.js`).then((e) => e.g).then((e) => e.default),
+        () => import(`./locale-no.js`).then((e) => e._).then((e) => e.default),
         __vite__mapDeps([19, 1]),
       ),
     "./locales/no/fab.json": () =>
       s(
-        () => import(`./locale-no.js`).then((e) => e.h).then((e) => e.default),
+        () => import(`./locale-no.js`).then((e) => e.g).then((e) => e.default),
         __vite__mapDeps([19, 1]),
       ),
     "./locales/no/feedback.json": () =>
       s(
-        () => import(`./locale-no.js`).then((e) => e.m).then((e) => e.default),
+        () => import(`./locale-no.js`).then((e) => e.h).then((e) => e.default),
         __vite__mapDeps([19, 1]),
       ),
     "./locales/no/ftue.json": () =>
       s(
-        () => import(`./locale-no.js`).then((e) => e.p).then((e) => e.default),
+        () => import(`./locale-no.js`).then((e) => e.m).then((e) => e.default),
         __vite__mapDeps([19, 1]),
       ),
     "./locales/no/games.json": () =>
       s(
-        () => import(`./locale-no.js`).then((e) => e.f).then((e) => e.default),
+        () => import(`./locale-no.js`).then((e) => e.p).then((e) => e.default),
         __vite__mapDeps([19, 1]),
       ),
     "./locales/no/importScan.json": () =>
       s(
-        () => import(`./locale-no.js`).then((e) => e.d).then((e) => e.default),
+        () => import(`./locale-no.js`).then((e) => e.f).then((e) => e.default),
         __vite__mapDeps([19, 1]),
       ),
     "./locales/no/installer.json": () =>
       s(
-        () => import(`./locale-no.js`).then((e) => e.u).then((e) => e.default),
+        () => import(`./locale-no.js`).then((e) => e.d).then((e) => e.default),
         __vite__mapDeps([19, 1]),
       ),
     "./locales/no/library.json": () =>
       s(
-        () => import(`./locale-no.js`).then((e) => e.l).then((e) => e.default),
+        () => import(`./locale-no.js`).then((e) => e.u).then((e) => e.default),
         __vite__mapDeps([19, 1]),
       ),
     "./locales/no/macos.json": () =>
       s(
-        () => import(`./locale-no.js`).then((e) => e.c).then((e) => e.default),
+        () => import(`./locale-no.js`).then((e) => e.l).then((e) => e.default),
         __vite__mapDeps([19, 1]),
       ),
     "./locales/no/partner.json": () =>
       s(
-        () => import(`./locale-no.js`).then((e) => e.s).then((e) => e.default),
+        () => import(`./locale-no.js`).then((e) => e.c).then((e) => e.default),
         __vite__mapDeps([19, 1]),
       ),
     "./locales/no/settings.json": () =>
       s(
-        () => import(`./locale-no.js`).then((e) => e.o).then((e) => e.default),
+        () => import(`./locale-no.js`).then((e) => e.s).then((e) => e.default),
         __vite__mapDeps([19, 1]),
       ),
     "./locales/no/social.json": () =>
       s(
-        () => import(`./locale-no.js`).then((e) => e.a).then((e) => e.default),
+        () => import(`./locale-no.js`).then((e) => e.o).then((e) => e.default),
         __vite__mapDeps([19, 1]),
       ),
     "./locales/no/system.json": () =>
+      s(
+        () => import(`./locale-no.js`).then((e) => e.a).then((e) => e.default),
+        __vite__mapDeps([19, 1]),
+      ),
+    "./locales/no/tagSynonyms.json": () =>
       s(
         () => import(`./locale-no.js`).then((e) => e.i).then((e) => e.default),
         __vite__mapDeps([19, 1]),
@@ -5801,95 +6932,120 @@ var nt = {
       ),
     "./locales/pl/app.json": () =>
       s(
-        () => import(`./locale-pl.js`).then((e) => e.S).then((e) => e.default),
+        () => import(`./locale-pl.js`).then((e) => e.D).then((e) => e.default),
         __vite__mapDeps([20, 1]),
       ),
     "./locales/pl/auth.json": () =>
       s(
-        () => import(`./locale-pl.js`).then((e) => e.x).then((e) => e.default),
+        () => import(`./locale-pl.js`).then((e) => e.E).then((e) => e.default),
         __vite__mapDeps([20, 1]),
       ),
     "./locales/pl/common.json": () =>
       s(
-        () => import(`./locale-pl.js`).then((e) => e.b).then((e) => e.default),
+        () => import(`./locale-pl.js`).then((e) => e.T).then((e) => e.default),
+        __vite__mapDeps([20, 1]),
+      ),
+    "./locales/pl/controller.json": () =>
+      s(
+        () => import(`./locale-pl.js`).then((e) => e.w).then((e) => e.default),
+        __vite__mapDeps([20, 1]),
+      ),
+    "./locales/pl/controllerButtons.json": () =>
+      s(
+        () => import(`./locale-pl.js`).then((e) => e.C).then((e) => e.default),
+        __vite__mapDeps([20, 1]),
+      ),
+    "./locales/pl/controllerImport.json": () =>
+      s(
+        () => import(`./locale-pl.js`).then((e) => e.S).then((e) => e.default),
+        __vite__mapDeps([20, 1]),
+      ),
+    "./locales/pl/controllerPane.json": () =>
+      s(
+        () => import(`./locale-pl.js`).then((e) => e.x).then((e) => e.default),
         __vite__mapDeps([20, 1]),
       ),
     "./locales/pl/downloads.json": () =>
       s(
-        () => import(`./locale-pl.js`).then((e) => e.y).then((e) => e.default),
+        () => import(`./locale-pl.js`).then((e) => e.b).then((e) => e.default),
         __vite__mapDeps([20, 1]),
       ),
     "./locales/pl/errors.json": () =>
       s(
-        () => import(`./locale-pl.js`).then((e) => e.v).then((e) => e.default),
+        () => import(`./locale-pl.js`).then((e) => e.y).then((e) => e.default),
         __vite__mapDeps([20, 1]),
       ),
     "./locales/pl/eula.json": () =>
       s(
-        () => import(`./locale-pl.js`).then((e) => e._).then((e) => e.default),
+        () => import(`./locale-pl.js`).then((e) => e.v).then((e) => e.default),
         __vite__mapDeps([20, 1]),
       ),
     "./locales/pl/externalLibrary.json": () =>
       s(
-        () => import(`./locale-pl.js`).then((e) => e.g).then((e) => e.default),
+        () => import(`./locale-pl.js`).then((e) => e._).then((e) => e.default),
         __vite__mapDeps([20, 1]),
       ),
     "./locales/pl/fab.json": () =>
       s(
-        () => import(`./locale-pl.js`).then((e) => e.h).then((e) => e.default),
+        () => import(`./locale-pl.js`).then((e) => e.g).then((e) => e.default),
         __vite__mapDeps([20, 1]),
       ),
     "./locales/pl/feedback.json": () =>
       s(
-        () => import(`./locale-pl.js`).then((e) => e.m).then((e) => e.default),
+        () => import(`./locale-pl.js`).then((e) => e.h).then((e) => e.default),
         __vite__mapDeps([20, 1]),
       ),
     "./locales/pl/ftue.json": () =>
       s(
-        () => import(`./locale-pl.js`).then((e) => e.p).then((e) => e.default),
+        () => import(`./locale-pl.js`).then((e) => e.m).then((e) => e.default),
         __vite__mapDeps([20, 1]),
       ),
     "./locales/pl/games.json": () =>
       s(
-        () => import(`./locale-pl.js`).then((e) => e.f).then((e) => e.default),
+        () => import(`./locale-pl.js`).then((e) => e.p).then((e) => e.default),
         __vite__mapDeps([20, 1]),
       ),
     "./locales/pl/importScan.json": () =>
       s(
-        () => import(`./locale-pl.js`).then((e) => e.d).then((e) => e.default),
+        () => import(`./locale-pl.js`).then((e) => e.f).then((e) => e.default),
         __vite__mapDeps([20, 1]),
       ),
     "./locales/pl/installer.json": () =>
       s(
-        () => import(`./locale-pl.js`).then((e) => e.u).then((e) => e.default),
+        () => import(`./locale-pl.js`).then((e) => e.d).then((e) => e.default),
         __vite__mapDeps([20, 1]),
       ),
     "./locales/pl/library.json": () =>
       s(
-        () => import(`./locale-pl.js`).then((e) => e.l).then((e) => e.default),
+        () => import(`./locale-pl.js`).then((e) => e.u).then((e) => e.default),
         __vite__mapDeps([20, 1]),
       ),
     "./locales/pl/macos.json": () =>
       s(
-        () => import(`./locale-pl.js`).then((e) => e.c).then((e) => e.default),
+        () => import(`./locale-pl.js`).then((e) => e.l).then((e) => e.default),
         __vite__mapDeps([20, 1]),
       ),
     "./locales/pl/partner.json": () =>
       s(
-        () => import(`./locale-pl.js`).then((e) => e.s).then((e) => e.default),
+        () => import(`./locale-pl.js`).then((e) => e.c).then((e) => e.default),
         __vite__mapDeps([20, 1]),
       ),
     "./locales/pl/settings.json": () =>
       s(
-        () => import(`./locale-pl.js`).then((e) => e.o).then((e) => e.default),
+        () => import(`./locale-pl.js`).then((e) => e.s).then((e) => e.default),
         __vite__mapDeps([20, 1]),
       ),
     "./locales/pl/social.json": () =>
       s(
-        () => import(`./locale-pl.js`).then((e) => e.a).then((e) => e.default),
+        () => import(`./locale-pl.js`).then((e) => e.o).then((e) => e.default),
         __vite__mapDeps([20, 1]),
       ),
     "./locales/pl/system.json": () =>
+      s(
+        () => import(`./locale-pl.js`).then((e) => e.a).then((e) => e.default),
+        __vite__mapDeps([20, 1]),
+      ),
+    "./locales/pl/tagSynonyms.json": () =>
       s(
         () => import(`./locale-pl.js`).then((e) => e.i).then((e) => e.default),
         __vite__mapDeps([20, 1]),
@@ -5911,95 +7067,120 @@ var nt = {
       ),
     "./locales/pt/app.json": () =>
       s(
-        () => import(`./locale-pt.js`).then((e) => e.S).then((e) => e.default),
+        () => import(`./locale-pt.js`).then((e) => e.D).then((e) => e.default),
         __vite__mapDeps([21, 1]),
       ),
     "./locales/pt/auth.json": () =>
       s(
-        () => import(`./locale-pt.js`).then((e) => e.x).then((e) => e.default),
+        () => import(`./locale-pt.js`).then((e) => e.E).then((e) => e.default),
         __vite__mapDeps([21, 1]),
       ),
     "./locales/pt/common.json": () =>
       s(
-        () => import(`./locale-pt.js`).then((e) => e.b).then((e) => e.default),
+        () => import(`./locale-pt.js`).then((e) => e.T).then((e) => e.default),
+        __vite__mapDeps([21, 1]),
+      ),
+    "./locales/pt/controller.json": () =>
+      s(
+        () => import(`./locale-pt.js`).then((e) => e.w).then((e) => e.default),
+        __vite__mapDeps([21, 1]),
+      ),
+    "./locales/pt/controllerButtons.json": () =>
+      s(
+        () => import(`./locale-pt.js`).then((e) => e.C).then((e) => e.default),
+        __vite__mapDeps([21, 1]),
+      ),
+    "./locales/pt/controllerImport.json": () =>
+      s(
+        () => import(`./locale-pt.js`).then((e) => e.S).then((e) => e.default),
+        __vite__mapDeps([21, 1]),
+      ),
+    "./locales/pt/controllerPane.json": () =>
+      s(
+        () => import(`./locale-pt.js`).then((e) => e.x).then((e) => e.default),
         __vite__mapDeps([21, 1]),
       ),
     "./locales/pt/downloads.json": () =>
       s(
-        () => import(`./locale-pt.js`).then((e) => e.y).then((e) => e.default),
+        () => import(`./locale-pt.js`).then((e) => e.b).then((e) => e.default),
         __vite__mapDeps([21, 1]),
       ),
     "./locales/pt/errors.json": () =>
       s(
-        () => import(`./locale-pt.js`).then((e) => e.v).then((e) => e.default),
+        () => import(`./locale-pt.js`).then((e) => e.y).then((e) => e.default),
         __vite__mapDeps([21, 1]),
       ),
     "./locales/pt/eula.json": () =>
       s(
-        () => import(`./locale-pt.js`).then((e) => e._).then((e) => e.default),
+        () => import(`./locale-pt.js`).then((e) => e.v).then((e) => e.default),
         __vite__mapDeps([21, 1]),
       ),
     "./locales/pt/externalLibrary.json": () =>
       s(
-        () => import(`./locale-pt.js`).then((e) => e.g).then((e) => e.default),
+        () => import(`./locale-pt.js`).then((e) => e._).then((e) => e.default),
         __vite__mapDeps([21, 1]),
       ),
     "./locales/pt/fab.json": () =>
       s(
-        () => import(`./locale-pt.js`).then((e) => e.h).then((e) => e.default),
+        () => import(`./locale-pt.js`).then((e) => e.g).then((e) => e.default),
         __vite__mapDeps([21, 1]),
       ),
     "./locales/pt/feedback.json": () =>
       s(
-        () => import(`./locale-pt.js`).then((e) => e.m).then((e) => e.default),
+        () => import(`./locale-pt.js`).then((e) => e.h).then((e) => e.default),
         __vite__mapDeps([21, 1]),
       ),
     "./locales/pt/ftue.json": () =>
       s(
-        () => import(`./locale-pt.js`).then((e) => e.p).then((e) => e.default),
+        () => import(`./locale-pt.js`).then((e) => e.m).then((e) => e.default),
         __vite__mapDeps([21, 1]),
       ),
     "./locales/pt/games.json": () =>
       s(
-        () => import(`./locale-pt.js`).then((e) => e.f).then((e) => e.default),
+        () => import(`./locale-pt.js`).then((e) => e.p).then((e) => e.default),
         __vite__mapDeps([21, 1]),
       ),
     "./locales/pt/importScan.json": () =>
       s(
-        () => import(`./locale-pt.js`).then((e) => e.d).then((e) => e.default),
+        () => import(`./locale-pt.js`).then((e) => e.f).then((e) => e.default),
         __vite__mapDeps([21, 1]),
       ),
     "./locales/pt/installer.json": () =>
       s(
-        () => import(`./locale-pt.js`).then((e) => e.u).then((e) => e.default),
+        () => import(`./locale-pt.js`).then((e) => e.d).then((e) => e.default),
         __vite__mapDeps([21, 1]),
       ),
     "./locales/pt/library.json": () =>
       s(
-        () => import(`./locale-pt.js`).then((e) => e.l).then((e) => e.default),
+        () => import(`./locale-pt.js`).then((e) => e.u).then((e) => e.default),
         __vite__mapDeps([21, 1]),
       ),
     "./locales/pt/macos.json": () =>
       s(
-        () => import(`./locale-pt.js`).then((e) => e.c).then((e) => e.default),
+        () => import(`./locale-pt.js`).then((e) => e.l).then((e) => e.default),
         __vite__mapDeps([21, 1]),
       ),
     "./locales/pt/partner.json": () =>
       s(
-        () => import(`./locale-pt.js`).then((e) => e.s).then((e) => e.default),
+        () => import(`./locale-pt.js`).then((e) => e.c).then((e) => e.default),
         __vite__mapDeps([21, 1]),
       ),
     "./locales/pt/settings.json": () =>
       s(
-        () => import(`./locale-pt.js`).then((e) => e.o).then((e) => e.default),
+        () => import(`./locale-pt.js`).then((e) => e.s).then((e) => e.default),
         __vite__mapDeps([21, 1]),
       ),
     "./locales/pt/social.json": () =>
       s(
-        () => import(`./locale-pt.js`).then((e) => e.a).then((e) => e.default),
+        () => import(`./locale-pt.js`).then((e) => e.o).then((e) => e.default),
         __vite__mapDeps([21, 1]),
       ),
     "./locales/pt/system.json": () =>
+      s(
+        () => import(`./locale-pt.js`).then((e) => e.a).then((e) => e.default),
+        __vite__mapDeps([21, 1]),
+      ),
+    "./locales/pt/tagSynonyms.json": () =>
       s(
         () => import(`./locale-pt.js`).then((e) => e.i).then((e) => e.default),
         __vite__mapDeps([21, 1]),
@@ -6021,95 +7202,120 @@ var nt = {
       ),
     "./locales/pt-BR/app.json": () =>
       s(
-        () => import(`./locale-pt-BR.js`).then((e) => e.S).then((e) => e.default),
+        () => import(`./locale-pt-BR.js`).then((e) => e.D).then((e) => e.default),
         __vite__mapDeps([22, 1]),
       ),
     "./locales/pt-BR/auth.json": () =>
       s(
-        () => import(`./locale-pt-BR.js`).then((e) => e.x).then((e) => e.default),
+        () => import(`./locale-pt-BR.js`).then((e) => e.E).then((e) => e.default),
         __vite__mapDeps([22, 1]),
       ),
     "./locales/pt-BR/common.json": () =>
       s(
-        () => import(`./locale-pt-BR.js`).then((e) => e.b).then((e) => e.default),
+        () => import(`./locale-pt-BR.js`).then((e) => e.T).then((e) => e.default),
+        __vite__mapDeps([22, 1]),
+      ),
+    "./locales/pt-BR/controller.json": () =>
+      s(
+        () => import(`./locale-pt-BR.js`).then((e) => e.w).then((e) => e.default),
+        __vite__mapDeps([22, 1]),
+      ),
+    "./locales/pt-BR/controllerButtons.json": () =>
+      s(
+        () => import(`./locale-pt-BR.js`).then((e) => e.C).then((e) => e.default),
+        __vite__mapDeps([22, 1]),
+      ),
+    "./locales/pt-BR/controllerImport.json": () =>
+      s(
+        () => import(`./locale-pt-BR.js`).then((e) => e.S).then((e) => e.default),
+        __vite__mapDeps([22, 1]),
+      ),
+    "./locales/pt-BR/controllerPane.json": () =>
+      s(
+        () => import(`./locale-pt-BR.js`).then((e) => e.x).then((e) => e.default),
         __vite__mapDeps([22, 1]),
       ),
     "./locales/pt-BR/downloads.json": () =>
       s(
-        () => import(`./locale-pt-BR.js`).then((e) => e.y).then((e) => e.default),
+        () => import(`./locale-pt-BR.js`).then((e) => e.b).then((e) => e.default),
         __vite__mapDeps([22, 1]),
       ),
     "./locales/pt-BR/errors.json": () =>
       s(
-        () => import(`./locale-pt-BR.js`).then((e) => e.v).then((e) => e.default),
+        () => import(`./locale-pt-BR.js`).then((e) => e.y).then((e) => e.default),
         __vite__mapDeps([22, 1]),
       ),
     "./locales/pt-BR/eula.json": () =>
       s(
-        () => import(`./locale-pt-BR.js`).then((e) => e._).then((e) => e.default),
+        () => import(`./locale-pt-BR.js`).then((e) => e.v).then((e) => e.default),
         __vite__mapDeps([22, 1]),
       ),
     "./locales/pt-BR/externalLibrary.json": () =>
       s(
-        () => import(`./locale-pt-BR.js`).then((e) => e.g).then((e) => e.default),
+        () => import(`./locale-pt-BR.js`).then((e) => e._).then((e) => e.default),
         __vite__mapDeps([22, 1]),
       ),
     "./locales/pt-BR/fab.json": () =>
       s(
-        () => import(`./locale-pt-BR.js`).then((e) => e.h).then((e) => e.default),
+        () => import(`./locale-pt-BR.js`).then((e) => e.g).then((e) => e.default),
         __vite__mapDeps([22, 1]),
       ),
     "./locales/pt-BR/feedback.json": () =>
       s(
-        () => import(`./locale-pt-BR.js`).then((e) => e.m).then((e) => e.default),
+        () => import(`./locale-pt-BR.js`).then((e) => e.h).then((e) => e.default),
         __vite__mapDeps([22, 1]),
       ),
     "./locales/pt-BR/ftue.json": () =>
       s(
-        () => import(`./locale-pt-BR.js`).then((e) => e.p).then((e) => e.default),
+        () => import(`./locale-pt-BR.js`).then((e) => e.m).then((e) => e.default),
         __vite__mapDeps([22, 1]),
       ),
     "./locales/pt-BR/games.json": () =>
       s(
-        () => import(`./locale-pt-BR.js`).then((e) => e.f).then((e) => e.default),
+        () => import(`./locale-pt-BR.js`).then((e) => e.p).then((e) => e.default),
         __vite__mapDeps([22, 1]),
       ),
     "./locales/pt-BR/importScan.json": () =>
       s(
-        () => import(`./locale-pt-BR.js`).then((e) => e.d).then((e) => e.default),
+        () => import(`./locale-pt-BR.js`).then((e) => e.f).then((e) => e.default),
         __vite__mapDeps([22, 1]),
       ),
     "./locales/pt-BR/installer.json": () =>
       s(
-        () => import(`./locale-pt-BR.js`).then((e) => e.u).then((e) => e.default),
+        () => import(`./locale-pt-BR.js`).then((e) => e.d).then((e) => e.default),
         __vite__mapDeps([22, 1]),
       ),
     "./locales/pt-BR/library.json": () =>
       s(
-        () => import(`./locale-pt-BR.js`).then((e) => e.l).then((e) => e.default),
+        () => import(`./locale-pt-BR.js`).then((e) => e.u).then((e) => e.default),
         __vite__mapDeps([22, 1]),
       ),
     "./locales/pt-BR/macos.json": () =>
       s(
-        () => import(`./locale-pt-BR.js`).then((e) => e.c).then((e) => e.default),
+        () => import(`./locale-pt-BR.js`).then((e) => e.l).then((e) => e.default),
         __vite__mapDeps([22, 1]),
       ),
     "./locales/pt-BR/partner.json": () =>
       s(
-        () => import(`./locale-pt-BR.js`).then((e) => e.s).then((e) => e.default),
+        () => import(`./locale-pt-BR.js`).then((e) => e.c).then((e) => e.default),
         __vite__mapDeps([22, 1]),
       ),
     "./locales/pt-BR/settings.json": () =>
       s(
-        () => import(`./locale-pt-BR.js`).then((e) => e.o).then((e) => e.default),
+        () => import(`./locale-pt-BR.js`).then((e) => e.s).then((e) => e.default),
         __vite__mapDeps([22, 1]),
       ),
     "./locales/pt-BR/social.json": () =>
       s(
-        () => import(`./locale-pt-BR.js`).then((e) => e.a).then((e) => e.default),
+        () => import(`./locale-pt-BR.js`).then((e) => e.o).then((e) => e.default),
         __vite__mapDeps([22, 1]),
       ),
     "./locales/pt-BR/system.json": () =>
+      s(
+        () => import(`./locale-pt-BR.js`).then((e) => e.a).then((e) => e.default),
+        __vite__mapDeps([22, 1]),
+      ),
+    "./locales/pt-BR/tagSynonyms.json": () =>
       s(
         () => import(`./locale-pt-BR.js`).then((e) => e.i).then((e) => e.default),
         __vite__mapDeps([22, 1]),
@@ -6131,95 +7337,120 @@ var nt = {
       ),
     "./locales/ro/app.json": () =>
       s(
-        () => import(`./locale-ro.js`).then((e) => e.S).then((e) => e.default),
+        () => import(`./locale-ro.js`).then((e) => e.D).then((e) => e.default),
         __vite__mapDeps([23, 1]),
       ),
     "./locales/ro/auth.json": () =>
       s(
-        () => import(`./locale-ro.js`).then((e) => e.x).then((e) => e.default),
+        () => import(`./locale-ro.js`).then((e) => e.E).then((e) => e.default),
         __vite__mapDeps([23, 1]),
       ),
     "./locales/ro/common.json": () =>
       s(
-        () => import(`./locale-ro.js`).then((e) => e.b).then((e) => e.default),
+        () => import(`./locale-ro.js`).then((e) => e.T).then((e) => e.default),
+        __vite__mapDeps([23, 1]),
+      ),
+    "./locales/ro/controller.json": () =>
+      s(
+        () => import(`./locale-ro.js`).then((e) => e.w).then((e) => e.default),
+        __vite__mapDeps([23, 1]),
+      ),
+    "./locales/ro/controllerButtons.json": () =>
+      s(
+        () => import(`./locale-ro.js`).then((e) => e.C).then((e) => e.default),
+        __vite__mapDeps([23, 1]),
+      ),
+    "./locales/ro/controllerImport.json": () =>
+      s(
+        () => import(`./locale-ro.js`).then((e) => e.S).then((e) => e.default),
+        __vite__mapDeps([23, 1]),
+      ),
+    "./locales/ro/controllerPane.json": () =>
+      s(
+        () => import(`./locale-ro.js`).then((e) => e.x).then((e) => e.default),
         __vite__mapDeps([23, 1]),
       ),
     "./locales/ro/downloads.json": () =>
       s(
-        () => import(`./locale-ro.js`).then((e) => e.y).then((e) => e.default),
+        () => import(`./locale-ro.js`).then((e) => e.b).then((e) => e.default),
         __vite__mapDeps([23, 1]),
       ),
     "./locales/ro/errors.json": () =>
       s(
-        () => import(`./locale-ro.js`).then((e) => e.v).then((e) => e.default),
+        () => import(`./locale-ro.js`).then((e) => e.y).then((e) => e.default),
         __vite__mapDeps([23, 1]),
       ),
     "./locales/ro/eula.json": () =>
       s(
-        () => import(`./locale-ro.js`).then((e) => e._).then((e) => e.default),
+        () => import(`./locale-ro.js`).then((e) => e.v).then((e) => e.default),
         __vite__mapDeps([23, 1]),
       ),
     "./locales/ro/externalLibrary.json": () =>
       s(
-        () => import(`./locale-ro.js`).then((e) => e.g).then((e) => e.default),
+        () => import(`./locale-ro.js`).then((e) => e._).then((e) => e.default),
         __vite__mapDeps([23, 1]),
       ),
     "./locales/ro/fab.json": () =>
       s(
-        () => import(`./locale-ro.js`).then((e) => e.h).then((e) => e.default),
+        () => import(`./locale-ro.js`).then((e) => e.g).then((e) => e.default),
         __vite__mapDeps([23, 1]),
       ),
     "./locales/ro/feedback.json": () =>
       s(
-        () => import(`./locale-ro.js`).then((e) => e.m).then((e) => e.default),
+        () => import(`./locale-ro.js`).then((e) => e.h).then((e) => e.default),
         __vite__mapDeps([23, 1]),
       ),
     "./locales/ro/ftue.json": () =>
       s(
-        () => import(`./locale-ro.js`).then((e) => e.p).then((e) => e.default),
+        () => import(`./locale-ro.js`).then((e) => e.m).then((e) => e.default),
         __vite__mapDeps([23, 1]),
       ),
     "./locales/ro/games.json": () =>
       s(
-        () => import(`./locale-ro.js`).then((e) => e.f).then((e) => e.default),
+        () => import(`./locale-ro.js`).then((e) => e.p).then((e) => e.default),
         __vite__mapDeps([23, 1]),
       ),
     "./locales/ro/importScan.json": () =>
       s(
-        () => import(`./locale-ro.js`).then((e) => e.d).then((e) => e.default),
+        () => import(`./locale-ro.js`).then((e) => e.f).then((e) => e.default),
         __vite__mapDeps([23, 1]),
       ),
     "./locales/ro/installer.json": () =>
       s(
-        () => import(`./locale-ro.js`).then((e) => e.u).then((e) => e.default),
+        () => import(`./locale-ro.js`).then((e) => e.d).then((e) => e.default),
         __vite__mapDeps([23, 1]),
       ),
     "./locales/ro/library.json": () =>
       s(
-        () => import(`./locale-ro.js`).then((e) => e.l).then((e) => e.default),
+        () => import(`./locale-ro.js`).then((e) => e.u).then((e) => e.default),
         __vite__mapDeps([23, 1]),
       ),
     "./locales/ro/macos.json": () =>
       s(
-        () => import(`./locale-ro.js`).then((e) => e.c).then((e) => e.default),
+        () => import(`./locale-ro.js`).then((e) => e.l).then((e) => e.default),
         __vite__mapDeps([23, 1]),
       ),
     "./locales/ro/partner.json": () =>
       s(
-        () => import(`./locale-ro.js`).then((e) => e.s).then((e) => e.default),
+        () => import(`./locale-ro.js`).then((e) => e.c).then((e) => e.default),
         __vite__mapDeps([23, 1]),
       ),
     "./locales/ro/settings.json": () =>
       s(
-        () => import(`./locale-ro.js`).then((e) => e.o).then((e) => e.default),
+        () => import(`./locale-ro.js`).then((e) => e.s).then((e) => e.default),
         __vite__mapDeps([23, 1]),
       ),
     "./locales/ro/social.json": () =>
       s(
-        () => import(`./locale-ro.js`).then((e) => e.a).then((e) => e.default),
+        () => import(`./locale-ro.js`).then((e) => e.o).then((e) => e.default),
         __vite__mapDeps([23, 1]),
       ),
     "./locales/ro/system.json": () =>
+      s(
+        () => import(`./locale-ro.js`).then((e) => e.a).then((e) => e.default),
+        __vite__mapDeps([23, 1]),
+      ),
+    "./locales/ro/tagSynonyms.json": () =>
       s(
         () => import(`./locale-ro.js`).then((e) => e.i).then((e) => e.default),
         __vite__mapDeps([23, 1]),
@@ -6241,95 +7472,120 @@ var nt = {
       ),
     "./locales/ru/app.json": () =>
       s(
-        () => import(`./locale-ru.js`).then((e) => e.S).then((e) => e.default),
+        () => import(`./locale-ru.js`).then((e) => e.D).then((e) => e.default),
         __vite__mapDeps([24, 1]),
       ),
     "./locales/ru/auth.json": () =>
       s(
-        () => import(`./locale-ru.js`).then((e) => e.x).then((e) => e.default),
+        () => import(`./locale-ru.js`).then((e) => e.E).then((e) => e.default),
         __vite__mapDeps([24, 1]),
       ),
     "./locales/ru/common.json": () =>
       s(
-        () => import(`./locale-ru.js`).then((e) => e.b).then((e) => e.default),
+        () => import(`./locale-ru.js`).then((e) => e.T).then((e) => e.default),
+        __vite__mapDeps([24, 1]),
+      ),
+    "./locales/ru/controller.json": () =>
+      s(
+        () => import(`./locale-ru.js`).then((e) => e.w).then((e) => e.default),
+        __vite__mapDeps([24, 1]),
+      ),
+    "./locales/ru/controllerButtons.json": () =>
+      s(
+        () => import(`./locale-ru.js`).then((e) => e.C).then((e) => e.default),
+        __vite__mapDeps([24, 1]),
+      ),
+    "./locales/ru/controllerImport.json": () =>
+      s(
+        () => import(`./locale-ru.js`).then((e) => e.S).then((e) => e.default),
+        __vite__mapDeps([24, 1]),
+      ),
+    "./locales/ru/controllerPane.json": () =>
+      s(
+        () => import(`./locale-ru.js`).then((e) => e.x).then((e) => e.default),
         __vite__mapDeps([24, 1]),
       ),
     "./locales/ru/downloads.json": () =>
       s(
-        () => import(`./locale-ru.js`).then((e) => e.y).then((e) => e.default),
+        () => import(`./locale-ru.js`).then((e) => e.b).then((e) => e.default),
         __vite__mapDeps([24, 1]),
       ),
     "./locales/ru/errors.json": () =>
       s(
-        () => import(`./locale-ru.js`).then((e) => e.v).then((e) => e.default),
+        () => import(`./locale-ru.js`).then((e) => e.y).then((e) => e.default),
         __vite__mapDeps([24, 1]),
       ),
     "./locales/ru/eula.json": () =>
       s(
-        () => import(`./locale-ru.js`).then((e) => e._).then((e) => e.default),
+        () => import(`./locale-ru.js`).then((e) => e.v).then((e) => e.default),
         __vite__mapDeps([24, 1]),
       ),
     "./locales/ru/externalLibrary.json": () =>
       s(
-        () => import(`./locale-ru.js`).then((e) => e.g).then((e) => e.default),
+        () => import(`./locale-ru.js`).then((e) => e._).then((e) => e.default),
         __vite__mapDeps([24, 1]),
       ),
     "./locales/ru/fab.json": () =>
       s(
-        () => import(`./locale-ru.js`).then((e) => e.h).then((e) => e.default),
+        () => import(`./locale-ru.js`).then((e) => e.g).then((e) => e.default),
         __vite__mapDeps([24, 1]),
       ),
     "./locales/ru/feedback.json": () =>
       s(
-        () => import(`./locale-ru.js`).then((e) => e.m).then((e) => e.default),
+        () => import(`./locale-ru.js`).then((e) => e.h).then((e) => e.default),
         __vite__mapDeps([24, 1]),
       ),
     "./locales/ru/ftue.json": () =>
       s(
-        () => import(`./locale-ru.js`).then((e) => e.p).then((e) => e.default),
+        () => import(`./locale-ru.js`).then((e) => e.m).then((e) => e.default),
         __vite__mapDeps([24, 1]),
       ),
     "./locales/ru/games.json": () =>
       s(
-        () => import(`./locale-ru.js`).then((e) => e.f).then((e) => e.default),
+        () => import(`./locale-ru.js`).then((e) => e.p).then((e) => e.default),
         __vite__mapDeps([24, 1]),
       ),
     "./locales/ru/importScan.json": () =>
       s(
-        () => import(`./locale-ru.js`).then((e) => e.d).then((e) => e.default),
+        () => import(`./locale-ru.js`).then((e) => e.f).then((e) => e.default),
         __vite__mapDeps([24, 1]),
       ),
     "./locales/ru/installer.json": () =>
       s(
-        () => import(`./locale-ru.js`).then((e) => e.u).then((e) => e.default),
+        () => import(`./locale-ru.js`).then((e) => e.d).then((e) => e.default),
         __vite__mapDeps([24, 1]),
       ),
     "./locales/ru/library.json": () =>
       s(
-        () => import(`./locale-ru.js`).then((e) => e.l).then((e) => e.default),
+        () => import(`./locale-ru.js`).then((e) => e.u).then((e) => e.default),
         __vite__mapDeps([24, 1]),
       ),
     "./locales/ru/macos.json": () =>
       s(
-        () => import(`./locale-ru.js`).then((e) => e.c).then((e) => e.default),
+        () => import(`./locale-ru.js`).then((e) => e.l).then((e) => e.default),
         __vite__mapDeps([24, 1]),
       ),
     "./locales/ru/partner.json": () =>
       s(
-        () => import(`./locale-ru.js`).then((e) => e.s).then((e) => e.default),
+        () => import(`./locale-ru.js`).then((e) => e.c).then((e) => e.default),
         __vite__mapDeps([24, 1]),
       ),
     "./locales/ru/settings.json": () =>
       s(
-        () => import(`./locale-ru.js`).then((e) => e.o).then((e) => e.default),
+        () => import(`./locale-ru.js`).then((e) => e.s).then((e) => e.default),
         __vite__mapDeps([24, 1]),
       ),
     "./locales/ru/social.json": () =>
       s(
-        () => import(`./locale-ru.js`).then((e) => e.a).then((e) => e.default),
+        () => import(`./locale-ru.js`).then((e) => e.o).then((e) => e.default),
         __vite__mapDeps([24, 1]),
       ),
     "./locales/ru/system.json": () =>
+      s(
+        () => import(`./locale-ru.js`).then((e) => e.a).then((e) => e.default),
+        __vite__mapDeps([24, 1]),
+      ),
+    "./locales/ru/tagSynonyms.json": () =>
       s(
         () => import(`./locale-ru.js`).then((e) => e.i).then((e) => e.default),
         __vite__mapDeps([24, 1]),
@@ -6351,95 +7607,120 @@ var nt = {
       ),
     "./locales/sv/app.json": () =>
       s(
-        () => import(`./locale-sv.js`).then((e) => e.S).then((e) => e.default),
+        () => import(`./locale-sv.js`).then((e) => e.D).then((e) => e.default),
         __vite__mapDeps([25, 1]),
       ),
     "./locales/sv/auth.json": () =>
       s(
-        () => import(`./locale-sv.js`).then((e) => e.x).then((e) => e.default),
+        () => import(`./locale-sv.js`).then((e) => e.E).then((e) => e.default),
         __vite__mapDeps([25, 1]),
       ),
     "./locales/sv/common.json": () =>
       s(
-        () => import(`./locale-sv.js`).then((e) => e.b).then((e) => e.default),
+        () => import(`./locale-sv.js`).then((e) => e.T).then((e) => e.default),
+        __vite__mapDeps([25, 1]),
+      ),
+    "./locales/sv/controller.json": () =>
+      s(
+        () => import(`./locale-sv.js`).then((e) => e.w).then((e) => e.default),
+        __vite__mapDeps([25, 1]),
+      ),
+    "./locales/sv/controllerButtons.json": () =>
+      s(
+        () => import(`./locale-sv.js`).then((e) => e.C).then((e) => e.default),
+        __vite__mapDeps([25, 1]),
+      ),
+    "./locales/sv/controllerImport.json": () =>
+      s(
+        () => import(`./locale-sv.js`).then((e) => e.S).then((e) => e.default),
+        __vite__mapDeps([25, 1]),
+      ),
+    "./locales/sv/controllerPane.json": () =>
+      s(
+        () => import(`./locale-sv.js`).then((e) => e.x).then((e) => e.default),
         __vite__mapDeps([25, 1]),
       ),
     "./locales/sv/downloads.json": () =>
       s(
-        () => import(`./locale-sv.js`).then((e) => e.y).then((e) => e.default),
+        () => import(`./locale-sv.js`).then((e) => e.b).then((e) => e.default),
         __vite__mapDeps([25, 1]),
       ),
     "./locales/sv/errors.json": () =>
       s(
-        () => import(`./locale-sv.js`).then((e) => e.v).then((e) => e.default),
+        () => import(`./locale-sv.js`).then((e) => e.y).then((e) => e.default),
         __vite__mapDeps([25, 1]),
       ),
     "./locales/sv/eula.json": () =>
       s(
-        () => import(`./locale-sv.js`).then((e) => e._).then((e) => e.default),
+        () => import(`./locale-sv.js`).then((e) => e.v).then((e) => e.default),
         __vite__mapDeps([25, 1]),
       ),
     "./locales/sv/externalLibrary.json": () =>
       s(
-        () => import(`./locale-sv.js`).then((e) => e.g).then((e) => e.default),
+        () => import(`./locale-sv.js`).then((e) => e._).then((e) => e.default),
         __vite__mapDeps([25, 1]),
       ),
     "./locales/sv/fab.json": () =>
       s(
-        () => import(`./locale-sv.js`).then((e) => e.h).then((e) => e.default),
+        () => import(`./locale-sv.js`).then((e) => e.g).then((e) => e.default),
         __vite__mapDeps([25, 1]),
       ),
     "./locales/sv/feedback.json": () =>
       s(
-        () => import(`./locale-sv.js`).then((e) => e.m).then((e) => e.default),
+        () => import(`./locale-sv.js`).then((e) => e.h).then((e) => e.default),
         __vite__mapDeps([25, 1]),
       ),
     "./locales/sv/ftue.json": () =>
       s(
-        () => import(`./locale-sv.js`).then((e) => e.p).then((e) => e.default),
+        () => import(`./locale-sv.js`).then((e) => e.m).then((e) => e.default),
         __vite__mapDeps([25, 1]),
       ),
     "./locales/sv/games.json": () =>
       s(
-        () => import(`./locale-sv.js`).then((e) => e.f).then((e) => e.default),
+        () => import(`./locale-sv.js`).then((e) => e.p).then((e) => e.default),
         __vite__mapDeps([25, 1]),
       ),
     "./locales/sv/importScan.json": () =>
       s(
-        () => import(`./locale-sv.js`).then((e) => e.d).then((e) => e.default),
+        () => import(`./locale-sv.js`).then((e) => e.f).then((e) => e.default),
         __vite__mapDeps([25, 1]),
       ),
     "./locales/sv/installer.json": () =>
       s(
-        () => import(`./locale-sv.js`).then((e) => e.u).then((e) => e.default),
+        () => import(`./locale-sv.js`).then((e) => e.d).then((e) => e.default),
         __vite__mapDeps([25, 1]),
       ),
     "./locales/sv/library.json": () =>
       s(
-        () => import(`./locale-sv.js`).then((e) => e.l).then((e) => e.default),
+        () => import(`./locale-sv.js`).then((e) => e.u).then((e) => e.default),
         __vite__mapDeps([25, 1]),
       ),
     "./locales/sv/macos.json": () =>
       s(
-        () => import(`./locale-sv.js`).then((e) => e.c).then((e) => e.default),
+        () => import(`./locale-sv.js`).then((e) => e.l).then((e) => e.default),
         __vite__mapDeps([25, 1]),
       ),
     "./locales/sv/partner.json": () =>
       s(
-        () => import(`./locale-sv.js`).then((e) => e.s).then((e) => e.default),
+        () => import(`./locale-sv.js`).then((e) => e.c).then((e) => e.default),
         __vite__mapDeps([25, 1]),
       ),
     "./locales/sv/settings.json": () =>
       s(
-        () => import(`./locale-sv.js`).then((e) => e.o).then((e) => e.default),
+        () => import(`./locale-sv.js`).then((e) => e.s).then((e) => e.default),
         __vite__mapDeps([25, 1]),
       ),
     "./locales/sv/social.json": () =>
       s(
-        () => import(`./locale-sv.js`).then((e) => e.a).then((e) => e.default),
+        () => import(`./locale-sv.js`).then((e) => e.o).then((e) => e.default),
         __vite__mapDeps([25, 1]),
       ),
     "./locales/sv/system.json": () =>
+      s(
+        () => import(`./locale-sv.js`).then((e) => e.a).then((e) => e.default),
+        __vite__mapDeps([25, 1]),
+      ),
+    "./locales/sv/tagSynonyms.json": () =>
       s(
         () => import(`./locale-sv.js`).then((e) => e.i).then((e) => e.default),
         __vite__mapDeps([25, 1]),
@@ -6461,95 +7742,120 @@ var nt = {
       ),
     "./locales/th/app.json": () =>
       s(
-        () => import(`./locale-th.js`).then((e) => e.S).then((e) => e.default),
+        () => import(`./locale-th.js`).then((e) => e.D).then((e) => e.default),
         __vite__mapDeps([26, 1]),
       ),
     "./locales/th/auth.json": () =>
       s(
-        () => import(`./locale-th.js`).then((e) => e.x).then((e) => e.default),
+        () => import(`./locale-th.js`).then((e) => e.E).then((e) => e.default),
         __vite__mapDeps([26, 1]),
       ),
     "./locales/th/common.json": () =>
       s(
-        () => import(`./locale-th.js`).then((e) => e.b).then((e) => e.default),
+        () => import(`./locale-th.js`).then((e) => e.T).then((e) => e.default),
+        __vite__mapDeps([26, 1]),
+      ),
+    "./locales/th/controller.json": () =>
+      s(
+        () => import(`./locale-th.js`).then((e) => e.w).then((e) => e.default),
+        __vite__mapDeps([26, 1]),
+      ),
+    "./locales/th/controllerButtons.json": () =>
+      s(
+        () => import(`./locale-th.js`).then((e) => e.C).then((e) => e.default),
+        __vite__mapDeps([26, 1]),
+      ),
+    "./locales/th/controllerImport.json": () =>
+      s(
+        () => import(`./locale-th.js`).then((e) => e.S).then((e) => e.default),
+        __vite__mapDeps([26, 1]),
+      ),
+    "./locales/th/controllerPane.json": () =>
+      s(
+        () => import(`./locale-th.js`).then((e) => e.x).then((e) => e.default),
         __vite__mapDeps([26, 1]),
       ),
     "./locales/th/downloads.json": () =>
       s(
-        () => import(`./locale-th.js`).then((e) => e.y).then((e) => e.default),
+        () => import(`./locale-th.js`).then((e) => e.b).then((e) => e.default),
         __vite__mapDeps([26, 1]),
       ),
     "./locales/th/errors.json": () =>
       s(
-        () => import(`./locale-th.js`).then((e) => e.v).then((e) => e.default),
+        () => import(`./locale-th.js`).then((e) => e.y).then((e) => e.default),
         __vite__mapDeps([26, 1]),
       ),
     "./locales/th/eula.json": () =>
       s(
-        () => import(`./locale-th.js`).then((e) => e._).then((e) => e.default),
+        () => import(`./locale-th.js`).then((e) => e.v).then((e) => e.default),
         __vite__mapDeps([26, 1]),
       ),
     "./locales/th/externalLibrary.json": () =>
       s(
-        () => import(`./locale-th.js`).then((e) => e.g).then((e) => e.default),
+        () => import(`./locale-th.js`).then((e) => e._).then((e) => e.default),
         __vite__mapDeps([26, 1]),
       ),
     "./locales/th/fab.json": () =>
       s(
-        () => import(`./locale-th.js`).then((e) => e.h).then((e) => e.default),
+        () => import(`./locale-th.js`).then((e) => e.g).then((e) => e.default),
         __vite__mapDeps([26, 1]),
       ),
     "./locales/th/feedback.json": () =>
       s(
-        () => import(`./locale-th.js`).then((e) => e.m).then((e) => e.default),
+        () => import(`./locale-th.js`).then((e) => e.h).then((e) => e.default),
         __vite__mapDeps([26, 1]),
       ),
     "./locales/th/ftue.json": () =>
       s(
-        () => import(`./locale-th.js`).then((e) => e.p).then((e) => e.default),
+        () => import(`./locale-th.js`).then((e) => e.m).then((e) => e.default),
         __vite__mapDeps([26, 1]),
       ),
     "./locales/th/games.json": () =>
       s(
-        () => import(`./locale-th.js`).then((e) => e.f).then((e) => e.default),
+        () => import(`./locale-th.js`).then((e) => e.p).then((e) => e.default),
         __vite__mapDeps([26, 1]),
       ),
     "./locales/th/importScan.json": () =>
       s(
-        () => import(`./locale-th.js`).then((e) => e.d).then((e) => e.default),
+        () => import(`./locale-th.js`).then((e) => e.f).then((e) => e.default),
         __vite__mapDeps([26, 1]),
       ),
     "./locales/th/installer.json": () =>
       s(
-        () => import(`./locale-th.js`).then((e) => e.u).then((e) => e.default),
+        () => import(`./locale-th.js`).then((e) => e.d).then((e) => e.default),
         __vite__mapDeps([26, 1]),
       ),
     "./locales/th/library.json": () =>
       s(
-        () => import(`./locale-th.js`).then((e) => e.l).then((e) => e.default),
+        () => import(`./locale-th.js`).then((e) => e.u).then((e) => e.default),
         __vite__mapDeps([26, 1]),
       ),
     "./locales/th/macos.json": () =>
       s(
-        () => import(`./locale-th.js`).then((e) => e.c).then((e) => e.default),
+        () => import(`./locale-th.js`).then((e) => e.l).then((e) => e.default),
         __vite__mapDeps([26, 1]),
       ),
     "./locales/th/partner.json": () =>
       s(
-        () => import(`./locale-th.js`).then((e) => e.s).then((e) => e.default),
+        () => import(`./locale-th.js`).then((e) => e.c).then((e) => e.default),
         __vite__mapDeps([26, 1]),
       ),
     "./locales/th/settings.json": () =>
       s(
-        () => import(`./locale-th.js`).then((e) => e.o).then((e) => e.default),
+        () => import(`./locale-th.js`).then((e) => e.s).then((e) => e.default),
         __vite__mapDeps([26, 1]),
       ),
     "./locales/th/social.json": () =>
       s(
-        () => import(`./locale-th.js`).then((e) => e.a).then((e) => e.default),
+        () => import(`./locale-th.js`).then((e) => e.o).then((e) => e.default),
         __vite__mapDeps([26, 1]),
       ),
     "./locales/th/system.json": () =>
+      s(
+        () => import(`./locale-th.js`).then((e) => e.a).then((e) => e.default),
+        __vite__mapDeps([26, 1]),
+      ),
+    "./locales/th/tagSynonyms.json": () =>
       s(
         () => import(`./locale-th.js`).then((e) => e.i).then((e) => e.default),
         __vite__mapDeps([26, 1]),
@@ -6571,95 +7877,120 @@ var nt = {
       ),
     "./locales/tr/app.json": () =>
       s(
-        () => import(`./locale-tr.js`).then((e) => e.S).then((e) => e.default),
+        () => import(`./locale-tr.js`).then((e) => e.D).then((e) => e.default),
         __vite__mapDeps([27, 1]),
       ),
     "./locales/tr/auth.json": () =>
       s(
-        () => import(`./locale-tr.js`).then((e) => e.x).then((e) => e.default),
+        () => import(`./locale-tr.js`).then((e) => e.E).then((e) => e.default),
         __vite__mapDeps([27, 1]),
       ),
     "./locales/tr/common.json": () =>
       s(
-        () => import(`./locale-tr.js`).then((e) => e.b).then((e) => e.default),
+        () => import(`./locale-tr.js`).then((e) => e.T).then((e) => e.default),
+        __vite__mapDeps([27, 1]),
+      ),
+    "./locales/tr/controller.json": () =>
+      s(
+        () => import(`./locale-tr.js`).then((e) => e.w).then((e) => e.default),
+        __vite__mapDeps([27, 1]),
+      ),
+    "./locales/tr/controllerButtons.json": () =>
+      s(
+        () => import(`./locale-tr.js`).then((e) => e.C).then((e) => e.default),
+        __vite__mapDeps([27, 1]),
+      ),
+    "./locales/tr/controllerImport.json": () =>
+      s(
+        () => import(`./locale-tr.js`).then((e) => e.S).then((e) => e.default),
+        __vite__mapDeps([27, 1]),
+      ),
+    "./locales/tr/controllerPane.json": () =>
+      s(
+        () => import(`./locale-tr.js`).then((e) => e.x).then((e) => e.default),
         __vite__mapDeps([27, 1]),
       ),
     "./locales/tr/downloads.json": () =>
       s(
-        () => import(`./locale-tr.js`).then((e) => e.y).then((e) => e.default),
+        () => import(`./locale-tr.js`).then((e) => e.b).then((e) => e.default),
         __vite__mapDeps([27, 1]),
       ),
     "./locales/tr/errors.json": () =>
       s(
-        () => import(`./locale-tr.js`).then((e) => e.v).then((e) => e.default),
+        () => import(`./locale-tr.js`).then((e) => e.y).then((e) => e.default),
         __vite__mapDeps([27, 1]),
       ),
     "./locales/tr/eula.json": () =>
       s(
-        () => import(`./locale-tr.js`).then((e) => e._).then((e) => e.default),
+        () => import(`./locale-tr.js`).then((e) => e.v).then((e) => e.default),
         __vite__mapDeps([27, 1]),
       ),
     "./locales/tr/externalLibrary.json": () =>
       s(
-        () => import(`./locale-tr.js`).then((e) => e.g).then((e) => e.default),
+        () => import(`./locale-tr.js`).then((e) => e._).then((e) => e.default),
         __vite__mapDeps([27, 1]),
       ),
     "./locales/tr/fab.json": () =>
       s(
-        () => import(`./locale-tr.js`).then((e) => e.h).then((e) => e.default),
+        () => import(`./locale-tr.js`).then((e) => e.g).then((e) => e.default),
         __vite__mapDeps([27, 1]),
       ),
     "./locales/tr/feedback.json": () =>
       s(
-        () => import(`./locale-tr.js`).then((e) => e.m).then((e) => e.default),
+        () => import(`./locale-tr.js`).then((e) => e.h).then((e) => e.default),
         __vite__mapDeps([27, 1]),
       ),
     "./locales/tr/ftue.json": () =>
       s(
-        () => import(`./locale-tr.js`).then((e) => e.p).then((e) => e.default),
+        () => import(`./locale-tr.js`).then((e) => e.m).then((e) => e.default),
         __vite__mapDeps([27, 1]),
       ),
     "./locales/tr/games.json": () =>
       s(
-        () => import(`./locale-tr.js`).then((e) => e.f).then((e) => e.default),
+        () => import(`./locale-tr.js`).then((e) => e.p).then((e) => e.default),
         __vite__mapDeps([27, 1]),
       ),
     "./locales/tr/importScan.json": () =>
       s(
-        () => import(`./locale-tr.js`).then((e) => e.d).then((e) => e.default),
+        () => import(`./locale-tr.js`).then((e) => e.f).then((e) => e.default),
         __vite__mapDeps([27, 1]),
       ),
     "./locales/tr/installer.json": () =>
       s(
-        () => import(`./locale-tr.js`).then((e) => e.u).then((e) => e.default),
+        () => import(`./locale-tr.js`).then((e) => e.d).then((e) => e.default),
         __vite__mapDeps([27, 1]),
       ),
     "./locales/tr/library.json": () =>
       s(
-        () => import(`./locale-tr.js`).then((e) => e.l).then((e) => e.default),
+        () => import(`./locale-tr.js`).then((e) => e.u).then((e) => e.default),
         __vite__mapDeps([27, 1]),
       ),
     "./locales/tr/macos.json": () =>
       s(
-        () => import(`./locale-tr.js`).then((e) => e.c).then((e) => e.default),
+        () => import(`./locale-tr.js`).then((e) => e.l).then((e) => e.default),
         __vite__mapDeps([27, 1]),
       ),
     "./locales/tr/partner.json": () =>
       s(
-        () => import(`./locale-tr.js`).then((e) => e.s).then((e) => e.default),
+        () => import(`./locale-tr.js`).then((e) => e.c).then((e) => e.default),
         __vite__mapDeps([27, 1]),
       ),
     "./locales/tr/settings.json": () =>
       s(
-        () => import(`./locale-tr.js`).then((e) => e.o).then((e) => e.default),
+        () => import(`./locale-tr.js`).then((e) => e.s).then((e) => e.default),
         __vite__mapDeps([27, 1]),
       ),
     "./locales/tr/social.json": () =>
       s(
-        () => import(`./locale-tr.js`).then((e) => e.a).then((e) => e.default),
+        () => import(`./locale-tr.js`).then((e) => e.o).then((e) => e.default),
         __vite__mapDeps([27, 1]),
       ),
     "./locales/tr/system.json": () =>
+      s(
+        () => import(`./locale-tr.js`).then((e) => e.a).then((e) => e.default),
+        __vite__mapDeps([27, 1]),
+      ),
+    "./locales/tr/tagSynonyms.json": () =>
       s(
         () => import(`./locale-tr.js`).then((e) => e.i).then((e) => e.default),
         __vite__mapDeps([27, 1]),
@@ -6681,95 +8012,120 @@ var nt = {
       ),
     "./locales/uk/app.json": () =>
       s(
-        () => import(`./locale-uk.js`).then((e) => e.S).then((e) => e.default),
+        () => import(`./locale-uk.js`).then((e) => e.D).then((e) => e.default),
         __vite__mapDeps([28, 1]),
       ),
     "./locales/uk/auth.json": () =>
       s(
-        () => import(`./locale-uk.js`).then((e) => e.x).then((e) => e.default),
+        () => import(`./locale-uk.js`).then((e) => e.E).then((e) => e.default),
         __vite__mapDeps([28, 1]),
       ),
     "./locales/uk/common.json": () =>
       s(
-        () => import(`./locale-uk.js`).then((e) => e.b).then((e) => e.default),
+        () => import(`./locale-uk.js`).then((e) => e.T).then((e) => e.default),
+        __vite__mapDeps([28, 1]),
+      ),
+    "./locales/uk/controller.json": () =>
+      s(
+        () => import(`./locale-uk.js`).then((e) => e.w).then((e) => e.default),
+        __vite__mapDeps([28, 1]),
+      ),
+    "./locales/uk/controllerButtons.json": () =>
+      s(
+        () => import(`./locale-uk.js`).then((e) => e.C).then((e) => e.default),
+        __vite__mapDeps([28, 1]),
+      ),
+    "./locales/uk/controllerImport.json": () =>
+      s(
+        () => import(`./locale-uk.js`).then((e) => e.S).then((e) => e.default),
+        __vite__mapDeps([28, 1]),
+      ),
+    "./locales/uk/controllerPane.json": () =>
+      s(
+        () => import(`./locale-uk.js`).then((e) => e.x).then((e) => e.default),
         __vite__mapDeps([28, 1]),
       ),
     "./locales/uk/downloads.json": () =>
       s(
-        () => import(`./locale-uk.js`).then((e) => e.y).then((e) => e.default),
+        () => import(`./locale-uk.js`).then((e) => e.b).then((e) => e.default),
         __vite__mapDeps([28, 1]),
       ),
     "./locales/uk/errors.json": () =>
       s(
-        () => import(`./locale-uk.js`).then((e) => e.v).then((e) => e.default),
+        () => import(`./locale-uk.js`).then((e) => e.y).then((e) => e.default),
         __vite__mapDeps([28, 1]),
       ),
     "./locales/uk/eula.json": () =>
       s(
-        () => import(`./locale-uk.js`).then((e) => e._).then((e) => e.default),
+        () => import(`./locale-uk.js`).then((e) => e.v).then((e) => e.default),
         __vite__mapDeps([28, 1]),
       ),
     "./locales/uk/externalLibrary.json": () =>
       s(
-        () => import(`./locale-uk.js`).then((e) => e.g).then((e) => e.default),
+        () => import(`./locale-uk.js`).then((e) => e._).then((e) => e.default),
         __vite__mapDeps([28, 1]),
       ),
     "./locales/uk/fab.json": () =>
       s(
-        () => import(`./locale-uk.js`).then((e) => e.h).then((e) => e.default),
+        () => import(`./locale-uk.js`).then((e) => e.g).then((e) => e.default),
         __vite__mapDeps([28, 1]),
       ),
     "./locales/uk/feedback.json": () =>
       s(
-        () => import(`./locale-uk.js`).then((e) => e.m).then((e) => e.default),
+        () => import(`./locale-uk.js`).then((e) => e.h).then((e) => e.default),
         __vite__mapDeps([28, 1]),
       ),
     "./locales/uk/ftue.json": () =>
       s(
-        () => import(`./locale-uk.js`).then((e) => e.p).then((e) => e.default),
+        () => import(`./locale-uk.js`).then((e) => e.m).then((e) => e.default),
         __vite__mapDeps([28, 1]),
       ),
     "./locales/uk/games.json": () =>
       s(
-        () => import(`./locale-uk.js`).then((e) => e.f).then((e) => e.default),
+        () => import(`./locale-uk.js`).then((e) => e.p).then((e) => e.default),
         __vite__mapDeps([28, 1]),
       ),
     "./locales/uk/importScan.json": () =>
       s(
-        () => import(`./locale-uk.js`).then((e) => e.d).then((e) => e.default),
+        () => import(`./locale-uk.js`).then((e) => e.f).then((e) => e.default),
         __vite__mapDeps([28, 1]),
       ),
     "./locales/uk/installer.json": () =>
       s(
-        () => import(`./locale-uk.js`).then((e) => e.u).then((e) => e.default),
+        () => import(`./locale-uk.js`).then((e) => e.d).then((e) => e.default),
         __vite__mapDeps([28, 1]),
       ),
     "./locales/uk/library.json": () =>
       s(
-        () => import(`./locale-uk.js`).then((e) => e.l).then((e) => e.default),
+        () => import(`./locale-uk.js`).then((e) => e.u).then((e) => e.default),
         __vite__mapDeps([28, 1]),
       ),
     "./locales/uk/macos.json": () =>
       s(
-        () => import(`./locale-uk.js`).then((e) => e.c).then((e) => e.default),
+        () => import(`./locale-uk.js`).then((e) => e.l).then((e) => e.default),
         __vite__mapDeps([28, 1]),
       ),
     "./locales/uk/partner.json": () =>
       s(
-        () => import(`./locale-uk.js`).then((e) => e.s).then((e) => e.default),
+        () => import(`./locale-uk.js`).then((e) => e.c).then((e) => e.default),
         __vite__mapDeps([28, 1]),
       ),
     "./locales/uk/settings.json": () =>
       s(
-        () => import(`./locale-uk.js`).then((e) => e.o).then((e) => e.default),
+        () => import(`./locale-uk.js`).then((e) => e.s).then((e) => e.default),
         __vite__mapDeps([28, 1]),
       ),
     "./locales/uk/social.json": () =>
       s(
-        () => import(`./locale-uk.js`).then((e) => e.a).then((e) => e.default),
+        () => import(`./locale-uk.js`).then((e) => e.o).then((e) => e.default),
         __vite__mapDeps([28, 1]),
       ),
     "./locales/uk/system.json": () =>
+      s(
+        () => import(`./locale-uk.js`).then((e) => e.a).then((e) => e.default),
+        __vite__mapDeps([28, 1]),
+      ),
+    "./locales/uk/tagSynonyms.json": () =>
       s(
         () => import(`./locale-uk.js`).then((e) => e.i).then((e) => e.default),
         __vite__mapDeps([28, 1]),
@@ -6791,95 +8147,120 @@ var nt = {
       ),
     "./locales/vi/app.json": () =>
       s(
-        () => import(`./locale-vi.js`).then((e) => e.S).then((e) => e.default),
+        () => import(`./locale-vi.js`).then((e) => e.D).then((e) => e.default),
         __vite__mapDeps([29, 1]),
       ),
     "./locales/vi/auth.json": () =>
       s(
-        () => import(`./locale-vi.js`).then((e) => e.x).then((e) => e.default),
+        () => import(`./locale-vi.js`).then((e) => e.E).then((e) => e.default),
         __vite__mapDeps([29, 1]),
       ),
     "./locales/vi/common.json": () =>
       s(
-        () => import(`./locale-vi.js`).then((e) => e.b).then((e) => e.default),
+        () => import(`./locale-vi.js`).then((e) => e.T).then((e) => e.default),
+        __vite__mapDeps([29, 1]),
+      ),
+    "./locales/vi/controller.json": () =>
+      s(
+        () => import(`./locale-vi.js`).then((e) => e.w).then((e) => e.default),
+        __vite__mapDeps([29, 1]),
+      ),
+    "./locales/vi/controllerButtons.json": () =>
+      s(
+        () => import(`./locale-vi.js`).then((e) => e.C).then((e) => e.default),
+        __vite__mapDeps([29, 1]),
+      ),
+    "./locales/vi/controllerImport.json": () =>
+      s(
+        () => import(`./locale-vi.js`).then((e) => e.S).then((e) => e.default),
+        __vite__mapDeps([29, 1]),
+      ),
+    "./locales/vi/controllerPane.json": () =>
+      s(
+        () => import(`./locale-vi.js`).then((e) => e.x).then((e) => e.default),
         __vite__mapDeps([29, 1]),
       ),
     "./locales/vi/downloads.json": () =>
       s(
-        () => import(`./locale-vi.js`).then((e) => e.y).then((e) => e.default),
+        () => import(`./locale-vi.js`).then((e) => e.b).then((e) => e.default),
         __vite__mapDeps([29, 1]),
       ),
     "./locales/vi/errors.json": () =>
       s(
-        () => import(`./locale-vi.js`).then((e) => e.v).then((e) => e.default),
+        () => import(`./locale-vi.js`).then((e) => e.y).then((e) => e.default),
         __vite__mapDeps([29, 1]),
       ),
     "./locales/vi/eula.json": () =>
       s(
-        () => import(`./locale-vi.js`).then((e) => e._).then((e) => e.default),
+        () => import(`./locale-vi.js`).then((e) => e.v).then((e) => e.default),
         __vite__mapDeps([29, 1]),
       ),
     "./locales/vi/externalLibrary.json": () =>
       s(
-        () => import(`./locale-vi.js`).then((e) => e.g).then((e) => e.default),
+        () => import(`./locale-vi.js`).then((e) => e._).then((e) => e.default),
         __vite__mapDeps([29, 1]),
       ),
     "./locales/vi/fab.json": () =>
       s(
-        () => import(`./locale-vi.js`).then((e) => e.h).then((e) => e.default),
+        () => import(`./locale-vi.js`).then((e) => e.g).then((e) => e.default),
         __vite__mapDeps([29, 1]),
       ),
     "./locales/vi/feedback.json": () =>
       s(
-        () => import(`./locale-vi.js`).then((e) => e.m).then((e) => e.default),
+        () => import(`./locale-vi.js`).then((e) => e.h).then((e) => e.default),
         __vite__mapDeps([29, 1]),
       ),
     "./locales/vi/ftue.json": () =>
       s(
-        () => import(`./locale-vi.js`).then((e) => e.p).then((e) => e.default),
+        () => import(`./locale-vi.js`).then((e) => e.m).then((e) => e.default),
         __vite__mapDeps([29, 1]),
       ),
     "./locales/vi/games.json": () =>
       s(
-        () => import(`./locale-vi.js`).then((e) => e.f).then((e) => e.default),
+        () => import(`./locale-vi.js`).then((e) => e.p).then((e) => e.default),
         __vite__mapDeps([29, 1]),
       ),
     "./locales/vi/importScan.json": () =>
       s(
-        () => import(`./locale-vi.js`).then((e) => e.d).then((e) => e.default),
+        () => import(`./locale-vi.js`).then((e) => e.f).then((e) => e.default),
         __vite__mapDeps([29, 1]),
       ),
     "./locales/vi/installer.json": () =>
       s(
-        () => import(`./locale-vi.js`).then((e) => e.u).then((e) => e.default),
+        () => import(`./locale-vi.js`).then((e) => e.d).then((e) => e.default),
         __vite__mapDeps([29, 1]),
       ),
     "./locales/vi/library.json": () =>
       s(
-        () => import(`./locale-vi.js`).then((e) => e.l).then((e) => e.default),
+        () => import(`./locale-vi.js`).then((e) => e.u).then((e) => e.default),
         __vite__mapDeps([29, 1]),
       ),
     "./locales/vi/macos.json": () =>
       s(
-        () => import(`./locale-vi.js`).then((e) => e.c).then((e) => e.default),
+        () => import(`./locale-vi.js`).then((e) => e.l).then((e) => e.default),
         __vite__mapDeps([29, 1]),
       ),
     "./locales/vi/partner.json": () =>
       s(
-        () => import(`./locale-vi.js`).then((e) => e.s).then((e) => e.default),
+        () => import(`./locale-vi.js`).then((e) => e.c).then((e) => e.default),
         __vite__mapDeps([29, 1]),
       ),
     "./locales/vi/settings.json": () =>
       s(
-        () => import(`./locale-vi.js`).then((e) => e.o).then((e) => e.default),
+        () => import(`./locale-vi.js`).then((e) => e.s).then((e) => e.default),
         __vite__mapDeps([29, 1]),
       ),
     "./locales/vi/social.json": () =>
       s(
-        () => import(`./locale-vi.js`).then((e) => e.a).then((e) => e.default),
+        () => import(`./locale-vi.js`).then((e) => e.o).then((e) => e.default),
         __vite__mapDeps([29, 1]),
       ),
     "./locales/vi/system.json": () =>
+      s(
+        () => import(`./locale-vi.js`).then((e) => e.a).then((e) => e.default),
+        __vite__mapDeps([29, 1]),
+      ),
+    "./locales/vi/tagSynonyms.json": () =>
       s(
         () => import(`./locale-vi.js`).then((e) => e.i).then((e) => e.default),
         __vite__mapDeps([29, 1]),
@@ -6901,95 +8282,120 @@ var nt = {
       ),
     "./locales/zh-CN/app.json": () =>
       s(
-        () => import(`./locale-zh-CN.js`).then((e) => e.S).then((e) => e.default),
+        () => import(`./locale-zh-CN.js`).then((e) => e.D).then((e) => e.default),
         __vite__mapDeps([30, 1]),
       ),
     "./locales/zh-CN/auth.json": () =>
       s(
-        () => import(`./locale-zh-CN.js`).then((e) => e.x).then((e) => e.default),
+        () => import(`./locale-zh-CN.js`).then((e) => e.E).then((e) => e.default),
         __vite__mapDeps([30, 1]),
       ),
     "./locales/zh-CN/common.json": () =>
       s(
-        () => import(`./locale-zh-CN.js`).then((e) => e.b).then((e) => e.default),
+        () => import(`./locale-zh-CN.js`).then((e) => e.T).then((e) => e.default),
+        __vite__mapDeps([30, 1]),
+      ),
+    "./locales/zh-CN/controller.json": () =>
+      s(
+        () => import(`./locale-zh-CN.js`).then((e) => e.w).then((e) => e.default),
+        __vite__mapDeps([30, 1]),
+      ),
+    "./locales/zh-CN/controllerButtons.json": () =>
+      s(
+        () => import(`./locale-zh-CN.js`).then((e) => e.C).then((e) => e.default),
+        __vite__mapDeps([30, 1]),
+      ),
+    "./locales/zh-CN/controllerImport.json": () =>
+      s(
+        () => import(`./locale-zh-CN.js`).then((e) => e.S).then((e) => e.default),
+        __vite__mapDeps([30, 1]),
+      ),
+    "./locales/zh-CN/controllerPane.json": () =>
+      s(
+        () => import(`./locale-zh-CN.js`).then((e) => e.x).then((e) => e.default),
         __vite__mapDeps([30, 1]),
       ),
     "./locales/zh-CN/downloads.json": () =>
       s(
-        () => import(`./locale-zh-CN.js`).then((e) => e.y).then((e) => e.default),
+        () => import(`./locale-zh-CN.js`).then((e) => e.b).then((e) => e.default),
         __vite__mapDeps([30, 1]),
       ),
     "./locales/zh-CN/errors.json": () =>
       s(
-        () => import(`./locale-zh-CN.js`).then((e) => e.v).then((e) => e.default),
+        () => import(`./locale-zh-CN.js`).then((e) => e.y).then((e) => e.default),
         __vite__mapDeps([30, 1]),
       ),
     "./locales/zh-CN/eula.json": () =>
       s(
-        () => import(`./locale-zh-CN.js`).then((e) => e._).then((e) => e.default),
+        () => import(`./locale-zh-CN.js`).then((e) => e.v).then((e) => e.default),
         __vite__mapDeps([30, 1]),
       ),
     "./locales/zh-CN/externalLibrary.json": () =>
       s(
-        () => import(`./locale-zh-CN.js`).then((e) => e.g).then((e) => e.default),
+        () => import(`./locale-zh-CN.js`).then((e) => e._).then((e) => e.default),
         __vite__mapDeps([30, 1]),
       ),
     "./locales/zh-CN/fab.json": () =>
       s(
-        () => import(`./locale-zh-CN.js`).then((e) => e.h).then((e) => e.default),
+        () => import(`./locale-zh-CN.js`).then((e) => e.g).then((e) => e.default),
         __vite__mapDeps([30, 1]),
       ),
     "./locales/zh-CN/feedback.json": () =>
       s(
-        () => import(`./locale-zh-CN.js`).then((e) => e.m).then((e) => e.default),
+        () => import(`./locale-zh-CN.js`).then((e) => e.h).then((e) => e.default),
         __vite__mapDeps([30, 1]),
       ),
     "./locales/zh-CN/ftue.json": () =>
       s(
-        () => import(`./locale-zh-CN.js`).then((e) => e.p).then((e) => e.default),
+        () => import(`./locale-zh-CN.js`).then((e) => e.m).then((e) => e.default),
         __vite__mapDeps([30, 1]),
       ),
     "./locales/zh-CN/games.json": () =>
       s(
-        () => import(`./locale-zh-CN.js`).then((e) => e.f).then((e) => e.default),
+        () => import(`./locale-zh-CN.js`).then((e) => e.p).then((e) => e.default),
         __vite__mapDeps([30, 1]),
       ),
     "./locales/zh-CN/importScan.json": () =>
       s(
-        () => import(`./locale-zh-CN.js`).then((e) => e.d).then((e) => e.default),
+        () => import(`./locale-zh-CN.js`).then((e) => e.f).then((e) => e.default),
         __vite__mapDeps([30, 1]),
       ),
     "./locales/zh-CN/installer.json": () =>
       s(
-        () => import(`./locale-zh-CN.js`).then((e) => e.u).then((e) => e.default),
+        () => import(`./locale-zh-CN.js`).then((e) => e.d).then((e) => e.default),
         __vite__mapDeps([30, 1]),
       ),
     "./locales/zh-CN/library.json": () =>
       s(
-        () => import(`./locale-zh-CN.js`).then((e) => e.l).then((e) => e.default),
+        () => import(`./locale-zh-CN.js`).then((e) => e.u).then((e) => e.default),
         __vite__mapDeps([30, 1]),
       ),
     "./locales/zh-CN/macos.json": () =>
       s(
-        () => import(`./locale-zh-CN.js`).then((e) => e.c).then((e) => e.default),
+        () => import(`./locale-zh-CN.js`).then((e) => e.l).then((e) => e.default),
         __vite__mapDeps([30, 1]),
       ),
     "./locales/zh-CN/partner.json": () =>
       s(
-        () => import(`./locale-zh-CN.js`).then((e) => e.s).then((e) => e.default),
+        () => import(`./locale-zh-CN.js`).then((e) => e.c).then((e) => e.default),
         __vite__mapDeps([30, 1]),
       ),
     "./locales/zh-CN/settings.json": () =>
       s(
-        () => import(`./locale-zh-CN.js`).then((e) => e.o).then((e) => e.default),
+        () => import(`./locale-zh-CN.js`).then((e) => e.s).then((e) => e.default),
         __vite__mapDeps([30, 1]),
       ),
     "./locales/zh-CN/social.json": () =>
       s(
-        () => import(`./locale-zh-CN.js`).then((e) => e.a).then((e) => e.default),
+        () => import(`./locale-zh-CN.js`).then((e) => e.o).then((e) => e.default),
         __vite__mapDeps([30, 1]),
       ),
     "./locales/zh-CN/system.json": () =>
+      s(
+        () => import(`./locale-zh-CN.js`).then((e) => e.a).then((e) => e.default),
+        __vite__mapDeps([30, 1]),
+      ),
+    "./locales/zh-CN/tagSynonyms.json": () =>
       s(
         () => import(`./locale-zh-CN.js`).then((e) => e.i).then((e) => e.default),
         __vite__mapDeps([30, 1]),
@@ -7011,95 +8417,120 @@ var nt = {
       ),
     "./locales/zh-Hant/app.json": () =>
       s(
-        () => import(`./locale-zh-Hant.js`).then((e) => e.S).then((e) => e.default),
+        () => import(`./locale-zh-Hant.js`).then((e) => e.D).then((e) => e.default),
         __vite__mapDeps([31, 1]),
       ),
     "./locales/zh-Hant/auth.json": () =>
       s(
-        () => import(`./locale-zh-Hant.js`).then((e) => e.x).then((e) => e.default),
+        () => import(`./locale-zh-Hant.js`).then((e) => e.E).then((e) => e.default),
         __vite__mapDeps([31, 1]),
       ),
     "./locales/zh-Hant/common.json": () =>
       s(
-        () => import(`./locale-zh-Hant.js`).then((e) => e.b).then((e) => e.default),
+        () => import(`./locale-zh-Hant.js`).then((e) => e.T).then((e) => e.default),
+        __vite__mapDeps([31, 1]),
+      ),
+    "./locales/zh-Hant/controller.json": () =>
+      s(
+        () => import(`./locale-zh-Hant.js`).then((e) => e.w).then((e) => e.default),
+        __vite__mapDeps([31, 1]),
+      ),
+    "./locales/zh-Hant/controllerButtons.json": () =>
+      s(
+        () => import(`./locale-zh-Hant.js`).then((e) => e.C).then((e) => e.default),
+        __vite__mapDeps([31, 1]),
+      ),
+    "./locales/zh-Hant/controllerImport.json": () =>
+      s(
+        () => import(`./locale-zh-Hant.js`).then((e) => e.S).then((e) => e.default),
+        __vite__mapDeps([31, 1]),
+      ),
+    "./locales/zh-Hant/controllerPane.json": () =>
+      s(
+        () => import(`./locale-zh-Hant.js`).then((e) => e.x).then((e) => e.default),
         __vite__mapDeps([31, 1]),
       ),
     "./locales/zh-Hant/downloads.json": () =>
       s(
-        () => import(`./locale-zh-Hant.js`).then((e) => e.y).then((e) => e.default),
+        () => import(`./locale-zh-Hant.js`).then((e) => e.b).then((e) => e.default),
         __vite__mapDeps([31, 1]),
       ),
     "./locales/zh-Hant/errors.json": () =>
       s(
-        () => import(`./locale-zh-Hant.js`).then((e) => e.v).then((e) => e.default),
+        () => import(`./locale-zh-Hant.js`).then((e) => e.y).then((e) => e.default),
         __vite__mapDeps([31, 1]),
       ),
     "./locales/zh-Hant/eula.json": () =>
       s(
-        () => import(`./locale-zh-Hant.js`).then((e) => e._).then((e) => e.default),
+        () => import(`./locale-zh-Hant.js`).then((e) => e.v).then((e) => e.default),
         __vite__mapDeps([31, 1]),
       ),
     "./locales/zh-Hant/externalLibrary.json": () =>
       s(
-        () => import(`./locale-zh-Hant.js`).then((e) => e.g).then((e) => e.default),
+        () => import(`./locale-zh-Hant.js`).then((e) => e._).then((e) => e.default),
         __vite__mapDeps([31, 1]),
       ),
     "./locales/zh-Hant/fab.json": () =>
       s(
-        () => import(`./locale-zh-Hant.js`).then((e) => e.h).then((e) => e.default),
+        () => import(`./locale-zh-Hant.js`).then((e) => e.g).then((e) => e.default),
         __vite__mapDeps([31, 1]),
       ),
     "./locales/zh-Hant/feedback.json": () =>
       s(
-        () => import(`./locale-zh-Hant.js`).then((e) => e.m).then((e) => e.default),
+        () => import(`./locale-zh-Hant.js`).then((e) => e.h).then((e) => e.default),
         __vite__mapDeps([31, 1]),
       ),
     "./locales/zh-Hant/ftue.json": () =>
       s(
-        () => import(`./locale-zh-Hant.js`).then((e) => e.p).then((e) => e.default),
+        () => import(`./locale-zh-Hant.js`).then((e) => e.m).then((e) => e.default),
         __vite__mapDeps([31, 1]),
       ),
     "./locales/zh-Hant/games.json": () =>
       s(
-        () => import(`./locale-zh-Hant.js`).then((e) => e.f).then((e) => e.default),
+        () => import(`./locale-zh-Hant.js`).then((e) => e.p).then((e) => e.default),
         __vite__mapDeps([31, 1]),
       ),
     "./locales/zh-Hant/importScan.json": () =>
       s(
-        () => import(`./locale-zh-Hant.js`).then((e) => e.d).then((e) => e.default),
+        () => import(`./locale-zh-Hant.js`).then((e) => e.f).then((e) => e.default),
         __vite__mapDeps([31, 1]),
       ),
     "./locales/zh-Hant/installer.json": () =>
       s(
-        () => import(`./locale-zh-Hant.js`).then((e) => e.u).then((e) => e.default),
+        () => import(`./locale-zh-Hant.js`).then((e) => e.d).then((e) => e.default),
         __vite__mapDeps([31, 1]),
       ),
     "./locales/zh-Hant/library.json": () =>
       s(
-        () => import(`./locale-zh-Hant.js`).then((e) => e.l).then((e) => e.default),
+        () => import(`./locale-zh-Hant.js`).then((e) => e.u).then((e) => e.default),
         __vite__mapDeps([31, 1]),
       ),
     "./locales/zh-Hant/macos.json": () =>
       s(
-        () => import(`./locale-zh-Hant.js`).then((e) => e.c).then((e) => e.default),
+        () => import(`./locale-zh-Hant.js`).then((e) => e.l).then((e) => e.default),
         __vite__mapDeps([31, 1]),
       ),
     "./locales/zh-Hant/partner.json": () =>
       s(
-        () => import(`./locale-zh-Hant.js`).then((e) => e.s).then((e) => e.default),
+        () => import(`./locale-zh-Hant.js`).then((e) => e.c).then((e) => e.default),
         __vite__mapDeps([31, 1]),
       ),
     "./locales/zh-Hant/settings.json": () =>
       s(
-        () => import(`./locale-zh-Hant.js`).then((e) => e.o).then((e) => e.default),
+        () => import(`./locale-zh-Hant.js`).then((e) => e.s).then((e) => e.default),
         __vite__mapDeps([31, 1]),
       ),
     "./locales/zh-Hant/social.json": () =>
       s(
-        () => import(`./locale-zh-Hant.js`).then((e) => e.a).then((e) => e.default),
+        () => import(`./locale-zh-Hant.js`).then((e) => e.o).then((e) => e.default),
         __vite__mapDeps([31, 1]),
       ),
     "./locales/zh-Hant/system.json": () =>
+      s(
+        () => import(`./locale-zh-Hant.js`).then((e) => e.a).then((e) => e.default),
+        __vite__mapDeps([31, 1]),
+      ),
+    "./locales/zh-Hant/tagSynonyms.json": () =>
       s(
         () => import(`./locale-zh-Hant.js`).then((e) => e.i).then((e) => e.default),
         __vite__mapDeps([31, 1]),
@@ -7134,40 +8565,40 @@ l.isInitialized ||
       type: `backend`,
       init: () => {},
       read(e, t, n) {
-        let r = it[`./locales/${e}/${t}.json`];
+        let r = ct[`./locales/${e}/${t}.json`];
         r
           ? r()
-              .then((r) => n(null, He(e, t, r)))
+              .then((r) => n(null, Ke(e, t, r)))
               .catch((e) => n(e, null))
           : n(null, null);
       },
     })
     .use(te)
     .init({
-      resources: Ge,
+      resources: Ye,
       partialBundledLanguages: !0,
       lng: `en`,
       fallbackLng: `en`,
       supportedLngs: [...V],
-      defaultNS: We,
-      ns: [...Ke],
+      defaultNS: Je,
+      ns: [...Xe],
       interpolation: { escapeValue: !1 },
       returnNull: !1,
       missingKeyHandler: void 0,
     });
-async function at() {
+async function lt() {
   let e = G(typeof window < `u` ? window.__BOOT_LOCALE__ : null);
   e && e !== `en` && (await l.changeLanguage(e));
 }
 function K(e) {
   return e ? e.toLowerCase() : null;
 }
-function ot(e) {
+function ut(e) {
   let t = K(e),
     n = G(t);
-  return n && !Ye(n) ? null : t;
+  return n && !$e(n) ? null : t;
 }
-async function st() {
+async function dt() {
   try {
     let { commands: e } = await s(
         async () => {
@@ -7177,12 +8608,12 @@ async function st() {
         __vite__mapDeps([32, 1, 33, 34]),
       ),
       t = await e.getLaunchLocale();
-    return t.status !== `ok` || !t.data ? null : qe(t.data) ? K(t.data) : null;
+    return t.status !== `ok` || !t.data ? null : Ze(t.data) ? K(t.data) : null;
   } catch {
     return null;
   }
 }
-async function ct() {
+async function ft() {
   try {
     let { invoke: e } = await s(
       async () => {
@@ -7196,32 +8627,32 @@ async function ct() {
     return null;
   }
 }
-async function lt() {
+async function pt() {
   try {
     let { locale: e } = await s(
       async () => {
-        let { locale: e } = await import(`./dist-js-DI1cNxG7.js`).then((e) => e.t);
+        let { locale: e } = await import(`./dist-js-BnJI2btA.js`).then((e) => e.t);
         return { locale: e };
       },
       __vite__mapDeps([36, 1, 33, 34]),
     );
-    return ot(await e());
+    return ut(await e());
   } catch {
     return null;
   }
 }
-function ut() {
-  return typeof navigator > `u` ? null : ot(navigator.language);
+function mt() {
+  return typeof navigator > `u` ? null : ut(navigator.language);
 }
-async function dt() {
-  return (await st()) ?? (await ct()) ?? (await lt()) ?? ut() ?? `en`;
+async function ht() {
+  return (await dt()) ?? (await ft()) ?? (await pt()) ?? mt() ?? `en`;
 }
-async function ft() {
-  let e = G(await dt()) ?? `en`;
+async function gt() {
+  let e = G(await ht()) ?? `en`;
   e !== l.language && (await l.changeLanguage(e));
-  let t = $e();
+  let t = rt();
   if (t !== null && t !== U(e)) {
-    if ((q(e), mt() === e)) {
+    if ((q(e), vt() === e)) {
       window.location.reload();
       return;
     }
@@ -7232,7 +8663,7 @@ async function ft() {
     );
   }
   W(e);
-  let n = mt();
+  let n = vt();
   q(e);
   try {
     let { invoke: t } = await s(
@@ -7244,9 +8675,9 @@ async function ft() {
     );
     await t(`set_backend_locale`, { locale: e });
   } catch {}
-  n !== null && n !== e && (await pt());
+  n !== null && n !== e && (await _t());
 }
-async function pt() {
+async function _t() {
   try {
     let { refetchForLocaleChange: e } = await s(
       async () => {
@@ -7258,19 +8689,19 @@ async function pt() {
     e();
   } catch {}
 }
-function mt() {
+function vt() {
   try {
-    return localStorage.getItem(rt);
+    return localStorage.getItem(st);
   } catch {
     return null;
   }
 }
 function q(e) {
   try {
-    localStorage.setItem(rt, e);
+    localStorage.setItem(st, e);
   } catch {}
 }
-async function ht(e) {
+async function yt(e) {
   let t = U(l.language);
   await l.changeLanguage(e), q(e), W(e);
   try {
@@ -7283,20 +8714,20 @@ async function ht(e) {
     );
     await t(`patch_settings`, { patch: { locale: e } });
   } catch {}
-  U(e) === t ? await pt() : window.location.reload();
+  U(e) === t ? await _t() : window.location.reload();
 }
-function gt() {
+function bt() {
   let { i18n: e } = I();
-  return Qe(e.language);
+  return nt(e.language);
 }
-function _t() {
+function xt() {
   return typeof document > `u`
     ? `ltr`
     : document.documentElement.dataset.osDir === `rtl`
       ? `rtl`
       : `ltr`;
 }
-function vt(e, t) {
+function St(e, t) {
   return (
     e !== void 0 &&
     e.length === t.length &&
@@ -7320,7 +8751,7 @@ var J = i((e) => ({
             r = { ...e.radii };
           return delete n[t], delete r[t], { rects: n, radii: r };
         }
-        return e.radii[t] === r && vt(e.rects[t], n)
+        return e.radii[t] === r && St(e.rects[t], n)
           ? e
           : { rects: { ...e.rects, [t]: n }, radii: { ...e.radii, [t]: r } };
       }),
@@ -7346,8 +8777,8 @@ var J = i((e) => ({
         return n ? (r[t] = !0) : delete r[t], { windowCovers: r };
       }),
   })),
-  yt = (e) => Object.keys(e.windowCovers).length > 0;
-function bt(e) {
+  Ct = (e) => Object.keys(e.windowCovers).length > 0;
+function wt(e) {
   let {
       anchor: t,
       placement: n = `bottom`,
@@ -7361,7 +8792,7 @@ function bt(e) {
     l = (0, m.useRef)(null),
     [u, d] = (0, m.useState)({ left: 0, top: 0 }),
     [f, p] = (0, m.useState)(!1),
-    h = gt() === `rtl`,
+    h = bt() === `rtl`,
     g = t.type === `point`,
     _ = J((e) => (g ? e.socialPanelSpan?.left : void 0)),
     v = J((e) => (g ? e.socialPanelSpan?.right : void 0)),
@@ -7437,37 +8868,37 @@ function bt(e) {
     { ref: l, style: { ...u, visibility: f ? void 0 : `hidden` }, isPositioned: f }
   );
 }
-var xt = m.createContext(null);
-xt.displayName = `DataRouter`;
-var St = m.createContext(null);
-St.displayName = `DataRouterState`;
-var Ct = m.createContext(null);
-Ct.displayName = `DataRouterData`;
-var wt = m.createContext(null);
-wt.displayName = `DataRouterNavigation`;
-var Tt = m.createContext(!1);
-function Et() {
-  return m.useContext(Tt);
-}
-var Dt = m.createContext({ isTransitioning: !1 });
-Dt.displayName = `ViewTransition`;
+var Tt = m.createContext(null);
+Tt.displayName = `DataRouter`;
+var Et = m.createContext(null);
+Et.displayName = `DataRouterState`;
+var Dt = m.createContext(null);
+Dt.displayName = `DataRouterData`;
 var Ot = m.createContext(null);
-Ot.displayName = `Fetchers`;
-var kt = m.createContext(null);
-kt.displayName = `Await`;
-var At = m.createContext(null);
-At.displayName = `Navigation`;
+Ot.displayName = `DataRouterNavigation`;
+var kt = m.createContext(!1);
+function At() {
+  return m.useContext(kt);
+}
+var jt = m.createContext({ isTransitioning: !1 });
+jt.displayName = `ViewTransition`;
+var Mt = m.createContext(null);
+Mt.displayName = `Fetchers`;
+var Nt = m.createContext(null);
+Nt.displayName = `Await`;
+var Pt = m.createContext(null);
+Pt.displayName = `Navigation`;
 var Y = m.createContext(null);
 Y.displayName = `Location`;
-var jt = m.createContext({ outlet: null, matches: [], isDataRoute: !1 });
-jt.displayName = `Route`;
-var Mt = m.createContext(!1);
-Mt.displayName = `IsDataRoute`;
-var Nt = m.createContext(void 0);
-Nt.displayName = `RouteId`;
-var Pt = m.createContext(null);
-Pt.displayName = `RouteError`;
-function Ft(e) {
+var Ft = m.createContext({ outlet: null, matches: [], isDataRoute: !1 });
+Ft.displayName = `Route`;
+var It = m.createContext(!1);
+It.displayName = `IsDataRoute`;
+var X = m.createContext(void 0);
+X.displayName = `RouteId`;
+var Lt = m.createContext(null);
+Lt.displayName = `RouteError`;
+function Rt(e) {
   let t = (0, m.useContext)(Y)?.location.pathname,
     [n] = (0, m.useState)(t),
     [r, i] = (0, m.useState)(!1);
@@ -7481,7 +8912,7 @@ function Ft(e) {
     r
   );
 }
-function X(e, t, n) {
+function zt(e, t, n) {
   let r = (0, m.useRef)({ onDismiss: t, insideRefs: n });
   (r.current = { onDismiss: t, insideRefs: n }),
     (0, m.useEffect)(() => {
@@ -7501,7 +8932,7 @@ function X(e, t, n) {
       };
     }, [e]);
 }
-function It(e, t) {
+function Bt(e, t) {
   let n = t?.openDelay ?? 120,
     r = t?.closeDelay ?? 200,
     i = (0, m.useRef)(e);
@@ -7538,7 +8969,7 @@ function It(e, t) {
     { scheduleOpen: l, scheduleClose: u, cancelClose: d, openNow: f, clear: p }
   );
 }
-var Lt = c(),
+var Vt = c(),
   Z = {
     trigger: `_41wjZSls`,
     menu: `k6H5QuqN`,
@@ -7552,7 +8983,7 @@ var Lt = c(),
     divider: `kj4v1wb7`,
   },
   Q = n();
-function Rt({
+function Ht({
   triggerRect: e,
   placement: t,
   align: n,
@@ -7564,12 +8995,12 @@ function Rt({
   checkedValues: c,
   highlightedIndex: l,
   setHighlightedIndex: u,
-  selectItem: f,
-  onKeyDown: p,
+  selectItem: d,
+  onKeyDown: f,
   triggerRef: h,
   close: g,
 }) {
-  let _ = bt({
+  let _ = wt({
     anchor: { type: `rect`, rect: e },
     placement: t,
     align: n,
@@ -7588,14 +9019,14 @@ function Rt({
         () => document.removeEventListener(`mousedown`, e, !0)
       );
     }, [g, h, _.ref]),
-    X(!0, g, [_.ref, h]),
+    zt(!0, g, [_.ref, h]),
     (0, Q.jsx)(`div`, {
       ref: _.ref,
       className: [Z.menu, Z.menuVisible, i].filter(Boolean).join(` `),
       role: `menu`,
       "aria-label": a,
       style: _.style,
-      onKeyDown: p,
+      onKeyDown: f,
       "data-testid": `eds-dropdown-menu`,
       children: o.map((e, t) => {
         let n = c !== void 0 && !e.keepOpenOnClick,
@@ -7615,7 +9046,7 @@ function Rt({
                 ...a,
                 "aria-label": e.ariaLabel,
                 "aria-expanded": e.expanded,
-                onClick: () => f(e),
+                onClick: () => d(e),
                 disabled: e.disabled,
                 tabIndex: -1,
                 onMouseEnter: () => u(t),
@@ -7623,12 +9054,12 @@ function Rt({
                 children: [
                   e.icon && (0, Q.jsx)(`span`, { className: Z.itemIcon, children: e.icon }),
                   e.label,
-                  r &&
+                  n &&
                     (0, Q.jsx)(`span`, {
                       className: Z.itemCheck,
                       "aria-hidden": `true`,
                       "data-testid": `eds-dropdown-check`,
-                      children: i && (0, Q.jsx)(d, { width: 16, height: 16 }),
+                      children: i && (0, Q.jsx)(p, { width: 16, height: 16 }),
                     }),
                 ],
               }),
@@ -7640,8 +9071,8 @@ function Rt({
     })
   );
 }
-var zt = new Set([`ArrowDown`, `ArrowUp`, `Home`, `End`, `Enter`, ` `]);
-function Bt({
+var Ut = new Set([`ArrowDown`, `ArrowUp`, `Home`, `End`, `Enter`, ` `]);
+function Wt({
   trigger: e,
   items: t,
   placement: n = `bottom`,
@@ -7697,7 +9128,7 @@ function Bt({
             (e.key === `ArrowDown` || e.key === `Enter` || e.key === ` `) &&
               (e.preventDefault(), e.stopPropagation(), S());
           else
-            switch ((zt.has(e.key) && e.stopPropagation(), e.key)) {
+            switch ((Ut.has(e.key) && e.stopPropagation(), e.key)) {
               case `ArrowDown`: {
                 e.preventDefault();
                 let n = _ + 1;
@@ -7753,8 +9184,8 @@ function Bt({
       }),
       h &&
         y &&
-        (0, Lt.createPortal)(
-          (0, Q.jsx)(Rt, {
+        (0, Vt.createPortal)(
+          (0, Q.jsx)(Ht, {
             triggerRect: y,
             placement: n,
             align: r,
@@ -7777,10 +9208,10 @@ function Bt({
   });
 }
 var $ = { pill: `kFwd4zGN`, chevron: `EK99-w44`, chevronOpen: `e8khM0jh` };
-function Vt(e) {
+function Gt(e) {
   return e === `grid` || e === `list`;
 }
-function Ht({
+function Kt({
   value: e,
   onChange: t,
   labels: n,
@@ -7790,14 +9221,14 @@ function Ht({
   "aria-label": s,
 }) {
   let { t: c } = I(`common`),
-    l = r?.grid ?? (0, Q.jsx)(p, { width: 20, height: 20 }),
-    d = r?.list ?? (0, Q.jsx)(f, { width: 20, height: 20 });
-  return (0, Q.jsx)(Bt, {
+    l = r?.grid ?? (0, Q.jsx)(f, { width: 20, height: 20 }),
+    p = r?.list ?? (0, Q.jsx)(u, { width: 20, height: 20 });
+  return (0, Q.jsx)(Wt, {
     "aria-label": s ?? c(`viewMode.ariaLabel`),
     align: a,
     selectedValue: e,
     onSelect: (e) => {
-      Vt(e) && t(e);
+      Gt(e) && t(e);
     },
     items: [
       {
@@ -7809,7 +9240,7 @@ function Ht({
       {
         label: n?.list ?? c(`viewMode.list`),
         value: `list`,
-        icon: d,
+        icon: p,
         testId: i?.list ?? o.viewModeSelect.optionList,
       },
     ],
@@ -7819,8 +9250,8 @@ function Ht({
         "data-testid": i?.trigger ?? o.viewModeSelect.trigger,
         "data-value": e,
         children: [
-          e === `list` ? d : l,
-          (0, Q.jsx)(u, {
+          e === `list` ? p : l,
+          (0, Q.jsx)(d, {
             width: 12,
             height: 12,
             className: `${$.chevron} ${t ? $.chevronOpen : ``}`,
@@ -7830,55 +9261,55 @@ function Ht({
   });
 }
 export {
-  at as A,
+  lt as A,
   I as B,
-  yt as C,
-  nt as D,
-  gt as E,
-  et as F,
+  Ct as C,
+  ot as D,
+  bt as E,
+  it as F,
   E as G,
   F as H,
-  $e as I,
+  rt as I,
   w as J,
   y as K,
-  ht as L,
-  ft as M,
-  qe as N,
-  Xe as O,
+  yt as L,
+  gt as M,
+  Ze as N,
+  et as O,
   G as P,
-  tt as R,
-  bt as S,
-  _t as T,
+  at as R,
+  wt as S,
+  xt as T,
   M as U,
   ne as V,
   ee as W,
   v as X,
   h as Y,
-  jt as _,
-  X as a,
-  Dt as b,
-  xt as c,
-  St as d,
-  Ot as f,
-  Tt as g,
-  At as h,
-  It as i,
+  Ft as _,
+  zt as a,
+  jt as b,
+  Tt as c,
+  Et as d,
+  Mt as f,
+  kt as g,
+  Pt as h,
+  Bt as i,
   W as j,
   V as k,
-  Ct as l,
+  Dt as l,
   Y as m,
-  Vt as n,
-  Ft as o,
-  Mt as p,
+  Gt as n,
+  Rt as o,
+  It as p,
   T as q,
-  Bt as r,
-  kt as s,
-  Ht as t,
-  wt as u,
-  Pt as v,
+  Wt as r,
+  Nt as s,
+  Kt as t,
+  Ot as u,
+  Lt as v,
   J as w,
-  Et as x,
-  Nt as y,
+  At as x,
+  X as y,
   ue as z,
 };
 //# sourceMappingURL=EdsViewModeSelect.js.map

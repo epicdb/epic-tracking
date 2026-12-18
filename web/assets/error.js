@@ -2,7 +2,7 @@ import { r as e } from "./rolldown-runtime.js";
 import "./modulepreload-polyfill.js";
 import { B as t, N as n, j as r } from "./EdsViewModeSelect.js";
 import { C as i, S as a, n as o, s, t as c } from "./global.js";
-import { g as l } from "./icons.js";
+import { _ as l } from "./icons.js";
 import { t as u } from "./ErrorState.js";
 import "./eds.js";
 var d = e(i(), 1),

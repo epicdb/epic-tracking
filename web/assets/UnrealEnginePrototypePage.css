@@ -2158,6 +2158,10 @@ html[data-software-render="true"] .xyGPTcmz {
   background-color: var(--eds-color-palette-transparent-light-065, #ffffffa6);
   background-clip: padding-box;
 }
+.isiid-3d {
+  max-width: 1456px;
+  margin-inline: auto;
+}
 .HEP-VHo9 {
   -webkit-user-select: none;
   user-select: none;
@@ -2185,8 +2189,6 @@ html[data-software-render="true"] .xyGPTcmz {
 .opcPp52K {
   gap: var(--eds-spacing-32);
   flex-direction: column;
-  max-width: 1456px;
-  margin: 0 auto;
   display: flex;
   container-type: inline-size;
 }

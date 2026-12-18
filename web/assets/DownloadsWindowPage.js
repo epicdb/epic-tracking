@@ -3,7 +3,7 @@ const __vite__mapDeps = (
   m = __vite__mapDeps,
   d = m.f ||
     (m.f = [
-      "assets/dist-js-DI1cNxG7.js",
+      "assets/dist-js-BnJI2btA.js",
       "assets/rolldown-runtime.js",
       "assets/global.js",
       "assets/global.css",
@@ -14,15 +14,15 @@ const __vite__mapDeps = (
     ]),
 ) => i.map((i) => d[i]);
 import { r as e } from "./rolldown-runtime.js";
-import { Dr as t, rr as n, zn as r } from "./main.js";
+import { Ur as t, Yn as n, pr as r } from "./main.js";
 import { C as i, S as a, l as o, o as s } from "./global.js";
 import { n as c } from "./authApi.js";
-import { I as l, It as u, Lt as d } from "./notificationStore.js";
-import { o as f } from "./useLibrary.js";
-import { Dt as p, Et as m, Xt as h, cn as g, en as _ } from "./useOpenInstallLocation.js";
-import { x as v } from "./downloadStore.js";
+import { I as l, Lt as u, Rt as d } from "./notificationStore.js";
+import { s as f } from "./useLibrary.js";
+import { At as p, Qt as m, jt as h, nn as g, un as _ } from "./useOpenInstallLocation.js";
+import { S as v } from "./downloadStore.js";
 import { n as y } from "./useBridge.js";
-import { X as b } from "./useLaunchArgsPreview.js";
+import { $ as b } from "./useLaunchArgsPreview.js";
 import { B as x } from "./EdsViewModeSelect.js";
 import { DownloadsPage as S } from "./DownloadsPage.js";
 var C = e(i(), 1),
@@ -41,7 +41,7 @@ function E({ onClose: e, children: n }) {
       return (
         s(
           () =>
-            import(`./dist-js-DI1cNxG7.js`)
+            import(`./dist-js-BnJI2btA.js`)
               .then((e) => e.t)
               .then((t) => {
                 e || i(t.platform() === `windows`);
@@ -101,12 +101,12 @@ function D() {
       let e = !1,
         t = null;
       return (
-        _((e) => {
+        g((e) => {
           v.getState().seedCompleted(e);
         })
           .then((n) => {
             if (e) n?.();
-            else return (t = n), g();
+            else return (t = n), _();
           })
           .catch((e) => {
             o(
@@ -121,13 +121,13 @@ function D() {
         }
       );
     }, []),
+    h(),
     p(),
-    m(),
-    r(),
+    n(),
     f();
 }
 function O() {
-  y(), n(), D(), b();
+  y(), r(), D(), b();
   let { t: e } = x(`downloads`);
   return (
     (0, C.useEffect)(() => {
@@ -147,7 +147,7 @@ function O() {
         }
       );
     }, [e]),
-    (0, T.jsx)(E, { onClose: h, children: (0, T.jsx)(S, {}) })
+    (0, T.jsx)(E, { onClose: m, children: (0, T.jsx)(S, {}) })
   );
 }
 export { O as DownloadsWindowPage };

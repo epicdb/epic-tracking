@@ -1,3 +1,37 @@
+.oW-yG5rE {
+  flex-direction: column;
+  min-height: 100%;
+  display: flex;
+}
+._4M-uNQ3X {
+  justify-content: center;
+  align-items: center;
+  gap: var(--eds-spacing-px-16);
+  --progress-circle-size: 32px;
+  opacity: 0;
+  animation: -EnqPf4U .2s var(--animation-easing-ease-out) .3s forwards;
+  flex-direction: column;
+  flex: 1;
+  display: flex;
+}
+._4M-uNQ3X p {
+  margin: 0;
+}
+@keyframes -EnqPf4U {
+  to {
+    opacity: 1;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  ._4M-uNQ3X {
+    animation-duration: 1ms;
+  }
+}
+._0HomSnrV {
+  flex-direction: column;
+  flex: 1;
+  display: flex;
+}
 ._3ADN9lqc {
   justify-content: space-between;
   align-items: center;
@@ -14,6 +48,11 @@
 .Pq9yuueh {
   width: 320px;
 }
+._119XMuoo {
+  width: auto;
+  min-width: 0;
+  max-width: 320px;
+}
 ._3ADN9lqc:hover {
   border-color: var(--eds-color-border-hover);
 }
@@ -28,6 +67,15 @@
 .pzVwQvUs {
   color: var(--eds-color-foreground-primary);
   flex-shrink: 0;
+}
+.W8mjRISm {
+  display: inline-grid;
+}
+.W8mjRISm > * {
+  grid-area: 1 / 1;
+}
+.eTWr5n4V {
+  visibility: hidden;
 }
 .NWnV3Azd {
   justify-content: space-between;
@@ -144,6 +192,23 @@
   outline: 2px solid var(--eds-color-border-focus);
   outline-offset: 2px;
 }
+.-D-u5HX6 {
+  align-items: center;
+  gap: var(--eds-spacing-12);
+  min-width: 0;
+  display: flex;
+}
+.jIV5rxki {
+  color: var(--eds-color-icon-primary);
+  flex-shrink: 0;
+  display: inline-flex;
+}
+.LuUG-q1T {
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  min-width: 0;
+  overflow: hidden;
+}
 .-W9ttXqr {
   flex-direction: column;
   width: 100%;
@@ -247,6 +312,20 @@
   outline-offset: -2px;
   border-radius: var(--eds-border-radius-6);
 }
+.Gp--bEJT {
+  visibility: hidden;
+  pointer-events: none;
+  position: absolute;
+  inset: 0;
+}
+.ZljaGlHE {
+  flex-direction: column;
+  min-height: 100%;
+  display: flex;
+}
+.ZljaGlHE[hidden] {
+  display: none;
+}
 ._2zIM-Ebk {
   top: calc(100% + var(--eds-spacing-4));
   width: 280px;
@@ -328,47 +407,66 @@
   display: flex;
 }
 ._6jio6Cp5 {
+  align-items: center;
+  gap: var(--eds-spacing-8);
   z-index: 1;
   background-color: var(--eds-color-background-elevated-high-default);
-  height: 40px;
   flex-shrink: 0;
-  align-items: center;
-  margin-inline-start: calc(-1 * var(--eds-spacing-px-8));
+  height: 40px;
   display: flex;
   position: sticky;
   top: 0;
 }
 .UVK54mkl {
-  align-items: center;
-  gap: var(--eds-spacing-px-8);
-  height: 100%;
-  padding: 0 var(--eds-spacing-px-8);
-  border-radius: var(--eds-border-radius-8);
-  color: var(--eds-color-text-primary);
+  width: 40px;
+  height: 40px;
+  color: var(--eds-color-text-secondary);
   cursor: pointer;
   background: 0 0;
   border: none;
+  flex-shrink: 0;
+  justify-content: center;
+  align-items: center;
   margin: 0;
+  margin-inline: -16px -8px;
+  padding: 0;
   display: flex;
+}
+.FAnKgvwP {
+  border-radius: var(--eds-border-radius-4);
+  width: 24px;
+  height: 24px;
+  transition: background-color var(--transition-fast);
+  justify-content: center;
+  align-items: center;
+  display: flex;
+}
+.UVK54mkl:hover .FAnKgvwP {
+  background-color: var(--eds-color-fill-tertiary-hover);
 }
 .UVK54mkl:focus-visible {
-  outline: 2px solid var(--eds-color-border-focus);
-  outline-offset: -2px;
+  outline: none;
 }
-._6plGBvCC {
-  color: var(--eds-color-text-secondary);
-  flex-shrink: 0;
+.UVK54mkl:focus-visible .FAnKgvwP {
+  outline: 2px solid var(--eds-color-border-focus);
+  outline-offset: 0;
 }
 .w-dLLY7M {
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  flex: 1;
+  min-width: 0;
   margin: 0;
-  margin-block: var(--eds-spacing-16);
   padding: 0;
+  overflow: hidden;
 }
-.uFBeeV74 {
-  flex-direction: column;
-  width: 100%;
+.YLpjqeiz {
+  flex-shrink: 0;
   display: flex;
 }
-.uFBeeV74:has([data-component="SettingsSection"] > :first-child > [data-has-description]) {
-  margin-block-start: var(--eds-spacing-10);
+.uFBeeV74 {
+  width: 100%;
+  flex-direction: column;
+  margin-block-start: var(--eds-spacing-16);
+  display: flex;
 }

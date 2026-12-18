@@ -1,103 +1,123 @@
 import { r as e } from "./rolldown-runtime.js";
-import { L as t, _ as n, b as r, f as i, g as a } from "./eds.js";
+import { R as t, _ as n, b as r, f as i, g as a } from "./eds.js";
 import { n as o } from "./icons.js";
-import { Di as s, Mi as c, Pi as l, Ti as u, Tr as d, ji as f, mr as p, pr as m } from "./main.js";
-import { n as h } from "./useNonCabinedAccess.js";
-import { ft as g } from "./useLaunchArgsPreview.js";
-import { C as _, S as v, n as y } from "./global.js";
-import { B as b } from "./EdsViewModeSelect.js";
-import { E as x, N as S, T as C, k as w } from "./notificationStore.js";
-import { t as T } from "./useLibrary.js";
-import { a as E, i as D, n as O, r as k } from "./settingsPaneNavigation.js";
-var A = e(_(), 1),
-  j = v();
-function M({ isOpen: e, onClose: t }) {
-  let { t: i } = b([`settings`]),
-    [o, s] = (0, A.useState)(``),
-    { data: u } = T(),
-    d = g((e) => e.catalog),
-    f = c((e) => e.items),
-    p = c((e) => e.addGame),
-    m = (0, A.useMemo)(() => new Set(f.flatMap((e) => (e.game ? [S(e.game)] : []))), [f]),
-    h = (0, A.useMemo)(() => {
-      let e = (u ?? [])
-          .filter((e) => w(d[e.appId.itemId]))
+import {
+  Bi as s,
+  Dr as c,
+  Er as l,
+  Gi as u,
+  Ri as d,
+  Vr as f,
+  Wi as p,
+  _i as m,
+  qi as h,
+  vi as g,
+} from "./main.js";
+import { n as _ } from "./useLibrary.js";
+import { n as v } from "./useNonCabinedAccess.js";
+import { gt as y } from "./useLaunchArgsPreview.js";
+import { C as b, S as x, n as S } from "./global.js";
+import { B as C } from "./EdsViewModeSelect.js";
+import { E as w, N as T, T as E, k as D } from "./notificationStore.js";
+import { a as O, i as k, n as A, r as j } from "./settingsPaneNavigation.js";
+var M = e(b(), 1),
+  N = x();
+function P({ isOpen: e, onClose: t }) {
+  let { t: i } = C([`settings`]),
+    [o, s] = (0, M.useState)(``),
+    { data: c } = _(),
+    l = y((e) => e.catalog),
+    d = u((e) => e.items),
+    f = u((e) => e.addGame),
+    p = (0, M.useMemo)(() => new Set(d.flatMap((e) => (e.game ? [T(e.game)] : []))), [d]),
+    v = (0, M.useMemo)(() => {
+      let e = (c ?? [])
+          .filter((e) => D(l[e.appId.itemId]))
           .map((e) => {
-            let t = d[e.appId.itemId];
+            let t = l[e.appId.itemId];
             return {
-              key: S(e.appId),
+              key: T(e.appId),
               game: {
                 namespaceId: e.appId.namespaceId,
                 itemId: e.appId.itemId,
                 appName: e.appId.appName,
               },
-              title: x(e, t),
-              imageUrl: C(t),
+              title: w(e, t),
+              imageUrl: E(t),
+              sandbox: e.privateSandboxName ?? null,
             };
           })
-          .filter((e) => l(e.game))
+          .filter((e) => h(e.game))
           .sort((e, t) => e.title.localeCompare(t.title)),
         t = o.trim().toLowerCase();
       return t ? e.filter((e) => e.title.toLowerCase().includes(t)) : e;
-    }, [u, d, o]),
-    _ = () => {
+    }, [c, l, o]),
+    b = () => {
       s(``), t();
     },
-    v = (e) => {
-      p(e.game), _();
+    x = (e) => {
+      f(e.game), b();
     };
-  return (0, j.jsx)(r, {
+  return (0, N.jsx)(r, {
     isOpen: e,
-    onClose: _,
+    onClose: b,
     title: i(`settings:navigation.gamePicker.title`),
     size: `sm`,
     showHeaderDivider: !1,
-    "data-testid": y.settingsPage.navGamePicker,
-    children: (0, j.jsxs)(`div`, {
-      className: E.gamePicker,
+    "data-testid": S.settingsPage.navGamePicker,
+    children: (0, N.jsxs)(`div`, {
+      className: O.gamePicker,
       children: [
-        (0, j.jsx)(n, {
+        (0, N.jsx)(n, {
           value: o,
           onChange: s,
           size: `sm`,
           placeholder: i(`settings:navigation.gamePicker.searchPlaceholder`),
           "aria-label": i(`settings:navigation.gamePicker.searchPlaceholder`),
         }),
-        (0, j.jsxs)(`ul`, {
-          className: E.gameList,
+        (0, N.jsxs)(`ul`, {
+          className: O.gameList,
           children: [
-            h.map((e) => {
-              let t = m.has(e.key);
-              return (0, j.jsx)(
+            v.map((e) => {
+              let t = p.has(e.key);
+              return (0, N.jsx)(
                 `li`,
                 {
-                  children: (0, j.jsxs)(a, {
+                  children: (0, N.jsxs)(a, {
                     as: `button`,
                     type: `button`,
-                    className: t ? `${E.gameRow} ${E.gameRowPinned}` : E.gameRow,
+                    className: t ? `${O.gameRow} ${O.gameRowPinned}` : O.gameRow,
                     onClick: () => {
-                      t || v(e);
+                      t || x(e);
                     },
                     "aria-disabled": t || void 0,
-                    "data-testid": y.settingsPage.navGamePickerRow(e.game.appName),
+                    "aria-label": e.sandbox ? m(e.title, e.sandbox) : void 0,
+                    "data-testid": S.settingsPage.navGamePickerRow(e.game.appName),
                     children: [
-                      (0, j.jsx)(`span`, {
-                        className: E.gameRowArt,
+                      (0, N.jsx)(`span`, {
+                        className: O.gameRowArt,
                         "aria-hidden": `true`,
                         children:
                           e.imageUrl &&
-                          (0, j.jsx)(`img`, { src: e.imageUrl, alt: ``, draggable: !1 }),
+                          (0, N.jsx)(`img`, { src: e.imageUrl, alt: ``, draggable: !1 }),
                       }),
-                      (0, j.jsx)(`span`, { className: E.gameRowTitle, children: e.title }),
+                      (0, N.jsx)(`span`, { className: O.gameRowTitle, children: e.title }),
+                      e.sandbox &&
+                        (0, N.jsx)(g, {
+                          name: e.sandbox,
+                          variant: `tag`,
+                          "data-testid": S.settingsPage.navGamePickerSandboxLabel,
+                          "aria-hidden": !0,
+                        }),
                     ],
                   }),
                 },
                 e.key,
               );
             }),
-            h.length === 0 &&
-              (0, j.jsx)(`li`, {
-                className: E.gameListEmpty,
+            v.length === 0 &&
+              (0, N.jsx)(`li`, {
+                className: O.gameListEmpty,
                 children: i(`settings:navigation.gamePicker.empty`),
               }),
           ],
@@ -106,16 +126,16 @@ function M({ isOpen: e, onClose: t }) {
     }),
   });
 }
-function N() {
-  let e = c((e) => e.addItem),
-    t = c((e) => e.moveItem),
-    n = (0, A.useRef)(null),
-    [r, i] = (0, A.useState)(null),
-    [a, o] = (0, A.useState)(null),
+function F() {
+  let e = u((e) => e.addItem),
+    t = u((e) => e.moveItem),
+    n = (0, M.useRef)(null),
+    [r, i] = (0, M.useState)(null),
+    [a, o] = (0, M.useState)(null),
     s = () => {
       (n.current = null), i(null), o(null);
     },
-    l = (r) => {
+    c = (r) => {
       let i = n.current;
       s(), i && (i.type === `pool` ? e(i.id, r) : t(i.index, r));
     };
@@ -137,7 +157,7 @@ function N() {
         e.currentTarget.contains(e.relatedTarget) || o(null);
       },
       onDrop: (t) => {
-        t.preventDefault(), l(a ?? e);
+        t.preventDefault(), c(a ?? e);
       },
     }),
     barItemProps: (e, t) => ({
@@ -156,7 +176,7 @@ function N() {
         o(r ? e + 1 : e);
       },
       onDrop: (t) => {
-        t.preventDefault(), t.stopPropagation(), l(a ?? e);
+        t.preventDefault(), t.stopPropagation(), c(a ?? e);
       },
       onDragEnd: s,
     }),
@@ -173,114 +193,132 @@ function N() {
     }),
   };
 }
-function P(e, t, n) {
+function I(e, t, n) {
   return s(n) ? `${n}-${e.slice(0, t).filter((e) => e.id === n).length}` : n;
 }
-function F({ id: e }) {
+function L({ id: e }) {
   return e === `divider`
-    ? (0, j.jsx)(`span`, { className: E.layoutGlyphRule, "aria-hidden": `true` })
+    ? (0, N.jsx)(`span`, { className: O.layoutGlyphRule, "aria-hidden": `true` })
     : null;
 }
-function I({ onPickGame: e, poolPillDragProps: t, limit: n, limitId: r }) {
-  let { t: a } = b([`settings`, `app`]),
-    o = c((e) => e.items),
-    l = c((e) => e.addItem),
-    u = h(),
-    f = u === `allowed`,
-    { allowed: g } = m(),
-    _ = (0, A.useMemo)(() => O.filter((e) => (f || d(e)) && p(e, g)), [f, g]);
-  if (u === `unknown`) return (0, j.jsx)(`div`, { className: E.pool });
-  let v = n === `items`;
-  return (0, j.jsx)(`div`, {
-    className: E.pool,
-    children: _.map((c) => {
-      let u = D(c);
+function R({ onPickGame: e, poolPillDragProps: t, limit: n, limitId: r }) {
+  let { t: a } = C([`settings`, `app`]),
+    o = u((e) => e.items),
+    d = u((e) => e.addItem),
+    p = v(),
+    m = p === `allowed`,
+    { allowed: h } = l(),
+    g = (0, M.useMemo)(() => A.filter((e) => (m || f(e)) && c(e, h)), [m, h]);
+  if (p === `unknown`) return (0, N.jsx)(`div`, { className: O.pool });
+  let _ = n === `items`;
+  return (0, N.jsx)(`div`, {
+    className: O.pool,
+    children: g.map((c) => {
+      let l = k(c);
       if (c === `game`) {
         let t = n !== null;
-        return (0, j.jsx)(
+        return (0, N.jsx)(
           i,
           {
-            label: a(k[c]),
-            icon: u ? (0, j.jsx)(u, { width: 16, height: 16 }) : (0, j.jsx)(F, { id: c }),
+            label: a(j[c]),
+            icon: l ? (0, N.jsx)(l, { width: 16, height: 16 }) : (0, N.jsx)(L, { id: c }),
             onClick: () => {
               t || e();
             },
             "aria-disabled": t || void 0,
             "aria-describedby": t ? r : void 0,
-            className: t ? E.poolItemUsed : void 0,
-            "data-testid": y.settingsPage.navPoolItem(c),
+            className: t ? O.poolItemUsed : void 0,
+            "data-testid": S.settingsPage.navPoolItem(c),
           },
           c,
         );
       }
-      let d = !s(c) && o.some((e) => e.id === c),
-        f = v && !d;
-      return (0, j.jsx)(
+      let u = !s(c) && o.some((e) => e.id === c),
+        f = _ && !u;
+      return (0, N.jsx)(
         i,
         {
-          label: a(k[c]),
-          icon: u ? (0, j.jsx)(u, { width: 16, height: 16 }) : void 0,
+          label: a(j[c]),
+          icon: l ? (0, N.jsx)(l, { width: 16, height: 16 }) : void 0,
           onClick: () => {
-            !d && !f && l(c);
+            !u && !f && d(c);
           },
-          "aria-disabled": d || f || void 0,
+          "aria-disabled": u || f || void 0,
           "aria-describedby": f ? r : void 0,
-          className: d || f ? E.poolItemUsed : void 0,
-          "data-testid": y.settingsPage.navPoolItem(c),
-          ...t(c, d, f),
+          className: u || f ? O.poolItemUsed : void 0,
+          "data-testid": S.settingsPage.navPoolItem(c),
+          ...t(c, u, f),
         },
         c,
       );
     }),
   });
 }
-function L({ draggingKey: e, dropIndex: t, barProps: n, barItemProps: r, labelledBy: i }) {
-  let { t: a } = b([`settings`, `app`]),
-    s = c((e) => e.items),
-    l = c((e) => e.removeItem),
-    d = g((e) => e.catalog),
-    f = s.filter((e) => u(e.id)).length;
-  return (0, j.jsx)(`ul`, {
+function z({ draggingKey: e, dropIndex: t, barProps: n, barItemProps: r, labelledBy: i }) {
+  let { t: a } = C([`settings`, `app`]),
+    s = u((e) => e.items),
+    c = u((e) => e.removeItem),
+    l = y((e) => e.catalog),
+    { data: f } = _(),
+    p = (0, M.useMemo)(
+      () =>
+        new Map(
+          (f ?? []).flatMap(
+            ({ appId: { namespaceId: e, itemId: t, appName: n }, privateSandboxName: r }) =>
+              r ? [[T({ namespaceId: e, itemId: t, appName: n }), r]] : [],
+          ),
+        ),
+      [f],
+    ),
+    h = s.filter((e) => d(e.id)).length;
+  return (0, N.jsx)(`ul`, {
     "aria-labelledby": i,
-    className: t === null ? E.editorBar : `${E.editorBar} ${E.editorBarActive}`,
-    "data-testid": y.settingsPage.navEditorBar,
+    className: t === null ? O.editorBar : `${O.editorBar} ${O.editorBarActive}`,
+    "data-testid": S.settingsPage.navEditorBar,
     ...n(s.length),
     children: s.map((n, i) => {
-      let c = n.game ? x({ appId: n.game }, d[n.game.itemId]) : a(k[n.id]),
-        p = u(n.id),
-        m = n.id === `divider`,
-        h = D(n.id),
-        g = n.game ? C(d[n.game.itemId]) : null,
-        _ = [
-          E.editorItem,
-          h ? `` : E.editorItemLayout,
-          e === n.key ? E.editorItemDragging : ``,
-          t === i ? E.editorItemDropBefore : ``,
-          t === s.length && i === s.length - 1 ? E.editorItemDropAfter : ``,
+      let u = n.game ? w({ appId: n.game }, l[n.game.itemId]) : a(j[n.id]),
+        f = n.game ? p.get(T(n.game)) : void 0,
+        _ = d(n.id),
+        v = n.id === `divider`,
+        y = k(n.id),
+        b = n.game ? E(l[n.game.itemId]) : null,
+        x = [
+          O.editorItem,
+          y ? `` : O.editorItemLayout,
+          e === n.key ? O.editorItemDragging : ``,
+          t === i ? O.editorItemDropBefore : ``,
+          t === s.length && i === s.length - 1 ? O.editorItemDropAfter : ``,
         ]
           .filter(Boolean)
           .join(` `);
-      return (0, j.jsxs)(
+      return (0, N.jsxs)(
         `li`,
         {
-          className: _,
-          "data-testid": y.settingsPage.navEditorItem(n.id),
+          className: x,
+          "data-testid": S.settingsPage.navEditorItem(n.id),
           ...r(i, n.key),
           children: [
-            g
-              ? (0, j.jsx)(`img`, { className: E.editorGameArt, src: g, alt: ``, draggable: !1 })
-              : m
-                ? (0, j.jsx)(F, { id: n.id })
-                : h && (0, j.jsx)(h, { width: 16, height: 16, "aria-hidden": `true` }),
-            !m && (0, j.jsx)(`span`, { children: c }),
-            (0, j.jsx)(`button`, {
+            b
+              ? (0, N.jsx)(`img`, { className: O.editorGameArt, src: b, alt: ``, draggable: !1 })
+              : v
+                ? (0, N.jsx)(L, { id: n.id })
+                : y && (0, N.jsx)(y, { width: 16, height: 16, "aria-hidden": `true` }),
+            !v && (0, N.jsx)(`span`, { children: u }),
+            f &&
+              (0, N.jsx)(g, {
+                name: f,
+                variant: `tag`,
+                "data-testid": S.settingsPage.navEditorSandboxLabel,
+              }),
+            (0, N.jsx)(`button`, {
               type: `button`,
-              className: E.removeButton,
-              onClick: () => l(n.key),
-              disabled: p && f <= 1,
-              "aria-label": a(`settings:navigation.removeItem`, { item: c }),
-              "data-testid": y.settingsPage.navEditorRemove(P(s, i, n.id)),
-              children: (0, j.jsx)(o, { width: 10, height: 10, "aria-hidden": `true` }),
+              className: O.removeButton,
+              onClick: () => c(n.key),
+              disabled: _ && h <= 1,
+              "aria-label": a(`settings:navigation.removeItem`, { item: m(u, f) }),
+              "data-testid": S.settingsPage.navEditorRemove(I(s, i, n.id)),
+              children: (0, N.jsx)(o, { width: 10, height: 10, "aria-hidden": `true` }),
             }),
           ],
         },
@@ -289,38 +327,38 @@ function L({ draggingKey: e, dropIndex: t, barProps: n, barItemProps: r, labelle
     }),
   });
 }
-function R() {
-  let { t: e } = b([`settings`, `app`]),
-    [n, r] = (0, A.useState)(!1),
-    i = N(),
-    a = c((e) => f(e.items, `game`)),
-    o = (0, A.useId)(),
-    s = (0, A.useId)(),
-    l = (0, A.useId)(),
-    u =
+function B() {
+  let { t: e } = C([`settings`, `app`]),
+    [n, r] = (0, M.useState)(!1),
+    i = F(),
+    a = u((e) => p(e.items, `game`)),
+    o = (0, M.useId)(),
+    s = (0, M.useId)(),
+    c = (0, M.useId)(),
+    l =
       a === `items`
         ? e(`settings:navigation.limitItems`, { max: 24 })
         : a === `games`
           ? e(`settings:navigation.limitGames`, { max: 8 })
           : ``;
-  return (0, j.jsxs)(`div`, {
-    className: E.editor,
+  return (0, N.jsxs)(`div`, {
+    className: O.editor,
     children: [
-      (0, j.jsxs)(`section`, {
-        className: E.editorSection,
+      (0, N.jsxs)(`section`, {
+        className: O.editorSection,
         "aria-labelledby": s,
         children: [
-          (0, j.jsxs)(`div`, {
-            className: E.editorSectionHeader,
+          (0, N.jsxs)(`div`, {
+            className: O.editorSectionHeader,
             children: [
-              (0, j.jsx)(t, {
+              (0, N.jsx)(t, {
                 as: `h4`,
                 variant: `ui-md`,
                 color: `primary`,
                 id: s,
                 children: e(`settings:navigation.yourTabs.title`),
               }),
-              (0, j.jsx)(t, {
+              (0, N.jsx)(t, {
                 as: `p`,
                 variant: `ui-sm`,
                 color: `secondary`,
@@ -328,24 +366,24 @@ function R() {
               }),
             ],
           }),
-          (0, j.jsx)(L, { ...i, labelledBy: s }),
+          (0, N.jsx)(z, { ...i, labelledBy: s }),
         ],
       }),
-      (0, j.jsxs)(`section`, {
-        className: E.editorSection,
-        "aria-labelledby": l,
+      (0, N.jsxs)(`section`, {
+        className: O.editorSection,
+        "aria-labelledby": c,
         children: [
-          (0, j.jsxs)(`div`, {
-            className: E.editorSectionHeader,
+          (0, N.jsxs)(`div`, {
+            className: O.editorSectionHeader,
             children: [
-              (0, j.jsx)(t, {
+              (0, N.jsx)(t, {
                 as: `h4`,
                 variant: `ui-md`,
                 color: `primary`,
-                id: l,
+                id: c,
                 children: e(`settings:navigation.addTabs.title`),
               }),
-              (0, j.jsx)(t, {
+              (0, N.jsx)(t, {
                 as: `p`,
                 variant: `ui-sm`,
                 color: `secondary`,
@@ -353,8 +391,8 @@ function R() {
               }),
             ],
           }),
-          (0, j.jsx)(`p`, { id: o, role: `status`, className: E.limitNotice, children: u }),
-          (0, j.jsx)(I, {
+          (0, N.jsx)(`p`, { id: o, role: `status`, className: O.limitNotice, children: l }),
+          (0, N.jsx)(R, {
             onPickGame: () => r(!0),
             poolPillDragProps: i.poolPillDragProps,
             limit: a,
@@ -362,9 +400,9 @@ function R() {
           }),
         ],
       }),
-      (0, j.jsx)(M, { isOpen: n, onClose: () => r(!1) }),
+      (0, N.jsx)(P, { isOpen: n, onClose: () => r(!1) }),
     ],
   });
 }
-export { R as TopBarEditor };
+export { B as TopBarEditor };
 //# sourceMappingURL=TopBarEditor.js.map

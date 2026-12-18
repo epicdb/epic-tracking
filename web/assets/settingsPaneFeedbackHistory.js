@@ -1,11 +1,11 @@
 import { r as e } from "./rolldown-runtime.js";
-import { $ as t, ai as n, dr as r, ur as i } from "./main.js";
-import { D as a, L as o, N as s, b as c, c as l, j as u, k as d } from "./eds.js";
-import { Et as f, I as p, Rt as m } from "./icons.js";
-import { n as h } from "./SettingsModal.js";
+import { st as t, wr as n, xi as r, xr as i } from "./main.js";
+import { A as a, M as o, O as s, P as c, R as l, b as u, c as d } from "./eds.js";
+import { Dt as f, L as p, zt as m } from "./icons.js";
+import { i as h } from "./SettingsModal.js";
 import { C as g, S as _, n as v } from "./global.js";
 import { B as y } from "./EdsViewModeSelect.js";
-import { et as b, ft as x } from "./notificationStore.js";
+import { et as b, pt as x } from "./notificationStore.js";
 import { n as S } from "./bindings.js";
 import { n as C } from "./unwrapResult.js";
 import { n as w, t as T } from "./useFeedbackHistory.js";
@@ -14,12 +14,13 @@ var E = e(g(), 1),
   O = _();
 function k({ isOpen: e, pending: t, onCancel: n, onConfirm: r }) {
   let { t: i } = y([`feedback`, `common`]),
-    a = (0, E.useId)();
+    a = (0, E.useId)(),
+    s = (0, E.useRef)(null);
   return (
     (0, E.useEffect)(() => {
-      t && document.getElementById(a)?.closest(`[role="dialog"]`)?.focus();
-    }, [t, a]),
-    (0, O.jsx)(c, {
+      t && s.current?.focus();
+    }, [t]),
+    (0, O.jsx)(u, {
       isOpen: e,
       onClose: () => {
         t || n();
@@ -31,9 +32,9 @@ function k({ isOpen: e, pending: t, onCancel: n, onConfirm: r }) {
       variant: `v2`,
       titleGap: `sm`,
       size: `w472`,
-      footer: (0, O.jsxs)(u, {
+      footer: (0, O.jsxs)(o, {
         children: [
-          (0, O.jsx)(s, {
+          (0, O.jsx)(c, {
             type: `button`,
             variant: `secondary`,
             disabled: t,
@@ -41,17 +42,18 @@ function k({ isOpen: e, pending: t, onCancel: n, onConfirm: r }) {
             "data-testid": v.feedbackHistory.clearCancel,
             children: i(`common:actions.cancel`),
           }),
-          (0, O.jsx)(s, {
+          (0, O.jsx)(c, {
             type: `button`,
             variant: `danger`,
             loading: t,
             onClick: r,
+            ref: s,
             "data-testid": v.feedbackHistory.clearConfirm,
             children: i(`history.clearConfirmAction`),
           }),
         ],
       }),
-      children: (0, O.jsx)(o, {
+      children: (0, O.jsx)(l, {
         as: `p`,
         variant: `body-md`,
         color: `secondary`,
@@ -134,13 +136,13 @@ function P(e, n) {
   return t(e, n) ?? e;
 }
 function F({ onClose: e, embedded: t = !1 }) {
-  let r = n(),
-    i = (0, E.useRef)(r);
+  let n = r(),
+    i = (0, E.useRef)(n);
   return (
     (0, E.useEffect)(() => {
-      i.current && !r && e(), (i.current = r);
-    }, [r, e]),
-    r ? (0, O.jsx)(I, { onClose: e, embedded: t }) : null
+      i.current && !n && e(), (i.current = n);
+    }, [n, e]),
+    n ? (0, O.jsx)(I, { onClose: e, embedded: t }) : null
   );
 }
 function I({ onClose: e, embedded: t = !1 }) {
@@ -148,22 +150,22 @@ function I({ onClose: e, embedded: t = !1 }) {
     {
       data: r,
       isPending: i,
-      isFetching: a,
-      isError: o,
-      isFetchedAfterMount: c,
-      dataUpdatedAt: l,
-      errorUpdatedAt: u,
+      isFetching: o,
+      isError: s,
+      isFetchedAfterMount: l,
+      dataUpdatedAt: u,
+      errorUpdatedAt: d,
     } = w(),
     [f, m] = (0, E.useState)(null),
-    g = i || (a && !c),
-    _ = !g && !o && r !== void 0,
+    g = i || (o && !l),
+    _ = !g && !s && r !== void 0,
     b = _ && r.length === 0,
     {
       emptyState: x,
       loadError: S,
       staleAfterClear: C,
       markCleared: T,
-    } = N({ ready: _, isError: o, isEmpty: b, dataUpdatedAt: l, errorUpdatedAt: u }),
+    } = N({ ready: _, isError: s, isEmpty: b, dataUpdatedAt: u, errorUpdatedAt: d }),
     D = !g && !C && r !== void 0 && r.length > 0,
     k = (0, E.useCallback)((e) => {
       let t = navigator.clipboard;
@@ -184,7 +186,7 @@ function I({ onClose: e, embedded: t = !1 }) {
           "data-testid": v.feedbackHistory.loading,
           children: n(`common:states.loading`),
         }),
-      o &&
+      s &&
         (0, O.jsx)(`p`, {
           ref: S,
           tabIndex: -1,
@@ -199,7 +201,7 @@ function I({ onClose: e, embedded: t = !1 }) {
           tabIndex: -1,
           className: A.emptyState,
           "data-testid": v.feedbackHistory.empty,
-          children: (0, O.jsx)(d, {
+          children: (0, O.jsx)(a, {
             icon: (0, O.jsx)(p, { width: 32, height: 32 }),
             title: n(`history.emptyTitle`),
             description: n(`history.emptyDescription`),
@@ -239,15 +241,15 @@ function I({ onClose: e, embedded: t = !1 }) {
       !t &&
         (0, O.jsx)(`div`, {
           className: A.actions,
-          children: (0, O.jsx)(s, { variant: `primary`, onClick: e, children: n(`success.done`) }),
+          children: (0, O.jsx)(c, { variant: `primary`, onClick: e, children: n(`success.done`) }),
         }),
     ],
   });
 }
-function L({ entry: e, copied: t, onCopy: n }) {
-  let { t: s, i18n: c } = y(`feedback`),
-    u = (0, E.useId)(),
-    d = s(t ? `success.copied` : `success.copy`);
+function L({ entry: e, copied: t, onCopy: r }) {
+  let { t: a, i18n: o } = y(`feedback`),
+    c = (0, E.useId)(),
+    u = a(t ? `success.copied` : `success.copy`);
   return (0, O.jsxs)(`div`, {
     className: A.row,
     "data-testid": v.feedbackHistory.row,
@@ -258,35 +260,35 @@ function L({ entry: e, copied: t, onCopy: n }) {
           (0, O.jsxs)(`span`, {
             className: A.codeLine,
             children: [
-              (0, O.jsx)(o, {
+              (0, O.jsx)(l, {
                 as: `span`,
                 variant: `ui-md`,
                 color: `primary`,
-                id: u,
+                id: c,
                 className: A.code,
-                children: (0, O.jsx)(r, { dir: `ltr`, children: i(e.code) }),
+                children: (0, O.jsx)(n, { dir: `ltr`, children: i(e.code) }),
               }),
-              (0, O.jsx)(l, {
-                content: d,
+              (0, O.jsx)(d, {
+                content: u,
                 placement: `top`,
-                children: (0, O.jsx)(a, {
+                children: (0, O.jsx)(s, {
                   size: `sm`,
                   icon: t
                     ? (0, O.jsx)(m, { width: 14, height: 14 })
                     : (0, O.jsx)(f, { width: 14, height: 14 }),
-                  onClick: () => n(e.code),
-                  "aria-label": d,
-                  "aria-describedby": u,
+                  onClick: () => r(e.code),
+                  "aria-label": u,
+                  "aria-describedby": c,
                   "data-testid": v.feedbackHistory.copy,
                 }),
               }),
             ],
           }),
-          (0, O.jsx)(o, {
+          (0, O.jsx)(l, {
             as: `span`,
             variant: `ui-sm`,
             color: `secondary`,
-            children: P(e.submittedAt, c.language),
+            children: P(e.submittedAt, o.language),
           }),
         ],
       }),
@@ -302,12 +304,12 @@ function R({ text: e }) {
     [n, r] = (0, E.useState)(!1),
     [i, a] = (0, E.useState)(null),
     o = j(i, !n),
-    c = (0, E.useId)();
+    s = (0, E.useId)();
   return (0, O.jsxs)(O.Fragment, {
     children: [
       (0, O.jsx)(`span`, {
         ref: a,
-        id: c,
+        id: s,
         dir: `auto`,
         className: n ? A.description : `${A.description} ${A.clamped}`,
         "data-testid": v.feedbackHistory.description,
@@ -315,11 +317,11 @@ function R({ text: e }) {
         children: e,
       }),
       (o || n) &&
-        (0, O.jsx)(s, {
+        (0, O.jsx)(c, {
           variant: `ghost`,
           size: `sm`,
           "aria-expanded": n,
-          "aria-controls": c,
+          "aria-controls": s,
           onClick: () => r((e) => !e),
           "data-testid": v.feedbackHistory.descriptionToggle,
           children: t(n ? `history.showLess` : `history.showMore`),
@@ -337,7 +339,7 @@ function z({ onCleared: e }) {
   return (0, O.jsxs)(`div`, {
     className: A.clear,
     children: [
-      (0, O.jsx)(s, {
+      (0, O.jsx)(c, {
         variant: `secondary`,
         size: `md`,
         onClick: (e) => {

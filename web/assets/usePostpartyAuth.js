@@ -66,66 +66,70 @@ var o = `mock-`,
     `exportClip`,
     `createReel`,
     `renderReel`,
+    `wantThumbnails`,
   ]),
-  d = new Set([`updateClip`, `deleteClip`, `deleteClips`, `saveEdit`, `createReel`]),
-  f = { kind: `failed`, reason: `unavailable` };
-function p(e) {
+  d = (e) => e.kind === `wantThumbnails` && e.clipIds.length === 0,
+  f = new Set([`updateClip`, `deleteClip`, `deleteClips`, `saveEdit`, `createReel`]),
+  p = { kind: `failed`, reason: `unavailable` };
+function m(e) {
   switch (e.kind) {
     case `listClips`:
-      return { kind: `clips`, result: f };
+      return { kind: `clips`, result: p };
     case `updateClip`:
-      return { kind: `update`, result: f };
+      return { kind: `update`, result: p };
     case `getClip`:
-      return { kind: `clip`, result: f };
+      return { kind: `clip`, result: p };
     case `deleteClip`:
-      return { kind: `delete`, result: f };
+      return { kind: `delete`, result: p };
     case `deleteClips`:
-      return { kind: `deleteMany`, result: f };
+      return { kind: `deleteMany`, result: p };
     case `saveEdit`:
-      return { kind: `edit`, result: f };
+      return { kind: `edit`, result: p };
     case `listStickers`:
-      return { kind: `stickers`, result: f };
+      return { kind: `stickers`, result: p };
     case `exportClip`:
       return {
         kind: `export`,
         result: { kind: `failed`, reason: { kind: `gallery`, reason: `unavailable` } },
       };
     case `createReel`:
-      return { kind: `reelCreated`, result: f };
+      return { kind: `reelCreated`, result: p };
     case `renderReel`:
       return {
         kind: `reel`,
         result: { kind: `failed`, reason: { kind: `gallery`, reason: `unavailable` } },
       };
+    case `wantThumbnails`:
+      return { kind: `thumbnailsWanted` };
     default:
       return null;
   }
 }
-function m(e, t) {
+function h(e, t) {
   let n = t === `unsupported` ? { kind: `unsupported` } : { kind: `failed`, reason: { kind: t } };
   return e.kind === `renderReel` ? { kind: `reel`, result: n } : { kind: `export`, result: n };
 }
-function h(e) {
+function g(e) {
   let t = l.getState();
-  return t.offline || (t.actionsFail && d.has(e.kind))
-    ? p(e)
+  return t.offline || (t.actionsFail && f.has(e.kind))
+    ? m(e)
     : e.kind === `listStickers`
       ? t.stickers === `failed`
-        ? p(e)
+        ? m(e)
         : null
       : e.kind === `exportClip` || e.kind === `renderReel`
         ? t.videoFailure === `off`
           ? null
-          : m(e, t.videoFailure)
+          : h(e, t.videoFailure)
         : e.kind === `listClips`
           ? e.cursor === null && t.listFailure !== `off`
             ? { kind: `clips`, result: { kind: `failed`, reason: t.listFailure } }
             : e.cursor !== null && t.nextPageFailure
-              ? p(e)
+              ? m(e)
               : null
           : null;
 }
-function g(e) {
+function _(e) {
   switch (e.kind) {
     case `updateClip`: {
       if (!s(e.originId)) return null;
@@ -140,26 +144,26 @@ function g(e) {
     }
     case `deleteClip`:
       return s(e.originId)
-        ? (C([e.originId, ...e.editIds, ...e.reelIds]),
+        ? (w([e.originId, ...e.editIds, ...e.reelIds]),
           { kind: `delete`, result: { kind: `deleted`, editsFailed: 0, failedReelIds: [] } })
         : null;
     case `deleteClips`:
       return e.groups.every((e) => s(e.originId))
-        ? (C(e.groups.flatMap(S)), { kind: `deleteMany`, result: { kind: `deleted` } })
+        ? (w(e.groups.flatMap(C)), { kind: `deleteMany`, result: { kind: `deleted` } })
         : null;
     case `getClip`:
     case `saveEdit`:
-      return s(e.originId) ? p(e) : null;
+      return s(e.originId) ? m(e) : null;
     case `exportClip`:
-      return s(e.id) ? p(e) : null;
+      return s(e.id) ? m(e) : null;
     case `createReel`:
-      return e.entryIds.some(s) ? p(e) : null;
+      return e.entryIds.some(s) ? m(e) : null;
     default:
       return null;
   }
 }
-var _ = new Map();
-function v(e) {
+var v = new Map();
+function y(e) {
   if (e.kind !== `renderReel` || !s(e.reelId)) return null;
   if (e.reelId === `mock-reel-fails`)
     return Promise.resolve({
@@ -168,24 +172,24 @@ function v(e) {
     });
   let { jobId: t } = e;
   return new Promise((e) => {
-    _.set(t, () => e({ kind: `reel`, result: { kind: `cancelled` } }));
+    v.set(t, () => e({ kind: `reel`, result: { kind: `cancelled` } }));
   });
 }
-function y(e) {
+function b(e) {
   return e.kind !== `reportViewed` || !s(e.originId) ? null : Promise.resolve({ kind: `reported` });
 }
-function b(e) {
+function x(e) {
   if (e.kind === `reelFile` && s(e.reelId))
     return e.reelId === `mock-reel-ready`
-      ? x().then((e) => ({ kind: `reelFile`, url: e }))
+      ? S().then((e) => ({ kind: `reelFile`, url: e }))
       : Promise.resolve({ kind: `reelFile`, url: null });
   if (e.kind === `cancelVideoJob`) {
-    let t = _.get(e.jobId);
-    return t ? (_.delete(e.jobId), t(), Promise.resolve({ kind: `cancelled`, found: !0 })) : null;
+    let t = v.get(e.jobId);
+    return t ? (v.delete(e.jobId), t(), Promise.resolve({ kind: `cancelled`, found: !0 })) : null;
   }
   return null;
 }
-function x() {
+function S() {
   let e = l.getState().reelVideoUrl;
   return e
     ? Promise.resolve(e)
@@ -198,39 +202,39 @@ function x() {
         });
       });
 }
-var S = (e) => [e.originId, ...e.editIds, ...e.reelIds];
-function C(e) {
+var C = (e) => [e.originId, ...e.editIds, ...e.reelIds];
+function w(e) {
   let { patchMockClip: t } = l.getState();
   for (let n of e) t(n, { deleted: !0 });
 }
-async function w(e, t) {
+async function T(e, t) {
   let n = [...e.editIds, ...e.reelIds].filter(s);
   if (n.length === 0) return t(e);
   let r = (e) => e.filter((e) => !s(e)),
     i = await t({ ...e, editIds: r(e.editIds), reelIds: r(e.reelIds) });
-  return i.kind === `delete` && i.result.kind === `deleted` && C(n), i;
+  return i.kind === `delete` && i.result.kind === `deleted` && w(n), i;
 }
-async function T(e, t) {
-  let n = e.groups.flatMap(S).filter(s);
+async function E(e, t) {
+  let n = e.groups.flatMap(C).filter(s);
   if (n.length === 0) return t(e);
   let r = (e) => e.filter((e) => !s(e)),
     i = e.groups
       .filter((e) => !s(e.originId))
       .map((e) => ({ ...e, editIds: r(e.editIds), reelIds: r(e.reelIds) })),
     a = await t({ ...e, groups: i });
-  return a.kind === `deleteMany` && a.result.kind === `deleted` && C(n), a;
+  return a.kind === `deleteMany` && a.result.kind === `deleted` && w(n), a;
 }
-var E = 3;
-function D(e) {
+var D = 3;
+function O(e) {
   if (e.kind !== `stickers` || e.result.kind !== `loaded`) return e;
   let { stickers: t } = e.result,
     n = t
       .filter((e) => e.source !== `otherGame` && e.source !== `custom`)
-      .slice(0, E)
+      .slice(0, D)
       .map((e) => ({ ...e, source: `custom` }));
   return { ...e, result: { ...e.result, stickers: [...n, ...t] } };
 }
-async function O(e, t) {
+async function k(e, t) {
   let n = l.getState().stickers;
   if (n === `empty`)
     return (
@@ -240,51 +244,51 @@ async function O(e, t) {
       { kind: `stickers`, result: { kind: `loaded`, stickers: [] } }
     );
   let r = await t(e);
-  return n === `custom` ? D(r) : r;
+  return n === `custom` ? O(r) : r;
 }
-function k(e, t) {
+function A(e, t) {
   return e.kind === `deleteClip`
-    ? w(e, t)
+    ? T(e, t)
     : e.kind === `deleteClips`
-      ? T(e, t)
+      ? E(e, t)
       : e.kind === `listStickers`
-        ? O(e, t)
+        ? k(e, t)
         : t(e);
 }
-async function A(e, t) {
-  let n = b(e) ?? y(e);
+async function j(e, t) {
+  let n = x(e) ?? b(e);
   if (n) return n;
-  if (!u.has(e.kind)) return t(e);
-  let r = v(e),
+  if (!u.has(e.kind) || d(e)) return t(e);
+  let r = y(e),
     { latencyMs: a } = l.getState();
   a > 0 && (await new Promise((e) => setTimeout(e, a)));
-  let o = h(e);
+  let o = g(e);
   if (o)
     return (
-      e.kind === `renderReel` && _.delete(e.jobId),
+      e.kind === `renderReel` && v.delete(e.jobId),
       i(`debug`, `Clips.MockAnswered`, `mock failed ${e.kind}`, {
         context: { action: e.kind, mock: `failure` },
       }),
       o
     );
-  let s = g(e) ?? (await r);
+  let s = _(e) ?? (await r);
   return s
     ? (i(`debug`, `Clips.MockAnswered`, `mock clip answered ${e.kind}`, {
         context: { action: e.kind, mock: `clip` },
       }),
       s)
-    : k(e, t);
+    : A(e, t);
 }
-function j(e) {
-  return A(e, (e) => n(t.postparty(e)));
+function M(e) {
+  return j(e, (e) => n(t.postparty(e)));
 }
-async function M(e) {
-  let t = await j(e);
+async function N(e) {
+  let t = await M(e);
   if (t.kind !== `auth`) throw Error(`postparty ${e.kind} answered ${t.kind}`);
   return t.state;
 }
-function N() {
-  return { status: e({ queryKey: a, queryFn: () => M({ kind: `status` }) }) };
+function P() {
+  return { status: e({ queryKey: a, queryFn: () => N({ kind: `status` }) }) };
 }
-export { l as a, s as i, N as n, o as r, j as t };
+export { l as a, s as i, P as n, o as r, M as t };
 //# sourceMappingURL=usePostpartyAuth.js.map

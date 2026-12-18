@@ -1,5 +1,5 @@
 import { _ as e } from "./eds.js";
-import { Pt as t } from "./icons.js";
+import { Ft as t } from "./icons.js";
 import { S as n } from "./global.js";
 var r = {
     pageHeader: `NOWkwziw`,
@@ -32,6 +32,7 @@ function a({ title: n, backButton: a, search: o, rightSlot: s, className: c, ref
                 className: r.backButton,
                 onClick: a.onClick,
                 "aria-label": a.ariaLabel,
+                "data-testid": a.testId,
                 children: (0, i.jsx)(t, { width: 24, height: 24 }),
               }),
             (0, i.jsx)(`h1`, { className: r.title, children: n }),

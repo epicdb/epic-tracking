@@ -9,11 +9,11 @@ const __vite__mapDeps = (
       "assets/global.js",
       "assets/global.css",
       "assets/image.js",
-      "assets/dist-js-lxlCytvP.js",
+      "assets/dist-js-hg1OjdjR.js",
     ]),
 ) => i.map((i) => d[i]);
 import { l as e, o as t } from "./global.js";
-import { Lt as n } from "./notificationStore.js";
+import { Rt as n } from "./notificationStore.js";
 import { i as r } from "./ipc.js";
 async function i() {
   try {
@@ -82,7 +82,7 @@ async function s(t) {
 }
 async function c(e) {
   let n = document.activeElement instanceof HTMLElement ? document.activeElement : null,
-    r = await t(() => import(`./dist-js-lxlCytvP.js`), __vite__mapDeps([6, 3, 1, 4]));
+    r = await t(() => import(`./dist-js-hg1OjdjR.js`), __vite__mapDeps([6, 3, 1, 4]));
   try {
     return await e(r);
   } finally {

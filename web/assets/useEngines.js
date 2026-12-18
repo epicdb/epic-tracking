@@ -5,9 +5,9 @@ const __vite__mapDeps = (
 ) => i.map((i) => d[i]);
 import { n as e, r as t } from "./rolldown-runtime.js";
 import { C as n, l as r, o as i } from "./global.js";
-import { Lt as a, ft as o, tt as s } from "./notificationStore.js";
+import { Rt as a, pt as o, tt as s } from "./notificationStore.js";
 import { n as c } from "./ipc.js";
-import { ft as l, kt as u } from "./useLaunchArgsPreview.js";
+import { Nt as l, gt as u } from "./useLaunchArgsPreview.js";
 import { B as d } from "./EdsViewModeSelect.js";
 import { r as f } from "./bindings.js";
 var p = `/assets/UE.jpg`,
@@ -197,7 +197,7 @@ function J() {
         let t = e[n];
         e[n] = { ...t, title: z(t.title) };
       }
-      l.setState((t) => ({ catalog: { ...t.catalog, ...e } }));
+      u.setState((t) => ({ catalog: { ...t.catalog, ...e } }));
     }, [n]),
     { engines: n ?? [], isLoading: t.isLoading, isError: t.isError, refetch: t.refetch }
   );
@@ -213,7 +213,7 @@ function Y() {
           let r = await f.installDiskSizesUpdatedEvent.listen(() => {
             e.invalidateQueries({ queryKey: R.all });
           });
-          t ? u(r) : (n = r);
+          t ? l(r) : (n = r);
         } catch {
           r(
             `debug`,
@@ -223,7 +223,7 @@ function Y() {
         }
       })(),
       () => {
-        (t = !0), u(n);
+        (t = !0), l(n);
       }
     );
   }, [e]);

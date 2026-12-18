@@ -8,16 +8,16 @@ const __vite__mapDeps = (
       "assets/global.js",
       "assets/global.css",
       "assets/image.js",
-      "assets/dist-js-DI1cNxG7.js",
+      "assets/dist-js-BnJI2btA.js",
     ]),
 ) => i.map((i) => d[i]);
 import { r as e } from "./rolldown-runtime.js";
 import { t } from "./useEnginePlugins.js";
-import { ft as n, gt as r, w as i } from "./useLaunchArgsPreview.js";
-import { Fn as a, Jn as o, Li as s, fr as c } from "./main.js";
+import { E as n, bt as r, gt as i } from "./useLaunchArgsPreview.js";
+import { Tr as a, Un as o, Xi as s, ir as c } from "./main.js";
 import { B as l, L as u, P as d, k as f } from "./EdsViewModeSelect.js";
 import { C as p, S as m, l as h, o as g, s as _ } from "./global.js";
-import { Lt as v, N as y, O as b, d as x } from "./notificationStore.js";
+import { N as v, O as y, Rt as b, d as x } from "./notificationStore.js";
 import { o as S } from "./productStateStore.js";
 import { t as C } from "./useOverlayRegion.js";
 import { n as w } from "./bindings.js";
@@ -51,9 +51,9 @@ var T = e(p(), 1),
   N = `A display name long enough to fill both of the lines a toast card gives a name`,
   P = `A message long enough to run past the three lines a toast card gives its description, the way a long chat message does, so this card is as tall as its line clamps let it grow`;
 function F() {
-  let e = n.getState().catalog;
+  let e = i.getState().catalog;
   for (let t of Object.values(e)) {
-    let e = b(t);
+    let e = y(t);
     if (e) return e;
   }
 }
@@ -106,7 +106,7 @@ function I() {
             e(`${P} (${t + 1} of ${M})`, `info`, 0, {
               gameName: `${N} (${t + 1})`,
               titleLayout: `above`,
-              avatar: { layout: `single`, discs: [{ gradient: a[t % a.length] }] },
+              avatar: { layout: `single`, discs: [{ gradient: o[t % o.length] }] },
               actionLabel: _.t(`social:gameInvites.accept`),
               actionHandler: () => {},
               secondaryActionLabel: _.t(`social:gameInvites.decline`),
@@ -156,7 +156,7 @@ function R() {
     .getQueriesData({ queryKey: t.all })
     .flatMap(([, e]) => (Array.isArray(e) ? e : []))
     .filter((e) => e.recordState === `installed`)
-    .map((e) => y(e.appId));
+    .map((e) => v(e.appId));
 }
 function z() {
   return [I(), L()];
@@ -233,7 +233,7 @@ function V() {
 }
 function H() {
   let [e, t] = (0, T.useState)(!1),
-    n = (0, T.useCallback)(async () => {
+    i = (0, T.useCallback)(async () => {
       let e = x.getState().addToast;
       t(!0);
       try {
@@ -247,7 +247,7 @@ function H() {
           );
           return;
         }
-        await r.invalidateQueries({ queryKey: i }),
+        await r.invalidateQueries({ queryKey: n }),
           e(`Catalog re-fetched from server — ${t.data} items`, `success`, 6e3);
       } catch (t) {
         e(`Catalog re-fetch failed: ${t instanceof Error ? t.message : String(t)}`, `error`, 8e3);
@@ -264,7 +264,7 @@ function H() {
         children: (0, D.jsx)(`button`, {
           type: `button`,
           className: E.actionBtn,
-          onClick: n,
+          onClick: i,
           disabled: e,
           title: `Clears the local catalog cache and re-fetches metadata. Use after a catalog edit.`,
           "data-testid": `dev-panel-action-refetch-catalog`,
@@ -290,7 +290,7 @@ function U() {
       try {
         let { locale: e } = await g(
           async () => {
-            let { locale: e } = await import(`./dist-js-DI1cNxG7.js`).then((e) => e.t);
+            let { locale: e } = await import(`./dist-js-BnJI2btA.js`).then((e) => e.t);
             return { locale: e };
           },
           __vite__mapDeps([5, 1, 2, 3]),
@@ -357,7 +357,7 @@ function K() {
             `warn`,
             `Library.ProductStateLoadFailed`,
             `dev panel: could not restore faked plugin updates`,
-            { ...v(e.error), context: { error: e.error } },
+            { ...b(e.error), context: { error: e.error } },
           ),
             r(`Could not read the real plugin states — the fake is still on`, `error`, 6e3);
           return;
@@ -385,10 +385,10 @@ function K() {
   });
 }
 function q() {
-  let e = o((e) => e.placeholderContent),
-    t = o((e) => e.setPlaceholderContent),
-    n = o((e) => e.forceEula),
-    r = o((e) => e.setForceEula);
+  let e = c((e) => e.placeholderContent),
+    t = c((e) => e.setPlaceholderContent),
+    n = c((e) => e.forceEula),
+    r = c((e) => e.setForceEula);
   return (0, D.jsxs)(`div`, {
     className: E.section,
     children: [
@@ -500,7 +500,7 @@ function Y({ section: e }) {
 }
 function X() {
   let [e, t] = (0, T.useState)(!1),
-    n = c((e) => e.enabled),
+    n = a((e) => e.enabled),
     r = (0, T.useRef)(null);
   if (
     (C(k, r, { active: e, radius: A }),

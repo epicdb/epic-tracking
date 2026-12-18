@@ -1,273 +1,224 @@
 import { r as e } from "./rolldown-runtime.js";
-import { F as t, L as n, N as r, h as i } from "./eds.js";
+import { I as t, P as n, R as r, h as i } from "./eds.js";
+import { H as a, I as o, L as s, v as c } from "./main.js";
+import { a as l, i as u } from "./SettingsModal.js";
+import { B as d } from "./EdsViewModeSelect.js";
+import { C as f, S as p, l as m, n as h } from "./global.js";
+import { Lt as g, St as _ } from "./icons.js";
 import {
-  E as a,
-  G as o,
-  I as s,
-  It as c,
-  Lt as l,
-  N as u,
-  R as d,
-  d as f,
-  et as p,
-  ft as m,
-  tt as h,
+  E as v,
+  G as y,
+  I as b,
+  Lt as x,
+  N as S,
+  R as C,
+  Rt as w,
+  d as T,
+  et as E,
+  pt as D,
+  tt as O,
 } from "./notificationStore.js";
-import {
-  Dt as g,
-  St as _,
-  Tt as v,
-  _t as y,
-  at as b,
-  bt as x,
-  ft as S,
-  st as C,
-} from "./useLaunchArgsPreview.js";
-import { P as w, h as T, m as ee } from "./main.js";
-import { n as E, r as D } from "./SettingsModal.js";
-import { B as O } from "./EdsViewModeSelect.js";
-import { C as k, S as A, l as j, n as M } from "./global.js";
-import { It as te, xt as ne } from "./icons.js";
-import { n as N, t as P } from "./useInstallScanEntryPoint.js";
-import { a as F, m as I, t as L } from "./useLibrary.js";
+import { n as k, t as A } from "./useInstallScanEntryPoint.js";
+import { t as j } from "./LibraryCoverThumbnail.js";
+import { dt as M, gt as N, kt as P, lt as F, wt as I, xt as L } from "./useLaunchArgsPreview.js";
 import { t as R } from "./nativeDialog.js";
-import { k as z } from "./ipc.js";
-import { n as B } from "./bindings.js";
-function V() {
-  return h({ queryKey: y.sourceStates, queryFn: _, staleTime: 1 / 0 });
-}
-function H() {
-  let e = m();
-  return p({
-    mutationFn: ({ source: e, enabled: t }) => g(e, t),
-    onSuccess: () => {
-      e.invalidateQueries({ queryKey: y.all });
-    },
-  });
-}
-var U = { sourceRow: `_0ZEAVl2G`, result: `Moc6-pEf`, error: `jMgLGFQK` },
-  W = A();
-function G({ state: e }) {
-  let { t } = O([`externalLibrary`]),
-    n = w(e.source, t),
-    r = T[e.source],
-    a = H(),
-    o = a.isPending,
-    s = e.lastOutcome,
-    c = s?.kind === `completed` ? t(`settings.result.found`, { count: s.gameCount }) : null,
-    l =
-      s?.kind === `failed`
-        ? t(`settings.error.${s.reason}`, { store: n })
-        : a.isError
+import { n as z } from "./useLibrary.js";
+import { A as B } from "./ipc.js";
+import { n as V } from "./bindings.js";
+var H = { sourceRow: `_0ZEAVl2G`, result: `Moc6-pEf`, error: `jMgLGFQK` },
+  U = p();
+function W({ state: e }) {
+  let { t } = d([`externalLibrary`]),
+    n = a(e.source, t),
+    r = c[e.source],
+    o = s(),
+    u = o.isPending,
+    f = e.lastOutcome,
+    p = f?.kind === `completed` ? t(`settings.result.found`, { count: f.gameCount }) : null,
+    m =
+      f?.kind === `failed`
+        ? t(`settings.error.${f.reason}`, { store: n })
+        : o.isError
           ? t(`settings.error.generic`, { store: n })
           : null;
-  return (0, W.jsxs)(`div`, {
+  return (0, U.jsxs)(`div`, {
     id: `external-source-${e.source}`,
-    className: U.sourceRow,
-    "data-testid": M.settingsPage.externalSourceRow(e.source),
+    className: H.sourceRow,
+    "data-testid": h.settingsPage.externalSourceRow(e.source),
     children: [
-      (0, W.jsx)(D, {
+      (0, U.jsx)(l, {
         label: t(`settings.title`, { store: n }),
         description: t(`settings.description`, { store: n }),
-        labelIcon: (0, W.jsx)(r, { width: 20, height: 20 }),
+        labelIcon: (0, U.jsx)(r, { width: 20, height: 20 }),
         children: ({ labelId: t, descriptionId: n }) =>
-          (0, W.jsx)(i, {
+          (0, U.jsx)(i, {
             size: `lg`,
             checked: e.enabled,
-            disabled: o,
-            onChange: (t) => a.mutate({ source: e.source, enabled: t }),
+            loading: u,
+            onChange: (t) => o.mutate({ source: e.source, enabled: t }),
             "aria-labelledby": t,
             "aria-describedby": n,
-            "data-testid": M.settingsPage.externalSourceToggle(e.source),
+            "data-testid": h.settingsPage.externalSourceToggle(e.source),
           }),
       }),
-      l === null
-        ? c !== null &&
-          (0, W.jsx)(`span`, {
-            className: U.result,
+      m === null
+        ? p !== null &&
+          (0, U.jsx)(`span`, {
+            className: H.result,
             role: `status`,
-            "data-testid": M.settingsPage.externalSourceResult(e.source),
-            children: c,
+            "data-testid": h.settingsPage.externalSourceResult(e.source),
+            children: p,
           })
-        : (0, W.jsx)(`span`, {
-            className: U.error,
+        : (0, U.jsx)(`span`, {
+            className: H.error,
             role: `status`,
-            "data-testid": M.settingsPage.externalSourceError(e.source),
-            children: l,
+            "data-testid": h.settingsPage.externalSourceError(e.source),
+            children: m,
           }),
     ],
   });
 }
-var K = e(k(), 1),
-  q = { thumbnail: `Lr2LjC6M`, image: `AOqSxGCz`, placeholder: `DG-8xrN1` };
-function J({ catalogItem: e, className: t }) {
-  let n = I(e),
-    r = F(),
-    i = (0, K.useCallback)(() => {
-      n?.cdnUrl && r(n.md5 ?? null, n.cdnUrl);
-    }, [r, n?.cdnUrl, n?.md5]),
-    {
-      src: a,
-      errored: o,
-      onLoad: s,
-      onError: c,
-    } = ee(n?.cdnUrl ?? null, n?.localUrl ?? null, { onLocalError: i });
-  return (0, W.jsx)(`div`, {
-    className: [q.thumbnail, t ?? ``].filter(Boolean).join(` `),
-    children:
-      a && !o
-        ? (0, W.jsx)(`img`, {
-            className: q.image,
-            src: a,
-            alt: ``,
-            width: 24,
-            height: 32,
-            onLoad: s,
-            onError: c,
-          })
-        : (0, W.jsx)(`div`, { className: q.placeholder, "aria-hidden": `true` }),
-  });
-}
-var Y = { hiddenList: `rr0AviHp`, hiddenRow: `Uf-EnY0j`, hiddenTitle: `Vp6rY9fs` };
-function X({ items: e, onUnhide: t, focusAfterLast: n }) {
-  let { t: i } = O(`games`),
-    o = S((e) => e.catalog),
-    s = (0, K.useRef)(new Map()),
-    c = (r) => {
-      let i = e[r + 1] ?? e[r - 1],
-        a = i && s.current.get(u(i.appId));
-      a ? a.focus() : n(), t(e[r]);
+var G = e(f(), 1),
+  K = { hiddenList: `rr0AviHp`, hiddenRow: `Uf-EnY0j`, hiddenTitle: `Vp6rY9fs` };
+function q({ items: e, onUnhide: t, focusAfterLast: r }) {
+  let { t: i } = d(`games`),
+    a = N((e) => e.catalog),
+    o = (0, G.useRef)(new Map()),
+    s = (n) => {
+      let i = e[n + 1] ?? e[n - 1],
+        a = i && o.current.get(S(i.appId));
+      a ? a.focus() : r(), t(e[n]);
     },
-    l = (e) => {
+    c = (e) => {
       e.key === `Enter` && e.repeat && e.preventDefault();
     };
-  return (0, W.jsx)(`ul`, {
+  return (0, U.jsx)(`ul`, {
     id: `library-hidden-items-list`,
-    className: Y.hiddenList,
+    className: K.hiddenList,
     children: e.map((e, t) => {
-      let n = u(e.appId),
-        d = a(e, o[e.appId.itemId]);
-      return (0, W.jsxs)(
+      let r = S(e.appId),
+        l = v(e, a[e.appId.itemId]);
+      return (0, U.jsxs)(
         `li`,
         {
-          className: Y.hiddenRow,
+          className: K.hiddenRow,
           children: [
-            (0, W.jsx)(J, { catalogItem: o[e.appId.itemId] }),
-            (0, W.jsx)(`span`, { className: Y.hiddenTitle, title: d, children: d }),
-            (0, W.jsx)(r, {
+            (0, U.jsx)(j, { catalogItem: a[e.appId.itemId] }),
+            (0, U.jsx)(`span`, { className: K.hiddenTitle, title: l, children: l }),
+            (0, U.jsx)(n, {
               variant: `secondary`,
               size: `sm`,
               ref: (e) => (
-                e && s.current.set(n, e),
+                e && o.current.set(r, e),
                 () => {
-                  s.current.delete(n);
+                  o.current.delete(r);
                 }
               ),
-              onClick: () => c(t),
-              onKeyDown: l,
-              "data-testid": M.settingsPage.unhideItemButton(n),
-              "aria-label": `${i(`actions.unhide`)} ${d}`,
+              onClick: () => s(t),
+              onKeyDown: c,
+              "data-testid": h.settingsPage.unhideItemButton(r),
+              "aria-label": `${i(`actions.unhide`)} ${l}`,
               children: i(`actions.unhide`),
             }),
           ],
         },
-        n,
+        r,
       );
     }),
   });
 }
-var Z = {
+var J = {
     disclosure: `Fwokeewn`,
     externalDisclaimer: `cphctdOb`,
     chevron: `Kb0cNHoG`,
     chevronOpen: `xQMl6man`,
   },
-  Q = { block: `WnmnKId8`, status: `_1wE-8Dxv` },
-  re = new Set([
+  Y = { block: `WnmnKId8`, status: `_1wE-8Dxv` },
+  X = new Set([
     `notAnApplication`,
     `notExecutable`,
     `unreadable`,
     `isTheLauncher`,
     `installedByEpic`,
   ]);
-function ie(e) {
-  return e !== null && re.has(e);
+function Z(e) {
+  return e !== null && X.has(e);
 }
-function ae(e) {
-  let t = v(e);
-  return ie(t) ? t : `failed`;
+function Q(e) {
+  let t = P(e);
+  return Z(t) ? t : `failed`;
 }
-function oe(e, t) {
+function $(e, t) {
   return e === `Windows`
     ? { multiple: !1, directory: !1, filters: [{ name: t, extensions: [`exe`] }] }
     : { multiple: !1, directory: !1 };
 }
-function $(e) {
-  let t = o(),
-    n = m(),
-    [r, i] = (0, K.useState)({ state: `idle` });
+function ee(e) {
+  let t = y(),
+    n = D(),
+    [r, i] = (0, G.useState)({ state: `idle` });
   return {
     status: r,
-    browse: (0, K.useCallback)(async () => {
+    browse: (0, G.useCallback)(async () => {
       let r = null;
       try {
-        let n = await R(oe(t, e));
+        let n = await R($(t, e));
         r = typeof n == `string` ? n : null;
       } catch (e) {
-        j(`debug`, `Library.ManualAppAddFailed`, `file dialog unavailable`, {
-          context: { error: c(e) },
+        m(`debug`, `Library.ManualAppAddFailed`, `file dialog unavailable`, {
+          context: { error: x(e) },
         });
         return;
       }
       if (r) {
         i({ state: `adding` });
         try {
-          let e = await x(r);
+          let e = await I(r);
           i({ state: `added`, title: e.title });
         } catch (e) {
-          j(`warn`, `Library.ManualAppAddFailed`, `add_manual_application refused`, {
-            ...l(e),
-            context: { error: c(e) },
+          m(`warn`, `Library.ManualAppAddFailed`, `add_manual_application refused`, {
+            ...w(e),
+            context: { error: x(e) },
           }),
-            i({ state: `rejected`, reason: ae(e) });
+            i({ state: `rejected`, reason: Q(e) });
         } finally {
-          await n.invalidateQueries({ queryKey: y.games });
+          await n.invalidateQueries({ queryKey: L.games });
         }
       }
     }, [t, e, n]),
   };
 }
-function se() {
-  let { t: e } = O([`externalLibrary`]),
-    { status: t, browse: i } = $(e(`externalLibrary:manual.settingsRow.dialogFilterName`)),
-    a = ce(t, e);
-  return (0, W.jsxs)(`div`, {
-    className: Q.block,
+function te() {
+  let { t: e } = d([`externalLibrary`]),
+    { status: t, browse: i } = ee(e(`externalLibrary:manual.settingsRow.dialogFilterName`)),
+    a = ne(t, e);
+  return (0, U.jsxs)(`div`, {
+    className: Y.block,
     children: [
-      (0, W.jsx)(D, {
+      (0, U.jsx)(l, {
         id: `manual-applications`,
         label: e(`externalLibrary:manual.settingsRow.title`),
         description: e(`externalLibrary:manual.settingsRow.description`),
-        "data-testid": M.settingsPage.manualAppRow,
-        children: (0, W.jsx)(r, {
+        "data-testid": h.settingsPage.manualAppRow,
+        children: (0, U.jsx)(n, {
           variant: `secondary`,
           size: `md`,
           loading: t.state === `adding`,
           onClick: () => void i(),
-          "data-testid": M.settingsPage.manualAppBrowse,
+          "data-testid": h.settingsPage.manualAppBrowse,
           children: e(`externalLibrary:manual.settingsRow.browse`),
         }),
       }),
-      (0, W.jsx)(`div`, {
+      (0, U.jsx)(`div`, {
         "aria-live": `polite`,
         children:
           a !== null &&
-          (0, W.jsx)(n, {
+          (0, U.jsx)(r, {
             as: `p`,
             variant: `ui-sm`,
             color: t.state === `rejected` ? `critical` : `secondary`,
-            className: Q.status,
-            "data-testid": M.settingsPage.manualAppStatus,
+            className: Y.status,
+            "data-testid": h.settingsPage.manualAppStatus,
             "data-state": t.state,
             "data-reason": t.state === `rejected` ? t.reason : void 0,
             children: a,
@@ -276,7 +227,7 @@ function se() {
     ],
   });
 }
-function ce(e, t) {
+function ne(e, t) {
   switch (e.state) {
     case `idle`:
     case `adding`:
@@ -289,137 +240,139 @@ function ce(e, t) {
         : t(`externalLibrary:manual.settingsRow.rejected.${e.reason}`);
   }
 }
-function le() {
-  let { t: e } = O(`settings`),
-    t = m(),
-    [n, r] = (0, K.useState)(!1),
-    i = h({
-      queryKey: b,
+function re() {
+  let { t: e } = d(`settings`),
+    t = D(),
+    [n, r] = (0, G.useState)(!1),
+    i = O({
+      queryKey: F,
       queryFn: async () => {
-        let e = await B.getLibrarySettings();
+        let e = await V.getLibrarySettings();
         if (e.status === `error`) throw e.error;
         return e.data;
       },
     }),
-    { data: a } = L(),
-    o = z((e) => e.setShowHiddenItems),
-    s = C(),
-    g = f((e) => e.addToast),
-    _ = i.data,
-    v = _?.showHiddenItems ?? !1,
-    y = (0, K.useMemo)(() => new Set(_?.hiddenItems ?? []), [_?.hiddenItems]),
-    x = (0, K.useMemo)(() => (a ?? []).filter((e) => y.has(u(e.appId))), [a, y]),
-    S = x.length;
-  (0, K.useEffect)(() => {
-    S === 0 && r(!1);
-  }, [S]);
-  let w = p({
+    { data: a } = z(),
+    o = B((e) => e.setShowHiddenItems),
+    s = M(),
+    c = T((e) => e.addToast),
+    l = i.data,
+    u = l?.showHiddenItems ?? !1,
+    f = (0, G.useMemo)(() => new Set(l?.hiddenItems ?? []), [l?.hiddenItems]),
+    p = (0, G.useMemo)(() => (a ?? []).filter((e) => f.has(S(e.appId))), [a, f]),
+    h = p.length;
+  (0, G.useEffect)(() => {
+    h === 0 && r(!1);
+  }, [h]);
+  let g = E({
     meta: { errorReported: !0 },
     mutationFn: async (e) => {
-      let t = await B.patchSettings({ showHiddenItems: e });
+      let t = await V.patchSettings({ showHiddenItems: e });
       if (t.status === `error`) throw t.error;
     },
     onError: (t) => {
-      j(
-        d(t) ? `warn` : `error`,
+      m(
+        C(t) ? `warn` : `error`,
         `Settings.Library.HiddenItemsSaveFailed`,
         `failed to persist show-hidden-items`,
-        { ...l(t), context: { error: c(t) } },
+        { ...w(t), context: { error: x(t) } },
       ),
-        g(e(`library.showHiddenItemsFailed`), `error`);
+        c(e(`library.showHiddenItemsFailed`), `error`);
     },
     onSuccess: (e, n) => {
-      o(n), t.invalidateQueries({ queryKey: b });
+      o(n), t.invalidateQueries({ queryKey: F });
     },
   });
   return {
-    showHiddenItems: v,
-    setShowHiddenItems: (e) => w.mutate(e),
-    hiddenOwnedItems: x,
-    hiddenCount: S,
-    listOpen: n && S > 0,
+    showHiddenItems: u,
+    setShowHiddenItems: (e) => g.mutate(e),
+    hiddenOwnedItems: p,
+    hiddenCount: h,
+    listOpen: n && h > 0,
     toggleList: () => r((e) => !e),
     unhide: (e) => s(e, !1),
-    busy: i.isPending || w.isPending,
+    settingsLoading: i.isPending,
+    saving: g.isPending,
   };
 }
-function ue() {
-  let { t: e } = O([`settings`, `importScan`]),
-    { t: n, i18n: r } = O([`externalLibrary`]),
-    a = le(),
-    o = N(),
-    { data: c } = V(),
-    l = s((e) => e.phase === `authenticated`),
-    u = de(
-      (c ?? []).map((e) => w(e.source, n)),
+function ie() {
+  let { t: e } = d([`settings`, `importScan`]),
+    { t: n, i18n: r } = d([`externalLibrary`]),
+    s = re(),
+    c = k(),
+    { data: f } = o(),
+    p = b((e) => e.phase === `authenticated`),
+    m = ae(
+      (f ?? []).map((e) => a(e.source, n)),
       r.language,
     ),
-    d = (0, K.useRef)(null);
-  return (0, W.jsxs)(E, {
+    v = (0, G.useRef)(null);
+  return (0, U.jsxs)(u, {
     heading: e(`settings:nav.library`),
-    "data-testid": M.settingsPage.librarySection,
+    "data-testid": h.settingsPage.librarySection,
     children: [
-      (0, W.jsx)(D, {
+      (0, U.jsx)(l, {
         id: `show-hidden-items`,
         label: e(`settings:library.showHiddenItems`),
-        labelIcon: (0, W.jsx)(ne, { width: 20, height: 20 }),
+        labelIcon: (0, U.jsx)(_, { width: 20, height: 20 }),
         children: ({ labelId: e }) =>
-          (0, W.jsx)(i, {
+          (0, U.jsx)(i, {
             size: `lg`,
-            checked: a.showHiddenItems,
-            ref: d,
-            onChange: a.setShowHiddenItems,
-            disabled: a.busy,
+            checked: s.showHiddenItems,
+            ref: v,
+            onChange: s.setShowHiddenItems,
+            disabled: s.settingsLoading,
+            loading: s.saving,
             "aria-labelledby": e,
-            "data-testid": M.settingsPage.showHiddenItemsToggle,
+            "data-testid": h.settingsPage.showHiddenItemsToggle,
           }),
       }),
-      a.hiddenCount > 0 &&
-        (0, W.jsxs)(`div`, {
-          className: Z.disclosure,
+      s.hiddenCount > 0 &&
+        (0, U.jsxs)(`div`, {
+          className: J.disclosure,
           children: [
-            (0, W.jsx)(D, {
+            (0, U.jsx)(l, {
               as: `button`,
               type: `button`,
               id: `manage-hidden-items`,
-              onClick: a.toggleList,
-              "aria-expanded": a.listOpen,
+              onClick: s.toggleList,
+              "aria-expanded": s.listOpen,
               "aria-controls": `library-hidden-items-list`,
-              "data-testid": M.settingsPage.manageHiddenItemsTrigger,
-              label: e(`settings:library.manageHiddenItems`, { count: a.hiddenCount }),
-              children: (0, W.jsx)(te, {
+              "data-testid": h.settingsPage.manageHiddenItemsTrigger,
+              label: e(`settings:library.manageHiddenItems`, { count: s.hiddenCount }),
+              children: (0, U.jsx)(g, {
                 width: 24,
                 height: 24,
-                className: a.listOpen ? Z.chevronOpen : Z.chevron,
+                className: s.listOpen ? J.chevronOpen : J.chevron,
               }),
             }),
-            a.listOpen &&
-              (0, W.jsx)(X, {
-                items: a.hiddenOwnedItems,
-                onUnhide: a.unhide,
-                focusAfterLast: () => d.current?.focus(),
+            s.listOpen &&
+              (0, U.jsx)(q, {
+                items: s.hiddenOwnedItems,
+                onUnhide: s.unhide,
+                focusAfterLast: () => v.current?.focus(),
               }),
           ],
         }),
-      o.offered && (0, W.jsx)(fe, {}),
-      l && (0, W.jsx)(se, {}),
-      (c ?? []).map((e, r) =>
-        (0, W.jsxs)(
-          K.Fragment,
+      c.offered && (0, U.jsx)(oe, {}),
+      p && (0, U.jsx)(te, {}),
+      (f ?? []).map((e, r) =>
+        (0, U.jsxs)(
+          G.Fragment,
           {
             children: [
               r === 0 &&
-                (0, W.jsx)(t, {
+                (0, U.jsx)(t, {
                   status: `info`,
-                  title: n(`externalLibrary:settings.storesDisclaimerTitle`, { stores: u.and }),
-                  className: Z.externalDisclaimer,
-                  "data-testid": M.settingsPage.externalSourcesDisclaimer,
+                  title: n(`externalLibrary:settings.storesDisclaimerTitle`, { stores: m.and }),
+                  className: J.externalDisclaimer,
+                  "data-testid": h.settingsPage.externalSourcesDisclaimer,
                   children: n(`externalLibrary:settings.storesDisclaimer`, {
-                    stores: u.and,
-                    storesOr: u.or,
+                    stores: m.and,
+                    storesOr: m.or,
                   }),
                 }),
-              (0, W.jsx)(G, { state: e }),
+              (0, U.jsx)(W, { state: e }),
             ],
           },
           e.source,
@@ -428,30 +381,33 @@ function ue() {
     ],
   });
 }
-function de(e, t) {
+function ae(e, t) {
   return {
     and: new Intl.ListFormat(t, { type: `conjunction` }).format(e),
     or: new Intl.ListFormat(t, { type: `disjunction` }).format(e),
   };
 }
-function fe() {
-  let { t: e } = O(`importScan`),
-    { isRunning: t, busy: n, start: i } = P();
-  return (0, W.jsx)(D, {
+function oe() {
+  let { t: e } = d(`importScan`),
+    { isRunning: t, busy: r, start: i } = A();
+  return (0, U.jsx)(l, {
     id: `install-scan`,
     label: e(`settings.title`),
     description: e(`settings.description`),
-    "data-testid": M.settingsPage.installScanRow,
-    children: (0, W.jsx)(r, {
+    "data-testid": h.settingsPage.installScanRow,
+    children: (0, U.jsx)(n, {
       variant: `secondary`,
       size: `md`,
-      disabled: n,
-      onClick: i,
+      "aria-disabled": r || void 0,
+      "aria-busy": t || void 0,
+      onClick: () => {
+        r || i();
+      },
       "aria-label": t ? e(`settings.busyAria`) : void 0,
-      "data-testid": M.settingsPage.installScanButton,
+      "data-testid": h.settingsPage.installScanButton,
       children: e(t ? `settings.busy` : `settings.action`),
     }),
   });
 }
-export { ue as default };
+export { ie as default };
 //# sourceMappingURL=settingsPaneLibrary.js.map

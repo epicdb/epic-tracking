@@ -1,5 +1,5 @@
 import { r as e } from "./rolldown-runtime.js";
-import { D as t } from "./icons.js";
+import { O as t } from "./icons.js";
 import { t as n } from "./PerfOverlay.module.js";
 import { usePerfOverlayStore as r } from "./perfOverlayStore.js";
 import { C as i, S as a } from "./global.js";

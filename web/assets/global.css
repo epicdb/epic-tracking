@@ -209,6 +209,9 @@
   --eds-color-palette-transparent-yellow-010: #f7d82b1a;
   --eds-color-palette-transparent-yellow-040: #f7d82b66;
   --eds-color-foreground-warning: #f7d82b;
+  --eds-color-palette-transparent-red-010: #fd5e5e1a;
+  --eds-color-palette-transparent-red-040: #fd5e5e66;
+  --eds-color-foreground-critical: #fd5e5e;
   --eds-color-foreground-primary: #fffffff2;
   --eds-color-palette-transparent-dark-100: #000;
   --eds-color-palette-transparent-dark-005: #0000000d;
@@ -305,6 +308,7 @@
   --eds-spacing-128: 8rem;
   --eds-spacing-160: 10rem;
   --eds-navigation-area-md: 40px;
+  --eds-navigation-gap-external-md: 32px;
   --eds-spacing-px-1: 1px;
   --eds-spacing-px-2: 2px;
   --eds-spacing-px-3: 3px;

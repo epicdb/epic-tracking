@@ -1,1 +1,1 @@
-export { Q as default } from "./main.js";
+export { ot as default } from "./main.js";

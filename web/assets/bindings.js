@@ -214,9 +214,9 @@ var a = e({ commands: () => o }),
         return { status: `error`, error: e };
       }
     },
-    async endPartnerInstallWait(e) {
+    async endPartnerInstallWait(e, n) {
       try {
-        return { status: `ok`, data: await t(`end_partner_install_wait`, { appId: e }) };
+        return { status: `ok`, data: await t(`end_partner_install_wait`, { appId: e, reason: n }) };
       } catch (e) {
         if (e instanceof Error) throw e;
         return { status: `error`, error: e };
@@ -489,6 +489,30 @@ var a = e({ commands: () => o }),
         return { status: `error`, error: e };
       }
     },
+    async getHomeHeroArt(e) {
+      try {
+        return { status: `ok`, data: await t(`get_home_hero_art`, { namespace: e }) };
+      } catch (e) {
+        if (e instanceof Error) throw e;
+        return { status: `error`, error: e };
+      }
+    },
+    async getStoreNews() {
+      try {
+        return { status: `ok`, data: await t(`get_store_news`) };
+      } catch (e) {
+        if (e instanceof Error) throw e;
+        return { status: `error`, error: e };
+      }
+    },
+    async getTopFreeToPlay() {
+      try {
+        return { status: `ok`, data: await t(`get_top_free_to_play`) };
+      } catch (e) {
+        if (e instanceof Error) throw e;
+        return { status: `error`, error: e };
+      }
+    },
     async getStorePageSlug(e) {
       try {
         return { status: `ok`, data: await t(`get_store_page_slug`, { namespace: e }) };
@@ -675,6 +699,30 @@ var a = e({ commands: () => o }),
     async clearFeedbackHistory() {
       try {
         return { status: `ok`, data: await t(`clear_feedback_history`) };
+      } catch (e) {
+        if (e instanceof Error) throw e;
+        return { status: `error`, error: e };
+      }
+    },
+    async controllerSettings(e) {
+      try {
+        return { status: `ok`, data: await t(`controller_settings`, { request: e }) };
+      } catch (e) {
+        if (e instanceof Error) throw e;
+        return { status: `error`, error: e };
+      }
+    },
+    async controllerPoll(e) {
+      try {
+        return { status: `ok`, data: await t(`controller_poll`, { request: e }) };
+      } catch (e) {
+        if (e instanceof Error) throw e;
+        return { status: `error`, error: e };
+      }
+    },
+    async controllerPlayerProducts() {
+      try {
+        return { status: `ok`, data: await t(`controller_player_products`) };
       } catch (e) {
         if (e instanceof Error) throw e;
         return { status: `error`, error: e };
@@ -941,6 +989,14 @@ var a = e({ commands: () => o }),
         return { status: `error`, error: e };
       }
     },
+    async getInterruptedUpdateSize(e) {
+      try {
+        return { status: `ok`, data: await t(`get_interrupted_update_size`, { appId: e }) };
+      } catch (e) {
+        if (e instanceof Error) throw e;
+        return { status: `error`, error: e };
+      }
+    },
     async getDownloads(e) {
       try {
         return { status: `ok`, data: await t(`get_downloads`, { paused: e }) };
@@ -1036,7 +1092,7 @@ var a = e({ commands: () => o }),
         return { status: `error`, error: e };
       }
     },
-    async launchGame(e, n, r, i, a, o) {
+    async launchGame(e, n, r, i, a, o, s) {
       try {
         return {
           status: `ok`,
@@ -1047,12 +1103,30 @@ var a = e({ commands: () => o }),
             catalogRefresh: i,
             prereqChoice: a,
             playOffline: o,
+            ownershipRetry: s,
           }),
         };
       } catch (e) {
         if (e instanceof Error) throw e;
         return { status: `error`, error: e };
       }
+    },
+    async launchOwnershipTakePending() {
+      return await t(`launch_ownership_take_pending`);
+    },
+    async claimFreeGame(e) {
+      try {
+        return { status: `ok`, data: await t(`claim_free_game`, { appId: e }) };
+      } catch (e) {
+        if (e instanceof Error) throw e;
+        return { status: `error`, error: e };
+      }
+    },
+    async launchAuthUnavailableTakePending() {
+      return await t(`launch_auth_unavailable_take_pending`);
+    },
+    async cabinedLaunchBlockedTakePending() {
+      return await t(`cabined_launch_blocked_take_pending`);
     },
     async openFortniteLogs(e) {
       try {
@@ -2652,6 +2726,14 @@ var a = e({ commands: () => o }),
     async socialDockState() {
       return await t(`social_dock_state`);
     },
+    async socialPanelSetReserved(e) {
+      try {
+        return { status: `ok`, data: await t(`social_panel_set_reserved`, { reserved: e }) };
+      } catch (e) {
+        if (e instanceof Error) throw e;
+        return { status: `error`, error: e };
+      }
+    },
     async socialFocusUndockedPanel() {
       return await t(`social_focus_undocked_panel`);
     },
@@ -3079,6 +3161,9 @@ var a = e({ commands: () => o }),
     async toastFocusLauncher() {
       await t(`toast_focus_launcher`);
     },
+    async toastReveal() {
+      await t(`toast_reveal`);
+    },
     async getOsDoNotDisturb() {
       return await t(`get_os_do_not_disturb`);
     },
@@ -3142,6 +3227,7 @@ var a = e({ commands: () => o }),
     cloudSaveDownloadEvent: `cloud-save-download-event`,
     cloudSaveSyncStateEvent: `cloud-save-sync-state-event`,
     cloudSaveUploadStateEvent: `cloud-save-upload-state-event`,
+    controllerPlayerProductsChangedEvent: `controller-player-products-changed-event`,
     customEnginesUpdatedEvent: `custom-engines-updated-event`,
     deepLinkInstallEvent: `deep-link-install-event`,
     deepLinkNavigateEvent: `deep-link-navigate-event`,
@@ -3161,6 +3247,7 @@ var a = e({ commands: () => o }),
     fortniteLinuxUnavailableEvent: `fortnite-linux-unavailable-event`,
     frontendDebugWantedChanged: `frontend-debug-wanted-changed`,
     gameMoveProgressEvent: `game-move-progress-event`,
+    gameNotOwnedEvent: `game-not-owned-event`,
     gameStateChangedEvent: `game-state-changed-event`,
     globalSettingsChangedEvent: `global-settings-changed-event`,
     idleStateChangedEvent: `idle-state-changed-event`,
@@ -3173,6 +3260,7 @@ var a = e({ commands: () => o }),
     lastPlayedRekeyedEvent: `last-played-rekeyed-event`,
     lateBrowserSignInEvent: `late-browser-sign-in-event`,
     launchAuthUnavailableEvent: `launch-auth-unavailable-event`,
+    launchOwnershipCheckingEvent: `launch-ownership-checking-event`,
     ldStatusChangedEvent: `ld-status-changed-event`,
     libraryUpdatedEvent: `library-updated-event`,
     openNativeLibraryEvent: `open-native-library-event`,
@@ -3203,6 +3291,7 @@ var a = e({ commands: () => o }),
     ueGatesUpdatedEvent: `ue-gates-updated-event`,
     ueProjectsMeasuredEvent: `ue-projects-measured-event`,
     verifyRepairStartedEvent: `verify-repair-started-event`,
+    wholeBuildSizeChangedEvent: `whole-build-size-changed-event`,
     windowSnapInteraction: `window-snap-interaction`,
   });
 function c(e) {

@@ -2,43 +2,43 @@ import { r as e } from "./rolldown-runtime.js";
 import { C as t, i as n, l as r, s as i } from "./global.js";
 import { B as a, n as o } from "./EdsViewModeSelect.js";
 import {
-  Ct as s,
-  Dt as c,
-  E as l,
-  Et as u,
+  At as s,
+  Ct as c,
+  Dt as l,
+  E as u,
   Ft as d,
   I as f,
   It as p,
   Lt as m,
   M as ee,
+  Mt as te,
   N as h,
-  Nt as te,
-  Ot as g,
-  Pt as ne,
-  R as re,
-  St as ie,
-  _t as _,
-  b as ae,
-  bt as oe,
-  d as se,
-  ft as ce,
-  gt as le,
-  ht as ue,
-  jt as de,
-  kt as fe,
+  Ot as ne,
+  Pt as re,
+  R as ie,
+  Rt as g,
+  St as ae,
+  Tt as oe,
+  _t as se,
+  b as ce,
+  bt as le,
+  d as ue,
+  gt as de,
+  kt as _,
+  mt as fe,
   pt as pe,
   tt as v,
-  vt as me,
-  w as he,
-  wt as ge,
-  xt as _e,
-  yt as ve,
+  vt as y,
+  w as me,
+  wt as he,
+  xt as ge,
+  yt as _e,
 } from "./notificationStore.js";
-import { T as ye, j as be, k as y, n as b, y as xe } from "./ipc.js";
-import { o as Se, u as Ce } from "./productStateStore.js";
-import { n as x, r as we } from "./bindings.js";
-import { n as S } from "./unwrapResult.js";
-function C(e) {
+import { A as b, M as ve, T as ye, n as x, y as be } from "./ipc.js";
+import { o as xe, u as Se } from "./productStateStore.js";
+import { n as S, r as C } from "./bindings.js";
+import { n as w } from "./unwrapResult.js";
+function Ce(e) {
   return {
     onFetch: (t, n) => {
       let r = t.options,
@@ -50,13 +50,13 @@ function C(e) {
         l = async () => {
           let n = !1,
             l = (e) => {
-              me(
+              _e(
                 e,
                 () => t.signal,
                 () => (n = !0),
               );
             },
-            u = _e(t.options, t.fetchOptions),
+            u = ae(t.options, t.fetchOptions),
             d = async (e, r, i) => {
               if (n) return Promise.reject();
               if (r == null && e.pages.length) return Promise.resolve(e);
@@ -72,18 +72,18 @@ function C(e) {
                 })(),
                 o = await u(a),
                 { maxPages: s } = t.options,
-                c = i ? oe : ve;
+                c = i ? ge : le;
               return { pages: c(e.pages, o, s), pageParams: c(e.pageParams, r, s) };
             };
           if (i && a.length) {
             let e = i === `backward`,
-              t = e ? Te : w,
+              t = e ? Te : we,
               n = { pages: a, pageParams: o };
             s = await d(n, t(r, n), e);
           } else {
             let t = e ?? a.length;
             do {
-              let e = c === 0 ? (o[0] ?? r.initialPageParam) : w(r, s);
+              let e = c === 0 ? (o[0] ?? r.initialPageParam) : we(r, s);
               if (c > 0 && e == null) break;
               (s = await d(s, e)), c++;
             } while (c < t);
@@ -101,7 +101,7 @@ function C(e) {
     },
   };
 }
-function w(e, { pages: t, pageParams: n }) {
+function we(e, { pages: t, pageParams: n }) {
   let r = t.length - 1;
   return t.length > 0 ? e.getNextPageParam(t[r], t, n[r], n) : void 0;
 }
@@ -109,12 +109,12 @@ function Te(e, { pages: t, pageParams: n }) {
   return t.length > 0 ? e.getPreviousPageParam?.(t[0], t, n[0], n) : void 0;
 }
 function Ee(e, t) {
-  return t ? w(e, t) != null : !1;
+  return t ? we(e, t) != null : !1;
 }
 function De(e, t) {
   return !t || !e.getPreviousPageParam ? !1 : Te(e, t) != null;
 }
-var Oe = class extends d {
+var Oe = class extends p {
   constructor(e = {}) {
     super(), (this.config = e), (this.#e = new Set()), (this.#t = new Map()), (this.#n = 0);
   }
@@ -122,7 +122,7 @@ var Oe = class extends d {
   #t;
   #n;
   build(e, t, n) {
-    let r = new pe({
+    let r = new fe({
       client: e,
       mutationCache: this,
       mutationId: ++this.#n,
@@ -173,7 +173,7 @@ var Oe = class extends d {
       : Promise.resolve();
   }
   clear() {
-    _.batch(() => {
+    y.batch(() => {
       this.#e.forEach((e) => {
         this.notify({ type: `removed`, mutation: e });
       }),
@@ -186,13 +186,13 @@ var Oe = class extends d {
   }
   find(e) {
     let t = { exact: !0, ...e };
-    return this.getAll().find((e) => u(t, e));
+    return this.getAll().find((e) => l(t, e));
   }
   findAll(e = {}) {
-    return this.getAll().filter((t) => u(e, t));
+    return this.getAll().filter((t) => l(e, t));
   }
   notify(e) {
-    _.batch(() => {
+    y.batch(() => {
       this.listeners.forEach((t) => {
         t(e);
       });
@@ -200,24 +200,24 @@ var Oe = class extends d {
   }
   resumePausedMutations() {
     let e = this.getAll().filter((e) => e.state.isPaused);
-    return _.batch(() => Promise.all(e.map((e) => e.continue().catch(g))));
+    return y.batch(() => Promise.all(e.map((e) => e.continue().catch(_))));
   }
 };
 function T(e) {
   return e.options.scope?.id;
 }
-var ke = class extends d {
+var ke = class extends p {
     constructor(e = {}) {
       super(), (this.config = e), (this.#e = new Map());
     }
     #e;
     build(e, t, n) {
       let r = t.queryKey,
-        i = t.queryHash ?? ge(r, t),
+        i = t.queryHash ?? oe(r, t),
         a = this.get(i);
       return (
         a ||
-          ((a = new ue({
+          ((a = new de({
             client: e,
             queryKey: r,
             queryHash: i,
@@ -241,7 +241,7 @@ var ke = class extends d {
         this.notify({ type: `removed`, query: e }));
     }
     clear() {
-      _.batch(() => {
+      y.batch(() => {
         this.getAll().forEach((e) => {
           this.remove(e);
         });
@@ -255,28 +255,28 @@ var ke = class extends d {
     }
     find(e) {
       let t = { exact: !0, ...e };
-      return this.getAll().find((e) => c(t, e));
+      return this.getAll().find((e) => ne(t, e));
     }
     findAll(e = {}) {
       let t = this.getAll();
-      return Object.keys(e).length > 0 ? t.filter((t) => c(e, t)) : t;
+      return Object.keys(e).length > 0 ? t.filter((t) => ne(e, t)) : t;
     }
     notify(e) {
-      _.batch(() => {
+      y.batch(() => {
         this.listeners.forEach((t) => {
           t(e);
         });
       });
     }
     onFocus() {
-      _.batch(() => {
+      y.batch(() => {
         this.getAll().forEach((e) => {
           e.onFocus();
         });
       });
     }
     onOnline() {
-      _.batch(() => {
+      y.batch(() => {
         this.getAll().forEach((e) => {
           e.onOnline();
         });
@@ -303,10 +303,10 @@ var ke = class extends d {
     mount() {
       this.#a++,
         this.#a === 1 &&
-          ((this.#o = ne.subscribe(async (e) => {
+          ((this.#o = d.subscribe(async (e) => {
             e && (await this.resumePausedMutations(), this.#e.onFocus());
           })),
-          (this.#s = le.subscribe(async (e) => {
+          (this.#s = se.subscribe(async (e) => {
             e && (await this.resumePausedMutations(), this.#e.onOnline());
           })));
     }
@@ -330,7 +330,7 @@ var ke = class extends d {
         r = n.state.data;
       return r === void 0
         ? this.fetchQuery(e)
-        : (e.revalidateIfStale && n.isStaleByTime(de(t.staleTime, n)) && this.prefetchQuery(t),
+        : (e.revalidateIfStale && n.isStaleByTime(te(t.staleTime, n)) && this.prefetchQuery(t),
           Promise.resolve(r));
     }
     getQueriesData(e) {
@@ -339,11 +339,11 @@ var ke = class extends d {
     setQueryData(e, t, n) {
       let r = this.defaultQueryOptions({ queryKey: e }),
         i = this.#e.get(r.queryHash)?.state.data,
-        a = ie(t, i);
+        a = c(t, i);
       if (a !== void 0) return this.#e.build(this, r).setData(a, { ...n, manual: !0 });
     }
     setQueriesData(e, t, n) {
-      return _.batch(() =>
+      return y.batch(() =>
         this.#e.findAll(e).map(({ queryKey: e }) => [e, this.setQueryData(e, t, n)]),
       );
     }
@@ -353,7 +353,7 @@ var ke = class extends d {
     }
     removeQueries(e) {
       let t = this.#e;
-      _.batch(() => {
+      y.batch(() => {
         t.findAll(e).forEach((e) => {
           t.remove(e);
         });
@@ -361,7 +361,7 @@ var ke = class extends d {
     }
     resetQueries(e, t) {
       let n = this.#e;
-      return _.batch(
+      return y.batch(
         () => (
           n.findAll(e).forEach((e) => {
             e.reset();
@@ -372,11 +372,11 @@ var ke = class extends d {
     }
     cancelQueries(e, t = {}) {
       let n = { revert: !0, ...t },
-        r = _.batch(() => this.#e.findAll(e).map((e) => e.cancel(n)));
-      return Promise.all(r).then(g).catch(g);
+        r = y.batch(() => this.#e.findAll(e).map((e) => e.cancel(n)));
+      return Promise.all(r).then(_).catch(_);
     }
     invalidateQueries(e, t = {}) {
-      return _.batch(
+      return y.batch(
         () => (
           this.#e.findAll(e).forEach((e) => {
             e.invalidate();
@@ -389,40 +389,40 @@ var ke = class extends d {
     }
     refetchQueries(e, t = {}) {
       let n = { ...t, cancelRefetch: t.cancelRefetch ?? !0 },
-        r = _.batch(() =>
+        r = y.batch(() =>
           this.#e
             .findAll(e)
             .filter((e) => !e.isDisabled() && !e.isStatic())
             .map((e) => {
               let t = e.fetch(void 0, n);
               return (
-                n.throwOnError || (t = t.catch(g)),
+                n.throwOnError || (t = t.catch(_)),
                 e.state.fetchStatus === `paused` ? Promise.resolve() : t
               );
             }),
         );
-      return Promise.all(r).then(g);
+      return Promise.all(r).then(_);
     }
     fetchQuery(e) {
       let t = this.defaultQueryOptions(e);
       t.retry === void 0 && (t.retry = !1);
       let n = this.#e.build(this, t);
-      return n.isStaleByTime(de(t.staleTime, n)) ? n.fetch(t) : Promise.resolve(n.state.data);
+      return n.isStaleByTime(te(t.staleTime, n)) ? n.fetch(t) : Promise.resolve(n.state.data);
     }
     prefetchQuery(e) {
-      return this.fetchQuery(e).then(g).catch(g);
+      return this.fetchQuery(e).then(_).catch(_);
     }
     fetchInfiniteQuery(e) {
-      return (e.behavior = C(e.pages)), this.fetchQuery(e);
+      return (e.behavior = Ce(e.pages)), this.fetchQuery(e);
     }
     prefetchInfiniteQuery(e) {
-      return this.fetchInfiniteQuery(e).then(g).catch(g);
+      return this.fetchInfiniteQuery(e).then(_).catch(_);
     }
     ensureInfiniteQueryData(e) {
-      return (e.behavior = C(e.pages)), this.ensureQueryData(e);
+      return (e.behavior = Ce(e.pages)), this.ensureQueryData(e);
     }
     resumePausedMutations() {
-      return le.isOnline() ? this.#t.resumePausedMutations() : Promise.resolve();
+      return se.isOnline() ? this.#t.resumePausedMutations() : Promise.resolve();
     }
     getQueryCache() {
       return this.#e;
@@ -437,27 +437,27 @@ var ke = class extends d {
       this.#n = e;
     }
     setQueryDefaults(e, t) {
-      this.#r.set(s(e), { queryKey: e, defaultOptions: t });
+      this.#r.set(he(e), { queryKey: e, defaultOptions: t });
     }
     getQueryDefaults(e) {
       let t = [...this.#r.values()],
         n = {};
       return (
         t.forEach((t) => {
-          fe(e, t.queryKey) && Object.assign(n, t.defaultOptions);
+          s(e, t.queryKey) && Object.assign(n, t.defaultOptions);
         }),
         n
       );
     }
     setMutationDefaults(e, t) {
-      this.#i.set(s(e), { mutationKey: e, defaultOptions: t });
+      this.#i.set(he(e), { mutationKey: e, defaultOptions: t });
     }
     getMutationDefaults(e) {
       let t = [...this.#i.values()],
         n = {};
       return (
         t.forEach((t) => {
-          fe(e, t.mutationKey) && Object.assign(n, t.defaultOptions);
+          s(e, t.mutationKey) && Object.assign(n, t.defaultOptions);
         }),
         n
       );
@@ -466,11 +466,11 @@ var ke = class extends d {
       if (e._defaulted) return e;
       let t = { ...this.#n.queries, ...this.getQueryDefaults(e.queryKey), ...e, _defaulted: !0 };
       return (
-        (t.queryHash ||= ge(t.queryKey, t)),
+        (t.queryHash ||= oe(t.queryKey, t)),
         t.refetchOnReconnect === void 0 && (t.refetchOnReconnect = t.networkMode !== `always`),
         t.throwOnError === void 0 && (t.throwOnError = !!t.suspense),
         !t.networkMode && t.persister && (t.networkMode = `offlineFirst`),
-        t.queryFn === te && (t.enabled = !1),
+        t.queryFn === re && (t.enabled = !1),
         t
       );
     }
@@ -487,39 +487,40 @@ var ke = class extends d {
     clear() {
       this.#e.clear(), this.#t.clear();
     }
-  };
-function je(e) {
+  },
+  E = e(t(), 1);
+function D(e) {
   let t = e?.();
   t instanceof Promise &&
     t.then(void 0, (e) => {
-      r(`debug`, `App.EventUnlistenFailed`, `unlisten failed: ${p(e)}`, m(e));
+      r(`debug`, `App.EventUnlistenFailed`, `unlisten failed: ${m(e)}`, g(e));
     });
 }
+async function je() {
+  return w(await S.getExternalLibrary());
+}
 async function Me() {
-  return S(await x.getExternalLibrary());
+  return w(await S.getExternalSourceStates());
 }
-async function Ne() {
-  return S(await x.getExternalSourceStates());
+async function Ne(e, t) {
+  return w(await S.setExternalSourceEnabled(e, t));
 }
-async function Pe(e, t) {
-  return S(await x.setExternalSourceEnabled(e, t));
+async function Pe(e) {
+  w(await S.launchExternalGame(e));
 }
 async function Fe(e) {
-  S(await x.launchExternalGame(e));
+  return w(await S.hideExternalItem(e));
 }
 async function Ie(e) {
-  return S(await x.hideExternalItem(e));
+  return w(await S.unhideExternalItem(e));
 }
 async function Le(e) {
-  return S(await x.unhideExternalItem(e));
+  return w(await S.addManualApplication(e));
 }
 async function Re(e) {
-  return S(await x.addManualApplication(e));
+  w(await S.removeManualApplication(e));
 }
-async function ze(e) {
-  S(await x.removeManualApplication(e));
-}
-var Be = new Map([
+var ze = new Map([
   [`MANUAL_APP_NOT_AN_APPLICATION`, `notAnApplication`],
   [`MANUAL_APP_NOT_EXECUTABLE`, `notExecutable`],
   [`MANUAL_APP_UNREADABLE`, `unreadable`],
@@ -529,48 +530,47 @@ var Be = new Map([
   [`MANUAL_APP_NEEDS_ELEVATION`, `needsElevation`],
   [`MANUAL_APP_START_FAILED`, `startFailed`],
 ]);
-function Ve(e) {
-  return re(e) ? (Be.get(e.code) ?? null) : null;
+function Be(e) {
+  return ie(e) ? (ze.get(e.code) ?? null) : null;
 }
-async function He(e, t) {
-  return S(await x.getExternalGameMetadata(e, t));
+async function Ve(e, t) {
+  return w(await S.getExternalGameMetadata(e, t));
 }
-function Ue(e) {
-  return we.externalLibraryUpdatedEvent.listen(() => e());
+function He(e) {
+  return C.externalLibraryUpdatedEvent.listen(() => e());
 }
-var E = e(t(), 1),
-  D = {
-    all: [`externalLibrary`],
-    games: [`externalLibrary`, `games`],
-    sourceStates: [`externalLibrary`, `sourceStates`],
-  };
-function We() {
-  let e = ce();
+var O = {
+  all: [`externalLibrary`],
+  games: [`externalLibrary`, `games`],
+  sourceStates: [`externalLibrary`, `sourceStates`],
+};
+function Ue() {
+  let e = pe();
   (0, E.useEffect)(() => {
     let t,
       n = !1,
       r = () => {
-        e.invalidateQueries({ queryKey: D.all });
+        e.invalidateQueries({ queryKey: O.all });
       };
     return (
-      Ue(r).then((e) => {
-        n ? je(e) : ((t = e), r());
+      He(r).then((e) => {
+        n ? D(e) : ((t = e), r());
       }),
       () => {
-        (n = !0), je(t);
+        (n = !0), D(t);
       }
     );
   }, [e]);
 }
-function Ge() {
-  return v({ queryKey: D.games, queryFn: Me, staleTime: 1 / 0 });
+function We() {
+  return v({ queryKey: O.games, queryFn: je, staleTime: 1 / 0 });
 }
-function Ke(e) {
-  if (!Array.isArray(e)) return typeof e == `string` ? qe(e) : `<unkeyed>`;
+function Ge(e) {
+  if (!Array.isArray(e)) return typeof e == `string` ? Ke(e) : `<unkeyed>`;
   let t = [];
   for (let n of e) {
     if (typeof n != `string`) break;
-    let e = qe(n);
+    let e = Ke(n);
     if (e === ``) break;
     t.push(e);
   }
@@ -578,42 +578,42 @@ function Ke(e) {
     r = t.length > 0 ? t.join(`/`) : `<opaque>`;
   return n > 0 ? `${r} (+${n})` : r;
 }
-function qe(e) {
+function Ke(e) {
   return !/^[a-zA-Z][a-zA-Z0-9_-]{0,39}$/.test(e) || /^[0-9a-f]{16,}$/i.test(e) ? `` : e;
 }
-function Je(e) {
+function qe(e) {
   return e?.errorReported === !0;
 }
-function Ye(e, t, n, i) {
-  let a = { key: n, error: p(i) };
-  re(i)
-    ? r(`warn`, e, `${t} failed (backend already reported it)`, { ...m(i), context: a })
+function Je(e, t, n, i) {
+  let a = { key: n, error: m(i) };
+  ie(i)
+    ? r(`warn`, e, `${t} failed (backend already reported it)`, { ...g(i), context: a })
     : r(`error`, e, `${t} failed`, { context: a });
 }
-var O = new Ae({
+var k = new Ae({
     queryCache: new ke({
       onError: (e, t) => {
-        Je(t.meta) || Ye(`Query.FetchFailed`, `query`, Ke(t.queryKey), e);
+        qe(t.meta) || Je(`Query.FetchFailed`, `query`, Ge(t.queryKey), e);
       },
     }),
     mutationCache: new Oe({
       onError: (e, t, n, r) => {
-        Je(r.meta) || Ye(`Query.MutationFailed`, `mutation`, Ke(r.options.mutationKey), e);
+        qe(r.meta) || Je(`Query.MutationFailed`, `mutation`, Ge(r.options.mutationKey), e);
       },
     }),
     defaultOptions: {
       queries: { staleTime: 0, gcTime: 864e5, retry: 2, refetchOnWindowFocus: !0 },
     },
   }),
-  Xe = { poodle: `Twinmotion`, ecc92c9d225843f5827847052fb9f5f3: `RealityScan` };
+  Ye = { poodle: `Twinmotion`, ecc92c9d225843f5827847052fb9f5f3: `RealityScan` };
+function Xe(e) {
+  return e in Ye;
+}
 function Ze(e) {
-  return e in Xe;
+  return Ye[e] ?? null;
 }
 function Qe(e) {
-  return Xe[e] ?? null;
-}
-function k(e) {
-  return e === `ue` || Ze(e);
+  return e === `ue` || Xe(e);
 }
 var A = n((e) => ({
   catalog: {},
@@ -624,7 +624,7 @@ var A = n((e) => ({
       let r = {};
       for (let t in e.catalog) {
         let n = e.catalog[t];
-        n && k(n.namespace) && (r[t] = n);
+        n && Qe(n.namespace) && (r[t] = n);
       }
       return { catalog: { ...e.outOfBand, ...t, ...r } };
     }),
@@ -638,7 +638,7 @@ var A = n((e) => ({
     }),
 }));
 function $e() {
-  return v({ ..._n, select: (e) => e.catalog });
+  return v({ ...yn, select: (e) => e.catalog });
 }
 function et(e, t, n, r) {
   let i = Object.keys(e);
@@ -687,7 +687,7 @@ function lt() {
   (j = !1), M.clear();
 }
 function ut(e, t) {
-  e(t), O.setQueryData(ot, (e) => e && { ...e, hiddenItems: t });
+  e(t), k.setQueryData(ot, (e) => e && { ...e, hiddenItems: t });
 }
 function dt(e, t) {
   f.getState().accountId === e.account &&
@@ -697,7 +697,7 @@ function dt(e, t) {
 }
 function ft(e) {
   if (f.getState().accountId !== e.account) return;
-  let t = y.getState().hiddenItems;
+  let t = b.getState().hiddenItems;
   if (
     (ut(
       e.setHiddenItems,
@@ -710,7 +710,7 @@ function ft(e) {
     e.inFlight.latestSeq !== e.seq)
   )
     return;
-  let n = l(e.game, A.getState().catalog[e.game.appId.itemId]);
+  let n = u(e.game, A.getState().catalog[e.game.appId.itemId]);
   e.addToast(
     e.wasHidden
       ? e.t(`hidden.errors.unhideFailed`, { title: n })
@@ -724,12 +724,12 @@ function pt(e) {
 }
 function mt() {
   let { t: e } = a(`library`),
-    t = se((e) => e.addToast);
+    t = ue((e) => e.addToast);
   return (0, E.useCallback)(
     (n, r) => {
       let i = h(n.appId);
-      r && y.getState().endHiddenReveal();
-      let { hiddenItems: a, setHiddenItems: o } = y.getState(),
+      r && b.getState().endHiddenReveal();
+      let { hiddenItems: a, setHiddenItems: o } = b.getState(),
         s = !r;
       ut(o, r ? (a.includes(i) ? a : [...a, i]) : a.filter((e) => e !== i));
       let c = ++st,
@@ -751,7 +751,7 @@ function mt() {
         addToast: t,
         t: e,
       };
-      b(`set_library_item_hidden`, { hidden: r, appId: i })
+      x(`set_library_item_hidden`, { hidden: r, appId: i })
         .then((e) => dt(p, e))
         .catch(() => ft(p))
         .finally(() => pt(p));
@@ -764,15 +764,15 @@ function ht() {
   return (0, E.useCallback)(
     (t) => {
       let n = h(t.appId);
-      e(t, !y.getState().hiddenItems.includes(n));
+      e(t, !b.getState().hiddenItems.includes(n));
     },
     [e],
   );
 }
 function gt() {
   return (
-    (0, E.useEffect)(() => () => y.getState().endHiddenReveal(), []),
-    y((e) => e.revealHiddenForSearch)
+    (0, E.useEffect)(() => () => b.getState().endHiddenReveal(), []),
+    b((e) => e.revealHiddenForSearch)
   );
 }
 var _t = 500;
@@ -781,12 +781,12 @@ function vt(e) {
 }
 async function yt() {
   try {
-    return { ok: !0, settings: Ct(await b(`get_library_settings`)) };
+    return { ok: !0, settings: Ct(await x(`get_library_settings`)) };
   } catch (e) {
     return (
       r(`warn`, `Library.SettingsLoadFailed`, `get_library_settings failed`, {
-        ...m(e),
-        context: { error: p(e) },
+        ...g(e),
+        context: { error: m(e) },
       }),
       { ok: !1 }
     );
@@ -813,14 +813,14 @@ function xt(e, t) {
 async function St(e) {
   let t = bt(e);
   try {
-    await b(`set_library_settings`, {
+    await x(`set_library_settings`, {
       settings: t,
       userInitiated: e.lastChangeOrigin !== `launcher`,
     });
   } catch (e) {
     r(`warn`, `Library.SettingsSaveFailed`, `set_library_settings failed`, {
-      ...m(e),
-      context: { error: p(e) },
+      ...g(e),
+      context: { error: m(e) },
     });
   }
 }
@@ -857,14 +857,14 @@ function wt() {
     r = (0, E.useRef)(!1);
   (0, E.useEffect)(() => {
     lt(),
-      y.getState().librarySettingsHydrated ||
+      b.getState().librarySettingsHydrated ||
         ((r.current = !0),
         yt().then((e) => {
-          e.ok && y.setState({ ...e.settings, librarySettingsHydrated: !0 }), (r.current = !1);
+          e.ok && b.setState({ ...e.settings, librarySettingsHydrated: !0 }), (r.current = !1);
         }));
   }, [e]),
     (0, E.useEffect)(() => {
-      let i = y.subscribe((e, i) => {
+      let i = b.subscribe((e, i) => {
         xt(e, i) &&
           (t.current && (clearTimeout(t.current), (t.current = null), (n.current = null)),
           r.current ||
@@ -896,17 +896,19 @@ function Tt() {
   });
 }
 function Et() {
-  let { data: e } = v({
+  return Dt().data;
+}
+function Dt() {
+  return v({
     queryKey: P.all,
-    queryFn: async () => (await Tt(), b(`get_last_played`)),
+    queryFn: async () => (await Tt(), x(`get_last_played`)),
     staleTime: 3e5,
     gcTime: 36e5,
   });
-  return e;
 }
-var Dt = 21e3,
-  Ot = 15e3,
-  kt = 1,
+var Ot = 21e3,
+  kt = 15e3,
+  At = 1,
   F = { request: null, phase: `idle`, resolvedRelationshipId: null, dismissed: !1 };
 function I(e) {
   return {
@@ -916,7 +918,7 @@ function I(e) {
     acquisition: e.acquisition,
   };
 }
-var At = n((e, t) => ({
+var jt = n((e, t) => ({
   ...F,
   filterSnapshot: null,
   requestFocus: (n) => {
@@ -930,13 +932,13 @@ var At = n((e, t) => ({
       });
     let a = Date.now(),
       o = {
-        id: kt++,
+        id: At++,
         target: n.target,
         preview: n.preview ?? null,
         trigger: n.trigger,
         acquisition: n.acquisition,
         requestedAt: a,
-        deadline: a + (n.acquisition ? Dt : Ot),
+        deadline: a + (n.acquisition ? Ot : kt),
       };
     return (
       e({ request: o, phase: `pending`, resolvedRelationshipId: null, dismissed: !1 }),
@@ -1036,18 +1038,18 @@ var At = n((e, t) => ({
     t().cancel(`account_changed`), t().filterSnapshot && e({ filterSnapshot: null });
   },
 }));
-function jt(e) {
+function Mt(e) {
   return e === `pending` || e === `timedOut`;
 }
-var L = Dt;
-function Mt(e, t, n) {
+var L = Ot;
+function Nt(e, t, n) {
   r(`warn`, `Library.Focus.OptimisticDropped`, `authoritative library lacks the bought game`, {
     reason: t,
     duration_ms: n - e.insertedAt,
     context: { relationshipId: e.item.relationshipId },
   });
 }
-var Nt = n((e, t) => ({
+var Pt = n((e, t) => ({
   entries: [],
   lastReconciled: null,
   insert: (n) => {
@@ -1084,14 +1086,14 @@ var Nt = n((e, t) => ({
             context: { relationshipId: t },
           }),
           l.push(e.heldAbsent ? e : { ...e, heldAbsent: !0 }))
-        : Mt(e, `absent_from_refresh`, a);
+        : Nt(e, `absent_from_refresh`, a);
     }
     (l.length !== o.length || l.some((e, t) => e !== o[t])) && e({ entries: l });
   },
   settleHeld: (n = Date.now()) => {
     let { entries: r } = t(),
       i = r.filter(
-        (e) => !e.heldAbsent || n - e.insertedAt < L || (Mt(e, `absent_through_window`, n), !1),
+        (e) => !e.heldAbsent || n - e.insertedAt < L || (Nt(e, `absent_through_window`, n), !1),
       );
     i.length !== r.length && e({ entries: i });
   },
@@ -1099,7 +1101,7 @@ var Nt = n((e, t) => ({
     (t().entries.length > 0 || t().lastReconciled) && e({ entries: [], lastReconciled: null });
   },
 }));
-function Pt(e, t, n) {
+function Ft(e, t, n) {
   let r = null;
   for (let i of n) {
     if (i.accountId !== t) continue;
@@ -1108,12 +1110,19 @@ function Pt(e, t, n) {
   }
   return r ?? e;
 }
-var R = [`globalAppSettings`];
-function Ft() {
-  return v({ queryKey: R, queryFn: () => b(`get_settings`), staleTime: 1 / 0, gcTime: 1 / 0 });
+var R = [`globalAppSettings`],
+  It = {
+    queryKey: R,
+    queryFn: () => x(`get_settings`),
+    networkMode: `always`,
+    staleTime: 1 / 0,
+    gcTime: 1 / 0,
+  };
+function Lt() {
+  return v(It);
 }
-function It() {
-  let e = ce();
+function Rt() {
+  let e = pe();
   (0, E.useEffect)(() => {
     let t = null,
       n = !1,
@@ -1121,7 +1130,7 @@ function It() {
     return (
       (async () => {
         try {
-          let e = await we.globalSettingsChangedEvent.listen(() => {
+          let e = await C.globalSettingsChangedEvent.listen(() => {
             r(`debug`, `Settings.SavedReread`, `settings saved, re-reading`), i();
           });
           if (n) {
@@ -1131,7 +1140,7 @@ function It() {
           (t = e), i();
         } catch (e) {
           r(`warn`, `Settings.ChangedListenerUnavailable`, `settings change listener unavailable`, {
-            ...m(e),
+            ...g(e),
           });
         }
       })(),
@@ -1142,11 +1151,12 @@ function It() {
   }, [e]);
 }
 var z = n()(
-  be(
+  ve(
     (e, t) => ({
       titles: new Map(),
       busy: new Set(),
       awaiting: new Set(),
+      awaitingSince: new Map(),
       hydrated: !1,
       setTitles: (t) => e({ titles: new Map(Object.entries(t)), hydrated: !0 }),
       upsertTitle: (t, n) =>
@@ -1174,71 +1184,82 @@ var z = n()(
         e((e) => {
           if (e.awaiting.has(t)) return e;
           let n = new Set(e.awaiting);
-          return n.add(t), { awaiting: n };
+          n.add(t);
+          let r = new Map(e.awaitingSince);
+          return r.set(t, Date.now()), { awaiting: n, awaitingSince: r };
         }),
       endAwaiting: (t) =>
         e((e) => {
           if (!e.awaiting.has(t)) return e;
           let n = new Set(e.awaiting);
-          return n.delete(t), { awaiting: n };
+          n.delete(t);
+          let r = new Map(e.awaitingSince);
+          return r.delete(t), { awaiting: n, awaitingSince: r };
         }),
-      reset: () => e({ titles: new Map(), busy: new Set(), awaiting: new Set(), hydrated: !1 }),
+      reset: () =>
+        e({
+          titles: new Map(),
+          busy: new Set(),
+          awaiting: new Set(),
+          awaitingSince: new Map(),
+          hydrated: !1,
+        }),
     }),
     { name: `partner-title-store` },
   ),
 );
-function Lt(e) {
+function zt(e) {
   return z((t) => t.titles.get(e));
 }
-function Rt(e) {
+function Bt(e) {
   return z((t) => t.busy.has(e));
 }
-function zt(e) {
+function Vt(e) {
   return z((t) => t.awaiting.has(e));
 }
-function Bt() {
+function Ht() {
   return z((e) => e.awaiting.size > 0);
 }
-function Vt() {
+function Ut() {
   return z((e) => {
     for (let t of e.titles.values()) if (t.accountLinkRequired) return !0;
     return !1;
   });
 }
-function Ht(e) {
+function Wt(e) {
   return z.getState().titles.get(e);
 }
-function Ut() {
+function Gt() {
   return [...z.getState().awaiting];
 }
-function Wt(e) {
+function Kt(e) {
   return e.platformSupported && !e.stateUndeterminable && e.clientPresent && e.gameInstalled;
 }
 var B = `
 `;
-function Gt(e) {
+function qt(e) {
   let t = [];
-  for (let [n, r] of e.titles) Wt(r) && t.push(n);
+  for (let [n, r] of e.titles) Kt(r) && t.push(n);
   return t.sort().join(B);
 }
-function Kt(e) {
+function Jt(e) {
   return [...e.titles.keys()].sort().join(B);
 }
-function qt(e) {
+function Yt(e) {
   return e ? e.split(B) : [];
 }
-function Jt(e) {
-  return qt(e);
+function Xt(e) {
+  return Yt(e);
 }
-function Yt(e) {
-  return qt(e);
-}
-var Xt = [`refused`, `unauthorized`];
 function Zt(e) {
-  return Xt.includes(e);
+  return Yt(e);
+}
+var Qt = [`refused`, `unauthorized`];
+function $t(e) {
+  return Qt.includes(e);
 }
 var V = n()(
-    be(
+    ve(
       (e) => ({
         statuses: new Map(),
         failureReasons: new Map(),
@@ -1289,39 +1310,39 @@ var V = n()(
       { name: `platform-availability-store` },
     ),
   ),
-  Qt = `
+  en = `
 `;
-function $t(e) {
+function tn(e) {
   let t = [];
   for (let [n, r] of e.statuses) r === `incompatible` && t.push(n);
-  return t.sort().join(Qt);
+  return t.sort().join(en);
 }
-function en(e) {
-  return e ? e.split(Qt) : [];
+function nn(e) {
+  return e ? e.split(en) : [];
 }
-function tn(e) {
+function rn(e) {
   return V((t) => {
     if (t.statuses.get(e) === `incompatible`) return `incompatible`;
     let n = t.failureReasons.get(e);
-    return n === void 0 ? (t.pending.has(e) ? `pending` : `none`) : Zt(n) ? n : `unresolved`;
+    return n === void 0 ? (t.pending.has(e) ? `pending` : `none`) : $t(n) ? n : `unresolved`;
   });
 }
 var H = !1,
   U = !1;
-function nn() {
+function an() {
   H = !1;
 }
-function rn() {
+function on() {
   U = !1;
 }
 var W = () => H || U;
-function an(e, t) {
+function sn(e, t) {
   W() &&
     t(() => {
       W() && e.refetchQueries({ queryKey: G, exact: !0 });
     });
 }
-function on(e, t) {
+function cn(e, t) {
   let n = e.getQueryState(G);
   n?.status !== `error` || n.data !== void 0 || n.fetchStatus === `fetching`
     ? r(`debug`, `Library.RecoveryRefetchSkipped`, `library bundle recovery refetch skipped`, {
@@ -1341,30 +1362,30 @@ function on(e, t) {
       e.refetchQueries({ queryKey: G, exact: !0 }));
 }
 var G = [`library-bundle`],
-  sn = () => b(`get_installed_games`),
-  cn = new WeakSet();
-function ln(e) {
-  cn.has(e) ||
-    (cn.add(e),
-    e.setQueryDefaults(G, { queryFn: hn }),
-    e.setQueryDefaults(N.installed, { queryFn: sn }));
+  ln = () => x(`get_installed_games`),
+  un = new WeakSet();
+function dn(e) {
+  un.has(e) ||
+    (un.add(e),
+    e.setQueryDefaults(G, { queryFn: _n }),
+    e.setQueryDefaults(N.installed, { queryFn: ln }));
 }
-function un(e, t) {
+function fn(e, t) {
   if (!e || e.accountId !== t.accountId) return t.library.items;
   let n = e.library.items,
     r = t.library.items;
   return n.length === 0 ? r : r.length < n.length ? n : r;
 }
-function dn(e) {
+function pn(e) {
   let { catalog: t, outOfBand: n } = A.getState(),
     r = {};
   for (let { appId: i } of e) {
     let e = t[i.itemId];
-    e && !(i.itemId in n) && !k(e.namespace) && (r[i.itemId] = e);
+    e && !(i.itemId in n) && !Qe(e.namespace) && (r[i.itemId] = e);
   }
   return r;
 }
-function fn(e, t, n, r, i) {
+function mn(e, t, n, r, i) {
   return !i.toLowerCase().startsWith(`en`) ||
     (e !== void 0 && e.accountId === t.accountId && e.library.items.length !== 0) ||
     t.library.fromCache === !0 ||
@@ -1372,25 +1393,25 @@ function fn(e, t, n, r, i) {
     ? !1
     : n.some((e) => !r[e.appId.itemId]);
 }
-var pn;
-function mn(e, t) {
-  ln(e), (window.__BOOTSTRAP_PROMISE__ = void 0);
+var hn;
+function gn(e, t) {
+  dn(e), (window.__BOOTSTRAP_PROMISE__ = void 0);
   let n = e.getQueryData(G);
   n !== void 0 &&
     n.accountId !== t.accountId &&
-    (y.getState().setLibraryAuthoritativeReceived(!1),
-    y.getState().setLibraryRefreshFailed(!1),
-    y.getState().setCatalogAuthoritativeReceived(!1),
-    y.getState().resetColdCatalogHold(),
+    (b.getState().setLibraryAuthoritativeReceived(!1),
+    b.getState().setLibraryRefreshFailed(!1),
+    b.getState().setCatalogAuthoritativeReceived(!1),
+    b.getState().resetColdCatalogHold(),
     z.getState().reset());
-  let r = un(n, t),
+  let r = fn(n, t),
     a = n !== void 0 && r === n.library.items,
     o = a
       ? H && !t.catalogIsSlim
         ? { ...n.catalog, ...t.catalog }
         : { ...t.catalog, ...n.catalog }
       : n === void 0
-        ? { ...dn(t.library.items), ...t.catalog }
+        ? { ...pn(t.library.items), ...t.catalog }
         : t.catalog;
   t.catalogIsSlim
     ? ((H = !0), (U = !0))
@@ -1400,65 +1421,70 @@ function mn(e, t) {
     : o === t.catalog
       ? t
       : { ...t, catalog: o };
-  a || Nt.getState().reconcile(t.library, t.accountId), e.setQueryData(G, s);
+  a || Pt.getState().reconcile(t.library, t.accountId), e.setQueryData(G, s);
   let c = e.getQueryData(G)?.catalog ?? o;
-  A.getState().setCatalog(c), Se.getState().setAllProductStates(t.productStates);
+  A.getState().setCatalog(c), xe.getState().setAllProductStates(t.productStates);
   let l = V.getState();
   if (
-    (t.accountId !== pn && (l.reset(), (pn = t.accountId)),
+    (t.accountId !== hn && (l.reset(), (hn = t.accountId)),
     l.setPending((t.pendingOnPlatform ?? []).map(h)),
     l.setIncompatibleIds((t.incompatibleOnPlatform ?? []).map(h)),
     l.setAvailabilityFailures(
       (t.availabilityFailures ?? []).map(({ appId: e, reason: t }) => ({ key: h(e), reason: t })),
     ),
-    !y.getState().librarySettingsHydrated)
+    !b.getState().librarySettingsHydrated)
   ) {
     let e = Ct(t.librarySettings);
-    y.setState({ ...e, librarySettingsHydrated: !0 });
+    b.setState({ ...e, librarySettingsHydrated: !0 });
   }
-  t.collections.length > 0 && e.setQueryData(Ce.all(t.accountId), t.collections),
+  t.collections.length > 0 && e.setQueryData(Se.all(t.accountId), t.collections),
     t.externalGames?.length &&
-      e.getQueryData(D.games) === void 0 &&
-      (e.setQueryData(D.games, t.externalGames),
-      e.invalidateQueries({ queryKey: D.games, exact: !0 })),
+      e.getQueryData(O.games) === void 0 &&
+      (e.setQueryData(O.games, t.externalGames),
+      e.invalidateQueries({ queryKey: O.games, exact: !0 })),
     e.setQueryData(N.installed, t.installedGames),
     e.getQueryData(R) === void 0 && e.setQueryData(R, t.globalAppSettings);
   let u = n === void 0 || n.accountId !== t.accountId;
   return (
-    u && xe(`library-data-loaded`),
-    u && t.recentlyPlayed && e.setQueryData(N.recentlyPlayed, t.recentlyPlayed),
-    u && t.lastPlayed && e.setQueryData(P.all, t.lastPlayed),
-    fn(n, t, r, o, i.language ?? ``) && y.getState().armColdCatalogHold(),
+    u && be(`library-data-loaded`),
+    u &&
+      t.recentlyPlayed &&
+      (e.setQueryData(N.recentlyPlayed, t.recentlyPlayed),
+      e.invalidateQueries({ queryKey: N.recentlyPlayed, exact: !0 })),
+    u &&
+      t.lastPlayed &&
+      (e.setQueryData(P.all, t.lastPlayed), e.invalidateQueries({ queryKey: P.all, exact: !0 })),
+    mn(n, t, r, o, i.language ?? ``) && b.getState().armColdCatalogHold(),
     s
   );
 }
-async function hn() {
-  let e = window,
-    t = e.__BOOTSTRAP_PROMISE__,
-    n;
-  if (t) {
-    e.__BOOTSTRAP_PROMISE__ = void 0;
+async function _n({ signal: e } = {}) {
+  let t = window,
+    n = t.__BOOTSTRAP_PROMISE__,
+    r;
+  if (n) {
+    t.__BOOTSTRAP_PROMISE__ = void 0;
     try {
-      n = await t;
+      r = await n;
     } catch {
-      n = await b(`get_library_full_bundle`);
+      r = await x(`get_library_full_bundle`);
     }
-  } else n = await b(`get_library_full_bundle`);
-  return mn(O, n);
+  } else r = await x(`get_library_full_bundle`);
+  return e?.throwIfAborted(), gn(k, r);
 }
-var gn = 18e5,
-  _n = {
+var vn = 18e5,
+  yn = {
     queryKey: G,
-    queryFn: hn,
+    queryFn: _n,
     staleTime: 3e5,
     gcTime: 36e5,
     networkMode: `offlineFirst`,
-    refetchOnWindowFocus: (e) => W() || Date.now() - e.state.dataUpdatedAt > gn,
+    refetchOnWindowFocus: (e) => W() || Date.now() - e.state.dataUpdatedAt > vn,
   },
-  vn = `4fe75bbc5a674f4f9b356b5c90567da5`,
-  yn = `egs.library.internal_backend`;
+  bn = `4fe75bbc5a674f4f9b356b5c90567da5`,
+  xn = `egs.library.internal_backend`;
 function K(e) {
-  return he(e, yn)?.toLowerCase() === `false`;
+  return me(e, xn)?.toLowerCase() === `false`;
 }
 function q(e, t) {
   return e.namespaceId !== `fn` ||
@@ -1468,22 +1494,22 @@ function q(e, t) {
     ? !1
     : t.categories.some((e) => e.path === `games`) && !K(t);
 }
-function bn(e, t) {
+function Sn(e, t) {
   return !t || !ee(e) ? !1 : q({ namespaceId: t.namespace, itemId: t.id, appName: `` }, t);
 }
-function xn(e, t) {
+function Cn(e, t) {
   return q(e, t[e.itemId]);
 }
-function Sn(e, t) {
-  return xn(e.appId, t);
+function wn(e, t) {
+  return Cn(e.appId, t);
 }
-var Cn = {
+var Tn = {
   prod: `product-framework-admin-website-prod.ol.epicgames.net`,
   gamedev: `product-framework-admin-website-gd.ol.epicgames.net`,
   ci: `product-framework-admin-website-ci.ol.epicgames.net`,
 };
-function wn(e, t, n) {
-  let r = new URL(`https://${Cn[e]}`);
+function En(e, t, n) {
+  let r = new URL(`https://${Tn[e]}`);
   return (
     (r.pathname = `/store/all/product/all/sandbox/${encodeURIComponent(t)}/items/${encodeURIComponent(n)}`),
     r.toString()
@@ -1501,42 +1527,42 @@ var J = {
         : [`manifestInfo`, e.namespaceId, e.itemId, e.appName],
   },
   X = 18e5,
-  Tn = 36e5;
-function En(e, t) {
+  Dn = 36e5;
+function On(e, t) {
   let { purpose: n } = t;
   return v({
     queryKey: J.game(e),
-    queryFn: () => b(`get_selective_download_info`, { appId: e, purpose: n }),
+    queryFn: () => x(`get_selective_download_info`, { appId: e, purpose: n }),
     staleTime: X,
-    gcTime: Tn,
+    gcTime: Dn,
     networkMode: `offlineFirst`,
     enabled: t.enabled ?? !0,
     retry: Z,
   });
 }
 var Z = !1;
-function Dn(e, t) {
+function kn(e, t) {
   let { selectedTags: n, purpose: r } = t;
   return v({
     queryKey: Y.game(e, n),
     queryFn: () =>
-      b(`get_manifest_info`, {
+      x(`get_manifest_info`, {
         appId: e,
         selectedTags: n && n.length > 0 ? [...n] : null,
         purpose: r,
       }),
     staleTime: X,
-    gcTime: Tn,
+    gcTime: Dn,
     networkMode: `offlineFirst`,
     enabled: t.enabled ?? !0,
     retry: Z,
   });
 }
 var Q = new Set();
-function On(e, t, n) {
+function An(e, t, n) {
   let r = h(t);
   if (Q.has(r)) return;
-  let i = An(e, J.game(t), () => b(`get_selective_download_info`, { appId: t, purpose: n }));
+  let i = Mn(e, J.game(t), () => x(`get_selective_download_info`, { appId: t, purpose: n }));
   i !== null &&
     (Q.add(r),
     e
@@ -1547,15 +1573,15 @@ function On(e, t, n) {
           return;
         }
         let a = e.getQueryData(J.game(t));
-        (a?.components && a.components.length !== 0) || kn(e, t, n);
+        (a?.components && a.components.length !== 0) || jn(e, t, n);
       }));
 }
 var $ = new Set();
-function kn(e, t, n) {
+function jn(e, t, n) {
   let r = h(t);
   if ($.has(r)) return;
-  let i = An(e, Y.game(t), () =>
-    b(`get_manifest_info`, { appId: t, selectedTags: null, purpose: n }),
+  let i = Mn(e, Y.game(t), () =>
+    x(`get_manifest_info`, { appId: t, selectedTags: null, purpose: n }),
   );
   i !== null &&
     ($.add(r),
@@ -1565,7 +1591,7 @@ function kn(e, t, n) {
         i.failed() && $.delete(r);
       }));
 }
-function An(e, t, n) {
+function Mn(e, t, n) {
   if (e.getQueryCache().find({ queryKey: t, exact: !0 })?.isActive()) return null;
   let r = !1;
   return {
@@ -1575,66 +1601,85 @@ function An(e, t, n) {
       (r && e.refetchQueries({ queryKey: t, exact: !0, type: `active` }), !0),
   };
 }
-function jn() {
+function Nn() {
   Q.clear(), $.clear();
 }
-var Mn = new Map(),
-  Nn = new Set();
-function Pn(e, t) {
-  let n = Mn.get(e) ?? t ?? null;
+function Pn() {
+  let e = pe();
+  (0, E.useEffect)(() => {
+    let t = !1,
+      n = null;
+    return (
+      (async () => {
+        try {
+          let r = await C.wholeBuildSizeChangedEvent.listen((t) => {
+            e.invalidateQueries({ queryKey: Y.game(t.payload), exact: !0 });
+          });
+          t ? D(r) : (n = r);
+        } catch {}
+      })(),
+      () => {
+        (t = !0), D(n);
+      }
+    );
+  }, [e]);
+}
+var Fn = new Map(),
+  In = new Set();
+function Ln(e, t) {
+  let n = Fn.get(e) ?? t ?? null;
   return {
     sourceUrl: e,
     localUrl: n?.localUrl ?? null,
     palette: n?.palette.length ? n.palette : null,
   };
 }
-function Fn(e, t, n) {
+function Rn(e, t, n) {
   let r = t?.namespace ?? e.namespaceId;
   if (r !== `fn` || e.itemId === `4fe75bbc5a674f4f9b356b5c90567da5`) return r;
   if (!t || q(e, t) || K(t)) return null;
   if (!ee(t)) return r;
   let i = t.mainGameItem?.id;
-  return !i || i === `4fe75bbc5a674f4f9b356b5c90567da5` ? r : !n || bn(t, n) || K(n) ? null : r;
+  return !i || i === `4fe75bbc5a674f4f9b356b5c90567da5` ? r : !n || Sn(t, n) || K(n) ? null : r;
 }
-function In(e, t, n) {
-  let r = ae(e);
-  if (r && (r.width ?? 0) >= 1920) return Pn(r.url, r.heroCopy);
+function zn(e, t, n) {
+  let r = ce(e);
+  if (r && (r.width ?? 0) >= 1920) return Ln(r.url, r.heroCopy);
   if (!n)
     return t?.landscapeUrl
-      ? Pn(t.landscapeUrl, t.landscapeHeroCopy)
+      ? Ln(t.landscapeUrl, t.landscapeHeroCopy)
       : r
-        ? Pn(r.url, r.heroCopy)
+        ? Ln(r.url, r.heroCopy)
         : null;
 }
-function Ln(e) {
-  Mn.has(e) ||
-    Nn.has(e) ||
-    (Nn.add(e),
-    x
-      .cacheDetailHero(e)
+function Bn(e) {
+  Fn.has(e) ||
+    In.has(e) ||
+    (In.add(e),
+    S.cacheDetailHero(e)
       .then((t) => {
         t.status === `ok`
-          ? Mn.set(e, t.data)
+          ? Fn.set(e, t.data)
           : r(`debug`, `Library.DetailHeroStoreFailed`, `detail hero store failed`, {
-              ...m(t.error),
-              context: { error: p(t.error) },
+              ...g(t.error),
+              context: { error: m(t.error) },
             });
       })
       .catch((e) =>
         r(`debug`, `Library.DetailHeroStoreFailed`, `detail hero store failed`, {
-          ...m(e),
-          context: { error: p(e) },
+          ...g(e),
+          context: { error: m(e) },
         }),
       )
-      .finally(() => Nn.delete(e)));
+      .finally(() => In.delete(e)));
 }
-function Rn(e) {
+function Vn(e) {
   let t = !1,
     n = new Image();
   return (
     (n.decoding = `async`),
     (n.onload = () => {
-      t || Ln(e);
+      t || Bn(e);
     }),
     (n.src = e),
     () => {
@@ -1642,46 +1687,46 @@ function Rn(e) {
     }
   );
 }
-var zn = { all: [`storeProductArt`], namespace: (e, t) => [`storeProductArt`, e, t] },
-  Bn = 6048e5;
-function Vn(e, t) {
+var Hn = { all: [`storeProductArt`], namespace: (e, t) => [`storeProductArt`, e, t] },
+  Un = 6048e5;
+function Wn(e, t) {
   return {
-    queryKey: zn.namespace(e, t ?? ``),
+    queryKey: Hn.namespace(e, t ?? ``),
     queryFn: async () => {
-      let e = await x.getStoreProductArt(t);
+      let e = await S.getStoreProductArt(t);
       return e.status === `error`
         ? (r(`warn`, `Library.StoreArtReadFailed`, `read failed; art will be omitted`, {
-            ...m(e.error),
-            context: { err: p(e.error) },
+            ...g(e.error),
+            context: { err: m(e.error) },
           }),
           null)
         : e.data;
     },
-    staleTime: Bn,
-    gcTime: Bn,
+    staleTime: Un,
+    gcTime: Un,
     retry: !1,
     networkMode: `offlineFirst`,
   };
 }
-function Hn(e) {
+function Gn(e) {
   let { i18n: t } = a();
-  return v({ ...Vn(t.language, e), enabled: !!e });
+  return v({ ...Wn(t.language, e), enabled: !!e });
 }
-async function Un(e, t, n, r, i) {
-  let a = Fn(n, r, i),
-    o = In(r, a ? await e.fetchQuery(Vn(t, a)).catch(() => null) : null, !1);
-  o && !o.localUrl && Ln(o.sourceUrl);
+async function Kn(e, t, n, r, i) {
+  let a = Rn(n, r, i),
+    o = zn(r, a ? await e.fetchQuery(Wn(t, a)).catch(() => null) : null, !1);
+  o && !o.localUrl && Bn(o.sourceUrl);
 }
-var Wn = { all: [`launchArgsPreview`] };
-function Gn(e, t, n) {
+var qn = { all: [`launchArgsPreview`] };
+function Jn(e, t, n) {
   return v({
-    queryKey: [...Wn.all, h(e), ...t],
+    queryKey: [...qn.all, h(e), ...t],
     queryFn: async () => {
-      let t = await x.previewLaunchArgs(e);
+      let t = await S.previewLaunchArgs(e);
       return t.status === `error`
         ? (r(`warn`, `Library.LaunchArgsPreviewFailed`, `preview failed; hiding it`, {
-            ...m(t.error),
-            context: { err: p(t.error) },
+            ...g(t.error),
+            context: { err: m(t.error) },
           }),
           null)
         : t.data;
@@ -1690,91 +1735,95 @@ function Gn(e, t, n) {
   });
 }
 export {
-  jt as $,
-  mn as A,
-  Ee as At,
-  Yt as B,
-  sn as C,
-  Ie as Ct,
-  rn as D,
-  Pe as Dt,
-  nn as E,
-  ze as Et,
-  Ut as F,
-  Rt as G,
-  Bt as H,
-  Ht as I,
-  R as J,
-  Lt as K,
-  Wt as L,
-  en as M,
-  C as Mt,
+  Rt as $,
+  cn as A,
+  Re as At,
+  Xt as B,
+  En as C,
+  Ue as Ct,
+  yn as D,
+  Fe as Dt,
+  G as E,
+  Me as Et,
+  rn as F,
+  De as Ft,
+  Ut as G,
+  Zt as H,
+  V as I,
+  Ce as It,
+  zt as J,
+  Vt as K,
+  Gt as L,
+  gn as M,
+  Ie as Mt,
   tn as N,
-  on as O,
-  Le as Ot,
-  V as P,
-  Nt as Q,
-  Jt as R,
-  W as S,
-  Ne as St,
-  _n as T,
+  D as Nt,
+  an as O,
+  Pe as Ot,
+  nn as P,
+  Ee as Pt,
+  Lt as Q,
+  Wt as R,
+  K as S,
+  We as St,
+  ln as T,
   Ve as Tt,
-  Vt as U,
-  Kt as V,
-  zt as W,
-  It as X,
-  Ft as Y,
-  Pt as Z,
-  Sn as _,
-  D as _t,
-  Hn as a,
-  ot as at,
-  q as b,
-  Re as bt,
-  Rn as c,
-  ht as ct,
-  On as d,
-  it as dt,
-  At as et,
-  jn as f,
-  A as ft,
-  vn as g,
-  O as gt,
-  En as h,
-  Qe as ht,
-  zn as i,
-  wt as it,
-  $t as j,
-  De as jt,
-  an as k,
-  je as kt,
+  Jt as U,
+  qt as V,
+  Ht as W,
+  R as X,
+  z as Y,
+  It as Z,
+  bn as _,
+  Xe as _t,
+  Gn as a,
+  Et as at,
+  Cn as b,
+  k as bt,
+  Vn as c,
+  wt as ct,
+  An as d,
+  mt as dt,
+  Ft as et,
+  Nn as f,
+  ht as ft,
+  Pn as g,
+  A as gt,
+  On as h,
+  it as ht,
+  Hn as i,
+  P as it,
+  sn as j,
+  Ne as jt,
+  on as k,
+  Be as kt,
   X as l,
-  $e as lt,
-  Dn as m,
-  k as mt,
-  Gn as n,
-  Et as nt,
-  In as o,
-  gt as ot,
+  ot as lt,
+  kn as m,
+  at as mt,
+  Jn as n,
+  Mt as nt,
+  zn as o,
+  Dt as ot,
   J as p,
-  Ze as pt,
-  z as q,
-  Un as r,
-  N as rt,
-  Fn as s,
-  mt as st,
-  Wn as t,
-  P as tt,
+  $e as pt,
+  Bt as q,
+  Kn as r,
+  jt as rt,
+  Rn as s,
+  N as st,
+  qn as t,
+  Pt as tt,
   Y as u,
-  at as ut,
-  bn as v,
-  Ge as vt,
-  G as w,
-  Fe as wt,
-  wn as x,
-  He as xt,
-  xn as y,
-  We as yt,
-  Gt as z,
+  gt as ut,
+  wn as v,
+  Qe as vt,
+  W as w,
+  Le as wt,
+  q as x,
+  O as xt,
+  Sn as y,
+  Ze as yt,
+  Kt as z,
 };
 //# sourceMappingURL=useLaunchArgsPreview.js.map

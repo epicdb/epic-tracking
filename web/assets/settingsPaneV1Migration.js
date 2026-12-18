@@ -1,14 +1,14 @@
 import { r as e } from "./rolldown-runtime.js";
-import { Jr as t, dr as n } from "./main.js";
-import { L as r, N as i, P as a } from "./eds.js";
+import { ci as t, wr as n } from "./main.js";
+import { F as r, P as i, R as a } from "./eds.js";
 import { n as o } from "./useInstallScanEntryPoint.js";
-import { It as s, Lt as c, R as l } from "./notificationStore.js";
+import { Lt as s, R as c, Rt as l } from "./notificationStore.js";
 import { C as u, S as d, l as f } from "./global.js";
 import { B as p } from "./EdsViewModeSelect.js";
 import { n as m } from "./bindings.js";
 import { n as h } from "./unwrapResult.js";
-import { n as g, r as _ } from "./SettingsModal.js";
-import { Dt as v, St as y } from "./useLaunchArgsPreview.js";
+import { a as g, i as _ } from "./SettingsModal.js";
+import { Et as v, jt as y } from "./useLaunchArgsPreview.js";
 import { n as b } from "./ipc.js";
 var x = e(u(), 1);
 function S() {
@@ -23,7 +23,7 @@ function S() {
           await b(`relaunch`);
       } catch (e) {
         f(`warn`, `Settings.Staff.FirstRunReplayFailed`, `Failed to replay first-run`, {
-          ...c(e),
+          ...l(e),
           context: { error: e },
         }),
           t(`error`);
@@ -34,10 +34,10 @@ function S() {
   };
 }
 async function C() {
-  let e = await y(),
+  let e = await v(),
     t = e.filter((e) => e.discovering).map((e) => e.source);
   if (t.length > 0) throw Error(`Still scanning: ${t.join(`, `)}. Let it finish, then reset.`);
-  for (let t of e) t.enabled && (await v(t.source, !1)), await v(t.source, !0);
+  for (let t of e) t.enabled && (await y(t.source, !1)), await y(t.source, !0);
 }
 var w = {
     actions: `JwwLJtlG`,
@@ -58,7 +58,7 @@ async function D() {
 function O() {
   return (0, T.jsxs)(T.Fragment, {
     children: [
-      (0, T.jsxs)(g, {
+      (0, T.jsxs)(_, {
         "data-testid": `v1-migration-drill-in`,
         children: [(0, T.jsx)(k, {}), (0, T.jsx)(M, {})],
       }),
@@ -82,17 +82,17 @@ function k() {
       n({ kind: `done`, report: await e(), previewed: t });
     } catch (e) {
       f(
-        l(e) ? `warn` : `error`,
+        c(e) ? `warn` : `error`,
         `Settings.Staff.MigrationFailed`,
         `previous-launcher migration failed`,
-        { ...c(e), context: { error: s(e) } },
+        { ...l(e), context: { error: s(e) } },
       ),
         n({ kind: `failed`, error: s(e) });
     }
   }
   return (0, T.jsxs)(T.Fragment, {
     children: [
-      (0, T.jsx)(_, {
+      (0, T.jsx)(g, {
         id: `v1-migration-settings`,
         layout: `stacked`,
         label: e(`settings:developer.v1Migration.steps.settings.label`),
@@ -104,7 +104,6 @@ function k() {
               (0, T.jsx)(i, {
                 variant: `secondary`,
                 size: `md`,
-                disabled: r,
                 loading: r,
                 onClick: () => void a(E, !1),
                 "aria-describedby": t,
@@ -113,7 +112,7 @@ function k() {
               (0, T.jsx)(i, {
                 variant: `ghost`,
                 size: `md`,
-                disabled: r,
+                busy: r,
                 onClick: () => void a(D, !0),
                 "aria-describedby": t,
                 children: e(`settings:developer.v1Migration.preview`),
@@ -127,7 +126,7 @@ function k() {
 }
 function A() {
   let { t: e } = p([`settings`]);
-  return (0, T.jsx)(g, {
+  return (0, T.jsx)(_, {
     heading: e(`settings:developer.replayFirstRun.heading`),
     className: w.startOver,
     children: (0, T.jsx)(j, {}),
@@ -135,30 +134,30 @@ function A() {
 }
 function j() {
   let { t: e } = p([`settings`]),
-    { run: t, status: n, disabled: a } = S();
+    { run: t, status: n, disabled: r } = S();
   return (0, T.jsxs)(T.Fragment, {
     children: [
-      (0, T.jsx)(_, {
+      (0, T.jsx)(g, {
         id: `v1-migration-replay-first-run`,
         layout: `stacked`,
         label: e(`settings:developer.replayFirstRun.label`),
         description: e(`settings:developer.replayFirstRun.description`),
-        children: ({ labelId: r }) =>
+        children: ({ labelId: a }) =>
           (0, T.jsx)(`div`, {
             className: w.actions,
             children: (0, T.jsx)(i, {
               variant: `secondary`,
               size: `md`,
               onClick: () => void t(),
-              disabled: a,
+              disabled: r,
               loading: n === `running`,
-              "aria-describedby": r,
+              "aria-describedby": a,
               children: e(`settings:developer.replayFirstRun.action`),
             }),
           }),
       }),
       n === `error` &&
-        (0, T.jsx)(r, {
+        (0, T.jsx)(a, {
           as: `p`,
           variant: `ui-sm`,
           color: `critical`,
@@ -187,7 +186,7 @@ function N() {
     d = l ?? c;
   return (0, T.jsxs)(T.Fragment, {
     children: [
-      (0, T.jsx)(_, {
+      (0, T.jsx)(g, {
         id: `v1-migration-games`,
         layout: `stacked`,
         label: e(`settings:developer.v1Migration.steps.games.label`),
@@ -198,7 +197,6 @@ function N() {
             children: (0, T.jsx)(i, {
               variant: `secondary`,
               size: `md`,
-              disabled: u,
               loading: u,
               onClick: () => void s(`settings`),
               "aria-describedby": t,
@@ -211,52 +209,52 @@ function N() {
   });
 }
 function P({ snapshot: e, running: t, error: n }) {
-  let { t: i } = p([`settings`]);
+  let { t: r } = p([`settings`]);
   if (n != null)
-    return (0, T.jsx)(r, {
+    return (0, T.jsx)(a, {
       as: `p`,
       variant: `ui-sm`,
       color: `critical`,
       role: `alert`,
-      children: i(`settings:developer.v1Migration.steps.games.failed`, { error: String(n) }),
+      children: r(`settings:developer.v1Migration.steps.games.failed`, { error: String(n) }),
     });
   if (t)
-    return (0, T.jsx)(r, {
+    return (0, T.jsx)(a, {
       as: `p`,
       variant: `ui-sm`,
       color: `secondary`,
       role: `status`,
-      children: i(`settings:developer.v1Migration.steps.games.scanning`),
+      children: r(`settings:developer.v1Migration.steps.games.scanning`),
     });
-  let a = e.receipt;
-  return a
-    ? a.games.length === 0
-      ? (0, T.jsx)(r, {
+  let i = e.receipt;
+  return i
+    ? i.games.length === 0
+      ? (0, T.jsx)(a, {
           as: `p`,
           variant: `ui-md`,
           color: `secondary`,
           role: `status`,
-          children: i(`settings:developer.v1Migration.steps.games.noneImported`),
+          children: r(`settings:developer.v1Migration.steps.games.noneImported`),
         })
       : (0, T.jsxs)(`div`, {
           className: w.outcome,
           role: `status`,
           children: [
-            (0, T.jsx)(r, {
+            (0, T.jsx)(a, {
               as: `p`,
               variant: `ui-md`,
-              children: i(`settings:developer.v1Migration.steps.games.importedSummary`, {
-                count: a.games.length,
+              children: r(`settings:developer.v1Migration.steps.games.importedSummary`, {
+                count: i.games.length,
               }),
             }),
             (0, T.jsx)(`ul`, {
               className: w.entries,
-              children: a.games.map((e) =>
+              children: i.games.map((e) =>
                 (0, T.jsx)(
                   `li`,
                   {
                     className: w.entry,
-                    children: (0, T.jsx)(r, { as: `span`, variant: `ui-sm`, children: e.title }),
+                    children: (0, T.jsx)(a, { as: `span`, variant: `ui-sm`, children: e.title }),
                   },
                   e.appId.appName,
                 ),
@@ -268,7 +266,7 @@ function P({ snapshot: e, running: t, error: n }) {
 }
 function F() {
   let { t: e } = p([`settings`]);
-  return (0, T.jsx)(_, {
+  return (0, T.jsx)(g, {
     id: `v1-migration-games`,
     layout: `stacked`,
     label: e(`settings:developer.v1Migration.steps.games.label`),
@@ -290,58 +288,58 @@ function I({ state: e }) {
   let { t } = p([`settings`]);
   if (e.kind === `idle` || e.kind === `running`) return null;
   if (e.kind === `failed`)
-    return (0, T.jsx)(r, {
+    return (0, T.jsx)(a, {
       as: `p`,
       variant: `ui-sm`,
       color: `critical`,
       role: `alert`,
       children: t(`settings:developer.v1Migration.failed`, { error: e.error }),
     });
-  let { report: i, previewed: a } = e;
-  if (i.configPath === null)
-    return (0, T.jsx)(r, {
+  let { report: r, previewed: i } = e;
+  if (r.configPath === null)
+    return (0, T.jsx)(a, {
       as: `p`,
       variant: `ui-md`,
       color: `secondary`,
       role: `status`,
       children: t(`settings:developer.v1Migration.noConfigFound`),
     });
-  let o = i.entries.filter((e) => e.status === `carried`),
-    s = i.entries.filter((e) => e.status === `unreadable` || e.status === `accountUnknown`),
-    c = !a && !i.applied;
+  let o = r.entries.filter((e) => e.status === `carried`),
+    s = r.entries.filter((e) => e.status === `unreadable` || e.status === `accountUnknown`),
+    c = !i && !r.applied;
   return (0, T.jsxs)(`div`, {
     className: w.outcome,
     role: `status`,
     children: [
-      (0, T.jsx)(r, {
+      (0, T.jsx)(a, {
         as: `p`,
         variant: `ui-md`,
         color: c ? `critical` : void 0,
         children: c
           ? t(`settings:developer.v1Migration.saveFailed`)
           : t(
-              a
+              i
                 ? `settings:developer.v1Migration.previewSummary`
                 : `settings:developer.v1Migration.appliedSummary`,
               { count: o.length },
             ),
       }),
-      (0, T.jsx)(r, {
+      (0, T.jsx)(a, {
         as: `p`,
         variant: `ui-sm`,
         color: `secondary`,
         className: w.path,
-        children: (0, T.jsx)(n, { children: i.configPath }),
+        children: (0, T.jsx)(n, { children: r.configPath }),
       }),
-      i.account.kind === `ambiguous` &&
-        (0, T.jsx)(r, {
+      r.account.kind === `ambiguous` &&
+        (0, T.jsx)(a, {
           as: `p`,
           variant: `ui-sm`,
           color: `warning`,
           children: t(`settings:developer.v1Migration.severalAccounts`),
         }),
       o.length === 0 && s.length === 0
-        ? (0, T.jsx)(r, {
+        ? (0, T.jsx)(a, {
             as: `p`,
             variant: `ui-sm`,
             color: `secondary`,
@@ -355,7 +353,7 @@ function I({ state: e }) {
                 {
                   className: w.entry,
                   children: [
-                    (0, T.jsx)(r, {
+                    (0, T.jsx)(a, {
                       as: `span`,
                       variant: `ui-sm`,
                       className: w.key,
@@ -363,7 +361,7 @@ function I({ state: e }) {
                     }),
                     (0, T.jsx)(L, { status: e.status }),
                     e.value !== null &&
-                      (0, T.jsx)(r, {
+                      (0, T.jsx)(a, {
                         as: `span`,
                         variant: `ui-sm`,
                         color: `secondary`,
@@ -380,7 +378,7 @@ function I({ state: e }) {
 }
 function L({ status: e }) {
   let { t } = p([`settings`]);
-  return (0, T.jsx)(a, {
+  return (0, T.jsx)(r, {
     variant: e === `carried` ? `success` : `warning`,
     children: t(`settings:developer.v1Migration.status.${e}`),
   });

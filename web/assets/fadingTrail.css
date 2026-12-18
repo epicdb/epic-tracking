@@ -1,0 +1,20 @@
+.FN-VdkxL {
+  opacity: 0;
+  animation-name: -rtKSndy;
+  animation-timing-function: ease-out;
+  animation-fill-mode: forwards;
+}
+@keyframes -rtKSndy {
+  0% {
+    opacity: 0.5;
+  }
+  to {
+    opacity: 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .FN-VdkxL {
+    opacity: 0.3;
+    animation: none;
+  }
+}

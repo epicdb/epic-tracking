@@ -1,8 +1,8 @@
 import { r as e } from "./rolldown-runtime.js";
-import { L as t, N as n, b as r } from "./eds.js";
+import { P as t, R as n, b as r } from "./eds.js";
 import { C as i, S as a, l as o, n as s } from "./global.js";
-import { It as c, Lt as l } from "./notificationStore.js";
-import { Ln as u, Rn as d } from "./main.js";
+import { Lt as c, Rt as l } from "./notificationStore.js";
+import { Jn as u, qn as d } from "./main.js";
 import { n as f, r as p, t as m } from "./purify.es.js";
 import { B as h } from "./EdsViewModeSelect.js";
 import { n as g } from "./bindings.js";
@@ -20,10 +20,10 @@ var _ = e(i(), 1),
   b = () => {};
 function x() {
   let { t: e } = h(`eula`),
-    i = u(),
-    a = d((e) => e.isBusy),
-    x = d((e) => e.setBusy),
-    S = d((e) => e.dropPrompt),
+    i = d(),
+    a = u((e) => e.isBusy),
+    x = u((e) => e.setBusy),
+    S = u((e) => e.dropPrompt),
     [C, w] = (0, _.useState)(!1),
     T = i?.promptId ?? null;
   (0, _.useEffect)(() => {
@@ -91,7 +91,7 @@ function x() {
     children: (0, y.jsxs)(`div`, {
       className: v.body,
       children: [
-        (0, y.jsx)(t, { variant: `body-md`, as: `p`, children: e(`intro`) }),
+        (0, y.jsx)(n, { variant: `body-md`, as: `p`, children: e(`intro`) }),
         (0, y.jsxs)(`section`, {
           className: v.agreement,
           "data-testid": s.eulaModal.body,
@@ -101,7 +101,7 @@ function x() {
             j
               ? (0, y.jsx)(`div`, {
                   className: v.company,
-                  children: (0, y.jsx)(t, { variant: `body-md`, as: `p`, children: j }),
+                  children: (0, y.jsx)(n, { variant: `body-md`, as: `p`, children: j }),
                 })
               : null,
             D
@@ -110,7 +110,7 @@ function x() {
                   className: v.eula,
                   dangerouslySetInnerHTML: { __html: O },
                 })
-              : (0, y.jsx)(t, {
+              : (0, y.jsx)(n, {
                   variant: `body-md`,
                   color: `secondary`,
                   as: `p`,
@@ -129,13 +129,13 @@ function x() {
               disabled: a,
               "data-testid": s.eulaModal.agreeCheckbox,
             }),
-            (0, y.jsx)(t, { variant: `body-md`, as: `span`, children: e(`readAndAgree`) }),
+            (0, y.jsx)(n, { variant: `body-md`, as: `span`, children: e(`readAndAgree`) }),
           ],
         }),
         (0, y.jsxs)(`div`, {
           className: v.actions,
           children: [
-            (0, y.jsx)(n, {
+            (0, y.jsx)(t, {
               variant: `secondary`,
               size: `md`,
               onClick: () => void M(`dismiss`),
@@ -143,11 +143,12 @@ function x() {
               "data-testid": s.eulaModal.dismiss,
               children: e(`dismiss`),
             }),
-            (0, y.jsx)(n, {
+            (0, y.jsx)(t, {
               variant: `primary`,
               size: `md`,
               onClick: () => void M(`accept`),
-              disabled: a || !C,
+              disabled: !C,
+              busy: a,
               "data-testid": s.eulaModal.accept,
               children: e(a ? `accepting` : `accept`),
             }),

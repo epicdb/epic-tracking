@@ -1,6 +1,6 @@
 import { r as e } from "./rolldown-runtime.js";
-import { N as t } from "./eds.js";
-import { D as n, n as r } from "./icons.js";
+import { P as t } from "./eds.js";
+import { O as n, n as r } from "./icons.js";
 import { C as i, S as a, b as o, h as s, i as c } from "./global.js";
 import { t as l } from "./useOverlayRegion.js";
 import { t as u } from "./PerfOverlay.module.js";
